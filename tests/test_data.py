@@ -33,8 +33,20 @@ def test_every_glasser_area_sits_in_a_section_under_cortex():
 
 def test_ports_map_inputs_to_thalamic_relays_and_outputs_to_motor_cortex():
     brain = load()
-    assert brain.ports["human_context"].regions == ("MG",)
-    assert brain.ports["data"].regions == ("LGd",)
+    assert brain.ports["human_text"].regions == ("MG",)
+    assert brain.ports["attachment"].regions == ("LGd",)
+    assert brain.ports["tool_result"].regions == ("VPL",)
     for port in ("file_edit", "mcp_use", "skill_use"):
         assert brain.ports[port].direction == "out"
         assert brain.ports[port].regions == ("ctx-4",)
+
+
+def test_relay_nuclei_sit_inside_the_thalamus_and_are_not_the_thalamus():
+    brain = load()
+    assert brain.relays
+    for r in brain.relays:
+        assert r.region != "TH"
+        node = brain.regions[r.region].parent
+        while node is not None and node != "TH":
+            node = brain.regions[node].parent
+        assert node == "TH", r.region

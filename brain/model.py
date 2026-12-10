@@ -8,6 +8,7 @@ EVIDENCE_KINDS: dict[str, bool] = {
 
 HEMISPHERES = ("L", "R", "LR")
 PORT_DIRECTIONS = ("in", "out")
+GATES = ("open", "closed")
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,16 @@ class Port:
 
 
 @dataclass(frozen=True)
+class Relay:
+    input: str
+    region: str
+    target: str
+    gate: str
+    source: str
+    note: str
+
+
+@dataclass(frozen=True)
 class Brain:
     sources: dict[str, Source]
     regions: dict[str, Region]
@@ -83,3 +94,4 @@ class Brain:
     networks: dict[str, Network]
     memberships: tuple[Membership, ...]
     ports: dict[str, Port]
+    relays: tuple[Relay, ...]

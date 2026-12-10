@@ -6,6 +6,7 @@ from typing import get_args, get_origin
 
 from brain.model import (
     EVIDENCE_KINDS,
+    GATES,
     HEMISPHERES,
     PORT_DIRECTIONS,
     Brain,
@@ -14,6 +15,7 @@ from brain.model import (
     Network,
     Port,
     Region,
+    Relay,
     Source,
 )
 
@@ -25,6 +27,7 @@ LAYOUT = {
     "connections/*.toml": {"connection": Connection},
     "networks/*.toml": {"network": Network, "membership": Membership},
     "interface.toml": {"port": Port},
+    "roles/sensory_relay.toml": {"relay": Relay},
 }
 
 _BAD = object()
@@ -128,8 +131,9 @@ def _check(rows, errors) -> Brain:
     ports = _index(rows, "port", errors)
     connections = [r for _, r in rows.get("connection", [])]
     memberships = [r for _, r in rows.get("membership", [])]
+    relays = [r for _, r in rows.get("relay", [])]
 
-    for table in ("region", "connection", "network", "membership", "port"):
+    for table in ("region", "connection", "network", "membership", "port", "relay"):
         for where, row in rows.get(table, []):
             if row.source not in sources:
                 errors.append(f"{where}: unknown source {row.source!r}")
@@ -178,4 +182,19 @@ def _check(rows, errors) -> Brain:
             if region not in regions:
                 errors.append(f"{where}: port region {region!r} is not a region")
 
-    return Brain(sources, regions, tuple(connections), networks, tuple(memberships), ports)
+    inputs: set[str] = set()
+    nuclei: set[str] = set()
+    for where, r in rows.get("relay", []):
+        for end in (r.region, r.target):
+            if end not in regions:
+                errors.append(f"{where}: relay region {end!r} is not a region")
+        if r.gate not in GATES:
+            errors.append(f"{where}: bad gate {r.gate!r} (expected one of {', '.join(GATES)})")
+        if r.input in inputs:
+            errors.append(f"{where}: duplicate relay input {r.input!r}")
+        if r.region in nuclei:
+            errors.append(f"{where}: duplicate relay region {r.region!r} (one gate per nucleus)")
+        inputs.add(r.input)
+        nuclei.add(r.region)
+
+    return Brain(sources, regions, tuple(connections), networks, tuple(memberships), ports, tuple(relays))

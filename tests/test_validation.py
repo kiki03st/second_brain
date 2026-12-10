@@ -99,7 +99,7 @@ def test_second_root_fails(data):
     [
         ("regions/manual.toml", region("TH", "Br"), "TH"),
         ("networks/manual.toml", '[[network]]\nid = "default"\nname = "d"\nsource = "design"\nlocator = "t"\n', "default"),
-        ("interface.toml", '[[port]]\nid = "data"\ndirection = "in"\nregions = ["TH"]\nsource = "design"\nnote = "n"\n', "data"),
+        ("interface.toml", '[[port]]\nid = "human_text"\ndirection = "in"\nregions = ["TH"]\nsource = "design"\nnote = "n"\n', "human_text"),
     ],
 )
 def test_duplicate_id_fails(data, rel, text, dup):
@@ -147,3 +147,39 @@ def test_loads_without_textbook_connections(data):
     (data / "connections" / "textbook.toml").unlink(missing_ok=True)
     brain = load(data)
     assert all(c.evidence != "pathway_textbook" for c in brain.connections)
+
+
+def relay_row(input, region, target, gate="open", source="design"):
+    return f"""
+[[relay]]
+input = "{input}"
+region = "{region}"
+target = "{target}"
+gate = "{gate}"
+source = "{source}"
+note = "test"
+"""
+
+
+@pytest.mark.parametrize(
+    "row, expected",
+    [
+        (relay_row("x", "Ghost", "MG"), "Ghost"),
+        (relay_row("x", "IC", "Ghost"), "Ghost"),
+        (relay_row("x", "IC", "MG", gate="ajar"), "ajar"),
+        (relay_row("x", "IC", "MG", source="hearsay"), "hearsay"),
+        (relay_row("human_text", "IC", "MG"), "human_text"),
+        (relay_row("x", "MG", "ctx-A1"), "MG"),
+    ],
+)
+def test_bad_relay_row_fails(data, row, expected):
+    with open(data / "roles" / "sensory_relay.toml", "a", encoding="utf-8") as f:
+        f.write(row)
+    [error] = errors_of(data)
+    assert expected in error
+    assert "roles/sensory_relay.toml" in error
+
+
+def test_loads_without_relay_roles(data):
+    (data / "roles" / "sensory_relay.toml").unlink()
+    assert load(data).relays == ()
