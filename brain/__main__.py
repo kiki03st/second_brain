@@ -155,7 +155,7 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"  역할: {', '.join(ROLES)}", file=sys.stderr)
             return 2
 
-    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle, args.body, args.conflict), Signal(args.kind, args.content))
+    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle, args.body, args.conflict, args.surprise), Signal(args.kind, args.content))
     result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
@@ -252,6 +252,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     relay_parser.add_argument(
         "--conflict", action="store_true", help="responses conflict (state for conflict monitoring)"
+    )
+    relay_parser.add_argument(
+        "--surprise", action="store_true", help="an outcome differed from the prediction (state for reward prediction error)"
     )
     args = parser.parse_args(argv)
 

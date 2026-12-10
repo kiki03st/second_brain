@@ -1,0 +1,66 @@
+# Reward prediction error (docs/brain-roles.md, "보상 예측 오차"). Midbrain dopamine neurons
+# signal the difference between the reward received and the reward predicted and send it to the
+# striatum and nucleus accumbens. The model has no rewards or predictions, so the role starts from
+# a mark the human gives (--surprise).
+
+[role]
+id = "reward_prediction_error"
+label = "보상 예측 오차"
+status = "확립, 일부 논쟁"
+source = "brain_roles"
+locator = "보상 예측 오차"
+stance = "The dopamine signal is taken as a reward prediction error (Schultz 1997). The other side, that it carries motivation or retrospective causal learning (Mohebi 2019; Jeong 2022), is not followed. Decided by the human, docs/decisions.md."
+
+[[trigger]]
+rule = "outcome_differs"
+source = "design"
+note = "Starts when the human marks that an outcome differed from what was predicted (--surprise). Nothing in the model produces rewards or predictions."
+
+[[segment]]
+step = 2
+label = "흑질 치밀부의 도파민 뉴런에서 차이가 계산됨"
+path = ["SNC"]
+source = "brain_roles"
+locator = "보상 예측 오차 2"
+note = "The step names no area; the survey's area index places steps 2 and 3 at the midbrain dopamine neurons. SNC is the substantia nigra pars compacta. The difference is not computed."
+
+[[segment]]
+step = 2
+label = "복측 피개 영역의 도파민 뉴런에서 차이가 계산됨"
+path = ["VTA"]
+entry = true
+source = "brain_roles"
+locator = "보상 예측 오차 2"
+note = "VTA is the ventral tegmental area, the other group of midbrain dopamine neurons."
+
+[[segment]]
+step = 3
+label = "도파민 뉴런이 차이를 선조체로 보냄"
+path = ["SNC", "Str"]
+source = "brain_roles"
+locator = "보상 예측 오차 3"
+
+[[segment]]
+step = 3
+label = "도파민 뉴런이 차이를 측좌핵으로 보냄"
+path = ["VTA", "Acb"]
+source = "brain_roles"
+locator = "보상 예측 오차 3"
+
+[[omitted]]
+step = 1
+reason = "A reward prediction formed from the representation of a sensory cue: the survey names no area, and no row in the structure leads into SNC or VTA."
+source = "brain_roles"
+locator = "보상 예측 오차 1"
+
+[[omitted]]
+step = 3
+reason = "Frontal cortex target: the textbook states the projection from VTA to the prefrontal cortex, which has no single region in the structure (it spans several Glasser sections), so no row was added (decision 2)."
+source = "brain_roles"
+locator = "보상 예측 오차 3"
+
+[[omitted]]
+step = 4
+reason = "Correcting the cue-reward link and biasing action selection: needs learning kept between runs, which does not exist yet."
+source = "brain_roles"
+locator = "보상 예측 오차 4"

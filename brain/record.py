@@ -17,6 +17,7 @@ class State:
     idle: bool = False
     body: bool = False
     conflict: bool = False
+    surprise: bool = False
 
 
 @dataclass(frozen=True)

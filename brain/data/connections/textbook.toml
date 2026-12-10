@@ -360,3 +360,13 @@ species = "human"
 source = "openstax_ap2e"
 locator = "modules/m46604/index.cnxml para fs-id2307969"
 note = "Text: the superior cerebellar peduncle is the major output of the cerebellum, divided between the red nucleus and the thalamus, which will return cerebellar processing to the motor cortex. No thalamic nucleus is named. Added for the motor role."
+
+[[connection]]
+a = "VTA"
+b = "Acb"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00052/index.cnxml para para-00004"
+note = "Text: the mesolimbic pathway is composed of dopaminergic neurons that innervate cells in the nucleus accumbens. para-00003 names it as one of the two major projections of VTA dopamine neurons. Added for the reward prediction error role."

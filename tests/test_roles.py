@@ -33,6 +33,7 @@ EXAMPLES = {
     "motor_control": ["relay", "attachment", "버튼.png", "--role", "sensory_processing", "--role", "motor_control"],
     "interoception": ["relay", "human_text", "x", "--body", "--role", "interoception"],
     "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
+    "reward_prediction_error": ["relay", "human_text", "x", "--surprise", "--role", "reward_prediction_error"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
@@ -505,3 +506,9 @@ def test_cli_action_selection_does_not_start_when_the_relay_is_closed(cli):
 def test_cli_motor_control_needs_sensory_processing_to_reach_its_entry(cli):
     _, out, _ = cli("relay", "attachment", "x", "--role", "motor_control")
     assert out.splitlines()[-1] == "결과  시작 안 함  ctx-IPS1에 도착한 앞 역할의 결과가 없습니다"
+
+
+def test_cli_reward_prediction_error_needs_the_surprise_mark(cli):
+    _, out, _ = cli("relay", "human_text", "x", "--role", "reward_prediction_error")
+    assert out.splitlines()[-1] == "결과  시작 안 함  예측과 다른 결과가 없습니다 (--surprise 표시 없음)"
+    assert cli("relay", "human_text", "x", "--surprise")[1] == cli("relay", "human_text", "x")[1]

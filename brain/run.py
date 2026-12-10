@@ -14,6 +14,7 @@ from brain.roles.interoception import interoception
 from brain.roles.language import language
 from brain.roles.motor_control import motor_control
 from brain.roles.reorienting import reorienting
+from brain.roles.reward_prediction_error import reward_prediction_error
 from brain.roles.salience import salience
 from brain.roles.self_generated_thought import self_generated_thought
 from brain.roles.sensory_processing import sensory_processing
@@ -35,6 +36,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "self_generated_thought": self_generated_thought,
     "interoception": interoception,
     "conflict_monitoring": conflict_monitoring,
+    "reward_prediction_error": reward_prediction_error,
 }
 """Circuit roles in the order they run, after the relay and attention."""
 
