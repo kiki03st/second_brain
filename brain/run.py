@@ -7,6 +7,7 @@ from brain.pathway import Arrival
 from brain.record import Outcome, State, reached
 from brain.roles.attention import attend
 from brain.roles.declarative_memory import declarative_memory
+from brain.roles.evidence_accumulation import evidence_accumulation
 from brain.roles.interoception import interoception
 from brain.roles.language import language
 from brain.roles.reorienting import reorienting
@@ -24,6 +25,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "salience": salience,
     "declarative_memory": declarative_memory,
     "valuation": valuation,
+    "evidence_accumulation": evidence_accumulation,
     "working_memory": working_memory,
     "self_generated_thought": self_generated_thought,
     "interoception": interoception,

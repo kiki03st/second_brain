@@ -1,0 +1,41 @@
+# Evidence accumulation and decision (docs/brain-roles.md, "증거 누적과 결정"). MT supplies
+# momentary evidence and LIP activity rises with it until a threshold. Firing rates and the
+# threshold are not computed; the role shows the path the evidence takes.
+
+[role]
+id = "evidence_accumulation"
+label = "증거 누적과 결정"
+status = "논쟁"
+source = "brain_roles"
+locator = "증거 누적과 결정"
+stance = "LIP's rising activity is taken as the process that makes the decision (Roitman & Shadlen 2002). The other side, that judgments survive LIP inactivation and the decision is computed elsewhere (Katz 2016), is not followed. Decided by the human, docs/decisions.md."
+
+[[segment]]
+step = 1
+label = "MT가 순간순간의 감각 증거를 제공"
+path = ["ctx-MT"]
+source = "brain_roles"
+locator = "증거 누적과 결정 1"
+note = "Starts at ctx-MT, which sensory processing step 2 reaches."
+
+[[segment]]
+step = 2
+label = "LIP에서 증거가 쌓임"
+path = ["ctx-MT", "ctx-PGi", "ctx-PFm", "ctx-LIPv"]
+source = "brain_roles"
+locator = "증거 누적과 결정 2"
+note = "LIP is ctx-LIPv; ctx-LIPd is the same distance. ctx-PGi and ctx-PFm are not named in the survey (decision 1 allows two such areas). The rise in firing rate is not computed."
+
+[[segment]]
+step = 3
+label = "문턱에 닿아 결정이 끝남"
+path = ["ctx-LIPv"]
+source = "brain_roles"
+locator = "증거 누적과 결정 3"
+note = "Marked at ctx-LIPv. No threshold is computed and no choice comes out."
+
+[[omitted]]
+step = 3
+reason = "The eye movement toward the chosen side: the survey names no area for it, and the frontal eye field (ctx-FEF) is four rows from ctx-LIPv."
+source = "brain_roles"
+locator = "증거 누적과 결정 3"

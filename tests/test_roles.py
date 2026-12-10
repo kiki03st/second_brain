@@ -25,6 +25,9 @@ EXAMPLES = {
         "relay", "attachment", "회의록.pdf", "--role", "sensory_processing", "--role", "declarative_memory",
     ],
     "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
+    "evidence_accumulation": [
+        "relay", "attachment", "점 움직임.gif", "--role", "sensory_processing", "--role", "evidence_accumulation",
+    ],
     "interoception": ["relay", "human_text", "x", "--body", "--role", "interoception"],
     "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
@@ -472,3 +475,8 @@ def test_interoception_ascent_ends_at_the_section_and_the_posterior_area_is_its_
 def test_cli_valuation_needs_sensory_processing_to_reach_its_entry(cli):
     _, out, _ = cli("relay", "attachment", "x", "--role", "valuation")
     assert out.splitlines()[-1] == "결과  시작 안 함  ctx-PHA1에 도착한 앞 역할의 결과가 없습니다"
+
+
+def test_cli_evidence_accumulation_needs_sensory_processing_to_reach_its_entry(cli):
+    _, out, _ = cli("relay", "attachment", "x", "--role", "evidence_accumulation")
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-MT에 도착한 앞 역할의 결과가 없습니다"
