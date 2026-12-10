@@ -1,0 +1,44 @@
+# Valuation (docs/brain-roles.md, "가치 평가"). Orbitofrontal neurons encode the value of the
+# options on offer and then the value of the one to be chosen. Values themselves are not computed;
+# the role shows where the steps happen and the path an option takes to get there.
+
+[role]
+id = "valuation"
+label = "가치 평가"
+status = "모형"
+source = "brain_roles"
+locator = "가치 평가"
+
+[[segment]]
+step = 1
+label = "선택지가 안와전두피질에 닿아 가치가 부호화됨"
+path = ["ctx-PHA1", "ctx-PeEc", "ctx-TGd", "ctx-OFC"]
+source = "brain_roles"
+locator = "가치 평가 1"
+note = "The survey names no area the options come from. Starts at ctx-PHA1, where sensory processing step 4 ends, because the cited recordings used visual offers. ctx-PeEc and ctx-TGd are not named in the survey (decision 1 allows two such areas). Orbitofrontal cortex is ctx-OFC."
+
+[[segment]]
+step = 2
+label = "고를 대상의 가치를 부호화 (지연 기간)"
+path = ["ctx-OFC"]
+source = "brain_roles"
+locator = "가치 평가 2"
+note = "Marked at ctx-OFC. No choice is made, so which option is the chosen one is not represented."
+
+[[omitted]]
+step = 1
+reason = "Text entry: ctx-OFC is three rows from ctx-TE1p, where language ends, and from ctx-A1. Not built: the cited recordings used visual offers and the survey names no entry area, so one entry is kept."
+source = "brain_roles"
+locator = "가치 평가 1"
+
+[[omitted]]
+step = 3
+reason = "Planning the action that fits the choice: the survey names no area for it, and no choice is made here."
+source = "brain_roles"
+locator = "가치 평가 3"
+
+[[omitted]]
+step = 4
+reason = "Encoding what was received: needs an outcome, and nothing in the model delivers one."
+source = "brain_roles"
+locator = "가치 평가 4"

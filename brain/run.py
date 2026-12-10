@@ -13,6 +13,7 @@ from brain.roles.reorienting import reorienting
 from brain.roles.salience import salience
 from brain.roles.self_generated_thought import self_generated_thought
 from brain.roles.sensory_processing import sensory_processing
+from brain.roles.valuation import valuation
 from brain.roles.working_memory import working_memory
 from brain.roles.sensory_relay import Delivered, Signal, relay
 
@@ -22,6 +23,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "reorienting": reorienting,
     "salience": salience,
     "declarative_memory": declarative_memory,
+    "valuation": valuation,
     "working_memory": working_memory,
     "self_generated_thought": self_generated_thought,
     "interoception": interoception,

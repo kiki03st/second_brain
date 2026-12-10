@@ -26,6 +26,7 @@ EXAMPLES = {
     ],
     "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
     "interoception": ["relay", "human_text", "x", "--body", "--role", "interoception"],
+    "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
@@ -466,3 +467,8 @@ def test_interoception_ascent_ends_at_the_section_and_the_posterior_area_is_its_
     assert brain.regions[posterior.path[0]].parent == ascent.path[-1]
     assert passable(brain, ascent.path[-2], posterior.path[0]) is None
     assert posterior.entry
+
+
+def test_cli_valuation_needs_sensory_processing_to_reach_its_entry(cli):
+    _, out, _ = cli("relay", "attachment", "x", "--role", "valuation")
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-PHA1에 도착한 앞 역할의 결과가 없습니다"
