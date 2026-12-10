@@ -18,27 +18,27 @@ note = "The role starts only for an input the human marked important (--urgent) 
 [[segment]]
 step = 3
 label = "측두두정 접합부가 감지"
-path = ["ctx-MT", "ctx-TPOJ2"]
+path = ["ctx-MT", "ctx-TPOJ3"]
 source = "brain_roles"
 locator = "주의 3"
-note = "The document does not say which visual area feeds the temporoparietal junction. ctx-MT is the document-named visual area (sensory processing step 2) the structure connects directly to a temporo-parieto-occipital junction area, ctx-TPOJ2. So this role needs sensory processing to have reached ctx-MT."
+note = "The document does not say which visual area feeds the temporoparietal junction. ctx-MT is the document-named visual area (sensory processing step 2) the structure connects directly to a temporo-parieto-occipital junction area. Two such areas are one row from ctx-MT, ctx-TPOJ2 and ctx-TPOJ3; ctx-TPOJ3 is used because it is nearer to ctx-IPS1 (2 rows against 3). So this role needs sensory processing to have reached ctx-MT."
 
 [[segment]]
 step = 4
 label = "처리를 끊고 배측 체계로 주의를 옮김"
-path = ["ctx-TPOJ2", "ctx-PFm", "ctx-IP1", "ctx-IPS1"]
+path = ["ctx-TPOJ3", "ctx-PGp", "ctx-IPS1"]
 source = "brain_roles"
 locator = "주의 4"
-note = "Ends at ctx-IPS1, the intraparietal area that holds the focus setting in roles/attention.toml. ctx-PFm and ctx-IP1 are not named in the document; they are one of the shortest paths in the structure (3 segments; ctx-FST, ctx-PGp is equally short)."
+note = "Ends at ctx-IPS1, the intraparietal area that holds the focus setting in roles/attention.toml. ctx-PGp is not named in the document; it is the only shortest path in the structure (2 rows)."
 
 [[omitted]]
 step = 3
-reason = "Ventral frontal cortex: the document names no area. The nearest inferior frontal areas (ctx-44, ctx-45, ctx-IFJa and others) are 6 segments from ctx-TPOJ2, over the limit of 3."
+reason = "Ventral frontal cortex: the document names no area. The nearest inferior frontal areas (ctx-44, ctx-45, ctx-IFJa and others) are 6 segments from ctx-TPOJ3, over the limit of 3."
 source = "brain_roles"
 locator = "주의 3"
 
 [[omitted]]
 step = 4
-reason = "Frontal eye field as the other dorsal target: ctx-FEF is 5 segments from ctx-TPOJ2, over the limit of 3."
+reason = "Frontal eye field as the other dorsal target: ctx-FEF is 6 segments from ctx-TPOJ3, over the limit of 3."
 source = "brain_roles"
 locator = "주의 4"
