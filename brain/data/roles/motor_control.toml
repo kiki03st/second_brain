@@ -16,7 +16,7 @@ label = "두정피질이 몸과 환경의 현재 상태를 추정"
 path = ["ctx-IPS1", "ctx-MIP"]
 source = "brain_roles"
 locator = "운동 계획과 실행 1"
-note = "Starts at ctx-IPS1, where sensory processing step 3 ends; Glasser files it under dorsal stream visual cortex, so the segment goes one row on to ctx-MIP in the superior parietal section. ctx-7PL is the same distance. Predicted and actual feedback are not represented."
+note = "Starts at ctx-IPS1, which sensory processing step 3 reaches (the reorienting role also ends there, and its result counts the same way); Glasser files it under dorsal stream visual cortex, so the segment goes one row on to ctx-MIP in the superior parietal section. ctx-7PL is the same distance. Predicted and actual feedback are not represented."
 
 [[segment]]
 step = 2

@@ -141,6 +141,7 @@ parts:
    ```
 
    The first segment's first region is the entry. Every later segment starts at a region an
+   A segment with `if_reached = true` runs only when an earlier result points at its last region.
    earlier segment reaches. The loader does not check connections, so a lesioned brain validates.
 2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, state, outcome)` that
    returns `run_role(brain, "<role id>", reached(outcome))`. It names no region. A role that starts

@@ -41,6 +41,16 @@ EXAMPLES = {
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
+ALSO = {"working_memory": [["relay", "human_text", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"]]}
+"""More commands for a role whose `if_reached` segments depend on where the input arrived."""
+
+
+def commands(role):
+    return [EXAMPLES[role], *ALSO.get(role, [])]
+
+
+def arrival(plain):
+    return next((line.split()[1] for line in plain.splitlines() if line.startswith("도착  ")), None)
 LESIONS = list(
     dict.fromkeys(
         (role, a, b)
@@ -218,18 +228,24 @@ def test_every_circuit_file_is_a_registered_role_with_an_example():
 def test_example_runs_to_completion_along_structure_rows(cli, role):
     brain = load()
     circuit = brain.circuits[role]
-    lines = blocks(role_lines(cli, EXAMPLES[role])[1])[role]
-    assert lines[0] == f"역할  {role}  {circuit.label}  근거={circuit.status}"
-    assert lines[-1] == f"결과  완료  {circuit.segments[-1].path[-1]}"
-    assert sum(line.startswith("  단계 ") for line in lines) == len(circuit.segments)
-    assert [line for line in lines if line.startswith("  입장  ")] == ([f"  입장  {circuit.stance}"] if circuit.stance else [])
-    assert sum(line.startswith("  조건  ") for line in lines) == len(circuit.triggers)
-    hops = [line.split() for line in lines if line.startswith("    ")]
-    assert [(h[0], h[2]) for h in hops] == [(a, b) for s in circuit.segments for a, b in zip(s.path, s.path[1:])]
-    for a, _, b, kind, evidence, source in hops:
-        row = passable(brain, a, b)
-        assert row is not None
-        assert (kind, evidence, source) == ("연결", row.evidence, f"출처={row.source}")
+    covered = set()
+    for argv in commands(role):
+        plain, printed = role_lines(cli, argv)
+        lines = blocks(printed)[role]
+        ran = [s for s in circuit.segments if not s.if_reached or s.path[-1] == arrival(plain)]
+        covered.update(ran)
+        assert lines[0] == f"역할  {role}  {circuit.label}  근거={circuit.status}"
+        assert lines[-1] == f"결과  완료  {ran[-1].path[-1]}"
+        assert sum(line.startswith("  단계 ") for line in lines) == len(ran)
+        assert [line for line in lines if line.startswith("  입장  ")] == ([f"  입장  {circuit.stance}"] if circuit.stance else [])
+        assert sum(line.startswith("  조건  ") for line in lines) == len(circuit.triggers)
+        hops = [line.split() for line in lines if line.startswith("    ")]
+        assert [(h[0], h[2]) for h in hops] == [(a, b) for s in ran for a, b in zip(s.path, s.path[1:])]
+        for a, _, b, kind, evidence, source in hops:
+            row = passable(brain, a, b)
+            assert row is not None
+            assert (kind, evidence, source) == ("연결", row.evidence, f"출처={row.source}")
+    assert covered == set(circuit.segments)
 
 
 def test_cli_sensory_processing_completed(cli):
@@ -266,7 +282,7 @@ def test_cli_sensory_processing_completed(cli):
 def test_cut_hop_fails_the_role_and_leaves_earlier_records_alone(data, cli, role, a, b):
     """The focus is the example's own content, so attention matches and walks its route too. A role
     with a trigger keeps its own flags. A record that uses the cut connection itself may change."""
-    argv = list(EXAMPLES[role])
+    argv = next(list(c) for c in commands(role) if f"    {a} → {b}  " in cli(*c)[1])
     if not load().circuits[role].triggers:
         argv += ["--focus", argv[2]]
     before, before_lines = role_lines(cli, argv)
@@ -388,9 +404,13 @@ def test_cli_urgent_alone_changes_nothing(cli):
 
 
 def test_trigger_rows_are_design_or_cite_the_survey():
+    steps = survey_steps(SURVEY.read_text(encoding="utf-8"))
     for circuit in load().circuits.values():
         for trigger in circuit.triggers:
-            assert trigger.source == "design" or (trigger.locator or "").startswith(circuit.locator)
+            assert trigger.source in ("brain_roles", "design"), trigger
+            if trigger.source == "brain_roles":
+                heading, _, number = (trigger.locator or "").rpartition(" ")
+                assert heading == circuit.locator and number.isdigit() and int(number) in steps[heading], trigger
 
 
 def test_a_debated_role_states_the_side_it_follows():
@@ -433,8 +453,8 @@ def test_cli_salience_starts_only_from_the_auditory_area(cli, kind):
 
 
 def test_a_segment_may_start_at_a_region_that_contains_a_walked_area(cli):
-    _, out, _ = cli(*EXAMPLES["salience"])
-    assert "    sec-insular_and_frontal_opercular_cortex → sec-anterior_cingulate_and_medial_prefrontal_cortex  연결 pathway_textbook  출처=openstax_ibn" in out
+    _, out, _ = cli(*EXAMPLES["motor_control"])
+    assert "    sec-superior_parietal_cortex → sec-premotor_cortex  연결 pathway_textbook  출처=openstax_ibn" in out
 
 
 def test_cli_working_memory_needs_a_goal(cli):
@@ -442,12 +462,20 @@ def test_cli_working_memory_needs_a_goal(cli):
     assert out.splitlines()[-1] == "결과  시작 안 함  유지할 목표가 없습니다"
 
 
-def test_cli_working_memory_starts_from_its_goal_whatever_arrived(cli):
-    for kind in ("human_text", "attachment", "tool_result"):
-        _, out, _ = cli("relay", kind, "x", "--goal", "g", "--role", "working_memory")
-        assert out.splitlines()[-1] == "결과  완료  ctx-A1"
-    _, out, _ = cli("relay", "attachment", "x", "--gate", "LGd=closed", "--goal", "g", "--role", "working_memory")
-    assert out.splitlines()[-1] == "결과  완료  ctx-A1"
+@pytest.mark.parametrize(
+    "argv, end",
+    [
+        (("tool_result", "x"), "ctx-3b"),
+        (("human_text", "x"), "ctx-A1"),
+        (("attachment", "x"), "ctx-45"),
+        (("attachment", "x", "--gate", "LGd=closed"), "ctx-45"),
+    ],
+)
+def test_cli_working_memory_directs_attention_only_to_where_the_input_arrived(cli, argv, end):
+    """It starts from its goal whatever arrived; step 3 goes only to a representation that exists."""
+    _, out, _ = cli("relay", *argv, "--goal", "g", "--role", "working_memory")
+    assert out.splitlines()[-1] == f"결과  완료  {end}"
+    assert ("ctx-3b" in out.split("역할  working_memory")[1]) == (end == "ctx-3b")
 
 
 def test_cli_goal_alone_changes_nothing_and_an_empty_goal_exits_2(cli):
@@ -457,7 +485,7 @@ def test_cli_goal_alone_changes_nothing_and_an_empty_goal_exits_2(cli):
 
 def test_cli_declarative_memory_needs_sensory_processing_to_reach_its_entry(cli):
     _, out, _ = cli("relay", "attachment", "x", "--role", "declarative_memory")
-    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-PHA1에 도착한 앞 역할의 결과가 없습니다"
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-PHA1, ctx-V4에 도착한 앞 역할의 결과가 없습니다"
 
 
 def test_cli_self_generated_thought_needs_the_idle_mark(cli):

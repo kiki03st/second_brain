@@ -20,6 +20,15 @@ locator = "서술기억 1"
 note = "Starts from ctx-PHA1 (parahippocampal), which sensory processing step 4 reaches. Entorhinal cortex is ctx-EC."
 
 [[segment]]
+step = 1
+label = "주변후각피질에서 내후각피질로 모임"
+path = ["ctx-V4", "ctx-VVC", "ctx-PeEc", "ctx-EC"]
+entry = true
+source = "brain_roles"
+locator = "서술기억 1"
+note = "Perirhinal cortex is ctx-PeEc. Starts at ctx-V4, which sensory processing step 2 reaches; ctx-VVC is not named in the survey (decision 1). ctx-PHA1 is also one row from ctx-PeEc, but the survey lists the two as separate routes into the entorhinal cortex, not one after the other."
+
+[[segment]]
 step = 2
 label = "해마로 들어감: 치아이랑의 패턴 분리"
 path = ["ctx-EC", "ctx-H"]
@@ -42,12 +51,6 @@ path = ["ctx-H", "ctx-EC", "ctx-PHA1"]
 source = "brain_roles"
 locator = "서술기억 4"
 note = "CA1 and the subiculum have no region; the output leaves from ctx-H. The cortical pattern is reinstated at the area the input came from, ctx-PHA1. The structure's ctx-EC has no layers, so 'deep layers' is not represented."
-
-[[omitted]]
-step = 1
-reason = "Perirhinal entry: ctx-PeEc is connected to ctx-EC, but no earlier role reaches ctx-PeEc, so a segment from it would never run."
-source = "brain_roles"
-locator = "서술기억 1"
 
 [[omitted]]
 step = 5

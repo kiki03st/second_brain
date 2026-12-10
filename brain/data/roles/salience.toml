@@ -34,43 +34,43 @@ note = "Anterior insula mapped to ctx-AAIC (anterior agranular insula complex). 
 [[segment]]
 step = 2
 label = "전대상피질과 함께"
-path = ["sec-insular_and_frontal_opercular_cortex", "sec-anterior_cingulate_and_medial_prefrontal_cortex"]
+path = ["ctx-AAIC", "ctx-pOFC", "ctx-25"]
 source = "brain_roles"
 locator = "현저성 감지와 전환 2"
-note = "The structure joins insula and anterior cingulate only at the level the textbook states it, the two sections. The segment starts at the section that contains ctx-AAIC. Between the areas themselves the shortest tractography path from an anterior insula area to a cingulate area has 3 segments and ends in subgenual areas (ctx-25, ctx-s32), not the dorsal anterior cingulate."
+note = "Anterior cingulate mapped to ctx-25, one of the cingulate areas nearest to ctx-AAIC (2 rows; ctx-s32 is the same distance). Both are subgenual. Area 24 (ctx-a24, ctx-p24) is one row further. ctx-pOFC is not named in the document."
 
 [[segment]]
 step = 3
 label = "중앙 실행 네트워크를 참여시킴"
-path = ["ctx-AAIC", "ctx-47l", "ctx-a47r", "ctx-a9-46v"]
+path = ["ctx-AAIC", "ctx-FOP4", "ctx-44"]
 source = "brain_roles"
 locator = "현저성 감지와 전환 3"
-note = "Central executive network mapped to ctx-a9-46v, a lateral prefrontal member of the CAB-NP frontoparietal network. ctx-47l and ctx-a47r are not named in the document; they are the shortest path in the structure."
+note = "Central executive network mapped to ctx-44, one of the members of the CAB-NP frontoparietal network in a lateral prefrontal section nearest to ctx-AAIC (2 rows; ctx-p47r through ctx-47l is the same distance). ctx-44 is also a member of the language network. Nearer frontoparietal members exist outside lateral prefrontal cortex (ctx-AVI, 1 row). ctx-FOP4 is not named in the document."
 
 [[segment]]
 step = 3
 label = "기본 모드 네트워크를 떼어 냄"
-path = ["ctx-a9-46v", "ctx-9a", "ctx-9m"]
+path = ["ctx-44", "ctx-45", "ctx-47l"]
 source = "brain_roles"
 locator = "현저성 감지와 전환 3"
-note = "Default mode network mapped to ctx-9m, a medial prefrontal member of the CAB-NP default network. Starts at the central executive area because of the stance above. ctx-9a is not named in the document."
+note = "Default mode network mapped to ctx-47l, one of the members of the CAB-NP default network nearest to ctx-44 (2 rows; ctx-8Av through ctx-6r is the same distance). Starts at the central executive area because of the stance above. ctx-45 is not named in the document."
 
 [[segment]]
 step = 4
 label = "중앙 실행 네트워크가 사건을 처리"
-path = ["ctx-a9-46v"]
+path = ["ctx-44"]
 source = "brain_roles"
 locator = "현저성 감지와 전환 4"
 note = "The document says the network handles the event with attention and working memory. Those are other roles; this segment only marks where."
 
 [[omitted]]
 step = 1
-reason = "Visual and somatosensory entry: an anterior insula area is 4 segments from ctx-V1 (ctx-AAIC) and 4 from ctx-3b, over the limit of 3. So an attachment or a tool result does not start this role."
+reason = "Visual and somatosensory entry: an anterior insula area is 4 segments from ctx-V1 (ctx-AAIC) and 4 from ctx-3b, over the limit of 3. ctx-PHA1, where sensory processing ends, is 3 rows from ctx-AAIC, but it is a medial temporal area and the document's step 1 says sensory pathways. So an attachment or a tool result does not start this role."
 source = "brain_roles"
 locator = "현저성 감지와 전환 1"
 
 [[omitted]]
 step = 5
-reason = "Autonomic responses and access to the motor system: the document names no target region, and the structure has no connection from the insula or the anterior cingulate to an autonomic or motor region."
+reason = "Autonomic responses and access to the motor system: the document names no target region for either, so there is nothing to end a path at."
 source = "brain_roles"
 locator = "현저성 감지와 전환 5"

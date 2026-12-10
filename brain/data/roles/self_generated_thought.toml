@@ -34,7 +34,7 @@ label = "내측 측두 하위 체계: 팽대후부 피질"
 path = ["ctx-H", "ctx-EC", "ctx-RSC"]
 source = "brain_roles"
 locator = "내부 생성 사고 1"
-note = "ctx-EC is not named in this role's steps; it is the shortest path in the structure from ctx-H to ctx-RSC (retrosplenial)."
+note = "ctx-EC is not named in this role's steps; it is one of three equally short paths in the structure from ctx-H to ctx-RSC (retrosplenial); ctx-PeEc and ctx-PreS are the others. ctx-EC is used because the declarative memory steps name it as the hippocampus's way out to cortex."
 
 [[segment]]
 step = 2
@@ -43,6 +43,22 @@ path = ["ctx-RSC", "ctx-v23ab"]
 source = "brain_roles"
 locator = "내부 생성 사고 2"
 note = "Posterior cingulate cortex mapped to ctx-v23ab."
+
+[[segment]]
+step = 2
+label = "각회가 정보를 통합"
+path = ["ctx-H", "ctx-TF", "ctx-TE1p", "ctx-PGi"]
+source = "brain_roles"
+locator = "내부 생성 사고 2"
+note = "Angular gyrus mapped to ctx-PGi, the nearest angular area to a step 1 region (3 rows from ctx-H; ctx-PGp is the same distance). ctx-TF and ctx-TE1p are not named in the document (decision 1)."
+
+[[segment]]
+step = 2
+label = "전측 외측 측두피질이 개념 지식을 보탬"
+path = ["ctx-H", "ctx-TGv"]
+source = "brain_roles"
+locator = "내부 생성 사고 2"
+note = "Anterior lateral temporal cortex mapped to ctx-TGv (temporal pole, ventral), an area at the anterior end of the lateral temporal section and the only one a step 1 region connects to directly. ctx-TGd is two rows from ctx-H and ctx-TE1a three."
 
 [[segment]]
 step = 3
@@ -55,19 +71,7 @@ note = "Anterior medial prefrontal cortex mapped to ctx-10r. ctx-33pr and ctx-a2
 [[segment]]
 step = 4
 label = "전두두정 통제 네트워크가 결합"
-path = ["ctx-10r", "ctx-10d", "ctx-p10p"]
+path = ["ctx-10r", "ctx-10d", "ctx-9a", "ctx-a9-46v"]
 source = "brain_roles"
 locator = "내부 생성 사고 4"
-note = "Frontoparietal control network mapped to ctx-p10p, the prefrontal member of the CAB-NP frontoparietal network nearest to ctx-10r. ctx-10d is not named in the document."
-
-[[omitted]]
-step = 2
-reason = "Angular gyrus: the nearest angular area (ctx-PGs) is 4 segments from ctx-v23ab, over the limit of 3."
-source = "brain_roles"
-locator = "내부 생성 사고 2"
-
-[[omitted]]
-step = 2
-reason = "Anterior lateral temporal cortex adding conceptual knowledge: ctx-TE1a is 4 segments from ctx-v23ab, over the limit of 3."
-source = "brain_roles"
-locator = "내부 생성 사고 2"
+note = "The survey's area index places this step in lateral prefrontal cortex. Mapped to ctx-a9-46v, the member of the CAB-NP frontoparietal network in a lateral prefrontal section nearest to ctx-10r (3 rows). Nearer members exist outside lateral prefrontal cortex (ctx-p10p, ctx-OFC, ctx-d32, ctx-33pr at 2 rows). ctx-10d and ctx-9a are not named in the document (decision 1)."

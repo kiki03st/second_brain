@@ -57,7 +57,8 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: b
     """Walk the segments in file order. The role starts at each entry an earlier result points at,
     or at every entry when `held`: the role starts from state it holds itself, not from an input.
     A missing connection stops that segment; a later segment runs only if its first region was
-    walked, so a branch that does not depend on the break goes on."""
+    walked, so a branch that does not depend on the break goes on. An `if_reached` segment runs only
+    when an earlier result points at its last region: it goes to something that is already there."""
     within = containing(brain, reached)
     seeds = {entry for entry in entries(circuit) if held or entry in within}
     if not seeds:
@@ -67,6 +68,8 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: b
     first: tuple[str, str] | None = None
     for segment in circuit.segments:
         if segment.path[0] not in containing(brain, walked):
+            continue
+        if segment.if_reached and segment.path[-1] not in within:
             continue
         walked.add(segment.path[0])
         hops: tuple[Hop, ...] = ()

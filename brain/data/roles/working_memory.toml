@@ -22,7 +22,7 @@ path = ["ctx-8C"]
 entry = true
 source = "brain_roles"
 locator = "작업기억 2"
-note = "Lateral prefrontal cortex mapped to ctx-8C, a dorsolateral prefrontal member of the CAB-NP frontoparietal network and the lateral prefrontal area nearest to ctx-3b in the structure."
+note = "Lateral prefrontal cortex mapped to ctx-8C, a dorsolateral prefrontal member of the CAB-NP frontoparietal network and one of the lateral prefrontal areas nearest to ctx-3b in the structure (2 rows; ctx-8Av, ctx-i6-8 and ctx-IFJp are the same distance)."
 
 [[segment]]
 step = 2
@@ -31,27 +31,41 @@ path = ["ctx-45"]
 entry = true
 source = "brain_roles"
 locator = "작업기억 2"
-note = "Lateral prefrontal cortex mapped also to ctx-45 (ventrolateral, inferior frontal), the lateral prefrontal area nearest to ctx-A1 in the structure."
+note = "Lateral prefrontal cortex mapped also to ctx-45 (ventrolateral, inferior frontal), one of the lateral prefrontal areas nearest to ctx-A1 in the structure (3 rows; ctx-47l is the same distance)."
 
 [[segment]]
 step = 3
 label = "체감각 표상으로 주의를 향하게 함"
 path = ["ctx-8C", "ctx-55b", "ctx-3b"]
+if_reached = true
 source = "brain_roles"
 locator = "작업기억 3"
-note = "Posterior sensory cortex: ctx-3b, where a tool result arrives (the content representation of step 1 is the sensory relay's record). ctx-55b is not named in the document."
+note = "Posterior sensory cortex: ctx-3b, where a tool result arrives (the content representation of step 1 is the sensory relay's record). ctx-55b is not named in the document. Runs only when an input arrived at ctx-3b: attention is directed to a representation that exists."
 
 [[segment]]
 step = 3
 label = "청각 표상으로 주의를 향하게 함"
 path = ["ctx-45", "ctx-MI", "ctx-Ig", "ctx-A1"]
+if_reached = true
 source = "brain_roles"
 locator = "작업기억 3"
-note = "Posterior sensory cortex: ctx-A1, where human text arrives. ctx-MI and ctx-Ig (insula) are not named in the document; they are the shortest path in the structure."
+note = "Posterior sensory cortex: ctx-A1, where human text arrives. ctx-MI and ctx-Ig (insula) are not named in the document; they are the shortest path in the structure. Runs only when an input arrived at ctx-A1."
+
+[[omitted]]
+step = 1
+reason = "Posterior sensory cortex representing the content: that is the sensory relay's record of where the input arrived. This role reads it and adds no segment of its own."
+source = "brain_roles"
+locator = "작업기억 1"
 
 [[omitted]]
 step = 3
 reason = "Visual representation: the nearest lateral prefrontal areas are 5 segments from ctx-V1, over the limit of 3."
+source = "brain_roles"
+locator = "작업기억 3"
+
+[[omitted]]
+step = 3
+reason = "Filtering out distractors: there is one input per run, so nothing competes with it."
 source = "brain_roles"
 locator = "작업기억 3"
 
