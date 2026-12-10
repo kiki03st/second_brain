@@ -2,18 +2,25 @@
 # to this file; deleting it leaves a valid brain.
 
 [[port]]
-id = "human_context"
+id = "human_text"
 direction = "in"
 regions = ["MG"]
 source = "design"
-note = "Heard language enters via the medial geniculate complex."
+note = "Text a person writes. Likened to speech addressed to the listener; enters at the medial geniculate complex."
 
 [[port]]
-id = "data"
+id = "attachment"
 direction = "in"
 regions = ["LGd"]
 source = "design"
-note = "Material that is read enters via the lateral geniculate nucleus."
+note = "A file a person attaches. Likened to material shown to the eyes; enters at the lateral geniculate nucleus."
+
+[[port]]
+id = "tool_result"
+direction = "in"
+regions = ["VPL"]
+source = "design"
+note = "The result of a tool call. Likened to sensation returning from one's own action; enters at the ventral posterior lateral nucleus."
 
 [[port]]
 id = "file_edit"

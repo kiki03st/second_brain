@@ -1,4 +1,4 @@
-# Hand-curated from OpenStax Anatomy and Physiology 2e. Each row is a projection the text states
+# Hand-curated from OpenStax textbooks (see each row's source). Each row is a projection the text states
 # in one direction. locator = CNXML module id and paragraph id in the source repository.
 
 [[connection]]
@@ -300,3 +300,13 @@ species = "human"
 source = "openstax_ap2e"
 locator = "modules/m46574/index.cnxml para fs-id2340954"
 note = "Text: premotor cortex feeds into the primary motor cortex. Mapped to Glasser section Premotor Cortex and area 4."
+
+[[connection]]
+a = "VPL"
+b = "ctx-3b"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00010/index.cnxml para para-00015"
+note = "Text: neurons in VPL are the third-order neurons that project to the primary somatosensory cortex (S1). Mapped to Glasser area 3b, which Glasser names primary sensory cortex."

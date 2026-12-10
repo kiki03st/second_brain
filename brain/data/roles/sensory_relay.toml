@@ -1,0 +1,28 @@
+# Sensory relay: which thalamic nucleus relays which kind of input, and where it delivers.
+# `input` names an in-port of interface.toml. The role code moves a signal only if the port reaches
+# `region` and the structure holds a directed connection from `region` to `target`.
+# `gate` is the default state of the nucleus's gate: "open" passes the input, "closed" blocks it.
+
+[[relay]]
+input = "human_text"
+region = "MG"
+target = "ctx-A1"
+gate = "open"
+source = "design"
+note = "Auditory relay to primary auditory cortex."
+
+[[relay]]
+input = "attachment"
+region = "LGd"
+target = "ctx-V1"
+gate = "open"
+source = "design"
+note = "Visual relay to primary visual cortex."
+
+[[relay]]
+input = "tool_result"
+region = "VPL"
+target = "ctx-3b"
+gate = "open"
+source = "design"
+note = "Somatosensory relay to primary somatosensory cortex."

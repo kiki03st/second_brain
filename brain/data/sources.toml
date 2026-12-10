@@ -45,5 +45,10 @@ citation = "Betts JG et al. Anatomy and Physiology 2e. OpenStax. CC BY 4.0."
 url = "https://github.com/openstax/osbooks-anatomy-physiology/tree/f273762340768a5f50e833c876e40b5a9c565da1"
 
 [[source]]
+id = "openstax_ibn"
+citation = "Introduction to Behavioral Neuroscience. OpenStax. CC BY-NC-SA 4.0."
+url = "https://github.com/openstax/osbooks-neuroscience/tree/6164a769d700843059a11fdd5e505e1c0efe1443"
+
+[[source]]
 id = "design"
 citation = "Not anatomy: this project's own mapping decisions."
