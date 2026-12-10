@@ -15,6 +15,7 @@ class State:
     urgent: bool = False
     goal: str | None = None
     idle: bool = False
+    body: bool = False
 
 
 @dataclass(frozen=True)

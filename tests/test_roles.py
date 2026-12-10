@@ -25,6 +25,7 @@ EXAMPLES = {
         "relay", "attachment", "회의록.pdf", "--role", "sensory_processing", "--role", "declarative_memory",
     ],
     "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
+    "interoception": ["relay", "human_text", "x", "--body", "--role", "interoception"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
@@ -451,3 +452,17 @@ def test_cli_self_generated_thought_needs_the_idle_mark(cli):
     _, out, _ = cli("relay", "human_text", "x", "--role", "self_generated_thought")
     assert out.splitlines()[-1].startswith("결과  시작 안 함  바깥 과제에 매여 있습니다")
     assert cli("relay", "human_text", "x", "--idle")[1] == cli("relay", "human_text", "x")[1]
+
+
+def test_cli_interoception_needs_the_body_mark(cli):
+    _, out, _ = cli("relay", "human_text", "x", "--role", "interoception")
+    assert out.splitlines()[-1] == "결과  시작 안 함  몸의 상태 신호가 없습니다 (--body 표시 없음)"
+    assert cli("relay", "human_text", "x", "--body")[1] == cli("relay", "human_text", "x")[1]
+
+
+def test_interoception_ascent_ends_at_the_section_and_the_posterior_area_is_its_own_entry():
+    brain = load()
+    ascent, posterior = brain.circuits["interoception"].segments[:2]
+    assert brain.regions[posterior.path[0]].parent == ascent.path[-1]
+    assert passable(brain, ascent.path[-2], posterior.path[0]) is None
+    assert posterior.entry

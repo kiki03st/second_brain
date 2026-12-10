@@ -1,0 +1,60 @@
+# Interoception (docs/brain-roles.md, "신체 상태 감지"). Body signals reach the insula and are
+# combined from the posterior to the anterior insula. The model has no body, so the role starts
+# from a mark the human gives (--body), not from an input.
+
+[role]
+id = "interoception"
+label = "신체 상태 감지"
+status = "모형"
+source = "brain_roles"
+locator = "신체 상태 감지"
+
+[[trigger]]
+rule = "body_signal"
+source = "design"
+note = "Starts when the human marks that a body-state signal is present (--body). Nothing in the model produces body signals."
+
+[[segment]]
+step = 1
+label = "고립로핵에서 시상을 거쳐 섬엽으로 올라옴"
+path = ["Sol", "VPM", "sec-insular_and_frontal_opercular_cortex"]
+source = "brain_roles"
+locator = "신체 상태 감지 1"
+note = "The textbook states this ascent only for taste: solitary nucleus to VPM (parvocellular part) to the gustatory cortex in the anterior insula and frontal operculum. The row ends at the Glasser section, not at the posterior insula the survey names, and is not read as an area's connection (decision 3)."
+
+[[segment]]
+step = 1
+label = "후측 섬엽에 개별 감각으로 표상"
+path = ["ctx-Ig"]
+entry = true
+source = "brain_roles"
+locator = "신체 상태 감지 1"
+note = "Posterior insula is ctx-Ig (granular insula). No row in the structure connects a thalamic nucleus to ctx-Ig, so the area is a second starting point of the role, not the end of the ascent above."
+
+[[segment]]
+step = 2
+label = "중간 섬엽에서 다른 신호와 합침"
+path = ["ctx-Ig", "ctx-MI"]
+source = "brain_roles"
+locator = "신체 상태 감지 2"
+note = "Middle insula is ctx-MI. The combining itself is not computed."
+
+[[segment]]
+step = 3
+label = "전측 섬엽이 지금의 상태를 표상"
+path = ["ctx-MI", "ctx-AAIC"]
+source = "brain_roles"
+locator = "신체 상태 감지 3"
+note = "Anterior insula is ctx-AAIC, the same area the salience role uses. ctx-AVI is also one row from ctx-MI."
+
+[[omitted]]
+step = 1
+reason = "Spinal cord: the structure has no region for it. The textbook routes the spinothalamic pathway to VPL and then to somatosensory cortex, not to the insula."
+source = "brain_roles"
+locator = "신체 상태 감지 1"
+
+[[omitted]]
+step = 2
+reason = "Signals from the amygdala and nucleus accumbens: the textbook states communication between the insula and these two only for the insula as a whole, which is not read as the middle insula's connection (decision 3), and no row connects either to ctx-MI."
+source = "brain_roles"
+locator = "신체 상태 감지 2"

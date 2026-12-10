@@ -320,3 +320,23 @@ species = "human"
 source = "openstax_ibn"
 locator = "modules/m00046/index.cnxml para para-00020"
 note = "Text: the insula has bi-directional communication with other cortical regions, among them the anterior cingulate cortex. The text says insula and anterior cingulate cortex; mapped to the Glasser sections that contain them, which are wider (the insular section includes frontal opercular areas, the cingulate section includes medial prefrontal areas). Added for the salience role."
+
+[[connection]]
+a = "Sol"
+b = "VPM"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00040/index.cnxml para para-00039"
+note = "Text: in humans and other primates, fibers from the NTS project directly into the parvocellular division of the ventral posterior medial nucleus of the thalamus (VPMpc). The parvocellular part has no region of its own; mapped to VPM. The text is about taste. Added for the interoception role."
+
+[[connection]]
+a = "VPM"
+b = "sec-insular_and_frontal_opercular_cortex"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00040/index.cnxml para para-00039"
+note = "Text: ... into the VPMpc, and then into the GC. para-00040 places the gustatory cortex along the anterior insular lobe and frontal operculum; mapped to the Glasser section that holds both. The text is about taste. Added for the interoception role."

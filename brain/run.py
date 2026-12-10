@@ -7,6 +7,7 @@ from brain.pathway import Arrival
 from brain.record import Outcome, State, reached
 from brain.roles.attention import attend
 from brain.roles.declarative_memory import declarative_memory
+from brain.roles.interoception import interoception
 from brain.roles.language import language
 from brain.roles.reorienting import reorienting
 from brain.roles.salience import salience
@@ -23,6 +24,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "declarative_memory": declarative_memory,
     "working_memory": working_memory,
     "self_generated_thought": self_generated_thought,
+    "interoception": interoception,
 }
 """Circuit roles in the order they run, after the relay and attention."""
 
