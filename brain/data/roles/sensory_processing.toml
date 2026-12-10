@@ -1,0 +1,88 @@
+# Sensory processing (docs/brain-roles.md, "감각 처리"). Visual only: the document gives steps for
+# vision alone. Each segment is one stretch of the document's step; `path` lists regions in the
+# direction the signal travels and every consecutive pair must be a connection of the structure.
+# The mapping from the document's area names to Glasser areas is this project's own (see notes).
+
+[role]
+id = "sensory_processing"
+label = "감각 처리"
+status = "확립"
+source = "brain_roles"
+locator = "감각 처리"
+
+[[segment]]
+step = 1
+label = "1차 시각피질에 도착"
+path = ["ctx-V1"]
+source = "brain_roles"
+locator = "감각 처리 1"
+note = "The retina to lateral geniculate to V1 leg is the sensory relay's record. This role starts from an input that arrived at ctx-V1."
+
+[[segment]]
+step = 2
+label = "중간 단계 V4"
+path = ["ctx-V1", "ctx-V4"]
+source = "brain_roles"
+locator = "감각 처리 2"
+
+[[segment]]
+step = 2
+label = "중간 단계 V3A"
+path = ["ctx-V1", "ctx-V3A"]
+source = "brain_roles"
+locator = "감각 처리 2"
+
+[[segment]]
+step = 2
+label = "중간 단계 V7"
+path = ["ctx-V3A", "ctx-V7"]
+source = "brain_roles"
+locator = "감각 처리 2"
+note = "The document lists V7 among the intermediate areas without saying what feeds it. ctx-V3A is the document-named area the structure connects to ctx-V7."
+
+[[segment]]
+step = 3
+label = "복측 상위 단계 외측 후두 복합체"
+path = ["ctx-V4", "ctx-LO1"]
+source = "brain_roles"
+locator = "감각 처리 3"
+note = "The document says lateral occipital complex. Mapped to Glasser area LO1, the lateral occipital area the structure connects to ctx-V4 (LO2 is connected too)."
+
+[[segment]]
+step = 3
+label = "배측 상위 단계 두정내구 IPS1"
+path = ["ctx-V7", "ctx-IPS1"]
+source = "brain_roles"
+locator = "감각 처리 3"
+
+[[segment]]
+step = 4
+label = "내측 측두엽으로 가는 갈래"
+path = ["ctx-IPS1", "ctx-DVT", "ctx-POS1", "ctx-PHA1"]
+source = "brain_roles"
+locator = "감각 처리 4"
+note = "Posterior parietal to medial temporal branch (navigation). ctx-DVT and ctx-POS1 are not named in the document; they are the shortest path in the structure from ctx-IPS1 to a medial temporal area (ctx-PHA1, parahippocampal)."
+
+[[omitted]]
+step = 2
+reason = "MT: the shortest path in the structure from ctx-V1 to ctx-MT has 4 segments (through ctx-DVT, ctx-IPS1, ctx-PGp), over the limit of 3."
+source = "brain_roles"
+locator = "감각 처리 2"
+
+[[omitted]]
+step = 3
+reason = "IPS2: the Glasser parcellation has no IPS2 area."
+source = "brain_roles"
+locator = "감각 처리 3"
+
+[[omitted]]
+step = 4
+reason = "Branch to prefrontal cortex: the shortest path from ctx-IPS1 to a lateral prefrontal area (ctx-46) has 7 segments."
+source = "brain_roles"
+locator = "감각 처리 4"
+
+[[omitted]]
+step = 4
+reason = "Branch to premotor cortex: the shortest path from ctx-IPS1 to a premotor area (ctx-6a) has 6 segments."
+source = "brain_roles"
+locator = "감각 처리 4"
