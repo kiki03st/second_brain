@@ -16,6 +16,12 @@ MATCH_RULES: dict[str, Callable[[str, str], bool]] = {
 }
 """Match rule name -> (focus, content) -> whether the content matches the focus setting."""
 
+CIRCUIT_SOURCES: dict[str, bool] = {
+    "brain_roles": True,
+    "design": False,
+}
+"""Source a circuit role row may cite -> whether the row needs a locator into docs/brain-roles.md."""
+
 
 @dataclass(frozen=True)
 class SourceFile:
@@ -107,6 +113,37 @@ class MatchRule:
 
 
 @dataclass(frozen=True)
+class Segment:
+    step: int
+    label: str
+    path: tuple[str, ...]
+    source: str
+    locator: str | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
+class Omitted:
+    step: int
+    reason: str
+    source: str
+    locator: str | None = None
+
+
+@dataclass(frozen=True)
+class Circuit:
+    id: str
+    label: str
+    status: str
+    source: str
+    locator: str
+    stance: str | None = None
+    note: str | None = None
+    segments: tuple[Segment, ...] = ()
+    omitted: tuple[Omitted, ...] = ()
+
+
+@dataclass(frozen=True)
 class Brain:
     sources: dict[str, Source]
     regions: dict[str, Region]
@@ -117,3 +154,4 @@ class Brain:
     relays: tuple[Relay, ...]
     attention_routes: tuple[AttentionRoute, ...]
     attention_match: MatchRule | None
+    circuits: dict[str, Circuit]

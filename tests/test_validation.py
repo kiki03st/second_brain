@@ -233,3 +233,63 @@ def test_loads_without_attention_roles(data):
     brain = load(data)
     assert brain.attention_routes == ()
     assert brain.attention_match is None
+
+
+PROBE = "roles/probe.toml"
+PROBE_ROLE = '[role]\nid = "probe"\nlabel = "probe"\nstatus = "모형"\nsource = "brain_roles"\nlocator = "감각 처리"\n'
+PROBE_SEGMENTS = (
+    '\n[[segment]]\nstep = 1\nlabel = "first"\npath = ["ctx-V1", "ctx-V4"]\nsource = "brain_roles"\nlocator = "감각 처리 2"\n'
+    '\n[[segment]]\nstep = 2\nlabel = "second"\npath = ["ctx-V4", "ctx-LO1"]\nsource = "design"\n'
+)
+PROBE_OMITTED = '\n[[omitted]]\nstep = 2\nreason = "test"\nsource = "design"\n'
+PROBE_TEXT = PROBE_ROLE + PROBE_SEGMENTS + PROBE_OMITTED
+
+
+def test_circuit_role_file_loads_in_file_name_order(data):
+    write(data, PROBE, PROBE_TEXT)
+    brain = load(data)
+    assert list(brain.circuits) == ["probe", "sensory_processing"]
+    probe = brain.circuits["probe"]
+    assert [s.path for s in probe.segments] == [("ctx-V1", "ctx-V4"), ("ctx-V4", "ctx-LO1")]
+    assert [o.reason for o in probe.omitted] == ["test"]
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        ('status = "모형"\n', 'status = "모형"\ncolour = "red"\n', "unknown key 'colour'"),
+        ('status = "모형"\n', 'status = "모형"\nsegments = []\n', "unknown key 'segments'"),
+        (PROBE_OMITTED, PROBE_OMITTED + "\n[[step]]\nx = 1\n", "unexpected table 'step'"),
+        (PROBE_ROLE, "", "expected one [role] table"),
+        ('id = "probe"', 'id = "other"', "must equal the file name 'probe'"),
+        (PROBE_SEGMENTS, "", "at least one [[segment]]"),
+        ('path = ["ctx-V4", "ctx-LO1"]', "path = []", "at least 1 region"),
+        ('"ctx-LO1"', '"Ghost"', "'Ghost' is not a region"),
+        ('"ctx-V4", "ctx-LO1"]', '"ctx-V4", "ctx-LO1", "ctx-V4"]', "repeats ctx-V4"),
+        ('source = "design"\n\n[[omitted]]', 'source = "openstax_ap2e"\n\n[[omitted]]', "is not one of brain_roles, design"),
+        ('locator = "감각 처리 2"\n', "", "'brain_roles' needs a locator"),
+        ('locator = "감각 처리 2"\n', 'locator = " "\n', "'brain_roles' needs a locator"),
+        ('path = ["ctx-V4", "ctx-LO1"]', 'path = ["ctx-V2", "ctx-LO1"]', "starts at 'ctx-V2'"),
+        ('status = "모형"', 'status = ""', "empty status"),
+        ("step = 2\nreason", "step = 0\nreason", "step must be 1 or more"),
+    ],
+)
+def test_bad_circuit_role_fails(data, old, new, expected):
+    assert old in PROBE_TEXT
+    write(data, PROBE, PROBE_TEXT.replace(old, new, 1))
+    [error] = errors_of(data)
+    assert expected in error
+    assert PROBE in error
+
+
+def test_circuit_rows_need_the_brain_roles_source_registered(data):
+    path = data / "sources.toml"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text[: text.index('[[source]]\nid = "brain_roles"')], encoding="utf-8")
+    errors = errors_of(data)
+    assert errors and all("unknown source 'brain_roles'" in e for e in errors)
+
+
+def test_loads_without_circuit_roles(data):
+    (data / "roles" / "sensory_processing.toml").unlink()
+    assert load(data).circuits == {}

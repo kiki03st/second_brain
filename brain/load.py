@@ -5,6 +5,7 @@ from types import UnionType
 from typing import get_args, get_origin
 
 from brain.model import (
+    CIRCUIT_SOURCES,
     EVIDENCE_KINDS,
     GATES,
     HEMISPHERES,
@@ -12,13 +13,16 @@ from brain.model import (
     PORT_DIRECTIONS,
     AttentionRoute,
     Brain,
+    Circuit,
     Connection,
     MatchRule,
     Membership,
     Network,
+    Omitted,
     Port,
     Region,
     Relay,
+    Segment,
     Source,
 )
 
@@ -33,6 +37,9 @@ LAYOUT = {
     "roles/sensory_relay.toml": {"relay": Relay},
     "roles/attention.toml": {"route": AttentionRoute, "match": MatchRule},
 }
+"""Every other roles/*.toml is a circuit role: one [role] table plus CIRCUIT_TABLES."""
+
+CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted}
 
 _BAD = object()
 
@@ -50,18 +57,44 @@ def load(data_dir: Path | str = DATA_DIR) -> Brain:
     for pattern, tables in LAYOUT.items():
         for path in sorted(data_dir.glob(pattern)):
             _read_file(path, path.relative_to(data_dir).as_posix(), tables, rows, errors)
-    brain = _check(rows, errors)
+    circuits: dict[str, Circuit] = {}
+    for path in sorted(data_dir.glob("roles/*.toml")):
+        rel = path.relative_to(data_dir).as_posix()
+        if rel not in LAYOUT and (circuit := _read_circuit(path, rel, errors)) is not None:
+            circuits[path.stem] = circuit
+    brain = _check(rows, circuits, errors)
     if errors:
         raise ValidationError(errors)
     return brain
 
 
-def _read_file(path, rel, tables, rows, errors):
+def _read_circuit(path, rel, errors) -> Circuit | None:
+    """The file's Circuit, or None after reporting why. One bad row drops the whole circuit,
+    because each segment is checked against the segments before it."""
+    before = len(errors)
+    rows: dict[str, list[tuple[str, object]]] = {}
+    head = _read_file(path, rel, CIRCUIT_TABLES, rows, errors, header="role")
+    if head is _BAD:
+        return None
+    if not isinstance(head, dict):
+        errors.append(f"{rel}: expected one [role] table")
+        return None
+    given = {
+        "segments": tuple(r for _, r in rows.get("segment", [])),
+        "omitted": tuple(r for _, r in rows.get("omitted", [])),
+    }
+    circuit = _parse(Circuit, head, f"{rel} [role]", errors, given)
+    return None if len(errors) > before else circuit
+
+
+def _read_file(path, rel, tables, rows, errors, header=None):
+    """Collect the file's rows into `rows`. Returns the plain table named `header`, if one is asked for."""
     try:
         doc = tomllib.loads(path.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as e:
         errors.append(f"{rel}: TOML parse error: {e}")
-        return
+        return _BAD
+    head = doc.pop(header, None) if header else None
     for table, entries in doc.items():
         if table not in tables:
             errors.append(f"{rel}: unexpected table {table!r} (allowed here: {', '.join(tables)})")
@@ -74,18 +107,21 @@ def _read_file(path, rel, tables, rows, errors):
             row = _parse(tables[table], raw, where, errors)
             if row is not _BAD:
                 rows.setdefault(table, []).append((where, row))
+    return head
 
 
-def _parse(cls, raw, where, errors):
+def _parse(cls, raw, where, errors, given=None):
+    """Build `cls` from the table `raw`. Fields in `given` come from the caller, not from `raw`."""
     if not isinstance(raw, dict):
         errors.append(f"{where}: expected a table")
         return _BAD
-    known = {f.name: f for f in fields(cls)}
+    given = given or {}
+    known = {f.name: f for f in fields(cls) if f.name not in given}
     ok = True
     for key in raw.keys() - known.keys():
         errors.append(f"{where}: unknown key {key!r}")
         ok = False
-    values = {}
+    values = dict(given)
     for name, f in known.items():
         if name not in raw:
             if f.default is MISSING:
@@ -128,7 +164,7 @@ def _index(rows, table, errors):
     return out
 
 
-def _check(rows, errors) -> Brain:
+def _check(rows, circuits, errors) -> Brain:
     sources = _index(rows, "source", errors)
     regions = _index(rows, "region", errors)
     networks = _index(rows, "network", errors)
@@ -225,6 +261,40 @@ def _check(rows, errors) -> Brain:
     if routes and not matches:
         errors.append(f"{routes[0][0]}: attention routes need a [[match]] row")
 
+    for stem, c in circuits.items():
+        rel = f"roles/{stem}.toml"
+        if c.id != stem:
+            errors.append(f"{rel} [role]: id {c.id!r} must equal the file name {stem!r}")
+        if not c.status.strip():
+            errors.append(f"{rel} [role]: empty status")
+        if not c.segments:
+            errors.append(f"{rel}: a circuit role needs at least one [[segment]]")
+        segments = [(f"{rel} [[segment]] #{i}", s) for i, s in enumerate(c.segments, 1)]
+        omitted = [(f"{rel} [[omitted]] #{i}", o) for i, o in enumerate(c.omitted, 1)]
+        for where, row in [(f"{rel} [role]", c), *segments, *omitted]:
+            if row.source not in CIRCUIT_SOURCES:
+                errors.append(f"{where}: source {row.source!r} is not one of {', '.join(CIRCUIT_SOURCES)}")
+            elif row.source not in sources:
+                errors.append(f"{where}: unknown source {row.source!r}")
+            elif CIRCUIT_SOURCES[row.source] and not (row.locator or "").strip():
+                errors.append(f"{where}: source {row.source!r} needs a locator")
+        for where, row in segments + omitted:
+            if row.step < 1:
+                errors.append(f"{where}: step must be 1 or more, got {row.step}")
+        earlier: set[str] = set()
+        for where, s in segments:
+            if not s.path:
+                errors.append(f"{where}: path needs at least 1 region")
+            for region in s.path:
+                if region not in regions:
+                    errors.append(f"{where}: path region {region!r} is not a region")
+            repeated = sorted({region for region in s.path if s.path.count(region) > 1})
+            if repeated:
+                errors.append(f"{where}: path repeats {', '.join(repeated)}")
+            if earlier and s.path and s.path[0] not in earlier:
+                errors.append(f"{where}: path starts at {s.path[0]!r}, which no earlier segment reaches")
+            earlier.update(s.path)
+
     return Brain(
         sources,
         regions,
@@ -235,4 +305,5 @@ def _check(rows, errors) -> Brain:
         tuple(relays),
         tuple(r for _, r in routes),
         matches[0][1] if matches else None,
+        circuits,
     )

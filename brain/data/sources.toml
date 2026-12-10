@@ -52,3 +52,7 @@ url = "https://github.com/openstax/osbooks-neuroscience/tree/6164a769d700843059a
 [[source]]
 id = "design"
 citation = "Not anatomy: this project's own mapping decisions."
+
+[[source]]
+id = "brain_roles"
+citation = "docs/brain-roles.md, this repository's survey of roles."
