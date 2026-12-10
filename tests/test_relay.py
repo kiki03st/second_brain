@@ -3,9 +3,13 @@ from pathlib import Path
 import pytest
 
 from brain import load
+from brain.model import MATCH_RULES
 from brain.roles.sensory_relay import Blocked, Delivered, Failed, Signal, default_gates, relay
 
-ROLE_CODE = [Path(__file__).resolve().parent.parent / "brain" / p for p in ("roles/sensory_relay.py", "pathway.py")]
+ROLE_CODE = [
+    Path(__file__).resolve().parent.parent / "brain" / p
+    for p in ("roles/sensory_relay.py", "roles/attention.py", "pathway.py", "run.py")
+]
 
 
 def edit(path, old, new):
@@ -123,9 +127,9 @@ def test_role_data_alone_rewires_the_relay(data):
     assert isinstance(send(brain, "human_text", gates=default_gates(brain) | {"IC": "closed"}), Blocked)
 
 
-def test_role_code_names_no_region_port_or_input_kind():
+def test_role_code_names_no_region_port_input_kind_or_rule():
     brain = load()
-    names = set(brain.regions) | set(brain.ports) | {r.input for r in brain.relays}
+    names = set(brain.regions) | set(brain.ports) | {r.input for r in brain.relays} | set(MATCH_RULES)
     for path in ROLE_CODE:
         code = path.read_text(encoding="utf-8")
         found = sorted(n for n in names if f'"{n}"' in code or f"'{n}'" in code)

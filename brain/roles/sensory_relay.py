@@ -1,20 +1,13 @@
 from dataclasses import dataclass
 
-from brain.model import Brain, Connection, Port
-from brain.pathway import directed
+from brain.model import Brain
+from brain.pathway import Hop, directed
 
 
 @dataclass(frozen=True)
 class Signal:
     kind: str
     content: str
-
-
-@dataclass(frozen=True)
-class Hop:
-    source: str | None
-    target: str
-    row: Port | Connection
 
 
 @dataclass(frozen=True)
