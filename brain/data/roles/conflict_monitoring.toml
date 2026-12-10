@@ -1,0 +1,44 @@
+# Error and conflict monitoring (docs/brain-roles.md, "오류와 갈등 감시"). The anterior cingulate
+# detects that incompatible responses are active together and raises prefrontal activity. The
+# model has no response candidates, so the role starts from a mark the human gives (--conflict).
+
+[role]
+id = "conflict_monitoring"
+label = "오류와 갈등 감시"
+status = "논쟁"
+source = "brain_roles"
+locator = "오류와 갈등 감시"
+stance = "The anterior cingulate detects conflict and calls for control (Botvinick 2001). The other side, that control is normal after dorsal anterior cingulate damage (Fellows & Farah 2005), is not followed. Decided by the human, docs/decisions.md."
+
+[[trigger]]
+rule = "conflict"
+source = "design"
+note = "Starts when the human marks that responses conflict (--conflict). Nothing in the model represents response candidates."
+
+[[segment]]
+step = 2
+label = "전대상피질의 활동이 커짐"
+path = ["ctx-a32pr"]
+source = "brain_roles"
+locator = "오류와 갈등 감시 2"
+note = "Anterior cingulate is ctx-a32pr, the dorsal anterior cingulate area nearest the lateral prefrontal areas (ctx-d32 and ctx-p32pr are the same two rows away). The amount of conflict is not computed."
+
+[[segment]]
+step = 3
+label = "신호가 외측 전전두피질의 활동을 높임"
+path = ["ctx-a32pr", "ctx-8BM", "ctx-8BL"]
+source = "brain_roles"
+locator = "오류와 갈등 감시 3"
+note = "The survey says prefrontal cortex and its area index says lateral prefrontal. ctx-8BL is in the dorsolateral prefrontal section; ctx-9a is the same distance through ctx-9m. ctx-8BM is not named in the survey (decision 1). ctx-46 is three rows away."
+
+[[omitted]]
+step = 1
+reason = "Stimulus pathways activating response candidates in parallel: the survey names no area, and the model has no response candidates."
+source = "brain_roles"
+locator = "오류와 갈등 감시 1"
+
+[[omitted]]
+step = 4
+reason = "Adjusting behaviour on the next trial: needs state kept between runs, which does not exist yet."
+source = "brain_roles"
+locator = "오류와 갈등 감시 4"

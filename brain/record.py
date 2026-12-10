@@ -16,6 +16,7 @@ class State:
     goal: str | None = None
     idle: bool = False
     body: bool = False
+    conflict: bool = False
 
 
 @dataclass(frozen=True)

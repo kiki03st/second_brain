@@ -25,6 +25,7 @@ EXAMPLES = {
         "relay", "attachment", "회의록.pdf", "--role", "sensory_processing", "--role", "declarative_memory",
     ],
     "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
+    "conflict_monitoring": ["relay", "human_text", "x", "--conflict", "--role", "conflict_monitoring"],
     "evidence_accumulation": [
         "relay", "attachment", "점 움직임.gif", "--role", "sensory_processing", "--role", "evidence_accumulation",
     ],
@@ -480,3 +481,9 @@ def test_cli_valuation_needs_sensory_processing_to_reach_its_entry(cli):
 def test_cli_evidence_accumulation_needs_sensory_processing_to_reach_its_entry(cli):
     _, out, _ = cli("relay", "attachment", "x", "--role", "evidence_accumulation")
     assert out.splitlines()[-1] == "결과  시작 안 함  ctx-MT에 도착한 앞 역할의 결과가 없습니다"
+
+
+def test_cli_conflict_monitoring_needs_the_conflict_mark(cli):
+    _, out, _ = cli("relay", "human_text", "x", "--role", "conflict_monitoring")
+    assert out.splitlines()[-1] == "결과  시작 안 함  맞서는 반응이 없습니다 (--conflict 표시 없음)"
+    assert cli("relay", "human_text", "x", "--conflict")[1] == cli("relay", "human_text", "x")[1]
