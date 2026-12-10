@@ -23,6 +23,8 @@ from brain.model import (
     Region,
     Relay,
     Segment,
+    TRIGGER_RULES,
+    Trigger,
     Source,
 )
 
@@ -39,7 +41,7 @@ LAYOUT = {
 }
 """Every other roles/*.toml is a circuit role: one [role] table plus CIRCUIT_TABLES."""
 
-CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted}
+CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted, "trigger": Trigger}
 
 _BAD = object()
 
@@ -82,6 +84,7 @@ def _read_circuit(path, rel, errors) -> Circuit | None:
     given = {
         "segments": tuple(r for _, r in rows.get("segment", [])),
         "omitted": tuple(r for _, r in rows.get("omitted", [])),
+        "triggers": tuple(r for _, r in rows.get("trigger", [])),
     }
     circuit = _parse(Circuit, head, f"{rel} [role]", errors, given)
     return None if len(errors) > before else circuit
@@ -271,7 +274,13 @@ def _check(rows, circuits, errors) -> Brain:
             errors.append(f"{rel}: a circuit role needs at least one [[segment]]")
         segments = [(f"{rel} [[segment]] #{i}", s) for i, s in enumerate(c.segments, 1)]
         omitted = [(f"{rel} [[omitted]] #{i}", o) for i, o in enumerate(c.omitted, 1)]
-        for where, row in [(f"{rel} [role]", c), *segments, *omitted]:
+        triggers = [(f"{rel} [[trigger]] #{i}", t) for i, t in enumerate(c.triggers, 1)]
+        if len(triggers) > 1:
+            errors.append(f"{rel}: a circuit role has at most one [[trigger]]")
+        for where, t in triggers:
+            if t.rule not in TRIGGER_RULES:
+                errors.append(f"{where}: rule {t.rule!r} is not one of {', '.join(TRIGGER_RULES)}")
+        for where, row in [(f"{rel} [role]", c), *segments, *omitted, *triggers]:
             if row.source not in CIRCUIT_SOURCES:
                 errors.append(f"{where}: source {row.source!r} is not one of {', '.join(CIRCUIT_SOURCES)}")
             elif row.source not in sources:

@@ -152,7 +152,7 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"  역할: {', '.join(ROLES)}", file=sys.stderr)
             return 2
 
-    outcome = process(brain, State(gates, args.focus, frozenset(args.role)), Signal(args.kind, args.content))
+    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent), Signal(args.kind, args.content))
     result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
@@ -190,6 +190,10 @@ def relay_cmd(brain: Brain, args) -> int:
 def print_role(brain: Brain, role: str, result: RoleResult) -> None:
     circuit = brain.circuits.get(role)
     print(f"역할  {role}" + (f"  {circuit.label}  근거={circuit.status}" if circuit else ""))
+    if circuit and circuit.stance:
+        print(f"  입장  {circuit.stance}")
+    for trigger in circuit.triggers if circuit else ():
+        print(f"  조건  {trigger.rule}  출처={trigger.source}")
     if isinstance(result, NotStarted):
         print(f"결과  시작 안 함  {result.reason}")
         return
@@ -231,6 +235,9 @@ def main(argv: list[str] | None = None) -> int:
     relay_parser.add_argument("--focus", metavar="WORD", help="focus setting: mark a matching input enhanced")
     relay_parser.add_argument(
         "--role", action="append", default=[], metavar="ID", help=f"also run a circuit role ({', '.join(ROLES)})"
+    )
+    relay_parser.add_argument(
+        "--urgent", action="store_true", help="mark the input important (state for the reorienting role)"
     )
     args = parser.parse_args(argv)
 

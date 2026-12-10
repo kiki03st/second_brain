@@ -1,33 +1,22 @@
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import replace
 
-from brain.circuit import Ran, RoleResult
+from brain.circuit import RoleResult
 from brain.model import Brain
 from brain.pathway import Arrival
+from brain.record import Outcome, State, reached
+from brain.roles.attention import attend
 from brain.roles.language import language
-from brain.roles.attention import EnhancementFailed, Enhanced, NotEnhanced, attend
+from brain.roles.reorienting import reorienting
 from brain.roles.sensory_processing import sensory_processing
-from brain.roles.sensory_relay import Blocked, Delivered, Failed, Signal, relay
+from brain.roles.sensory_relay import Delivered, Signal, relay
 
-ROLES: dict[str, Callable[[Brain, frozenset[str]], RoleResult]] = {
+ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "sensory_processing": sensory_processing,
     "language": language,
+    "reorienting": reorienting,
 }
 """Circuit roles in the order they run, after the relay and attention."""
-
-
-@dataclass(frozen=True)
-class State:
-    gates: dict[str, str]
-    focus: str | None
-    roles: frozenset[str] = frozenset()
-
-
-@dataclass(frozen=True)
-class Outcome:
-    relay: Delivered | Blocked | Failed
-    attention: Enhanced | NotEnhanced | EnhancementFailed | None
-    roles: tuple[tuple[str, RoleResult], ...] = ()
 
 
 def process(brain: Brain, state: State, signal: Signal) -> Outcome:
@@ -39,15 +28,8 @@ def process(brain: Brain, state: State, signal: Signal) -> Outcome:
     outcome = Outcome(relayed, attention)
     for role, run in ROLES.items():
         if role in state.roles:
-            outcome = replace(outcome, roles=outcome.roles + ((role, run(brain, reached(outcome))),))
+            outcome = replace(outcome, roles=outcome.roles + ((role, run(brain, state, outcome)),))
     return outcome
 
 
-def reached(outcome: Outcome) -> frozenset[str]:
-    """Regions the results so far point at: where the input arrived, where attention enhanced it,
-    and every region on the trail of a circuit role that ran."""
-    regions = {r.region for r in (outcome.relay, outcome.attention) if isinstance(r, Delivered | Enhanced)}
-    for _, result in outcome.roles:
-        if isinstance(result, Ran):
-            regions.update(region for step in result.trail for region in step.segment.path)
-    return frozenset(regions)
+__all__ = ["ROLES", "Outcome", "State", "process", "reached"]

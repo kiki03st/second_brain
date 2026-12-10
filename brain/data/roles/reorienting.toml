@@ -1,0 +1,44 @@
+# Attention, second half (docs/brain-roles.md, "주의" steps 3 and 4): the ventral system detects an
+# important stimulus outside the focus, interrupts, and the dorsal system shifts attention to it.
+# Steps 1 and 2 are roles/attention.toml. Visual only, like the attention route.
+
+[role]
+id = "reorienting"
+label = "주의"
+status = "확립, 일부 논쟁"
+source = "brain_roles"
+locator = "주의"
+stance = "The temporoparietal junction interrupts ongoing processing and attention shifts (Corbetta & Shulman 2002), not the context-updating reading. Chosen by the human (docs/decisions.md)."
+
+[[trigger]]
+rule = "urgent_and_not_enhanced"
+source = "design"
+note = "The role starts only for an input the human marked important (--urgent) that attention did not enhance. 'Important' is given by the human; nothing in the structure computes it yet."
+
+[[segment]]
+step = 3
+label = "측두두정 접합부가 감지"
+path = ["ctx-MT", "ctx-TPOJ2"]
+source = "brain_roles"
+locator = "주의 3"
+note = "The document does not say which visual area feeds the temporoparietal junction. ctx-MT is the document-named visual area (sensory processing step 2) the structure connects directly to a temporo-parieto-occipital junction area, ctx-TPOJ2. So this role needs sensory processing to have reached ctx-MT."
+
+[[segment]]
+step = 4
+label = "처리를 끊고 배측 체계로 주의를 옮김"
+path = ["ctx-TPOJ2", "ctx-PFm", "ctx-IP1", "ctx-IPS1"]
+source = "brain_roles"
+locator = "주의 4"
+note = "Ends at ctx-IPS1, the intraparietal area that holds the focus setting in roles/attention.toml. ctx-PFm and ctx-IP1 are not named in the document; they are one of the shortest paths in the structure (3 segments; ctx-FST, ctx-PGp is equally short)."
+
+[[omitted]]
+step = 3
+reason = "Ventral frontal cortex: the document names no area. The nearest inferior frontal areas (ctx-44, ctx-45, ctx-IFJa and others) are 6 segments from ctx-TPOJ2, over the limit of 3."
+source = "brain_roles"
+locator = "주의 3"
+
+[[omitted]]
+step = 4
+reason = "Frontal eye field as the other dorsal target: ctx-FEF is 5 segments from ctx-TPOJ2, over the limit of 3."
+source = "brain_roles"
+locator = "주의 4"

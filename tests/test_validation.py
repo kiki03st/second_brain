@@ -294,3 +294,15 @@ def test_loads_without_circuit_roles(data):
     for name in load(data).circuits:
         (data / "roles" / f"{name}.toml").unlink()
     assert load(data).circuits == {}
+
+
+def test_circuit_trigger_rule_must_be_known(data):
+    path = data / "roles" / "reorienting.toml"
+    path.write_text(path.read_text(encoding="utf-8").replace("urgent_and_not_enhanced", "whenever"), encoding="utf-8")
+    assert any("rule 'whenever' is not one of" in e for e in errors_of(data))
+
+
+def test_circuit_has_at_most_one_trigger(data):
+    with open(data / "roles" / "reorienting.toml", "a", encoding="utf-8") as f:
+        f.write('\n[[trigger]]\nrule = "urgent_and_not_enhanced"\nsource = "design"\n')
+    assert any("at most one [[trigger]]" in e for e in errors_of(data))

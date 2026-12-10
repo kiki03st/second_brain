@@ -130,6 +130,19 @@ class Omitted:
     locator: str | None = None
 
 
+TRIGGER_RULES = ("urgent_and_not_enhanced",)
+"""Conditions, beyond a reached entry region, under which a circuit role starts. The role's module
+implements its rule; the data row records that the rule is this project's own choice."""
+
+
+@dataclass(frozen=True)
+class Trigger:
+    rule: str
+    source: str
+    locator: str | None = None
+    note: str | None = None
+
+
 @dataclass(frozen=True)
 class Circuit:
     id: str
@@ -141,6 +154,7 @@ class Circuit:
     note: str | None = None
     segments: tuple[Segment, ...] = ()
     omitted: tuple[Omitted, ...] = ()
+    triggers: tuple[Trigger, ...] = ()
 
 
 @dataclass(frozen=True)

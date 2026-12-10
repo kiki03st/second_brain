@@ -12,7 +12,7 @@ Python 3.13 standard library only; tests use pytest.
 python -m brain tree [--depth N] [--root ID]   # the hierarchy, root first, children in file order
 python -m brain show <region>                  # one region: 상위 chain, 하위 count, 연결, 네트워크, 포트
 python -m brain validate                       # counts and OK, or every error and exit 1
-python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD] [--role ID ...]
+python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD] [--role ID ...] [--urgent]
                                                # pass an outside input through its thalamic relay
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
@@ -141,8 +141,12 @@ parts:
 
    The first segment's first region is the entry. Every later segment starts at a region an
    earlier segment reaches. The loader does not check connections, so a lesioned brain validates.
-2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, reached)` that returns
-   `run_role(brain, "<role id>", reached)`. It names no region.
+2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, state, outcome)` that
+   returns `run_role(brain, "<role id>", reached(outcome))`. It names no region. A role that starts
+   only under a condition checks it first and returns `NotStarted` with the reason; the condition
+   is recorded in the role's data as a `[[trigger]]` row (`rule`, `source`), and its rule name is
+   listed in `TRIGGER_RULES` in `brain/model.py`. `reorienting` is the example: it needs
+   `--urgent` and an input attention did not enhance.
 3. One registry line in `ROLES` in `brain/run.py`. Its position sets when the role runs.
 4. One `EXAMPLES` entry in `tests/test_roles.py`: arguments that run the role to completion. The
    tests then check the role's rows against the document, run the example, and cut each hop of the
@@ -151,7 +155,7 @@ parts:
 ## How roles exchange
 
 1. A role's result points at a region (`Delivered.region`, `Enhanced.region`, `Ran.region`). A
-   circuit role starts only when its entry region is one of `reached()` in `brain/run.py`: the
+   circuit role starts only when its entry region is one of `reached()` in `brain/record.py`: the
    regions the relay and attention results point at, and every region on the trail of a circuit
    role that ran before it.
 2. A role only reads other roles' results and adds its own; it never edits them. Attention gets an
@@ -159,7 +163,8 @@ parts:
    that every relay result equals `relay()` run alone.
 3. Which roles run, and in what order, is decided in one place: `process()` and `ROLES` in
    `brain/run.py`. Roles do not import each other; what they share (`Hop`, `Arrival`, `directed`,
-   `passable`) lives in `brain/pathway.py`, and the circuit engine lives in `brain/circuit.py`.
+   `passable`) lives in `brain/pathway.py`, the circuit engine lives in `brain/circuit.py`, and the
+   record a circuit role reads (`State`, `Outcome`, `reached`, `enhanced`) lives in `brain/record.py`.
 
 ## Regenerating
 

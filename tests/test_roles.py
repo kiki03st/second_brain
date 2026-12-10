@@ -16,6 +16,10 @@ CIRCUITS = list(load().circuits)
 EXAMPLES = {
     "sensory_processing": ["relay", "attachment", "report.pdf 봐줘", "--role", "sensory_processing"],
     "language": ["relay", "human_text", "report 초안 봐줘", "--role", "language"],
+    "reorienting": [
+        "relay", "attachment", "서버 장애 알림.png", "--urgent",
+        "--role", "sensory_processing", "--role", "reorienting",
+    ],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
 LESIONS = list(
@@ -173,6 +177,16 @@ def role_lines(cli, argv, data=None):
     return plain, out[len(plain) :].splitlines()
 
 
+def blocks(lines):
+    """Role id -> that role's printed lines, in the order printed."""
+    found: dict[str, list[str]] = {}
+    for line in lines:
+        if line.startswith("역할  "):
+            current = found.setdefault(line.split()[1], [])
+        current.append(line)
+    return found
+
+
 def printed_pairs(text):
     return {frozenset((line.split()[0], line.split()[2])) for line in text.splitlines() if " → " in line}
 
@@ -185,10 +199,12 @@ def test_every_circuit_file_is_a_registered_role_with_an_example():
 def test_example_runs_to_completion_along_structure_rows(cli, role):
     brain = load()
     circuit = brain.circuits[role]
-    _, lines = role_lines(cli, EXAMPLES[role])
+    lines = blocks(role_lines(cli, EXAMPLES[role])[1])[role]
     assert lines[0] == f"역할  {role}  {circuit.label}  근거={circuit.status}"
     assert lines[-1] == f"결과  완료  {circuit.segments[-1].path[-1]}"
     assert sum(line.startswith("  단계 ") for line in lines) == len(circuit.segments)
+    assert [line for line in lines if line.startswith("  입장  ")] == ([f"  입장  {circuit.stance}"] if circuit.stance else [])
+    assert sum(line.startswith("  조건  ") for line in lines) == len(circuit.triggers)
     hops = [line.split() for line in lines if line.startswith("    ")]
     assert [(h[0], h[2]) for h in hops] == [(a, b) for s in circuit.segments for a, b in zip(s.path, s.path[1:])]
     for a, _, b, kind, evidence, source in hops:
@@ -228,18 +244,24 @@ def test_cli_sensory_processing_completed(cli):
 
 
 @pytest.mark.parametrize("role, a, b", LESIONS, ids=[f"{r}:{a}-{b}" for r, a, b in LESIONS])
-def test_cut_hop_fails_the_role_and_leaves_relay_and_attention_alone(data, cli, role, a, b):
-    """The focus is the example's own content, so attention matches and walks its route too."""
-    content = EXAMPLES[role][2]
-    argv = [*EXAMPLES[role], "--focus", content]
-    _, before, _ = cli(*without_roles(argv))
+def test_cut_hop_fails_the_role_and_leaves_earlier_records_alone(data, cli, role, a, b):
+    """The focus is the example's own content, so attention matches and walks its route too. A role
+    with a trigger keeps its own flags. A record that uses the cut connection itself may change."""
+    argv = list(EXAMPLES[role])
+    if not load().circuits[role].triggers:
+        argv += ["--focus", argv[2]]
+    before, before_lines = role_lines(cli, argv)
     cut(data, a, b)
     code, out, _ = cli("validate", data=data)
     assert code == 0 and out.endswith("OK\n")
     plain, lines = role_lines(cli, argv, data=data)
-    assert lines[-1].startswith("결과  실패  ") and a in lines[-1] and b in lines[-1]
+    after = blocks(lines)
+    assert after[role][-1].startswith("결과  실패  ") and a in after[role][-1] and b in after[role][-1]
     if frozenset((a, b)) not in printed_pairs(before):
         assert plain == before
+    for earlier, printed in blocks(before_lines).items():
+        if earlier != role and frozenset((a, b)) not in printed_pairs("\n".join(printed)):
+            assert after[earlier] == printed
 
 
 def test_cli_sensory_processing_failed_prints_the_steps_and_hops_done(data, cli):
@@ -314,3 +336,50 @@ def test_cli_two_roles_print_in_registry_order_and_do_not_feed_each_other(cli):
     assert roles == ["sensory_processing", "language"]
     results = [line for line in out.splitlines() if line.startswith("결과  ")]
     assert results[0].startswith("결과  시작 안 함") and results[1].startswith("결과  완료")
+
+
+REORIENT = ["relay", "attachment", "서버 장애 알림.png", "--role", "sensory_processing", "--role", "reorienting"]
+
+
+def reorienting_result(cli, *extra):
+    _, out, _ = cli(*REORIENT, *extra)
+    return [line for line in out.splitlines() if line.startswith("결과  ")][-1]
+
+
+def test_cli_reorienting_needs_the_urgent_mark(cli):
+    assert reorienting_result(cli) == "결과  시작 안 함  입력에 중요 표시가 없습니다"
+
+
+def test_cli_reorienting_skips_an_input_attention_enhanced(cli):
+    assert reorienting_result(cli, "--urgent", "--focus", "장애") == "결과  시작 안 함  설정에 맞아 이미 강화된 입력입니다"
+
+
+def test_cli_reorienting_runs_for_an_urgent_input_outside_the_focus(cli):
+    assert reorienting_result(cli, "--urgent", "--focus", "예산") == "결과  완료  ctx-IPS1"
+
+
+def test_cli_reorienting_needs_sensory_processing_to_have_reached_its_entry(cli):
+    _, out, _ = cli("relay", "attachment", "x", "--urgent", "--role", "reorienting")
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-MT에 도착한 앞 역할의 결과가 없습니다"
+
+
+def test_cli_urgent_alone_changes_nothing(cli):
+    assert cli("relay", "attachment", "x", "--urgent")[1] == cli("relay", "attachment", "x")[1]
+
+
+def test_trigger_rows_are_design_or_cite_the_survey():
+    for circuit in load().circuits.values():
+        for trigger in circuit.triggers:
+            assert trigger.source == "design" or (trigger.locator or "").startswith(circuit.locator)
+
+
+def test_a_debated_role_states_the_side_it_follows():
+    for circuit in load().circuits.values():
+        if "논쟁" in circuit.status:
+            assert (circuit.stance or "").strip(), circuit.id
+
+
+def test_circuit_role_modules_do_not_import_each_other():
+    for path in sorted((SURVEY.parent.parent / "brain" / "roles").glob("*.py")):
+        text = path.read_text(encoding="utf-8")
+        assert "brain.roles" not in text, path.name
