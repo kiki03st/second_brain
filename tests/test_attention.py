@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from brain import load
@@ -7,6 +9,14 @@ from brain.roles.sensory_relay import Blocked, Delivered, Failed, Signal, defaul
 from brain.run import State, process
 
 ROUTE = [("ctx-IPS1", "ctx-DVT"), ("ctx-DVT", "ctx-V1")]
+GOLDEN = Path(__file__).resolve().parent / "golden"
+GOLDEN_RUNS = {
+    "relay_human_text.txt": ("human_text", "report 안녕"),
+    "relay_attachment.txt": ("attachment", "report 안녕"),
+    "relay_tool_result.txt": ("tool_result", "report 안녕"),
+    "relay_blocked.txt": ("human_text", "report 안녕", "--gate", "MG=closed"),
+    "relay_unknown_kind.txt": ("smell", "report 안녕"),
+}
 
 
 def run(brain, kind, content, focus, gates=None):
@@ -150,3 +160,85 @@ def test_attend_without_attention_data_enhances_nothing(data):
     result = attend(load(data), "report", Arrival("ctx-V1", "report"))
     assert isinstance(result, NotEnhanced)
     assert "ctx-V1" in result.reason
+
+
+def cli_focus(cli, args, focus, data=None):
+    code, out, err = cli("relay", *args, "--focus", focus, data=data)
+    plain_code, plain_out, _ = cli("relay", *args, data=data)
+    assert code == plain_code
+    assert out.startswith(plain_out)
+    return code, out[len(plain_out) :], err
+
+
+@pytest.mark.parametrize("name", GOLDEN_RUNS)
+def test_cli_without_focus_matches_the_golden_output(cli, name):
+    code, out, err = cli("relay", *GOLDEN_RUNS[name])
+    assert (out.encode("utf-8"), err) == ((GOLDEN / name).read_bytes(), "")
+    assert code == (1 if name == "relay_unknown_kind.txt" else 0)
+
+
+@pytest.mark.parametrize("name", GOLDEN_RUNS)
+def test_cli_focus_appends_attention_after_unchanged_relay_lines(cli, name):
+    _, attention, _ = cli_focus(cli, GOLDEN_RUNS[name], "report")
+    assert attention.startswith("주의  설정=report\n")
+
+
+def test_cli_enhanced(cli):
+    code, attention, err = cli_focus(cli, ("attachment", "report.pdf 봐줘"), "report")
+    assert (code, err) == (0, "")
+    assert attention == (
+        "주의  설정=report\n"
+        "주의 경로\n"
+        "  ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021\n"
+        "  ctx-DVT → ctx-V1  연결 tractography_human  출처=rosen2021\n"
+        "강화  강화됨  ctx-V1\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "args, focus, code, area",
+    [
+        (("attachment", "report.pdf 봐줘"), "예산", 0, "예산"),
+        (("human_text", "report"), "report", 0, "ctx-A1"),
+        (("tool_result", "report"), "report", 0, "ctx-3b"),
+        (("attachment", "report", "--gate", "LGd=closed"), "report", 0, ""),
+        (("smell", "report"), "report", 1, ""),
+    ],
+)
+def test_cli_not_enhanced(cli, args, focus, code, area):
+    got, attention, _ = cli_focus(cli, args, focus)
+    assert got == code
+    first, second = attention.splitlines()
+    assert first == f"주의  설정={focus}"
+    assert second.startswith("강화  강화 안 됨  ") and area in second
+
+
+@pytest.mark.parametrize("step", [0, 1])
+def test_cli_enhancement_failed_prints_existing_hops_and_exits_0(data, cli, step):
+    a, b = ROUTE[step]
+    cut(data, *sorted((a, b)))
+    code, attention, _ = cli_focus(cli, ("attachment", "report"), "report", data=data)
+    assert code == 0
+    hops = "".join(f"  {s} → {t}  연결 tractography_human  출처=rosen2021\n" for s, t in ROUTE[:step])
+    assert attention == (
+        "주의  설정=report\n"
+        + ("주의 경로\n" + hops if hops else "")
+        + f"강화  실패  {a}에서 {b}로 지나갈 수 있는 연결이 구조에 없습니다\n"
+    )
+
+
+def test_cli_empty_focus_exits_2(cli):
+    code, out, err = cli("relay", "attachment", "report", "--focus", "")
+    assert (code, out) == (2, "")
+    assert "--focus" in err
+
+
+@pytest.mark.parametrize("region, place", [("ctx-IPS1", "설정 보유"), ("ctx-DVT", "경유"), ("ctx-V1", "강화 영역")])
+def test_cli_show_lists_the_attention_role(cli, region, place):
+    _, out, _ = cli("show", region)
+    assert f"역할 (1)\n  attention  {place}  경로=ctx-IPS1 → ctx-DVT → ctx-V1\n" in out
+
+
+def test_cli_validate_counts_attention_routes(cli):
+    _, out, _ = cli("validate")
+    assert "주의 경로 1\nOK\n" in out

@@ -5,7 +5,10 @@ from pathlib import Path
 
 from brain.load import DATA_DIR, ValidationError, load
 from brain.model import GATES, Brain, Port
-from brain.roles.sensory_relay import Delivered, Failed, Signal, default_gates, relay
+from brain.pathway import Hop
+from brain.roles.attention import Enhanced, EnhancementFailed
+from brain.roles.sensory_relay import Delivered, Failed, Signal, default_gates
+from brain.run import State, process
 
 
 def children_of(brain: Brain) -> dict[str, list[str]]:
@@ -96,10 +99,12 @@ def show(brain: Brain, args) -> int:
         ],
     )
     section("포트", [f"{p.id}  {p.direction}  {p.note}" for p in brain.ports.values() if rid in p.regions])
-    section(
-        "역할",
-        [f"sensory_relay  입력={r.input}  대상={r.target}  기본 조절={r.gate}" for r in brain.relays if r.region == rid],
-    )
+    roles = [f"sensory_relay  입력={r.input}  대상={r.target}  기본 조절={r.gate}" for r in brain.relays if r.region == rid]
+    for route in brain.attention_routes:
+        if rid in route.path:
+            place = "설정 보유" if rid == route.path[0] else "강화 영역" if rid == route.path[-1] else "경유"
+            roles.append(f"attention  {place}  경로={' → '.join(route.path)}")
+    section("역할", roles)
     return 0
 
 
@@ -117,11 +122,15 @@ def validate(brain: Brain, args) -> int:
     print(f"소속 {len(brain.memberships)}")
     print(f"포트 {len(brain.ports)}")
     print(f"중계 {len(brain.relays)}")
+    print(f"주의 경로 {len(brain.attention_routes)}")
     print("OK")
     return 0
 
 
 def relay_cmd(brain: Brain, args) -> int:
+    if args.focus == "":
+        print("--focus: 빈 설정은 쓸 수 없습니다", file=sys.stderr)
+        return 2
     gates = default_gates(brain)
     for item in args.gate:
         region, _, value = item.partition("=")
@@ -132,24 +141,42 @@ def relay_cmd(brain: Brain, args) -> int:
             return 2
         gates[region] = value
 
-    result = relay(brain, gates, Signal(args.kind, args.content))
+    outcome = process(brain, State(gates, args.focus), Signal(args.kind, args.content))
+    result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
         print("경로")
-    for hop in result.path:
-        row = f"포트 {hop.row.id}" if isinstance(hop.row, Port) else f"연결 {hop.row.evidence}"
-        print(f"  {hop.source or '외부'} → {hop.target}  {row}  출처={hop.row.source}")
+    print_hops(result.path)
     if isinstance(result, Failed):
         print(f"실패  {result.reason}")
-        return 1
-    nucleus = result.path[0].target
-    print(f"조절  {nucleus}={gates[nucleus]}")
-    if isinstance(result, Delivered):
-        print(f"도착  {result.region}  {brain.regions[result.region].name}")
-        print(f"내용  {result.content}")
     else:
-        print(f"차단  {result.region}  조절이 {gates[result.region]}라서 도착하지 않음")
-    return 0
+        nucleus = result.path[0].target
+        print(f"조절  {nucleus}={gates[nucleus]}")
+        if isinstance(result, Delivered):
+            print(f"도착  {result.region}  {brain.regions[result.region].name}")
+            print(f"내용  {result.content}")
+        else:
+            print(f"차단  {result.region}  조절이 {gates[result.region]}라서 도착하지 않음")
+
+    attention = outcome.attention
+    if attention is not None:
+        print(f"주의  설정={args.focus}")
+        if isinstance(attention, Enhanced | EnhancementFailed) and attention.path:
+            print("주의 경로")
+            print_hops(attention.path)
+        if isinstance(attention, Enhanced):
+            print(f"강화  강화됨  {attention.region}")
+        elif isinstance(attention, EnhancementFailed):
+            print(f"강화  실패  {attention.reason}")
+        else:
+            print(f"강화  강화 안 됨  {attention.reason}")
+    return 1 if isinstance(result, Failed) else 0
+
+
+def print_hops(path: tuple[Hop, ...]) -> None:
+    for hop in path:
+        row = f"포트 {hop.row.id}" if isinstance(hop.row, Port) else f"연결 {hop.row.evidence}"
+        print(f"  {hop.source or '외부'} → {hop.target}  {row}  출처={hop.row.source}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -168,6 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     relay_parser.add_argument(
         "--gate", action="append", default=[], metavar="REGION=open|closed", help="override a relay nucleus's gate"
     )
+    relay_parser.add_argument("--focus", metavar="WORD", help="focus setting: mark a matching input enhanced")
     args = parser.parse_args(argv)
 
     try:
