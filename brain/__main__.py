@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 from brain.load import DATA_DIR, ValidationError, load
-from brain.model import Brain
+from brain.model import GATES, Brain, Port
+from brain.roles.sensory_relay import Delivered, Failed, Signal, default_gates, relay
 
 
 def children_of(brain: Brain) -> dict[str, list[str]]:
@@ -95,6 +96,10 @@ def show(brain: Brain, args) -> int:
         ],
     )
     section("포트", [f"{p.id}  {p.direction}  {p.note}" for p in brain.ports.values() if rid in p.regions])
+    section(
+        "역할",
+        [f"sensory_relay  입력={r.input}  대상={r.target}  기본 조절={r.gate}" for r in brain.relays if r.region == rid],
+    )
     return 0
 
 
@@ -111,7 +116,39 @@ def validate(brain: Brain, args) -> int:
     print(f"네트워크 {len(brain.networks)}")
     print(f"소속 {len(brain.memberships)}")
     print(f"포트 {len(brain.ports)}")
+    print(f"중계 {len(brain.relays)}")
     print("OK")
+    return 0
+
+
+def relay_cmd(brain: Brain, args) -> int:
+    gates = default_gates(brain)
+    for item in args.gate:
+        region, _, value = item.partition("=")
+        if region not in gates or value not in GATES:
+            print(f"--gate {item}: 중계 핵=조절 값 이어야 합니다", file=sys.stderr)
+            print(f"  중계 핵: {', '.join(gates) or '없음'}", file=sys.stderr)
+            print(f"  값: {', '.join(GATES)}", file=sys.stderr)
+            return 2
+        gates[region] = value
+
+    result = relay(brain, gates, Signal(args.kind, args.content))
+    print(f"입력  {args.kind}")
+    if result.path:
+        print("경로")
+    for hop in result.path:
+        row = f"포트 {hop.row.id}" if isinstance(hop.row, Port) else f"연결 {hop.row.evidence}"
+        print(f"  {hop.source or '외부'} → {hop.target}  {row}  출처={hop.row.source}")
+    if isinstance(result, Failed):
+        print(f"실패  {result.reason}")
+        return 1
+    nucleus = result.path[0].target
+    print(f"조절  {nucleus}={gates[nucleus]}")
+    if isinstance(result, Delivered):
+        print(f"도착  {result.region}  {brain.regions[result.region].name}")
+        print(f"내용  {result.content}")
+    else:
+        print(f"차단  {result.region}  조절이 {gates[result.region]}라서 도착하지 않음")
     return 0
 
 
@@ -125,6 +162,12 @@ def main(argv: list[str] | None = None) -> int:
     show_cmd = commands.add_parser("show", help="print one region's parents, connections, networks, ports")
     show_cmd.add_argument("region", help="region id, or a unique case-insensitive name")
     commands.add_parser("validate", help="check all data and print counts")
+    relay_parser = commands.add_parser("relay", help="pass an outside input through its thalamic relay")
+    relay_parser.add_argument("kind", help="input kind (an in-port id named by a relay row)")
+    relay_parser.add_argument("content", help="the input's content")
+    relay_parser.add_argument(
+        "--gate", action="append", default=[], metavar="REGION=open|closed", help="override a relay nucleus's gate"
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -134,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             print(error, file=sys.stderr)
         print(f"오류 {len(e.errors)}개", file=sys.stderr)
         return 1
-    return {"tree": tree, "show": show, "validate": validate}[args.command](brain, args)
+    return {"tree": tree, "show": show, "validate": validate, "relay": relay_cmd}[args.command](brain, args)
 
 
 if __name__ == "__main__":
