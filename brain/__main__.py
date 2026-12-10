@@ -197,11 +197,12 @@ def print_role(brain: Brain, role: str, result: RoleResult) -> None:
     if isinstance(result, NotStarted):
         print(f"결과  시작 안 함  {result.reason}")
         return
-    steps = result.trail + (result.stopped,) if isinstance(result, RoleFailed) else result.trail
-    for step in steps:
+    for step in result.trail:
         segment = step.segment
         print(f"  단계 {segment.step}  {segment.label}" + (f"  {segment.path[0]}" if len(segment.path) == 1 else ""))
         print_hops(step.hops, indent="    ")
+        if step.failed:
+            print(f"    끊김  {step.failed}")
     if isinstance(result, RoleFailed):
         print(f"결과  실패  {result.reason}")
         return

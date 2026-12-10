@@ -6,8 +6,11 @@ from brain.pathway import Hop, passable
 
 @dataclass(frozen=True)
 class StepDone:
+    """One segment as walked. `failed` is the reason it stopped short; `hops` are the ones it made."""
+
     segment: Segment
     hops: tuple[Hop, ...]
+    failed: str | None = None
 
 
 @dataclass(frozen=True)
@@ -25,12 +28,13 @@ class NotStarted:
 
 @dataclass(frozen=True)
 class RoleFailed:
+    """At least one segment met a missing connection. `region` and `reason` are the first one's.
+    `trail` holds every segment that was walked, whole or in part, in order."""
+
     role: str
     region: str
     reason: str
     trail: tuple[StepDone, ...]
-    stopped: StepDone
-    """The segment that failed, with the hops it made before the missing connection."""
 
 
 RoleResult = Ran | NotStarted | RoleFailed
@@ -44,17 +48,39 @@ def run_role(brain: Brain, role: str, reached: frozenset[str]) -> RoleResult:
 
 
 def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str]) -> RoleResult:
+    """Walk the segments in file order. A missing connection stops that segment; a later segment
+    runs only if its first region was walked, so a branch that does not depend on the break goes on."""
     entry = circuit.segments[0].path[0]
     if entry not in reached:
         return NotStarted(circuit.id, f"{entry}에 도착한 앞 역할의 결과가 없습니다")
     trail: tuple[StepDone, ...] = ()
+    walked = {entry}
+    first: tuple[str, str] | None = None
     for segment in circuit.segments:
+        if segment.path[0] not in walked:
+            continue
         hops: tuple[Hop, ...] = ()
+        failed = None
         for a, b in zip(segment.path, segment.path[1:]):
             connection = passable(brain, a, b)
             if connection is None:
-                reason = f"{a}에서 {b}로 지나갈 수 있는 연결이 구조에 없습니다"
-                return RoleFailed(circuit.id, a, reason, trail, StepDone(segment, hops))
+                failed = f"{a}에서 {b}로 지나갈 수 있는 연결이 구조에 없습니다"
+                first = first or (a, failed)
+                break
             hops += (Hop(a, b, connection),)
-        trail += (StepDone(segment, hops),)
+            walked.add(b)
+        trail += (StepDone(segment, hops, failed),)
+    if first is not None:
+        return RoleFailed(circuit.id, first[0], first[1], trail)
     return Ran(circuit.id, trail[-1].segment.path[-1], trail)
+
+
+def walked(result: RoleResult) -> frozenset[str]:
+    """Regions a circuit role actually passed through."""
+    if isinstance(result, NotStarted):
+        return frozenset()
+    regions: set[str] = set()
+    for step in result.trail:
+        regions.add(step.segment.path[0])
+        regions.update(hop.target for hop in step.hops)
+    return frozenset(regions)

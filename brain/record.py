@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from brain.circuit import Ran, RoleResult
+from brain.circuit import RoleResult, walked
 from brain.roles.attention import EnhancementFailed, Enhanced, NotEnhanced
 from brain.roles.sensory_relay import Blocked, Delivered, Failed
 
@@ -26,11 +26,10 @@ class Outcome:
 
 def reached(outcome: Outcome) -> frozenset[str]:
     """Regions the results so far point at: where the input arrived, where attention enhanced it,
-    and every region on the trail of a circuit role that ran."""
+    and every region a circuit role passed through, including the part a role walked before a missing connection."""
     regions = {r.region for r in (outcome.relay, outcome.attention) if isinstance(r, Delivered | Enhanced)}
     for _, result in outcome.roles:
-        if isinstance(result, Ran):
-            regions.update(region for step in result.trail for region in step.segment.path)
+        regions |= walked(result)
     return frozenset(regions)
 
 

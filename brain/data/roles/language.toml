@@ -16,7 +16,7 @@ label = "상측두회의 음향 분석"
 path = ["ctx-A1", "ctx-A4"]
 source = "brain_roles"
 locator = "언어 처리 1"
-note = "The document says superior temporal gyrus, both hemispheres. Starts from an input that arrived at ctx-A1 and goes to ctx-A4, an auditory association area on the superior temporal gyrus. The structure's regions carry no hemisphere."
+note = "The document says superior temporal gyrus, both hemispheres. Starts from an input that arrived at ctx-A1 and goes to ctx-A4, an auditory association area on the superior temporal gyrus. The structure's region and connection rows carry no hemisphere (only network memberships do), so the path cannot be limited to one side."
 
 [[segment]]
 step = 2
@@ -40,7 +40,7 @@ label = "배측 흐름: 측두–두정 경계"
 path = ["ctx-STSdp", "ctx-STV", "ctx-PSL"]
 source = "brain_roles"
 locator = "언어 처리 4"
-note = "The dorsal stream splits off after the phonological step, so it starts at ctx-STSdp. Temporo-parietal boundary mapped to ctx-STV and ctx-PSL (perisylvian language area), both in the temporo-parieto-occipital junction section; the structure connects ctx-STSdp to ctx-PSL only through one more area (ctx-STV, ctx-TPOJ1 or ctx-A4). The document says left hemisphere; the structure's regions carry no hemisphere."
+note = "The dorsal stream splits off after the phonological step, so it starts at ctx-STSdp. Temporo-parietal boundary mapped to ctx-STV and ctx-PSL (perisylvian language area), both in the temporo-parieto-occipital junction section; the structure connects ctx-STSdp to ctx-PSL only through one more area (ctx-STV, ctx-TPOJ1 or ctx-A4). The document says left hemisphere. The structure's region and connection rows carry no hemisphere, so the path cannot be limited to the left; the Language network membership of ctx-PSL is left only."
 
 [[segment]]
 step = 4

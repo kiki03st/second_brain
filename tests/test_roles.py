@@ -84,7 +84,7 @@ def test_every_row_cites_a_step_of_the_survey_or_design(role):
         assert row.source in ("brain_roles", "design"), row
         if row.source == "brain_roles":
             heading, _, number = row.locator.rpartition(" ")
-            assert heading in steps and number.isdigit() and int(number) in steps[heading], row
+            assert heading == circuit.locator and number.isdigit() and int(number) in steps[heading], row
             assert row.step == int(number), row
 
 
@@ -148,9 +148,9 @@ def test_a_cut_connection_stops_the_role_where_it_is_missing(data):
     assert isinstance(result, RoleFailed)
     assert result.region == "ctx-DVT"
     assert "ctx-DVT" in result.reason and "ctx-POS1" in result.reason
-    assert [step.segment for step in result.trail] == list(brain.circuits["sensory_processing"].segments[:-1])
-    assert result.stopped.segment == brain.circuits["sensory_processing"].segments[-1]
-    assert pairs(result.stopped.hops) == [("ctx-IPS1", "ctx-DVT")]
+    assert [step.segment for step in result.trail] == list(brain.circuits["sensory_processing"].segments)
+    assert [step.failed is not None for step in result.trail] == [False] * (len(result.trail) - 1) + [True]
+    assert pairs(result.trail[-1].hops) == [("ctx-IPS1", "ctx-DVT")]
 
 
 def test_without_its_data_the_role_does_not_start(data):
@@ -269,7 +269,8 @@ def test_cli_sensory_processing_failed_prints_the_steps_and_hops_done(data, cli)
     cut(data, "ctx-DVT", "ctx-POS1")
     _, failed = role_lines(cli, EXAMPLES["sensory_processing"], data=data)
     stop = done.index("    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021")
-    assert failed == [*done[: stop + 1], "결과  실패  ctx-DVT에서 ctx-POS1로 지나갈 수 있는 연결이 구조에 없습니다"]
+    reason = "ctx-DVT에서 ctx-POS1로 지나갈 수 있는 연결이 구조에 없습니다"
+    assert failed == [*done[: stop + 1], f"    끊김  {reason}", f"결과  실패  {reason}"]
 
 
 @pytest.mark.parametrize("role", ROLES)
@@ -383,3 +384,19 @@ def test_circuit_role_modules_do_not_import_each_other():
     for path in sorted((SURVEY.parent.parent / "brain" / "roles").glob("*.py")):
         text = path.read_text(encoding="utf-8")
         assert "brain.roles" not in text, path.name
+
+
+def test_a_cut_in_one_language_stream_leaves_the_other_running(data, cli):
+    """The survey's evidence for the two streams is that they fail separately."""
+    cut(data, "ctx-STSdp", "ctx-TE1p")
+    _, lines = role_lines(cli, EXAMPLES["language"], data=data)
+    assert "    끊김  ctx-STSdp에서 ctx-TE1p로 지나갈 수 있는 연결이 구조에 없습니다" in lines
+    assert "    ctx-43 → ctx-6v  연결 tractography_human  출처=rosen2021" in lines
+    assert lines[-1].startswith("결과  실패  ctx-STSdp에서 ctx-TE1p")
+
+
+def test_a_segment_downstream_of_a_cut_does_not_run(data, cli):
+    cut(data, "ctx-STSdp", "ctx-STV")
+    _, lines = role_lines(cli, EXAMPLES["language"], data=data)
+    assert not any("ctx-PSL → ctx-PBelt" in line for line in lines)
+    assert any("ctx-STSdp → ctx-TE1p" in line for line in lines)
