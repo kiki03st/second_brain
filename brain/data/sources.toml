@@ -39,11 +39,6 @@ name = "rosen2021_averageConnectivity_Fpt.csv"
 url = "https://zenodo.org/records/4060485/files/averageConnectivity_Fpt.csv?download=1"
 sha256 = "eacffdbe48c5615eaf2c4c0e0b30d1142fe9c33c31163992955ea0fc9e4cbd39"
 
-[[source.file]]
-name = "rosen2021_allTables.xlsx"
-url = "https://zenodo.org/records/4060485/files/allTables.xlsx?download=1"
-sha256 = "19a4d2cdf93917707f2e595c6c7d4d9419b08425ad7920a16192a0384e6bf0f4"
-
 [[source]]
 id = "openstax_ap2e"
 citation = "Betts JG et al. Anatomy and Physiology 2e. OpenStax. CC BY 4.0."

@@ -1,77 +1,38 @@
 """Rosen & Halgren 2021 average F_pt connectome -> brain/data/connections/tractography.toml.
 
-The CSV is a 360x360 log10 F_pt matrix with no header and a NaN diagonal. Its order is the "Idx."
-column of the xlsx sheet SHEET: 1..180 left hemisphere, 181..360 the same parcels on the right.
+The CSV is a 360x360 log10 F_pt matrix with no header and a NaN diagonal. Its rows are in the original
+HCP-MMP1.0 parcel order, 1..180 left hemisphere and 181..360 the same parcels on the right. That order
+is rows 1..360 of the CAB-NP label key, which equals `originalParcelIDs` in the dataset's
+parcelOrder_and_networkAssignment.mat. The dataset's allTables.xlsx labels its rows in a different,
+network-sorted order and must not be used to name the CSV rows: under that order connection strength
+is unrelated to distance and V1's strongest partner is MST instead of V2.
 Each unordered pair of distinct areas gets the mean of its left-left and right-right values.
 """
 
 import csv
 import math
 import statistics
-import xml.etree.ElementTree as ET
-import zipfile
 
 from emit import DATA, fail, parse_args, write_rows
 
 MATRIX = "rosen2021_averageConnectivity_Fpt.csv"
-TABLES = "rosen2021_allTables.xlsx"
-SHEET = "table 2"
+LABEL_KEY = "cabnp_labelkey.txt"
 THRESHOLD = -2.0
 
-NS = {
-    "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
-    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
-    "rel": "http://schemas.openxmlformats.org/package/2006/relationships",
-}
 
-
-def read_sheet(path, sheet: str) -> list[dict[str, str]]:
-    """Rows of one sheet as {column letter: cell text}."""
-    with zipfile.ZipFile(path) as z:
-        workbook = ET.fromstring(z.read("xl/workbook.xml"))
-        rel_id = next(
-            (s.get(f"{{{NS['r']}}}id") for s in workbook.iterfind("m:sheets/m:sheet", NS) if s.get("name") == sheet),
-            None,
-        )
-        if rel_id is None:
-            fail(f"{path.name}: no sheet named {sheet!r}")
-        rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
-        target = next(r.get("Target") for r in rels.iterfind("rel:Relationship", NS) if r.get("Id") == rel_id)
-        shared = [
-            "".join(t.text or "" for t in si.iter(f"{{{NS['m']}}}t"))
-            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iterfind("m:si", NS)
-        ]
-        rows = []
-        for row in ET.fromstring(z.read(f"xl/{target}")).iter(f"{{{NS['m']}}}row"):
-            cells = {}
-            for c in row.iterfind("m:c", NS):
-                v = c.find("m:v", NS)
-                if v is not None:
-                    cells[c.get("r").rstrip("0123456789")] = shared[int(v.text)] if c.get("t") == "s" else v.text
-            rows.append(cells)
-        return rows
-
-
-def parcel_order(rows: list[dict[str, str]]) -> list[str]:
-    """Parcel names by Idx. (1..180); the sheet lays Idx./Parcel pairs side by side."""
-    header = rows[0]
-    idx_columns = [col for col, text in header.items() if text == "Idx."]
-    by_idx = {}
-    for row in rows[1:]:
-        for col in idx_columns:
-            parcel_col = chr(ord(col) + 1)
-            if col in row:
-                if header.get(parcel_col) != "Parcel":
-                    fail(f"column {parcel_col} next to Idx. is {header.get(parcel_col)!r}, not Parcel")
-                by_idx[int(row[col])] = row[parcel_col]
-    if sorted(by_idx) != list(range(1, 181)):
-        fail(f"sheet {SHEET!r}: Idx. values are not exactly 1..180")
-    return [by_idx[i] for i in range(1, 181)]
+def parcel_order(path) -> list[str]:
+    """Area labels of matrix rows 1..180; rows 181..360 must be the same areas on the right."""
+    with open(path, newline="", encoding="utf-8") as f:
+        labels = [row["GLASSERLABELNAME"].removesuffix("_ROI") for row in csv.DictReader(f, delimiter="\t")][:360]
+    left, right = labels[:180], labels[180:]
+    if [x.removeprefix("L_") for x in left] != [x.removeprefix("R_") for x in right] or not left[0].startswith("L_"):
+        fail(f"{path.name}: rows 1..360 are not 180 left areas followed by the same 180 on the right")
+    return [x.removeprefix("L_") for x in left]
 
 
 def main():
     args = parse_args(DATA / "connections" / "tractography.toml")
-    names = parcel_order(read_sheet(args.cache / TABLES, SHEET))
+    names = parcel_order(args.cache / LABEL_KEY)
     with open(args.cache / MATRIX, newline="", encoding="utf-8") as f:
         m = [[float(x) for x in row] for row in csv.reader(f)]
     if len(m) != 360 or any(len(row) != 360 for row in m):
@@ -85,6 +46,11 @@ def main():
         m = [[(m[i][j] + m[j][i]) / 2 for j in range(360)] for i in range(360)]
     else:
         print("matrix is symmetric")
+
+    v1 = names.index("V1")
+    strongest = max((j for j in range(180) if j != v1), key=lambda j: m[v1][j])
+    if names[strongest] != "V2":
+        fail(f"row order check failed: V1's strongest partner is {names[strongest]}, expected V2")
 
     means = {(i, j): (m[i][j] + m[i + 180][j + 180]) / 2 for i in range(180) for j in range(i + 1, 180)}
     values = sorted(means.values())
@@ -114,7 +80,7 @@ def main():
         )
     rows.sort(key=lambda r: (r["a"], r["b"]))
     print(f"THRESHOLD = {THRESHOLD} keeps {len(rows)} of {len(values)} pairs ({100 * len(rows) / len(values):.2f}%)")
-    write_rows(args.out, "import_tractography.py", [MATRIX, TABLES], [("connection", r) for r in rows])
+    write_rows(args.out, "import_tractography.py", [MATRIX, LABEL_KEY], [("connection", r) for r in rows])
 
 
 if __name__ == "__main__":
