@@ -188,6 +188,6 @@ def test_cli_show_lists_the_role_and_validate_counts_relays(cli):
     _, out, _ = cli("show", "MG")
     assert "역할 (1)\n  sensory_relay  입력=human_text  대상=ctx-A1  기본 조절=open\n" in out
     _, out, _ = cli("show", "TH")
-    assert "역할 (0)\n" in out
+    assert "sensory_relay" not in out
     _, out, _ = cli("validate")
     assert "중계 3\n" in out

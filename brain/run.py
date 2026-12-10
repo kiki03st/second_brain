@@ -5,6 +5,7 @@ from brain.circuit import RoleResult
 from brain.model import Brain
 from brain.pathway import Arrival
 from brain.record import Outcome, State, reached
+from brain.roles.action_selection import action_selection
 from brain.roles.attention import attend
 from brain.roles.conflict_monitoring import conflict_monitoring
 from brain.roles.declarative_memory import declarative_memory
@@ -27,6 +28,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "declarative_memory": declarative_memory,
     "valuation": valuation,
     "evidence_accumulation": evidence_accumulation,
+    "action_selection": action_selection,
     "working_memory": working_memory,
     "self_generated_thought": self_generated_thought,
     "interoception": interoception,

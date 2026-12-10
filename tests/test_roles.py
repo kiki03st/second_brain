@@ -25,6 +25,7 @@ EXAMPLES = {
         "relay", "attachment", "회의록.pdf", "--role", "sensory_processing", "--role", "declarative_memory",
     ],
     "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
+    "action_selection": ["relay", "tool_result", "빌드 실패", "--role", "action_selection"],
     "conflict_monitoring": ["relay", "human_text", "x", "--conflict", "--role", "conflict_monitoring"],
     "evidence_accumulation": [
         "relay", "attachment", "점 움직임.gif", "--role", "sensory_processing", "--role", "evidence_accumulation",
@@ -487,3 +488,14 @@ def test_cli_conflict_monitoring_needs_the_conflict_mark(cli):
     _, out, _ = cli("relay", "human_text", "x", "--role", "conflict_monitoring")
     assert out.splitlines()[-1] == "결과  시작 안 함  맞서는 반응이 없습니다 (--conflict 표시 없음)"
     assert cli("relay", "human_text", "x", "--conflict")[1] == cli("relay", "human_text", "x")[1]
+
+
+@pytest.mark.parametrize("kind", ["human_text", "attachment", "tool_result"])
+def test_cli_action_selection_starts_from_any_cortical_arrival(cli, kind):
+    _, out, _ = cli("relay", kind, "x", "--role", "action_selection")
+    assert out.splitlines()[-1] == "결과  완료  GPi"
+
+
+def test_cli_action_selection_does_not_start_when_the_relay_is_closed(cli):
+    _, out, _ = cli("relay", "tool_result", "x", "--gate", "VPL=closed", "--role", "action_selection")
+    assert out.splitlines()[-1] == "결과  시작 안 함  Cx에 도착한 앞 역할의 결과가 없습니다"

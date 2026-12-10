@@ -1,0 +1,42 @@
+# Action selection (docs/brain-roles.md, "행동 선택"). The basal ganglia hold the thalamus
+# inhibited and release it for the selected action. The textbook states these connections for the
+# cortex, striatum and thalamus as wholes, so the role runs at that level (decision 3). Actions are
+# not represented; the role shows the pathways in the order the survey gives.
+
+[role]
+id = "action_selection"
+label = "행동 선택"
+status = "논쟁"
+source = "brain_roles"
+locator = "행동 선택"
+stance = "The three pathways act one after another: hyperdirect, direct, then indirect (Nambu 2004). The other side, that direct and indirect pathway neurons are active together when an action starts (Cui 2013), is not followed. Decided by the human, docs/decisions.md."
+
+[[segment]]
+step = 2
+label = "직접 경로가 담창구 내절을 억제"
+path = ["Cx", "Str", "GPi"]
+source = "brain_roles"
+locator = "행동 선택 2"
+note = "Starts at the cortex as a whole: an input that arrived at any cortical area counts as having reached it. Which neurons in the internal pallidum are inhibited is not represented."
+
+[[segment]]
+step = 2
+label = "눌려 있던 시상이 풀려 선택된 프로그램이 진행"
+path = ["GPi", "TH"]
+source = "brain_roles"
+locator = "행동 선택 2"
+note = "The connection is the internal pallidum's inhibition of the thalamus; release is the survey's reading of the direct pathway's effect on it. No program is represented."
+
+[[segment]]
+step = 3
+label = "간접 경로가 선택된 프로그램을 끝냄"
+path = ["Cx", "Str", "GPe", "Sb", "GPi"]
+source = "brain_roles"
+locator = "행동 선택 3"
+note = "All five structures are named in the survey step. Sb is the subthalamic nucleus. Shares the cortex-to-striatum row with the direct pathway."
+
+[[omitted]]
+step = 1
+reason = "Hyperdirect pathway: neither textbook states a cortex-to-subthalamic connection, so the structure has no such row (decision 2). The subthalamic-to-internal-pallidum row exists."
+source = "brain_roles"
+locator = "행동 선택 1"
