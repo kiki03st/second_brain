@@ -1,0 +1,85 @@
+from dataclasses import dataclass
+
+EVIDENCE_KINDS: dict[str, bool] = {
+    "pathway_textbook": True,
+    "tractography_human": False,
+}
+"""Evidence kind -> whether a row of that kind may be directed."""
+
+HEMISPHERES = ("L", "R", "LR")
+PORT_DIRECTIONS = ("in", "out")
+
+
+@dataclass(frozen=True)
+class SourceFile:
+    name: str
+    url: str
+    sha256: str
+
+
+@dataclass(frozen=True)
+class Source:
+    id: str
+    citation: str
+    url: str | None = None
+    retrieved: str | None = None
+    file: tuple[SourceFile, ...] = ()
+
+
+@dataclass(frozen=True)
+class Region:
+    id: str
+    name: str
+    source: str
+    locator: str
+    parent: str | None = None
+
+
+@dataclass(frozen=True)
+class Connection:
+    a: str
+    b: str
+    directed: bool
+    evidence: str
+    species: str
+    source: str
+    locator: str
+    weight: float | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
+class Network:
+    id: str
+    name: str
+    source: str
+    locator: str
+
+
+@dataclass(frozen=True)
+class Membership:
+    network: str
+    region: str
+    hemisphere: str
+    parcels: int
+    source: str
+    locator: str
+
+
+@dataclass(frozen=True)
+class Port:
+    id: str
+    direction: str
+    regions: tuple[str, ...]
+    source: str
+    note: str
+
+
+@dataclass(frozen=True)
+class Brain:
+    sources: dict[str, Source]
+    regions: dict[str, Region]
+    connections: tuple[Connection, ...]
+    networks: dict[str, Network]
+    memberships: tuple[Membership, ...]
+    ports: dict[str, Port]

@@ -1,0 +1,54 @@
+[[source]]
+id = "allen_hba"
+citation = "Ding S-L et al. (2016) Comprehensive cellular-resolution atlas of the adult human brain. J Comp Neurol 524(16):3127-3481. Allen Human Brain Atlas structure graph 10."
+retrieved = "2026-12-10"
+
+[[source.file]]
+name = "allen_structure_graph_10.json"
+url = "https://api.brain-map.org/api/v2/structure_graph_download/10.json"
+sha256 = "b9d2b5ebd6c05c15ae125497ad0035e53b8c6618980e80a8c97e688064cede4d"
+
+[[source]]
+id = "glasser2016"
+citation = "Glasser MF et al. (2016) A multi-modal parcellation of human cerebral cortex. Nature 536:171-178. Area labels taken from the GLASSERLABELNAME column of the CAB-NP label key; the 22 sections taken from the transcription of the paper's Supplementary Neuroanatomical Results in MNE-Python mne/datasets/utils.py."
+retrieved = "2026-12-10"
+
+[[source.file]]
+name = "mne_datasets_utils.py"
+url = "https://raw.githubusercontent.com/mne-tools/mne-python/9066f3c2025322ae3d71bb11c525140826a8cae3/mne/datasets/utils.py"
+sha256 = "37620544310279bb7dd7c2948a06b9e4c9471175defbae044a0b62116cdb9e40"
+
+[[source]]
+id = "cabnp"
+citation = "Ji JL et al. (2019) Mapping the human brain's cortical-subcortical functional network organization. NeuroImage 185:35-57. Cole-Anticevic Brain-wide Network Partition (CAB-NP) label key."
+retrieved = "2026-12-10"
+
+[[source.file]]
+name = "cabnp_labelkey.txt"
+url = "https://raw.githubusercontent.com/ColeLab/ColeAnticevicNetPartition/e4ea9fd709ead8616843924b717c6abce62ea05c/CortexSubcortex_ColeAnticevic_NetPartition_wSubcorGSR_parcels_LR_LabelKey.txt"
+sha256 = "2d12fea6d84be2d82f9d146e7fa9fa2fe54a91fade32e6febb74adf53b583adf"
+
+[[source]]
+id = "rosen2021"
+citation = "Rosen BQ, Halgren E (2021) A whole-cortex probabilistic diffusion tractography connectome. eNeuro 8(1). Data: Zenodo 10.5281/zenodo.4060485, CC BY 4.0."
+url = "https://doi.org/10.5281/zenodo.4060485"
+retrieved = "2026-12-10"
+
+[[source.file]]
+name = "rosen2021_averageConnectivity_Fpt.csv"
+url = "https://zenodo.org/records/4060485/files/averageConnectivity_Fpt.csv?download=1"
+sha256 = "eacffdbe48c5615eaf2c4c0e0b30d1142fe9c33c31163992955ea0fc9e4cbd39"
+
+[[source.file]]
+name = "rosen2021_allTables.xlsx"
+url = "https://zenodo.org/records/4060485/files/allTables.xlsx?download=1"
+sha256 = "19a4d2cdf93917707f2e595c6c7d4d9419b08425ad7920a16192a0384e6bf0f4"
+
+[[source]]
+id = "openstax_ap2e"
+citation = "Betts JG et al. Anatomy and Physiology 2e. OpenStax. CC BY 4.0."
+url = "https://github.com/openstax/osbooks-anatomy-physiology/tree/f273762340768a5f50e833c876e40b5a9c565da1"
+
+[[source]]
+id = "design"
+citation = "Not anatomy: this project's own mapping decisions."
