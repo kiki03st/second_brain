@@ -1,0 +1,2 @@
+입력  smell
+실패  입력 종류 smell는 정의되지 않았습니다. 정의된 종류: human_text, attachment, tool_result

@@ -1,0 +1,16 @@
+# Attention, first half: goal-directed enhancement. An attention region holds the focus setting and
+# sends a signal along `path` to a sensory area; an input that arrived there and matches the setting is
+# marked enhanced. `path` lists regions in the direction the signal travels: the first holds the
+# setting, the last is the sensory area. Every step must be a connection of the structure (an
+# undirected connection can be crossed either way; a directed one only in its direction).
+# A path is listed only when there is both a functional basis and the structural connections.
+
+[[route]]
+path = ["ctx-IPS1", "ctx-DVT", "ctx-V1"]
+source = "design"
+note = "Visual attention. ctx-IPS1 and ctx-DVT were chosen as the shortest path in the structure from an intraparietal sulcus area to ctx-V1 (2 steps; ctx-MIP via ctx-DVT is equally short). The frontal eye field (ctx-FEF) holds the setting in the brain too, but the structure has no visual path from it: its shortest path to ctx-V1 is 6 steps through motor and cingulate areas, so it is left out. No route is listed for ctx-A1 (no direct connection) or ctx-3b (a connection from ctx-FEF exists but there is no functional basis for it as an attention path)."
+
+[[match]]
+rule = "substring_casefold"
+source = "design"
+note = "An input matches the setting when its content contains the focus word, ignoring case. This rule is this project's own choice, not anatomy."

@@ -1,0 +1,7 @@
+입력  tool_result
+경로
+  외부 → VPL  포트 tool_result  출처=design
+  VPL → ctx-3b  연결 pathway_textbook  출처=openstax_ibn
+조절  VPL=open
+도착  ctx-3b  3b
+내용  report 안녕

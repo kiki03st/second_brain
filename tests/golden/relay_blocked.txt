@@ -1,0 +1,5 @@
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+조절  MG=closed
+차단  MG  조절이 closed라서 도착하지 않음

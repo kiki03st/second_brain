@@ -1,0 +1,7 @@
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  report 안녕

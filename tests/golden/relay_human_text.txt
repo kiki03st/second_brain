@@ -1,0 +1,7 @@
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  report 안녕
