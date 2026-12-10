@@ -6,10 +6,8 @@ from brain import load
 from brain.model import MATCH_RULES
 from brain.roles.sensory_relay import Blocked, Delivered, Failed, Signal, default_gates, relay
 
-ROLE_CODE = [
-    Path(__file__).resolve().parent.parent / "brain" / p
-    for p in ("roles/sensory_relay.py", "roles/attention.py", "pathway.py", "run.py")
-]
+BRAIN_CODE = Path(__file__).resolve().parent.parent / "brain"
+ROLE_CODE = [BRAIN_CODE / p for p in ("pathway.py", "run.py", "circuit.py")] + sorted(BRAIN_CODE.glob("roles/*.py"))
 
 
 def edit(path, old, new):
