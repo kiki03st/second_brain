@@ -1,0 +1,37 @@
+# Computer mapping: where outside signals enter and where actions leave. Brain data never refers
+# to this file; deleting it leaves a valid brain.
+
+[[port]]
+id = "human_context"
+direction = "in"
+regions = ["MG"]
+source = "design"
+note = "Heard language enters via the medial geniculate complex."
+
+[[port]]
+id = "data"
+direction = "in"
+regions = ["LGd"]
+source = "design"
+note = "Material that is read enters via the lateral geniculate nucleus."
+
+[[port]]
+id = "file_edit"
+direction = "out"
+regions = ["ctx-4"]
+source = "design"
+note = "Primary motor cortex, the cortical exit."
+
+[[port]]
+id = "mcp_use"
+direction = "out"
+regions = ["ctx-4"]
+source = "design"
+note = "Primary motor cortex, the cortical exit."
+
+[[port]]
+id = "skill_use"
+direction = "out"
+regions = ["ctx-4"]
+source = "design"
+note = "Primary motor cortex, the cortical exit."
