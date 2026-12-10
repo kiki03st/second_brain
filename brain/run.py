@@ -4,12 +4,14 @@ from dataclasses import dataclass, replace
 from brain.circuit import Ran, RoleResult
 from brain.model import Brain
 from brain.pathway import Arrival
+from brain.roles.language import language
 from brain.roles.attention import EnhancementFailed, Enhanced, NotEnhanced, attend
 from brain.roles.sensory_processing import sensory_processing
 from brain.roles.sensory_relay import Blocked, Delivered, Failed, Signal, relay
 
 ROLES: dict[str, Callable[[Brain, frozenset[str]], RoleResult]] = {
     "sensory_processing": sensory_processing,
+    "language": language,
 }
 """Circuit roles in the order they run, after the relay and attention."""
 

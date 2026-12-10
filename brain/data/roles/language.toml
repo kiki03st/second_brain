@@ -1,0 +1,43 @@
+# Language processing (docs/brain-roles.md, "언어 처리"). Speech sounds go through acoustic and
+# phonological analysis, then split into a ventral stream to meaning and a dorsal stream to
+# articulation. `path` lists regions in the direction the signal travels. The mapping from the
+# document's area names to Glasser areas is this project's own (see notes).
+
+[role]
+id = "language"
+label = "언어 처리"
+status = "확립"
+source = "brain_roles"
+locator = "언어 처리"
+
+[[segment]]
+step = 1
+label = "상측두회의 음향 분석"
+path = ["ctx-A1", "ctx-A4"]
+source = "brain_roles"
+locator = "언어 처리 1"
+note = "The document says superior temporal gyrus, both hemispheres. Starts from an input that arrived at ctx-A1 and goes to ctx-A4, an auditory association area on the superior temporal gyrus. The structure's regions carry no hemisphere."
+
+[[segment]]
+step = 2
+label = "상측두구의 음운 처리"
+path = ["ctx-A4", "ctx-STSdp"]
+source = "brain_roles"
+locator = "언어 처리 2"
+note = "Superior temporal sulcus. Mapped to ctx-STSdp, the superior temporal sulcus area the structure connects to ctx-A4 (ctx-STSda is connected too)."
+
+[[segment]]
+step = 3
+label = "복측 흐름: 측두엽 뒤쪽 외측 영역"
+path = ["ctx-STSdp", "ctx-TE1p"]
+source = "brain_roles"
+locator = "언어 처리 3"
+note = "Posterior lateral temporal region that links sound to words and meaning. Mapped to ctx-TE1p (lateral temporal cortex, posterior)."
+
+[[segment]]
+step = 4
+label = "배측 흐름: 측두–두정 경계에서 전두 조음 영역으로"
+path = ["ctx-A4", "ctx-PSL", "ctx-PBelt", "ctx-43", "ctx-6v"]
+source = "brain_roles"
+locator = "언어 처리 4"
+note = "Temporo-parietal boundary mapped to ctx-PSL (perisylvian language area), frontal articulation area to ctx-6v (ventral premotor). ctx-PBelt and ctx-43 are not named in the document; they are the shortest path in the structure from ctx-PSL to ctx-6v. The document says left hemisphere; the structure's regions carry no hemisphere."

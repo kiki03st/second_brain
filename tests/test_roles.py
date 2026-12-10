@@ -15,6 +15,7 @@ SURVEY = Path(__file__).resolve().parent.parent / "docs" / "brain-roles.md"
 CIRCUITS = list(load().circuits)
 EXAMPLES = {
     "sensory_processing": ["relay", "attachment", "report.pdf 봐줘", "--role", "sensory_processing"],
+    "language": ["relay", "human_text", "report 초안 봐줘", "--role", "language"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
 LESIONS = list(
@@ -298,4 +299,18 @@ def test_cli_show_lists_the_circuit_role_steps_on_a_region(cli):
 
 def test_cli_validate_counts_circuit_roles(cli):
     _, out, _ = cli("validate")
-    assert out.endswith("주의 경로 1\n회로 역할 1\nOK\n")
+    assert out.endswith(f"주의 경로 1\n회로 역할 {len(CIRCUITS)}\nOK\n")
+
+
+@pytest.mark.parametrize("kind", ["attachment", "tool_result"])
+def test_cli_input_that_is_not_text_does_not_start_language(cli, kind):
+    _, lines = role_lines(cli, ["relay", kind, "report", "--role", "language"])
+    assert lines[-1].startswith("결과  시작 안 함  ")
+
+
+def test_cli_two_roles_print_in_registry_order_and_do_not_feed_each_other(cli):
+    _, out, _ = cli("relay", "human_text", "report", "--role", "language", "--role", "sensory_processing")
+    roles = [line.split()[1] for line in out.splitlines() if line.startswith("역할  ")]
+    assert roles == ["sensory_processing", "language"]
+    results = [line for line in out.splitlines() if line.startswith("결과  ")]
+    assert results[0].startswith("결과  시작 안 함") and results[1].startswith("결과  완료")

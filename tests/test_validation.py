@@ -248,7 +248,7 @@ PROBE_TEXT = PROBE_ROLE + PROBE_SEGMENTS + PROBE_OMITTED
 def test_circuit_role_file_loads_in_file_name_order(data):
     write(data, PROBE, PROBE_TEXT)
     brain = load(data)
-    assert list(brain.circuits) == ["probe", "sensory_processing"]
+    assert list(brain.circuits) == sorted(brain.circuits) and "probe" in brain.circuits
     probe = brain.circuits["probe"]
     assert [s.path for s in probe.segments] == [("ctx-V1", "ctx-V4"), ("ctx-V4", "ctx-LO1")]
     assert [o.reason for o in probe.omitted] == ["test"]
@@ -291,5 +291,6 @@ def test_circuit_rows_need_the_brain_roles_source_registered(data):
 
 
 def test_loads_without_circuit_roles(data):
-    (data / "roles" / "sensory_processing.toml").unlink()
+    for name in load(data).circuits:
+        (data / "roles" / f"{name}.toml").unlink()
     assert load(data).circuits == {}
