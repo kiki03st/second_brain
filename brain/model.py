@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 
 EVIDENCE_KINDS: dict[str, bool] = {
@@ -9,6 +10,11 @@ EVIDENCE_KINDS: dict[str, bool] = {
 HEMISPHERES = ("L", "R", "LR")
 PORT_DIRECTIONS = ("in", "out")
 GATES = ("open", "closed")
+
+MATCH_RULES: dict[str, Callable[[str, str], bool]] = {
+    "substring_casefold": lambda focus, content: focus.casefold() in content.casefold(),
+}
+"""Match rule name -> (focus, content) -> whether the content matches the focus setting."""
 
 
 @dataclass(frozen=True)
@@ -87,6 +93,20 @@ class Relay:
 
 
 @dataclass(frozen=True)
+class AttentionRoute:
+    path: tuple[str, ...]
+    source: str
+    note: str
+
+
+@dataclass(frozen=True)
+class MatchRule:
+    rule: str
+    source: str
+    note: str
+
+
+@dataclass(frozen=True)
 class Brain:
     sources: dict[str, Source]
     regions: dict[str, Region]
@@ -95,3 +115,5 @@ class Brain:
     memberships: tuple[Membership, ...]
     ports: dict[str, Port]
     relays: tuple[Relay, ...]
+    attention_routes: tuple[AttentionRoute, ...]
+    attention_match: MatchRule | None

@@ -183,3 +183,53 @@ def test_bad_relay_row_fails(data, row, expected):
 def test_loads_without_relay_roles(data):
     (data / "roles" / "sensory_relay.toml").unlink()
     assert load(data).relays == ()
+
+
+ATTENTION = "roles/attention.toml"
+MATCH_ROW = '[[match]]\nrule = "substring_casefold"\nsource = "design"\nnote = "test"\n'
+
+
+def route_row(*path, source="design"):
+    regions = ", ".join(f'"{r}"' for r in path)
+    return f'\n[[route]]\npath = [{regions}]\nsource = "{source}"\nnote = "test"\n'
+
+
+@pytest.mark.parametrize(
+    "row, expected",
+    [
+        (route_row("ctx-A1"), "at least 2"),
+        (route_row("ctx-IPS1", "Ghost"), "Ghost"),
+        (route_row("ctx-DVT", "ctx-V2", "ctx-DVT"), "repeats ctx-DVT"),
+        (route_row("ctx-MIP", "ctx-DVT", "ctx-V1"), "already ends at 'ctx-V1'"),
+        (route_row("ctx-1", "ctx-3b", source="hearsay"), "hearsay"),
+        ("\n" + MATCH_ROW, "only one [[match]]"),
+    ],
+)
+def test_bad_attention_row_fails(data, row, expected):
+    with open(data / ATTENTION, "a", encoding="utf-8") as f:
+        f.write(row)
+    [error] = errors_of(data)
+    assert expected in error
+    assert ATTENTION in error
+
+
+def test_unknown_match_rule_fails(data):
+    path = data / ATTENTION
+    path.write_text(path.read_text(encoding="utf-8").replace('"substring_casefold"', '"sounds_like"'), encoding="utf-8")
+    [error] = errors_of(data)
+    assert "sounds_like" in error and "substring_casefold" in error
+
+
+def test_attention_routes_need_a_match_row(data):
+    path = data / ATTENTION
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text[: text.index("[[match]]")], encoding="utf-8")
+    [error] = errors_of(data)
+    assert ATTENTION in error and "[[match]]" in error
+
+
+def test_loads_without_attention_roles(data):
+    (data / ATTENTION).unlink()
+    brain = load(data)
+    assert brain.attention_routes == ()
+    assert brain.attention_match is None
