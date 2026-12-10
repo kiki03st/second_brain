@@ -3,12 +3,13 @@ import os
 import sys
 from pathlib import Path
 
+from brain.circuit import NotStarted, RoleFailed, RoleResult
 from brain.load import DATA_DIR, ValidationError, load
 from brain.model import GATES, Brain, Port
 from brain.pathway import Hop
 from brain.roles.attention import Enhanced, EnhancementFailed
 from brain.roles.sensory_relay import Delivered, Failed, Signal, default_gates
-from brain.run import State, process
+from brain.run import ROLES, State, process
 
 
 def children_of(brain: Brain) -> dict[str, list[str]]:
@@ -104,6 +105,10 @@ def show(brain: Brain, args) -> int:
         if rid in route.path:
             place = "설정 보유" if rid == route.path[0] else "강화 영역" if rid == route.path[-1] else "경유"
             roles.append(f"attention  {place}  경로={' → '.join(route.path)}")
+    for circuit in brain.circuits.values():
+        for segment in circuit.segments:
+            if rid in segment.path:
+                roles.append(f"{circuit.id}  단계 {segment.step}  경로={' → '.join(segment.path)}")
     section("역할", roles)
     return 0
 
@@ -123,6 +128,7 @@ def validate(brain: Brain, args) -> int:
     print(f"포트 {len(brain.ports)}")
     print(f"중계 {len(brain.relays)}")
     print(f"주의 경로 {len(brain.attention_routes)}")
+    print(f"회로 역할 {len(brain.circuits)}")
     print("OK")
     return 0
 
@@ -140,8 +146,13 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"  값: {', '.join(GATES)}", file=sys.stderr)
             return 2
         gates[region] = value
+    for role in args.role:
+        if role not in ROLES:
+            print(f"--role {role}: 정의되지 않은 역할입니다", file=sys.stderr)
+            print(f"  역할: {', '.join(ROLES)}", file=sys.stderr)
+            return 2
 
-    outcome = process(brain, State(gates, args.focus), Signal(args.kind, args.content))
+    outcome = process(brain, State(gates, args.focus, frozenset(args.role)), Signal(args.kind, args.content))
     result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
@@ -170,13 +181,35 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"강화  실패  {attention.reason}")
         else:
             print(f"강화  강화 안 됨  {attention.reason}")
+
+    for role, role_result in outcome.roles:
+        print_role(brain, role, role_result)
     return 1 if isinstance(result, Failed) else 0
 
 
-def print_hops(path: tuple[Hop, ...]) -> None:
+def print_role(brain: Brain, role: str, result: RoleResult) -> None:
+    circuit = brain.circuits.get(role)
+    print(f"역할  {role}" + (f"  {circuit.label}  근거={circuit.status}" if circuit else ""))
+    if isinstance(result, NotStarted):
+        print(f"결과  시작 안 함  {result.reason}")
+        return
+    steps = result.trail + (result.stopped,) if isinstance(result, RoleFailed) else result.trail
+    for step in steps:
+        segment = step.segment
+        print(f"  단계 {segment.step}  {segment.label}" + (f"  {segment.path[0]}" if len(segment.path) == 1 else ""))
+        print_hops(step.hops, indent="    ")
+    if isinstance(result, RoleFailed):
+        print(f"결과  실패  {result.reason}")
+        return
+    for omitted in circuit.omitted:
+        print(f"  생략 {omitted.step}  {omitted.reason}")
+    print(f"결과  완료  {result.region}")
+
+
+def print_hops(path: tuple[Hop, ...], indent: str = "  ") -> None:
     for hop in path:
         row = f"포트 {hop.row.id}" if isinstance(hop.row, Port) else f"연결 {hop.row.evidence}"
-        print(f"  {hop.source or '외부'} → {hop.target}  {row}  출처={hop.row.source}")
+        print(f"{indent}{hop.source or '외부'} → {hop.target}  {row}  출처={hop.row.source}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -196,6 +229,9 @@ def main(argv: list[str] | None = None) -> int:
         "--gate", action="append", default=[], metavar="REGION=open|closed", help="override a relay nucleus's gate"
     )
     relay_parser.add_argument("--focus", metavar="WORD", help="focus setting: mark a matching input enhanced")
+    relay_parser.add_argument(
+        "--role", action="append", default=[], metavar="ID", help=f"also run a circuit role ({', '.join(ROLES)})"
+    )
     args = parser.parse_args(argv)
 
     try:

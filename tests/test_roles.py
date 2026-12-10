@@ -8,10 +8,23 @@ from brain import Connection, load
 from brain.circuit import NotStarted, Ran, RoleFailed
 from brain.pathway import passable
 from brain.roles.sensory_relay import Signal, default_gates
-from brain.run import State, process, reached
+from brain.run import ROLES, State, process, reached
+from test_attention import GOLDEN, GOLDEN_RUNS
 
 SURVEY = Path(__file__).resolve().parent.parent / "docs" / "brain-roles.md"
 CIRCUITS = list(load().circuits)
+EXAMPLES = {
+    "sensory_processing": ["relay", "attachment", "report.pdf 봐줘", "--role", "sensory_processing"],
+}
+"""Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
+LESIONS = list(
+    dict.fromkeys(
+        (role, a, b)
+        for role, circuit in load().circuits.items()
+        for segment in circuit.segments
+        for a, b in zip(segment.path, segment.path[1:])
+    )
+)
 
 
 def survey_steps(text: str) -> dict[str, set[int]]:
@@ -140,3 +153,146 @@ def test_without_its_data_the_role_does_not_start(data):
     [(_, result)] = visual(load(data)).roles
     assert isinstance(result, NotStarted)
     assert "sensory_processing" in result.reason
+
+
+def without_roles(argv):
+    kept = list(argv)
+    while "--role" in kept:
+        i = kept.index("--role")
+        del kept[i : i + 2]
+    return kept
+
+
+def role_lines(cli, argv, data=None):
+    """Run argv with and without its --role flags; check the role lines only follow the plain output."""
+    code, out, err = cli(*argv, data=data)
+    plain_code, plain, _ = cli(*without_roles(argv), data=data)
+    assert (code, err) == (plain_code, "")
+    assert out.startswith(plain)
+    return plain, out[len(plain) :].splitlines()
+
+
+def printed_pairs(text):
+    return {frozenset((line.split()[0], line.split()[2])) for line in text.splitlines() if " → " in line}
+
+
+def test_every_circuit_file_is_a_registered_role_with_an_example():
+    assert set(CIRCUITS) == set(ROLES) == set(EXAMPLES)
+
+
+@pytest.mark.parametrize("role", CIRCUITS)
+def test_example_runs_to_completion_along_structure_rows(cli, role):
+    brain = load()
+    circuit = brain.circuits[role]
+    _, lines = role_lines(cli, EXAMPLES[role])
+    assert lines[0] == f"역할  {role}  {circuit.label}  근거={circuit.status}"
+    assert lines[-1] == f"결과  완료  {circuit.segments[-1].path[-1]}"
+    assert sum(line.startswith("  단계 ") for line in lines) == len(circuit.segments)
+    hops = [line.split() for line in lines if line.startswith("    ")]
+    assert [(h[0], h[2]) for h in hops] == [(a, b) for s in circuit.segments for a, b in zip(s.path, s.path[1:])]
+    for a, _, b, kind, evidence, source in hops:
+        row = passable(brain, a, b)
+        assert row is not None
+        assert (kind, evidence, source) == ("연결", row.evidence, f"출처={row.source}")
+
+
+def test_cli_sensory_processing_completed(cli):
+    _, lines = role_lines(cli, EXAMPLES["sensory_processing"])
+    hop = "  연결 tractography_human  출처=rosen2021"
+    omitted = [f"  생략 {o.step}  {o.reason}" for o in load().circuits["sensory_processing"].omitted]
+    assert lines == [
+        "역할  sensory_processing  감각 처리  근거=확립",
+        "  단계 1  1차 시각피질에 도착  ctx-V1",
+        "  단계 2  중간 단계 V4",
+        f"    ctx-V1 → ctx-V4{hop}",
+        "  단계 2  중간 단계 V3A",
+        f"    ctx-V1 → ctx-V3A{hop}",
+        "  단계 2  중간 단계 V7",
+        f"    ctx-V3A → ctx-V7{hop}",
+        "  단계 3  복측 상위 단계 외측 후두 복합체",
+        f"    ctx-V4 → ctx-LO1{hop}",
+        "  단계 3  배측 상위 단계 두정내구 IPS1",
+        f"    ctx-V7 → ctx-IPS1{hop}",
+        "  단계 4  내측 측두엽으로 가는 갈래",
+        f"    ctx-IPS1 → ctx-DVT{hop}",
+        f"    ctx-DVT → ctx-POS1{hop}",
+        f"    ctx-POS1 → ctx-PHA1{hop}",
+        *omitted,
+        "결과  완료  ctx-PHA1",
+    ]
+    assert len(omitted) == 4
+
+
+@pytest.mark.parametrize("role, a, b", LESIONS, ids=[f"{r}:{a}-{b}" for r, a, b in LESIONS])
+def test_cut_hop_fails_the_role_and_leaves_relay_and_attention_alone(data, cli, role, a, b):
+    """The focus is the example's own content, so attention matches and walks its route too."""
+    content = EXAMPLES[role][2]
+    argv = [*EXAMPLES[role], "--focus", content]
+    _, before, _ = cli(*without_roles(argv))
+    cut(data, a, b)
+    code, out, _ = cli("validate", data=data)
+    assert code == 0 and out.endswith("OK\n")
+    plain, lines = role_lines(cli, argv, data=data)
+    assert lines[-1].startswith("결과  실패  ") and a in lines[-1] and b in lines[-1]
+    if frozenset((a, b)) not in printed_pairs(before):
+        assert plain == before
+
+
+def test_cli_sensory_processing_failed_prints_the_steps_and_hops_done(data, cli):
+    _, done = role_lines(cli, EXAMPLES["sensory_processing"])
+    cut(data, "ctx-DVT", "ctx-POS1")
+    _, failed = role_lines(cli, EXAMPLES["sensory_processing"], data=data)
+    stop = done.index("    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021")
+    assert failed == [*done[: stop + 1], "결과  실패  ctx-DVT에서 ctx-POS1로 지나갈 수 있는 연결이 구조에 없습니다"]
+
+
+@pytest.mark.parametrize("role", ROLES)
+@pytest.mark.parametrize("name", GOLDEN_RUNS)
+def test_role_lines_follow_the_unchanged_relay_lines(cli, name, role):
+    code, out, err = cli("relay", *GOLDEN_RUNS[name], "--role", role)
+    golden = (GOLDEN / name).read_text(encoding="utf-8")
+    assert (code, err) == (1 if name == "relay_unknown_kind.txt" else 0, "")
+    assert out.startswith(golden + f"역할  {role}")
+
+
+@pytest.mark.parametrize(
+    "args", [("human_text", "report"), ("tool_result", "report"), ("attachment", "report", "--gate", "LGd=closed")]
+)
+def test_cli_input_that_did_not_arrive_at_v1_does_not_start_sensory_processing(cli, args):
+    _, lines = role_lines(cli, ["relay", *args, "--role", "sensory_processing"])
+    assert lines == [
+        "역할  sensory_processing  감각 처리  근거=확립",
+        "결과  시작 안 함  ctx-V1에 도착한 앞 역할의 결과가 없습니다",
+    ]
+
+
+def test_cli_role_flag_position_and_repeats_do_not_change_the_output(cli):
+    expected = cli(*EXAMPLES["sensory_processing"])
+    assert cli("relay", "--role", "sensory_processing", "attachment", "report.pdf 봐줘") == expected
+    assert cli(*EXAMPLES["sensory_processing"], "--role", "sensory_processing") == expected
+
+
+def test_cli_unknown_role_exits_2_and_lists_the_roles(cli):
+    code, out, err = cli("relay", "attachment", "x", "--role", "sensory_processing", "--role", "dreaming")
+    assert (code, out) == (2, "")
+    assert "dreaming" in err
+    for role in ROLES:
+        assert role in err
+
+
+def test_cli_show_lists_the_circuit_role_steps_on_a_region(cli):
+    _, out, _ = cli("show", "ctx-V1")
+    assert out.endswith(
+        "역할 (4)\n"
+        "  attention  강화 영역  경로=ctx-IPS1 → ctx-DVT → ctx-V1\n"
+        "  sensory_processing  단계 1  경로=ctx-V1\n"
+        "  sensory_processing  단계 2  경로=ctx-V1 → ctx-V4\n"
+        "  sensory_processing  단계 2  경로=ctx-V1 → ctx-V3A\n"
+    )
+    _, out, _ = cli("show", "ctx-POS1")
+    assert out.endswith("역할 (1)\n  sensory_processing  단계 4  경로=ctx-IPS1 → ctx-DVT → ctx-POS1 → ctx-PHA1\n")
+
+
+def test_cli_validate_counts_circuit_roles(cli):
+    _, out, _ = cli("validate")
+    assert out.endswith("주의 경로 1\n회로 역할 1\nOK\n")

@@ -236,9 +236,9 @@ def test_cli_empty_focus_exits_2(cli):
 @pytest.mark.parametrize("region, place", [("ctx-IPS1", "설정 보유"), ("ctx-DVT", "경유"), ("ctx-V1", "강화 영역")])
 def test_cli_show_lists_the_attention_role(cli, region, place):
     _, out, _ = cli("show", region)
-    assert f"역할 (1)\n  attention  {place}  경로=ctx-IPS1 → ctx-DVT → ctx-V1\n" in out
+    assert f"\n  attention  {place}  경로=ctx-IPS1 → ctx-DVT → ctx-V1\n" in out.split("\n역할 (")[1]
 
 
 def test_cli_validate_counts_attention_routes(cli):
     _, out, _ = cli("validate")
-    assert "주의 경로 1\nOK\n" in out
+    assert "주의 경로 1\n" in out

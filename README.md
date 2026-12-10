@@ -2,7 +2,8 @@
 
 A structure-only model of the human brain: which regions exist, what each belongs to, how they
 connect, and which networks group them. Every row names its source. Functions (roles) sit on top of
-the structure as separate data and code: the sensory relay, then attention.
+the structure as separate data and code: the sensory relay, attention, and the circuit roles of
+`docs/brain-roles.md`, starting with sensory processing.
 Python 3.13 standard library only; tests use pytest.
 
 ## Commands
@@ -11,7 +12,7 @@ Python 3.13 standard library only; tests use pytest.
 python -m brain tree [--depth N] [--root ID]   # the hierarchy, root first, children in file order
 python -m brain show <region>                  # one region: 상위 chain, 하위 count, 연결, 네트워크, 포트
 python -m brain validate                       # counts and OK, or every error and exit 1
-python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD]
+python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD] [--role ID ...]
                                                # pass an outside input through its thalamic relay
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
@@ -39,6 +40,15 @@ only forward). Attention never blocks or changes the input, and the exit code fo
 alone. Without `--focus` the output is exactly what it was before attention existed (checked against
 `tests/golden/`). An empty `--focus` exits 2.
 
+`--role ID` runs a circuit role after the relay and attention; repeat it for more roles. The role
+lines follow the unchanged relay and attention lines, one block per role in the order of `ROLES` in
+`brain/run.py`: `역할  <id>  <label>  근거=<status>`, then each step done (`단계 <n>  <label>` and its
+hops), the omitted steps (`생략`), and `결과  완료  <region>`. A role whose entry region no earlier
+result points at prints `결과  시작 안 함  <reason>`. A missing connection prints the steps and hops
+done so far and `결과  실패  <reason>`. The exit code still follows the relay alone. An unknown id
+exits 2 and lists the roles. `show` lists each circuit role step a region is on, and `validate`
+counts the circuit roles.
+
 ## Data layout
 
 ```
@@ -52,11 +62,12 @@ brain/data/
   interface.toml                 computer mapping (ports); brain data never refers to it
   roles/sensory_relay.toml       sensory relay: input kind, relay nucleus, target area, default gate
   roles/attention.toml           attention: routes (attention region ... sensory area), match rule
+  roles/<role>.toml              every other file: one circuit role (sensory_processing.toml first)
 ```
 
 The loader (`brain/load.py`) reads every `*.toml` in `regions/`, `connections/` and `networks/`,
-plus `sources.toml`, `interface.toml`, `roles/sensory_relay.toml` and `roles/attention.toml`, then
-validates everything in one pass and reports all errors together. Row schemas are the frozen
+plus `sources.toml`, `interface.toml`, `roles/sensory_relay.toml`, `roles/attention.toml` and each
+circuit role file in `roles/`, then validates everything in one pass and reports all errors together. Row schemas are the frozen
 dataclasses in `brain/model.py`. Evidence kinds and whether each may be directed live in
 `EVIDENCE_KINDS` there, and the one implementation of each attention match rule in `MATCH_RULES`.
 
@@ -98,15 +109,57 @@ The sensory relay is the template. A role attaches to the structure in three par
 Attention follows the same three parts. Its route steps use `brain/pathway.py: passable`, which
 also crosses undirected connections, while the relay keeps to directed ones.
 
+### Adding a circuit role
+
+The roles of `docs/brain-roles.md` after attention are circuit roles. Each is a walk through the
+structure in steps, and all of them share one engine, `brain/circuit.py`. Adding one takes four
+parts:
+
+1. One TOML, `brain/data/roles/<role id>.toml`. The file name is the role id.
+
+   ```toml
+   [role]
+   id = "sensory_processing"
+   label = "감각 처리"           # the `###` heading in docs/brain-roles.md
+   status = "확립"               # that role's 근거 상태 cell in the summary table
+   source = "brain_roles"        # brain_roles or design; brain_roles needs a locator
+   locator = "감각 처리"         # optional: stance, note
+
+   [[segment]]                   # one stretch of a document step, walked in file order
+   step = 2
+   label = "중간 단계 V4"
+   path = ["ctx-V1", "ctx-V4"]   # regions in signal order; consecutive pairs must be passable
+   source = "brain_roles"
+   locator = "감각 처리 2"       # "<heading> <step number>"; optional: note
+
+   [[omitted]]                   # a document step the structure cannot carry, and why
+   step = 2
+   reason = "..."
+   source = "brain_roles"
+   locator = "감각 처리 2"
+   ```
+
+   The first segment's first region is the entry. Every later segment starts at a region an
+   earlier segment reaches. The loader does not check connections, so a lesioned brain validates.
+2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, reached)` that returns
+   `run_role(brain, "<role id>", reached)`. It names no region.
+3. One registry line in `ROLES` in `brain/run.py`. Its position sets when the role runs.
+4. One `EXAMPLES` entry in `tests/test_roles.py`: arguments that run the role to completion. The
+   tests then check the role's rows against the document, run the example, and cut each hop of the
+   role in turn.
+
 ## How roles exchange
 
-1. A role's result points at a region (`Delivered.region`, `Enhanced.region`).
+1. A role's result points at a region (`Delivered.region`, `Enhanced.region`, `Ran.region`). A
+   circuit role starts only when its entry region is one of `reached()` in `brain/run.py`: the
+   regions the relay and attention results point at, and every region on the trail of a circuit
+   role that ran before it.
 2. A role only reads other roles' results and adds its own; it never edits them. Attention gets an
    `Arrival` built from the relay's `Delivered`, never the relay result itself, and a test checks
    that every relay result equals `relay()` run alone.
-3. Which roles run, and in what order, is decided in one place: `process()` in `brain/run.py`.
-   Roles do not import each other; what they share (`Hop`, `Arrival`, `directed`, `passable`) lives
-   in `brain/pathway.py`.
+3. Which roles run, and in what order, is decided in one place: `process()` and `ROLES` in
+   `brain/run.py`. Roles do not import each other; what they share (`Hop`, `Arrival`, `directed`,
+   `passable`) lives in `brain/pathway.py`, and the circuit engine lives in `brain/circuit.py`.
 
 ## Regenerating
 
