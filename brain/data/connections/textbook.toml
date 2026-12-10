@@ -340,3 +340,23 @@ species = "human"
 source = "openstax_ibn"
 locator = "modules/m00040/index.cnxml para para-00039"
 note = "Text: ... into the VPMpc, and then into the GC. para-00040 places the gustatory cortex along the anterior insular lobe and frontal operculum; mapped to the Glasser section that holds both. The text is about taste. Added for the interoception role."
+
+[[connection]]
+a = "sec-superior_parietal_cortex"
+b = "sec-premotor_cortex"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00020/index.cnxml para para-00067"
+note = "Text: calculations of vector trajectories in regions like the posterior parietal cortex and the cerebellum are sent forward toward the premotor cortex. The text says posterior parietal cortex, which also covers the inferior parietal section; mapped to the Glasser superior parietal section, which holds the intraparietal reach areas. The paragraph describes monkey reaching experiments in a human textbook. Added for the motor role."
+
+[[connection]]
+a = "Cb"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46604/index.cnxml para fs-id2307969"
+note = "Text: the superior cerebellar peduncle is the major output of the cerebellum, divided between the red nucleus and the thalamus, which will return cerebellar processing to the motor cortex. No thalamic nucleus is named. Added for the motor role."

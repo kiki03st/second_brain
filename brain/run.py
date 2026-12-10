@@ -12,6 +12,7 @@ from brain.roles.declarative_memory import declarative_memory
 from brain.roles.evidence_accumulation import evidence_accumulation
 from brain.roles.interoception import interoception
 from brain.roles.language import language
+from brain.roles.motor_control import motor_control
 from brain.roles.reorienting import reorienting
 from brain.roles.salience import salience
 from brain.roles.self_generated_thought import self_generated_thought
@@ -29,6 +30,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "valuation": valuation,
     "evidence_accumulation": evidence_accumulation,
     "action_selection": action_selection,
+    "motor_control": motor_control,
     "working_memory": working_memory,
     "self_generated_thought": self_generated_thought,
     "interoception": interoception,

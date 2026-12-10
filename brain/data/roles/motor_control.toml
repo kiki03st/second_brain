@@ -1,0 +1,51 @@
+# Motor planning and execution (docs/brain-roles.md, "운동 계획과 실행"). Four areas divide the
+# work: parietal cortex estimates the state, the basal ganglia evaluate it, premotor and primary
+# motor cortex turn it into a command, and the cerebellum predicts the result and corrects the
+# command. None of the computations is done; the role shows the paths between the four.
+
+[role]
+id = "motor_control"
+label = "운동 계획과 실행"
+status = "모형"
+source = "brain_roles"
+locator = "운동 계획과 실행"
+
+[[segment]]
+step = 1
+label = "두정피질이 몸과 환경의 현재 상태를 추정"
+path = ["ctx-IPS1", "ctx-MIP"]
+source = "brain_roles"
+locator = "운동 계획과 실행 1"
+note = "Starts at ctx-IPS1, where sensory processing step 3 ends; Glasser files it under dorsal stream visual cortex, so the segment goes one row on to ctx-MIP in the superior parietal section. ctx-7PL is the same distance. Predicted and actual feedback are not represented."
+
+[[segment]]
+step = 2
+label = "기저핵이 비용과 보상을 평가"
+path = ["Cx", "Str"]
+source = "brain_roles"
+locator = "운동 계획과 실행 2"
+note = "The textbook states the input to the basal nuclei for the cortex as a whole (decision 3). The survey names no nucleus beyond 'basal ganglia', so the segment ends at the striatum, their input."
+
+[[segment]]
+step = 3
+label = "전운동피질과 1차 운동피질이 운동 명령으로 바꿈"
+path = ["sec-superior_parietal_cortex", "sec-premotor_cortex", "ctx-4"]
+source = "brain_roles"
+locator = "운동 계획과 실행 3"
+note = "The textbook states parietal-to-premotor and premotor-to-primary-motor at this level (decision 3). Primary motor cortex is ctx-4. The command is not represented, and the structure has no spinal cord to send it to."
+
+[[segment]]
+step = 4
+label = "소뇌가 운동 명령을 받음"
+path = ["Cx", "Pons", "Cb"]
+source = "brain_roles"
+locator = "운동 계획과 실행 4"
+note = "The textbook states the descent to the pons for the cerebrum as a whole. The prediction of the sensory result is not computed."
+
+[[segment]]
+step = 4
+label = "소뇌의 출력이 시상을 거쳐 피질로 돌아가 명령을 보정"
+path = ["Cb", "TH", "Cx"]
+source = "brain_roles"
+locator = "운동 계획과 실행 4"
+note = "The textbook says the thalamus returns cerebellar processing to the motor cortex; the thalamus-to-cortex row in the structure is for the cortex as a whole, so the segment ends at Cx and not at ctx-4 (decision 3)."

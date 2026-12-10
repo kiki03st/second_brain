@@ -30,6 +30,7 @@ EXAMPLES = {
     "evidence_accumulation": [
         "relay", "attachment", "점 움직임.gif", "--role", "sensory_processing", "--role", "evidence_accumulation",
     ],
+    "motor_control": ["relay", "attachment", "버튼.png", "--role", "sensory_processing", "--role", "motor_control"],
     "interoception": ["relay", "human_text", "x", "--body", "--role", "interoception"],
     "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
@@ -499,3 +500,8 @@ def test_cli_action_selection_starts_from_any_cortical_arrival(cli, kind):
 def test_cli_action_selection_does_not_start_when_the_relay_is_closed(cli):
     _, out, _ = cli("relay", "tool_result", "x", "--gate", "VPL=closed", "--role", "action_selection")
     assert out.splitlines()[-1] == "결과  시작 안 함  Cx에 도착한 앞 역할의 결과가 없습니다"
+
+
+def test_cli_motor_control_needs_sensory_processing_to_reach_its_entry(cli):
+    _, out, _ = cli("relay", "attachment", "x", "--role", "motor_control")
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-IPS1에 도착한 앞 역할의 결과가 없습니다"
