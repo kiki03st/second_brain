@@ -10,6 +10,7 @@ from brain.roles.attention import attend
 from brain.roles.conflict_monitoring import conflict_monitoring
 from brain.roles.declarative_memory import declarative_memory
 from brain.roles.evidence_accumulation import evidence_accumulation
+from brain.roles.habit import habit
 from brain.roles.interoception import interoception
 from brain.roles.language import language
 from brain.roles.motor_control import motor_control
@@ -29,6 +30,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "salience": salience,
     "declarative_memory": declarative_memory,
     "valuation": valuation,
+    "habit": habit,
     "evidence_accumulation": evidence_accumulation,
     "action_selection": action_selection,
     "motor_control": motor_control,

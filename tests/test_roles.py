@@ -31,6 +31,10 @@ EXAMPLES = {
         "relay", "attachment", "점 움직임.gif", "--role", "sensory_processing", "--role", "evidence_accumulation",
     ],
     "motor_control": ["relay", "attachment", "버튼.png", "--role", "sensory_processing", "--role", "motor_control"],
+    "habit": [
+        "relay", "attachment", "견적서.pdf",
+        "--role", "sensory_processing", "--role", "valuation", "--role", "habit",
+    ],
     "interoception": ["relay", "human_text", "x", "--body", "--role", "interoception"],
     "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
     "reward_prediction_error": ["relay", "human_text", "x", "--surprise", "--role", "reward_prediction_error"],
@@ -512,3 +516,8 @@ def test_cli_reward_prediction_error_needs_the_surprise_mark(cli):
     _, out, _ = cli("relay", "human_text", "x", "--role", "reward_prediction_error")
     assert out.splitlines()[-1] == "결과  시작 안 함  예측과 다른 결과가 없습니다 (--surprise 표시 없음)"
     assert cli("relay", "human_text", "x", "--surprise")[1] == cli("relay", "human_text", "x")[1]
+
+
+def test_cli_habit_needs_valuation_to_reach_its_entry(cli):
+    _, out, _ = cli("relay", "attachment", "x", "--role", "sensory_processing", "--role", "habit")
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-OFC에 도착한 앞 역할의 결과가 없습니다"

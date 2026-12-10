@@ -1,0 +1,40 @@
+# Habit and procedural memory (docs/brain-roles.md, "습관과 절차기억"). Early in learning the
+# dorsomedial striatum and orbitofrontal cortex represent the relation between action and
+# outcome; with long training the dorsolateral striatum takes over. The structure's striatum has
+# caudate, putamen and accumbens but no dorsomedial or dorsolateral part, and nothing is kept
+# between runs, so only the early step can be shown.
+
+[role]
+id = "habit"
+label = "습관과 절차기억"
+status = "확립(설치류)"
+source = "brain_roles"
+locator = "습관과 절차기억"
+
+[[segment]]
+step = 1
+label = "안와전두피질이 행동과 결과의 관계를 표상"
+path = ["ctx-OFC"]
+source = "brain_roles"
+locator = "습관과 절차기억 1"
+note = "Starts at ctx-OFC, which the valuation role reaches. The relation between action and outcome is not represented."
+
+[[segment]]
+step = 1
+label = "피질에서 선조체로"
+path = ["Cx", "Str"]
+source = "brain_roles"
+locator = "습관과 절차기억 1"
+note = "The textbook states the input to the striatum for the cortex as a whole; it is not read as ctx-OFC's own connection (decision 3). The dorsomedial striatum has no region, so the segment ends at the striatum as a whole. The textbook says caudate and putamen are not distinct in most species, so neither is used as the dorsomedial part."
+
+[[omitted]]
+step = 2
+reason = "The dorsolateral striatum taking over after long training: the structure has no dorsolateral part of the striatum, and training needs state kept between runs, which does not exist yet."
+source = "brain_roles"
+locator = "습관과 절차기억 2"
+
+[[omitted]]
+step = 3
+reason = "The two modes existing together and switching: needs both step 1 and step 2."
+source = "brain_roles"
+locator = "습관과 절차기억 3"
