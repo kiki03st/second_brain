@@ -21,6 +21,7 @@ EXAMPLES = {
         "--role", "sensory_processing", "--role", "reorienting",
     ],
     "salience": ["relay", "human_text", "서버가 내려갔어", "--urgent", "--role", "salience"],
+    "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
 LESIONS = list(
@@ -417,3 +418,21 @@ def test_cli_salience_starts_only_from_the_auditory_area(cli, kind):
 def test_a_segment_may_start_at_a_region_that_contains_a_walked_area(cli):
     _, out, _ = cli(*EXAMPLES["salience"])
     assert "    sec-insular_and_frontal_opercular_cortex → sec-anterior_cingulate_and_medial_prefrontal_cortex  연결 pathway_textbook  출처=openstax_ibn" in out
+
+
+def test_cli_working_memory_needs_a_goal(cli):
+    _, out, _ = cli("relay", "tool_result", "x", "--role", "working_memory")
+    assert out.splitlines()[-1] == "결과  시작 안 함  유지할 목표가 없습니다"
+
+
+def test_cli_working_memory_starts_from_its_goal_whatever_arrived(cli):
+    for kind in ("human_text", "attachment", "tool_result"):
+        _, out, _ = cli("relay", kind, "x", "--goal", "g", "--role", "working_memory")
+        assert out.splitlines()[-1] == "결과  완료  ctx-A1"
+    _, out, _ = cli("relay", "attachment", "x", "--gate", "LGd=closed", "--goal", "g", "--role", "working_memory")
+    assert out.splitlines()[-1] == "결과  완료  ctx-A1"
+
+
+def test_cli_goal_alone_changes_nothing_and_an_empty_goal_exits_2(cli):
+    assert cli("relay", "attachment", "x", "--goal", "g")[1] == cli("relay", "attachment", "x")[1]
+    assert cli("relay", "attachment", "x", "--goal", " ")[0] == 2

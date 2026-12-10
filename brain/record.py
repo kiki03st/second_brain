@@ -13,6 +13,7 @@ class State:
     focus: str | None
     roles: frozenset[str] = frozenset()
     urgent: bool = False
+    goal: str | None = None
 
 
 @dataclass(frozen=True)

@@ -137,6 +137,9 @@ def relay_cmd(brain: Brain, args) -> int:
     if args.focus is not None and not args.focus.strip():
         print("--focus: 빈 설정은 쓸 수 없습니다", file=sys.stderr)
         return 2
+    if args.goal is not None and not args.goal.strip():
+        print("--goal: 빈 목표는 쓸 수 없습니다", file=sys.stderr)
+        return 2
     gates = default_gates(brain)
     for item in args.gate:
         region, _, value = item.partition("=")
@@ -152,7 +155,7 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"  역할: {', '.join(ROLES)}", file=sys.stderr)
             return 2
 
-    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent), Signal(args.kind, args.content))
+    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent, args.goal), Signal(args.kind, args.content))
     result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
@@ -240,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     relay_parser.add_argument(
         "--urgent", action="store_true", help="mark the input important (state for the reorienting role)"
     )
+    relay_parser.add_argument("--goal", metavar="TEXT", help="goal to hold (state for the working memory role)")
     args = parser.parse_args(argv)
 
     try:

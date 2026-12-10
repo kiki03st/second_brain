@@ -306,3 +306,10 @@ def test_circuit_has_at_most_one_trigger(data):
     with open(data / "roles" / "reorienting.toml", "a", encoding="utf-8") as f:
         f.write('\n[[trigger]]\nrule = "urgent_and_not_enhanced"\nsource = "design"\n')
     assert any("at most one [[trigger]]" in e for e in errors_of(data))
+
+
+def test_an_entry_segment_may_start_anywhere(data):
+    assert set(load(data).circuits["working_memory"].segments[1].path) == {"ctx-45"}
+    path = data / "roles" / "working_memory.toml"
+    path.write_text(path.read_text(encoding="utf-8").replace("entry = true\n", ""), encoding="utf-8")
+    assert any("which no earlier segment reaches" in e for e in errors_of(data))

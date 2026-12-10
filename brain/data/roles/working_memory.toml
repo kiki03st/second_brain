@@ -1,0 +1,68 @@
+# Working memory (docs/brain-roles.md, "작업기억"). Lateral prefrontal cortex holds the goal and
+# directs attention to the representation in posterior sensory cortex. The role starts from the goal
+# it holds (state), not from an input, so its entries are the prefrontal areas.
+
+[role]
+id = "working_memory"
+label = "작업기억"
+status = "논쟁"
+source = "brain_roles"
+locator = "작업기억"
+stance = "Prefrontal cortex is the controller that selects and holds posterior representations, and an item outside attention stays as a latent state without ongoing activity (Rose 2016), not as persistent firing. Chosen by the human (docs/decisions.md)."
+
+[[trigger]]
+rule = "goal_given"
+source = "design"
+note = "The role starts when the human gives a goal (--goal). The goal is the role's own state; it lives outside the structure and is not kept between runs."
+
+[[segment]]
+step = 2
+label = "전전두피질이 목표를 유지 (등쪽)"
+path = ["ctx-8C"]
+entry = true
+source = "brain_roles"
+locator = "작업기억 2"
+note = "Lateral prefrontal cortex mapped to ctx-8C, a dorsolateral prefrontal member of the CAB-NP frontoparietal network and the lateral prefrontal area nearest to ctx-3b in the structure."
+
+[[segment]]
+step = 2
+label = "전전두피질이 목표를 유지 (배쪽)"
+path = ["ctx-45"]
+entry = true
+source = "brain_roles"
+locator = "작업기억 2"
+note = "Lateral prefrontal cortex mapped also to ctx-45 (ventrolateral, inferior frontal), the lateral prefrontal area nearest to ctx-A1 in the structure."
+
+[[segment]]
+step = 3
+label = "체감각 표상으로 주의를 향하게 함"
+path = ["ctx-8C", "ctx-55b", "ctx-3b"]
+source = "brain_roles"
+locator = "작업기억 3"
+note = "Posterior sensory cortex: ctx-3b, where a tool result arrives (the content representation of step 1 is the sensory relay's record). ctx-55b is not named in the document."
+
+[[segment]]
+step = 3
+label = "청각 표상으로 주의를 향하게 함"
+path = ["ctx-45", "ctx-MI", "ctx-Ig", "ctx-A1"]
+source = "brain_roles"
+locator = "작업기억 3"
+note = "Posterior sensory cortex: ctx-A1, where human text arrives. ctx-MI and ctx-Ig (insula) are not named in the document; they are the shortest path in the structure."
+
+[[omitted]]
+step = 3
+reason = "Visual representation: the nearest lateral prefrontal areas are 5 segments from ctx-V1, over the limit of 3."
+source = "brain_roles"
+locator = "작업기억 3"
+
+[[omitted]]
+step = 4
+reason = "Attended items staying active and unattended items staying latent: this needs items held from earlier inputs, and no state is kept between runs yet."
+source = "brain_roles"
+locator = "작업기억 4"
+
+[[omitted]]
+step = 5
+reason = "Bringing a representation back to guide a response: needs a held item from an earlier input, and no state is kept between runs yet."
+source = "brain_roles"
+locator = "작업기억 5"

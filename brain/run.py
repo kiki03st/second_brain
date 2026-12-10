@@ -10,6 +10,7 @@ from brain.roles.language import language
 from brain.roles.reorienting import reorienting
 from brain.roles.salience import salience
 from brain.roles.sensory_processing import sensory_processing
+from brain.roles.working_memory import working_memory
 from brain.roles.sensory_relay import Delivered, Signal, relay
 
 ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
@@ -17,6 +18,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "language": language,
     "reorienting": reorienting,
     "salience": salience,
+    "working_memory": working_memory,
 }
 """Circuit roles in the order they run, after the relay and attention."""
 

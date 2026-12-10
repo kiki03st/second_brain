@@ -120,6 +120,8 @@ class Segment:
     source: str
     locator: str | None = None
     note: str | None = None
+    entry: bool = False
+    """A place the role can start. The first segment is always one."""
 
 
 @dataclass(frozen=True)
@@ -130,7 +132,7 @@ class Omitted:
     locator: str | None = None
 
 
-TRIGGER_RULES = ("urgent", "urgent_and_not_enhanced")
+TRIGGER_RULES = ("goal_given", "urgent", "urgent_and_not_enhanced")
 """Conditions, beyond a reached entry region, under which a circuit role starts. The role's module
 implements its rule; the data row records that the rule is this project's own choice."""
 

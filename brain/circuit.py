@@ -40,21 +40,30 @@ class RoleFailed:
 RoleResult = Ran | NotStarted | RoleFailed
 
 
-def run_role(brain: Brain, role: str, reached: frozenset[str]) -> RoleResult:
+def run_role(brain: Brain, role: str, reached: frozenset[str], held: bool = False) -> RoleResult:
     circuit = brain.circuits.get(role)
     if circuit is None:
         return NotStarted(role, f"역할 데이터 roles/{role}.toml 파일이 없습니다")
-    return run_circuit(brain, circuit, reached)
+    return run_circuit(brain, circuit, reached, held)
 
 
-def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str]) -> RoleResult:
-    """Walk the segments in file order. A missing connection stops that segment; a later segment
-    runs only if its first region was walked, so a branch that does not depend on the break goes on."""
-    entry = circuit.segments[0].path[0]
-    if entry not in containing(brain, reached):
-        return NotStarted(circuit.id, f"{entry}에 도착한 앞 역할의 결과가 없습니다")
+def entries(circuit: Circuit) -> tuple[str, ...]:
+    """The regions the role can start at: the first segment's first region and every `entry` one."""
+    starts = [s.path[0] for i, s in enumerate(circuit.segments) if i == 0 or s.entry]
+    return tuple(dict.fromkeys(starts))
+
+
+def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: bool = False) -> RoleResult:
+    """Walk the segments in file order. The role starts at each entry an earlier result points at,
+    or at every entry when `held`: the role starts from state it holds itself, not from an input.
+    A missing connection stops that segment; a later segment runs only if its first region was
+    walked, so a branch that does not depend on the break goes on."""
+    within = containing(brain, reached)
+    seeds = {entry for entry in entries(circuit) if held or entry in within}
+    if not seeds:
+        return NotStarted(circuit.id, f"{', '.join(entries(circuit))}에 도착한 앞 역할의 결과가 없습니다")
     trail: tuple[StepDone, ...] = ()
-    walked = {entry}
+    walked = set(seeds)
     first: tuple[str, str] | None = None
     for segment in circuit.segments:
         if segment.path[0] not in containing(brain, walked):
