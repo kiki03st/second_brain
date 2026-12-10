@@ -220,7 +220,7 @@ def test_cli_sensory_processing_completed(cli):
         *omitted,
         "결과  완료  ctx-PHA1",
     ]
-    assert len(omitted) == 4
+    assert len(omitted) == 3
 
 
 @pytest.mark.parametrize("role, a, b", LESIONS, ids=[f"{r}:{a}-{b}" for r, a, b in LESIONS])

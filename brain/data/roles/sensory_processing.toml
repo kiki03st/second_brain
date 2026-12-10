@@ -41,6 +41,14 @@ locator = "감각 처리 2"
 note = "The document lists V7 among the intermediate areas without saying what feeds it. ctx-V3A is the document-named area the structure connects to ctx-V7."
 
 [[segment]]
+step = 2
+label = "중간 단계 MT"
+path = ["ctx-V7", "ctx-PGp", "ctx-MT"]
+source = "brain_roles"
+locator = "감각 처리 2"
+note = "The document lists MT among the intermediate areas without saying what feeds it. ctx-V7 is the document-named area nearest to ctx-MT in the structure (2 segments); ctx-PGp is not named in the document."
+
+[[segment]]
 step = 3
 label = "복측 상위 단계 외측 후두 복합체"
 path = ["ctx-V4", "ctx-LO1"]
@@ -64,12 +72,6 @@ locator = "감각 처리 4"
 note = "Posterior parietal to medial temporal branch (navigation). ctx-DVT and ctx-POS1 are not named in the document; they are the shortest path in the structure from ctx-IPS1 to a medial temporal area (ctx-PHA1, parahippocampal)."
 
 [[omitted]]
-step = 2
-reason = "MT: the shortest path in the structure from ctx-V1 to ctx-MT has 4 segments (through ctx-DVT, ctx-IPS1, ctx-PGp), over the limit of 3."
-source = "brain_roles"
-locator = "감각 처리 2"
-
-[[omitted]]
 step = 3
 reason = "IPS2: the Glasser parcellation has no IPS2 area."
 source = "brain_roles"
@@ -77,12 +79,12 @@ locator = "감각 처리 3"
 
 [[omitted]]
 step = 4
-reason = "Branch to prefrontal cortex: the shortest path from ctx-IPS1 to a lateral prefrontal area (ctx-46) has 7 segments."
+reason = "Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3."
 source = "brain_roles"
 locator = "감각 처리 4"
 
 [[omitted]]
 step = 4
-reason = "Branch to premotor cortex: the shortest path from ctx-IPS1 to a premotor area (ctx-6a) has 6 segments."
+reason = "Branch to premotor cortex: the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3."
 source = "brain_roles"
 locator = "감각 처리 4"
