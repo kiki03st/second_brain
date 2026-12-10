@@ -24,6 +24,7 @@ EXAMPLES = {
     "declarative_memory": [
         "relay", "attachment", "회의록.pdf", "--role", "sensory_processing", "--role", "declarative_memory",
     ],
+    "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
@@ -445,3 +446,8 @@ def test_cli_declarative_memory_needs_sensory_processing_to_reach_its_entry(cli)
     _, out, _ = cli("relay", "attachment", "x", "--role", "declarative_memory")
     assert out.splitlines()[-1] == "결과  시작 안 함  ctx-PHA1에 도착한 앞 역할의 결과가 없습니다"
 
+
+def test_cli_self_generated_thought_needs_the_idle_mark(cli):
+    _, out, _ = cli("relay", "human_text", "x", "--role", "self_generated_thought")
+    assert out.splitlines()[-1].startswith("결과  시작 안 함  바깥 과제에 매여 있습니다")
+    assert cli("relay", "human_text", "x", "--idle")[1] == cli("relay", "human_text", "x")[1]

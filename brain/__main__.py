@@ -155,7 +155,7 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"  역할: {', '.join(ROLES)}", file=sys.stderr)
             return 2
 
-    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent, args.goal), Signal(args.kind, args.content))
+    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle), Signal(args.kind, args.content))
     result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
@@ -244,6 +244,9 @@ def main(argv: list[str] | None = None) -> int:
         "--urgent", action="store_true", help="mark the input important (state for the reorienting role)"
     )
     relay_parser.add_argument("--goal", metavar="TEXT", help="goal to hold (state for the working memory role)")
+    relay_parser.add_argument(
+        "--idle", action="store_true", help="not tied to an outside task (state for self-generated thought)"
+    )
     args = parser.parse_args(argv)
 
     try:

@@ -14,6 +14,7 @@ class State:
     roles: frozenset[str] = frozenset()
     urgent: bool = False
     goal: str | None = None
+    idle: bool = False
 
 
 @dataclass(frozen=True)
