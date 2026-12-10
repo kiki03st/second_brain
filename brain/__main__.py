@@ -128,7 +128,7 @@ def validate(brain: Brain, args) -> int:
 
 
 def relay_cmd(brain: Brain, args) -> int:
-    if args.focus == "":
+    if args.focus is not None and not args.focus.strip():
         print("--focus: 빈 설정은 쓸 수 없습니다", file=sys.stderr)
         return 2
     gates = default_gates(brain)
