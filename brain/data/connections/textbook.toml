@@ -310,3 +310,13 @@ species = "human"
 source = "openstax_ibn"
 locator = "modules/m00010/index.cnxml para para-00015"
 note = "Text: neurons in VPL are the third-order neurons that project to the primary somatosensory cortex (S1). Mapped to Glasser area 3b, which Glasser names primary sensory cortex."
+
+[[connection]]
+a = "sec-insular_and_frontal_opercular_cortex"
+b = "sec-anterior_cingulate_and_medial_prefrontal_cortex"
+directed = false
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00046/index.cnxml para para-00020"
+note = "Text: the insula has bi-directional communication with other cortical regions, among them the anterior cingulate cortex. The text says insula and anterior cingulate cortex; mapped to the Glasser sections that contain them, which are wider (the insular section includes frontal opercular areas, the cingulate section includes medial prefrontal areas). Added for the salience role."

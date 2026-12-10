@@ -1,0 +1,76 @@
+# Salience detection and switching (docs/brain-roles.md, "현저성 감지와 전환"). The anterior insula,
+# with the anterior cingulate, marks an important event and the central executive network is engaged
+# while the default mode network is disengaged. Auditory entry only: see the omitted rows.
+
+[role]
+id = "salience"
+label = "현저성 감지와 전환"
+status = "논쟁"
+source = "brain_roles"
+locator = "현저성 감지와 전환"
+stance = "The central executive network, not the salience network, disengages the default mode network (Chen 2013, direct stimulation in humans). Chosen by the human (docs/decisions.md). So the disengaging segment starts at the central executive area, not at the anterior insula."
+
+[[trigger]]
+rule = "urgent"
+source = "design"
+note = "The role starts only for an input the human marked important (--urgent). The document's step 1 says sensory pathways amplify rare or biologically important input; nothing in the structure computes importance yet."
+
+[[segment]]
+step = 1
+label = "중요한 입력이 감각 영역에 도착"
+path = ["ctx-A1"]
+source = "brain_roles"
+locator = "현저성 감지와 전환 1"
+note = "Starts from an input that arrived at ctx-A1. The document names no area for the amplification."
+
+[[segment]]
+step = 2
+label = "전측 섬엽이 중요한 사건으로 표시"
+path = ["ctx-A1", "ctx-PoI1", "ctx-AAIC"]
+source = "brain_roles"
+locator = "현저성 감지와 전환 2"
+note = "Anterior insula mapped to ctx-AAIC (anterior agranular insula complex). ctx-PoI1 (posterior insula) is not named in the document; it is the shortest path in the structure from ctx-A1."
+
+[[segment]]
+step = 2
+label = "전대상피질과 함께"
+path = ["sec-insular_and_frontal_opercular_cortex", "sec-anterior_cingulate_and_medial_prefrontal_cortex"]
+source = "brain_roles"
+locator = "현저성 감지와 전환 2"
+note = "The structure joins insula and anterior cingulate only at the level the textbook states it, the two sections. The segment starts at the section that contains ctx-AAIC. Between the areas themselves the shortest tractography path from an anterior insula area to a cingulate area has 3 segments and ends in subgenual areas (ctx-25, ctx-s32), not the dorsal anterior cingulate."
+
+[[segment]]
+step = 3
+label = "중앙 실행 네트워크를 참여시킴"
+path = ["ctx-AAIC", "ctx-47l", "ctx-a47r", "ctx-a9-46v"]
+source = "brain_roles"
+locator = "현저성 감지와 전환 3"
+note = "Central executive network mapped to ctx-a9-46v, a lateral prefrontal member of the CAB-NP frontoparietal network. ctx-47l and ctx-a47r are not named in the document; they are the shortest path in the structure."
+
+[[segment]]
+step = 3
+label = "기본 모드 네트워크를 떼어 냄"
+path = ["ctx-a9-46v", "ctx-9a", "ctx-9m"]
+source = "brain_roles"
+locator = "현저성 감지와 전환 3"
+note = "Default mode network mapped to ctx-9m, a medial prefrontal member of the CAB-NP default network. Starts at the central executive area because of the stance above. ctx-9a is not named in the document."
+
+[[segment]]
+step = 4
+label = "중앙 실행 네트워크가 사건을 처리"
+path = ["ctx-a9-46v"]
+source = "brain_roles"
+locator = "현저성 감지와 전환 4"
+note = "The document says the network handles the event with attention and working memory. Those are other roles; this segment only marks where."
+
+[[omitted]]
+step = 1
+reason = "Visual and somatosensory entry: an anterior insula area is 4 segments from ctx-V1 (ctx-AAIC) and 4 from ctx-3b, over the limit of 3. So an attachment or a tool result does not start this role."
+source = "brain_roles"
+locator = "현저성 감지와 전환 1"
+
+[[omitted]]
+step = 5
+reason = "Autonomic responses and access to the motor system: the document names no target region, and the structure has no connection from the insula or the anterior cingulate to an autonomic or motor region."
+source = "brain_roles"
+locator = "현저성 감지와 전환 5"

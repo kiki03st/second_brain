@@ -130,7 +130,7 @@ class Omitted:
     locator: str | None = None
 
 
-TRIGGER_RULES = ("urgent_and_not_enhanced",)
+TRIGGER_RULES = ("urgent", "urgent_and_not_enhanced")
 """Conditions, beyond a reached entry region, under which a circuit role starts. The role's module
 implements its rule; the data row records that the rule is this project's own choice."""
 

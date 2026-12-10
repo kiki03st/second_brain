@@ -51,14 +51,15 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str]) -> Role
     """Walk the segments in file order. A missing connection stops that segment; a later segment
     runs only if its first region was walked, so a branch that does not depend on the break goes on."""
     entry = circuit.segments[0].path[0]
-    if entry not in reached:
+    if entry not in containing(brain, reached):
         return NotStarted(circuit.id, f"{entry}에 도착한 앞 역할의 결과가 없습니다")
     trail: tuple[StepDone, ...] = ()
     walked = {entry}
     first: tuple[str, str] | None = None
     for segment in circuit.segments:
-        if segment.path[0] not in walked:
+        if segment.path[0] not in containing(brain, walked):
             continue
+        walked.add(segment.path[0])
         hops: tuple[Hop, ...] = ()
         failed = None
         for a, b in zip(segment.path, segment.path[1:]):
@@ -73,6 +74,18 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str]) -> Role
     if first is not None:
         return RoleFailed(circuit.id, first[0], first[1], trail)
     return Ran(circuit.id, trail[-1].segment.path[-1], trail)
+
+
+def containing(brain: Brain, regions) -> frozenset[str]:
+    """The regions plus every region that contains one of them. A signal that is in an area is in
+    the larger region around it; the reverse is not assumed."""
+    found = set(regions)
+    for region in regions:
+        parent = brain.regions[region].parent if region in brain.regions else None
+        while parent is not None and parent not in found:
+            found.add(parent)
+            parent = brain.regions[parent].parent
+    return frozenset(found)
 
 
 def walked(result: RoleResult) -> frozenset[str]:

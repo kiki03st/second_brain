@@ -300,8 +300,8 @@ def _check(rows, circuits, errors) -> Brain:
             repeated = sorted({region for region in s.path if s.path.count(region) > 1})
             if repeated:
                 errors.append(f"{where}: path repeats {', '.join(repeated)}")
-            if earlier and s.path and s.path[0] not in earlier:
-                errors.append(f"{where}: path starts at {s.path[0]!r}, which no earlier segment reaches")
+            if earlier and s.path and s.path[0] not in earlier | _ancestors_of(earlier, regions):
+                errors.append(f"{where}: path starts at {s.path[0]!r}, which no earlier segment reaches (nor an area inside it)")
             earlier.update(s.path)
 
     return Brain(
@@ -316,3 +316,15 @@ def _check(rows, circuits, errors) -> Brain:
         matches[0][1] if matches else None,
         circuits,
     )
+
+
+def _ancestors_of(found, regions) -> set[str]:
+    """Every region that contains one of `found`."""
+    out: set[str] = set()
+    for rid in found:
+        parent = regions[rid].parent if rid in regions else None
+        while parent is not None and parent in regions and parent not in out:
+            out.add(parent)
+            parent = regions[parent].parent
+    return out
+

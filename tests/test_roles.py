@@ -20,6 +20,7 @@ EXAMPLES = {
         "relay", "attachment", "서버 장애 알림.png", "--urgent",
         "--role", "sensory_processing", "--role", "reorienting",
     ],
+    "salience": ["relay", "human_text", "서버가 내려갔어", "--urgent", "--role", "salience"],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
 LESIONS = list(
@@ -400,3 +401,19 @@ def test_a_segment_downstream_of_a_cut_does_not_run(data, cli):
     _, lines = role_lines(cli, EXAMPLES["language"], data=data)
     assert not any("ctx-PSL → ctx-PBelt" in line for line in lines)
     assert any("ctx-STSdp → ctx-TE1p" in line for line in lines)
+
+
+def test_cli_salience_needs_the_urgent_mark(cli):
+    _, out, _ = cli("relay", "human_text", "x", "--role", "salience")
+    assert out.splitlines()[-1] == "결과  시작 안 함  입력에 중요 표시가 없습니다"
+
+
+@pytest.mark.parametrize("kind", ["attachment", "tool_result"])
+def test_cli_salience_starts_only_from_the_auditory_area(cli, kind):
+    _, out, _ = cli("relay", kind, "x", "--urgent", "--role", "salience")
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-A1에 도착한 앞 역할의 결과가 없습니다"
+
+
+def test_a_segment_may_start_at_a_region_that_contains_a_walked_area(cli):
+    _, out, _ = cli(*EXAMPLES["salience"])
+    assert "    sec-insular_and_frontal_opercular_cortex → sec-anterior_cingulate_and_medial_prefrontal_cortex  연결 pathway_textbook  출처=openstax_ibn" in out
