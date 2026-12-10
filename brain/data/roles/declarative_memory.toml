@@ -1,0 +1,62 @@
+# Declarative memory (docs/brain-roles.md, "서술기억"). Information converges on the entorhinal
+# cortex, passes through the hippocampus, and the output reinstates the cortical pattern. The
+# structure has one hippocampus area (Glasser H) and no dentate gyrus, CA3 or CA1, so the steps
+# inside the hippocampus are marked at ctx-H as a whole.
+
+[role]
+id = "declarative_memory"
+label = "서술기억"
+status = "확립(해마 안), 논쟁(공고화)"
+source = "brain_roles"
+locator = "서술기억"
+stance = "The debated part is step 6, whether old memories become independent of the hippocampus. Steps 5 and 6 happen during sleep and are not built (decided by the human, docs/decisions.md), so no side is taken."
+
+[[segment]]
+step = 1
+label = "해마곁피질에서 내후각피질로 모임"
+path = ["ctx-PHA1", "ctx-EC"]
+source = "brain_roles"
+locator = "서술기억 1"
+note = "Starts from ctx-PHA1 (parahippocampal), which sensory processing step 4 reaches. Entorhinal cortex is ctx-EC."
+
+[[segment]]
+step = 2
+label = "해마로 들어감: 치아이랑의 패턴 분리"
+path = ["ctx-EC", "ctx-H"]
+source = "brain_roles"
+locator = "서술기억 2"
+note = "The dentate gyrus has no region in the structure; the segment ends at ctx-H, the whole hippocampus. Pattern separation itself is not computed."
+
+[[segment]]
+step = 3
+label = "CA3의 저장과 패턴 완성 (해마 안)"
+path = ["ctx-H"]
+source = "brain_roles"
+locator = "서술기억 3"
+note = "CA3 has no region in the structure; marked at ctx-H. Storage needs state kept between runs, which does not exist yet."
+
+[[segment]]
+step = 4
+label = "내후각피질을 거쳐 피질의 원래 패턴을 되살림"
+path = ["ctx-H", "ctx-EC", "ctx-PHA1"]
+source = "brain_roles"
+locator = "서술기억 4"
+note = "CA1 and the subiculum have no region; the output leaves from ctx-H. The cortical pattern is reinstated at the area the input came from, ctx-PHA1. The structure's ctx-EC has no layers, so 'deep layers' is not represented."
+
+[[omitted]]
+step = 1
+reason = "Perirhinal entry: ctx-PeEc is connected to ctx-EC, but no earlier role reaches ctx-PeEc, so a segment from it would never run."
+source = "brain_roles"
+locator = "서술기억 1"
+
+[[omitted]]
+step = 5
+reason = "Sleep: the hippocampal ripple, prefrontal delta wave and spindle sequence needs a sleep state, which does not exist yet. Decided by the human."
+source = "brain_roles"
+locator = "서술기억 5"
+
+[[omitted]]
+step = 6
+reason = "Consolidation into neocortex over repeated replay: needs sleep and state kept between runs. Decided by the human."
+source = "brain_roles"
+locator = "서술기억 6"
