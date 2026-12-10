@@ -116,7 +116,7 @@ def test_sensory_processing_walks_every_segment_from_the_relay_arrival():
         assert pairs(step.hops) == list(zip(step.segment.path, step.segment.path[1:]))
         assert all(any(c is hop.row for c in brain.connections) for hop in step.hops)
     assert reached(outcome) == {
-        "ctx-V1", "ctx-V4", "ctx-V3A", "ctx-V7", "ctx-LO1", "ctx-IPS1", "ctx-DVT", "ctx-POS1", "ctx-PHA1"
+        "ctx-V1", "ctx-V4", "ctx-V3A", "ctx-V7", "ctx-PGp", "ctx-MT", "ctx-LO1", "ctx-IPS1", "ctx-DVT", "ctx-POS1", "ctx-PHA1"
     }
 
 
@@ -209,6 +209,9 @@ def test_cli_sensory_processing_completed(cli):
         f"    ctx-V1 → ctx-V3A{hop}",
         "  단계 2  중간 단계 V7",
         f"    ctx-V3A → ctx-V7{hop}",
+        "  단계 2  중간 단계 MT",
+        f"    ctx-V7 → ctx-PGp{hop}",
+        f"    ctx-PGp → ctx-MT{hop}",
         "  단계 3  복측 상위 단계 외측 후두 복합체",
         f"    ctx-V4 → ctx-LO1{hop}",
         "  단계 3  배측 상위 단계 두정내구 IPS1",
