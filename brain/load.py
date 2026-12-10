@@ -8,9 +8,12 @@ from brain.model import (
     EVIDENCE_KINDS,
     GATES,
     HEMISPHERES,
+    MATCH_RULES,
     PORT_DIRECTIONS,
+    AttentionRoute,
     Brain,
     Connection,
+    MatchRule,
     Membership,
     Network,
     Port,
@@ -28,6 +31,7 @@ LAYOUT = {
     "networks/*.toml": {"network": Network, "membership": Membership},
     "interface.toml": {"port": Port},
     "roles/sensory_relay.toml": {"relay": Relay},
+    "roles/attention.toml": {"route": AttentionRoute, "match": MatchRule},
 }
 
 _BAD = object()
@@ -133,7 +137,7 @@ def _check(rows, errors) -> Brain:
     memberships = [r for _, r in rows.get("membership", [])]
     relays = [r for _, r in rows.get("relay", [])]
 
-    for table in ("region", "connection", "network", "membership", "port", "relay"):
+    for table in ("region", "connection", "network", "membership", "port", "relay", "route", "match"):
         for where, row in rows.get(table, []):
             if row.source not in sources:
                 errors.append(f"{where}: unknown source {row.source!r}")
@@ -197,4 +201,38 @@ def _check(rows, errors) -> Brain:
         inputs.add(r.input)
         nuclei.add(r.region)
 
-    return Brain(sources, regions, tuple(connections), networks, tuple(memberships), ports, tuple(relays))
+    routes = rows.get("route", [])
+    ends: set[str] = set()
+    for where, r in routes:
+        if len(r.path) < 2:
+            errors.append(f"{where}: attention path needs at least 2 regions, got {list(r.path)}")
+        for region in r.path:
+            if region not in regions:
+                errors.append(f"{where}: attention path region {region!r} is not a region")
+        repeated = sorted({region for region in r.path if r.path.count(region) > 1})
+        if repeated:
+            errors.append(f"{where}: attention path repeats {', '.join(repeated)}")
+        if r.path and r.path[-1] in ends:
+            errors.append(f"{where}: another attention route already ends at {r.path[-1]!r}")
+        if r.path:
+            ends.add(r.path[-1])
+    matches = rows.get("match", [])
+    for where, m in matches:
+        if m.rule not in MATCH_RULES:
+            errors.append(f"{where}: unknown match rule {m.rule!r} (known: {', '.join(MATCH_RULES)})")
+    for where, _ in matches[1:]:
+        errors.append(f"{where}: only one [[match]] row is allowed")
+    if routes and not matches:
+        errors.append(f"{routes[0][0]}: attention routes need a [[match]] row")
+
+    return Brain(
+        sources,
+        regions,
+        tuple(connections),
+        networks,
+        tuple(memberships),
+        ports,
+        tuple(relays),
+        tuple(r for _, r in routes),
+        matches[0][1] if matches else None,
+    )
