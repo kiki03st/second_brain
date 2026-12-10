@@ -1,0 +1,302 @@
+# Hand-curated from OpenStax Anatomy and Physiology 2e. Each row is a projection the text states
+# in one direction. locator = CNXML module id and paragraph id in the source repository.
+
+[[connection]]
+a = "Cx"
+b = "Str"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Text: all input to the basal nuclei is from the cortex into the striatum."
+
+[[connection]]
+a = "Str"
+b = "GPi"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Direct pathway."
+
+[[connection]]
+a = "Str"
+b = "SNR"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Direct pathway."
+
+[[connection]]
+a = "GPi"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Text: GPi/SNr projects to the thalamus."
+
+[[connection]]
+a = "SNR"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Text: GPi/SNr projects to the thalamus."
+
+[[connection]]
+a = "TH"
+b = "Cx"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Text: the thalamus projects back to the cortex."
+
+[[connection]]
+a = "Str"
+b = "GPe"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Indirect pathway."
+
+[[connection]]
+a = "GPe"
+b = "Sb"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Indirect pathway."
+
+[[connection]]
+a = "Sb"
+b = "GPi"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Indirect pathway."
+
+[[connection]]
+a = "Sb"
+b = "SNR"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1475986"
+note = "Indirect pathway."
+
+[[connection]]
+a = "SNC"
+b = "Str"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id2167378"
+note = "Text: substantia nigra pars compacta projects to the striatum."
+
+[[connection]]
+a = "Cx"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1509482"
+note = "Text: the cortex also sends information to the thalamus."
+
+[[connection]]
+a = "Cx"
+b = "Pons"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1315185"
+note = "Text: descending fibers from the cerebrum connect to neurons in the pons."
+
+[[connection]]
+a = "Pons"
+b = "Cb"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1315185"
+note = "Text: those pontine neurons project into the cerebellum."
+
+[[connection]]
+a = "IO"
+b = "Cb"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46533/index.cnxml para fs-id1315185"
+note = "Text: fibers from the inferior olive enter the cerebellum."
+
+[[connection]]
+a = "Cb"
+b = "RN"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46574/index.cnxml para fs-id1543169"
+note = "Text: the cerebellum stimulates the red nucleus of the midbrain."
+
+[[connection]]
+a = "Gr"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id2404377"
+note = "Dorsal column system, second neuron, via the medial lemniscus."
+
+[[connection]]
+a = "Cu"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id2404377"
+note = "Dorsal column system, second neuron, via the medial lemniscus."
+
+[[connection]]
+a = "Sp5"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1979175"
+note = "Trigeminothalamic tract."
+
+[[connection]]
+a = "TH"
+b = "ctx-3b"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1979175"
+note = "Text says primary somatosensory cortex. Mapped to Glasser area 3b, which Glasser names primary sensory cortex."
+
+[[connection]]
+a = "Sol"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1885696"
+note = "Text names the ventral posterior nucleus. Allen splits it into VPL, VPM and VPI, so the row stops at the thalamus."
+
+[[connection]]
+a = "IC"
+b = "MG"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id2413700"
+note = "Text: medial geniculate nucleus of the thalamus receives the auditory information."
+
+[[connection]]
+a = "IC"
+b = "SC"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id2413700"
+note = "Text: axons from the inferior colliculus project to the superior colliculus."
+
+[[connection]]
+a = "MG"
+b = "ctx-A1"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id2413700"
+note = "Text says auditory cortex in the temporal lobe. Mapped to Glasser area A1, primary auditory cortex."
+
+[[connection]]
+a = "8Ve"
+b = "3"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1602302"
+note = "Vestibulo-ocular reflex pathway."
+
+[[connection]]
+a = "8Ve"
+b = "4"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1602302"
+note = "Vestibulo-ocular reflex pathway."
+
+[[connection]]
+a = "8Ve"
+b = "6"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1602302"
+note = "Vestibulo-ocular reflex pathway."
+
+[[connection]]
+a = "8Ve"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1602302"
+note = "Text: the vestibular nuclei project to the thalamus."
+
+[[connection]]
+a = "LGd"
+b = "ctx-V1"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46557/index.cnxml para fs-id1582547"
+note = "Text says visual cortex; fs-id2484040 says primary visual cortex. Mapped to Glasser area V1."
+
+[[connection]]
+a = "sec-premotor_cortex"
+b = "ctx-4"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46574/index.cnxml para fs-id2340954"
+note = "Text: premotor cortex feeds into the primary motor cortex. Mapped to Glasser section Premotor Cortex and area 4."
