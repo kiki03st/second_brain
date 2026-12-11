@@ -457,6 +457,21 @@ def test_a_segment_may_start_at_a_region_that_contains_a_walked_area(cli):
     assert "    sec-superior_parietal_cortex → sec-premotor_cortex  연결 pathway_textbook  출처=openstax_ibn" in out
 
 
+@pytest.mark.parametrize(
+    "a, b, absent",
+    [
+        ("ctx-IPS1", "ctx-MIP", ("단계 2", "단계 3", "단계 4")),
+        ("sec-premotor_cortex", "ctx-4", ("단계 4",)),
+    ],
+)
+def test_motor_control_steps_that_work_on_a_broken_step_do_not_run(data, cli, a, b, absent):
+    cut(data, a, b)
+    _, out, _ = cli("--data", str(data), *EXAMPLES["motor_control"])
+    block = out[out.index("역할  motor_control"):]
+    assert f"끊김  {a}에서 {b}로" in block
+    assert not any(step in block for step in absent)
+
+
 def test_cli_working_memory_needs_a_goal(cli):
     _, out, _ = cli("relay", "tool_result", "x", "--role", "working_memory")
     assert out.splitlines()[-1] == "결과  시작 안 함  유지할 목표가 없습니다"

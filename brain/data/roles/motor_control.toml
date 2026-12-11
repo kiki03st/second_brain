@@ -22,9 +22,10 @@ note = "Starts at ctx-IPS1, which sensory processing step 3 reaches (the reorien
 step = 2
 label = "기저핵이 비용과 보상을 평가"
 path = ["Cx", "Str"]
+after_step = 1
 source = "brain_roles"
 locator = "운동 계획과 실행 2"
-note = "The textbook states the input to the basal nuclei for the cortex as a whole (decision 3). The survey names no nucleus beyond 'basal ganglia', so the segment ends at the striatum, their input."
+note = "The textbook states the input to the basal nuclei for the cortex as a whole (decision 3). The survey names no nucleus beyond 'basal ganglia', so the segment ends at the striatum, their input. The step evaluates the state step 1 estimates, so it runs only after step 1 (after_step)."
 
 [[segment]]
 step = 3
@@ -37,15 +38,21 @@ note = "The textbook states parietal-to-premotor and premotor-to-primary-motor a
 [[segment]]
 step = 4
 label = "소뇌가 운동 명령을 받음"
-path = ["Cx", "Pons", "Cb"]
+path = ["ctx-4", "Pons", "Cb"]
 source = "brain_roles"
 locator = "운동 계획과 실행 4"
-note = "The textbook states the descent to the pons for the cerebrum as a whole. The prediction of the sensory result is not computed."
+note = "Starts at ctx-4, where step 3 ends: the textbook says the pons receives a copy of the motor commands sent from the precentral gyrus. The prediction of the sensory result is not computed."
 
 [[segment]]
 step = 4
 label = "소뇌의 출력이 시상을 거쳐 피질로 돌아가 명령을 보정"
-path = ["Cb", "TH", "Cx"]
+path = ["Cb", "TH", "ctx-4"]
 source = "brain_roles"
 locator = "운동 계획과 실행 4"
-note = "The textbook says the thalamus returns cerebellar processing to the motor cortex; the thalamus-to-cortex row in the structure is for the cortex as a whole, so the segment ends at Cx and not at ctx-4 (decision 3)."
+note = "The textbook says the thalamus returns cerebellar processing to the motor cortex, read as primary motor cortex, ctx-4, where the command was formed."
+
+[[omitted]]
+step = 1
+reason = "Somatosensory and auditory entry: the step combines actual sensory feedback, and the superior parietal section is two rows from ctx-3b and three from ctx-A1. Not built: the survey names no area the feedback comes from, so one entry is kept, at the dorsal visual end sensory processing reaches."
+source = "brain_roles"
+locator = "운동 계획과 실행 1"

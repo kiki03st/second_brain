@@ -29,7 +29,7 @@ label = "신호가 외측 전전두피질의 활동을 높임"
 path = ["ctx-a32pr", "ctx-8BM", "ctx-8BL"]
 source = "brain_roles"
 locator = "오류와 갈등 감시 3"
-note = "The survey says prefrontal cortex and its area index says lateral prefrontal. ctx-8BL is in the dorsolateral prefrontal section; ctx-9a is the same distance through ctx-9m. ctx-8BM is not named in the survey (decision 1). ctx-46 is three rows away."
+note = "The survey says prefrontal cortex and its area index says lateral prefrontal. ctx-8BL is in the dorsolateral prefrontal section. Three other areas of that section are the same distance: ctx-SFL through ctx-8BM, and ctx-9a and ctx-9p through ctx-9m; ctx-8BL can also be reached through ctx-9m. Listing ctx-8BL through ctx-8BM is a design choice among these. ctx-8BM is not named in the survey (decision 1). ctx-46 is three rows away."
 
 [[omitted]]
 step = 1

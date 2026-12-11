@@ -85,6 +85,6 @@ locator = "감각 처리 4"
 
 [[omitted]]
 step = 4
-reason = "Branch to premotor cortex: the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3."
+reason = "Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role."
 source = "brain_roles"
 locator = "감각 처리 4"

@@ -300,6 +300,8 @@ def _check(rows, circuits, errors) -> Brain:
             repeated = sorted({region for region in s.path if s.path.count(region) > 1})
             if repeated:
                 errors.append(f"{where}: path repeats {', '.join(repeated)}")
+            if s.after_step is not None and not any(o.step == s.after_step for _, o in segments[: segments.index((where, s))]):
+                errors.append(f"{where}: after_step {s.after_step} is not the step of an earlier segment")
             if earlier and s.path and not s.entry and s.path[0] not in earlier | _ancestors_of(earlier, regions):
                 errors.append(f"{where}: path starts at {s.path[0]!r}, which no earlier segment reaches (nor an area inside it)")
             earlier.update(s.path)

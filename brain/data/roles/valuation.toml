@@ -15,7 +15,7 @@ label = "선택지가 안와전두피질에 닿아 가치가 부호화됨"
 path = ["ctx-PHA1", "ctx-PeEc", "ctx-TGd", "ctx-OFC"]
 source = "brain_roles"
 locator = "가치 평가 1"
-note = "The survey names no area the options come from. Starts at ctx-PHA1, where sensory processing step 4 ends, because the cited recordings used visual offers. ctx-PeEc and ctx-TGd have no basis in this role's steps (decision 1 allows two such areas); the survey names perirhinal cortex, ctx-PeEc, only for declarative memory. Orbitofrontal cortex is ctx-OFC."
+note = "The survey names no area the options come from. Starts at ctx-PHA1, where sensory processing step 4 ends, because the cited recordings used visual offers. ctx-PeEc and ctx-TGd have no basis in this role's steps (decision 1 allows two such areas); the survey names perirhinal cortex, ctx-PeEc, for declarative memory, and its area index also lists it for self-generated thought 1, never for valuation. Orbitofrontal cortex is ctx-OFC."
 
 [[segment]]
 step = 1
@@ -24,6 +24,14 @@ path = ["ctx-OFC", "ctx-10v"]
 source = "brain_roles"
 locator = "가치 평가 1"
 note = "The numbered step names only orbitofrontal neurons; the survey's area index lists ventromedial prefrontal cortex with orbitofrontal cortex for steps 1 to 4. Mapped to ctx-10v, the ventral part of area 10 in the medial prefrontal section, one row from ctx-OFC. ctx-s32 and ctx-25 are the same distance."
+
+[[segment]]
+step = 2
+label = "복내측 전전두피질에도 표시 (지연 기간)"
+path = ["ctx-10v"]
+source = "brain_roles"
+locator = "가치 평가 2"
+note = "The area index lists ventromedial prefrontal cortex for step 2 as well. Marked at ctx-10v, where step 1 arrived."
 
 [[segment]]
 step = 2

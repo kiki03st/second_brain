@@ -272,6 +272,7 @@ def test_circuit_role_file_loads_in_file_name_order(data):
         ('path = ["ctx-V4", "ctx-LO1"]', 'path = ["ctx-V2", "ctx-LO1"]', "starts at 'ctx-V2'"),
         ('status = "모형"', 'status = ""', "empty status"),
         ("step = 2\nreason", "step = 0\nreason", "step must be 1 or more"),
+        ('path = ["ctx-V4", "ctx-LO1"]', 'path = ["ctx-V4", "ctx-LO1"]\nafter_step = 9', "after_step 9 is not the step of an earlier segment"),
     ],
 )
 def test_bad_circuit_role_fails(data, old, new, expected):

@@ -58,7 +58,8 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: b
     or at every entry when `held`: the role starts from state it holds itself, not from an input.
     A missing connection stops that segment; a later segment runs only if its first region was
     walked, so a branch that does not depend on the break goes on. An `if_reached` segment runs only
-    when an earlier result points at its last region: it goes to something that is already there."""
+    when an earlier result points at its last region: it goes to something that is already there.
+    An `after_step` segment runs only if that step ran and none of its segments broke."""
     within = containing(brain, reached)
     seeds = {entry for entry in entries(circuit) if held or entry in within}
     if not seeds:
@@ -66,7 +67,11 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: b
     trail: tuple[StepDone, ...] = ()
     walked = set(seeds)
     first: tuple[str, str] | None = None
+    ran: set[int] = set()
+    broken: set[int] = set()
     for segment in circuit.segments:
+        if segment.after_step is not None and (segment.after_step not in ran or segment.after_step in broken):
+            continue
         if segment.path[0] not in containing(brain, walked):
             continue
         if segment.if_reached and segment.path[-1] not in within:
@@ -83,6 +88,7 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: b
             hops += (Hop(a, b, connection),)
             walked.add(b)
         trail += (StepDone(segment, hops, failed),)
+        (broken if failed else ran).add(segment.step)
     if first is not None:
         return RoleFailed(circuit.id, first[0], first[1], trail)
     return Ran(circuit.id, trail[-1].segment.path[-1], trail)

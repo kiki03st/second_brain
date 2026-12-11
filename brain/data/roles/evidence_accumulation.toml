@@ -24,7 +24,7 @@ label = "LIP에서 증거가 쌓임"
 path = ["ctx-MT", "ctx-PGi", "ctx-PFm", "ctx-LIPv"]
 source = "brain_roles"
 locator = "증거 누적과 결정 2"
-note = "LIP is ctx-LIPv; ctx-LIPd is the same distance. ctx-PGi and ctx-PFm have no basis in this role's steps (decision 1 allows two such areas); the survey names the angular gyrus, ctx-PGi, only for self-generated thought. Two other paths are the same length: through ctx-PGp and ctx-MIP, and through ctx-TPOJ2 and ctx-PFm. The first was not taken because its ctx-MT to ctx-PGp row is the one sensory processing walks, so cutting it would fail both roles; between the other two this one is listed, a design choice. The rise in firing rate is not computed."
+note = "LIP is ctx-LIPv; ctx-LIPd is the same distance. ctx-PGi and ctx-PFm have no basis in this role's steps (decision 1 allows two such areas); the survey names the angular gyrus, ctx-PGi, only for self-generated thought. Two other paths are the same length: through ctx-PGp and ctx-MIP, and through ctx-TPOJ2 and ctx-PFm. The first was not taken because its ctx-MT to ctx-PGp row is the one sensory processing uses to reach ctx-MT: with that row cut this role would not start at all, so the cut could not show the role failing at its own hop. Between the other two this one is listed, a design choice. The rise in firing rate is not computed."
 
 [[segment]]
 step = 3
@@ -39,3 +39,9 @@ step = 3
 reason = "The eye movement toward the chosen side: the survey names no area for it, and the frontal eye field (ctx-FEF) is four rows from ctx-LIPv."
 source = "brain_roles"
 locator = "증거 누적과 결정 3"
+
+[[omitted]]
+step = 1
+reason = "The rest of visual cortex: the step says visual cortex including MT, and the area index lists V1 and V4 with it. ctx-V1, ctx-V7, ctx-V3A and ctx-LO1 are each three rows from ctx-LIPv. Not built: the step names only MT, so one entry is kept there."
+source = "brain_roles"
+locator = "증거 누적과 결정 1"

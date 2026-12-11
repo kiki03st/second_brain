@@ -121,8 +121,10 @@ class Segment:
     locator: str | None = None
     note: str | None = None
     entry: bool = False
-    if_reached: bool = False
     """A place the role can start. The first segment is always one."""
+    if_reached: bool = False
+    after_step: int | None = None
+    """The step whose result this segment works on: it runs only if that step ran without a break."""
 
 
 @dataclass(frozen=True)
