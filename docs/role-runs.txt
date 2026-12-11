@@ -1,0 +1,512 @@
+$ python -m brain relay attachment 견적서.pdf --role sensory_processing
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  견적서.pdf
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+
+$ python -m brain relay human_text report 안녕 --role language
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  report 안녕
+역할  language  언어 처리  근거=확립
+  단계 1  상측두회의 음향 분석
+    ctx-A1 → ctx-A4  연결 tractography_human  출처=rosen2021
+  단계 2  상측두구의 음운 처리
+    ctx-A4 → ctx-STSdp  연결 tractography_human  출처=rosen2021
+  단계 3  복측 흐름: 측두엽 뒤쪽 외측 영역
+    ctx-STSdp → ctx-TE1p  연결 tractography_human  출처=rosen2021
+  단계 4  배측 흐름: 측두–두정 경계
+    ctx-STSdp → ctx-STV  연결 tractography_human  출처=rosen2021
+    ctx-STV → ctx-PSL  연결 tractography_human  출처=rosen2021
+  단계 4  배측 흐름: 전두 조음 영역으로
+    ctx-PSL → ctx-PBelt  연결 tractography_human  출처=rosen2021
+    ctx-PBelt → ctx-43  연결 tractography_human  출처=rosen2021
+    ctx-43 → ctx-6v  연결 tractography_human  출처=rosen2021
+결과  완료  ctx-6v
+
+$ python -m brain relay attachment 견적서.pdf --urgent --role sensory_processing --role reorienting
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  견적서.pdf
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+역할  reorienting  주의  근거=확립, 일부 논쟁
+  입장  The temporoparietal junction interrupts ongoing processing and attention shifts (Corbetta & Shulman 2002), not the context-updating reading. Chosen by the human (docs/decisions.md).
+  조건  urgent_and_not_enhanced  출처=design
+  단계 3  측두두정 접합부가 감지
+    ctx-MT → ctx-TPOJ3  연결 tractography_human  출처=rosen2021
+  단계 4  처리를 끊고 배측 체계로 주의를 옮김
+    ctx-TPOJ3 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  생략 3  Ventral frontal cortex: the document names no area. The nearest inferior frontal areas (ctx-44, ctx-45, ctx-IFJa and others) are 6 segments from ctx-TPOJ3, over the limit of 3.
+  생략 4  Frontal eye field as the other dorsal target: ctx-FEF is 6 segments from ctx-TPOJ3, over the limit of 3.
+결과  완료  ctx-IPS1
+
+$ python -m brain relay human_text x --urgent --role salience
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  salience  현저성 감지와 전환  근거=논쟁
+  입장  The central executive network, not the salience network, disengages the default mode network (Chen 2013, direct stimulation in humans). Chosen by the human (docs/decisions.md). So the disengaging segment starts at the central executive area, not at the anterior insula.
+  조건  urgent  출처=design
+  단계 1  중요한 입력이 감각 영역에 도착  ctx-A1
+  단계 2  전측 섬엽이 중요한 사건으로 표시
+    ctx-A1 → ctx-PoI1  연결 tractography_human  출처=rosen2021
+    ctx-PoI1 → ctx-AAIC  연결 tractography_human  출처=rosen2021
+  단계 2  전대상피질과 함께
+    ctx-AAIC → ctx-pOFC  연결 tractography_human  출처=rosen2021
+    ctx-pOFC → ctx-25  연결 tractography_human  출처=rosen2021
+  단계 3  중앙 실행 네트워크를 참여시킴
+    ctx-AAIC → ctx-FOP4  연결 tractography_human  출처=rosen2021
+    ctx-FOP4 → ctx-44  연결 tractography_human  출처=rosen2021
+  단계 3  기본 모드 네트워크를 떼어 냄
+    ctx-44 → ctx-45  연결 tractography_human  출처=rosen2021
+    ctx-45 → ctx-47l  연결 tractography_human  출처=rosen2021
+  단계 4  중앙 실행 네트워크가 사건을 처리  ctx-44
+  생략 1  Visual and somatosensory entry: an anterior insula area is 4 segments from ctx-V1 (ctx-AAIC) and 4 from ctx-3b, over the limit of 3. ctx-PHA1, where sensory processing ends, is 3 rows from ctx-AAIC, but it is a medial temporal area and the document's step 1 says sensory pathways. So an attachment or a tool result does not start this role.
+  생략 5  Autonomic responses and access to the motor system: the document names no target region for either, so there is nothing to end a path at.
+결과  완료  ctx-44
+
+$ python -m brain relay tool_result 빌드 실패 --goal 빌드 고치기 --role working_memory
+입력  tool_result
+경로
+  외부 → VPL  포트 tool_result  출처=design
+  VPL → ctx-3b  연결 pathway_textbook  출처=openstax_ibn
+조절  VPL=open
+도착  ctx-3b  3b
+내용  빌드 실패
+역할  working_memory  작업기억  근거=논쟁
+  입장  Prefrontal cortex is the controller that selects and holds posterior representations, and an item outside attention stays as a latent state without ongoing activity (Rose 2016), not as persistent firing. Chosen by the human (docs/decisions.md).
+  조건  goal_given  출처=design
+  단계 2  전전두피질이 목표를 유지 (등쪽)  ctx-8C
+  단계 2  전전두피질이 목표를 유지 (배쪽)  ctx-45
+  단계 3  체감각 표상으로 주의를 향하게 함
+    ctx-8C → ctx-55b  연결 tractography_human  출처=rosen2021
+    ctx-55b → ctx-3b  연결 tractography_human  출처=rosen2021
+  생략 1  Posterior sensory cortex representing the content: that is the sensory relay's record of where the input arrived. This role reads it and adds no segment of its own.
+  생략 3  Visual representation: the nearest lateral prefrontal areas are 5 segments from ctx-V1, over the limit of 3.
+  생략 3  Filtering out distractors: there is one input per run, so nothing competes with it.
+  생략 4  Attended items staying active and unattended items staying latent: this needs items held from earlier inputs, and no state is kept between runs yet.
+  생략 5  Bringing a representation back to guide a response: needs a held item from an earlier input, and no state is kept between runs yet.
+결과  완료  ctx-3b
+
+$ python -m brain relay attachment 견적서.pdf --role sensory_processing --role declarative_memory
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  견적서.pdf
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+역할  declarative_memory  서술기억  근거=확립(해마 안), 논쟁(공고화)
+  입장  The debated part is step 6, whether old memories become independent of the hippocampus. Steps 5 and 6 happen during sleep and are not built (decided by the human, docs/decisions.md), so no side is taken.
+  단계 1  해마곁피질에서 내후각피질로 모임
+    ctx-PHA1 → ctx-EC  연결 tractography_human  출처=rosen2021
+  단계 1  주변후각피질에서 내후각피질로 모임
+    ctx-V4 → ctx-VVC  연결 tractography_human  출처=rosen2021
+    ctx-VVC → ctx-PeEc  연결 tractography_human  출처=rosen2021
+    ctx-PeEc → ctx-EC  연결 tractography_human  출처=rosen2021
+  단계 2  해마로 들어감: 치아이랑의 패턴 분리
+    ctx-EC → ctx-H  연결 tractography_human  출처=rosen2021
+  단계 3  CA3의 저장과 패턴 완성 (해마 안)  ctx-H
+  단계 4  내후각피질을 거쳐 피질의 원래 패턴을 되살림
+    ctx-H → ctx-EC  연결 tractography_human  출처=rosen2021
+    ctx-EC → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 5  Sleep: the hippocampal ripple, prefrontal delta wave and spindle sequence needs a sleep state, which does not exist yet. Decided by the human.
+  생략 6  Consolidation into neocortex over repeated replay: needs sleep and state kept between runs. Decided by the human.
+결과  완료  ctx-PHA1
+
+$ python -m brain relay human_text x --idle --role self_generated_thought
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  self_generated_thought  내부 생성 사고  근거=모형
+  조건  idle  출처=design
+  단계 1  내측 측두 하위 체계: 해마  ctx-H
+  단계 1  내측 측두 하위 체계: 해마곁피질
+    ctx-H → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  단계 1  내측 측두 하위 체계: 팽대후부 피질
+    ctx-H → ctx-EC  연결 tractography_human  출처=rosen2021
+    ctx-EC → ctx-RSC  연결 tractography_human  출처=rosen2021
+  단계 2  후대상피질이 정보를 통합
+    ctx-RSC → ctx-v23ab  연결 tractography_human  출처=rosen2021
+  단계 2  각회가 정보를 통합
+    ctx-H → ctx-TF  연결 tractography_human  출처=rosen2021
+    ctx-TF → ctx-TE1p  연결 tractography_human  출처=rosen2021
+    ctx-TE1p → ctx-PGi  연결 tractography_human  출처=rosen2021
+  단계 2  전측 외측 측두피질이 개념 지식을 보탬
+    ctx-H → ctx-TGv  연결 tractography_human  출처=rosen2021
+  단계 3  전측 내측 전전두피질이 개인적 의미를 만듦
+    ctx-v23ab → ctx-33pr  연결 tractography_human  출처=rosen2021
+    ctx-33pr → ctx-a24  연결 tractography_human  출처=rosen2021
+    ctx-a24 → ctx-10r  연결 tractography_human  출처=rosen2021
+  단계 4  전두두정 통제 네트워크가 결합
+    ctx-10r → ctx-10d  연결 tractography_human  출처=rosen2021
+    ctx-10d → ctx-9a  연결 tractography_human  출처=rosen2021
+    ctx-9a → ctx-a9-46v  연결 tractography_human  출처=rosen2021
+결과  완료  ctx-a9-46v
+
+$ python -m brain relay human_text x --body --role interoception
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  interoception  신체 상태 감지  근거=모형
+  조건  body_signal  출처=design
+  단계 1  고립로핵에서 시상을 거쳐 섬엽으로 올라옴
+    Sol → VPM  연결 pathway_textbook  출처=openstax_ibn
+    VPM → sec-insular_and_frontal_opercular_cortex  연결 pathway_textbook  출처=openstax_ibn
+  단계 1  후측 섬엽에 개별 감각으로 표상  ctx-Ig
+  단계 2  중간 섬엽에서 다른 신호와 합침
+    ctx-Ig → ctx-MI  연결 tractography_human  출처=rosen2021
+  단계 2  편도체의 신호가 섬엽으로 옴
+    Amg → sec-insular_and_frontal_opercular_cortex  연결 pathway_textbook  출처=openstax_ibn
+  단계 3  전측 섬엽이 지금의 상태를 표상
+    ctx-MI → ctx-AAIC  연결 tractography_human  출처=rosen2021
+  생략 1  Spinal cord: the structure has no region for it. The textbook routes the spinothalamic pathway to VPL and then to somatosensory cortex, not to the insula.
+  생략 2  Signals from the nucleus accumbens: the textbook names the ventral striatum, not the nucleus accumbens, as a partner of the insula, the structure has no ventral striatum region, and no row connects the nucleus accumbens to the insula.
+  생략 2  Emotionally important sensory input: the survey names no area it comes from, and nothing in the model marks an input as emotionally important. A text input reaches ctx-A1, two rows from ctx-MI through ctx-Ig, but that path is not listed without a named source.
+결과  완료  ctx-AAIC
+
+$ python -m brain relay attachment 견적서.pdf --role sensory_processing --role valuation
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  견적서.pdf
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+역할  valuation  가치 평가  근거=모형
+  단계 1  선택지가 안와전두피질에 닿아 가치가 부호화됨
+    ctx-PHA1 → ctx-PeEc  연결 tractography_human  출처=rosen2021
+    ctx-PeEc → ctx-TGd  연결 tractography_human  출처=rosen2021
+    ctx-TGd → ctx-OFC  연결 tractography_human  출처=rosen2021
+  단계 1  복내측 전전두피질도 가치를 따라감
+    ctx-OFC → ctx-10v  연결 tractography_human  출처=rosen2021
+  단계 2  복내측 전전두피질에도 표시 (지연 기간)  ctx-10v
+  단계 2  고를 대상의 가치를 부호화 (지연 기간)  ctx-OFC
+  생략 1  Text entry: ctx-OFC is three rows from ctx-TE1p, where the language role's ventral stream ends, and from ctx-A1. Not built: the cited recordings used visual offers and the survey names no entry area, so one entry is kept.
+  생략 3  Planning the action that fits the choice: the area index lists steps 1 to 4 together under orbitofrontal and ventromedial prefrontal cortex, but the step itself says the value signal does not vary with the action, and the survey does not say where the action is planned. Marking it at ctx-OFC would state what the step denies.
+  생략 4  Encoding what was received: needs the kind of outcome received. The only outcome signal in the model (--surprise) says an outcome differed from the prediction, not what it was.
+결과  완료  ctx-OFC
+
+$ python -m brain relay attachment 점 움직임.gif --role sensory_processing --role evidence_accumulation
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  점 움직임.gif
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+역할  evidence_accumulation  증거 누적과 결정  근거=논쟁
+  입장  LIP's rising activity is taken as the process that makes the decision (Roitman & Shadlen 2002). The other side, that judgments survive LIP inactivation and the decision is computed elsewhere (Katz 2016), is not followed. Decided by the human, docs/decisions.md.
+  단계 1  MT가 순간순간의 감각 증거를 제공  ctx-MT
+  단계 2  LIP에서 증거가 쌓임
+    ctx-MT → ctx-PGi  연결 tractography_human  출처=rosen2021
+    ctx-PGi → ctx-PFm  연결 tractography_human  출처=rosen2021
+    ctx-PFm → ctx-LIPv  연결 tractography_human  출처=rosen2021
+  단계 3  문턱에 닿아 결정이 끝남  ctx-LIPv
+  생략 3  The eye movement toward the chosen side: the survey names no area for it, and the frontal eye field (ctx-FEF) is four rows from ctx-LIPv.
+  생략 1  The rest of visual cortex: the step says visual cortex including MT, and the area index lists V1 and V4 with it. ctx-V1, ctx-V7, ctx-V3A and ctx-LO1 are each three rows from ctx-LIPv. Not built: the step names only MT, so one entry is kept there.
+결과  완료  ctx-LIPv
+
+$ python -m brain relay human_text x --conflict --role conflict_monitoring
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  conflict_monitoring  오류와 갈등 감시  근거=논쟁
+  입장  The anterior cingulate detects conflict and calls for control (Botvinick 2001). The other side, that control is normal after dorsal anterior cingulate damage (Fellows & Farah 2005), is not followed. Decided by the human, docs/decisions.md.
+  조건  conflict  출처=design
+  단계 2  전대상피질의 활동이 커짐  ctx-a32pr
+  단계 3  신호가 외측 전전두피질의 활동을 높임
+    ctx-a32pr → ctx-8BM  연결 tractography_human  출처=rosen2021
+    ctx-8BM → ctx-8BL  연결 tractography_human  출처=rosen2021
+  생략 1  Stimulus pathways activating response candidates in parallel: the survey names no area, and the model has no response candidates.
+  생략 4  Adjusting behaviour on the next trial: needs state kept between runs, which does not exist yet.
+결과  완료  ctx-8BL
+
+$ python -m brain relay tool_result 빌드 실패 --role action_selection
+입력  tool_result
+경로
+  외부 → VPL  포트 tool_result  출처=design
+  VPL → ctx-3b  연결 pathway_textbook  출처=openstax_ibn
+조절  VPL=open
+도착  ctx-3b  3b
+내용  빌드 실패
+역할  action_selection  행동 선택  근거=논쟁
+  입장  The three pathways act one after another: hyperdirect, direct, then indirect (Nambu 2004). The other side, that direct and indirect pathway neurons are active together when an action starts (Cui 2013), is not followed. Decided by the human, docs/decisions.md.
+  단계 2  직접 경로가 담창구 내절을 억제
+    Cx → Str  연결 pathway_textbook  출처=openstax_ap2e
+    Str → GPi  연결 pathway_textbook  출처=openstax_ap2e
+  단계 2  눌려 있던 시상이 풀려 선택된 프로그램이 진행
+    GPi → TH  연결 pathway_textbook  출처=openstax_ap2e
+  단계 3  간접 경로가 선택된 프로그램을 끝냄
+    Cx → Str  연결 pathway_textbook  출처=openstax_ap2e
+    Str → GPe  연결 pathway_textbook  출처=openstax_ap2e
+    GPe → Sb  연결 pathway_textbook  출처=openstax_ap2e
+    Sb → GPi  연결 pathway_textbook  출처=openstax_ap2e
+  생략 1  Hyperdirect pathway: neither textbook states a cortex-to-subthalamic connection, so the structure has no such row (decision 2). The subthalamic-to-internal-pallidum row exists.
+결과  완료  GPi
+
+$ python -m brain relay attachment 버튼.png --role sensory_processing --role motor_control
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  버튼.png
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+역할  motor_control  운동 계획과 실행  근거=모형
+  단계 1  두정피질이 몸과 환경의 현재 상태를 추정
+    ctx-IPS1 → ctx-MIP  연결 tractography_human  출처=rosen2021
+  단계 2  기저핵이 비용과 보상을 평가
+    Cx → Str  연결 pathway_textbook  출처=openstax_ap2e
+  단계 3  전운동피질과 1차 운동피질이 운동 명령으로 바꿈
+    sec-superior_parietal_cortex → sec-premotor_cortex  연결 pathway_textbook  출처=openstax_ibn
+    sec-premotor_cortex → ctx-4  연결 pathway_textbook  출처=openstax_ap2e
+  단계 4  소뇌가 운동 명령을 받음
+    ctx-4 → Pons  연결 pathway_textbook  출처=openstax_ap2e
+    Pons → Cb  연결 pathway_textbook  출처=openstax_ap2e
+  단계 4  소뇌의 출력이 시상을 거쳐 피질로 돌아가 명령을 보정
+    Cb → TH  연결 pathway_textbook  출처=openstax_ap2e
+    TH → ctx-4  연결 pathway_textbook  출처=openstax_ap2e
+  생략 1  Somatosensory and auditory entry: the step combines actual sensory feedback, and the superior parietal section is two rows from ctx-3b and three from ctx-A1. Not built: the survey names no area the feedback comes from, so one entry is kept, at the dorsal visual end sensory processing reaches.
+결과  완료  ctx-4
+
+$ python -m brain relay human_text x --surprise --role reward_prediction_error
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  reward_prediction_error  보상 예측 오차  근거=확립, 일부 논쟁
+  입장  The dopamine signal is taken as a reward prediction error (Schultz 1997). The other side, that it carries motivation or retrospective causal learning (Mohebi 2019; Jeong 2022), is not followed. Decided by the human, docs/decisions.md.
+  조건  outcome_differs  출처=design
+  단계 2  흑질 치밀부의 도파민 뉴런에서 차이가 계산됨  SNC
+  단계 2  복측 피개 영역의 도파민 뉴런에서 차이가 계산됨  VTA
+  단계 3  도파민 뉴런이 차이를 선조체로 보냄
+    SNC → Str  연결 pathway_textbook  출처=openstax_ap2e
+  단계 3  도파민 뉴런이 차이를 측좌핵으로 보냄
+    VTA → Acb  연결 pathway_textbook  출처=openstax_ibn
+  생략 1  A reward prediction formed from the representation of a sensory cue: the survey names no area, and no row in the structure leads into SNC or VTA.
+  생략 3  Frontal cortex target: the textbook states the projection from VTA to the prefrontal cortex, which has no single region in the structure (it spans several Glasser sections), so no row was added (decision 2).
+  생략 4  Correcting the cue-reward link and biasing action selection: needs learning kept between runs, which does not exist yet.
+결과  완료  Acb
+
+$ python -m brain relay attachment 견적서.pdf --role sensory_processing --role valuation --role habit
+입력  attachment
+경로
+  외부 → LGd  포트 attachment  출처=design
+  LGd → ctx-V1  연결 pathway_textbook  출처=openstax_ap2e
+조절  LGd=open
+도착  ctx-V1  V1
+내용  견적서.pdf
+역할  sensory_processing  감각 처리  근거=확립
+  단계 1  1차 시각피질에 도착  ctx-V1
+  단계 2  중간 단계 V4
+    ctx-V1 → ctx-V4  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V3A
+    ctx-V1 → ctx-V3A  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 V7
+    ctx-V3A → ctx-V7  연결 tractography_human  출처=rosen2021
+  단계 2  중간 단계 MT
+    ctx-V7 → ctx-PGp  연결 tractography_human  출처=rosen2021
+    ctx-PGp → ctx-MT  연결 tractography_human  출처=rosen2021
+  단계 3  복측 상위 단계 외측 후두 복합체
+    ctx-V4 → ctx-LO1  연결 tractography_human  출처=rosen2021
+  단계 3  배측 상위 단계 두정내구 IPS1
+    ctx-V7 → ctx-IPS1  연결 tractography_human  출처=rosen2021
+  단계 4  내측 측두엽으로 가는 갈래
+    ctx-IPS1 → ctx-DVT  연결 tractography_human  출처=rosen2021
+    ctx-DVT → ctx-POS1  연결 tractography_human  출처=rosen2021
+    ctx-POS1 → ctx-PHA1  연결 tractography_human  출처=rosen2021
+  생략 3  IPS2: the Glasser parcellation has no IPS2 area.
+  생략 4  Branch to prefrontal cortex: the nearest lateral prefrontal areas (ctx-8Av, ctx-8C and others in the dorsolateral prefrontal section) are 6 segments from ctx-IPS1, over the limit of 3.
+  생략 4  Branch to premotor cortex: by area-level rows the nearest premotor areas (ctx-6d, ctx-6v, ctx-55b, ctx-FEF) are 5 segments from ctx-IPS1, over the limit of 3. A textbook row reaches the premotor section from the superior parietal section; the motor role walks it as its step 3, and it is not repeated here, so that cutting it fails one role.
+결과  완료  ctx-PHA1
+역할  valuation  가치 평가  근거=모형
+  단계 1  선택지가 안와전두피질에 닿아 가치가 부호화됨
+    ctx-PHA1 → ctx-PeEc  연결 tractography_human  출처=rosen2021
+    ctx-PeEc → ctx-TGd  연결 tractography_human  출처=rosen2021
+    ctx-TGd → ctx-OFC  연결 tractography_human  출처=rosen2021
+  단계 1  복내측 전전두피질도 가치를 따라감
+    ctx-OFC → ctx-10v  연결 tractography_human  출처=rosen2021
+  단계 2  복내측 전전두피질에도 표시 (지연 기간)  ctx-10v
+  단계 2  고를 대상의 가치를 부호화 (지연 기간)  ctx-OFC
+  생략 1  Text entry: ctx-OFC is three rows from ctx-TE1p, where the language role's ventral stream ends, and from ctx-A1. Not built: the cited recordings used visual offers and the survey names no entry area, so one entry is kept.
+  생략 3  Planning the action that fits the choice: the area index lists steps 1 to 4 together under orbitofrontal and ventromedial prefrontal cortex, but the step itself says the value signal does not vary with the action, and the survey does not say where the action is planned. Marking it at ctx-OFC would state what the step denies.
+  생략 4  Encoding what was received: needs the kind of outcome received. The only outcome signal in the model (--surprise) says an outcome differed from the prediction, not what it was.
+결과  완료  ctx-OFC
+역할  habit  습관과 절차기억  근거=확립(설치류)
+  단계 1  안와전두피질이 행동과 결과의 관계를 표상  ctx-OFC
+  단계 1  피질에서 선조체로
+    Cx → Str  연결 pathway_textbook  출처=openstax_ap2e
+  생략 1  Dorsomedial striatum: the structure's striatum has only the caudate, putamen and nucleus accumbens, with no dorsomedial part, so step 1 ends at the striatum as a whole.
+  생략 2  The dorsolateral striatum taking over after long training: the structure has no dorsolateral part of the striatum, and training needs state kept between runs, which does not exist yet.
+  생략 3  The two modes existing together and switching: needs both step 1 and step 2.
+결과  완료  Str
+
