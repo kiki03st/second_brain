@@ -24,7 +24,7 @@ label = "LIP에서 증거가 쌓임"
 path = ["ctx-MT", "ctx-PGi", "ctx-PFm", "ctx-LIPv"]
 source = "brain_roles"
 locator = "증거 누적과 결정 2"
-note = "LIP is ctx-LIPv; ctx-LIPd is the same distance. ctx-PGi and ctx-PFm are not named in the survey (decision 1 allows two such areas). The rise in firing rate is not computed."
+note = "LIP is ctx-LIPv; ctx-LIPd is the same distance. ctx-PGi and ctx-PFm have no basis in this role's steps (decision 1 allows two such areas); the survey names the angular gyrus, ctx-PGi, only for self-generated thought. Two other paths are the same length: through ctx-PGp and ctx-MIP, and through ctx-TPOJ2 and ctx-PFm. The first was not taken because its ctx-MT to ctx-PGp row is the one sensory processing walks, so cutting it would fail both roles; between the other two this one is listed, a design choice. The rise in firing rate is not computed."
 
 [[segment]]
 step = 3

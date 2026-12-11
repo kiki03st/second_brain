@@ -55,6 +55,12 @@ locator = "신체 상태 감지 1"
 
 [[omitted]]
 step = 2
-reason = "Signals from the amygdala and nucleus accumbens: the textbook states communication between the insula and these two only for the insula as a whole, which is not read as the middle insula's connection (decision 3), and no row connects either to ctx-MI."
+reason = "Signals from the amygdala and nucleus accumbens: the textbook names the amygdala and the ventral striatum (not the nucleus accumbens by name) as partners of the insula as a whole, which is not read as the middle insula's connection (decision 3), and no row connects the amygdala or the nucleus accumbens to ctx-MI."
+source = "brain_roles"
+locator = "신체 상태 감지 2"
+
+[[omitted]]
+step = 2
+reason = "Emotionally important sensory input: the survey names no area it comes from, and nothing in the model marks an input as emotionally important. A text input reaches ctx-A1, two rows from ctx-MI through ctx-Ig, but that path is not listed without a named source."
 source = "brain_roles"
 locator = "신체 상태 감지 2"

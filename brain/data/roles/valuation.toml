@@ -15,7 +15,15 @@ label = "선택지가 안와전두피질에 닿아 가치가 부호화됨"
 path = ["ctx-PHA1", "ctx-PeEc", "ctx-TGd", "ctx-OFC"]
 source = "brain_roles"
 locator = "가치 평가 1"
-note = "The survey names no area the options come from. Starts at ctx-PHA1, where sensory processing step 4 ends, because the cited recordings used visual offers. ctx-PeEc and ctx-TGd are not named in the survey (decision 1 allows two such areas). Orbitofrontal cortex is ctx-OFC."
+note = "The survey names no area the options come from. Starts at ctx-PHA1, where sensory processing step 4 ends, because the cited recordings used visual offers. ctx-PeEc and ctx-TGd have no basis in this role's steps (decision 1 allows two such areas); the survey names perirhinal cortex, ctx-PeEc, only for declarative memory. Orbitofrontal cortex is ctx-OFC."
+
+[[segment]]
+step = 1
+label = "복내측 전전두피질도 가치를 따라감"
+path = ["ctx-OFC", "ctx-10v"]
+source = "brain_roles"
+locator = "가치 평가 1"
+note = "The numbered step names only orbitofrontal neurons; the survey's area index lists ventromedial prefrontal cortex with orbitofrontal cortex for steps 1 to 4. Mapped to ctx-10v, the ventral part of area 10 in the medial prefrontal section, one row from ctx-OFC. ctx-s32 and ctx-25 are the same distance."
 
 [[segment]]
 step = 2
@@ -27,18 +35,18 @@ note = "Marked at ctx-OFC. No choice is made, so which option is the chosen one 
 
 [[omitted]]
 step = 1
-reason = "Text entry: ctx-OFC is three rows from ctx-TE1p, where language ends, and from ctx-A1. Not built: the cited recordings used visual offers and the survey names no entry area, so one entry is kept."
+reason = "Text entry: ctx-OFC is three rows from ctx-TE1p, where the language role's ventral stream ends, and from ctx-A1. Not built: the cited recordings used visual offers and the survey names no entry area, so one entry is kept."
 source = "brain_roles"
 locator = "가치 평가 1"
 
 [[omitted]]
 step = 3
-reason = "Planning the action that fits the choice: the survey names no area for it, and no choice is made here."
+reason = "Planning the action that fits the choice: the area index lists steps 1 to 4 together under orbitofrontal and ventromedial prefrontal cortex, but the step itself says the value signal does not vary with the action, and the survey does not say where the action is planned. Marking it at ctx-OFC would state what the step denies."
 source = "brain_roles"
 locator = "가치 평가 3"
 
 [[omitted]]
 step = 4
-reason = "Encoding what was received: needs an outcome, and nothing in the model delivers one."
+reason = "Encoding what was received: needs the kind of outcome received. The only outcome signal in the model (--surprise) says an outcome differed from the prediction, not what it was."
 source = "brain_roles"
 locator = "가치 평가 4"
