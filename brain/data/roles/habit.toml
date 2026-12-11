@@ -28,6 +28,12 @@ locator = "습관과 절차기억 1"
 note = "The textbook states the input to the striatum for the cortex as a whole; it is not read as ctx-OFC's own connection (decision 3). The dorsomedial striatum has no region, so the segment ends at the striatum as a whole. The textbook says caudate and putamen are not distinct in most species, so neither is used as the dorsomedial part."
 
 [[omitted]]
+step = 1
+reason = "Dorsomedial striatum: the structure's striatum has only the caudate, putamen and nucleus accumbens, with no dorsomedial part, so step 1 ends at the striatum as a whole."
+source = "brain_roles"
+locator = "습관과 절차기억 1"
+
+[[omitted]]
 step = 2
 reason = "The dorsolateral striatum taking over after long training: the structure has no dorsolateral part of the striatum, and training needs state kept between runs, which does not exist yet."
 source = "brain_roles"
