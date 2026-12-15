@@ -11,6 +11,7 @@ from brain.model import (
     HEMISPHERES,
     MATCH_RULES,
     PORT_DIRECTIONS,
+    SEGMENT_NEEDS,
     AttentionRoute,
     Brain,
     Circuit,
@@ -302,6 +303,8 @@ def _check(rows, circuits, errors) -> Brain:
                 errors.append(f"{where}: path repeats {', '.join(repeated)}")
             if s.after_step is not None and not any(o.step == s.after_step for _, o in segments[: segments.index((where, s))]):
                 errors.append(f"{where}: after_step {s.after_step} is not the step of an earlier segment")
+            if s.needs is not None and s.needs not in SEGMENT_NEEDS:
+                errors.append(f"{where}: needs {s.needs!r} is not one of {', '.join(SEGMENT_NEEDS)}")
             if earlier and s.path and not s.entry and s.path[0] not in earlier | _ancestors_of(earlier, regions):
                 errors.append(f"{where}: path starts at {s.path[0]!r}, which no earlier segment reaches (nor an area inside it)")
             earlier.update(s.path)

@@ -19,6 +19,7 @@ from brain.roles.reward_prediction_error import reward_prediction_error
 from brain.roles.salience import salience
 from brain.roles.self_generated_thought import self_generated_thought
 from brain.roles.sensory_processing import sensory_processing
+from brain.roles.threat_learning import threat_learning
 from brain.roles.valuation import valuation
 from brain.roles.working_memory import working_memory
 from brain.roles.sensory_relay import Delivered, Signal, relay
@@ -39,6 +40,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "interoception": interoception,
     "conflict_monitoring": conflict_monitoring,
     "reward_prediction_error": reward_prediction_error,
+    "threat_learning": threat_learning,
 }
 """Circuit roles in the order they run, after the relay and attention."""
 
@@ -49,7 +51,7 @@ def process(brain: Brain, state: State, signal: Signal) -> Outcome:
     if state.focus is not None:
         arrival = Arrival(relayed.region, relayed.content) if isinstance(relayed, Delivered) else None
         attention = attend(brain, state.focus, arrival)
-    outcome = Outcome(relayed, attention)
+    outcome = Outcome(relayed, attention, kind=signal.kind)
     for role, run in ROLES.items():
         if role in state.roles:
             outcome = replace(outcome, roles=outcome.roles + ((role, run(brain, state, outcome)),))

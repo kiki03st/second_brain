@@ -125,6 +125,8 @@ class Segment:
     if_reached: bool = False
     after_step: int | None = None
     """The step whose result this segment works on: it runs only if that step ran without a break."""
+    needs: str | None = None
+    """A condition from SEGMENT_NEEDS the role's module must hold for this segment to run."""
 
 
 @dataclass(frozen=True)
@@ -135,7 +137,12 @@ class Omitted:
     locator: str | None = None
 
 
-TRIGGER_RULES = ("body_signal", "conflict", "goal_given", "idle", "outcome_differs", "urgent", "urgent_and_not_enhanced")
+SEGMENT_NEEDS = ("extinguished", "learned", "same_context")
+"""Conditions a role's module decides from state it keeps outside the structure (the threat memory)."""
+
+TRIGGER_RULES = (
+    "body_signal", "conflict", "goal_given", "idle", "memory_given", "outcome_differs", "urgent", "urgent_and_not_enhanced"
+)
 """Conditions, beyond a reached entry region, under which a circuit role starts. The role's module
 implements its rule; the data row records that the rule is this project's own choice."""
 

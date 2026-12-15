@@ -1,4 +1,6 @@
+import json
 import re
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -39,14 +41,45 @@ EXAMPLES = {
     "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
     "reward_prediction_error": ["relay", "human_text", "x", "--surprise", "--role", "reward_prediction_error"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
+    "threat_learning": [
+        "relay", "human_text", "배포해줘", "--goal", "배포", "--role", "threat_learning", "--memory", "{learned}",
+    ],
 }
 """Role id -> `python -m brain` arguments that run the role to completion on the packaged data."""
-ALSO = {"working_memory": [["relay", "human_text", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"]]}
-"""More commands for a role whose `if_reached` segments depend on where the input arrived."""
+ALSO = {
+    "working_memory": [["relay", "human_text", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"]],
+    "threat_learning": [["relay", "human_text", "배포해줘", "--role", "threat_learning", "--memory", "{extinguished}"]],
+}
+"""More commands for a role whose `if_reached` or `needs` segments depend on where the input arrived
+or on what its memory holds."""
+
+CUE = {"kind": "human_text", "region": "ctx-A1", "context": "배포", "quiet": 0}
+MEMORIES = {
+    "learned": ({**CUE, "extinguished": False}, {"learned", "same_context"}),
+    "extinguished": ({**CUE, "quiet": 3, "extinguished": True}, {"extinguished"}),
+}
+"""Memory file name in a command -> its one trace, and the `needs` the threat role holds for it."""
 
 
 def commands(role):
-    return [EXAMPLES[role], *ALSO.get(role, [])]
+    """The role's commands. A `{name}` memory argument becomes a fresh file, since a run updates it."""
+    return [[fill(arg) for arg in argv] for argv in [EXAMPLES[role], *ALSO.get(role, [])]]
+
+
+def fill(arg):
+    if not (arg.startswith("{") and arg.endswith("}")):
+        return arg
+    path = Path(tempfile.mkdtemp()) / f"{arg[1:-1]}.json"
+    write_memory(path, [MEMORIES[arg[1:-1]][0]])
+    return str(path)
+
+
+def write_memory(path, traces):
+    path.write_text(json.dumps({"traces": traces}), encoding="utf-8")
+
+
+def holds_of(argv):
+    return MEMORIES[Path(argv[argv.index("--memory") + 1]).stem][1] if "--memory" in argv else set()
 
 
 def arrival(plain):
@@ -207,9 +240,12 @@ def role_lines(cli, argv, data=None):
 
 
 def blocks(lines):
-    """Role id -> that role's printed lines, in the order printed."""
+    """Role id -> that role's printed lines, in the order printed. The memory line after the roles
+    belongs to none of them."""
     found: dict[str, list[str]] = {}
     for line in lines:
+        if line.startswith("기억  "):
+            continue
         if line.startswith("역할  "):
             current = found.setdefault(line.split()[1], [])
         current.append(line)
@@ -232,7 +268,11 @@ def test_example_runs_to_completion_along_structure_rows(cli, role):
     for argv in commands(role):
         plain, printed = role_lines(cli, argv)
         lines = blocks(printed)[role]
-        ran = [s for s in circuit.segments if not s.if_reached or s.path[-1] == arrival(plain)]
+        ran = [
+            s
+            for s in circuit.segments
+            if (not s.if_reached or s.path[-1] == arrival(plain)) and (s.needs is None or s.needs in holds_of(argv))
+        ]
         covered.update(ran)
         assert lines[0] == f"역할  {role}  {circuit.label}  근거={circuit.status}"
         assert lines[-1] == f"결과  완료  {ran[-1].path[-1]}"
@@ -564,3 +604,106 @@ def test_cli_reward_prediction_error_needs_the_surprise_mark(cli):
 def test_cli_habit_needs_valuation_to_reach_its_entry(cli):
     _, out, _ = cli("relay", "attachment", "x", "--role", "sensory_processing", "--role", "habit")
     assert out.splitlines()[-1] == "결과  시작 안 함  ctx-OFC에 도착한 앞 역할의 결과가 없습니다"
+
+
+THREAT = ["relay", "human_text", "배포해줘", "--role", "language", "--role", "threat_learning"]
+"""The language role runs first; with its first connection cut it fails, and that failure is the harm."""
+
+
+def threat_run(cli, data, memory, *extra):
+    """The threat role's step numbers and its last printed line."""
+    _, out, _ = cli(*THREAT, "--memory", str(memory), *extra, data=data)
+    threat = out[out.index("역할  threat_learning") :].splitlines()
+    return [line.split()[1] for line in threat if line.startswith("  단계 ")], threat[-1]
+
+
+def test_cli_threat_learning_needs_a_memory_file(cli):
+    _, out, _ = cli("relay", "human_text", "x", "--role", "threat_learning")
+    assert out.splitlines()[-1] == "결과  시작 안 함  위협 기억 파일이 없습니다 (--memory 표시 없음)"
+
+
+def test_cli_memory_without_the_role_changes_nothing_and_writes_nothing(cli, tmp_path):
+    memory = tmp_path / "m.json"
+    plain = cli("relay", "human_text", "x", "--role", "language")
+    assert cli("relay", "human_text", "x", "--role", "language", "--memory", str(memory)) == plain
+    assert not memory.exists()
+
+
+def test_cli_threat_learning_pairs_a_failure_then_responds_then_extinguishes(data, cli, tmp_path):
+    memory = tmp_path / "m.json"
+    cut(data, "ctx-A1", "ctx-A4")
+    steps, last = threat_run(cli, data, memory, "--goal", "배포")
+    assert (steps, last) == (["1"], "기억  human_text ctx-A1  새로 짝지어짐  실패=역할 language 실패")
+    assert json.loads(memory.read_text(encoding="utf-8")) == {"traces": [{**CUE, "extinguished": False}]}
+    steps, last = threat_run(cli, data, memory, "--goal", "배포")
+    assert (steps, last) == (["1", "3", "2"], "기억  human_text ctx-A1  다시 짝지어짐  실패=역할 language 실패")
+    assert threat_run(cli, data, memory, "--goal", "다른 일")[0] == ["1", "2"]
+    lines = []
+    for _ in range(4):
+        steps, last = threat_run(cli, None, memory)
+        lines.append((steps, last))
+    assert lines == [
+        (["1", "2"], "기억  human_text ctx-A1  실패 없이 지나감  1/3"),
+        (["1", "2"], "기억  human_text ctx-A1  실패 없이 지나감  2/3"),
+        (["1", "2"], "기억  human_text ctx-A1  소거됨"),
+        (["1", "4"], "결과  완료  Amg"),
+    ]
+    trace = json.loads(memory.read_text(encoding="utf-8"))["traces"]
+    assert trace == [{**CUE, "context": "다른 일", "quiet": 3, "extinguished": True}]
+
+
+def test_cli_an_extinguished_cue_paired_again_responds_again(data, cli, tmp_path):
+    memory = tmp_path / "m.json"
+    write_memory(memory, [MEMORIES["extinguished"][0]])
+    cut(data, "ctx-A1", "ctx-A4")
+    assert threat_run(cli, data, memory)[1] == "기억  human_text ctx-A1  다시 짝지어짐  실패=역할 language 실패"
+    assert threat_run(cli, None, memory)[0] == ["1", "2"]
+
+
+def test_cli_the_role_own_failure_is_not_a_harm(data, cli, tmp_path):
+    memory = tmp_path / "m.json"
+    cut(data, "Amg", "Hy")
+    write_memory(memory, [MEMORIES["learned"][0]])
+    _, out, _ = cli("relay", "human_text", "x", "--role", "threat_learning", "--memory", str(memory), data=data)
+    assert out.splitlines()[-2:] == [
+        "결과  실패  Amg에서 Hy로 지나갈 수 있는 연결이 구조에 없습니다",
+        "기억  human_text ctx-A1  실패 없이 지나감  1/3",
+    ]
+
+
+def test_cli_a_cue_that_did_not_reach_the_amygdala_is_not_learned(data, cli, tmp_path):
+    memory = tmp_path / "m.json"
+    cut(data, "ctx-A1", "LA")
+    cut(data, "ctx-A1", "ctx-A4")
+    _, out, _ = cli(*THREAT, "--memory", str(memory), data=data)
+    assert out.splitlines()[-1].startswith("결과  실패  ctx-A1에서 LA로")
+    assert not memory.exists()
+
+
+@pytest.mark.parametrize("kind, region", [("attachment", "ctx-V1"), ("tool_result", "ctx-3b")])
+def test_cli_only_an_input_on_the_sound_path_can_be_a_cue(cli, tmp_path, kind, region):
+    """Even a learned trace for the input does not start the role: the cue step has no row."""
+    memory = tmp_path / "m.json"
+    write_memory(memory, [{**CUE, "kind": kind, "region": region, "extinguished": False}])
+    _, out, _ = cli("relay", kind, "x", "--goal", "배포", "--role", "threat_learning", "--memory", str(memory))
+    assert out.splitlines()[-1] == "결과  시작 안 함  ctx-A1에 도착한 앞 역할의 결과가 없습니다"
+
+
+@pytest.mark.parametrize(
+    "text, reason",
+    [
+        ("{", "읽을 수 없습니다"),
+        ('{"traces": {}}', '{"traces": [...]} 형식이어야 합니다'),
+        ('{"traces": [{"kind": "human_text"}]}', "traces #1: 키는"),
+        (json.dumps({"traces": [{**CUE, "quiet": -1, "extinguished": False}]}), "traces #1: quiet 값이 맞지 않습니다"),
+        (json.dumps({"traces": [{**CUE, "quiet": True, "extinguished": False}]}), "traces #1: quiet 값이 맞지 않습니다"),
+        (json.dumps({"traces": [{**CUE, "extinguished": False}] * 2}), "같은 입력과 도착 영역의 기록이 둘 이상입니다"),
+    ],
+)
+def test_cli_a_bad_memory_file_exits_2(cli, tmp_path, text, reason):
+    memory = tmp_path / "m.json"
+    memory.write_text(text, encoding="utf-8")
+    code, out, err = cli("relay", "human_text", "x", "--role", "threat_learning", "--memory", str(memory))
+    assert (code, out) == (2, "")
+    assert reason in err
+    assert memory.read_text(encoding="utf-8") == text

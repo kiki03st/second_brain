@@ -510,3 +510,50 @@ $ python -m brain relay attachment 견적서.pdf --role sensory_processing --rol
   생략 3  The two modes existing together and switching: needs both step 1 and step 2.
 결과  완료  Str
 
+$ python -m brain relay human_text 배포해줘 --goal 배포 --role threat_learning --memory learned.json
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  배포해줘
+역할  threat_learning  위협 학습과 소거  근거=확립(설치류), 논쟁(사람)
+  입장  사람의 결정: 위협은 바깥 신호가 아니라 실행 기록의 실패이고, 그 실패와 함께 도착한 입력이 다음부터 위협 단서가 된다
+  조건  memory_given  출처=design
+  단계 1  단서가 외측 편도체에 닿음
+    ctx-A1 → LA  연결 pathway_textbook  출처=openstax_ibn
+  단계 3  해마가 같은 맥락을 더함
+    ctx-H → Amg  연결 pathway_textbook  출처=openstax_ibn
+  단계 2  편도체가 시상하부로 신호를 보내 공포 반응
+    Amg → Hy  연결 pathway_textbook  출처=openstax_ap2e
+  생략 1  외측 편도체에서 기저외측 편도체로 가는 연결이 교과서에 없어 단서와 실패가 만나는 자리를 기저외측 편도체까지 잇지 않음
+  생략 1  시각과 체성감각 입력이 편도체로 가는 문장이 교과서에 없어 글 입력(소리 경로)만 단서가 됨
+  생략 2  기저외측 편도체에서 중심핵으로 가는 연결이 교과서에 없어 편도체 전체에서 시상하부로 감
+  생략 3  전변연 전전두피질은 구조에 영역이 없음
+  생략 4  변연하 전전두피질과 편도체 사이세포 사이의 연결이 교과서에 없어 내측 전전두 섹션에서 편도체 전체로 감
+결과  완료  Hy
+기억  human_text ctx-A1  실패 없이 지나감  1/3
+
+$ python -m brain relay human_text 배포해줘 --role threat_learning --memory extinguished.json
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  배포해줘
+역할  threat_learning  위협 학습과 소거  근거=확립(설치류), 논쟁(사람)
+  입장  사람의 결정: 위협은 바깥 신호가 아니라 실행 기록의 실패이고, 그 실패와 함께 도착한 입력이 다음부터 위협 단서가 된다
+  조건  memory_given  출처=design
+  단계 1  단서가 외측 편도체에 닿음
+    ctx-A1 → LA  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  복내측 전전두피질이 편도체 출력을 누름(소거)
+    sec-anterior_cingulate_and_medial_prefrontal_cortex → Amg  연결 pathway_textbook  출처=openstax_ibn
+  생략 1  외측 편도체에서 기저외측 편도체로 가는 연결이 교과서에 없어 단서와 실패가 만나는 자리를 기저외측 편도체까지 잇지 않음
+  생략 1  시각과 체성감각 입력이 편도체로 가는 문장이 교과서에 없어 글 입력(소리 경로)만 단서가 됨
+  생략 2  기저외측 편도체에서 중심핵으로 가는 연결이 교과서에 없어 편도체 전체에서 시상하부로 감
+  생략 3  전변연 전전두피질은 구조에 영역이 없음
+  생략 4  변연하 전전두피질과 편도체 사이세포 사이의 연결이 교과서에 없어 내측 전전두 섹션에서 편도체 전체로 감
+결과  완료  Amg
+

@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -9,6 +10,8 @@ from brain.model import GATES, Brain, Port
 from brain.pathway import Hop
 from brain.roles.attention import Enhanced, EnhancementFailed
 from brain.roles.sensory_relay import Delivered, Failed, Signal, default_gates
+from brain.record import Trace
+from brain.roles.threat_learning import learn
 from brain.run import ROLES, State, process
 
 
@@ -155,7 +158,17 @@ def relay_cmd(brain: Brain, args) -> int:
             print(f"  역할: {', '.join(ROLES)}", file=sys.stderr)
             return 2
 
-    outcome = process(brain, State(gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle, args.body, args.conflict, args.surprise), Signal(args.kind, args.content))
+    memory = None
+    if args.memory is not None:
+        memory = read_memory(args.memory)
+        if isinstance(memory, str):
+            print(f"--memory {args.memory}: {memory}", file=sys.stderr)
+            return 2
+    state = State(
+        gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle, args.body, args.conflict,
+        args.surprise, memory,
+    )
+    outcome = process(brain, state, Signal(args.kind, args.content))
     result = outcome.relay
     print(f"입력  {args.kind}")
     if result.path:
@@ -187,7 +200,44 @@ def relay_cmd(brain: Brain, args) -> int:
 
     for role, role_result in outcome.roles:
         print_role(brain, role, role_result)
+    if memory is not None:
+        learned, change = learn(memory, outcome, args.goal)
+        if change is not None:
+            write_memory(args.memory, learned)
+            print(f"기억  {args.kind} {result.region}  {change}")
     return 1 if isinstance(result, Failed) else 0
+
+
+MEMORY_FIELDS = {"kind": str, "region": str, "context": (str, type(None)), "quiet": int, "extinguished": bool}
+
+
+def read_memory(path: Path) -> tuple[Trace, ...] | str:
+    """The traces in the file, an empty memory if there is no file yet, or the reason it cannot be read."""
+    if not path.exists():
+        return ()
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        return f"읽을 수 없습니다 ({e})"
+    if not isinstance(doc, dict) or not isinstance(doc.get("traces"), list) or doc.keys() != {"traces"}:
+        return '{"traces": [...]} 형식이어야 합니다'
+    traces = []
+    for i, raw in enumerate(doc["traces"], 1):
+        if not isinstance(raw, dict) or raw.keys() != MEMORY_FIELDS.keys():
+            return f"traces #{i}: 키는 {', '.join(MEMORY_FIELDS)} 이어야 합니다"
+        for key, kind in MEMORY_FIELDS.items():
+            value = raw[key]
+            if not isinstance(value, kind) or (isinstance(value, bool) and kind is int) or (key == "quiet" and value < 0):
+                return f"traces #{i}: {key} 값이 맞지 않습니다"
+        traces.append(Trace(**raw))
+    if len({(t.kind, t.region) for t in traces}) != len(traces):
+        return "같은 입력과 도착 영역의 기록이 둘 이상입니다"
+    return tuple(traces)
+
+
+def write_memory(path: Path, memory: tuple[Trace, ...]) -> None:
+    traces = [{key: getattr(t, key) for key in MEMORY_FIELDS} for t in memory]
+    path.write_text(json.dumps({"traces": traces}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def print_role(brain: Brain, role: str, result: RoleResult) -> None:
@@ -255,6 +305,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     relay_parser.add_argument(
         "--surprise", action="store_true", help="an outcome differed from the prediction (state for reward prediction error)"
+    )
+    relay_parser.add_argument(
+        "--memory", type=Path, metavar="PATH", help="threat memory file, read and updated (state for threat learning)"
     )
     args = parser.parse_args(argv)
 

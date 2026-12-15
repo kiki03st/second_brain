@@ -390,3 +390,43 @@ species = "human"
 source = "openstax_ibn"
 locator = "modules/m00046/index.cnxml para para-00020"
 note = "Text: the insula has bi-directional communication with regions such as the amygdala and ventral striatum. The text says insula; mapped to the Glasser section that contains it, which also holds frontal opercular areas. Added for the interoception role."
+
+[[connection]]
+a = "ctx-A1"
+b = "LA"
+directed = true
+evidence = "pathway_textbook"
+species = "mouse"
+source = "openstax_ibn"
+locator = "modules/m00046/index.cnxml para para-00017"
+note = "Text: the parts of the auditory cortex that provide one source of auditory input to the lateral amygdala (a mouse optogenetics study). The text does not name an auditory area; the row starts at ctx-A1, where the relay delivers sound. Added for the threat learning role."
+
+[[connection]]
+a = "ctx-H"
+b = "Amg"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00080/index.cnxml para para-00002"
+note = "Text: the amygdala is activated with input from other brain regions like the hippocampus which provides situational context information. Amygdala as a whole; the text names no nucleus. Added for the threat learning role."
+
+[[connection]]
+a = "Amg"
+b = "Hy"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ap2e"
+locator = "modules/m46581/index.cnxml para fs-id1941930"
+note = "Text: when you are anxious or scared, the amygdala will send signals to the hypothalamus along the medial forebrain bundle that will stimulate the sympathetic fight-or-flight response. Amygdala as a whole, not the central nucleus. Added for the threat learning role."
+
+[[connection]]
+a = "sec-anterior_cingulate_and_medial_prefrontal_cortex"
+b = "Amg"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00047/index.cnxml para para-00016"
+note = "Text: top-down control from the ventromedial prefrontal cortex to the periaqueductal gray, hypothalamus, and amygdala. The structure has no ventromedial prefrontal region; the row starts at the Glasser section that holds the medial prefrontal areas and is not read as an area's connection. Added for the threat learning role."

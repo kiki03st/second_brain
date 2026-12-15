@@ -14,6 +14,7 @@ python -m brain show <region>                  # one region: 상위 chain, 하�
 python -m brain validate                       # counts and OK, or every error and exit 1
 python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD] [--role ID ...]
                        [--urgent] [--goal TEXT] [--idle] [--body] [--conflict] [--surprise]
+                       [--memory PATH]
                                                # pass an outside input through its thalamic relay
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
@@ -49,6 +50,13 @@ result points at prints `결과  시작 안 함  <reason>`. A missing connection
 done so far and `결과  실패  <reason>`. The exit code still follows the relay alone. An unknown id
 exits 2 and lists the roles. `show` lists each circuit role step a region is on, and `validate`
 counts the circuit roles.
+
+`--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
+role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
+or failed relay, a failed attention route, another role's failure) is paired, and a learned cue that
+comes back without one counts toward extinction. A change prints `기억  <kind> <region>  <change>`
+and is written back. A missing file is an empty memory; a malformed one exits 2 and is left alone.
+Without `--role threat_learning` the file is neither read for anything nor written.
 
 ## Data layout
 
@@ -143,6 +151,7 @@ parts:
    The first segment's first region is the entry. Every later segment starts at a region an
    A segment with `if_reached = true` runs only when an earlier result points at its last region.
    A segment with `after_step = N` runs only when step N ran without a break.
+   A segment with `needs = "..."` runs only when the role's module says that condition holds.
    earlier segment reaches. The loader does not check connections, so a lesioned brain validates.
 2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, state, outcome)` that
    returns `run_role(brain, "<role id>", reached(outcome))`. It names no region. A role that starts

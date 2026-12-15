@@ -40,36 +40,54 @@ class RoleFailed:
 RoleResult = Ran | NotStarted | RoleFailed
 
 
-def run_role(brain: Brain, role: str, reached: frozenset[str], held: bool = False) -> RoleResult:
+def run_role(
+    brain: Brain, role: str, reached: frozenset[str], held: bool = False, holds: frozenset[str] = frozenset()
+) -> RoleResult:
     circuit = brain.circuits.get(role)
     if circuit is None:
         return NotStarted(role, f"역할 데이터 roles/{role}.toml 파일이 없습니다")
-    return run_circuit(brain, circuit, reached, held)
+    return run_circuit(brain, circuit, reached, held, holds)
 
 
 def entries(circuit: Circuit) -> tuple[str, ...]:
-    """The regions the role can start at: the first segment's first region and every `entry` one."""
-    starts = [s.path[0] for i, s in enumerate(circuit.segments) if i == 0 or s.entry]
+    """The regions an input can start the role at: the first segment's first region and every `entry`
+    one without `needs`."""
+    starts = [s.path[0] for i, s in enumerate(circuit.segments) if (i == 0 or s.entry) and s.needs is None]
     return tuple(dict.fromkeys(starts))
 
 
-def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: bool = False) -> RoleResult:
+def usable(segment: Segment, holds: frozenset[str]) -> bool:
+    return segment.needs is None or segment.needs in holds
+
+
+def run_circuit(
+    brain: Brain, circuit: Circuit, reached: frozenset[str], held: bool = False, holds: frozenset[str] = frozenset()
+) -> RoleResult:
     """Walk the segments in file order. The role starts at each entry an earlier result points at,
     or at every entry when `held`: the role starts from state it holds itself, not from an input.
     A missing connection stops that segment; a later segment runs only if its first region was
     walked, so a branch that does not depend on the break goes on. An `if_reached` segment runs only
     when an earlier result points at its last region: it goes to something that is already there.
-    An `after_step` segment runs only if that step ran and none of its segments broke."""
+    An `after_step` segment runs only if that step ran and none of its segments broke. A segment
+    with `needs` runs only if the role's module says that condition holds; an entry one then starts
+    from that held state, not from an input."""
     within = containing(brain, reached)
-    seeds = {entry for entry in entries(circuit) if held or entry in within}
+    seeds = {
+        s.path[0]
+        for i, s in enumerate(circuit.segments)
+        if (i == 0 or s.entry) and usable(s, holds) and (held or s.needs is not None or s.path[0] in within)
+    }
+    not_started = NotStarted(circuit.id, f"{', '.join(entries(circuit))}에 도착한 앞 역할의 결과가 없습니다")
     if not seeds:
-        return NotStarted(circuit.id, f"{', '.join(entries(circuit))}에 도착한 앞 역할의 결과가 없습니다")
+        return not_started
     trail: tuple[StepDone, ...] = ()
     walked = set(seeds)
     first: tuple[str, str] | None = None
     ran: set[int] = set()
     broken: set[int] = set()
     for segment in circuit.segments:
+        if not usable(segment, holds):
+            continue
         if segment.after_step is not None and (segment.after_step not in ran or segment.after_step in broken):
             continue
         if segment.path[0] not in containing(brain, walked):
@@ -89,6 +107,8 @@ def run_circuit(brain: Brain, circuit: Circuit, reached: frozenset[str], held: b
             walked.add(b)
         trail += (StepDone(segment, hops, failed),)
         (broken if failed else ran).add(segment.step)
+    if not trail:
+        return not_started
     if first is not None:
         return RoleFailed(circuit.id, first[0], first[1], trail)
     return Ran(circuit.id, trail[-1].segment.path[-1], trail)

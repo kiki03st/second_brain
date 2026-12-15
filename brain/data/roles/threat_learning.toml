@@ -1,0 +1,89 @@
+# Threat learning and extinction (docs/brain-roles.md, "위협 학습과 소거"). The model runs once per
+# command and sees no harm from outside, so the harm the survey's step 1 pairs with a cue is a
+# failure in the run's own record: a blocked or failed relay, a failed attention route, or another
+# role that met a missing connection. The cue is the input's kind and the region it arrived at. What
+# was learned lives in a memory file outside the structure (--memory); the module reads it and says
+# which `needs` hold. Steps run in this file's order: cue, context, output, extinction.
+
+[role]
+id = "threat_learning"
+label = "위협 학습과 소거"
+status = "확립(설치류), 논쟁(사람)"
+source = "brain_roles"
+locator = "위협 학습과 소거"
+stance = "사람의 결정: 위협은 바깥 신호가 아니라 실행 기록의 실패이고, 그 실패와 함께 도착한 입력이 다음부터 위협 단서가 된다"
+
+[[trigger]]
+rule = "memory_given"
+source = "design"
+note = "Starts when the human gives a memory file (--memory). The memory is state kept between runs; without it the role has nothing to learn into."
+
+[[segment]]
+step = 1
+label = "단서가 외측 편도체에 닿음"
+path = ["ctx-A1", "LA"]
+source = "brain_roles"
+locator = "위협 학습과 소거 1"
+note = "The survey has the cue and the harm meet in the basolateral amygdala. The textbook row ends at the lateral amygdala, and only for sound (decision 2: cue is input kind and arrival region). Pairing the cue with a failure in the record is this project's analogy for the harmful stimulus."
+
+[[segment]]
+step = 3
+label = "해마가 같은 맥락을 더함"
+path = ["ctx-H", "Amg"]
+entry = true
+needs = "same_context"
+after_step = 1
+source = "brain_roles"
+locator = "위협 학습과 소거 3"
+note = "Runs when the cue was learned under the goal given now (--goal). Goal as context is design. The textbook row goes to the amygdala as a whole."
+
+[[segment]]
+step = 2
+label = "편도체가 시상하부로 신호를 보내 공포 반응"
+path = ["Amg", "Hy"]
+needs = "learned"
+after_step = 1
+source = "brain_roles"
+locator = "위협 학습과 소거 2"
+note = "Runs when the cue was paired with a failure before and is not extinguished. The survey's basolateral to central nucleus step has no row; the textbook row is the amygdala as a whole to the hypothalamus."
+
+[[segment]]
+step = 4
+label = "복내측 전전두피질이 편도체 출력을 누름(소거)"
+path = ["sec-anterior_cingulate_and_medial_prefrontal_cortex", "Amg"]
+entry = true
+needs = "extinguished"
+after_step = 1
+source = "brain_roles"
+locator = "위협 학습과 소거 4"
+note = "Runs when the cue came back without a failure 3 runs in a row (design number). The pairing stays in memory with an extinction mark; it is not erased. The survey's infralimbic to intercalated cell step has no row; the textbook row is the medial prefrontal section to the amygdala."
+
+[[omitted]]
+step = 1
+reason = "외측 편도체에서 기저외측 편도체로 가는 연결이 교과서에 없어 단서와 실패가 만나는 자리를 기저외측 편도체까지 잇지 않음"
+source = "brain_roles"
+locator = "위협 학습과 소거 1"
+
+[[omitted]]
+step = 1
+reason = "시각과 체성감각 입력이 편도체로 가는 문장이 교과서에 없어 글 입력(소리 경로)만 단서가 됨"
+source = "brain_roles"
+locator = "위협 학습과 소거 1"
+
+[[omitted]]
+step = 2
+reason = "기저외측 편도체에서 중심핵으로 가는 연결이 교과서에 없어 편도체 전체에서 시상하부로 감"
+source = "brain_roles"
+locator = "위협 학습과 소거 2"
+
+[[omitted]]
+step = 3
+reason = "전변연 전전두피질은 구조에 영역이 없음"
+source = "brain_roles"
+locator = "위협 학습과 소거 3"
+
+[[omitted]]
+step = 4
+reason = "변연하 전전두피질과 편도체 사이세포 사이의 연결이 교과서에 없어 내측 전전두 섹션에서 편도체 전체로 감"
+source = "brain_roles"
+locator = "위협 학습과 소거 4"
