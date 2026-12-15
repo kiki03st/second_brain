@@ -622,11 +622,24 @@ def test_cli_threat_learning_needs_a_memory_file(cli):
     assert out.splitlines()[-1] == "결과  시작 안 함  위협 기억 파일이 없습니다 (--memory 표시 없음)"
 
 
-def test_cli_memory_without_the_role_changes_nothing_and_writes_nothing(cli, tmp_path):
+@pytest.mark.parametrize("text", [None, "{", json.dumps({"traces": [{**CUE, "extinguished": False}]})])
+def test_cli_memory_without_the_role_is_not_read_and_changes_nothing(cli, tmp_path, text):
     memory = tmp_path / "m.json"
+    if text is not None:
+        memory.write_text(text, encoding="utf-8")
     plain = cli("relay", "human_text", "x", "--role", "language")
     assert cli("relay", "human_text", "x", "--role", "language", "--memory", str(memory)) == plain
-    assert not memory.exists()
+    assert cli("relay", "human_text", "x", "--memory", str(memory)) == cli("relay", "human_text", "x")
+    assert (memory.read_text(encoding="utf-8") if memory.exists() else None) == text
+
+
+def test_cli_a_memory_file_that_cannot_be_written_exits_2_without_a_traceback(data, cli, tmp_path):
+    memory = tmp_path / "missing" / "m.json"
+    cut(data, "ctx-A1", "ctx-A4")
+    code, out, err = cli(*THREAT, "--memory", str(memory), data=data)
+    assert code == 2
+    assert out.splitlines()[-1] == "결과  완료  LA"
+    assert err.startswith(f"--memory {memory}: 쓸 수 없습니다")
 
 
 def test_cli_threat_learning_pairs_a_failure_then_responds_then_extinguishes(data, cli, tmp_path):
@@ -698,6 +711,8 @@ def test_cli_only_an_input_on_the_sound_path_can_be_a_cue(cli, tmp_path, kind, r
         (json.dumps({"traces": [{**CUE, "quiet": -1, "extinguished": False}]}), "traces #1: quiet 값이 맞지 않습니다"),
         (json.dumps({"traces": [{**CUE, "quiet": True, "extinguished": False}]}), "traces #1: quiet 값이 맞지 않습니다"),
         (json.dumps({"traces": [{**CUE, "extinguished": False}] * 2}), "같은 입력과 도착 영역의 기록이 둘 이상입니다"),
+        ('{"traces": ' + "[" * 200000, "읽을 수 없습니다"),
+        (json.dumps({"traces": [{**CUE, "extinguished": False}]}).replace('"quiet": 0', '"quiet": ' + "9" * 5000), "읽을 수 없습니다"),
     ],
 )
 def test_cli_a_bad_memory_file_exits_2(cli, tmp_path, text, reason):
@@ -707,3 +722,19 @@ def test_cli_a_bad_memory_file_exits_2(cli, tmp_path, text, reason):
     assert (code, out) == (2, "")
     assert reason in err
     assert memory.read_text(encoding="utf-8") == text
+
+
+def test_cli_a_write_that_fails_leaves_the_old_memory_file_whole(data, cli, tmp_path):
+    memory = tmp_path / "m.json"
+    text = json.dumps({"traces": [{**CUE, "kind": "attachment", "region": "ctx-V1", "extinguished": False}]})
+    memory.write_text(text, encoding="utf-8")
+    cut(data, "ctx-A1", "ctx-A4")
+    code, _, err = cli(*THREAT, "--memory", str(memory), "--goal", "\udcff", data=data)
+    assert code == 2 and "쓸 수 없습니다" in err
+    assert memory.read_text(encoding="utf-8") == text
+    assert not list(tmp_path.glob("*.partial"))
+
+
+def test_threat_output_to_the_hypothalamus_is_marked_design():
+    [step] = [s for s in load().circuits["threat_learning"].segments if s.needs == "learned"]
+    assert step.source == "design" and "names no hypothalamus" in step.note

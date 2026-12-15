@@ -55,8 +55,9 @@ counts the circuit roles.
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
 or failed relay, a failed attention route, another role's failure) is paired, and a learned cue that
 comes back without one counts toward extinction. A change prints `기억  <kind> <region>  <change>`
-and is written back. A missing file is an empty memory; a malformed one exits 2 and is left alone.
-Without `--role threat_learning` the file is neither read for anything nor written.
+and is written back. With the role on, a missing file is an empty memory, and a malformed file or
+one that cannot be written exits 2 and is left alone. Without `--role threat_learning` the file is
+neither read nor written.
 
 ## Data layout
 

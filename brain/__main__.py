@@ -159,7 +159,7 @@ def relay_cmd(brain: Brain, args) -> int:
             return 2
 
     memory = None
-    if args.memory is not None:
+    if args.memory is not None and "threat_learning" in args.role:
         memory = read_memory(args.memory)
         if isinstance(memory, str):
             print(f"--memory {args.memory}: {memory}", file=sys.stderr)
@@ -203,7 +203,11 @@ def relay_cmd(brain: Brain, args) -> int:
     if memory is not None:
         learned, change = learn(memory, outcome, args.goal)
         if change is not None:
-            write_memory(args.memory, learned)
+            try:
+                write_memory(args.memory, learned)
+            except (OSError, ValueError) as e:
+                print(f"--memory {args.memory}: 쓸 수 없습니다 ({e})", file=sys.stderr)
+                return 2
             print(f"기억  {args.kind} {result.region}  {change}")
     return 1 if isinstance(result, Failed) else 0
 
@@ -217,7 +221,7 @@ def read_memory(path: Path) -> tuple[Trace, ...] | str:
         return ()
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+    except (OSError, ValueError, RecursionError) as e:
         return f"읽을 수 없습니다 ({e})"
     if not isinstance(doc, dict) or not isinstance(doc.get("traces"), list) or doc.keys() != {"traces"}:
         return '{"traces": [...]} 형식이어야 합니다'
@@ -236,8 +240,15 @@ def read_memory(path: Path) -> tuple[Trace, ...] | str:
 
 
 def write_memory(path: Path, memory: tuple[Trace, ...]) -> None:
+    """Replace the file whole, or leave the old one as it was."""
     traces = [{key: getattr(t, key) for key in MEMORY_FIELDS} for t in memory]
-    path.write_text(json.dumps({"traces": traces}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    text = (json.dumps({"traces": traces}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    partial = path.with_name(path.name + ".partial")
+    try:
+        partial.write_bytes(text)
+        os.replace(partial, path)
+    finally:
+        partial.unlink(missing_ok=True)
 
 
 def print_role(brain: Brain, role: str, result: RoleResult) -> None:
