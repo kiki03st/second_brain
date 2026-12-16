@@ -1,0 +1,138 @@
+"""Deterministic generator for bench/data/edges.json (om-bitemporal).
+
+Run from the repo root: python bench/data/gen_edges.py
+Writes bench/data/edges.json. Seed 20261216. Written before any implementation.
+
+Truth model (time unit: runs):
+- single-valued key: a chain of segments [start, next start); consecutive objects differ, an
+  object may come back later; the last segment is open. Before the first start nothing is true.
+- multi-valued key: objects are added over time and stay true (open-ended); several are true at
+  once, some start on the same run.
+Edges: one edge per segment / added object, carrying only valid_at (the start). About a quarter
+of edges arrive late (out of valid-time order), and some edges arrive twice (exact duplicates).
+Queries: as-of t with the expected object set from the truth, including t before the first start.
+"""
+
+import json
+import random
+from pathlib import Path
+
+SEED = 20261216
+HORIZON = 200  # valid times are 0..HORIZON-1
+
+SUBJECTS = [
+    "김민수", "이서연", "박지훈", "최유진", "정하늘", "강도윤", "조수아", "윤재원",
+    "장서윤", "임태현", "한지민", "오세훈", "신예린", "권민재",
+]
+
+SINGLE = {
+    "거주 도시": ["서울", "부산", "대전", "광주", "인천", "대구", "수원", "제주", "울산", "청주"],
+    "소속 팀": ["플랫폼팀", "결제팀", "검색팀", "데이터팀", "인프라팀", "보안팀", "모바일팀", "추천팀"],
+    "직책": ["사원", "주임", "대리", "과장", "차장", "팀장", "파트장", "수석"],
+    "담당 서버": ["스테이징 서버", "프로덕션 서버", "개발 서버", "배치 서버", "로그 서버", "캐시 서버"],
+    "사용 노트북": ["맥북 프로", "맥북 에어", "씽크패드", "그램", "갤럭시북", "서피스"],
+    "담당 고객사": ["한빛상사", "미래물산", "누리텔레콤", "하나로유통", "대한정밀", "새벽물류", "푸른식품"],
+    "출근 사무실": ["강남 사무실", "판교 사무실", "여의도 사무실", "성수 사무실", "재택"],
+}
+
+MULTI = {
+    "사용 언어": ["파이썬", "자바", "고", "러스트", "타입스크립트", "코틀린", "스위프트", "C++"],
+    "참여 프로젝트": ["검색 개편", "결제 이전", "로그 통합", "앱 리뉴얼", "추천 고도화", "보안 점검", "데이터 이관"],
+    "보유 자격증": ["정보처리기사", "AWS 자격증", "리눅스마스터", "SQLD", "CKA", "정보보안기사"],
+}
+
+N_SINGLE_KEYS = 38
+N_MULTI_KEYS = 10
+LATE_FRACTION = 0.25
+DUP_FRACTION = 0.05
+QUERIES_PER_KEY = 3
+
+
+def main() -> None:
+    rng = random.Random(SEED)
+    pairs_single = [(s, r) for s in SUBJECTS for r in SINGLE]
+    pairs_multi = [(s, r) for s in SUBJECTS for r in MULTI]
+    rng.shuffle(pairs_single)
+    rng.shuffle(pairs_multi)
+    single_keys = sorted(pairs_single[:N_SINGLE_KEYS])
+    multi_keys = sorted(pairs_multi[:N_MULTI_KEYS])
+
+    timeline = []
+    facts = []  # (subject, relation, object, valid_at)
+    for s, r in single_keys:
+        n_seg = rng.randint(5, 8)
+        starts = sorted(rng.sample(range(5, HORIZON - 5), n_seg))
+        prev = None
+        segs = []
+        for i, st in enumerate(starts):
+            obj = rng.choice([o for o in SINGLE[r] if o != prev])
+            end = starts[i + 1] if i + 1 < len(starts) else None
+            segs.append({"object": obj, "start": st, "end": end})
+            facts.append((s, r, obj, st))
+            prev = obj
+        timeline.append({"subject": s, "relation": r, "kind": "single", "segments": segs})
+    for s, r in multi_keys:
+        n_obj = rng.randint(4, 6)
+        objs = rng.sample(MULTI[r], n_obj)
+        starts = sorted(rng.choice(range(5, HORIZON - 5)) for _ in objs)
+        # make about one key in three share a start between two objects
+        if rng.random() < 0.35:
+            starts[1] = starts[0]
+        segs = []
+        for obj, st in zip(objs, starts):
+            segs.append({"object": obj, "start": st, "end": None})
+            facts.append((s, r, obj, st))
+        timeline.append({"subject": s, "relation": r, "kind": "multi", "segments": segs})
+
+    # arrival order: by valid_at, a quarter delayed by 5..60 runs, ties broken randomly
+    keyed = []
+    for f in facts:
+        delay = rng.randint(5, 60) if rng.random() < LATE_FRACTION else 0
+        keyed.append((f[3] + delay, rng.random(), f, delay > 0))
+    # exact duplicates: the same fact arriving again later
+    for f in rng.sample(facts, int(len(facts) * DUP_FRACTION)):
+        keyed.append((f[3] + rng.randint(1, 80), rng.random(), f, False))
+    keyed.sort(key=lambda x: (x[0], x[1]))
+    edges = []
+    seen = set()
+    for arrival, (_, _, f, late) in enumerate(keyed):
+        dup = f in seen
+        seen.add(f)
+        edges.append({
+            "arrival": arrival, "subject": f[0], "relation": f[1], "object": f[2],
+            "valid_at": f[3], "late": late, "duplicate": dup,
+        })
+
+    queries = []
+    for tl in timeline:
+        for _ in range(QUERIES_PER_KEY):
+            t = rng.randrange(0, HORIZON + 10)
+            exp = sorted({
+                seg["object"] for seg in tl["segments"]
+                if seg["start"] <= t and (seg["end"] is None or seg["end"] > t)
+            })
+            queries.append({
+                "subject": tl["subject"], "relation": tl["relation"], "kind": tl["kind"],
+                "t": t, "expected": exp,
+            })
+
+    out = {
+        "seed": SEED,
+        "time_unit": "runs (design)",
+        "note": "Generated by bench/data/gen_edges.py; do not edit by hand.",
+        "single_relations": sorted(SINGLE),
+        "multi_relations": sorted(MULTI),
+        "timeline": timeline,
+        "edges": edges,
+        "queries": queries,
+    }
+    path = Path(__file__).resolve().parent / "edges.json"
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    n_late = sum(e["late"] for e in edges)
+    n_dup = sum(e["duplicate"] for e in edges)
+    print(f"edges {len(edges)} (late {n_late}, duplicates {n_dup}), keys {len(timeline)} "
+          f"(single {len(single_keys)}, multi {len(multi_keys)}), queries {len(queries)}")
+
+
+if __name__ == "__main__":
+    main()
