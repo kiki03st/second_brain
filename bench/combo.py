@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from brain.calc import combo as C
-from brain.calc import hs_temporal_kr, nx_contrast
+from brain.calc import nx_contrast
 
 DATA = Path(__file__).resolve().parent / "data" / "combo" / "combo.json"
 TIERS = ("T1", "T2", "T3")
@@ -289,11 +289,7 @@ TABLES = {"rules": C.S1_RULES, "arms": C.ARMS, "rescore": C.RESCORE}
 # Attempts under trial (not yet decided). A decided attempt is either kept (moved to C.REPAIRS,
 # its implementation into the combo tables) or reverted (deleted; its record stays in
 # docs/bench/combo.md).
-ATTEMPTS = {
-    "A1": {"name": "A1 temporal calendar parser", "slot": "s4", "original": "temporal",
-           "variant": "temporal_kr", "table": "arms",
-           "impl": C.temporal_arm_with(hs_temporal_kr.parse_window)},
-}
+ATTEMPTS = {}
 
 
 def tables_for(prior):
@@ -398,7 +394,6 @@ def main(argv=None):
     opts = options(C.KEPT_OPTIONS)
     combos = combinations(opts)
     initial = C.INITIAL_KEPT
-    assert data["meta"]["run_1_date"] == hs_temporal_kr.RUN_1.isoformat()
     out(f"data: {len(data['episodes'])} episodes, {len(data['queries'])} queries; "
         f"seed {data['meta']['seed']}")
     out(f"options: " + "; ".join(f"{k}={','.join(v)}" for k, v in opts.items()))
