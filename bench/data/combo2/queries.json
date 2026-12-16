@@ -1,0 +1,10019 @@
+[
+ {
+  "id": "q001",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "은지가 이사한 집들이에 뭘 사 갔지?",
+  "now": 115,
+  "gold": [
+   "e209"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q002",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "유화 그리기 원데이 클래스에서 뭘 그렸지?",
+  "now": 61,
+  "gold": [
+   "e189"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q003",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "미용실에서 펌을 한 날 결과가 어땠지?",
+  "now": 94,
+  "gold": [
+   "e078"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q004",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "세탁소에 맡긴 정장 바지 얼룩이 어떻게 됐지?",
+  "now": 110,
+  "gold": [
+   "e191"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q005",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "이태원 타코 가게에서 깜빡한 게 뭐였지?",
+  "now": 105,
+  "gold": [
+   "e399"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q006",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "오사카 숙소 예약한 날?",
+  "now": 69,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q007",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "김장 김치를 열었을 때 맛이 어땠지?",
+  "now": 77,
+  "gold": [
+   "e247"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q008",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "해커톤 뒤풀이 장소 어디였지?",
+  "now": 27,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q009",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "공유 킥보드를 타다가 경찰에게 주의를 받은 게 언제였지?",
+  "now": 101,
+  "gold": [
+   "e130"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q010",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "자동차 보험료가 작년보다 얼마나 올랐지?",
+  "now": 93,
+  "gold": [
+   "e292"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q011",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "볼링장 회원권 끊은 날?",
+  "now": 37,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q012",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "편두통이 심해서 MRI를 찍었을 때 결과가 어땠지?",
+  "now": 115,
+  "gold": [
+   "e100"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q013",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "도자기 공방에서 머그컵을 빚은 거 굽는 데 얼마나 걸린다고 했지?",
+  "now": 95,
+  "gold": [
+   "e006"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q014",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "무선 이어폰 한쪽을 잃어버리고 어떻게 했지?",
+  "now": 119,
+  "gold": [
+   "e059"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q015",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "어항 물을 갈다가 구피가 빠질 뻔한 날 기억나?",
+  "now": 78,
+  "gold": [
+   "e299"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q016",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "삼촌이 귀농해서 키운 사과를 몇 박스 보내 주셨지?",
+  "now": 98,
+  "gold": [
+   "e217"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q017",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지하철에서 지갑 잃어버린 날?",
+  "now": 99,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q018",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "택배가 잘못 배송돼서 찾으러 간 게 언제였지?",
+  "now": 116,
+  "gold": [
+   "e470"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q019",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "백화점 세일에서 겨울 코트를 얼마에 샀지?",
+  "now": 105,
+  "gold": [
+   "e398"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q020",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "가타카나 쪽지 시험을 봤을 때 몇 개 틀렸지?",
+  "now": 118,
+  "gold": [
+   "e397"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q021",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "거실 형광등이 나가서 뭘로 갈았지?",
+  "now": 111,
+  "gold": [
+   "e442"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q022",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "필름 카메라로 찍은 사진 현상 결과가 어땠지?",
+  "now": 78,
+  "gold": [
+   "e071"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q023",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "남해 독일마을에서 뭘 먹었지?",
+  "now": 68,
+  "gold": [
+   "e235"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q024",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "무릎 엑스레이를 찍었을 때 연골은 어떻다고 했지?",
+  "now": 116,
+  "gold": [
+   "e387"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q025",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "냉장고 정리를 하다가 유통기한 지난 걸 뭘 버렸지?",
+  "now": 93,
+  "gold": [
+   "e026"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q026",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "태윤이가 창업한 카페 오픈 때 뭘 보냈지?",
+  "now": 70,
+  "gold": [
+   "e261"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q027",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "연봉 계약서 사인한 날 언제였지?",
+  "now": 80,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q028",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "욕실 실리콘에 곰팡이가 생겼을 때 어떻게 했지?",
+  "now": 109,
+  "gold": [
+   "e186"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q029",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "환갑 잔치 장소로 예약한 식당이 어디였지?",
+  "now": 113,
+  "gold": [
+   "e289"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q030",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "기타 학원에서 F 코드를 잡은 날 기억나?",
+  "now": 102,
+  "gold": [
+   "e079"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q031",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "안경테가 부러져서 새로 맞춘 게 무슨 테였지?",
+  "now": 107,
+  "gold": [
+   "e391"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q032",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "안경테 코팅 벗겨진 날 기억나?",
+  "now": 104,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q033",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "해커톤에 나가서 만든 요약 봇이 몇 등 했지?",
+  "now": 81,
+  "gold": [
+   "e033"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q034",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "족구를 하다가 발목을 삔 날 누구랑 있었지?",
+  "now": 88,
+  "gold": [
+   "e309"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q035",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "한옥마을에서 한복을 빌려 입은 게 어디였지?",
+  "now": 95,
+  "gold": [
+   "e118"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q036",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "엑셀 피벗 테이블 쓰는 법을 누구한테 배웠지?",
+  "now": 115,
+  "gold": [
+   "e464"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q037",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "고속도로 휴게소에서 호두과자를 산 날 기억나?",
+  "now": 40,
+  "gold": [
+   "e067"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q038",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "옷장 정리를 하면서 안 입는 옷을 어디에 넣었지?",
+  "now": 75,
+  "gold": [
+   "e229"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q039",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "엔진오일을 교체할 때 같이 간 게 뭐였지?",
+  "now": 117,
+  "gold": [
+   "e469"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q040",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "아파트 단지 벚꽃 보러 산책을 나간 게 언제였지?",
+  "now": 100,
+  "gold": [
+   "e393"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q041",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "몬스테라 잎이 노랗게 변했을 때 뭘 했지?",
+  "now": 75,
+  "gold": [
+   "e252"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q042",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "조카 돌잔치에 가서 뭘 선물했지?",
+  "now": 76,
+  "gold": [
+   "e200"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q043",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "우체국 택배 보낸 날?",
+  "now": 31,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q044",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "로고 시안 리뷰를 했을 때 몇 번째 시안으로 결정됐지?",
+  "now": 92,
+  "gold": [
+   "e038"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q045",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "자전거를 타다가 체인이 빠진 날 어디였지?",
+  "now": 114,
+  "gold": [
+   "e448"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q046",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "한의원에서 부항도 뜬 날 어깨가 어땠지?",
+  "now": 112,
+  "gold": [
+   "e267"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q047",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "자격증 필기 공부용 문제집을 산 게 언제였지?",
+  "now": 77,
+  "gold": [
+   "e248"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q048",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "구민회관 탁구 강좌 신청한 날?",
+  "now": 58,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q049",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "동생이 운전면허 필기시험에 붙었다고 한 게 언제였지?",
+  "now": 60,
+  "gold": [
+   "e161"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q050",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "뜨개질로 목도리를 완성한 게 언제였지?",
+  "now": 88,
+  "gold": [
+   "e080"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q051",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "초코가 중성화 수술을 받은 게 언제였지?",
+  "now": 51,
+  "gold": [
+   "e129"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q052",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "데이터 분석 수료증을 받은 곳이 어디였지?",
+  "now": 60,
+  "gold": [
+   "e213"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q053",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "영어 회화 전화 수업 선생님이 바뀐 게 언제였지?",
+  "now": 82,
+  "gold": [
+   "e231"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q054",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "향수를 고를 때 직원이 시향지를 많이 줬던 날 누구 선물이었지?",
+  "now": 90,
+  "gold": [
+   "e211"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q055",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "다이소에서 수납 바구니 말고 뭘 샀지?",
+  "now": 114,
+  "gold": [
+   "e284"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q056",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "허리 디스크 진단을 받고 예약한 게 뭐였지?",
+  "now": 110,
+  "gold": [
+   "e218"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q057",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "화상 회의 중에 인터넷이 끊긴 날 무슨 일이었지?",
+  "now": 110,
+  "gold": [
+   "e410"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q058",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "보고서 표지 디자인 바꾼 날?",
+  "now": 35,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q059",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "직구로 산 캠핑 의자가 관세 때문에 얼마나 비싸졌지?",
+  "now": 60,
+  "gold": [
+   "e099"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q060",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "캠핑장에서 텐트를 치다가 뭘 잃어버렸지?",
+  "now": 117,
+  "gold": [
+   "e430"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q061",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "독서 모임에서 데미안 발제를 누가 맡았지?",
+  "now": 105,
+  "gold": [
+   "e311"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q062",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "마트에서 행사 섬유유연제를 산 게 언제였지?",
+  "now": 30,
+  "gold": [
+   "e105"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q063",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "마카롱을 만들었을 때 꼬끄가 어떻게 됐지?",
+  "now": 120,
+  "gold": [
+   "e236"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q064",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "중고거래 앱으로 전자레인지를 얼마에 팔았지?",
+  "now": 119,
+  "gold": [
+   "e467"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q065",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "에어컨 실외기 소음 난 날?",
+  "now": 67,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q066",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "동생 졸업식에 뭘 들고 갔지?",
+  "now": 120,
+  "gold": [
+   "e084"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q067",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "도서관 열람실 자리를 예약하려고 줄 선 날 기억나?",
+  "now": 62,
+  "gold": [
+   "e069"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q068",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "연차 사용 촉진 메일이 왔을 때 남은 연차가 몇 개였지?",
+  "now": 104,
+  "gold": [
+   "e286"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q069",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "백반집 사장님이 서비스로 뭘 주셨지?",
+  "now": 71,
+  "gold": [
+   "e185"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q070",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "치과에서 스케일링 받은 날 언제였지?",
+  "now": 94,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q071",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "물걸레 청소기 산 날 기억나?",
+  "now": 117,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q072",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "안과에서 라식 상담 받은 게 언제였지?",
+  "now": 76,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q073",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "클라이밍장에서 초록색 난이도를 완등한 게 언제였지?",
+  "now": 91,
+  "gold": [
+   "e170"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q074",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "방탈출 카페에서 공포 테마를 했을 때 탈출했었나?",
+  "now": 118,
+  "gold": [
+   "e291"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q075",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "보안 교육 이수를 안 해서 받은 게 뭐였지?",
+  "now": 75,
+  "gold": [
+   "e187"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q076",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "독감 예방주사를 맞은 날 팔이 어땠지?",
+  "now": 118,
+  "gold": [
+   "e276"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q077",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "주차 정산기가 안 열려서 기다린 날 기억나?",
+  "now": 59,
+  "gold": [
+   "e198"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q078",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "텀블러가 새서 교환하러 간 게 언제였지?",
+  "now": 109,
+  "gold": [
+   "e379"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q079",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "불국사 앞에서 수학여행 온 학생들을 본 게 언제였지?",
+  "now": 94,
+  "gold": [
+   "e243"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q080",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "실손 보험 갱신 상담을 누구랑 했지?",
+  "now": 117,
+  "gold": [
+   "e425"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q081",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "싱크대 배수구가 막혔을 때 뭘로 뚫었지?",
+  "now": 117,
+  "gold": [
+   "e477"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q082",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "약국에서 손목 통증 상담을 했을 때 뭘 샀지?",
+  "now": 75,
+  "gold": [
+   "e219"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q083",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "사워도우 빵을 구웠을 때 속이 어땠지?",
+  "now": 76,
+  "gold": [
+   "e224"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q084",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "플리마켓이 열려서 귀걸이를 산 게 언제였지?",
+  "now": 66,
+  "gold": [
+   "e202"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q085",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "네일샵에서 젤네일을 받은 게 언제였지?",
+  "now": 76,
+  "gold": [
+   "e226"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q086",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "보드게임 카페에서 스플렌더를 했을 때 누가 이겼지?",
+  "now": 77,
+  "gold": [
+   "e214"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q087",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "헌혈의 집에서 기념품을 받은 게 언제였지?",
+  "now": 20,
+  "gold": [
+   "e009"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q088",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "마카롱 가게 오픈 소식 들은 날?",
+  "now": 61,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q089",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "피부과에서 점 뺀 날 기억나?",
+  "now": 91,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q090",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "길에서 지갑을 주워서 어디에 맡겼지?",
+  "now": 32,
+  "gold": [
+   "e107"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q091",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "빵집 소금빵이 몇 시면 다 팔린다고 했지?",
+  "now": 76,
+  "gold": [
+   "e034"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q092",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "천 피스짜리 퍼즐을 며칠 만에 맞췄지?",
+  "now": 68,
+  "gold": [
+   "e144"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q093",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "안목해변 카페 거리에 갔던 게 언제였지?",
+  "now": 106,
+  "gold": [
+   "e306"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q094",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "윗집 층간소음 때문에 민원을 어디에 넣었지?",
+  "now": 57,
+  "gold": [
+   "e058"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q095",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "반도체 ETF를 처음 샀을 때 어떻게 됐지?",
+  "now": 55,
+  "gold": [
+   "e056"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q096",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "떡볶이 밀키트를 끓여 먹은 날 뭐가 많았지?",
+  "now": 115,
+  "gold": [
+   "e270"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q097",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "우체국에서 해외로 보낸 소포 배송비가 얼마였지?",
+  "now": 79,
+  "gold": [
+   "e052"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q098",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "삼겹살 집에서 회식한 날 부장님이 2차로 어디를 원하셨지?",
+  "now": 106,
+  "gold": [
+   "e237"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q099",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "암막 커튼으로 바꾸고 나서 아침에 어땠지?",
+  "now": 114,
+  "gold": [
+   "e111"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q100",
+  "tier": "T1",
+  "split": "dev",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "투표소에 갔더니 줄이 길었던 날 얼마나 기다렸지?",
+  "now": 64,
+  "gold": [
+   "e091"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q101",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "캠핑장 예약 취소한 날?",
+  "now": 116,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q102",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "출장비 청구서를 냈다가 반려된 이유가 뭐였지?",
+  "now": 120,
+  "gold": [
+   "e158"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q103",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "비타민 D 영양제를 먹기 시작한 이유가 뭐였지?",
+  "now": 109,
+  "gold": [
+   "e207"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q104",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "속초 가는 고속버스에서 멀미한 날 기억나?",
+  "now": 99,
+  "gold": [
+   "e374"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q105",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "미용실 예약 바꾼 날 언제였지?",
+  "now": 71,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q106",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "카드 명세서를 보니 구독 서비스가 몇 개 결제되고 있었지?",
+  "now": 33,
+  "gold": [
+   "e031"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q107",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "헌혈 증서로 뭐 했더라?",
+  "now": 77,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q108",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "방울토마토에 열매가 달린 게 언제였지?",
+  "now": 71,
+  "gold": [
+   "e109"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q109",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "쌀국수 집에서 먹은 국물이 어땠지? 고수가 많았나?",
+  "now": 109,
+  "gold": [
+   "e369"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q110",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "나비 사료를 무슨 맛으로 바꿨지?",
+  "now": 112,
+  "gold": [
+   "e444"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q111",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "우산을 두고 내려서 유실물 센터에 전화한 날 기억나?",
+  "now": 110,
+  "gold": [
+   "e406"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q112",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "클라이밍 신발 산 날 기억나?",
+  "now": 116,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q113",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "휴대폰 액정이 깨졌을 때 수리비가 얼마였지?",
+  "now": 102,
+  "gold": [
+   "e337"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q114",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "안과에서 시력 검사를 했을 때 결과가 어땠지?",
+  "now": 69,
+  "gold": [
+   "e220"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q115",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "고객 클레임 전화를 받았을 때 그 사람이 뭘 원했지?",
+  "now": 63,
+  "gold": [
+   "e090"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q116",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "트러플 버거를 먹은 날 감자튀김이 어땠지?",
+  "now": 113,
+  "gold": [
+   "e461"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q117",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "관리비 고지서에 수도 요금이 얼마나 나왔지?",
+  "now": 72,
+  "gold": [
+   "e230"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q118",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "운동화가 작아서 반품 신청을 한 게 언제였지?",
+  "now": 98,
+  "gold": [
+   "e348"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q119",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "쇼팽 녹턴 첫 페이지를 다 외운 게 언제였지?",
+  "now": 118,
+  "gold": [
+   "e332"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q120",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "서버 디스크가 차서 로그 파일을 지운 게 언제였지?",
+  "now": 107,
+  "gold": [
+   "e227"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q121",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "편의점 도시락 행사에서 제육 도시락을 몇 개 샀지?",
+  "now": 95,
+  "gold": [
+   "e269"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q122",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "풋살 경기에서 골을 넣은 게 언제였지?",
+  "now": 89,
+  "gold": [
+   "e346"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q123",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "화재경보기가 오작동해서 아파트 사람들이 나왔던 날 기억나?",
+  "now": 93,
+  "gold": [
+   "e086"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q124",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "민재가 보낸 청첩장을 보니 장소가 어디였지?",
+  "now": 117,
+  "gold": [
+   "e110"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q125",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "토익 학원 등록한 날 언제였지?",
+  "now": 113,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q126",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "지훈이를 만나 볼링을 친 날 누가 이겼지?",
+  "now": 110,
+  "gold": [
+   "e440"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q127",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "파이썬 강의에서 컴프리헨션을 배운 게 언제였지?",
+  "now": 21,
+  "gold": [
+   "e029"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q128",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "나비 털 깎은 날 언제였지?",
+  "now": 98,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q129",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "분기 보고서 초안을 냈을 때 그래프를 어떻게 하라고 했지?",
+  "now": 101,
+  "gold": [
+   "e301"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q130",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "반미 만드는 법 배울 때 바게트를 어떻게 하라고 했지?",
+  "now": 120,
+  "gold": [
+   "e138"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q131",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "연말정산 자료에 의료비 영수증 빠뜨린 걸 언제 알았지?",
+  "now": 105,
+  "gold": [
+   "e061"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q132",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "출근길에 버스를 잘못 타서 지각한 날 기억나?",
+  "now": 75,
+  "gold": [
+   "e290"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q133",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "예약이 겹쳐서 옥상 휴게실에서 회의한 날 기억나?",
+  "now": 105,
+  "gold": [
+   "e353"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q134",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "초코가 산책 중에 싸울 뻔한 날 기억나?",
+  "now": 47,
+  "gold": [
+   "e152"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q135",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "중고 서점에서 만화책 전집을 산 게 언제였지?",
+  "now": 65,
+  "gold": [
+   "e114"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q136",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "가계부를 정리해 보니 배달 음식에 얼마 썼지?",
+  "now": 39,
+  "gold": [
+   "e123"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q137",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "환전 앱으로 엔화를 바꾼 게 언제였지?",
+  "now": 96,
+  "gold": [
+   "e154"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q138",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "파이썬 자격증 시험 본 날?",
+  "now": 84,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q139",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "낚시터에서 붕어를 몇 마리 잡았지?",
+  "now": 106,
+  "gold": [
+   "e377"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q140",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "건강검진 결과지에서 콜레스테롤 수치가 어떻게 나왔지?",
+  "now": 120,
+  "gold": [
+   "e320"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q141",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "노트북 배터리가 부풀어서 어디에 요청했지?",
+  "now": 55,
+  "gold": [
+   "e102"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q142",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "러닝 크루에 가입하고 몇 킬로를 뛰었지?",
+  "now": 100,
+  "gold": [
+   "e364"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q143",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "마라탕을 먹고 땀을 흘린 날 누구랑 먹었지?",
+  "now": 84,
+  "gold": [
+   "e092"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q144",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "집주인과 통화했을 때 보증금을 얼마나 올려 달라고 했지?",
+  "now": 85,
+  "gold": [
+   "e178"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q145",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "토익 시험을 봤을 때 리스닝 파트가 어땠지?",
+  "now": 83,
+  "gold": [
+   "e283"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q146",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지훈이 결혼식 날짜 언제였지?",
+  "now": 91,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q147",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "저녁에 탄수화물을 끊고 몇 킬로 빠졌지?",
+  "now": 118,
+  "gold": [
+   "e465"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q148",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "혜린이랑 전시회에 가서 뭘 봤지?",
+  "now": 119,
+  "gold": [
+   "e418"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q149",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "엄마 생신 케이크를 주문할 때 뭘 깜빡했지?",
+  "now": 31,
+  "gold": [
+   "e125"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q150",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "피부과에서 흉터 레이저 상담할 때 몇 번 해야 한다고 했지?",
+  "now": 114,
+  "gold": [
+   "e113"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q151",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "노트북 거치대를 사고 나서 목이 어땠지?",
+  "now": 113,
+  "gold": [
+   "e438"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q152",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "드럼 체험 수업에서 무슨 리듬을 배웠지?",
+  "now": 105,
+  "gold": [
+   "e271"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q153",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "조카 입학식에 뭐 입고 갔지?",
+  "now": 48,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q154",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "아빠한테 영상 통화하는 법을 알려드린 게 언제였지?",
+  "now": 120,
+  "gold": [
+   "e151"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q155",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "청약 통장에 납입을 깜빡한 게 언제였지?",
+  "now": 112,
+  "gold": [
+   "e004"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q156",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "할머니 칠순 때 사진 어디서 찍었지?",
+  "now": 72,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q157",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "추리 소설을 다 읽었는데 범인이 누구였지?",
+  "now": 81,
+  "gold": [
+   "e302"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q158",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "오사카 여행 비행기표를 예매한 게 언제였지?",
+  "now": 98,
+  "gold": [
+   "e262"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q159",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "자동차 세금 낸 날?",
+  "now": 50,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q160",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "주민센터에서 등본을 뗀 날 언제였지?",
+  "now": 63,
+  "gold": [
+   "e173"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q161",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "로봇청소기를 새로 들였을 때 문턱을 넘었나?",
+  "now": 110,
+  "gold": [
+   "e357"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q162",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "유기견 보호소에서 봉사활동으로 뭘 했지?",
+  "now": 111,
+  "gold": [
+   "e462"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q163",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "자동차 전조등 하나가 불합격이었던 게 언제였지?",
+  "now": 97,
+  "gold": [
+   "e378"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q164",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "적금 만기가 돼서 이자까지 얼마 받았지?",
+  "now": 119,
+  "gold": [
+   "e204"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q165",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "동기 모임에서 캐나다로 이민 간다고 한 사람이 누구였지?",
+  "now": 96,
+  "gold": [
+   "e338"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q166",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "적금 새로 가입한 날 언제였지?",
+  "now": 52,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q167",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "수영 강습에서 접영 발차기를 배운 날 어디가 아팠지?",
+  "now": 64,
+  "gold": [
+   "e240"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q168",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "민호가 빌려 간 돈을 돌려준 게 언제였지?",
+  "now": 52,
+  "gold": [
+   "e128"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q169",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "결혼식 축가를 부탁한 사람이 누구였지?",
+  "now": 112,
+  "gold": [
+   "e329"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q170",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "한국사 능력검정 시험에서 몇 급을 받았지?",
+  "now": 59,
+  "gold": [
+   "e013"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q171",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "명절에 윷놀이를 했을 때 누가 이겼지?",
+  "now": 88,
+  "gold": [
+   "e175"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q172",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "청풍호에서 케이블카를 탄 게 언제였지?",
+  "now": 104,
+  "gold": [
+   "e414"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q173",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "단톡방에서 휴가 날짜 투표를 했을 때 언제로 정해졌지?",
+  "now": 116,
+  "gold": [
+   "e287"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q174",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "할머니 댁 보일러가 고장 났을 때 누구를 불렀지?",
+  "now": 117,
+  "gold": [
+   "e362"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q175",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "과속 단속 카메라에 찍힌 과태료 고지서가 언제 날아왔지?",
+  "now": 18,
+  "gold": [
+   "e060"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q176",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "여수 낭만포차에서 뭘 먹었지?",
+  "now": 71,
+  "gold": [
+   "e040"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q177",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "족저근막염 때문에 깔창을 맞춘 게 언제였지?",
+  "now": 114,
+  "gold": [
+   "e447"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q178",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "현관 도어락 배터리를 간 게 언제였지?",
+  "now": 40,
+  "gold": [
+   "e072"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q179",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "거래처 미팅에서 납품 단가를 얼마나 깎아 달라고 했지?",
+  "now": 91,
+  "gold": [
+   "e341"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q180",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "구청에서 하는 무료 법률 상담을 받은 게 언제였지?",
+  "now": 80,
+  "gold": [
+   "e296"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q181",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "지하철역 에스컬레이터가 고장 난 날 기억나?",
+  "now": 36,
+  "gold": [
+   "e044"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q182",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "양떼목장에서 양에게 뭘 줬지?",
+  "now": 40,
+  "gold": [
+   "e135"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q183",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "킥오프 회의에서 내가 맡은 게 뭐였지?",
+  "now": 78,
+  "gold": [
+   "e003"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q184",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "치과에서 사랑니를 뽑고 마취가 풀렸을 때 어땠지?",
+  "now": 89,
+  "gold": [
+   "e046"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q185",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "나비가 예방접종을 맞은 날 어땠지?",
+  "now": 36,
+  "gold": [
+   "e095"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q186",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "옆 차가 문콕을 하고 간 날 블랙박스를 확인했나?",
+  "now": 55,
+  "gold": [
+   "e183"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q187",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "타이어 공기압 경고등이 떴을 때 어디 갔지?",
+  "now": 20,
+  "gold": [
+   "e073"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q188",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "온보딩 자료를 만들 때 슬라이드가 몇 장이었지?",
+  "now": 117,
+  "gold": [
+   "e473"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q189",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "필라테스 첫 레슨 다음 날 복근이 어땠지?",
+  "now": 95,
+  "gold": [
+   "e266"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q190",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "기타 줄 갈아 끼운 날 언제였지?",
+  "now": 77,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q191",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "공원 철봉에서 턱걸이를 몇 개 했지?",
+  "now": 105,
+  "gold": [
+   "e293"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q192",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "딸기 샌드위치를 샀을 때 생크림이 어땠지?",
+  "now": 92,
+  "gold": [
+   "e312"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q193",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "에어컨 필터 청소를 했을 때 어땠지?",
+  "now": 70,
+  "gold": [
+   "e025"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q194",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "연봉 협상 면담에서 인상률이 어땠지?",
+  "now": 103,
+  "gold": [
+   "e253"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q195",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "추석에 제주도 가자고 한 사람이 누구였지?",
+  "now": 98,
+  "gold": [
+   "e017"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q196",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "트러플 오일 산 날 언제였지?",
+  "now": 32,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q197",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "을지로 노포에서 평양냉면을 먹었을 때 어땠지?",
+  "now": 51,
+  "gold": [
+   "e117"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q198",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "지진 재난 문자가 온 게 언제였지?",
+  "now": 78,
+  "gold": [
+   "e142"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q199",
+  "tier": "T1",
+  "split": "test",
+  "kind": "exact",
+  "kinds": [
+   "exact"
+  ],
+  "text": "비염 때문에 이비인후과에 갔을 때 뭘 처방해 줬지?",
+  "now": 120,
+  "gold": [
+   "e415"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q200",
+  "tier": "T1",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "월남쌈 만들어 먹은 날 기억나?",
+  "now": 45,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q201",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "축구 경기 연장전까지 간 날 뭐 시켜 먹었지?",
+  "now": 72,
+  "gold": [
+   "e028"
+  ],
+  "labels": {
+   "cluster": "c12"
+  }
+ },
+ {
+  "id": "q202",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "공항 면세점에서 뭐 샀지?",
+  "now": 84,
+  "gold": [
+   "e188"
+  ],
+  "labels": {
+   "cluster": "c14"
+  }
+ },
+ {
+  "id": "q203",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "운전 연수 때 고속도로 처음 간 날 기억나?",
+  "now": 77,
+  "gold": [
+   "e268"
+  ],
+  "labels": {
+   "cluster": "c8"
+  }
+ },
+ {
+  "id": "q204",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "빵집의 소금빵은 몇 시쯤 팔려 나갔다고 했지?",
+  "now": 43,
+  "gold": [
+   "e034"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q205",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "헬스장 PT 가장 최근에 받은 날 무슨 운동 했더라?",
+  "now": 84,
+  "gold": [
+   "e156"
+  ],
+  "labels": {
+   "series": "pt"
+  }
+ },
+ {
+  "id": "q206",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "프린터 토너 갈고 인쇄 흐렸던 거?",
+  "now": 88,
+  "gold": [
+   "e342"
+  ],
+  "labels": {
+   "cluster": "c10"
+  }
+ },
+ {
+  "id": "q207",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "독감용 예방주사 맞고서 팔은 뻐근했던가?",
+  "now": 91,
+  "gold": [
+   "e276"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q208",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 본가 방문 때 뭐 했더라?",
+  "now": 119,
+  "gold": [
+   "e459"
+  ],
+  "labels": {
+   "series": "home_visit"
+  }
+ },
+ {
+  "id": "q209",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "냉장고를 정리하다 유통기한이 지났던 소스는 버렸던가?",
+  "now": 40,
+  "gold": [
+   "e026"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q210",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "엄마 칠순 잔치 어디서 했지?",
+  "now": 81,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q211",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "대청소하다 찾은 게 뭐였지?",
+  "now": 88,
+  "gold": [
+   "e331",
+   "e335"
+  ],
+  "labels": {
+   "dup": "d16"
+  }
+ },
+ {
+  "id": "q212",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "클라이밍장 가서 초록색은 완등했었나?",
+  "now": 93,
+  "gold": [
+   "e170"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q213",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 코스트코 장보기 때 뭐 샀어?",
+  "now": 120,
+  "gold": [
+   "e471"
+  ],
+  "labels": {
+   "series": "costco"
+  }
+ },
+ {
+  "id": "q214",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "동기들끼리 모였을 때 수빈이는 캐나다에 이민을 간다 했었나?",
+  "now": 90,
+  "gold": [
+   "e338"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q215",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 내과 진료에서 들은 얘기 뭐야?",
+  "now": 87,
+  "gold": [
+   "e321"
+  ],
+  "labels": {
+   "series": "clinic"
+  }
+ },
+ {
+  "id": "q216",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근에 엄마랑 전화한 날 무슨 얘기 나왔지?",
+  "now": 119,
+  "gold": [
+   "e454"
+  ],
+  "labels": {
+   "series": "mom_call"
+  }
+ },
+ {
+  "id": "q217",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 주간 회의에서 무슨 얘기 했지?",
+  "now": 119,
+  "gold": [
+   "e285"
+  ],
+  "labels": {
+   "series": "weekly"
+  }
+ },
+ {
+  "id": "q218",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막 길드 레이드 때 무슨 일 있었지?",
+  "now": 116,
+  "gold": [
+   "e472"
+  ],
+  "labels": {
+   "series": "raid"
+  }
+ },
+ {
+  "id": "q219",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "회사 전체 회식 때 경품 뭐 받았지?",
+  "now": 24,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q220",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "북한산 둘레길 걸은 날 기억나?",
+  "now": 85,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q221",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "워크숍 때 레크리에이션 뭐 했지?",
+  "now": 30,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q222",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 알고리즘 스터디에서 뭐 했지?",
+  "now": 95,
+  "gold": [
+   "e375"
+  ],
+  "labels": {
+   "series": "algo"
+  }
+ },
+ {
+  "id": "q223",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "회사 냉장고 요거트 사라진 거 언제였지?",
+  "now": 51,
+  "gold": [
+   "e023",
+   "e032"
+  ],
+  "labels": {
+   "dup": "d15"
+  }
+ },
+ {
+  "id": "q224",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "배드민턴 라켓 얼마 주고 샀지?",
+  "now": 24,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q225",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "노트북에 커피 쏟은 날?",
+  "now": 55,
+  "gold": [
+   "e027",
+   "e035"
+  ],
+  "labels": {
+   "dup": "d32"
+  }
+ },
+ {
+  "id": "q226",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "동생 운전면허시험 필기는 붙었다던가?",
+  "now": 66,
+  "gold": [
+   "e161"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q227",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "재택근무하는 날 화상으로 회의하다 인터넷 끊겼던 거?",
+  "now": 109,
+  "gold": [
+   "e410"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q228",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "늦잠 자서 반차 쓴 날?",
+  "now": 106,
+  "gold": [
+   "e416",
+   "e433"
+  ],
+  "labels": {
+   "dup": "d37"
+  }
+ },
+ {
+  "id": "q229",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "역 가까운 집 곰팡이 냄새 났던 집 몇 번째였지?",
+  "now": 112,
+  "gold": [
+   "e064"
+  ],
+  "labels": {
+   "cluster": "c9"
+  }
+ },
+ {
+  "id": "q230",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "사무실 프린터 종이 걸림 났던 날?",
+  "now": 75,
+  "gold": [
+   "e216"
+  ],
+  "labels": {
+   "cluster": "c10"
+  }
+ },
+ {
+  "id": "q231",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "회사 엘리베이터에 갇혔을 때 몇 분 기다렸지?",
+  "now": 54,
+  "gold": [
+   "e007",
+   "e010"
+  ],
+  "labels": {
+   "dup": "d2"
+  }
+ },
+ {
+  "id": "q232",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "동료 결혼식 축의금 얼마 냈지?",
+  "now": 111,
+  "gold": [
+   "e404",
+   "e412"
+  ],
+  "labels": {
+   "dup": "d31"
+  }
+ },
+ {
+  "id": "q233",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "팀원 대신 발표 맡은 날?",
+  "now": 109,
+  "gold": [
+   "e437",
+   "e445"
+  ],
+  "labels": {
+   "dup": "d27"
+  }
+ },
+ {
+  "id": "q234",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 셀프 세차했을 때 뭐 했지?",
+  "now": 73,
+  "gold": [
+   "e106"
+  ],
+  "labels": {
+   "series": "carwash"
+  }
+ },
+ {
+  "id": "q235",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "회사 전체 회식 장소 어디였지?",
+  "now": 108,
+  "gold": [
+   "e360",
+   "e372"
+  ],
+  "labels": {
+   "dup": "d42"
+  }
+ },
+ {
+  "id": "q236",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "치킨집 쿠폰 몇 장 모았지?",
+  "now": 63,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q237",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "단백질 셰이크 처음 먹은 날?",
+  "now": 114,
+  "gold": [
+   "e458",
+   "e466"
+  ],
+  "labels": {
+   "dup": "d41"
+  }
+ },
+ {
+  "id": "q238",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "사촌형이 결혼식에서 축가 불러 달라고 부탁했었나?",
+  "now": 88,
+  "gold": [
+   "e329"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q239",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 셀프 세차 때 뭐 했어?",
+  "now": 102,
+  "gold": [
+   "e363"
+  ],
+  "labels": {
+   "series": "carwash"
+  }
+ },
+ {
+  "id": "q240",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "카드명세서 보면 구독서비스 몇 개가 결제됐었지?",
+  "now": 15,
+  "gold": [
+   "e031"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q241",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "생일 저녁 갈비집에서 누구랑 먹었지?",
+  "now": 87,
+  "gold": [
+   "e340"
+  ],
+  "labels": {
+   "cluster": "c11"
+  }
+ },
+ {
+  "id": "q242",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "한결전자 면접 자기소개 영어로 했던 거 맞지?",
+  "now": 105,
+  "gold": [
+   "e254"
+  ],
+  "labels": {
+   "cluster": "c4"
+  }
+ },
+ {
+  "id": "q243",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "두 번째 이삿짐센터는 사다리차 비용이 따로였지? 견적이 얼마였지?",
+  "now": 110,
+  "gold": [
+   "e411"
+  ],
+  "labels": {
+   "cluster": "c2"
+  }
+ },
+ {
+  "id": "q244",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "오사카로 가는 비행기표는 특가에 예매했던가?",
+  "now": 116,
+  "gold": [
+   "e262"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q245",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 야근한 날 무슨 일 있었지?",
+  "now": 89,
+  "gold": [
+   "e347"
+  ],
+  "labels": {
+   "series": "overtime"
+  }
+ },
+ {
+  "id": "q246",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "소개팅 상대가 약속에 늦었던 날 몇 분 늦었지?",
+  "now": 67,
+  "gold": [
+   "e162"
+  ],
+  "labels": {
+   "cluster": "c3"
+  }
+ },
+ {
+  "id": "q247",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "운전 연수 첫날 주차 몇 번 연습했지?",
+  "now": 104,
+  "gold": [
+   "e258"
+  ],
+  "labels": {
+   "cluster": "c8"
+  }
+ },
+ {
+  "id": "q248",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "민호는 빌려갔던 돈 계좌이체로 돌려줬었나?",
+  "now": 41,
+  "gold": [
+   "e128"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q249",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "중고차 아반떼 주행거리 어땠지?",
+  "now": 104,
+  "gold": [
+   "e063"
+  ],
+  "labels": {
+   "cluster": "c6"
+  }
+ },
+ {
+  "id": "q250",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "제주도 출장 기념품 뭐 받았지?",
+  "now": 44,
+  "gold": [
+   "e103",
+   "e104"
+  ],
+  "labels": {
+   "dup": "d40"
+  }
+ },
+ {
+  "id": "q251",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "운전 연수 강사님이 차선 변경 때 뭐라고 혼냈지?",
+  "now": 55,
+  "gold": [
+   "e196"
+  ],
+  "labels": {
+   "cluster": "c8"
+  }
+ },
+ {
+  "id": "q252",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "비 와서 신발 다 젖은 날 기억나?",
+  "now": 118,
+  "gold": [
+   "e380",
+   "e394"
+  ],
+  "labels": {
+   "dup": "d4"
+  }
+ },
+ {
+  "id": "q253",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "엄마가 제일 최근 전화에서 한 말 뭐였지?",
+  "now": 110,
+  "gold": [
+   "e454"
+  ],
+  "labels": {
+   "series": "mom_call"
+  }
+ },
+ {
+  "id": "q254",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "온보딩용 자료 만들 때 슬라이드는 몇 장 넘었더라?",
+  "now": 117,
+  "gold": [
+   "e473"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q255",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 헬스장 PT 받았을 때 뭐 했지?",
+  "now": 114,
+  "gold": [
+   "e366"
+  ],
+  "labels": {
+   "series": "pt"
+  }
+ },
+ {
+  "id": "q256",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "엄마한테서 온 김장김치는 열어 보니 익었던가?",
+  "now": 69,
+  "gold": [
+   "e247"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q257",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "셔츠에 얼룩 생긴 이유?",
+  "now": 113,
+  "gold": [
+   "e193",
+   "e195"
+  ],
+  "labels": {
+   "dup": "d39"
+  }
+ },
+ {
+  "id": "q258",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "중고차 앱 모닝 사고 이력 있었나?",
+  "now": 116,
+  "gold": [
+   "e396"
+  ],
+  "labels": {
+   "cluster": "c6"
+  }
+ },
+ {
+  "id": "q259",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "잠 안 와서 새벽까지 유튜브 본 날?",
+  "now": 119,
+  "gold": [
+   "e349",
+   "e351"
+  ],
+  "labels": {
+   "dup": "d14"
+  }
+ },
+ {
+  "id": "q260",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "넷플릭스 다큐 영화 보다 잠든 날?",
+  "now": 71,
+  "gold": [
+   "e097"
+  ],
+  "labels": {
+   "cluster": "c7"
+  }
+ },
+ {
+  "id": "q261",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "관리비의 고지서 보니 수도요금은 평소보다 많이 나왔었나?",
+  "now": 90,
+  "gold": [
+   "e230"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q262",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "엄마가 싸 준 반찬 뭐였지?",
+  "now": 71,
+  "gold": [
+   "e121",
+   "e122"
+  ],
+  "labels": {
+   "dup": "d23"
+  }
+ },
+ {
+  "id": "q263",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 야근했을 때 뭐 했지?",
+  "now": 99,
+  "gold": [
+   "e361"
+  ],
+  "labels": {
+   "series": "overtime"
+  }
+ },
+ {
+  "id": "q264",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 길드 레이드 어땠지?",
+  "now": 107,
+  "gold": [
+   "e427"
+  ],
+  "labels": {
+   "series": "raid"
+  }
+ },
+ {
+  "id": "q265",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 치과 교정 점검에서 뭐라고 했지?",
+  "now": 112,
+  "gold": [
+   "e365"
+  ],
+  "labels": {
+   "series": "braces"
+  }
+ },
+ {
+  "id": "q266",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막 교정 점검 때 치과에서 뭐 했지?",
+  "now": 92,
+  "gold": [
+   "e303"
+  ],
+  "labels": {
+   "series": "braces"
+  }
+ },
+ {
+  "id": "q267",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "김 대리님 송별회 누구랑 했지?",
+  "now": 42,
+  "gold": [
+   "e155",
+   "e159"
+  ],
+  "labels": {
+   "dup": "d3"
+  }
+ },
+ {
+  "id": "q268",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 본가 갔을 때 뭐 했지?",
+  "now": 104,
+  "gold": [
+   "e326"
+  ],
+  "labels": {
+   "series": "home_visit"
+  }
+ },
+ {
+  "id": "q269",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막 알고리즘 스터디 때 무슨 일 있었지?",
+  "now": 118,
+  "gold": [
+   "e476"
+  ],
+  "labels": {
+   "series": "algo"
+  }
+ },
+ {
+  "id": "q270",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "관악산 등산 중에 뭐 먹었지?",
+  "now": 68,
+  "gold": [
+   "e147"
+  ],
+  "labels": {
+   "cluster": "c5"
+  }
+ },
+ {
+  "id": "q271",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "조깅하다 비 와서 돌아온 날?",
+  "now": 110,
+  "gold": [
+   "e452",
+   "e455"
+  ],
+  "labels": {
+   "dup": "d30"
+  }
+ },
+ {
+  "id": "q272",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "셀프 세차장 요금 얼마였지?",
+  "now": 47,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q273",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "운전 연수 비용 얼마였지?",
+  "now": 111,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q274",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "택시에 두고 내린 물건 뭐였지?",
+  "now": 54,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q275",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "동료랑 마라탕 먹으며 땀 흘리던 날 얼마나 매웠지?",
+  "now": 52,
+  "gold": [
+   "e092"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q276",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "소개팅 끝나고 애프터 연락 왔던 거?",
+  "now": 67,
+  "gold": [
+   "e206"
+  ],
+  "labels": {
+   "cluster": "c3"
+  }
+ },
+ {
+  "id": "q277",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "수영강습 때 접영으로 발차기 배우고 허리는 아팠나?",
+  "now": 88,
+  "gold": [
+   "e240"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q278",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "회사 냉장고 청소 당번 누구였지?",
+  "now": 51,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q279",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "은지네 집들이 갈 때 휴지하고 세제 샀던가?",
+  "now": 118,
+  "gold": [
+   "e209"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q280",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "토익을 보는데 리스닝파트는 어려웠던가?",
+  "now": 120,
+  "gold": [
+   "e283"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q281",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "퇴근하고 저녁도 안 먹고 잔 날?",
+  "now": 93,
+  "gold": [
+   "e277",
+   "e282"
+  ],
+  "labels": {
+   "dup": "d34"
+  }
+ },
+ {
+  "id": "q282",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "안경테 부러진 날 새로 맞춘 건 뿔테였나?",
+  "now": 114,
+  "gold": [
+   "e391"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q283",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "보안카드 두고 와서 뭐 받았지?",
+  "now": 74,
+  "gold": [
+   "e228",
+   "e232"
+  ],
+  "labels": {
+   "dup": "d12"
+  }
+ },
+ {
+  "id": "q284",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "이삿짐센터 첫 번째 업체 견적 얼마였지?",
+  "now": 59,
+  "gold": [
+   "e194"
+  ],
+  "labels": {
+   "cluster": "c2"
+  }
+ },
+ {
+  "id": "q285",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "축구 경기 퇴장 당해서 화났던 날?",
+  "now": 95,
+  "gold": [
+   "e334"
+  ],
+  "labels": {
+   "cluster": "c12"
+  }
+ },
+ {
+  "id": "q286",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "2호선 신호 장애로 멈췄던 날 얼마나 멈췄지?",
+  "now": 115,
+  "gold": [
+   "e355",
+   "e367"
+  ],
+  "labels": {
+   "dup": "d1"
+  }
+ },
+ {
+  "id": "q287",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "공항 라운지 들어간 날 기억나?",
+  "now": 65,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q288",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "집 프린터 드라이버 다시 깐 날 기억나?",
+  "now": 53,
+  "gold": [
+   "e005"
+  ],
+  "labels": {
+   "cluster": "c10"
+  }
+ },
+ {
+  "id": "q289",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "향수 고르러 갔을 때 시향지는 직원한테 많이 받았나?",
+  "now": 67,
+  "gold": [
+   "e211"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q290",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "팀 회식 때 노래방 점수가 몇 점 나왔지?",
+  "now": 74,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q291",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "김 대리님 새 회사 어디로 갔지?",
+  "now": 99,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q292",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "이삿짐센터 포장 이사 계약한 날 언제였지?",
+  "now": 108,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q293",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막 내과 정기 진료 때 뭐라고 했지?",
+  "now": 106,
+  "gold": [
+   "e321"
+  ],
+  "labels": {
+   "series": "clinic"
+  }
+ },
+ {
+  "id": "q294",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "조조 애니메이션 영화 관객 몇 명이었지?",
+  "now": 87,
+  "gold": [
+   "e272"
+  ],
+  "labels": {
+   "cluster": "c7"
+  }
+ },
+ {
+  "id": "q295",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 셀프 세차장 갔을 때 어땠지?",
+  "now": 28,
+  "gold": [
+   "e106"
+  ],
+  "labels": {
+   "series": "carwash"
+  }
+ },
+ {
+  "id": "q296",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "영화 예매표 잃어버린 날?",
+  "now": 96,
+  "gold": [
+   "e115",
+   "e124"
+  ],
+  "labels": {
+   "dup": "d33"
+  }
+ },
+ {
+  "id": "q297",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "보드게임카페에서 스플렌더 했을 때 이겼던가?",
+  "now": 59,
+  "gold": [
+   "e214"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q298",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "2호선 지하철 사고 뉴스 본 날?",
+  "now": 55,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q299",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "거실에 형광등 나갔을 때 LED전구로 갈았었나?",
+  "now": 119,
+  "gold": [
+   "e442"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q300",
+  "tier": "T2",
+  "split": "dev",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "아침에 잰 체중 몇이었지?",
+  "now": 114,
+  "gold": [
+   "e419",
+   "e435"
+  ],
+  "labels": {
+   "dup": "d11"
+  }
+ },
+ {
+  "id": "q301",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "소개팅에서 등산 좋아한다던 사람 기억나?",
+  "now": 116,
+  "gold": [
+   "e453"
+  ],
+  "labels": {
+   "cluster": "c3"
+  }
+ },
+ {
+  "id": "q302",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 배드민턴 동호회 갔을 때 뭐 했지?",
+  "now": 119,
+  "gold": [
+   "e474"
+  ],
+  "labels": {
+   "series": "badminton"
+  }
+ },
+ {
+  "id": "q303",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "공항 검색대에서 가방 다시 연 이유가 뭐였지?",
+  "now": 98,
+  "gold": [
+   "e294"
+  ],
+  "labels": {
+   "cluster": "c14"
+  }
+ },
+ {
+  "id": "q304",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "엄마랑 마지막으로 전화했을 때 무슨 얘기 했지?",
+  "now": 116,
+  "gold": [
+   "e454"
+  ],
+  "labels": {
+   "series": "mom_call"
+  }
+ },
+ {
+  "id": "q305",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "반미를 만들 땐 바게트는 어떻게 데워야 했지?",
+  "now": 36,
+  "gold": [
+   "e138"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q306",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "중고차 계약금 얼마 냈지?",
+  "now": 34,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q307",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "온라인에서 샀던 운동화 작았던 거 반품을 신청했었나?",
+  "now": 101,
+  "gold": [
+   "e348"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q308",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "백화점은 세일할 때 겨울용 코트 반값으로 샀던가?",
+  "now": 100,
+  "gold": [
+   "e398"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q309",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "생일 축하 메시지 몇 개 왔었지?",
+  "now": 77,
+  "gold": [
+   "e019"
+  ],
+  "labels": {
+   "cluster": "c11"
+  }
+ },
+ {
+  "id": "q310",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "전주의 한옥마을 가서 한복 빌려서 입은 채로 사진 찍었던 날?",
+  "now": 64,
+  "gold": [
+   "e118"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q311",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "중고차 K5 얼마 깎아 준다고 했지?",
+  "now": 101,
+  "gold": [
+   "e307"
+  ],
+  "labels": {
+   "cluster": "c6"
+  }
+ },
+ {
+  "id": "q312",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "북한산 등산 정상 바람 어땠지?",
+  "now": 100,
+  "gold": [
+   "e260"
+  ],
+  "labels": {
+   "cluster": "c5"
+  }
+ },
+ {
+  "id": "q313",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "일본어학원의 쪽지시험 가타카나로 봤을 때 몇 개 틀렸지?",
+  "now": 117,
+  "gold": [
+   "e397"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q314",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "공포 영화 볼 때 옆 사람 비명 질렀던 거?",
+  "now": 38,
+  "gold": [
+   "e030"
+  ],
+  "labels": {
+   "cluster": "c7"
+  }
+ },
+ {
+  "id": "q315",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "체크카드 재발급 받으러 은행 간 날 언제였지?",
+  "now": 119,
+  "gold": [
+   "e389",
+   "e405"
+  ],
+  "labels": {
+   "dup": "d5"
+  }
+ },
+ {
+  "id": "q316",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "팀 회식 때 건배사 누가 했지?",
+  "now": 117,
+  "gold": [
+   "e336"
+  ],
+  "labels": {
+   "cluster": "c1"
+  }
+ },
+ {
+  "id": "q317",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "부동산 실장님이 보여 준 집 월세 어땠지?",
+  "now": 88,
+  "gold": [
+   "e210"
+  ],
+  "labels": {
+   "cluster": "c9"
+  }
+ },
+ {
+  "id": "q318",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "시장 정육점에서 뭐 샀지?",
+  "now": 103,
+  "gold": [
+   "e388"
+  ],
+  "labels": {
+   "cluster": "c13"
+  }
+ },
+ {
+  "id": "q319",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "프린터 새로 산 날?",
+  "now": 49,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q320",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "부동산 계약서 쓴 날 언제였지?",
+  "now": 67,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q321",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "화분 뿌리 썩은 이유가 뭐였지?",
+  "now": 115,
+  "gold": [
+   "e439",
+   "e443"
+  ],
+  "labels": {
+   "dup": "d6"
+  }
+ },
+ {
+  "id": "q322",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "이삿짐센터에서 에어컨 이전 설치 얘기 뭐였지?",
+  "now": 79,
+  "gold": [
+   "e205"
+  ],
+  "labels": {
+   "cluster": "c2"
+  }
+ },
+ {
+  "id": "q323",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "김포 공항 비행기 지연된 날 몇 시간 지연됐지?",
+  "now": 110,
+  "gold": [
+   "e446"
+  ],
+  "labels": {
+   "cluster": "c14"
+  }
+ },
+ {
+  "id": "q324",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "마트 포인트 적립 깜빡한 날?",
+  "now": 45,
+  "gold": [
+   "e098",
+   "e101"
+  ],
+  "labels": {
+   "dup": "d28"
+  }
+ },
+ {
+  "id": "q325",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 코스트코 갔을 때 뭐 샀지?",
+  "now": 102,
+  "gold": [
+   "e402"
+  ],
+  "labels": {
+   "series": "costco"
+  }
+ },
+ {
+  "id": "q326",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "치킨 배달 안 와서 취소한 날 기억나?",
+  "now": 113,
+  "gold": [
+   "e423",
+   "e434"
+  ],
+  "labels": {
+   "dup": "d9"
+  }
+ },
+ {
+  "id": "q327",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "엄마 칠순 선물 누구랑 상의했지?",
+  "now": 117,
+  "gold": [
+   "e047",
+   "e053"
+  ],
+  "labels": {
+   "dup": "d13"
+  }
+ },
+ {
+  "id": "q328",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "서버의 디스크 꽉 찼을 때 로그를 지운 게 새벽이었나?",
+  "now": 75,
+  "gold": [
+   "e227"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q329",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "공사 소음 때문에 일찍 깬 날?",
+  "now": 89,
+  "gold": [
+   "e225",
+   "e233"
+  ],
+  "labels": {
+   "dup": "d20"
+  }
+ },
+ {
+  "id": "q330",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "헌책방에서 산 책 제목 뭐였지?",
+  "now": 52,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q331",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "한강 가서 자전거 타는데 체인 빠졌던 날 고생했나?",
+  "now": 111,
+  "gold": [
+   "e448"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q332",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 야근 때 뭐 했더라?",
+  "now": 109,
+  "gold": [
+   "e428"
+  ],
+  "labels": {
+   "series": "overtime"
+  }
+ },
+ {
+  "id": "q333",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근에 본가 들렀을 때 무슨 일 있었지?",
+  "now": 86,
+  "gold": [
+   "e326"
+  ],
+  "labels": {
+   "series": "home_visit"
+  }
+ },
+ {
+  "id": "q334",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "코스트코 회원권 갱신한 날?",
+  "now": 53,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q335",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막 주간 회의 안건이 뭐였지?",
+  "now": 113,
+  "gold": [
+   "e285"
+  ],
+  "labels": {
+   "series": "weekly"
+  }
+ },
+ {
+  "id": "q336",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "누리소프트 합격 연락 온 날?",
+  "now": 117,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q337",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "에어컨필터 청소하니 먼지는 엄청났었나?",
+  "now": 92,
+  "gold": [
+   "e025"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q338",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "팀 회식 횟집 광어 어땠지?",
+  "now": 57,
+  "gold": [
+   "e153"
+  ],
+  "labels": {
+   "cluster": "c1"
+  }
+ },
+ {
+  "id": "q339",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 수아랑 브런치 어땠지?",
+  "now": 100,
+  "gold": [
+   "e392"
+  ],
+  "labels": {
+   "series": "brunch"
+  }
+ },
+ {
+  "id": "q340",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 주간 회의 내용 뭐였더라?",
+  "now": 101,
+  "gold": [
+   "e285"
+  ],
+  "labels": {
+   "series": "weekly"
+  }
+ },
+ {
+  "id": "q341",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "시장 떡집에서 덤 받은 날 뭐 샀지?",
+  "now": 106,
+  "gold": [
+   "e305"
+  ],
+  "labels": {
+   "cluster": "c13"
+  }
+ },
+ {
+  "id": "q342",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "택시 요금 많이 나온 이유가 뭐였지?",
+  "now": 98,
+  "gold": [
+   "e319",
+   "e324"
+  ],
+  "labels": {
+   "dup": "d36"
+  }
+ },
+ {
+  "id": "q343",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "연말정산할 때 의료비의 영수증은 빠뜨렸던가?",
+  "now": 48,
+  "gold": [
+   "e061"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q344",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "부동산이랑 본 남향 집 엘리베이터 있었나?",
+  "now": 102,
+  "gold": [
+   "e384"
+  ],
+  "labels": {
+   "cluster": "c9"
+  }
+ },
+ {
+  "id": "q345",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 조카 봐 줬을 때 뭐 했지?",
+  "now": 109,
+  "gold": [
+   "e359"
+  ],
+  "labels": {
+   "series": "nephew"
+  }
+ },
+ {
+  "id": "q346",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "후배가 보내 준 커피 쿠폰 기억나?",
+  "now": 82,
+  "gold": [
+   "e274",
+   "e278"
+  ],
+  "labels": {
+   "dup": "d17"
+  }
+ },
+ {
+  "id": "q347",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "한의원 가서 부항을 뜨니 어깨는 풀렸었나?",
+  "now": 70,
+  "gold": [
+   "e267"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q348",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "소개팅 상대 이름이 뭐였지?",
+  "now": 97,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q349",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "버스 카드 잔액 부족했던 날?",
+  "now": 43,
+  "gold": [
+   "e164",
+   "e165"
+  ],
+  "labels": {
+   "dup": "d18"
+  }
+ },
+ {
+  "id": "q350",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "차에 주차 위반 스티커 붙었던 날?",
+  "now": 49,
+  "gold": [
+   "e168",
+   "e171"
+  ],
+  "labels": {
+   "dup": "d29"
+  }
+ },
+ {
+  "id": "q351",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "휴대폰 케이스 뭘로 샀지?",
+  "now": 113,
+  "gold": [
+   "e263",
+   "e265"
+  ],
+  "labels": {
+   "dup": "d26"
+  }
+ },
+ {
+  "id": "q352",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 코스트코 갔을 때 어땠지?",
+  "now": 109,
+  "gold": [
+   "e426"
+  ],
+  "labels": {
+   "series": "costco"
+  }
+ },
+ {
+  "id": "q353",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "최근에 내과 정기 진료 받은 날 무슨 일 있었지?",
+  "now": 108,
+  "gold": [
+   "e321"
+  ],
+  "labels": {
+   "series": "clinic"
+  }
+ },
+ {
+  "id": "q354",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 배드민턴 모임에서 무슨 일 있었지?",
+  "now": 108,
+  "gold": [
+   "e424"
+  ],
+  "labels": {
+   "series": "badminton"
+  }
+ },
+ {
+  "id": "q355",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "여름휴가를 언제로 정했는지 단톡방 투표 결과?",
+  "now": 79,
+  "gold": [
+   "e287"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q356",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "욕실의 실리콘 곰팡이 생긴 거 다시 쐈던가?",
+  "now": 70,
+  "gold": [
+   "e186"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q357",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "뜨개질해서 목도리 완성했던 날 기억나?",
+  "now": 51,
+  "gold": [
+   "e080"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q358",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근에 조카 돌봤을 때 어땠지?",
+  "now": 63,
+  "gold": [
+   "e199"
+  ],
+  "labels": {
+   "series": "nephew"
+  }
+ },
+ {
+  "id": "q359",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "후배 생일 선물 뭐 줬지?",
+  "now": 56,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q360",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "시장에서 딸기 산 날 얼마나 샀지?",
+  "now": 85,
+  "gold": [
+   "e304"
+  ],
+  "labels": {
+   "cluster": "c13"
+  }
+ },
+ {
+  "id": "q361",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 아침 수영 때 무슨 일 있었지?",
+  "now": 94,
+  "gold": [
+   "e371"
+  ],
+  "labels": {
+   "series": "swim"
+  }
+ },
+ {
+  "id": "q362",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "단백질 셰이크 무슨 맛 샀지?",
+  "now": 106,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q363",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "회사 엘리베이터 점검하는 날 언제였지?",
+  "now": 32,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q364",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 수아랑 브런치 먹었을 때 무슨 얘기 했지?",
+  "now": 110,
+  "gold": [
+   "e392"
+  ],
+  "labels": {
+   "series": "brunch"
+  }
+ },
+ {
+  "id": "q365",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막 플라워 클래스에서 뭐 만들었지?",
+  "now": 118,
+  "gold": [
+   "e478"
+  ],
+  "labels": {
+   "series": "flower"
+  }
+ },
+ {
+  "id": "q366",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "팀 점심 돈가스 소스 어땠지?",
+  "now": 90,
+  "gold": [
+   "e066",
+   "e077"
+  ],
+  "labels": {
+   "dup": "d21"
+  }
+ },
+ {
+  "id": "q367",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 아침 수영 때 뭐 했지?",
+  "now": 108,
+  "gold": [
+   "e422"
+  ],
+  "labels": {
+   "series": "swim"
+  }
+ },
+ {
+  "id": "q368",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "마지막으로 아침 수영 갔을 때 어땠지?",
+  "now": 96,
+  "gold": [
+   "e371"
+  ],
+  "labels": {
+   "series": "swim"
+  }
+ },
+ {
+  "id": "q369",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "체크카드 한도 올린 날?",
+  "now": 73,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q370",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "헌책방 문 닫는다는 안내 본 날?",
+  "now": 113,
+  "gold": [
+   "e062",
+   "e068"
+  ],
+  "labels": {
+   "dup": "d38"
+  }
+ },
+ {
+  "id": "q371",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "회의를 처음 영어로 진행한 날 언제였지?",
+  "now": 108,
+  "gold": [
+   "e318",
+   "e327"
+  ],
+  "labels": {
+   "dup": "d19"
+  }
+ },
+ {
+  "id": "q372",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "조카의 돌잔치 갔을 때 금반지 선물한 거 기억나?",
+  "now": 113,
+  "gold": [
+   "e200"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q373",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "바름식품 최종 면접에서 뭘 물어봤지?",
+  "now": 106,
+  "gold": [
+   "e376"
+  ],
+  "labels": {
+   "cluster": "c4"
+  }
+ },
+ {
+  "id": "q374",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "헬스장 사물함 번호 몇 번이었지?",
+  "now": 74,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q375",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "팀 회식 고깃집에서 목살 먹은 날?",
+  "now": 87,
+  "gold": [
+   "e298"
+  ],
+  "labels": {
+   "cluster": "c1"
+  }
+ },
+ {
+  "id": "q376",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "안과 가서 시력을 검사하니 눈은 얼마나 나빠졌던가?",
+  "now": 100,
+  "gold": [
+   "e220"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q377",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "다이소 가서 수납바구니 세 개 샀었나?",
+  "now": 113,
+  "gold": [
+   "e284"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q378",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "축구 경기 티켓 얼마 주고 샀지?",
+  "now": 117,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q379",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "가장 최근 플라워 클래스 때 뭐 했더라?",
+  "now": 100,
+  "gold": [
+   "e333"
+  ],
+  "labels": {
+   "series": "flower"
+  }
+ },
+ {
+  "id": "q380",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "상암 축구 경기 직관한 날 몇 대 몇이었지?",
+  "now": 91,
+  "gold": [
+   "e157"
+  ],
+  "labels": {
+   "cluster": "c12"
+  }
+ },
+ {
+  "id": "q381",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "출장비를 청구하는데 영수증이 빠진 탓에 반려됐었나?",
+  "now": 41,
+  "gold": [
+   "e158"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q382",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "편의점 신상인 딸기샌드위치는 생크림은 달았던가?",
+  "now": 120,
+  "gold": [
+   "e312"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q383",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "출퇴근 기록 앱 아이디어 메모했던 거?",
+  "now": 52,
+  "gold": [
+   "e021",
+   "e022"
+  ],
+  "labels": {
+   "dup": "d10"
+  }
+ },
+ {
+  "id": "q384",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "디퓨저 향 진했던 거?",
+  "now": 90,
+  "gold": [
+   "e308",
+   "e313"
+  ],
+  "labels": {
+   "dup": "d35"
+  }
+ },
+ {
+  "id": "q385",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 헬스장 PT 때 뭐 배웠지?",
+  "now": 80,
+  "gold": [
+   "e156"
+  ],
+  "labels": {
+   "series": "pt"
+  }
+ },
+ {
+  "id": "q386",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "생일 케이크 무슨 맛이었지?",
+  "now": 40,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q387",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "한강에서 치맥한 날 누구랑?",
+  "now": 47,
+  "gold": [
+   "e002",
+   "e012"
+  ],
+  "labels": {
+   "dup": "d24"
+  }
+ },
+ {
+  "id": "q388",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "해커톤 나가 회의록을 요약하는 봇 만들고 상은 받았나?",
+  "now": 46,
+  "gold": [
+   "e033"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q389",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "도봉산 등산 하산길에 무릎 어땠지?",
+  "now": 94,
+  "gold": [
+   "e358"
+  ],
+  "labels": {
+   "cluster": "c5"
+  }
+ },
+ {
+  "id": "q390",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "누리소프트 화상 면접 압박 질문 많았지?",
+  "now": 109,
+  "gold": [
+   "e323"
+  ],
+  "labels": {
+   "cluster": "c4"
+  }
+ },
+ {
+  "id": "q391",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "워크숍 장소 어디로 정해졌지?",
+  "now": 104,
+  "gold": [
+   "e382",
+   "e383"
+  ],
+  "labels": {
+   "dup": "d8"
+  }
+ },
+ {
+  "id": "q392",
+  "tier": "T2",
+  "split": "test",
+  "kind": "recent",
+  "kinds": [
+   "recent"
+  ],
+  "text": "제일 최근 배드민턴 동호회 날 뭐 했더라?",
+  "now": 117,
+  "gold": [
+   "e474"
+  ],
+  "labels": {
+   "series": "badminton"
+  }
+ },
+ {
+  "id": "q393",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "속초로 고속버스 타고 가다 멀미 심했던 날?",
+  "now": 116,
+  "gold": [
+   "e374"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q394",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "현관 앞 고양이한테 뭐 줬지?",
+  "now": 102,
+  "gold": [
+   "e166",
+   "e167"
+  ],
+  "labels": {
+   "dup": "d7"
+  }
+ },
+ {
+  "id": "q395",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "건강검진에서 콜레스테롤의 수치는 어떻게 나왔었지?",
+  "now": 114,
+  "gold": [
+   "e320"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q396",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "세탁기 덜컹거려서 뭐 했지?",
+  "now": 65,
+  "gold": [
+   "e108",
+   "e112"
+  ],
+  "labels": {
+   "dup": "d25"
+  }
+ },
+ {
+  "id": "q397",
+  "tier": "T2",
+  "split": "test",
+  "kind": "morph",
+  "kinds": [
+   "morph"
+  ],
+  "text": "베란다의 방울토마토 열매 달렸던 게 언제지?",
+  "now": 116,
+  "gold": [
+   "e109"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q398",
+  "tier": "T2",
+  "split": "test",
+  "kind": "distractor",
+  "kinds": [
+   "distractor"
+  ],
+  "text": "생일에 팀원들이 준비해 준 게 뭐였지?",
+  "now": 117,
+  "gold": [
+   "e468"
+  ],
+  "labels": {
+   "cluster": "c11"
+  }
+ },
+ {
+  "id": "q399",
+  "tier": "T2",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "시장 떡집 사장님 이름이 뭐였지?",
+  "now": 89,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q400",
+  "tier": "T2",
+  "split": "test",
+  "kind": "duplicate",
+  "kinds": [
+   "duplicate"
+  ],
+  "text": "자기 전에 스트레칭 몇 분 했지?",
+  "now": 115,
+  "gold": [
+   "e352",
+   "e368"
+  ],
+  "labels": {
+   "dup": "d22"
+  }
+ },
+ {
+  "id": "q401",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "우현이 형 공방 쉬는 요일이 언제였지?",
+  "now": 54,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q402",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난달 본가 갔을 때 뭐 했지?",
+  "now": 113,
+  "gold": [
+   "e326"
+  ],
+  "labels": {
+   "series": "home_visit",
+   "window": [
+    61,
+    91
+   ],
+   "expr": "지난달"
+  }
+ },
+ {
+  "id": "q403",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "교수님 귀국 날짜 언제라고 하셨지?",
+  "now": 119,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q404",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "자동 청소 기계가 방 경계 턱을 못 올라가던 거?",
+  "now": 100,
+  "gold": [
+   "e357"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q405",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지난달 엄마랑 전화한 거 무슨 내용이었지?",
+  "now": 89,
+  "gold": [],
+  "labels": {
+   "series": "mom_call",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "지난달",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q406",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "와이파이 비번 최신 거 뭐야?",
+  "now": 65,
+  "gold": [
+   "e141"
+  ],
+  "labels": {
+   "version": "wifi"
+  }
+ },
+ {
+  "id": "q407",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "영어 시험 듣기 영역 어땠지?",
+  "now": 77,
+  "gold": [
+   "e283"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q408",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "고등학교 은사님 무슨 소식 있으셨지?",
+  "now": 70,
+  "gold": [
+   "e221"
+  ],
+  "labels": {
+   "bridge": "e119",
+   "query_entity": "고등학교 은사님",
+   "link_entity": "최병철"
+  }
+ },
+ {
+  "id": "q409",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "이번 주 조카 봐 줄 때 뭐 했지?",
+  "now": 55,
+  "gold": [
+   "e199"
+  ],
+  "labels": {
+   "series": "nephew",
+   "window": [
+    50,
+    54
+   ],
+   "expr": "이번 주"
+  }
+ },
+ {
+  "id": "q410",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "요즘 출근 시간 몇 시까지야?",
+  "now": 99,
+  "gold": [
+   "e244"
+  ],
+  "labels": {
+   "version": "work_start"
+  }
+ },
+ {
+  "id": "q411",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난달 플라워 클래스에서 뭐 만들었지?",
+  "now": 110,
+  "gold": [
+   "e333"
+  ],
+  "labels": {
+   "series": "flower",
+   "window": [
+    61,
+    91
+   ],
+   "expr": "지난달"
+  }
+ },
+ {
+  "id": "q412",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "산악회 회비 얼마로 바뀌었지?",
+  "now": 63,
+  "gold": [
+   "e137"
+  ],
+  "labels": {
+   "version": "club_fee"
+  }
+ },
+ {
+  "id": "q413",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "사촌 누나 직장 이사 갔다며?",
+  "now": 88,
+  "gold": [
+   "e172"
+  ],
+  "labels": {
+   "bridge": "e245",
+   "query_entity": "사촌 누나",
+   "link_entity": "한빛병원"
+  }
+ },
+ {
+  "id": "q414",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "사장님 아드님 진학 소식 들었어?",
+  "now": 45,
+  "gold": [
+   "e042"
+  ],
+  "labels": {
+   "bridge": "e075",
+   "query_entity": "사장님",
+   "link_entity": "시우"
+  }
+ },
+ {
+  "id": "q415",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "코 알레르기로 병원 들렀을 때 무슨 약 받았지?",
+  "now": 110,
+  "gold": [
+   "e415"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q416",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "그저께 출근 전에 물에서 운동할 때 뭐 했었지?",
+  "now": 95,
+  "gold": [
+   "e371"
+  ],
+  "labels": {
+   "series": "swim",
+   "window": [
+    93,
+    93
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q417",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "얼마 전 발치하고 나서 얼얼한 게 사라질 때 괜찮았나?",
+  "now": 108,
+  "gold": [
+   "e046"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q418",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "노래 듣는 앱 매달 내는 돈 지금 얼마지?",
+  "now": 89,
+  "gold": [
+   "e314"
+  ],
+  "labels": {
+   "version": "music_fee"
+  }
+ },
+ {
+  "id": "q419",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "조카 유치원 담임이 연락한 내용 뭐였지?",
+  "now": 118,
+  "gold": [
+   "e441"
+  ],
+  "labels": {
+   "bridge": "e403",
+   "query_entity": "조카 유치원 담임",
+   "link_entity": "한별"
+  }
+ },
+ {
+  "id": "q420",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "아침에 사무실 몇 시까지 와야 하더라?",
+  "now": 84,
+  "gold": [
+   "e244"
+  ],
+  "labels": {
+   "version": "work_start"
+  }
+ },
+ {
+  "id": "q421",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "출입문 비밀번호 바뀐 거 뭐였지?",
+  "now": 96,
+  "gold": [
+   "e356"
+  ],
+  "labels": {
+   "version": "door"
+  }
+ },
+ {
+  "id": "q422",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "지난달 게임 공격대 활동 때 뭐가 있었지?",
+  "now": 105,
+  "gold": [
+   "e255"
+  ],
+  "labels": {
+   "series": "raid",
+   "window": [
+    61,
+    91
+   ],
+   "expr": "지난달"
+  }
+ },
+ {
+  "id": "q423",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "알바 시급 오른 게 얼마였지?",
+  "now": 18,
+  "gold": [
+   "e055"
+  ],
+  "labels": {
+   "version": "wage"
+  }
+ },
+ {
+  "id": "q424",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "단골 미용실 디자이너 어디로 간다고 했지?",
+  "now": 99,
+  "gold": [
+   "e208"
+  ],
+  "labels": {
+   "bridge": "e020",
+   "query_entity": "단골 미용실 디자이너",
+   "link_entity": "루나"
+  }
+ },
+ {
+  "id": "q425",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난주 헬스장 PT 때 무슨 운동 했지?",
+  "now": 21,
+  "gold": [
+   "e051"
+  ],
+  "labels": {
+   "series": "pt",
+   "window": [
+    8,
+    14
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q426",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "동생 애인 고향이 어디래?",
+  "now": 92,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q427",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "민재 예식 초대장에 적힌 곳 어디였지?",
+  "now": 92,
+  "gold": [
+   "e110"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q428",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "4월에 알고리즘 스터디에서 뭐 했더라?",
+  "now": 97,
+  "gold": [
+   "e131"
+  ],
+  "labels": {
+   "series": "algo",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q429",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "어제 창고형 할인점 갔을 때 뭘 샀었지?",
+  "now": 100,
+  "gold": [
+   "e402"
+  ],
+  "labels": {
+   "series": "costco",
+   "window": [
+    99,
+    99
+   ],
+   "expr": "어제"
+  }
+ },
+ {
+  "id": "q430",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "서연 씨가 다니는 요가원 한 달 수강료 얼마야?",
+  "now": 45,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q431",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "어제 병원 정기 검진에서 의사 선생님이 뭐라고 했더라?",
+  "now": 83,
+  "gold": [
+   "e321"
+  ],
+  "labels": {
+   "series": "clinic",
+   "window": [
+    82,
+    82
+   ],
+   "expr": "어제"
+  }
+ },
+ {
+  "id": "q432",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "5일 전 코딩 공부 모임에서 다룬 게 뭐였지?",
+  "now": 120,
+  "gold": [
+   "e476"
+  ],
+  "labels": {
+   "series": "algo",
+   "window": [
+    115,
+    115
+   ],
+   "expr": "5일 전"
+  }
+ },
+ {
+  "id": "q433",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "아내 친구가 보내 준 과일 도착했나?",
+  "now": 107,
+  "gold": [
+   "e234"
+  ],
+  "labels": {
+   "bridge": "e241",
+   "query_entity": "아내 친구",
+   "link_entity": "소희"
+  }
+ },
+ {
+  "id": "q434",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "불 감지기가 잘못 울린 날 무슨 일 있었지?",
+  "now": 86,
+  "gold": [
+   "e086"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q435",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "아빠 동창분이 도와주신 게 뭐였더라?",
+  "now": 115,
+  "gold": [
+   "e386"
+  ],
+  "labels": {
+   "bridge": "e246",
+   "query_entity": "아빠 동창",
+   "link_entity": "남궁철"
+  }
+ },
+ {
+  "id": "q436",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "그저께 길드 레이드에서 무슨 일 있었지?",
+  "now": 106,
+  "gold": [
+   "e427"
+  ],
+  "labels": {
+   "series": "raid",
+   "window": [
+    104,
+    104
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q437",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "내 주차 자리 지금 몇 번이야?",
+  "now": 58,
+  "gold": [
+   "e163"
+  ],
+  "labels": {
+   "version": "parking_spot"
+  }
+ },
+ {
+  "id": "q438",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "현재 거래처 담당자가 누구더라?",
+  "now": 93,
+  "gold": [
+   "e325"
+  ],
+  "labels": {
+   "version": "client_contact"
+  }
+ },
+ {
+  "id": "q439",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "아파트 주차 자리 바뀐 곳 어디야?",
+  "now": 56,
+  "gold": [
+   "e163"
+  ],
+  "labels": {
+   "version": "parking_spot"
+  }
+ },
+ {
+  "id": "q440",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "어제 엄마가 전화로 뭐라고 하셨더라?",
+  "now": 91,
+  "gold": [
+   "e350"
+  ],
+  "labels": {
+   "series": "mom_call",
+   "window": [
+    90,
+    90
+   ],
+   "expr": "어제"
+  }
+ },
+ {
+  "id": "q441",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "옆집 할아버지 강아지 몇 살이야?",
+  "now": 50,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q442",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "서연 씨가 수련하는 곳 무슨 소식 있었지?",
+  "now": 62,
+  "gold": [
+   "e015"
+  ],
+  "labels": {
+   "bridge": "e008",
+   "query_entity": "서연",
+   "link_entity": "온새"
+  }
+ },
+ {
+  "id": "q443",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "어제 셀프 세차장에서 뭐 했지?",
+  "now": 25,
+  "gold": [
+   "e106"
+  ],
+  "labels": {
+   "series": "carwash",
+   "window": [
+    24,
+    24
+   ],
+   "expr": "어제"
+  }
+ },
+ {
+  "id": "q444",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "그저께 개인 트레이닝 수업에서 뭘 연습했더라?",
+  "now": 18,
+  "gold": [
+   "e065"
+  ],
+  "labels": {
+   "series": "pt",
+   "window": [
+    16,
+    16
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q445",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "급여 조정 면담 때 오르는 폭이 어땠지?",
+  "now": 85,
+  "gold": [
+   "e253"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q446",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "머리 아파서 자기공명영상 찍은 결과 어땠지?",
+  "now": 107,
+  "gold": [
+   "e100"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q447",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "아내 친구 농장 귤 따기 체험 가격이 얼마였지?",
+  "now": 64,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q448",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "차 딜러가 챙겨 준 게 뭐였더라?",
+  "now": 115,
+  "gold": [
+   "e190"
+  ],
+  "labels": {
+   "bridge": "e432",
+   "query_entity": "차 딜러",
+   "link_entity": "오준석"
+  }
+ },
+ {
+  "id": "q449",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "회사 현관 잠금 숫자 최신 거 뭐였지?",
+  "now": 93,
+  "gold": [
+   "e356"
+  ],
+  "labels": {
+   "version": "door"
+  }
+ },
+ {
+  "id": "q450",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "그저께 스터디 때 무슨 문제 했지?",
+  "now": 117,
+  "gold": [
+   "e476"
+  ],
+  "labels": {
+   "series": "algo",
+   "window": [
+    115,
+    115
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q451",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "기간 끝난 저축 상품 이자 포함 얼마 나왔지?",
+  "now": 77,
+  "gold": [
+   "e204"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q452",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "회사 현관 도어 코드 지금 몇 번이지?",
+  "now": 115,
+  "gold": [
+   "e429"
+  ],
+  "labels": {
+   "version": "door"
+  }
+ },
+ {
+  "id": "q453",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "동생 애인 취업 됐대?",
+  "now": 117,
+  "gold": [
+   "e036"
+  ],
+  "labels": {
+   "bridge": "e279",
+   "query_entity": "동생",
+   "link_entity": "채원"
+  }
+ },
+ {
+  "id": "q454",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "칩 관련 펀드 처음 매수했을 때 어떻게 됐지?",
+  "now": 50,
+  "gold": [
+   "e056"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q455",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "생수 배송 요일 바꾼 거 무슨 요일이었지?",
+  "now": 69,
+  "gold": [
+   "e180"
+  ],
+  "labels": {
+   "version": "water_delivery"
+  }
+ },
+ {
+  "id": "q456",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "여자친구 오빠가 뭐 하자고 했지?",
+  "now": 91,
+  "gold": [
+   "e096"
+  ],
+  "labels": {
+   "bridge": "e148",
+   "query_entity": "여자친구 오빠",
+   "link_entity": "이도현"
+  }
+ },
+ {
+  "id": "q457",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "커피숍 아르바이트 시간당 급여 현재 얼마지?",
+  "now": 17,
+  "gold": [
+   "e055"
+  ],
+  "labels": {
+   "version": "wage"
+  }
+ },
+ {
+  "id": "q458",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "1층 편의점 알바 그만둔다던 이유가 뭐였지?",
+  "now": 107,
+  "gold": [
+   "e074"
+  ],
+  "labels": {
+   "bridge": "e401",
+   "query_entity": "1층 편의점 알바",
+   "link_entity": "지호"
+  }
+ },
+ {
+  "id": "q459",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "파트너 회사 실무 맡은 분 요즘 누구야?",
+  "now": 80,
+  "gold": [
+   "e127"
+  ],
+  "labels": {
+   "version": "client_contact"
+  }
+ },
+ {
+  "id": "q460",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난 주말 주간 회의에서 뭐 논의했지?",
+  "now": 35,
+  "gold": [
+   "e120"
+  ],
+  "labels": {
+   "series": "weekly",
+   "window": [
+    27,
+    28
+   ],
+   "expr": "지난 주말"
+  }
+ },
+ {
+  "id": "q461",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "회사 앞 약국 영업시간 바뀌었댔지?",
+  "now": 114,
+  "gold": [
+   "e343"
+  ],
+  "labels": {
+   "bridge": "e451",
+   "query_entity": "회사 앞 약국",
+   "link_entity": "정다솜"
+  }
+ },
+ {
+  "id": "q462",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "아랫집 할머니가 손주 자랑하며 뭐 주셨지?",
+  "now": 98,
+  "gold": [
+   "e222"
+  ],
+  "labels": {
+   "bridge": "e297",
+   "query_entity": "아랫집 할머니",
+   "link_entity": "소율"
+  }
+ },
+ {
+  "id": "q463",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "새 본부장님이 근무 방식 바꾼다던 거 뭐였지?",
+  "now": 110,
+  "gold": [
+   "e203"
+  ],
+  "labels": {
+   "bridge": "e339",
+   "query_entity": "본부장님",
+   "link_entity": "문태식"
+  }
+ },
+ {
+  "id": "q464",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "이모네 밥집 쉬는 날이 언제지?",
+  "now": 30,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q465",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "어제 꽃 수업 때 뭐 배웠지?",
+  "now": 117,
+  "gold": [
+   "e478"
+  ],
+  "labels": {
+   "series": "flower",
+   "window": [
+    116,
+    116
+   ],
+   "expr": "어제"
+  }
+ },
+ {
+  "id": "q466",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "조카 학원 셔틀 지금 몇 시에 와?",
+  "now": 86,
+  "gold": [
+   "e242"
+  ],
+  "labels": {
+   "version": "shuttle"
+  }
+ },
+ {
+  "id": "q467",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "산악회 회비 지금 얼마야?",
+  "now": 60,
+  "gold": [
+   "e137"
+  ],
+  "labels": {
+   "version": "club_fee"
+  }
+ },
+ {
+  "id": "q468",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "제천 호수 위 공중 곤돌라 이용한 날 기억나?",
+  "now": 112,
+  "gold": [
+   "e414"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q469",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "엄마 친구분 가게에서 산 거 뭐였지?",
+  "now": 112,
+  "gold": [
+   "e215"
+  ],
+  "labels": {
+   "bridge": "e281",
+   "query_entity": "엄마 친구",
+   "link_entity": "경숙"
+  }
+ },
+ {
+  "id": "q470",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "요즘 몇 시까지 사무실 도착해야 하지?",
+  "now": 119,
+  "gold": [
+   "e244"
+  ],
+  "labels": {
+   "version": "work_start"
+  }
+ },
+ {
+  "id": "q471",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "지금 생수 정기 배송 요일?",
+  "now": 93,
+  "gold": [
+   "e180"
+  ],
+  "labels": {
+   "version": "water_delivery"
+  }
+ },
+ {
+  "id": "q472",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "4월에 야근할 때 뭐 했지?",
+  "now": 96,
+  "gold": [
+   "e133"
+  ],
+  "labels": {
+   "series": "overtime",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q473",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "어제 본가 가서 뭐 먹었지?",
+  "now": 103,
+  "gold": [],
+  "labels": {
+   "series": "home_visit",
+   "window": [
+    102,
+    102
+   ],
+   "expr": "어제",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q474",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지난주 헬스장 PT 갔을 때 트레이너가 뭐라고 했지?",
+  "now": 64,
+  "gold": [],
+  "labels": {
+   "series": "pt",
+   "window": [
+    57,
+    63
+   ],
+   "expr": "지난주",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q475",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "강릉 해안가 찻집 골목 갔을 때 뭘 했더라?",
+  "now": 93,
+  "gold": [
+   "e306"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q476",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난달 내과 갔을 때 어땠지?",
+  "now": 118,
+  "gold": [
+   "e321"
+  ],
+  "labels": {
+   "series": "clinic",
+   "window": [
+    61,
+    91
+   ],
+   "expr": "지난달"
+  }
+ },
+ {
+  "id": "q477",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "할머니 집 난방 기계 망가졌을 때 어떻게 했지?",
+  "now": 112,
+  "gold": [
+   "e362"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q478",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "이번 주 배드민턴 동호회에서 뭐 했지?",
+  "now": 111,
+  "gold": [
+   "e456"
+  ],
+  "labels": {
+   "series": "badminton",
+   "window": [
+    106,
+    110
+   ],
+   "expr": "이번 주"
+  }
+ },
+ {
+  "id": "q479",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "카페 알바 시급 지금 얼마야?",
+  "now": 95,
+  "gold": [
+   "e145"
+  ],
+  "labels": {
+   "version": "wage"
+  }
+ },
+ {
+  "id": "q480",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "경비 아저씨 휴가 언제 가신대?",
+  "now": 51,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q481",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "동아리 후배 전공이 뭐였지?",
+  "now": 70,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q482",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "수제 햄버거 시켰을 때 프렌치프라이 상태 어땠지?",
+  "now": 120,
+  "gold": [
+   "e461"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q483",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "4월에 수영장에서 어땠지?",
+  "now": 86,
+  "gold": [
+   "e169"
+  ],
+  "labels": {
+   "series": "swim",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q484",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난주 아침 수영 갔을 때 뭐 했지?",
+  "now": 105,
+  "gold": [
+   "e371"
+  ],
+  "labels": {
+   "series": "swim",
+   "window": [
+    92,
+    98
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q485",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "거래처 담당자 바뀐 사람 누구였지?",
+  "now": 98,
+  "gold": [
+   "e325"
+  ],
+  "labels": {
+   "version": "client_contact"
+  }
+ },
+ {
+  "id": "q486",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "4월에 이 교정하러 들렀을 때 무슨 처치 받았지?",
+  "now": 77,
+  "gold": [
+   "e136"
+  ],
+  "labels": {
+   "series": "braces",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q487",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "팀 회의실 옮긴 곳이 어디였지?",
+  "now": 120,
+  "gold": [
+   "e330"
+  ],
+  "labels": {
+   "version": "team_room"
+  }
+ },
+ {
+  "id": "q488",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "세무사님 수수료 얼마였지?",
+  "now": 29,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q489",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "폰 화면 깨져서 고치는 데 얼마 들었지?",
+  "now": 90,
+  "gold": [
+   "e337"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q490",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "와이파이 비밀번호 뭐로 바꿨더라?",
+  "now": 63,
+  "gold": [
+   "e141"
+  ],
+  "labels": {
+   "version": "wifi"
+  }
+ },
+ {
+  "id": "q491",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "회사 출근 시간 지금 몇 시야?",
+  "now": 68,
+  "gold": [
+   "e244"
+  ],
+  "labels": {
+   "version": "work_start"
+  }
+ },
+ {
+  "id": "q492",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "이번 주 어머니랑 통화하면서 들은 소식 뭐였지?",
+  "now": 100,
+  "gold": [
+   "e400"
+  ],
+  "labels": {
+   "series": "mom_call",
+   "window": [
+    99,
+    99
+   ],
+   "expr": "이번 주"
+  }
+ },
+ {
+  "id": "q493",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "지난주 누나 아이 돌봐 줄 때 뭐 했었지?",
+  "now": 54,
+  "gold": [
+   "e182"
+  ],
+  "labels": {
+   "series": "nephew",
+   "window": [
+    43,
+    49
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q494",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "다은 씨 생일이 언제였더라?",
+  "now": 112,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q495",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "다은 씨 집에서 보낸 해산물 기억나?",
+  "now": 112,
+  "gold": [
+   "e082"
+  ],
+  "labels": {
+   "bridge": "e421",
+   "query_entity": "다은",
+   "link_entity": "통영"
+  }
+ },
+ {
+  "id": "q496",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지난달 코스트코 가서 얼마 썼지?",
+  "now": 67,
+  "gold": [],
+  "labels": {
+   "series": "costco",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "지난달",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q497",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난 주말 배드민턴 치러 갔을 때 어땠지?",
+  "now": 110,
+  "gold": [
+   "e424"
+  ],
+  "labels": {
+   "series": "badminton",
+   "window": [
+    104,
+    105
+   ],
+   "expr": "지난 주말"
+  }
+ },
+ {
+  "id": "q498",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "집 인터넷 접속 코드 최근 걸로 알려줘",
+  "now": 86,
+  "gold": [
+   "e280"
+  ],
+  "labels": {
+   "version": "wifi"
+  }
+ },
+ {
+  "id": "q499",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "석 달 실적 문서 초안 냈을 때 차트 다시 하라고 했나?",
+  "now": 91,
+  "gold": [
+   "e301"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q500",
+  "tier": "T3",
+  "split": "dev",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "지훈이랑 핀 쓰러뜨리는 게임 했을 때 누가 이겼지?",
+  "now": 113,
+  "gold": [
+   "e440"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q501",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "이번 주 꽃꽂이 강좌에서 완성한 작품이 뭐였지?",
+  "now": 119,
+  "gold": [
+   "e478"
+  ],
+  "labels": {
+   "series": "flower",
+   "window": [
+    113,
+    118
+   ],
+   "expr": "이번 주"
+  }
+ },
+ {
+  "id": "q502",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "그저께 수아랑 오전에 만났을 때 어땠더라?",
+  "now": 99,
+  "gold": [
+   "e392"
+  ],
+  "labels": {
+   "series": "brunch",
+   "window": [
+    97,
+    97
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q503",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "우리 냥이 백신 맞고 온 날 상태 어땠어?",
+  "now": 55,
+  "gold": [
+   "e095"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q504",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "생수 정기 배송 무슨 요일이지?",
+  "now": 108,
+  "gold": [
+   "e390"
+  ],
+  "labels": {
+   "version": "water_delivery"
+  }
+ },
+ {
+  "id": "q505",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난주 치과 교정 때 뭐 바꿨더라?",
+  "now": 68,
+  "gold": [
+   "e238"
+  ],
+  "labels": {
+   "series": "braces",
+   "window": [
+    57,
+    63
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q506",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "5일 전 레이드 돌 때 어땠더라?",
+  "now": 109,
+  "gold": [
+   "e427"
+  ],
+  "labels": {
+   "series": "raid",
+   "window": [
+    104,
+    104
+   ],
+   "expr": "5일 전"
+  }
+ },
+ {
+  "id": "q507",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "베트남 국수 가게 육수 맛 어땠지?",
+  "now": 105,
+  "gold": [
+   "e369"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q508",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "아날로그 사진기 결과물 뽑았을 때 어떻게 나왔지?",
+  "now": 101,
+  "gold": [
+   "e071"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q509",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "사장님 아드님 군대 다녀왔나?",
+  "now": 50,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q510",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "담당 세무사가 마감 언제라 했지?",
+  "now": 82,
+  "gold": [
+   "e273"
+  ],
+  "labels": {
+   "bridge": "e316",
+   "query_entity": "세무사",
+   "link_entity": "이지안"
+  }
+ },
+ {
+  "id": "q511",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "집 와이파이 비밀번호 지금 뭐지?",
+  "now": 78,
+  "gold": [
+   "e280"
+  ],
+  "labels": {
+   "version": "wifi"
+  }
+ },
+ {
+  "id": "q512",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "등산 모임 다달이 내는 돈 요즘 얼마야?",
+  "now": 99,
+  "gold": [
+   "e249"
+  ],
+  "labels": {
+   "version": "club_fee"
+  }
+ },
+ {
+  "id": "q513",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "지도교수님이 보내신 우편물 받았지?",
+  "now": 119,
+  "gold": [
+   "e140"
+  ],
+  "labels": {
+   "bridge": "e143",
+   "query_entity": "지도교수님",
+   "link_entity": "뮌헨"
+  }
+ },
+ {
+  "id": "q514",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "안 쓰던 데우는 기계 얼마 받고 넘겼지?",
+  "now": 116,
+  "gold": [
+   "e467"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q515",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "빌려 온 미스터리 책 결말에서 범행 저지른 사람이 누구였지?",
+  "now": 81,
+  "gold": [
+   "e302"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q516",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "4월에 주간 회의 때 무슨 얘기 나왔지?",
+  "now": 104,
+  "gold": [
+   "e134"
+  ],
+  "labels": {
+   "series": "weekly",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q517",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "지난 주말 차 닦으러 갔을 때 뭐 했었지?",
+  "now": 27,
+  "gold": [
+   "e089"
+  ],
+  "labels": {
+   "series": "carwash",
+   "window": [
+    20,
+    21
+   ],
+   "expr": "지난 주말"
+  }
+ },
+ {
+  "id": "q518",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "6일 전 코스트코에서 뭐 샀더라?",
+  "now": 105,
+  "gold": [
+   "e402"
+  ],
+  "labels": {
+   "series": "costco",
+   "window": [
+    99,
+    99
+   ],
+   "expr": "6일 전"
+  }
+ },
+ {
+  "id": "q519",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난 주말 교정 점검 갔을 때 뭐 했지?",
+  "now": 70,
+  "gold": [
+   "e238"
+  ],
+  "labels": {
+   "series": "braces",
+   "window": [
+    62,
+    63
+   ],
+   "expr": "지난 주말"
+  }
+ },
+ {
+  "id": "q520",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "이번 주 야근하고 몇 시에 퇴근했지?",
+  "now": 101,
+  "gold": [],
+  "labels": {
+   "series": "overtime",
+   "window": [
+    99,
+    100
+   ],
+   "expr": "이번 주",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q521",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "요즘 산악회 회비 얼마 내야 돼?",
+  "now": 67,
+  "gold": [
+   "e249"
+  ],
+  "labels": {
+   "version": "club_fee"
+  }
+ },
+ {
+  "id": "q522",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지난 주말 배드민턴 동호회 갔을 때 누구랑 쳤지?",
+  "now": 101,
+  "gold": [],
+  "labels": {
+   "series": "badminton",
+   "window": [
+    97,
+    98
+   ],
+   "expr": "지난 주말",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q523",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "팀장님 차 보험 어디 들었다고 했지?",
+  "now": 85,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q524",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "지난주 셔틀콕 치는 모임에서 뭐 했었지?",
+  "now": 118,
+  "gold": [
+   "e456"
+  ],
+  "labels": {
+   "series": "badminton",
+   "window": [
+    106,
+    112
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q525",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "다리 관절 사진 찍었을 때 물렁뼈는 문제없다 했나?",
+  "now": 115,
+  "gold": [
+   "e387"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q526",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "피 기부 열 번 채워서 받은 선물 뭐였지?",
+  "now": 108,
+  "gold": [
+   "e009"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q527",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "남자친구 룸메이트 음악 하는 거 보러 가기로 했던가?",
+  "now": 111,
+  "gold": [
+   "e354"
+  ],
+  "labels": {
+   "bridge": "e085",
+   "query_entity": "남자친구 룸메이트",
+   "link_entity": "강태오"
+  }
+ },
+ {
+  "id": "q528",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "우현이 형 가게에서 내가 뭐 샀더라?",
+  "now": 107,
+  "gold": [
+   "e315"
+  ],
+  "labels": {
+   "bridge": "e070",
+   "query_entity": "우현",
+   "link_entity": "성수동 가죽 공방"
+  }
+ },
+ {
+  "id": "q529",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "사촌 누나 근무 시간표 어떻게 된다고 했지?",
+  "now": 32,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q530",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "우리 팀 인턴 결과 나왔어?",
+  "now": 105,
+  "gold": [
+   "e126"
+  ],
+  "labels": {
+   "bridge": "e408",
+   "query_entity": "팀 인턴",
+   "link_entity": "백승호"
+  }
+ },
+ {
+  "id": "q531",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난달 코스트코 갔을 때 무슨 일 있었지?",
+  "now": 106,
+  "gold": [
+   "e345"
+  ],
+  "labels": {
+   "series": "costco",
+   "window": [
+    61,
+    91
+   ],
+   "expr": "지난달"
+  }
+ },
+ {
+  "id": "q532",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "경비 아저씨가 마당 꾸민 거 기억나?",
+  "now": 94,
+  "gold": [
+   "e016"
+  ],
+  "labels": {
+   "bridge": "e344",
+   "query_entity": "경비 아저씨",
+   "link_entity": "김덕배"
+  }
+ },
+ {
+  "id": "q533",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "어제 본가에서 무슨 일 있었더라?",
+  "now": 83,
+  "gold": [
+   "e326"
+  ],
+  "labels": {
+   "series": "home_visit",
+   "window": [
+    82,
+    82
+   ],
+   "expr": "어제"
+  }
+ },
+ {
+  "id": "q534",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "그릇 공예 수업에서 컵 완성까지 기간이 얼마라 했지?",
+  "now": 98,
+  "gold": [
+   "e006"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q535",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "4월에 PT 받을 때 뭐 했었지?",
+  "now": 112,
+  "gold": [
+   "e156"
+  ],
+  "labels": {
+   "series": "pt",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q536",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "새 본부장님 전 직장이 어디였지?",
+  "now": 44,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q537",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "피아노 원장님 연주회 티켓 가격 얼마였지?",
+  "now": 89,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q538",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "지난 주말 부모님 댁 내려갔을 때 뭐 했었지?",
+  "now": 49,
+  "gold": [
+   "e160"
+  ],
+  "labels": {
+   "series": "home_visit",
+   "window": [
+    41,
+    42
+   ],
+   "expr": "지난 주말"
+  }
+ },
+ {
+  "id": "q539",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난주 주간 회의 안건이 뭐였더라?",
+  "now": 76,
+  "gold": [
+   "e256"
+  ],
+  "labels": {
+   "series": "weekly",
+   "window": [
+    64,
+    70
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q540",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "물 주기적으로 오는 날 지금 언제로 돼 있지?",
+  "now": 98,
+  "gold": [
+   "e390"
+  ],
+  "labels": {
+   "version": "water_delivery"
+  }
+ },
+ {
+  "id": "q541",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "남동생 연락처 현재 거 뭐였지?",
+  "now": 62,
+  "gold": [
+   "e184"
+  ],
+  "labels": {
+   "version": "sibling_phone"
+  }
+ },
+ {
+  "id": "q542",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난달 엄마랑 전화했을 때 무슨 얘기 하셨지?",
+  "now": 101,
+  "gold": [
+   "e350"
+  ],
+  "labels": {
+   "series": "mom_call",
+   "window": [
+    61,
+    91
+   ],
+   "expr": "지난달"
+  }
+ },
+ {
+  "id": "q543",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "차 세워 두는 내 칸이 지금 어디더라?",
+  "now": 113,
+  "gold": [
+   "e413"
+  ],
+  "labels": {
+   "version": "parking_spot"
+  }
+ },
+ {
+  "id": "q544",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "조카 유치원 소풍 어디로 간대?",
+  "now": 39,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q545",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "사무실 문 비밀번호 최근 거?",
+  "now": 118,
+  "gold": [
+   "e429"
+  ],
+  "labels": {
+   "version": "door"
+  }
+ },
+ {
+  "id": "q546",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "그저께 야근하면서 무슨 일 있었더라?",
+  "now": 95,
+  "gold": [
+   "e361"
+  ],
+  "labels": {
+   "series": "overtime",
+   "window": [
+    93,
+    93
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q547",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "5일 전 운동 코칭 받을 때 뭘 했더라?",
+  "now": 17,
+  "gold": [
+   "e051"
+  ],
+  "labels": {
+   "series": "pt",
+   "window": [
+    12,
+    12
+   ],
+   "expr": "5일 전"
+  }
+ },
+ {
+  "id": "q548",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "음악 스트리밍 요금 얼마로 바뀌었지?",
+  "now": 100,
+  "gold": [
+   "e314"
+  ],
+  "labels": {
+   "version": "music_fee"
+  }
+ },
+ {
+  "id": "q549",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "윗집 이웃들이 개업한 곳 어디라고 했지?",
+  "now": 115,
+  "gold": [
+   "e457"
+  ],
+  "labels": {
+   "bridge": "e431",
+   "query_entity": "윗집",
+   "link_entity": "수의사 부부"
+  }
+ },
+ {
+  "id": "q550",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "엄마 친구분 꽃집 전화번호 뭐였지?",
+  "now": 74,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q551",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "우리 팀 회의실 지금 어디야?",
+  "now": 86,
+  "gold": [
+   "e330"
+  ],
+  "labels": {
+   "version": "team_room"
+  }
+ },
+ {
+  "id": "q552",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난 주말 조카랑 뭐 하고 놀았더라?",
+  "now": 56,
+  "gold": [
+   "e182"
+  ],
+  "labels": {
+   "series": "nephew",
+   "window": [
+    48,
+    49
+   ],
+   "expr": "지난 주말"
+  }
+ },
+ {
+  "id": "q553",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "동생 휴대폰 번호 최신 거 알려줘",
+  "now": 87,
+  "gold": [
+   "e184"
+  ],
+  "labels": {
+   "version": "sibling_phone"
+  }
+ },
+ {
+  "id": "q554",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "민지 남동생 결혼 날짜 언제라고 했지?",
+  "now": 67,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ },
+ {
+  "id": "q555",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "엄마 성당 신부님 어디 가신대?",
+  "now": 91,
+  "gold": [
+   "e223"
+  ],
+  "labels": {
+   "bridge": "e150",
+   "query_entity": "성당 신부님",
+   "link_entity": "안드레아"
+  }
+ },
+ {
+  "id": "q556",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "조카 학원 셔틀 시간 바뀐 거 몇 시였지?",
+  "now": 96,
+  "gold": [
+   "e242"
+  ],
+  "labels": {
+   "version": "shuttle"
+  }
+ },
+ {
+  "id": "q557",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "이번 주 본가 내려갔을 때 뭐 했더라?",
+  "now": 84,
+  "gold": [
+   "e326"
+  ],
+  "labels": {
+   "series": "home_visit",
+   "window": [
+    78,
+    83
+   ],
+   "expr": "이번 주"
+  }
+ },
+ {
+  "id": "q558",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지난 주말 길드 레이드 몇 시에 시작했지?",
+  "now": 53,
+  "gold": [],
+  "labels": {
+   "series": "raid",
+   "window": [
+    48,
+    49
+   ],
+   "expr": "지난 주말",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q559",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "지난주 아침 수영 몇 바퀴 돌았지?",
+  "now": 39,
+  "gold": [],
+  "labels": {
+   "series": "swim",
+   "window": [
+    29,
+    35
+   ],
+   "expr": "지난주",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q560",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "옆집 할아버지 강아지 요즘 어떻게 지내?",
+  "now": 114,
+  "gold": [
+   "e417"
+  ],
+  "labels": {
+   "bridge": "e139",
+   "query_entity": "옆집 할아버지",
+   "link_entity": "백구"
+  }
+ },
+ {
+  "id": "q561",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "팀장님 자동차에 무슨 사고 났었지?",
+  "now": 114,
+  "gold": [
+   "e181"
+  ],
+  "labels": {
+   "bridge": "e370",
+   "query_entity": "팀장님",
+   "link_entity": "그랜저"
+  }
+ },
+ {
+  "id": "q562",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "동아리 후배가 뛴 대회 결과 어땠지?",
+  "now": 96,
+  "gold": [
+   "e328"
+  ],
+  "labels": {
+   "bridge": "e174",
+   "query_entity": "동아리 후배",
+   "link_entity": "가람"
+  }
+ },
+ {
+  "id": "q563",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "인터넷 공유기 암호 현재 뭐로 돼 있지?",
+  "now": 115,
+  "gold": [
+   "e280"
+  ],
+  "labels": {
+   "version": "wifi"
+  }
+ },
+ {
+  "id": "q564",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "4월에 수아 만났을 때 무슨 일 있었지?",
+  "now": 88,
+  "gold": [
+   "e146"
+  ],
+  "labels": {
+   "series": "brunch",
+   "window": [
+    31,
+    60
+   ],
+   "expr": "4월에"
+  }
+ },
+ {
+  "id": "q565",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "앞집 이웃이 뭐 해냈다고 했지?",
+  "now": 111,
+  "gold": [
+   "e385"
+  ],
+  "labels": {
+   "bridge": "e420",
+   "query_entity": "앞집 이웃",
+   "link_entity": "재경"
+  }
+ },
+ {
+  "id": "q566",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "이모네 밥집 텔레비전에 나왔다던데?",
+  "now": 118,
+  "gold": [
+   "e201"
+  ],
+  "labels": {
+   "bridge": "e449",
+   "query_entity": "이모",
+   "link_entity": "두레"
+  }
+ },
+ {
+  "id": "q567",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "출근 시간 바뀐 거 몇 시였지?",
+  "now": 95,
+  "gold": [
+   "e244"
+  ],
+  "labels": {
+   "version": "work_start"
+  }
+ },
+ {
+  "id": "q568",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "사무실 출입문 비밀번호 몇 번이야?",
+  "now": 120,
+  "gold": [
+   "e429"
+  ],
+  "labels": {
+   "version": "door"
+  }
+ },
+ {
+  "id": "q569",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "랩톱 전지가 부풀어서 누구한테 맡겼지?",
+  "now": 99,
+  "gold": [
+   "e102"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q570",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "어제 수아랑 브런치 어디서 먹었지?",
+  "now": 76,
+  "gold": [],
+  "labels": {
+   "series": "brunch",
+   "window": [
+    75,
+    75
+   ],
+   "expr": "어제",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q571",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "음악 스트리밍 요금 지금 얼마야?",
+  "now": 96,
+  "gold": [
+   "e314"
+  ],
+  "labels": {
+   "version": "music_fee"
+  }
+ },
+ {
+  "id": "q572",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "민지 남동생 직장이 어디야?",
+  "now": 84,
+  "gold": [
+   "e288"
+  ],
+  "labels": {
+   "bridge": "e251",
+   "query_entity": "민지",
+   "link_entity": "준호"
+  }
+ },
+ {
+  "id": "q573",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "이번 주 주간 회의에서 결정된 게 뭐였지?",
+  "now": 52,
+  "gold": [],
+  "labels": {
+   "series": "weekly",
+   "window": [
+    50,
+    51
+   ],
+   "expr": "이번 주",
+   "reason": "empty window"
+  }
+ },
+ {
+  "id": "q574",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "이번 주 세차하러 갔을 때 어땠더라?",
+  "now": 95,
+  "gold": [
+   "e363"
+  ],
+  "labels": {
+   "series": "carwash",
+   "window": [
+    92,
+    94
+   ],
+   "expr": "이번 주"
+  }
+ },
+ {
+  "id": "q575",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "동생 바뀐 휴대폰 번호 뭐였지?",
+  "now": 95,
+  "gold": [
+   "e184"
+  ],
+  "labels": {
+   "version": "sibling_phone"
+  }
+ },
+ {
+  "id": "q576",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "요즘 팀 회의실 몇 층이야?",
+  "now": 116,
+  "gold": [
+   "e330"
+  ],
+  "labels": {
+   "version": "team_room"
+  }
+ },
+ {
+  "id": "q577",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "프랑스 디저트 처음 구웠을 때 껍데기가 어떻게 됐지?",
+  "now": 115,
+  "gold": [
+   "e236"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q578",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "피아노 원장님 연주회 언제 한다고 했지?",
+  "now": 115,
+  "gold": [
+   "e373"
+  ],
+  "labels": {
+   "bridge": "e463",
+   "query_entity": "피아노 학원 원장님",
+   "link_entity": "윤슬기"
+  }
+ },
+ {
+  "id": "q579",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "동생 휴대폰 번호 지금 뭐야?",
+  "now": 103,
+  "gold": [
+   "e395"
+  ],
+  "labels": {
+   "version": "sibling_phone"
+  }
+ },
+ {
+  "id": "q580",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "우리 부서 미팅 장소 현재 어디로 돼 있지?",
+  "now": 118,
+  "gold": [
+   "e330"
+  ],
+  "labels": {
+   "version": "team_room"
+  }
+ },
+ {
+  "id": "q581",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "현재 음악 스트리밍 월 요금?",
+  "now": 103,
+  "gold": [
+   "e314"
+  ],
+  "labels": {
+   "version": "music_fee"
+  }
+ },
+ {
+  "id": "q582",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "현재 배정된 주차 자리 어디지?",
+  "now": 65,
+  "gold": [
+   "e163"
+  ],
+  "labels": {
+   "version": "parking_spot"
+  }
+ },
+ {
+  "id": "q583",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "누나 아이 학원 차 도착하는 때가 현재 언제지?",
+  "now": 66,
+  "gold": [
+   "e242"
+  ],
+  "labels": {
+   "version": "shuttle"
+  }
+ },
+ {
+  "id": "q584",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "야영하다가 텐트 막대 하나 없어진 날 기억나?",
+  "now": 112,
+  "gold": [
+   "e430"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q585",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "등산 모임 월 회원비 현재 얼마지?",
+  "now": 66,
+  "gold": [
+   "e249"
+  ],
+  "labels": {
+   "version": "club_fee"
+  }
+ },
+ {
+  "id": "q586",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "지난주 수아랑 브런치 먹을 때 어땠지?",
+  "now": 73,
+  "gold": [
+   "e250"
+  ],
+  "labels": {
+   "series": "brunch",
+   "window": [
+    64,
+    70
+   ],
+   "expr": "지난주"
+  }
+ },
+ {
+  "id": "q587",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "그저께 팀 정례 미팅 때 다룬 주제가 뭐였지?",
+  "now": 34,
+  "gold": [
+   "e134"
+  ],
+  "labels": {
+   "series": "weekly",
+   "window": [
+    32,
+    32
+   ],
+   "expr": "그저께"
+  }
+ },
+ {
+  "id": "q588",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "동생네 냥이 아팠다던데 무슨 일이야?",
+  "now": 119,
+  "gold": [
+   "e407"
+  ],
+  "labels": {
+   "bridge": "e317",
+   "query_entity": "동생",
+   "link_entity": "호두"
+  }
+ },
+ {
+  "id": "q589",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "위층 발소리 때문에 어디에 항의했지?",
+  "now": 20,
+  "gold": [
+   "e058"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q590",
+  "tier": "T3",
+  "split": "test",
+  "kind": "multihop",
+  "kinds": [
+   "multihop"
+  ],
+  "text": "단골 커피집 주인 요즘 좋은 일 있었어?",
+  "now": 101,
+  "gold": [
+   "e409"
+  ],
+  "labels": {
+   "bridge": "e381",
+   "query_entity": "단골",
+   "link_entity": "도윤"
+  }
+ },
+ {
+  "id": "q591",
+  "tier": "T3",
+  "split": "test",
+  "kind": "temporal",
+  "kinds": [
+   "temporal"
+  ],
+  "text": "5일 전 내과 진료 때 무슨 말 들었지?",
+  "now": 120,
+  "gold": [
+   "e475"
+  ],
+  "labels": {
+   "series": "clinic",
+   "window": [
+    115,
+    115
+   ],
+   "expr": "5일 전"
+  }
+ },
+ {
+  "id": "q592",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "얼굴 자국 없애는 시술 몇 회 해야 한대?",
+  "now": 55,
+  "gold": [
+   "e113"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q593",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "아버지 예순 생신 잔치용 한식당 잡아 둔 거?",
+  "now": 110,
+  "gold": [
+   "e289"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q594",
+  "tier": "T3",
+  "split": "test",
+  "kind": "update",
+  "kinds": [
+   "update"
+  ],
+  "text": "거래처 담당자 지금 누구야?",
+  "now": 88,
+  "gold": [
+   "e325"
+  ],
+  "labels": {
+   "version": "client_contact"
+  }
+ },
+ {
+  "id": "q595",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "update",
+   "paraphrase"
+  ],
+  "text": "협력 업체 쪽 창구 맡은 사람 누구지?",
+  "now": 48,
+  "gold": [
+   "e127"
+  ],
+  "labels": {
+   "version": "client_contact"
+  }
+ },
+ {
+  "id": "q596",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "협력사가 공급 가격 얼마나 낮춰 달라 했지?",
+  "now": 108,
+  "gold": [
+   "e341"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q597",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "임대인이 보증금 인상 요구한 거 기억나?",
+  "now": 114,
+  "gold": [
+   "e178"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q598",
+  "tier": "T3",
+  "split": "test",
+  "kind": "paraphrase",
+  "kinds": [
+   "paraphrase"
+  ],
+  "text": "이북식 찬 면 첫 시식 때 맛 어땠지?",
+  "now": 48,
+  "gold": [
+   "e117"
+  ],
+  "labels": {}
+ },
+ {
+  "id": "q599",
+  "tier": "T3",
+  "split": "test",
+  "kind": "combined",
+  "kinds": [
+   "combined",
+   "temporal",
+   "paraphrase"
+  ],
+  "text": "6일 전 늦게까지 회사에 남았을 때 뭐 했었지?",
+  "now": 94,
+  "gold": [
+   "e347"
+  ],
+  "labels": {
+   "series": "overtime",
+   "window": [
+    88,
+    88
+   ],
+   "expr": "6일 전"
+  }
+ },
+ {
+  "id": "q600",
+  "tier": "T3",
+  "split": "test",
+  "kind": "noanswer",
+  "kinds": [
+   "noanswer"
+  ],
+  "text": "단골 미용실 디자이너 휴무일 언제지?",
+  "now": 78,
+  "gold": [],
+  "labels": {
+   "reason": "topic absent"
+  }
+ }
+]

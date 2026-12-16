@@ -1,0 +1,73 @@
+{
+ "seed": 20261216,
+ "generator": "bench/data/combo2/gen.py",
+ "n_runs": 120,
+ "calendar": "run 1 = Monday 2026-03-02; run r = 2026-03-02 + (r - 1) days; run 120 = 2026-06-29",
+ "n_episodes": 480,
+ "n_queries": 600,
+ "counts": {
+  "T1/dev/exact": 85,
+  "T1/dev/noanswer": 15,
+  "T1/test/exact": 85,
+  "T1/test/noanswer": 15,
+  "T2/dev/distractor": 21,
+  "T2/dev/duplicate": 21,
+  "T2/dev/morph": 22,
+  "T2/dev/noanswer": 15,
+  "T2/dev/recent": 21,
+  "T2/test/distractor": 21,
+  "T2/test/duplicate": 21,
+  "T2/test/morph": 22,
+  "T2/test/noanswer": 15,
+  "T2/test/recent": 21,
+  "T3/dev/combined": 17,
+  "T3/dev/multihop": 17,
+  "T3/dev/noanswer": 15,
+  "T3/dev/paraphrase": 17,
+  "T3/dev/temporal": 17,
+  "T3/dev/update": 17,
+  "T3/test/combined": 17,
+  "T3/test/multihop": 17,
+  "T3/test/noanswer": 15,
+  "T3/test/paraphrase": 17,
+  "T3/test/temporal": 17,
+  "T3/test/update": 17
+ },
+ "episode_fields": {
+  "id": "episode id",
+  "run": "day number (see calendar)",
+  "text": "Korean memory text",
+  "important": "bool; true for topics 건강, 돈, 업무, 계정",
+  "labels": "HIDDEN, gold construction only: topic, entities, series (recurring situation), version and version_index (fact changed over time), dup (duplicate group), cluster (distractor cluster), key (generator key)"
+ },
+ "query_fields": {
+  "id": "query id",
+  "tier": "T1 easy / T2 general / T3 complex",
+  "split": "dev or test",
+  "kind": "primary kind (exact; morph, distractor, duplicate, recent; multihop, temporal, update, paraphrase, combined; noanswer)",
+  "kinds": "all kinds of the query; combined = ['combined', <two of temporal/update/paraphrase>]",
+  "text": "Korean question",
+  "now": "current run when asked",
+  "gold": "episode ids that answer it (any member counts); empty = no answer",
+  "labels": "HIDDEN: series, version, dup, cluster, bridge (multihop bridge episode id), query_entity, link_entity, window [lo, hi] (inclusive runs), expr, reason"
+ },
+ "time_expressions": {
+  "어제": "now-1",
+  "그저께": "now-2",
+  "N일 전": "now-N",
+  "지난주": "Monday..Sunday of the calendar week before now's week",
+  "지난 주말": "Saturday..Sunday of the week before now's week",
+  "이번 주": "Monday of now's week .. now-1",
+  "지난달": "the calendar month before now's month",
+  "N월에": "calendar month N of 2026, up to now-1"
+ },
+ "rules": {
+  "recent": "gold = latest occurrence of the series with run < now; >= 3 occurrences before now",
+  "temporal": "the window holds exactly one occurrence of the series (the gold); >= 3 occurrences before now; the window ends before now; except for 어제, 그저께 and 이번 주 the gold is not the latest occurrence before now",
+  "update": "gold = latest version with run < now; an older version exists before now; later versions may exist after now",
+  "duplicate": "gold = every member of the duplicate group",
+  "multihop": "gold shares no content word with the query; labels.bridge shares query_entity with the query and link_entity with the gold",
+  "noanswer": "topic absent from the store, or (T3, labels.reason = 'empty window') a series window that holds no occurrence",
+  "now": "every gold run is < now; no series or version episode has run == now of its queries"
+ }
+}

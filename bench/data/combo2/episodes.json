@@ -1,0 +1,7959 @@
+[
+ {
+  "id": "e001",
+  "run": 1,
+  "text": "카페 알바 시급이 만 원으로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "wage",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "wage1"
+  }
+ },
+ {
+  "id": "e002",
+  "run": 1,
+  "text": "퇴근 후 친구랑 한강에서 치맥을 했다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d24",
+   "cluster": null,
+   "key": "d24a"
+  }
+ },
+ {
+  "id": "e003",
+  "run": 1,
+  "text": "프로젝트 킥오프 회의에서 내가 일정 관리를 맡게 됐다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s100"
+  }
+ },
+ {
+  "id": "e004",
+  "run": 1,
+  "text": "청약 통장에 이번 달 납입을 깜빡했다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s129"
+  }
+ },
+ {
+  "id": "e005",
+  "run": 1,
+  "text": "집 프린터 드라이버를 다시 깔았더니 겨우 인쇄됐다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c10",
+   "key": "c10_3"
+  }
+ },
+ {
+  "id": "e006",
+  "run": 2,
+  "text": "도자기 공방에서 머그컵을 빚었다. 굽는 데 2주 걸린다고 한다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s120"
+  }
+ },
+ {
+  "id": "e007",
+  "run": 2,
+  "text": "회사 엘리베이터에 갇혀서 십오 분 동안 구조를 기다렸다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d2",
+   "cluster": null,
+   "key": "d2a"
+  }
+ },
+ {
+  "id": "e008",
+  "run": 2,
+  "text": "회사 동료 서연 씨가 다니는 요가원 이름은 '온새'라고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "서연",
+    "온새"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb2"
+  }
+ },
+ {
+  "id": "e009",
+  "run": 3,
+  "text": "헌혈의 집에서 전혈 헌혈을 했다. 열 번째라 기념품을 받았다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s82"
+  }
+ },
+ {
+  "id": "e010",
+  "run": 3,
+  "text": "엘리베이터 갇힘 사고. 회사 건물에서 15분 동안 구조 기다림.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d2",
+   "cluster": null,
+   "key": "d2b"
+  }
+ },
+ {
+  "id": "e011",
+  "run": 3,
+  "text": "헬스장에서 PT를 받았다. 오늘은 스쿼트 위주로 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "pt",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "pt1"
+  }
+ },
+ {
+  "id": "e012",
+  "run": 3,
+  "text": "한강 치맥 (친구랑, 퇴근 후).",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d24",
+   "cluster": null,
+   "key": "d24b"
+  }
+ },
+ {
+  "id": "e013",
+  "run": 4,
+  "text": "한국사 능력검정 시험에서 1급을 받았다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s148"
+  }
+ },
+ {
+  "id": "e014",
+  "run": 4,
+  "text": "아침 수영을 갔는데 레인이 너무 붐볐다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "swim",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "swim1"
+  }
+ },
+ {
+  "id": "e015",
+  "run": 4,
+  "text": "온새 요가원이 다음 달부터 문을 닫는대서 놀랐다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "온새"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg2"
+  }
+ },
+ {
+  "id": "e016",
+  "run": 4,
+  "text": "김덕배 님이 화단에 해바라기를 잔뜩 심으셨다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "김덕배"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg17"
+  }
+ },
+ {
+  "id": "e017",
+  "run": 5,
+  "text": "아빠가 추석에 다 같이 제주도 가자고 가족 단톡방에 올리셨다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "제주도"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s30"
+  }
+ },
+ {
+  "id": "e018",
+  "run": 5,
+  "text": "생수 정기 배송 요일을 화요일로 정했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": "water_delivery",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "water_delivery1"
+  }
+ },
+ {
+  "id": "e019",
+  "run": 5,
+  "text": "생일 축하 메시지가 단톡방에 백 개 넘게 왔다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c11",
+   "key": "c11_3"
+  }
+ },
+ {
+  "id": "e020",
+  "run": 5,
+  "text": "단골 미용실 디자이너는 루나 쌤이다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [
+    "단골 미용실 디자이너",
+    "루나"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb25"
+  }
+ },
+ {
+  "id": "e021",
+  "run": 5,
+  "text": "출퇴근 시간 기록하는 앱 아이디어 메모.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d10",
+   "cluster": null,
+   "key": "d10b"
+  }
+ },
+ {
+  "id": "e022",
+  "run": 5,
+  "text": "노트에 적어 둔 아이디어: 출퇴근 시간 기록 앱.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d10",
+   "cluster": null,
+   "key": "d10a"
+  }
+ },
+ {
+  "id": "e023",
+  "run": 5,
+  "text": "회사 냉장고에 넣어 둔 요거트를 누가 먹었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d15",
+   "cluster": null,
+   "key": "d15a"
+  }
+ },
+ {
+  "id": "e024",
+  "run": 6,
+  "text": "엄마랑 전화했다. 김장 날짜를 정하자고 하셨다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "mom_call",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mom_call1"
+  }
+ },
+ {
+  "id": "e025",
+  "run": 6,
+  "text": "에어컨 필터 청소를 했는데 먼지가 엄청 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s69"
+  }
+ },
+ {
+  "id": "e026",
+  "run": 6,
+  "text": "냉장고 정리를 하다가 유통기한 지난 소스를 한 봉지 버렸다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s68"
+  }
+ },
+ {
+  "id": "e027",
+  "run": 6,
+  "text": "노트북에 커피를 쏟아서 키보드가 끈적해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d32",
+   "cluster": null,
+   "key": "d32a"
+  }
+ },
+ {
+  "id": "e028",
+  "run": 6,
+  "text": "치킨 시켜 놓고 축구 경기를 봤는데 연장전까지 갔다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c12",
+   "key": "c12_2"
+  }
+ },
+ {
+  "id": "e029",
+  "run": 7,
+  "text": "파이썬 강의에서 리스트 컴프리헨션을 배웠다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s71"
+  }
+ },
+ {
+  "id": "e030",
+  "run": 7,
+  "text": "극장에서 공포 영화를 봤는데 옆 사람이 계속 비명을 질렀다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c7",
+   "key": "c7_1"
+  }
+ },
+ {
+  "id": "e031",
+  "run": 7,
+  "text": "카드 명세서를 보니 구독 서비스가 다섯 개나 결제되고 있었다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s54"
+  }
+ },
+ {
+  "id": "e032",
+  "run": 7,
+  "text": "회사 냉장고 내 요거트 누가 먹음.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d15",
+   "cluster": null,
+   "key": "d15b"
+  }
+ },
+ {
+  "id": "e033",
+  "run": 7,
+  "text": "사내 해커톤에 나가서 회의록 요약 봇을 만들었다. 3등 상을 받았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s20"
+  }
+ },
+ {
+  "id": "e034",
+  "run": 8,
+  "text": "동네 빵집 소금빵이 오후 두 시면 다 팔린다는 걸 알았다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s16"
+  }
+ },
+ {
+  "id": "e035",
+  "run": 8,
+  "text": "노트북 키보드에 커피 쏟음, 끈적.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d32",
+   "cluster": null,
+   "key": "d32b"
+  }
+ },
+ {
+  "id": "e036",
+  "run": 9,
+  "text": "채원이가 승무원 면접에 최종 합격했다고 한다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "채원"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg15"
+  }
+ },
+ {
+  "id": "e037",
+  "run": 9,
+  "text": "플라워 클래스에서 장미 꽃다발을 만들었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "flower",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "flower1"
+  }
+ },
+ {
+  "id": "e038",
+  "run": 9,
+  "text": "디자인팀과 로고 시안 리뷰를 했다. 세 번째 시안으로 결정됐다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s101"
+  }
+ },
+ {
+  "id": "e039",
+  "run": 9,
+  "text": "집 와이파이 비밀번호를 sky1234로 정했다.",
+  "important": true,
+  "labels": {
+   "topic": "계정",
+   "entities": [],
+   "series": null,
+   "version": "wifi",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "wifi1"
+  }
+ },
+ {
+  "id": "e040",
+  "run": 9,
+  "text": "여수 밤바다를 보면서 낭만포차에서 해물을 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "여수"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s137"
+  }
+ },
+ {
+  "id": "e041",
+  "run": 9,
+  "text": "배드민턴 동호회에 나가서 복식 경기를 다섯 판 했다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "badminton",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "badminton1"
+  }
+ },
+ {
+  "id": "e042",
+  "run": 9,
+  "text": "시우가 이번에 로스쿨에 합격했다는 소문이 돌았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "시우"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg14"
+  }
+ },
+ {
+  "id": "e043",
+  "run": 10,
+  "text": "코스트코에서 냉동 만두랑 휴지를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [
+    "코스트코"
+   ],
+   "series": "costco",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "costco1"
+  }
+ },
+ {
+  "id": "e044",
+  "run": 10,
+  "text": "지하철역 에스컬레이터가 고장 나서 계단으로 올라갔다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s168"
+  }
+ },
+ {
+  "id": "e045",
+  "run": 10,
+  "text": "수아랑 브런치 카페에서 에그 베네딕트를 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "수아"
+   ],
+   "series": "brunch",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "brunch1"
+  }
+ },
+ {
+  "id": "e046",
+  "run": 10,
+  "text": "치과에서 사랑니를 뽑았다. 마취가 풀리니까 꽤 아팠다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s1"
+  }
+ },
+ {
+  "id": "e047",
+  "run": 10,
+  "text": "언니랑 전화로 엄마 칠순 선물 얘기를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d13",
+   "cluster": null,
+   "key": "d13a"
+  }
+ },
+ {
+  "id": "e048",
+  "run": 11,
+  "text": "산악회 회비가 한 달 이만 원으로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "club_fee",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "club_fee1"
+  }
+ },
+ {
+  "id": "e049",
+  "run": 12,
+  "text": "음악 스트리밍 요금이 월 칠천구백 원이었다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "music_fee",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "music_fee1"
+  }
+ },
+ {
+  "id": "e050",
+  "run": 12,
+  "text": "주간 회의에서 신규 앱 출시 일정을 공유했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "weekly",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "weekly1"
+  }
+ },
+ {
+  "id": "e051",
+  "run": 12,
+  "text": "헬스장 PT 시간에 데드리프트 자세를 교정받았다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "pt",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "pt2"
+  }
+ },
+ {
+  "id": "e052",
+  "run": 12,
+  "text": "우체국에서 해외로 소포를 보냈다. 배송비가 삼만 원 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s166"
+  }
+ },
+ {
+  "id": "e053",
+  "run": 12,
+  "text": "엄마 칠순 선물 상의 (언니랑 통화).",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d13",
+   "cluster": null,
+   "key": "d13b"
+  }
+ },
+ {
+  "id": "e054",
+  "run": 12,
+  "text": "내과에 정기 진료를 받으러 갔다. 혈당이 조금 높았다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "clinic",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "clinic1"
+  }
+ },
+ {
+  "id": "e055",
+  "run": 13,
+  "text": "카페 알바 시급이 만 천 원으로 올랐다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "wage",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "wage2"
+  }
+ },
+ {
+  "id": "e056",
+  "run": 14,
+  "text": "주식 앱에서 반도체 ETF를 처음 샀다. 사자마자 떨어졌다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s56"
+  }
+ },
+ {
+  "id": "e057",
+  "run": 14,
+  "text": "셀프 세차장에서 폼건으로 세차를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": "carwash",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "carwash1"
+  }
+ },
+ {
+  "id": "e058",
+  "run": 14,
+  "text": "윗집 층간소음 때문에 관리사무소에 민원을 넣었다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s65"
+  }
+ },
+ {
+  "id": "e059",
+  "run": 15,
+  "text": "무선 이어폰 한쪽을 잃어버려서 한쪽만 따로 주문했다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s124"
+  }
+ },
+ {
+  "id": "e060",
+  "run": 15,
+  "text": "과속 단속 카메라에 찍혀서 과태료 고지서가 날아왔다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s153"
+  }
+ },
+ {
+  "id": "e061",
+  "run": 15,
+  "text": "연말정산 자료에 의료비 영수증을 빠뜨린 걸 발견했다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s55"
+  }
+ },
+ {
+  "id": "e062",
+  "run": 15,
+  "text": "회사 근처 헌책방이 문을 닫는다는 안내문을 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d38",
+   "cluster": null,
+   "key": "d38a"
+  }
+ },
+ {
+  "id": "e063",
+  "run": 15,
+  "text": "중고차 매장에서 아반떼를 보고 왔는데 주행거리가 너무 길었다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c6",
+   "key": "c6_1"
+  }
+ },
+ {
+  "id": "e064",
+  "run": 15,
+  "text": "두 번째로 본 집은 역에서 가까운데 곰팡이 냄새가 났다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c9",
+   "key": "c9_2"
+  }
+ },
+ {
+  "id": "e065",
+  "run": 16,
+  "text": "헬스장에서 PT 받는데 트레이너가 벤치프레스 무게를 올렸다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "pt",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "pt3"
+  }
+ },
+ {
+  "id": "e066",
+  "run": 16,
+  "text": "팀 점심으로 돈가스를 먹었는데 소스가 특이했다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d21",
+   "cluster": null,
+   "key": "d21a"
+  }
+ },
+ {
+  "id": "e067",
+  "run": 16,
+  "text": "고속도로 휴게소에서 호두과자를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s152"
+  }
+ },
+ {
+  "id": "e068",
+  "run": 16,
+  "text": "회사 근처 헌책방 폐점 안내문.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d38",
+   "cluster": null,
+   "key": "d38b"
+  }
+ },
+ {
+  "id": "e069",
+  "run": 16,
+  "text": "도서관 열람실 자리를 예약하려고 아침 일찍 줄을 섰다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s147"
+  }
+ },
+ {
+  "id": "e070",
+  "run": 17,
+  "text": "대학 선배 우현이 형은 성수동에서 가죽 공방을 한다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "성수동 가죽 공방",
+    "우현"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb5"
+  }
+ },
+ {
+  "id": "e071",
+  "run": 17,
+  "text": "필름 카메라로 찍은 사진을 현상했는데 절반이 빛이 들어가 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s41"
+  }
+ },
+ {
+  "id": "e072",
+  "run": 18,
+  "text": "현관 도어락 배터리가 다 돼서 새로 갈았다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s139"
+  }
+ },
+ {
+  "id": "e073",
+  "run": 18,
+  "text": "타이어 공기압 경고등이 떠서 정비소에 들렀다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s80"
+  }
+ },
+ {
+  "id": "e074",
+  "run": 18,
+  "text": "지호가 군대에 간다며 마지막 근무라고 인사했다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "지호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg29"
+  }
+ },
+ {
+  "id": "e075",
+  "run": 18,
+  "text": "회사 사장님 아들 이름이 시우다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "사장님",
+    "시우"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb14"
+  }
+ },
+ {
+  "id": "e076",
+  "run": 18,
+  "text": "조카 학원 셔틀이 네 시 십 분에 온다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": "shuttle",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "shuttle1"
+  }
+ },
+ {
+  "id": "e077",
+  "run": 18,
+  "text": "팀 점심 돈가스, 소스 특이함.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d21",
+   "cluster": null,
+   "key": "d21b"
+  }
+ },
+ {
+  "id": "e078",
+  "run": 18,
+  "text": "미용실에서 펌을 했는데 생각보다 너무 뽀글뽀글하다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s160"
+  }
+ },
+ {
+  "id": "e079",
+  "run": 18,
+  "text": "기타 학원에서 F 코드를 처음으로 깨끗하게 잡았다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s37"
+  }
+ },
+ {
+  "id": "e080",
+  "run": 19,
+  "text": "뜨개질로 목도리를 완성했다. 코를 몇 번 빠뜨렸지만 티가 안 난다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s42"
+  }
+ },
+ {
+  "id": "e081",
+  "run": 19,
+  "text": "동생이 휴대폰 번호를 010-2231-5567로 바꿨다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": "sibling_phone",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "sibling_phone1"
+  }
+ },
+ {
+  "id": "e082",
+  "run": 19,
+  "text": "통영에서 올라온 굴 한 상자를 사무실에서 나눠 먹었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "통영"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg6"
+  }
+ },
+ {
+  "id": "e083",
+  "run": 19,
+  "text": "야근하면서 견적서 수정을 끝냈다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "overtime",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "overtime1"
+  }
+ },
+ {
+  "id": "e084",
+  "run": 19,
+  "text": "동생 졸업식에 꽃다발을 들고 갔다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s110"
+  }
+ },
+ {
+  "id": "e085",
+  "run": 19,
+  "text": "남자친구 대학 룸메이트는 이름이 강태오다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "강태오",
+    "남자친구 룸메이트"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb31"
+  }
+ },
+ {
+  "id": "e086",
+  "run": 20,
+  "text": "새벽에 화재경보기가 오작동해서 온 아파트 사람들이 밖으로 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s85"
+  }
+ },
+ {
+  "id": "e087",
+  "run": 20,
+  "text": "거래처 담당자가 박 과장님으로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "client_contact",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "client_contact1"
+  }
+ },
+ {
+  "id": "e088",
+  "run": 20,
+  "text": "길드 레이드에서 첫 보스를 잡았다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "raid",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "raid1"
+  }
+ },
+ {
+  "id": "e089",
+  "run": 20,
+  "text": "셀프 세차장에서 실내 매트까지 빨았다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": "carwash",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "carwash2"
+  }
+ },
+ {
+  "id": "e090",
+  "run": 21,
+  "text": "고객 클레임 전화를 한 시간 넘게 받았다. 환불을 원했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s103"
+  }
+ },
+ {
+  "id": "e091",
+  "run": 21,
+  "text": "투표소에 갔더니 줄이 길어서 사십 분을 기다렸다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s84"
+  }
+ },
+ {
+  "id": "e092",
+  "run": 21,
+  "text": "점심에 동료들이랑 마라탕을 먹었는데 너무 매워서 땀을 뻘뻘 흘렸다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s13"
+  }
+ },
+ {
+  "id": "e093",
+  "run": 21,
+  "text": "엄마랑 전화했는데 할머니 병원 얘기를 하셨다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "mom_call",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mom_call2"
+  }
+ },
+ {
+  "id": "e094",
+  "run": 22,
+  "text": "회사 출근 시간이 아홉 시로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "work_start",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "work_start1"
+  }
+ },
+ {
+  "id": "e095",
+  "run": 22,
+  "text": "고양이 나비가 예방접종을 맞고 하루 종일 잠만 잤다.",
+  "important": false,
+  "labels": {
+   "topic": "반려동물",
+   "entities": [
+    "나비"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s75"
+  }
+ },
+ {
+  "id": "e096",
+  "run": 22,
+  "text": "이도현 씨가 다음 주 토요일에 상견례를 하자고 연락해 왔다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "이도현"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg24"
+  }
+ },
+ {
+  "id": "e097",
+  "run": 23,
+  "text": "넷플릭스로 다큐 영화를 봤는데 중간에 잠들었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c7",
+   "key": "c7_2"
+  }
+ },
+ {
+  "id": "e098",
+  "run": 23,
+  "text": "마트 포인트 적립 깜빡함.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d28",
+   "cluster": null,
+   "key": "d28b"
+  }
+ },
+ {
+  "id": "e099",
+  "run": 23,
+  "text": "해외 직구로 산 캠핑 의자가 관세 때문에 더 비싸졌다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s128"
+  }
+ },
+ {
+  "id": "e100",
+  "run": 23,
+  "text": "편두통이 심해서 신경과에서 MRI를 찍었다. 별 이상은 없었다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s88"
+  }
+ },
+ {
+  "id": "e101",
+  "run": 23,
+  "text": "마트에서 계산할 때 포인트 적립을 깜빡했다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d28",
+   "cluster": null,
+   "key": "d28a"
+  }
+ },
+ {
+  "id": "e102",
+  "run": 24,
+  "text": "노트북 배터리가 부풀어서 IT 지원팀에 교체를 요청했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s105"
+  }
+ },
+ {
+  "id": "e103",
+  "run": 24,
+  "text": "옆자리 동료가 제주도 출장 다녀오면서 감귤 초콜릿을 줬다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "제주도"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d40",
+   "cluster": null,
+   "key": "d40a"
+  }
+ },
+ {
+  "id": "e104",
+  "run": 24,
+  "text": "동료 제주도 출장 기념품: 감귤 초콜릿.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "제주도"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d40",
+   "cluster": null,
+   "key": "d40b"
+  }
+ },
+ {
+  "id": "e105",
+  "run": 24,
+  "text": "마트에서 세제를 사려다 1+1 행사 섬유유연제를 같이 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s125"
+  }
+ },
+ {
+  "id": "e106",
+  "run": 24,
+  "text": "셀프 세차장 갔는데 기계 하나가 고장 나 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": "carwash",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "carwash3"
+  }
+ },
+ {
+  "id": "e107",
+  "run": 24,
+  "text": "길에서 지갑을 주워서 파출소에 맡겼다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s154"
+  }
+ },
+ {
+  "id": "e108",
+  "run": 24,
+  "text": "세탁기가 탈수 중에 덜컹거려서 수평을 다시 맞췄다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d25",
+   "cluster": null,
+   "key": "d25a"
+  }
+ },
+ {
+  "id": "e109",
+  "run": 25,
+  "text": "베란다에서 키우던 방울토마토에 처음 열매가 달렸다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s45"
+  }
+ },
+ {
+  "id": "e110",
+  "run": 26,
+  "text": "민재가 결혼한다고 청첩장을 보냈다. 장소가 부산이다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "민재",
+    "부산"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s112"
+  }
+ },
+ {
+  "id": "e111",
+  "run": 26,
+  "text": "커튼을 암막 커튼으로 바꿨더니 아침에 늦잠을 잤다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s141"
+  }
+ },
+ {
+  "id": "e112",
+  "run": 26,
+  "text": "세탁기 탈수할 때 덜컹거림. 수평 맞춤.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d25",
+   "cluster": null,
+   "key": "d25b"
+  }
+ },
+ {
+  "id": "e113",
+  "run": 27,
+  "text": "피부과에서 여드름 흉터 레이저 상담을 받았다. 다섯 번은 받아야 한대.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s3"
+  }
+ },
+ {
+  "id": "e114",
+  "run": 27,
+  "text": "중고 서점에서 절판된 만화책 전집을 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s163"
+  }
+ },
+ {
+  "id": "e115",
+  "run": 27,
+  "text": "지갑에 넣어 둔 영화 예매표를 잃어버렸다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d33",
+   "cluster": null,
+   "key": "d33a"
+  }
+ },
+ {
+  "id": "e116",
+  "run": 28,
+  "text": "본가에 갔더니 아빠가 텃밭에 상추를 심어 두셨다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "home_visit",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "home_visit1"
+  }
+ },
+ {
+  "id": "e117",
+  "run": 28,
+  "text": "을지로 노포에서 평양냉면을 처음 먹어 봤다. 밍밍했다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [
+    "을지로"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s97"
+  }
+ },
+ {
+  "id": "e118",
+  "run": 28,
+  "text": "전주 한옥마을에서 한복을 빌려 입고 사진을 찍었다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "전주"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s60"
+  }
+ },
+ {
+  "id": "e119",
+  "run": 28,
+  "text": "고등학교 은사님 성함은 최병철 선생님이다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "고등학교 은사님",
+    "최병철"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb28"
+  }
+ },
+ {
+  "id": "e120",
+  "run": 28,
+  "text": "주간 회의에서 고객 이탈률 지표를 보고했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "weekly",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "weekly2"
+  }
+ },
+ {
+  "id": "e121",
+  "run": 28,
+  "text": "엄마가 반찬을 잔뜩 싸 주셨다. 멸치볶음이랑 장조림.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d23",
+   "cluster": null,
+   "key": "d23a"
+  }
+ },
+ {
+  "id": "e122",
+  "run": 28,
+  "text": "엄마표 반찬 받음: 멸치볶음, 장조림.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d23",
+   "cluster": null,
+   "key": "d23b"
+  }
+ },
+ {
+  "id": "e123",
+  "run": 29,
+  "text": "가계부를 정리해 보니 이번 달 배달 음식에 사십만 원을 썼다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s132"
+  }
+ },
+ {
+  "id": "e124",
+  "run": 29,
+  "text": "영화 예매표 분실 (지갑에 있었는데).",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d33",
+   "cluster": null,
+   "key": "d33b"
+  }
+ },
+ {
+  "id": "e125",
+  "run": 29,
+  "text": "엄마 생신 케이크를 주문했는데 초를 깜빡했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s107"
+  }
+ },
+ {
+  "id": "e126",
+  "run": 29,
+  "text": "백승호 씨가 정규직 전환 평가에서 통과했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "백승호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg34"
+  }
+ },
+ {
+  "id": "e127",
+  "run": 30,
+  "text": "거래처 담당자가 이 차장님으로 바뀌었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "client_contact",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "client_contact2"
+  }
+ },
+ {
+  "id": "e128",
+  "run": 30,
+  "text": "민호가 빌려 간 돈을 계좌 이체로 돌려줬다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [
+    "민호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s58"
+  }
+ },
+ {
+  "id": "e129",
+  "run": 30,
+  "text": "초코가 중성화 수술을 받고 넥카라를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "반려동물",
+   "entities": [
+    "초코"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s149"
+  }
+ },
+ {
+  "id": "e130",
+  "run": 31,
+  "text": "헬멧 없이 공유 킥보드를 타다가 경찰에게 주의를 받았다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s170"
+  }
+ },
+ {
+  "id": "e131",
+  "run": 31,
+  "text": "알고리즘 스터디에서 그래프 탐색 문제를 발표했다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": "algo",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "algo1"
+  }
+ },
+ {
+  "id": "e132",
+  "run": 32,
+  "text": "아파트 지정 주차 자리가 B2 14번으로 배정됐다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": "parking_spot",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "parking_spot1"
+  }
+ },
+ {
+  "id": "e133",
+  "run": 32,
+  "text": "야근 중에 팀장님이 야식으로 족발을 사 주셨다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "overtime",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "overtime2"
+  }
+ },
+ {
+  "id": "e134",
+  "run": 32,
+  "text": "주간 회의 때 마케팅 예산 삭감 얘기가 나왔다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "weekly",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "weekly3"
+  }
+ },
+ {
+  "id": "e135",
+  "run": 33,
+  "text": "대관령 양떼목장에서 양에게 건초를 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "대관령"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s138"
+  }
+ },
+ {
+  "id": "e136",
+  "run": 33,
+  "text": "치과 교정 점검에서 철사를 더 굵은 걸로 바꿨다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "braces",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "braces1"
+  }
+ },
+ {
+  "id": "e137",
+  "run": 33,
+  "text": "산악회 회비가 삼만 원으로 올랐다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "club_fee",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "club_fee2"
+  }
+ },
+ {
+  "id": "e138",
+  "run": 33,
+  "text": "베트남 요리 수업에서 반미 만드는 법을 배웠다. 바게트를 살짝 데우는 게 포인트였다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s15"
+  }
+ },
+ {
+  "id": "e139",
+  "run": 34,
+  "text": "옆집 할아버지가 키우는 진돗개 이름이 백구다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "백구",
+    "옆집 할아버지"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb4"
+  }
+ },
+ {
+  "id": "e140",
+  "run": 34,
+  "text": "뮌헨에서 엽서가 한 장 왔다. 맥주 축제 사진이었다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [
+    "뮌헨"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg12"
+  }
+ },
+ {
+  "id": "e141",
+  "run": 34,
+  "text": "와이파이 비밀번호를 blue7788로 바꿨다.",
+  "important": true,
+  "labels": {
+   "topic": "계정",
+   "entities": [],
+   "series": null,
+   "version": "wifi",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "wifi2"
+  }
+ },
+ {
+  "id": "e142",
+  "run": 34,
+  "text": "새벽에 지진 재난 문자가 와서 깜짝 놀랐다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s158"
+  }
+ },
+ {
+  "id": "e143",
+  "run": 34,
+  "text": "지도교수님이 이번 학기에 안식년이라 독일 뮌헨에 계신다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [
+    "뮌헨",
+    "지도교수님"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb12"
+  }
+ },
+ {
+  "id": "e144",
+  "run": 35,
+  "text": "천 피스짜리 퍼즐을 사흘 만에 맞췄다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s119"
+  }
+ },
+ {
+  "id": "e145",
+  "run": 36,
+  "text": "카페 알바 시급이 만 이천 원이 됐다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "wage",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "wage3"
+  }
+ },
+ {
+  "id": "e146",
+  "run": 36,
+  "text": "수아랑 브런치 먹으면서 이직 고민을 들었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "수아"
+   ],
+   "series": "brunch",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "brunch2"
+  }
+ },
+ {
+  "id": "e147",
+  "run": 37,
+  "text": "관악산 등산 중에 연주대에서 컵라면을 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [
+    "관악산"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c5",
+   "key": "c5_2"
+  }
+ },
+ {
+  "id": "e148",
+  "run": 37,
+  "text": "여자친구 오빠 이름은 이도현이다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "여자친구 오빠",
+    "이도현"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb24"
+  }
+ },
+ {
+  "id": "e149",
+  "run": 38,
+  "text": "조카를 봐 주면서 같이 블록 놀이를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "nephew",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "nephew1"
+  }
+ },
+ {
+  "id": "e150",
+  "run": 38,
+  "text": "엄마가 다니는 성당 신부님은 안드레아 신부님이다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "성당 신부님",
+    "안드레아"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb30"
+  }
+ },
+ {
+  "id": "e151",
+  "run": 38,
+  "text": "아빠가 스마트폰으로 영상 통화하는 법을 물어보셔서 알려드렸다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s108"
+  }
+ },
+ {
+  "id": "e152",
+  "run": 38,
+  "text": "강아지 초코가 산책 중에 다른 개랑 싸울 뻔했다.",
+  "important": false,
+  "labels": {
+   "topic": "반려동물",
+   "entities": [
+    "초코"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s76"
+  }
+ },
+ {
+  "id": "e153",
+  "run": 38,
+  "text": "팀 회식으로 횟집에 갔다. 광어가 싱싱했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c1",
+   "key": "c1_1"
+  }
+ },
+ {
+  "id": "e154",
+  "run": 39,
+  "text": "환전 앱으로 엔화를 미리 바꿔 뒀다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s131"
+  }
+ },
+ {
+  "id": "e155",
+  "run": 39,
+  "text": "옆 팀 김 대리님이 퇴사한다고 송별회를 했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "김 대리님"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d3",
+   "cluster": null,
+   "key": "d3a"
+  }
+ },
+ {
+  "id": "e156",
+  "run": 40,
+  "text": "헬스장 PT 날. 런지를 하다가 다리가 후들거렸다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "pt",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "pt4"
+  }
+ },
+ {
+  "id": "e157",
+  "run": 40,
+  "text": "상암에서 국가대표 축구 경기를 직관했다. 2대 1로 이겼다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [
+    "상암"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c12",
+   "key": "c12_1"
+  }
+ },
+ {
+  "id": "e158",
+  "run": 40,
+  "text": "출장비 청구서를 냈는데 영수증 하나가 빠져서 반려됐다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s24"
+  }
+ },
+ {
+  "id": "e159",
+  "run": 40,
+  "text": "김 대리님 퇴사 송별회. 옆 팀 사람들이랑 저녁 먹음.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "김 대리님"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d3",
+   "cluster": null,
+   "key": "d3b"
+  }
+ },
+ {
+  "id": "e160",
+  "run": 41,
+  "text": "본가에 가서 엄마랑 김밥을 쌌다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "home_visit",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "home_visit2"
+  }
+ },
+ {
+  "id": "e161",
+  "run": 41,
+  "text": "동생이 운전면허 필기시험에 붙었다고 연락이 왔다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s29"
+  }
+ },
+ {
+  "id": "e162",
+  "run": 42,
+  "text": "소개팅 상대가 약속 시간에 삼십 분 늦었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c3",
+   "key": "c3_2"
+  }
+ },
+ {
+  "id": "e163",
+  "run": 42,
+  "text": "주차 자리가 B1 7번으로 바뀌었다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": "parking_spot",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "parking_spot2"
+  }
+ },
+ {
+  "id": "e164",
+  "run": 42,
+  "text": "버스 카드 잔액이 부족해서 현금으로 냈다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d18",
+   "cluster": null,
+   "key": "d18a"
+  }
+ },
+ {
+  "id": "e165",
+  "run": 42,
+  "text": "교통카드 잔액 부족, 현금 냄.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d18",
+   "cluster": null,
+   "key": "d18b"
+  }
+ },
+ {
+  "id": "e166",
+  "run": 42,
+  "text": "동네 고양이가 현관 앞에서 울고 있어서 참치캔을 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d7",
+   "cluster": null,
+   "key": "d7a"
+  }
+ },
+ {
+  "id": "e167",
+  "run": 43,
+  "text": "현관 앞 길고양이한테 참치캔 하나 줌.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d7",
+   "cluster": null,
+   "key": "d7b"
+  }
+ },
+ {
+  "id": "e168",
+  "run": 44,
+  "text": "주차 위반 스티커가 차에 붙어 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d29",
+   "cluster": null,
+   "key": "d29a"
+  }
+ },
+ {
+  "id": "e169",
+  "run": 44,
+  "text": "아침 수영에서 자유형 스무 바퀴를 돌았다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "swim",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "swim2"
+  }
+ },
+ {
+  "id": "e170",
+  "run": 45,
+  "text": "클라이밍장에서 처음으로 초록색 난이도를 완등했다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s40"
+  }
+ },
+ {
+  "id": "e171",
+  "run": 45,
+  "text": "차에 주차 위반 딱지 붙음.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d29",
+   "cluster": null,
+   "key": "d29b"
+  }
+ },
+ {
+  "id": "e172",
+  "run": 45,
+  "text": "한빛병원 소아과가 새 건물로 옮겼다는 기사를 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "한빛병원"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg7"
+  }
+ },
+ {
+  "id": "e173",
+  "run": 46,
+  "text": "주민센터에서 등본을 떼고 인감도 새로 등록했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s83"
+  }
+ },
+ {
+  "id": "e174",
+  "run": 46,
+  "text": "동아리 후배 가람이는 요즘 마라톤 대회를 준비한다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "가람",
+    "동아리 후배"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb8"
+  }
+ },
+ {
+  "id": "e175",
+  "run": 47,
+  "text": "명절에 사촌들이랑 윷놀이를 했는데 우리 팀이 졌다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s111"
+  }
+ },
+ {
+  "id": "e176",
+  "run": 47,
+  "text": "본가 강아지가 나를 보고 꼬리를 엄청 흔들었다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "home_visit",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "home_visit3"
+  }
+ },
+ {
+  "id": "e177",
+  "run": 47,
+  "text": "플라워 클래스에서 리스를 만들었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "flower",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "flower2"
+  }
+ },
+ {
+  "id": "e178",
+  "run": 47,
+  "text": "전세 계약 연장 문제로 집주인과 통화했다. 보증금을 올려 달라고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s66"
+  }
+ },
+ {
+  "id": "e179",
+  "run": 48,
+  "text": "유연근무로 출근 시간이 열 시로 바뀌었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "work_start",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "work_start2"
+  }
+ },
+ {
+  "id": "e180",
+  "run": 48,
+  "text": "생수 정기 배송을 금요일로 바꿨다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": "water_delivery",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "water_delivery2"
+  }
+ },
+ {
+  "id": "e181",
+  "run": 48,
+  "text": "하얀 그랜저 한 대가 지하 주차장 기둥에 범퍼를 긁혔다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "그랜저"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg3"
+  }
+ },
+ {
+  "id": "e182",
+  "run": 48,
+  "text": "조카를 봐 주는데 낮잠을 안 자서 진이 빠졌다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "nephew",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "nephew2"
+  }
+ },
+ {
+  "id": "e183",
+  "run": 48,
+  "text": "주차장에서 옆 차가 문콕을 하고 갔다. 블랙박스를 확인해야겠다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s79"
+  }
+ },
+ {
+  "id": "e184",
+  "run": 49,
+  "text": "동생 휴대폰 번호가 010-8842-1190으로 또 바뀌었다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": "sibling_phone",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "sibling_phone2"
+  }
+ },
+ {
+  "id": "e185",
+  "run": 50,
+  "text": "회사 근처 백반집 사장님이 계란말이를 서비스로 주셨다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s95"
+  }
+ },
+ {
+  "id": "e186",
+  "run": 50,
+  "text": "욕실 실리콘에 곰팡이가 생겨서 다시 쏘았다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s64"
+  }
+ },
+ {
+  "id": "e187",
+  "run": 51,
+  "text": "보안 교육 이수를 안 해서 경고 메일을 받았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s102"
+  }
+ },
+ {
+  "id": "e188",
+  "run": 51,
+  "text": "공항 면세점에서 선글라스를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c14",
+   "key": "c14_2"
+  }
+ },
+ {
+  "id": "e189",
+  "run": 51,
+  "text": "유화 그리기 원데이 클래스에서 해바라기를 그렸다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s118"
+  }
+ },
+ {
+  "id": "e190",
+  "run": 51,
+  "text": "오준석 과장이 첫 정기 점검 쿠폰을 문자로 보내 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [
+    "오준석"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg32"
+  }
+ },
+ {
+  "id": "e191",
+  "run": 51,
+  "text": "세탁소에 맡긴 정장 바지에 얼룩이 그대로 남아 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s165"
+  }
+ },
+ {
+  "id": "e192",
+  "run": 51,
+  "text": "사무실 출입문 비밀번호가 4821로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "계정",
+   "entities": [],
+   "series": null,
+   "version": "door",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "door1"
+  }
+ },
+ {
+  "id": "e193",
+  "run": 52,
+  "text": "아이스 아메리카노를 쏟아서 셔츠에 얼룩이 생겼다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d39",
+   "cluster": null,
+   "key": "d39a"
+  }
+ },
+ {
+  "id": "e194",
+  "run": 52,
+  "text": "이삿짐센터 견적을 받았는데 첫 번째 업체는 백이십만 원을 불렀다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c2",
+   "key": "c2_1"
+  }
+ },
+ {
+  "id": "e195",
+  "run": 52,
+  "text": "아아 쏟아서 셔츠 얼룩.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d39",
+   "cluster": null,
+   "key": "d39b"
+  }
+ },
+ {
+  "id": "e196",
+  "run": 52,
+  "text": "운전 연수 강사님이 차선 변경할 때 깜빡이를 늦게 켠다고 혼냈다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c8",
+   "key": "c8_3"
+  }
+ },
+ {
+  "id": "e197",
+  "run": 53,
+  "text": "조카 학원 셔틀 시간이 네 시 반으로 바뀌었다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": "shuttle",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "shuttle2"
+  }
+ },
+ {
+  "id": "e198",
+  "run": 53,
+  "text": "번호판 인식 오류로 주차 정산기가 안 열려서 한참 기다렸다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s164"
+  }
+ },
+ {
+  "id": "e199",
+  "run": 53,
+  "text": "조카를 봐 주다가 놀이터에서 그네를 밀어 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "nephew",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "nephew3"
+  }
+ },
+ {
+  "id": "e200",
+  "run": 53,
+  "text": "조카 돌잔치에 가서 금반지를 선물했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s27"
+  }
+ },
+ {
+  "id": "e201",
+  "run": 53,
+  "text": "두레 김치찌개가 방송을 타서 손님이 줄을 섰다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "두레"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg13"
+  }
+ },
+ {
+  "id": "e202",
+  "run": 54,
+  "text": "동네 도서관 앞에서 플리마켓이 열려서 귀걸이를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s169"
+  }
+ },
+ {
+  "id": "e203",
+  "run": 54,
+  "text": "문태식 님이 주 4일제 시범 도입을 공지했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "문태식"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg18"
+  }
+ },
+ {
+  "id": "e204",
+  "run": 54,
+  "text": "적금 만기가 돼서 이자까지 해서 칠백만 원을 받았다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s53"
+  }
+ },
+ {
+  "id": "e205",
+  "run": 54,
+  "text": "이삿짐센터 견적 상담 중에 에어컨 이전 설치는 별도라고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c2",
+   "key": "c2_3"
+  }
+ },
+ {
+  "id": "e206",
+  "run": 55,
+  "text": "소개팅 끝나고 애프터 연락이 왔다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c3",
+   "key": "c3_3"
+  }
+ },
+ {
+  "id": "e207",
+  "run": 55,
+  "text": "비타민 D 수치가 낮다고 해서 영양제를 먹기 시작했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s86"
+  }
+ },
+ {
+  "id": "e208",
+  "run": 55,
+  "text": "루나 쌤이 다음 달에 압구정으로 매장을 옮긴다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [
+    "루나"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg25"
+  }
+ },
+ {
+  "id": "e209",
+  "run": 56,
+  "text": "은지가 이사한 집들이에 가서 휴지랑 세제를 사 갔다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "은지"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s36"
+  }
+ },
+ {
+  "id": "e210",
+  "run": 56,
+  "text": "부동산 실장님이 보여 준 세 번째 집은 월세가 예산보다 비쌌다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c9",
+   "key": "c9_3"
+  }
+ },
+ {
+  "id": "e211",
+  "run": 56,
+  "text": "친구 생일 선물로 향수를 골랐는데 직원이 시향지를 잔뜩 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s34"
+  }
+ },
+ {
+  "id": "e212",
+  "run": 56,
+  "text": "내과 정기 진료. 약을 한 알 줄이자고 하셨다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "clinic",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "clinic2"
+  }
+ },
+ {
+  "id": "e213",
+  "run": 57,
+  "text": "온라인 강의 플랫폼에서 데이터 분석 수료증을 받았다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s73"
+  }
+ },
+ {
+  "id": "e214",
+  "run": 57,
+  "text": "보드게임 카페에서 스플렌더를 했는데 내가 이겼다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s43"
+  }
+ },
+ {
+  "id": "e215",
+  "run": 57,
+  "text": "경숙 이모 꽃집에서 카네이션 바구니를 주문했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "경숙"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg16"
+  }
+ },
+ {
+  "id": "e216",
+  "run": 57,
+  "text": "사무실 프린터가 종이 걸림으로 멈췄다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c10",
+   "key": "c10_1"
+  }
+ },
+ {
+  "id": "e217",
+  "run": 57,
+  "text": "삼촌이 귀농해서 키운 사과 한 박스를 보내 주셨다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s109"
+  }
+ },
+ {
+  "id": "e218",
+  "run": 57,
+  "text": "허리 디스크 초기라는 진단을 받고 도수치료를 예약했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s87"
+  }
+ },
+ {
+  "id": "e219",
+  "run": 57,
+  "text": "약국에서 파스를 사면서 약사님께 손목 통증 상담을 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s89"
+  }
+ },
+ {
+  "id": "e220",
+  "run": 57,
+  "text": "안과에서 시력 검사를 했는데 왼쪽 눈이 많이 나빠졌다고 한다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s2"
+  }
+ },
+ {
+  "id": "e221",
+  "run": 57,
+  "text": "최병철 선생님이 올해 정년퇴임을 하신다는 문자가 왔다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "최병철"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg28"
+  }
+ },
+ {
+  "id": "e222",
+  "run": 57,
+  "text": "소율이가 피아노 콩쿠르에서 대상을 받았다고 떡을 돌리셨다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "소율"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg33"
+  }
+ },
+ {
+  "id": "e223",
+  "run": 58,
+  "text": "안드레아 님이 이번 주에 다른 본당으로 떠나신다고 한다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "안드레아"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg30"
+  }
+ },
+ {
+  "id": "e224",
+  "run": 58,
+  "text": "처음으로 사워도우 빵을 구웠는데 속이 덜 익었다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s94"
+  }
+ },
+ {
+  "id": "e225",
+  "run": 59,
+  "text": "집 앞 공사 소음 때문에 아침 일곱 시에 깼다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d20",
+   "cluster": null,
+   "key": "d20a"
+  }
+ },
+ {
+  "id": "e226",
+  "run": 59,
+  "text": "네일샵에서 젤네일을 처음 받아 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s161"
+  }
+ },
+ {
+  "id": "e227",
+  "run": 60,
+  "text": "서버 디스크가 가득 차서 새벽에 로그 파일을 지웠다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s21"
+  }
+ },
+ {
+  "id": "e228",
+  "run": 60,
+  "text": "회사 보안카드를 집에 두고 와서 임시 출입증을 받았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d12",
+   "cluster": null,
+   "key": "d12a"
+  }
+ },
+ {
+  "id": "e229",
+  "run": 60,
+  "text": "옷장 정리를 하면서 안 입는 옷을 의류 수거함에 넣었다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s143"
+  }
+ },
+ {
+  "id": "e230",
+  "run": 60,
+  "text": "관리비 고지서에 수도 요금이 평소의 두 배로 나왔다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s57"
+  }
+ },
+ {
+  "id": "e231",
+  "run": 60,
+  "text": "영어 회화 전화 수업에서 필리핀 선생님이 바뀌었다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s146"
+  }
+ },
+ {
+  "id": "e232",
+  "run": 60,
+  "text": "보안카드 놓고 옴. 임시 출입증 발급.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d12",
+   "cluster": null,
+   "key": "d12b"
+  }
+ },
+ {
+  "id": "e233",
+  "run": 61,
+  "text": "집 앞 공사 소음으로 7시 기상.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d20",
+   "cluster": null,
+   "key": "d20b"
+  }
+ },
+ {
+  "id": "e234",
+  "run": 61,
+  "text": "소희 씨네 농장에서 한라봉 한 박스가 택배로 왔다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "소희"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg11"
+  }
+ },
+ {
+  "id": "e235",
+  "run": 61,
+  "text": "남해 독일마을에서 소시지를 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "남해"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s136"
+  }
+ },
+ {
+  "id": "e236",
+  "run": 61,
+  "text": "주말에 처음으로 마카롱을 만들어 봤다. 꼬끄가 다 갈라져 버렸다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s12"
+  }
+ },
+ {
+  "id": "e237",
+  "run": 61,
+  "text": "삼겹살 집에서 회식을 했는데 부장님이 노래방까지 가자고 하셨다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s93"
+  }
+ },
+ {
+  "id": "e238",
+  "run": 62,
+  "text": "교정 점검 날이라 치과에 갔는데 고무줄을 새로 걸었다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "braces",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "braces2"
+  }
+ },
+ {
+  "id": "e239",
+  "run": 62,
+  "text": "알고리즘 스터디에서 동적 계획법 문제를 다 같이 풀었다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": "algo",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "algo2"
+  }
+ },
+ {
+  "id": "e240",
+  "run": 63,
+  "text": "수영 강습에서 접영 발차기를 배웠다. 허리가 너무 아팠다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s44"
+  }
+ },
+ {
+  "id": "e241",
+  "run": 63,
+  "text": "아내 친구 소희 씨는 제주에서 귤 농장을 한다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "소희",
+    "아내 친구"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb11"
+  }
+ },
+ {
+  "id": "e242",
+  "run": 63,
+  "text": "조카 학원 셔틀이 이제 다섯 시에 온다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": "shuttle",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "shuttle3"
+  }
+ },
+ {
+  "id": "e243",
+  "run": 63,
+  "text": "경주 불국사 앞에서 수학여행 온 학생들을 잔뜩 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "경주",
+    "불국사"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s134"
+  }
+ },
+ {
+  "id": "e244",
+  "run": 63,
+  "text": "출근 시간이 다시 여덟 시 반으로 당겨졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "work_start",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "work_start3"
+  }
+ },
+ {
+  "id": "e245",
+  "run": 64,
+  "text": "사촌 누나는 한빛병원 소아과 간호사다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "사촌 누나",
+    "한빛병원"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb7"
+  }
+ },
+ {
+  "id": "e246",
+  "run": 64,
+  "text": "아빠 대학 동창분 성함이 남궁철이다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "남궁철",
+    "아빠 동창"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb20"
+  }
+ },
+ {
+  "id": "e247",
+  "run": 64,
+  "text": "엄마가 보내준 김장 김치를 열었다. 아직 덜 익어서 좀 짰다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s10"
+  }
+ },
+ {
+  "id": "e248",
+  "run": 64,
+  "text": "자격증 필기 공부를 하려고 문제집을 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s145"
+  }
+ },
+ {
+  "id": "e249",
+  "run": 65,
+  "text": "산악회 회비를 이만 오천 원으로 다시 내렸다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "club_fee",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "club_fee3"
+  }
+ },
+ {
+  "id": "e250",
+  "run": 65,
+  "text": "수아랑 브런치 약속이었는데 수아가 감기로 취소했다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "수아"
+   ],
+   "series": "brunch",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "brunch3"
+  }
+ },
+ {
+  "id": "e251",
+  "run": 65,
+  "text": "민지가 자기 남동생 이름이 준호라고 알려 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "민지",
+    "준호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb1"
+  }
+ },
+ {
+  "id": "e252",
+  "run": 65,
+  "text": "몬스테라 잎이 노랗게 변해서 분갈이를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s144"
+  }
+ },
+ {
+  "id": "e253",
+  "run": 65,
+  "text": "연봉 협상 면담을 했다. 인상률이 생각보다 낮아서 실망했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s22"
+  }
+ },
+ {
+  "id": "e254",
+  "run": 65,
+  "text": "한결전자 1차 면접에서 자기소개를 영어로 시켰다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "한결전자"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c4",
+   "key": "c4_1"
+  }
+ },
+ {
+  "id": "e255",
+  "run": 65,
+  "text": "길드 레이드에서 내가 공대장을 처음 맡았다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "raid",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "raid2"
+  }
+ },
+ {
+  "id": "e256",
+  "run": 66,
+  "text": "주간 회의에서 다음 분기 채용 계획을 논의했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "weekly",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "weekly4"
+  }
+ },
+ {
+  "id": "e257",
+  "run": 66,
+  "text": "우리 팀 전용 회의실이 7층 소회의실로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "team_room",
+   "version_index": 1,
+   "dup": null,
+   "cluster": null,
+   "key": "team_room1"
+  }
+ },
+ {
+  "id": "e258",
+  "run": 66,
+  "text": "운전 연수 첫날 주차를 열 번 넘게 연습했다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c8",
+   "key": "c8_1"
+  }
+ },
+ {
+  "id": "e259",
+  "run": 66,
+  "text": "아침 수영 갔다가 수경 끈이 끊어졌다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "swim",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "swim3"
+  }
+ },
+ {
+  "id": "e260",
+  "run": 66,
+  "text": "북한산 등산을 했는데 백운대 정상에서 바람이 엄청 불었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [
+    "북한산"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c5",
+   "key": "c5_1"
+  }
+ },
+ {
+  "id": "e261",
+  "run": 66,
+  "text": "태윤이가 창업한 카페 오픈 날 화분을 보내 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "태윤"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s115"
+  }
+ },
+ {
+  "id": "e262",
+  "run": 67,
+  "text": "오사카 여행 비행기표를 특가로 예매했다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "오사카"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s61"
+  }
+ },
+ {
+  "id": "e263",
+  "run": 67,
+  "text": "폰 케이스 투명으로 새로 구매.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d26",
+   "cluster": null,
+   "key": "d26b"
+  }
+ },
+ {
+  "id": "e264",
+  "run": 67,
+  "text": "치과 교정 점검에서 브라켓 하나가 떨어진 걸 붙였다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "braces",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "braces3"
+  }
+ },
+ {
+  "id": "e265",
+  "run": 67,
+  "text": "휴대폰 케이스를 투명한 걸로 새로 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d26",
+   "cluster": null,
+   "key": "d26a"
+  }
+ },
+ {
+  "id": "e266",
+  "run": 67,
+  "text": "필라테스 첫 레슨을 받았는데 다음 날 복근이 땡겼다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s122"
+  }
+ },
+ {
+  "id": "e267",
+  "run": 68,
+  "text": "한의원에서 침을 맞고 부항도 떴다. 어깨가 좀 풀린 느낌이다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s6"
+  }
+ },
+ {
+  "id": "e268",
+  "run": 69,
+  "text": "운전 연수 이틀째에 고속도로에 처음 올라갔다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c8",
+   "key": "c8_2"
+  }
+ },
+ {
+  "id": "e269",
+  "run": 69,
+  "text": "편의점 도시락 할인 행사에서 제육 도시락을 두 개 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s98"
+  }
+ },
+ {
+  "id": "e270",
+  "run": 69,
+  "text": "동생이랑 떡볶이 밀키트를 끓여 먹었는데 떡이 너무 많았다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s96"
+  }
+ },
+ {
+  "id": "e271",
+  "run": 70,
+  "text": "드럼 체험 수업에서 8비트 리듬을 배웠다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s46"
+  }
+ },
+ {
+  "id": "e272",
+  "run": 70,
+  "text": "조조 영화로 애니메이션을 봤는데 관객이 나 혼자였다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c7",
+   "key": "c7_3"
+  }
+ },
+ {
+  "id": "e273",
+  "run": 70,
+  "text": "이지안 님이 종합소득세 신고 기한은 이번 달 말이라고 알려 줬다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [
+    "이지안"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg21"
+  }
+ },
+ {
+  "id": "e274",
+  "run": 70,
+  "text": "후배가 커피 쿠폰을 선물로 보내 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d17",
+   "cluster": null,
+   "key": "d17a"
+  }
+ },
+ {
+  "id": "e275",
+  "run": 71,
+  "text": "수아랑 브런치 먹고 한강까지 걸었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "수아"
+   ],
+   "series": "brunch",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "brunch4"
+  }
+ },
+ {
+  "id": "e276",
+  "run": 71,
+  "text": "독감 예방주사를 맞았다. 팔이 하루 종일 뻐근했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s5"
+  }
+ },
+ {
+  "id": "e277",
+  "run": 71,
+  "text": "피곤해서 퇴근하자마자 저녁도 안 먹고 잤다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d34",
+   "cluster": null,
+   "key": "d34a"
+  }
+ },
+ {
+  "id": "e278",
+  "run": 71,
+  "text": "후배한테 커피 쿠폰 선물 받음.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d17",
+   "cluster": null,
+   "key": "d17b"
+  }
+ },
+ {
+  "id": "e279",
+  "run": 71,
+  "text": "동생 여자친구 이름은 채원이다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "동생",
+    "채원"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb15"
+  }
+ },
+ {
+  "id": "e280",
+  "run": 72,
+  "text": "와이파이 비밀번호를 다시 moon2026으로 변경했다.",
+  "important": true,
+  "labels": {
+   "topic": "계정",
+   "entities": [],
+   "series": null,
+   "version": "wifi",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "wifi3"
+  }
+ },
+ {
+  "id": "e281",
+  "run": 72,
+  "text": "엄마 친구 경숙 이모는 꽃집을 한다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "경숙",
+    "엄마 친구"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb16"
+  }
+ },
+ {
+  "id": "e282",
+  "run": 73,
+  "text": "피곤해서 퇴근하고 바로 잠. 저녁도 안 먹음.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d34",
+   "cluster": null,
+   "key": "d34b"
+  }
+ },
+ {
+  "id": "e283",
+  "run": 73,
+  "text": "토익 시험을 봤는데 리스닝 파트가 생각보다 어려웠다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s70"
+  }
+ },
+ {
+  "id": "e284",
+  "run": 73,
+  "text": "다이소에서 수납 바구니 세 개랑 라벨 스티커를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [
+    "다이소"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s51"
+  }
+ },
+ {
+  "id": "e285",
+  "run": 74,
+  "text": "주간 회의 중에 서버 장애 회고를 했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "weekly",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "weekly5"
+  }
+ },
+ {
+  "id": "e286",
+  "run": 74,
+  "text": "인사팀에서 연차 사용 촉진 메일이 왔다. 남은 연차가 아홉 개다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s99"
+  }
+ },
+ {
+  "id": "e287",
+  "run": 74,
+  "text": "단톡방에서 여름휴가 날짜 투표를 했다. 8월 둘째 주로 정해졌다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s35"
+  }
+ },
+ {
+  "id": "e288",
+  "run": 74,
+  "text": "준호가 판교에 있는 게임 회사에 붙었다고 한다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "준호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg1"
+  }
+ },
+ {
+  "id": "e289",
+  "run": 74,
+  "text": "아빠 환갑 잔치 장소로 한정식 식당을 예약했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s26"
+  }
+ },
+ {
+  "id": "e290",
+  "run": 74,
+  "text": "아침 출근길에 버스를 잘못 타서 지각했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s155"
+  }
+ },
+ {
+  "id": "e291",
+  "run": 75,
+  "text": "친구들과 방탈출 카페에서 공포 테마를 했다. 결국 못 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s116"
+  }
+ },
+ {
+  "id": "e292",
+  "run": 75,
+  "text": "자동차 보험료가 작년보다 십만 원 올랐다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s133"
+  }
+ },
+ {
+  "id": "e293",
+  "run": 75,
+  "text": "공원 철봉에서 턱걸이를 세 개 했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s162"
+  }
+ },
+ {
+  "id": "e294",
+  "run": 75,
+  "text": "공항 보안 검색대에서 보조배터리 때문에 가방을 다시 열었다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c14",
+   "key": "c14_3"
+  }
+ },
+ {
+  "id": "e295",
+  "run": 76,
+  "text": "조카를 봐 주면서 그림책을 열 권 읽어 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "nephew",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "nephew4"
+  }
+ },
+ {
+  "id": "e296",
+  "run": 76,
+  "text": "구청에서 하는 무료 법률 상담을 받았다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s167"
+  }
+ },
+ {
+  "id": "e297",
+  "run": 76,
+  "text": "아랫집 할머니 손녀 이름은 소율이다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "소율",
+    "아랫집 할머니"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb33"
+  }
+ },
+ {
+  "id": "e298",
+  "run": 76,
+  "text": "팀 회식 장소가 고깃집으로 바뀌었다. 목살이 맛있었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c1",
+   "key": "c1_2"
+  }
+ },
+ {
+  "id": "e299",
+  "run": 76,
+  "text": "어항 물을 갈다가 구피 한 마리가 배수구로 빠질 뻔했다.",
+  "important": false,
+  "labels": {
+   "topic": "반려동물",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s150"
+  }
+ },
+ {
+  "id": "e300",
+  "run": 76,
+  "text": "팀 회의실이 9층 대회의실로 옮겨졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "team_room",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "team_room2"
+  }
+ },
+ {
+  "id": "e301",
+  "run": 78,
+  "text": "분기 보고서 초안을 팀장님께 드렸더니 그래프를 다시 그리라고 하셨다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s17"
+  }
+ },
+ {
+  "id": "e302",
+  "run": 78,
+  "text": "도서관에서 빌린 추리 소설을 하루 만에 다 읽었다. 범인이 집사였다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s39"
+  }
+ },
+ {
+  "id": "e303",
+  "run": 78,
+  "text": "치과 교정 점검 갔는데 이가 많이 움직였다고 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "braces",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "braces4"
+  }
+ },
+ {
+  "id": "e304",
+  "run": 78,
+  "text": "시장에서 제철 딸기를 한 소쿠리 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c13",
+   "key": "c13_1"
+  }
+ },
+ {
+  "id": "e305",
+  "run": 78,
+  "text": "시장 떡집에서 인절미를 샀는데 덤을 많이 주셨다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c13",
+   "key": "c13_3"
+  }
+ },
+ {
+  "id": "e306",
+  "run": 78,
+  "text": "강릉 안목해변 카페 거리에서 커피를 마시며 바다를 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "강릉",
+    "안목해변"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s59"
+  }
+ },
+ {
+  "id": "e307",
+  "run": 78,
+  "text": "중고차 딜러가 K5 가격을 백만 원 깎아 주겠다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c6",
+   "key": "c6_3"
+  }
+ },
+ {
+  "id": "e308",
+  "run": 79,
+  "text": "선물 받은 디퓨저, 향 너무 진함.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d35",
+   "cluster": null,
+   "key": "d35b"
+  }
+ },
+ {
+  "id": "e309",
+  "run": 79,
+  "text": "군대 동기들이랑 족구를 하다가 발목을 삐었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s114"
+  }
+ },
+ {
+  "id": "e310",
+  "run": 79,
+  "text": "배드민턴 동호회에서 새 라켓을 처음 써 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "badminton",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "badminton2"
+  }
+ },
+ {
+  "id": "e311",
+  "run": 79,
+  "text": "독서 모임에서 『데미안』 발제를 맡았다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s74"
+  }
+ },
+ {
+  "id": "e312",
+  "run": 79,
+  "text": "편의점에서 신상 딸기 샌드위치를 샀는데 생크림이 너무 달았다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s14"
+  }
+ },
+ {
+  "id": "e313",
+  "run": 79,
+  "text": "집들이 선물로 받은 디퓨저 향이 너무 진했다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d35",
+   "cluster": null,
+   "key": "d35a"
+  }
+ },
+ {
+  "id": "e314",
+  "run": 80,
+  "text": "음악 스트리밍 요금이 만 구백 원으로 올랐다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "music_fee",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "music_fee2"
+  }
+ },
+ {
+  "id": "e315",
+  "run": 80,
+  "text": "성수동 가죽 공방 '무두'에서 지갑을 하나 맞췄다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "성수동 가죽 공방"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg5"
+  }
+ },
+ {
+  "id": "e316",
+  "run": 80,
+  "text": "내 담당 세무사님은 이지안 세무사다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [
+    "세무사",
+    "이지안"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb21"
+  }
+ },
+ {
+  "id": "e317",
+  "run": 80,
+  "text": "동생이 입양한 고양이 이름은 호두다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "동생",
+    "호두"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb26"
+  }
+ },
+ {
+  "id": "e318",
+  "run": 81,
+  "text": "오늘 처음으로 회의를 영어로 진행했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d19",
+   "cluster": null,
+   "key": "d19a"
+  }
+ },
+ {
+  "id": "e319",
+  "run": 81,
+  "text": "택시를 탔는데 기사님이 길을 잘못 들어서 요금이 많이 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d36",
+   "cluster": null,
+   "key": "d36a"
+  }
+ },
+ {
+  "id": "e320",
+  "run": 81,
+  "text": "건강검진 결과지가 왔다. 콜레스테롤 수치가 약간 높게 나왔다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s7"
+  }
+ },
+ {
+  "id": "e321",
+  "run": 82,
+  "text": "내과 정기 진료에서 피검사를 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "clinic",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "clinic3"
+  }
+ },
+ {
+  "id": "e322",
+  "run": 82,
+  "text": "셀프 세차하다가 유리막 코팅제를 뿌려 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": "carwash",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "carwash4"
+  }
+ },
+ {
+  "id": "e323",
+  "run": 82,
+  "text": "누리소프트 면접은 화상으로 봤는데 압박 질문이 많았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "누리소프트"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c4",
+   "key": "c4_2"
+  }
+ },
+ {
+  "id": "e324",
+  "run": 82,
+  "text": "택시 기사님 길 잘못 들어 요금 많이 나옴.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d36",
+   "cluster": null,
+   "key": "d36b"
+  }
+ },
+ {
+  "id": "e325",
+  "run": 82,
+  "text": "거래처 담당자가 다시 신입인 정 주임으로 변경됐다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "client_contact",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "client_contact3"
+  }
+ },
+ {
+  "id": "e326",
+  "run": 82,
+  "text": "본가에서 하룻밤 자고 아침에 올라왔다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "home_visit",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "home_visit4"
+  }
+ },
+ {
+  "id": "e327",
+  "run": 82,
+  "text": "첫 영어 회의 진행.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d19",
+   "cluster": null,
+   "key": "d19b"
+  }
+ },
+ {
+  "id": "e328",
+  "run": 82,
+  "text": "가람이가 춘천 마라톤에서 세 시간 반 기록을 냈다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "가람"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg8"
+  }
+ },
+ {
+  "id": "e329",
+  "run": 83,
+  "text": "사촌 형 결혼식 축가를 부탁받았다. 연습을 해야 하는데 걱정이다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s31"
+  }
+ },
+ {
+  "id": "e330",
+  "run": 83,
+  "text": "팀 회의실을 다시 3층 세미나실로 바꿨다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": "team_room",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "team_room3"
+  }
+ },
+ {
+  "id": "e331",
+  "run": 83,
+  "text": "주말에 대청소를 하다가 옛날 일기장을 찾았다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d16",
+   "cluster": null,
+   "key": "d16a"
+  }
+ },
+ {
+  "id": "e332",
+  "run": 84,
+  "text": "피아노로 쇼팽 녹턴 첫 페이지를 다 외웠다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s123"
+  }
+ },
+ {
+  "id": "e333",
+  "run": 84,
+  "text": "플라워 클래스 수업에서 센터피스를 배웠다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "flower",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "flower3"
+  }
+ },
+ {
+  "id": "e334",
+  "run": 84,
+  "text": "축구 경기 보다가 응원하던 팀이 퇴장을 당해서 화가 났다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c12",
+   "key": "c12_3"
+  }
+ },
+ {
+  "id": "e335",
+  "run": 85,
+  "text": "대청소하다 옛날 일기장 발견.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d16",
+   "cluster": null,
+   "key": "d16b"
+  }
+ },
+ {
+  "id": "e336",
+  "run": 85,
+  "text": "팀 회식에서 막내가 건배사를 했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c1",
+   "key": "c1_3"
+  }
+ },
+ {
+  "id": "e337",
+  "run": 85,
+  "text": "휴대폰 액정이 깨져서 서비스센터에서 수리비 십팔만 원을 냈다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s156"
+  }
+ },
+ {
+  "id": "e338",
+  "run": 85,
+  "text": "대학 동기 모임에서 수빈이가 다음 달에 캐나다로 이민 간다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "수빈",
+    "캐나다"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s32"
+  }
+ },
+ {
+  "id": "e339",
+  "run": 86,
+  "text": "새로 오신 본부장님 성함은 문태식이다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "문태식",
+    "본부장님"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb18"
+  }
+ },
+ {
+  "id": "e340",
+  "run": 86,
+  "text": "생일 저녁은 가족들이랑 갈비집에서 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c11",
+   "key": "c11_2"
+  }
+ },
+ {
+  "id": "e341",
+  "run": 86,
+  "text": "거래처 미팅에서 납품 단가를 오 퍼센트 깎아 달라는 요청을 받았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s19"
+  }
+ },
+ {
+  "id": "e342",
+  "run": 86,
+  "text": "프린터 토너를 갈았는데 인쇄가 흐리게 나왔다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c10",
+   "key": "c10_2"
+  }
+ },
+ {
+  "id": "e343",
+  "run": 87,
+  "text": "정다솜 님이 다음 주부터 일곱 시에 문을 닫는다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "정다솜"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg23"
+  }
+ },
+ {
+  "id": "e344",
+  "run": 87,
+  "text": "우리 동 경비 아저씨 성함은 김덕배 님이다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "경비 아저씨",
+    "김덕배"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb17"
+  }
+ },
+ {
+  "id": "e345",
+  "run": 87,
+  "text": "코스트코에서 연어를 사서 소분해서 얼렸다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [
+    "코스트코"
+   ],
+   "series": "costco",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "costco2"
+  }
+ },
+ {
+  "id": "e346",
+  "run": 88,
+  "text": "사내 동호회 풋살 경기에서 골을 넣었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s104"
+  }
+ },
+ {
+  "id": "e347",
+  "run": 88,
+  "text": "야근하다가 막차를 놓쳐서 택시를 탔다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "overtime",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "overtime3"
+  }
+ },
+ {
+  "id": "e348",
+  "run": 89,
+  "text": "온라인으로 산 운동화가 작아서 반품 신청을 했다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s47"
+  }
+ },
+ {
+  "id": "e349",
+  "run": 90,
+  "text": "불면. 새벽 2시까지 유튜브 봄.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d14",
+   "cluster": null,
+   "key": "d14b"
+  }
+ },
+ {
+  "id": "e350",
+  "run": 90,
+  "text": "엄마랑 전화하면서 이번 주말에 내려오라는 말을 들었다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "mom_call",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mom_call3"
+  }
+ },
+ {
+  "id": "e351",
+  "run": 90,
+  "text": "새벽 두 시까지 잠이 안 와서 유튜브를 봤다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d14",
+   "cluster": null,
+   "key": "d14a"
+  }
+ },
+ {
+  "id": "e352",
+  "run": 91,
+  "text": "자기 전에 스트레칭을 이십 분 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d22",
+   "cluster": null,
+   "key": "d22a"
+  }
+ },
+ {
+  "id": "e353",
+  "run": 91,
+  "text": "예약이 겹쳐서 옥상 휴게실에서 회의를 했다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s106"
+  }
+ },
+ {
+  "id": "e354",
+  "run": 91,
+  "text": "강태오 씨 밴드 공연 표를 두 장 얻었다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "강태오"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg31"
+  }
+ },
+ {
+  "id": "e355",
+  "run": 92,
+  "text": "퇴근길에 2호선이 신호 장애로 이십 분 멈췄다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [
+    "2호선"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d1",
+   "cluster": null,
+   "key": "d1a"
+  }
+ },
+ {
+  "id": "e356",
+  "run": 92,
+  "text": "사무실 출입문 비밀번호가 9034로 바뀌었다.",
+  "important": true,
+  "labels": {
+   "topic": "계정",
+   "entities": [],
+   "series": null,
+   "version": "door",
+   "version_index": 2,
+   "dup": null,
+   "cluster": null,
+   "key": "door2"
+  }
+ },
+ {
+  "id": "e357",
+  "run": 92,
+  "text": "로봇청소기를 새로 들였는데 문턱을 못 넘는다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s50"
+  }
+ },
+ {
+  "id": "e358",
+  "run": 92,
+  "text": "도봉산 등산하다가 하산길에 무릎이 시큰거렸다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [
+    "도봉산"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c5",
+   "key": "c5_3"
+  }
+ },
+ {
+  "id": "e359",
+  "run": 92,
+  "text": "조카를 봐 주는 날이라 키즈카페에 데려갔다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "nephew",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "nephew5"
+  }
+ },
+ {
+  "id": "e360",
+  "run": 92,
+  "text": "회사 전체 회식 공지가 떴는데 장소가 뷔페였다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d42",
+   "cluster": null,
+   "key": "d42a"
+  }
+ },
+ {
+  "id": "e361",
+  "run": 93,
+  "text": "야근하면서 발표 자료를 다시 만들었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "overtime",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "overtime4"
+  }
+ },
+ {
+  "id": "e362",
+  "run": 93,
+  "text": "할머니 댁 보일러가 고장 나서 수리 기사님을 불렀다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s28"
+  }
+ },
+ {
+  "id": "e363",
+  "run": 93,
+  "text": "셀프 세차장에서 휠 청소에만 삼십 분을 썼다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": "carwash",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "carwash5"
+  }
+ },
+ {
+  "id": "e364",
+  "run": 93,
+  "text": "러닝 크루에 가입해서 처음으로 오 킬로를 뛰었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s117"
+  }
+ },
+ {
+  "id": "e365",
+  "run": 93,
+  "text": "치과 교정 점검에서 유지 장치 얘기를 처음 들었다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "braces",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "braces5"
+  }
+ },
+ {
+  "id": "e366",
+  "run": 93,
+  "text": "헬스장에서 PT로 어깨 운동만 한 시간 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "pt",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "pt5"
+  }
+ },
+ {
+  "id": "e367",
+  "run": 93,
+  "text": "퇴근하는데 2호선 지하철이 신호 장애 때문에 20분 동안 서 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [
+    "2호선"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d1",
+   "cluster": null,
+   "key": "d1b"
+  }
+ },
+ {
+  "id": "e368",
+  "run": 93,
+  "text": "취침 전 스트레칭 20분.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d22",
+   "cluster": null,
+   "key": "d22b"
+  }
+ },
+ {
+  "id": "e369",
+  "run": 93,
+  "text": "회사 앞에 새로 생긴 쌀국수 집에 갔다. 국물이 진하고 고수가 많이 들어 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s9"
+  }
+ },
+ {
+  "id": "e370",
+  "run": 93,
+  "text": "팀장님 차는 하얀색 그랜저다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "그랜저",
+    "팀장님"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb3"
+  }
+ },
+ {
+  "id": "e371",
+  "run": 93,
+  "text": "아침 수영 끝나고 사우나에서 한참 있었다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "swim",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "swim4"
+  }
+ },
+ {
+  "id": "e372",
+  "run": 94,
+  "text": "전사 회식 공지: 뷔페.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d42",
+   "cluster": null,
+   "key": "d42b"
+  }
+ },
+ {
+  "id": "e373",
+  "run": 94,
+  "text": "윤슬기 선생님 독주회 초대장을 받았다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [
+    "윤슬기"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg19"
+  }
+ },
+ {
+  "id": "e374",
+  "run": 94,
+  "text": "속초 가는 고속버스에서 멀미를 심하게 했다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "속초"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s62"
+  }
+ },
+ {
+  "id": "e375",
+  "run": 94,
+  "text": "알고리즘 스터디에 두 명이 빠져서 일찍 끝났다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": "algo",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "algo3"
+  }
+ },
+ {
+  "id": "e376",
+  "run": 94,
+  "text": "바름식품 최종 면접에서 희망 연봉을 물어봤다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "바름식품"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c4",
+   "key": "c4_3"
+  }
+ },
+ {
+  "id": "e377",
+  "run": 95,
+  "text": "낚시터에서 붕어를 세 마리 잡았다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s121"
+  }
+ },
+ {
+  "id": "e378",
+  "run": 96,
+  "text": "자동차 정기검사를 받았는데 전조등 하나가 불합격이었다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s78"
+  }
+ },
+ {
+  "id": "e379",
+  "run": 96,
+  "text": "선물 받은 텀블러가 새서 교환하러 매장에 갔다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s126"
+  }
+ },
+ {
+  "id": "e380",
+  "run": 96,
+  "text": "비가 너무 와서 우산을 썼는데도 신발이 다 젖었다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d4",
+   "cluster": null,
+   "key": "d4a"
+  }
+ },
+ {
+  "id": "e381",
+  "run": 96,
+  "text": "회사 근처 단골 카페 사장님 이름은 도윤 씨다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "단골",
+    "도윤"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb10"
+  }
+ },
+ {
+  "id": "e382",
+  "run": 96,
+  "text": "회사 워크숍 장소가 가평 펜션으로 정해졌다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "가평"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d8",
+   "cluster": null,
+   "key": "d8a"
+  }
+ },
+ {
+  "id": "e383",
+  "run": 97,
+  "text": "워크숍 장소 확정: 가평 펜션.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "가평"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d8",
+   "cluster": null,
+   "key": "d8b"
+  }
+ },
+ {
+  "id": "e384",
+  "run": 97,
+  "text": "부동산이랑 같이 본 첫 번째 집은 남향인데 엘리베이터가 없었다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c9",
+   "key": "c9_1"
+  }
+ },
+ {
+  "id": "e385",
+  "run": 97,
+  "text": "재경이가 마라톤 완주 메달을 자랑했다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "재경"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg27"
+  }
+ },
+ {
+  "id": "e386",
+  "run": 97,
+  "text": "남궁철 사장님이 청첩장 인쇄를 무료로 해 주셨다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "남궁철"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg20"
+  }
+ },
+ {
+  "id": "e387",
+  "run": 97,
+  "text": "정형외과에서 무릎 엑스레이를 찍었는데 연골은 괜찮다고 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s4"
+  }
+ },
+ {
+  "id": "e388",
+  "run": 97,
+  "text": "시장 정육점에서 국거리 소고기를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c13",
+   "key": "c13_2"
+  }
+ },
+ {
+  "id": "e389",
+  "run": 97,
+  "text": "점심시간에 은행에 가서 분실한 체크카드를 재발급받았다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d5",
+   "cluster": null,
+   "key": "d5a"
+  }
+ },
+ {
+  "id": "e390",
+  "run": 97,
+  "text": "생수 정기 배송 요일을 월요일로 다시 변경했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": "water_delivery",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "water_delivery3"
+  }
+ },
+ {
+  "id": "e391",
+  "run": 97,
+  "text": "안경테가 부러져서 새로 맞췄다. 뿔테로 바꿨다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s52"
+  }
+ },
+ {
+  "id": "e392",
+  "run": 97,
+  "text": "수아랑 브런치 카페 웨이팅만 사십 분 했다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "수아"
+   ],
+   "series": "brunch",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "brunch5"
+  }
+ },
+ {
+  "id": "e393",
+  "run": 98,
+  "text": "아파트 단지 벚꽃이 활짝 펴서 산책을 나갔다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s159"
+  }
+ },
+ {
+  "id": "e394",
+  "run": 98,
+  "text": "폭우. 우산 써도 신발 다 젖음.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d4",
+   "cluster": null,
+   "key": "d4b"
+  }
+ },
+ {
+  "id": "e395",
+  "run": 98,
+  "text": "동생이 휴대폰 번호를 010-3375-6621로 새로 개통했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": null,
+   "version": "sibling_phone",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "sibling_phone3"
+  }
+ },
+ {
+  "id": "e396",
+  "run": 98,
+  "text": "중고차 앱에서 본 모닝은 사고 이력이 있었다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c6",
+   "key": "c6_2"
+  }
+ },
+ {
+  "id": "e397",
+  "run": 98,
+  "text": "일본어 학원에서 가타카나 쪽지 시험을 봤는데 두 개 틀렸다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s72"
+  }
+ },
+ {
+  "id": "e398",
+  "run": 98,
+  "text": "백화점 세일에서 겨울 코트를 반값에 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s49"
+  }
+ },
+ {
+  "id": "e399",
+  "run": 98,
+  "text": "이태원 타코 가게에서 고수 빼 달라는 말을 깜빡했다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [
+    "이태원"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s92"
+  }
+ },
+ {
+  "id": "e400",
+  "run": 99,
+  "text": "엄마랑 전화했다. 이모가 이사했다고 하신다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "mom_call",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mom_call4"
+  }
+ },
+ {
+  "id": "e401",
+  "run": 99,
+  "text": "회사 건물 1층 편의점 알바생은 지호다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "1층 편의점 알바",
+    "지호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb29"
+  }
+ },
+ {
+  "id": "e402",
+  "run": 99,
+  "text": "코스트코 주차장이 꽉 차서 삼십 분을 돌았다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [
+    "코스트코"
+   ],
+   "series": "costco",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "costco3"
+  }
+ },
+ {
+  "id": "e403",
+  "run": 99,
+  "text": "조카 유치원 담임 선생님은 한별 선생님이다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "조카 유치원 담임",
+    "한별"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb22"
+  }
+ },
+ {
+  "id": "e404",
+  "run": 99,
+  "text": "회사 동료 결혼식 축의금으로 십만 원을 냈다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d31",
+   "cluster": null,
+   "key": "d31a"
+  }
+ },
+ {
+  "id": "e405",
+  "run": 99,
+  "text": "체크카드 분실해서 점심에 은행 가서 재발급.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d5",
+   "cluster": null,
+   "key": "d5b"
+  }
+ },
+ {
+  "id": "e406",
+  "run": 99,
+  "text": "지하철에 우산을 두고 내려서 유실물 센터에 전화했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s81"
+  }
+ },
+ {
+  "id": "e407",
+  "run": 99,
+  "text": "호두가 장난감 쥐를 삼켜서 동물병원에 다녀왔다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "호두"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg26"
+  }
+ },
+ {
+  "id": "e408",
+  "run": 100,
+  "text": "같은 팀 인턴 이름은 백승호다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "백승호",
+    "팀 인턴"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb34"
+  }
+ },
+ {
+  "id": "e409",
+  "run": 100,
+  "text": "도윤 씨가 라테 아트 대회에서 은상을 탔다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "도윤"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg10"
+  }
+ },
+ {
+  "id": "e410",
+  "run": 100,
+  "text": "재택근무 날 화상 회의 중에 인터넷이 끊겨서 진땀을 뺐다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s25"
+  }
+ },
+ {
+  "id": "e411",
+  "run": 100,
+  "text": "두 번째 이삿짐센터는 견적이 구십만 원이었지만 사다리차 비용이 따로였다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c2",
+   "key": "c2_2"
+  }
+ },
+ {
+  "id": "e412",
+  "run": 100,
+  "text": "동료 결혼식 축의금 10만 원.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d31",
+   "cluster": null,
+   "key": "d31b"
+  }
+ },
+ {
+  "id": "e413",
+  "run": 101,
+  "text": "주차 자리를 B3 22번으로 다시 배정받았다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": "parking_spot",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "parking_spot3"
+  }
+ },
+ {
+  "id": "e414",
+  "run": 101,
+  "text": "제천 청풍호에서 케이블카를 탔다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "제천",
+    "청풍호"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s135"
+  }
+ },
+ {
+  "id": "e415",
+  "run": 102,
+  "text": "비염 때문에 이비인후과에 갔더니 코 스프레이를 처방해 줬다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s8"
+  }
+ },
+ {
+  "id": "e416",
+  "run": 102,
+  "text": "아침에 알람을 못 듣고 늦잠을 자서 반차를 썼다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d37",
+   "cluster": null,
+   "key": "d37a"
+  }
+ },
+ {
+  "id": "e417",
+  "run": 102,
+  "text": "백구가 새끼를 다섯 마리나 낳았다고 들었다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "백구"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg4"
+  }
+ },
+ {
+  "id": "e418",
+  "run": 102,
+  "text": "혜린이랑 전시회에 가서 미디어아트를 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "혜린"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s113"
+  }
+ },
+ {
+  "id": "e419",
+  "run": 103,
+  "text": "아침에 체중을 재 보니 칠십이 킬로였다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d11",
+   "cluster": null,
+   "key": "d11a"
+  }
+ },
+ {
+  "id": "e420",
+  "run": 103,
+  "text": "앞집 동갑내기 이웃 이름은 재경이다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "앞집 이웃",
+    "재경"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb27"
+  }
+ },
+ {
+  "id": "e421",
+  "run": 103,
+  "text": "우리 팀 막내 다은 씨 고향은 통영이다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [
+    "다은",
+    "통영"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb6"
+  }
+ },
+ {
+  "id": "e422",
+  "run": 103,
+  "text": "아침 수영에서 배영 턴 연습을 했다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "swim",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "swim5"
+  }
+ },
+ {
+  "id": "e423",
+  "run": 104,
+  "text": "치킨을 시켰는데 한 시간 넘게 안 와서 취소했다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d9",
+   "cluster": null,
+   "key": "d9a"
+  }
+ },
+ {
+  "id": "e424",
+  "run": 104,
+  "text": "배드민턴 동호회에서 스매시 연습만 했다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "badminton",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "badminton3"
+  }
+ },
+ {
+  "id": "e425",
+  "run": 104,
+  "text": "보험 설계사와 실손 보험 갱신 상담을 했다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s130"
+  }
+ },
+ {
+  "id": "e426",
+  "run": 104,
+  "text": "코스트코에서 대용량 세제를 샀다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [
+    "코스트코"
+   ],
+   "series": "costco",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "costco4"
+  }
+ },
+ {
+  "id": "e427",
+  "run": 104,
+  "text": "길드 레이드에서 전설 무기가 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "raid",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "raid3"
+  }
+ },
+ {
+  "id": "e428",
+  "run": 104,
+  "text": "야근 끝나고 경비실에 출입 기록을 남겼다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": "overtime",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "overtime5"
+  }
+ },
+ {
+  "id": "e429",
+  "run": 104,
+  "text": "사무실 출입문 비밀번호를 1597로 또 바꿨다고 공지가 왔다.",
+  "important": true,
+  "labels": {
+   "topic": "계정",
+   "entities": [],
+   "series": null,
+   "version": "door",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "door3"
+  }
+ },
+ {
+  "id": "e430",
+  "run": 104,
+  "text": "캠핑장에서 텐트를 치다가 폴대 하나를 잃어버렸다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s63"
+  }
+ },
+ {
+  "id": "e431",
+  "run": 104,
+  "text": "윗집에 새로 이사 온 부부는 둘 다 수의사라고 한다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "수의사 부부",
+    "윗집"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb9"
+  }
+ },
+ {
+  "id": "e432",
+  "run": 104,
+  "text": "새로 산 차 딜러는 오준석 과장이다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [
+    "오준석",
+    "차 딜러"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb32"
+  }
+ },
+ {
+  "id": "e433",
+  "run": 104,
+  "text": "알람 못 들음. 늦잠 자서 반차.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d37",
+   "cluster": null,
+   "key": "d37b"
+  }
+ },
+ {
+  "id": "e434",
+  "run": 105,
+  "text": "치킨 배달 1시간 넘게 안 옴. 결국 취소.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d9",
+   "cluster": null,
+   "key": "d9b"
+  }
+ },
+ {
+  "id": "e435",
+  "run": 105,
+  "text": "아침 체중 72킬로.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d11",
+   "cluster": null,
+   "key": "d11b"
+  }
+ },
+ {
+  "id": "e436",
+  "run": 105,
+  "text": "플라워 클래스에서 튤립 바구니를 만들었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "flower",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "flower4"
+  }
+ },
+ {
+  "id": "e437",
+  "run": 106,
+  "text": "팀원 독감이라 대신 발표함.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d27",
+   "cluster": null,
+   "key": "d27b"
+  }
+ },
+ {
+  "id": "e438",
+  "run": 106,
+  "text": "노트북 거치대를 샀더니 목이 훨씬 편해졌다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s127"
+  }
+ },
+ {
+  "id": "e439",
+  "run": 106,
+  "text": "화분 물 과다로 뿌리 썩음. 새로 산 거였는데.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d6",
+   "cluster": null,
+   "key": "d6b"
+  }
+ },
+ {
+  "id": "e440",
+  "run": 106,
+  "text": "오랜만에 고등학교 친구 지훈이를 만나 볼링을 쳤다. 내가 두 판 다 졌다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [
+    "지훈"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s33"
+  }
+ },
+ {
+  "id": "e441",
+  "run": 106,
+  "text": "한별 선생님이 학부모 상담 주간 안내문을 보냈다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "한별"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg22"
+  }
+ },
+ {
+  "id": "e442",
+  "run": 106,
+  "text": "거실 형광등이 나가서 LED 전구로 갈았다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s67"
+  }
+ },
+ {
+  "id": "e443",
+  "run": 106,
+  "text": "새로 산 화분에 물을 너무 많이 줘서 뿌리가 썩었다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d6",
+   "cluster": null,
+   "key": "d6a"
+  }
+ },
+ {
+  "id": "e444",
+  "run": 106,
+  "text": "나비 사료를 연어 맛으로 바꿨더니 잘 먹는다.",
+  "important": false,
+  "labels": {
+   "topic": "반려동물",
+   "entities": [
+    "나비"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s77"
+  }
+ },
+ {
+  "id": "e445",
+  "run": 106,
+  "text": "독감 걸린 팀원 대신 발표를 맡았다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d27",
+   "cluster": null,
+   "key": "d27a"
+  }
+ },
+ {
+  "id": "e446",
+  "run": 106,
+  "text": "김포 공항에서 비행기가 기상 악화로 두 시간 지연됐다.",
+  "important": false,
+  "labels": {
+   "topic": "여행",
+   "entities": [
+    "김포"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c14",
+   "key": "c14_1"
+  }
+ },
+ {
+  "id": "e447",
+  "run": 107,
+  "text": "족저근막염 때문에 깔창을 맞췄다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s91"
+  }
+ },
+ {
+  "id": "e448",
+  "run": 107,
+  "text": "한강에서 자전거를 타다가 체인이 빠져서 한참 고생했다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s38"
+  }
+ },
+ {
+  "id": "e449",
+  "run": 107,
+  "text": "막내 이모가 하는 식당 이름은 '두레'다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [
+    "두레",
+    "이모"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb13"
+  }
+ },
+ {
+  "id": "e450",
+  "run": 108,
+  "text": "길드 레이드 인원이 모자라서 취소됐다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "raid",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "raid4"
+  }
+ },
+ {
+  "id": "e451",
+  "run": 108,
+  "text": "회사 앞 약국 약사님 이름은 정다솜이다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "정다솜",
+    "회사 앞 약국"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb23"
+  }
+ },
+ {
+  "id": "e452",
+  "run": 108,
+  "text": "조깅 중 비 와서 중간에 귀가.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d30",
+   "cluster": null,
+   "key": "d30b"
+  }
+ },
+ {
+  "id": "e453",
+  "run": 108,
+  "text": "소개팅에서 만난 사람이 등산을 좋아한다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c3",
+   "key": "c3_1"
+  }
+ },
+ {
+  "id": "e454",
+  "run": 108,
+  "text": "엄마랑 한참 전화했다. 무릎이 아프시다고 했다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "mom_call",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mom_call5"
+  }
+ },
+ {
+  "id": "e455",
+  "run": 108,
+  "text": "아침 조깅을 하다가 비가 와서 중간에 돌아왔다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d30",
+   "cluster": null,
+   "key": "d30a"
+  }
+ },
+ {
+  "id": "e456",
+  "run": 109,
+  "text": "배드민턴 동호회 끝나고 다 같이 냉면을 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "badminton",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "badminton4"
+  }
+ },
+ {
+  "id": "e457",
+  "run": 109,
+  "text": "수의사 부부가 연 동물병원이 상가 일 층에 생겼다.",
+  "important": false,
+  "labels": {
+   "topic": "이웃",
+   "entities": [
+    "수의사 부부"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mg9"
+  }
+ },
+ {
+  "id": "e458",
+  "run": 109,
+  "text": "운동 끝나고 단백질 셰이크를 처음 먹어 봤다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d41",
+   "cluster": null,
+   "key": "d41a"
+  }
+ },
+ {
+  "id": "e459",
+  "run": 109,
+  "text": "본가에 들러서 아빠 컴퓨터를 고쳐 드렸다.",
+  "important": false,
+  "labels": {
+   "topic": "가족",
+   "entities": [],
+   "series": "home_visit",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "home_visit5"
+  }
+ },
+ {
+  "id": "e460",
+  "run": 109,
+  "text": "음악 스트리밍 요금제를 학생 할인으로 바꿔서 오천오백 원이 됐다.",
+  "important": true,
+  "labels": {
+   "topic": "돈",
+   "entities": [],
+   "series": null,
+   "version": "music_fee",
+   "version_index": 3,
+   "dup": null,
+   "cluster": null,
+   "key": "music_fee3"
+  }
+ },
+ {
+  "id": "e461",
+  "run": 109,
+  "text": "망원동 수제버거 가게에서 트러플 버거를 먹었다. 감자튀김이 눅눅해서 아쉬웠다.",
+  "important": false,
+  "labels": {
+   "topic": "음식",
+   "entities": [
+    "망원동"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s11"
+  }
+ },
+ {
+  "id": "e462",
+  "run": 109,
+  "text": "봉사활동으로 유기견 보호소에서 견사 청소를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "생활",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s157"
+  }
+ },
+ {
+  "id": "e463",
+  "run": 110,
+  "text": "피아노 학원 원장님 이름은 윤슬기다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [
+    "윤슬기",
+    "피아노 학원 원장님"
+   ],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "mb19"
+  }
+ },
+ {
+  "id": "e464",
+  "run": 110,
+  "text": "엑셀 피벗 테이블 쓰는 법을 옆자리 대리님께 배웠다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s23"
+  }
+ },
+ {
+  "id": "e465",
+  "run": 110,
+  "text": "일주일 동안 저녁에 탄수화물을 끊었더니 이 킬로가 빠졌다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s90"
+  }
+ },
+ {
+  "id": "e466",
+  "run": 110,
+  "text": "운동 후 단백질 셰이크 첫 시도.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": "d41",
+   "cluster": null,
+   "key": "d41b"
+  }
+ },
+ {
+  "id": "e467",
+  "run": 111,
+  "text": "중고거래 앱으로 안 쓰는 전자레인지를 만 오천 원에 팔았다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s48"
+  }
+ },
+ {
+  "id": "e468",
+  "run": 112,
+  "text": "내 생일에 팀원들이 깜짝 케이크를 준비해 줬다.",
+  "important": false,
+  "labels": {
+   "topic": "친구",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": "c11",
+   "key": "c11_1"
+  }
+ },
+ {
+  "id": "e469",
+  "run": 112,
+  "text": "엔진오일을 교체하고 와이퍼도 새로 갈았다.",
+  "important": false,
+  "labels": {
+   "topic": "차",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s151"
+  }
+ },
+ {
+  "id": "e470",
+  "run": 113,
+  "text": "택배가 다른 동으로 잘못 배송돼서 찾으러 갔다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s142"
+  }
+ },
+ {
+  "id": "e471",
+  "run": 113,
+  "text": "코스트코 푸드코트에서 피자를 먹었다.",
+  "important": false,
+  "labels": {
+   "topic": "쇼핑",
+   "entities": [
+    "코스트코"
+   ],
+   "series": "costco",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "costco5"
+  }
+ },
+ {
+  "id": "e472",
+  "run": 114,
+  "text": "길드 레이드 끝나고 음성 채팅으로 수다를 떨었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "raid",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "raid5"
+  }
+ },
+ {
+  "id": "e473",
+  "run": 115,
+  "text": "신입 사원 온보딩 자료를 만들었다. 슬라이드가 마흔 장이 넘었다.",
+  "important": true,
+  "labels": {
+   "topic": "업무",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s18"
+  }
+ },
+ {
+  "id": "e474",
+  "run": 115,
+  "text": "배드민턴 동호회에서 처음으로 대회 출전 얘기가 나왔다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "badminton",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "badminton5"
+  }
+ },
+ {
+  "id": "e475",
+  "run": 115,
+  "text": "내과 정기 진료 갔는데 대기가 한 시간이었다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "clinic",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "clinic4"
+  }
+ },
+ {
+  "id": "e476",
+  "run": 115,
+  "text": "알고리즘 스터디에서 이분 탐색 실수 정리를 했다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": "algo",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "algo4"
+  }
+ },
+ {
+  "id": "e477",
+  "run": 115,
+  "text": "싱크대 배수구가 막혀서 뚫어뻥으로 겨우 뚫었다.",
+  "important": false,
+  "labels": {
+   "topic": "집",
+   "entities": [],
+   "series": null,
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "s140"
+  }
+ },
+ {
+  "id": "e478",
+  "run": 116,
+  "text": "플라워 클래스에서 드라이플라워 액자를 만들었다.",
+  "important": false,
+  "labels": {
+   "topic": "취미",
+   "entities": [],
+   "series": "flower",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "flower5"
+  }
+ },
+ {
+  "id": "e479",
+  "run": 119,
+  "text": "알고리즘 스터디 끝나고 모의 코딩 테스트를 봤다.",
+  "important": false,
+  "labels": {
+   "topic": "공부",
+   "entities": [],
+   "series": "algo",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "algo5"
+  }
+ },
+ {
+  "id": "e480",
+  "run": 119,
+  "text": "내과 정기 진료에서 체중을 줄이라는 말을 들었다.",
+  "important": true,
+  "labels": {
+   "topic": "건강",
+   "entities": [],
+   "series": "clinic",
+   "version": null,
+   "version_index": null,
+   "dup": null,
+   "cluster": null,
+   "key": "clinic5"
+  }
+ }
+]
