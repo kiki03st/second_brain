@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from brain.calc import combo as C
-from brain.calc import nx_contrast, ppr, ppr_soft
+from brain.calc import nx_contrast
 
 DATA = Path(__file__).resolve().parent / "data" / "combo" / "combo.json"
 TIERS = ("T1", "T2", "T3")
@@ -303,16 +303,7 @@ TABLES = {"rules": C.S1_RULES, "arms": C.ARMS, "rescore": C.RESCORE}
 
 
 
-def _ppr_soft_arm(ctx):
-    toks = ctx["toks"]
-    return ppr_soft.episode_scores(ppr.build_graph(toks), len(toks), ctx["qtok"],
-                                   nx_contrast.kiwi_similarity(ctx["kiwi"]))
-
-
-ATTEMPTS = {
-    "A3": {"name": "A3 PPR soft seeds", "slot": "s3", "original": "ppr",
-           "variant": "ppr_soft", "table": "arms", "impl": _ppr_soft_arm},
-}
+ATTEMPTS = {}
 
 
 def tables_for(prior):
