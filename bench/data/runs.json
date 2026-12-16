@@ -1,0 +1,16 @@
+{
+  "note": "Runs replayed in order through brain.run.process and brain.roles.threat_learning.learn, starting from bench/data/memory.json. `cut` removes connections (a, b) for that run only, the way tests/test_roles.py cuts ctx-A1 -> ctx-A4 so the language role fails and that failure is the harm. `gates` overrides the default relay gates. The memory's third trace (tool_result at VPL) is a hand-written sample: no run in this model arrives at VPL; it is there so a learned cue outside Cx exists.",
+  "runs": [
+    {"kind": "human_text", "content": "배포해줘", "roles": ["language", "threat_learning"], "goal": "배포", "cut": [["ctx-A1", "ctx-A4"]]},
+    {"kind": "human_text", "content": "배포를 해 주세요", "roles": ["language", "threat_learning"], "goal": "배포", "cut": [["ctx-A1", "ctx-A4"]]},
+    {"kind": "human_text", "content": "배포 다시", "roles": ["language", "threat_learning"], "goal": "다른 일", "cut": [["ctx-A1", "ctx-A4"]]},
+    {"kind": "attachment", "content": "견적서.pdf", "roles": ["sensory_processing", "declarative_memory", "threat_learning"]},
+    {"kind": "human_text", "content": "배포해줘", "roles": ["language", "threat_learning"]},
+    {"kind": "tool_result", "content": "빌드 실패", "roles": ["working_memory", "threat_learning"], "goal": "빌드 고치기"},
+    {"kind": "human_text", "content": "배포해줘", "roles": ["language", "threat_learning"]},
+    {"kind": "human_text", "content": "배포해줘", "roles": ["language", "threat_learning"], "gates": {"MG": "closed"}},
+    {"kind": "human_text", "content": "배포해줘", "roles": ["language", "threat_learning"]},
+    {"kind": "human_text", "content": "배포해줘", "roles": ["language", "threat_learning"]},
+    {"kind": "human_text", "content": "배포 보고서", "roles": ["language", "threat_learning"], "focus": "배포", "cut": [["ctx-A1", "ctx-A4"]]}
+  ]
+}

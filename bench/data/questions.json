@@ -1,0 +1,16 @@
+{
+  "note": "Questions over the loaded structure, the sample threat memory and the replayed run records (bench/data/runs.json). Runs are numbered from 1. Each is answered twice, in SPARQL over the rdflib graph and in plain Python over Brain and the records; the two answers are compared. `expected` says where SPARQL is expected to help or not, written before implementation.",
+  "questions": [
+    {"id": "threat_ibn", "text": "기록된 실행에서 위협 역할(threat_learning)이 지나간 연결 중 출처가 openstax_ibn인 연결 (a, b)", "answer": "set of (a, b)", "expected": "helps: join of records and structure"},
+    {"id": "amg_connected", "text": "Amg 안(모든 깊이, Amg 자신 제외)의 영역 중 연결이 하나라도 있는 영역", "answer": "set of region ids", "expected": "helps: transitive part-of with a property path"},
+    {"id": "cue_under_cx", "text": "최종 위협 기억의 학습된 단서(소거 안 된 것) 중 도착 영역의 조상에 Cx가 있는 단서 (kind, region)", "answer": "set of (kind, region)", "expected": "helps: transitive ancestor"},
+    {"id": "count_by_source", "text": "출처별 연결 수", "answer": "set of (source, count)", "expected": "neutral: aggregation"},
+    {"id": "textbook_reach", "text": "ctx-A1에서 방향 있는 교과서 연결(pathway_textbook)만 따라 한 단계 이상 갈 수 있는 영역", "answer": "set of region ids", "expected": "helps if the path is a single predicate; connections are nodes, so it may not"},
+    {"id": "failed_roles", "text": "실행마다 실패한 역할 (실행 번호, 역할)", "answer": "set of (run, role)", "expected": "neutral: lookup in records"},
+    {"id": "th_isolated_children", "text": "TH의 직계 자식 중 연결이 하나도 없는 영역", "answer": "set of region ids", "expected": "neutral: negation"},
+    {"id": "first_extinction", "text": "위협 역할이 소거 단계(단계 4)를 처음 걸은 실행 번호", "answer": "int or null", "expected": "neutral: MIN aggregation"},
+    {"id": "auditory_sections", "text": "auditory 네트워크에 소속된 영역들의 부모 영역(중복 없이)", "answer": "set of region ids", "expected": "neutral: join"},
+    {"id": "language_walk_order", "text": "실행 1에서 language 역할이 걸은 영역을 처음 지나간 순서대로 (중복 없이)", "answer": "list of region ids", "expected": "does not help: RDF has no order, the export must carry an index"},
+    {"id": "shortest_hops", "text": "지나갈 수 있는 연결(방향 없는 연결은 양쪽으로)로 ctx-A1에서 Hy까지 가는 최소 단계 수", "answer": "int or null", "expected": "fails: SPARQL 1.1 property paths do not return a path length"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "traces": [
+    {"kind": "attachment", "region": "ctx-V1", "context": "견적서 검토", "quiet": 1, "extinguished": false},
+    {"kind": "tool_result", "region": "ctx-3b", "context": null, "quiet": 3, "extinguished": true},
+    {"kind": "tool_result", "region": "VPL", "context": "빌드 고치기", "quiet": 0, "extinguished": false}
+  ]
+}
