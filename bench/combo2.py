@@ -255,7 +255,19 @@ def interval(correct, idx, rs):
 
 # Attempts under trial (not yet decided). A decided attempt is either kept (moved to
 # C2.REPAIRS) or reverted (deleted; its record stays in docs/bench/combo2.md).
-ATTEMPTS = {}
+from brain.calc import om_recency, om_recency_hl25  # noqa: E402  (attempt A4)
+
+
+def _rescore_recency_hl25(rel, runs, important, now):
+    w = [om_recency.weight(i) for i in important]
+    rec = [om_recency_hl25.recency(now, r) for r in runs]
+    return om_recency.recall_scores(rel, w, rec)
+
+
+ATTEMPTS = {
+    "A4": {"name": "A4 recency half-life 25", "slot": "s6a", "original": "recency",
+           "variant": "recency_hl25", "table": "rescore", "impl": _rescore_recency_hl25},
+}
 
 
 def _watch_line(b0, b1, label, c, mode):
