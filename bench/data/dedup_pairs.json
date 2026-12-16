@@ -1,0 +1,4 @@
+{
+ "description": "Text dedup labels for hs-observation, criterion 4. Episodes: bench/data/episodes.json (copied unchanged from origin/claude/calc-bm25). Positive pairs: the near-duplicate pairs e51-e60 named in the criteria (same sentence, one detail different). Every other pair of the 60 episodes is negative.",
+ "positive_pairs": [["e51", "e52"], ["e53", "e54"], ["e55", "e56"], ["e57", "e58"], ["e59", "e60"]]
+}

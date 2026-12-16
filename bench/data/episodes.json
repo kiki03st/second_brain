@@ -1,0 +1,486 @@
+{
+ "description": "Hand-written Korean episodes as an agent would see them. failure/reward feed the importance label (1 if failure or |reward| >= 1). last_retrieved_run = (n*37) % 100 for episode n, a fixed spread chosen without looking at the queries; now_run is the current run. Episodes e31-e40 are multihop targets, e41-e50 their intermediates, e51-e60 near-duplicate pairs.",
+ "now_run": 100,
+ "episodes": [
+  {
+   "id": "e01",
+   "kind": "error",
+   "text": "배포 스크립트 실행 결과: ERR_CONN_REFUSED 127.0.0.1:5432 연결이 거부되었습니다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 37
+  },
+  {
+   "id": "e02",
+   "kind": "request",
+   "text": "config.yaml 의 timeout 값을 30에서 60으로 바꿔 주세요",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 74
+  },
+  {
+   "id": "e03",
+   "kind": "tool_result",
+   "text": "PR #482 리뷰 코멘트: 함수 이름을 더 구체적으로 지으라는 지적",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 11
+  },
+  {
+   "id": "e04",
+   "kind": "tool_result",
+   "text": "pytest 결과 tests/test_relay.py 에서 3개 실패",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 48
+  },
+  {
+   "id": "e05",
+   "kind": "request",
+   "text": "Postgres 15 로 데이터베이스 버전을 올리자는 제안",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 85
+  },
+  {
+   "id": "e06",
+   "kind": "tool_result",
+   "text": "슬랙 #infra 채널에 디스크 용량 경고가 올라왔다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 22
+  },
+  {
+   "id": "e07",
+   "kind": "error",
+   "text": "HTTP 503 응답이 게이트웨이에서 반복해서 돌아왔다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 59
+  },
+  {
+   "id": "e08",
+   "kind": "request",
+   "text": "김하늘 님이 회의록을 노션에 올려 달라고 부탁했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 96
+  },
+  {
+   "id": "e09",
+   "kind": "error",
+   "text": "환경 변수 PAYMENT_API_KEY 가 비어 있어서 요청이 거절됨",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 33
+  },
+  {
+   "id": "e10",
+   "kind": "tool_result",
+   "text": "커밋 a3f9c21 에서 빌드가 깨졌다는 CI 알림",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 70
+  },
+  {
+   "id": "e11",
+   "kind": "request",
+   "text": "운영 서버에 새 버전을 배포해 줘",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 7
+  },
+  {
+   "id": "e12",
+   "kind": "tool_result",
+   "text": "로그 파일을 압축해서 백업 폴더로 옮겼다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 44
+  },
+  {
+   "id": "e13",
+   "kind": "tool_result",
+   "text": "회원 가입 화면의 버튼 색을 파란색으로 바꿨습니다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 81
+  },
+  {
+   "id": "e14",
+   "kind": "tool_result",
+   "text": "캐시를 비우니 페이지가 빠르게 열렸다",
+   "failure": false,
+   "reward": 1,
+   "last_retrieved_run": 18
+  },
+  {
+   "id": "e15",
+   "kind": "request",
+   "text": "테스트를 돌리기 전에 의존성을 설치해야 한다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 55
+  },
+  {
+   "id": "e16",
+   "kind": "tool_result",
+   "text": "사용자가 비밀번호를 잊어버려서 재설정 메일을 보냈다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 92
+  },
+  {
+   "id": "e17",
+   "kind": "request",
+   "text": "보고서 초안을 내일까지 검토해 주실 수 있나요",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 29
+  },
+  {
+   "id": "e18",
+   "kind": "tool_result",
+   "text": "이미지 크기를 줄여서 업로드 속도를 높였다",
+   "failure": false,
+   "reward": 1,
+   "last_retrieved_run": 66
+  },
+  {
+   "id": "e19",
+   "kind": "request",
+   "text": "주간 회의 시간을 목요일 오후로 옮기자고 했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 3
+  },
+  {
+   "id": "e20",
+   "kind": "tool_result",
+   "text": "번역 파일에 빠진 문장을 채워 넣었습니다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 40
+  },
+  {
+   "id": "e21",
+   "kind": "error",
+   "text": "새벽에 서버가 죽어서 사이트가 안 열렸다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 77
+  },
+  {
+   "id": "e22",
+   "kind": "tool_result",
+   "text": "월급 지급일이 25일에서 20일로 앞당겨졌다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 14
+  },
+  {
+   "id": "e23",
+   "kind": "request",
+   "text": "노트북이 너무 느려서 새 컴퓨터를 주문했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 51
+  },
+  {
+   "id": "e24",
+   "kind": "request",
+   "text": "고객이 환불을 요청하는 메일을 보냈다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 88
+  },
+  {
+   "id": "e25",
+   "kind": "tool_result",
+   "text": "회의실 예약을 취소했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 25
+  },
+  {
+   "id": "e26",
+   "kind": "tool_result",
+   "text": "문서의 오타를 고쳤다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 62
+  },
+  {
+   "id": "e27",
+   "kind": "error",
+   "text": "프린터에 종이가 걸려서 출력이 멈췄다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 99
+  },
+  {
+   "id": "e28",
+   "kind": "tool_result",
+   "text": "팀장님이 칭찬해 주셨다",
+   "failure": false,
+   "reward": 1,
+   "last_retrieved_run": 36
+  },
+  {
+   "id": "e29",
+   "kind": "tool_result",
+   "text": "비가 와서 야외 행사를 미뤘다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 73
+  },
+  {
+   "id": "e30",
+   "kind": "tool_result",
+   "text": "데이터베이스 접속 암호를 새것으로 교체했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 10
+  },
+  {
+   "id": "e31",
+   "kind": "tool_result",
+   "text": "민수 님은 휴가 중이라 금요일에 출근한다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 47
+  },
+  {
+   "id": "e32",
+   "kind": "tool_result",
+   "text": "jwt-lite 2.3 에서 토큰 만료 검사가 빠졌다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 84
+  },
+  {
+   "id": "e33",
+   "kind": "tool_result",
+   "text": "지수 님 전화번호는 010-1234-5678",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 21
+  },
+  {
+   "id": "e34",
+   "kind": "tool_result",
+   "text": "박 이사는 이번 주 내내 해외 출장이다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 58
+  },
+  {
+   "id": "e35",
+   "kind": "tool_result",
+   "text": "플랫폼팀은 이번 달 말까지 코드 동결이다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 95
+  },
+  {
+   "id": "e36",
+   "kind": "tool_result",
+   "text": "법무 드라이브 접근 권한은 보안팀에 신청해야 한다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 32
+  },
+  {
+   "id": "e37",
+   "kind": "tool_result",
+   "text": "태호 님은 지난달 다른 회사로 이직했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 69
+  },
+  {
+   "id": "e38",
+   "kind": "error",
+   "text": "batch-02 디스크가 90% 찼다는 경고",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 6
+  },
+  {
+   "id": "e39",
+   "kind": "tool_result",
+   "text": "기획 회의는 매주 화요일 10시 3층에서 열린다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 43
+  },
+  {
+   "id": "e40",
+   "kind": "tool_result",
+   "text": "링크웍스 견적서가 아직 도착하지 않았다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 80
+  },
+  {
+   "id": "e41",
+   "kind": "tool_result",
+   "text": "결제 모듈은 민수 님이 맡고 있다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 17
+  },
+  {
+   "id": "e42",
+   "kind": "tool_result",
+   "text": "로그인 오류는 인증 라이브러리 jwt-lite 때문이었다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 54
+  },
+  {
+   "id": "e43",
+   "kind": "tool_result",
+   "text": "디자인 시안은 지수 님이 메일로 보냈다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 91
+  },
+  {
+   "id": "e44",
+   "kind": "tool_result",
+   "text": "다음 분기 예산은 재무팀 박 이사가 승인한다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 28
+  },
+  {
+   "id": "e45",
+   "kind": "tool_result",
+   "text": "검색 API 는 플랫폼팀이 관리한다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 65
+  },
+  {
+   "id": "e46",
+   "kind": "tool_result",
+   "text": "고객사 계약서는 법무 드라이브에 있다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 2
+  },
+  {
+   "id": "e47",
+   "kind": "tool_result",
+   "text": "온보딩 문서는 태호 님이 작성했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 39
+  },
+  {
+   "id": "e48",
+   "kind": "tool_result",
+   "text": "야간 배치 작업은 batch-02 머신에서 돈다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 76
+  },
+  {
+   "id": "e49",
+   "kind": "tool_result",
+   "text": "모바일 앱 출시 날짜는 기획 회의에서 결정한다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 13
+  },
+  {
+   "id": "e50",
+   "kind": "tool_result",
+   "text": "번역 검수는 외주 업체 링크웍스가 맡는다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 50
+  },
+  {
+   "id": "e51",
+   "kind": "error",
+   "text": "스테이징 서버 배포가 실패했다: 디스크 부족",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 87
+  },
+  {
+   "id": "e52",
+   "kind": "error",
+   "text": "프로덕션 서버 배포가 실패했다: 디스크 부족",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 24
+  },
+  {
+   "id": "e53",
+   "kind": "tool_result",
+   "text": "3월 매출 보고서를 공유 폴더에 올렸다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 61
+  },
+  {
+   "id": "e54",
+   "kind": "tool_result",
+   "text": "4월 매출 보고서를 공유 폴더에 올렸다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 98
+  },
+  {
+   "id": "e55",
+   "kind": "request",
+   "text": "안드로이드 앱에서 로그인 버튼이 눌리지 않는다는 신고",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 35
+  },
+  {
+   "id": "e56",
+   "kind": "request",
+   "text": "iOS 앱에서 로그인 버튼이 눌리지 않는다는 신고",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 72
+  },
+  {
+   "id": "e57",
+   "kind": "tool_result",
+   "text": "users 테이블에 email 인덱스를 추가했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 9
+  },
+  {
+   "id": "e58",
+   "kind": "tool_result",
+   "text": "orders 테이블에 email 인덱스를 추가했다",
+   "failure": false,
+   "reward": 0,
+   "last_retrieved_run": 46
+  },
+  {
+   "id": "e59",
+   "kind": "error",
+   "text": "영어 자막 파일의 싱크가 2초 늦다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 83
+  },
+  {
+   "id": "e60",
+   "kind": "error",
+   "text": "일본어 자막 파일의 싱크가 2초 늦다",
+   "failure": true,
+   "reward": 0,
+   "last_retrieved_run": 20
+  }
+ ]
+}

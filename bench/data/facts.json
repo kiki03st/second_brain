@@ -1,0 +1,4565 @@
+{
+ "description": "Structured facts (subject, attribute, value, run, ended) for hs-observation. facts: in true run order (run, then id), each with the effect it should have. shuffled_arrival: the same fact ids in a seeded random arrival order. observations: the expected final observation per key.",
+ "seed": 20261216,
+ "facts": [
+  {
+   "id": "f232",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 1,
+   "ended": false,
+   "text": "웹 앱의 상태: 읽기 전용",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f264",
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 1,
+   "ended": false,
+   "text": "편도체 모듈의 배포 지역: 서울",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f276",
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 1,
+   "ended": false,
+   "text": "자막 파이프라인의 배포 지역: 버지니아",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f006",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 2,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f067",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 2,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f081",
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 2,
+   "ended": false,
+   "text": "시상 모듈의 담당자: 최유진",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f105",
+   "subject": "결제 서버",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 2,
+   "ended": false,
+   "text": "결제 서버의 담당자: 최유진",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f245",
+   "subject": "해마 모듈",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 2,
+   "ended": false,
+   "text": "해마 모듈의 포트: 8080",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f099",
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 3,
+   "ended": false,
+   "text": "고객 지원팀의 배포 지역: 싱가포르",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f118",
+   "subject": "번역 파이프라인",
+   "attribute": "담당자",
+   "value": "오세린",
+   "run": 3,
+   "ended": false,
+   "text": "번역 파이프라인의 담당자: 오세린",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f068",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 4,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f128",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 4,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f179",
+   "subject": "로그인 서비스",
+   "attribute": "버전",
+   "value": "3.0.0",
+   "run": 4,
+   "ended": false,
+   "text": "로그인 서비스의 버전: 3.0.0",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f129",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 5,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f233",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "시험 운영",
+   "run": 5,
+   "ended": false,
+   "text": "웹 앱의 상태: 시험 운영",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f250",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 5,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f044",
+   "subject": "데이터 웨어하우스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 6,
+   "ended": false,
+   "text": "데이터 웨어하우스의 상태: 읽기 전용",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f110",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 6,
+   "ended": false,
+   "text": "결제 서버의 포트: 9000",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f142",
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 6,
+   "ended": false,
+   "text": "해마 모듈의 배포 지역: 프랑크푸르트",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f288",
+   "subject": "시상 모듈",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 6,
+   "ended": false,
+   "text": "시상 모듈의 배포 지역: 부산",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f069",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 7,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f093",
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "value": "2.0.0",
+   "run": 7,
+   "ended": false,
+   "text": "알림 서비스의 버전: 2.0.0",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f221",
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "value": "박지훈",
+   "run": 7,
+   "ended": false,
+   "text": "주간 보고서의 담당자: 박지훈",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f293",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 7,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 프랑크푸르트",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f111",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 8,
+   "ended": false,
+   "text": "결제 서버의 포트: 8080",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f154",
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 9,
+   "ended": false,
+   "text": "검색 서비스의 배포 지역: 싱가포르",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f171",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 9,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 읽기 전용",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f026",
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 10,
+   "ended": false,
+   "text": "자막 파이프라인의 담당자: 이서연",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f087",
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "value": "3.0.2",
+   "run": 10,
+   "ended": false,
+   "text": "데이터 웨어하우스의 버전: 3.0.2",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f094",
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "value": "2.0.0",
+   "run": 10,
+   "ended": false,
+   "text": "알림 서비스의 버전: 2.0.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f123",
+   "subject": "번역 파이프라인",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 10,
+   "ended": false,
+   "text": "번역 파이프라인의 포트: 6379",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f258",
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "value": "3.0.2",
+   "run": 10,
+   "ended": false,
+   "text": "해마 모듈의 버전: 3.0.2",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f027",
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 12,
+   "ended": false,
+   "text": "자막 파이프라인의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f095",
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 13,
+   "ended": false,
+   "text": "알림 서비스의 버전: 2.1.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f062",
+   "subject": "모바일 앱",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 14,
+   "ended": false,
+   "text": "모바일 앱의 배포 지역: 도쿄",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f007",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 15,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f020",
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 15,
+   "ended": false,
+   "text": "검색 서비스의 상태: 정상",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f227",
+   "subject": "결제 서버",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 15,
+   "ended": false,
+   "text": "결제 서버의 배포 지역: 프랑크푸르트",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f270",
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 16,
+   "ended": false,
+   "text": "고객 지원팀의 포트: 8080",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f070",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 17,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f228",
+   "subject": "결제 서버",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 17,
+   "ended": false,
+   "text": "결제 서버의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f014",
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "value": "오세린",
+   "run": 18,
+   "ended": false,
+   "text": "해마 모듈의 담당자: 오세린",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f057",
+   "subject": "로그인 서비스",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 18,
+   "ended": false,
+   "text": "로그인 서비스의 담당자: 김민수",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f172",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "시험 운영",
+   "run": 18,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 시험 운영",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f197",
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 19,
+   "ended": false,
+   "text": "로그인 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f203",
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 19,
+   "ended": false,
+   "text": "로그인 서비스의 포트: 8443",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f063",
+   "subject": "모바일 앱",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 20,
+   "ended": false,
+   "text": "모바일 앱의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f282",
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 20,
+   "ended": false,
+   "text": "알림 서비스의 상태: 읽기 전용",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f301",
+   "subject": "모바일 앱",
+   "attribute": "버전",
+   "value": "3.0.2",
+   "run": 20,
+   "ended": false,
+   "text": "모바일 앱의 버전: 3.0.2",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f001",
+   "subject": "검색 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 21,
+   "ended": false,
+   "text": "검색 서비스의 버전: 1.2.0",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f075",
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 21,
+   "ended": false,
+   "text": "시상 모듈의 포트: 9000",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f100",
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 21,
+   "ended": false,
+   "text": "고객 지원팀의 배포 지역: 싱가포르",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f240",
+   "subject": "모바일 앱",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 21,
+   "ended": false,
+   "text": "모바일 앱의 담당자: 김민수",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f265",
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 21,
+   "ended": false,
+   "text": "편도체 모듈의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f294",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 21,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 부산",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f204",
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 22,
+   "ended": false,
+   "text": "로그인 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f266",
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 22,
+   "ended": false,
+   "text": "편도체 모듈의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f283",
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 22,
+   "ended": false,
+   "text": "알림 서비스의 상태: 읽기 전용",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f038",
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 23,
+   "ended": false,
+   "text": "편도체 모듈의 담당자: 김민수",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f222",
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "value": "박지훈",
+   "run": 23,
+   "ended": false,
+   "text": "주간 보고서의 담당자: 박지훈",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f002",
+   "subject": "검색 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 24,
+   "ended": false,
+   "text": "검색 서비스의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f008",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 24,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f021",
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 24,
+   "ended": false,
+   "text": "검색 서비스의 상태: 정상",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f277",
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 24,
+   "ended": false,
+   "text": "자막 파이프라인의 배포 지역: 버지니아",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f302",
+   "subject": "모바일 앱",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 24,
+   "ended": false,
+   "text": "모바일 앱의 버전: 1.2.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f209",
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 25,
+   "ended": false,
+   "text": "편도체 모듈의 포트: 8443",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f303",
+   "subject": "모바일 앱",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 25,
+   "ended": false,
+   "text": "모바일 앱의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f015",
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "value": "오세린",
+   "run": 26,
+   "ended": false,
+   "text": "해마 모듈의 담당자: 오세린",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f032",
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 26,
+   "ended": false,
+   "text": "모바일 앱의 상태: 읽기 전용",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f251",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 26,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f049",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 27,
+   "ended": false,
+   "text": "웹 앱의 담당자: 김민수",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f289",
+   "subject": "시상 모듈",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 27,
+   "ended": false,
+   "text": "시상 모듈의 배포 지역: 부산",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f119",
+   "subject": "번역 파이프라인",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 28,
+   "ended": false,
+   "text": "번역 파이프라인의 담당자: 윤재원",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f003",
+   "subject": "검색 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 29,
+   "ended": false,
+   "text": "검색 서비스의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f148",
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 30,
+   "ended": false,
+   "text": "번역 파이프라인의 배포 지역: 도쿄",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f189",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 30,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f252",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 30,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f028",
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 31,
+   "ended": false,
+   "text": "자막 파이프라인의 담당자: 윤재원",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f082",
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 31,
+   "ended": false,
+   "text": "시상 모듈의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f120",
+   "subject": "번역 파이프라인",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 31,
+   "ended": false,
+   "text": "번역 파이프라인의 담당자: 윤재원",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f215",
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 31,
+   "ended": false,
+   "text": "데이터 웨어하우스의 포트: 8080",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f223",
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "value": "박지훈",
+   "run": 31,
+   "ended": false,
+   "text": "주간 보고서의 담당자: 박지훈",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f130",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 32,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f229",
+   "subject": "결제 서버",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 32,
+   "ended": false,
+   "text": "결제 서버의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f295",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 32,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 부산",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f016",
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "value": "오세린",
+   "run": 33,
+   "ended": false,
+   "text": "해마 모듈의 담당자: 오세린",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f088",
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "value": "3.0.2",
+   "run": 33,
+   "ended": false,
+   "text": "데이터 웨어하우스의 버전: 3.0.2",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f022",
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 34,
+   "ended": false,
+   "text": "검색 서비스의 상태: 정상",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f136",
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 34,
+   "ended": false,
+   "text": "주간 보고서의 배포 지역: 도쿄",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f160",
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 34,
+   "ended": false,
+   "text": "주간 보고서의 포트: 9000",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f173",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "시험 운영",
+   "run": 34,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 시험 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f009",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 35,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f096",
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 35,
+   "ended": false,
+   "text": "알림 서비스의 버전: 2.1.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f121",
+   "subject": "번역 파이프라인",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 35,
+   "ended": false,
+   "text": "번역 파이프라인의 담당자: 윤재원",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f076",
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 36,
+   "ended": false,
+   "text": "시상 모듈의 포트: 9000",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f216",
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 37,
+   "ended": false,
+   "text": "데이터 웨어하우스의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f234",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "시험 운영",
+   "run": 37,
+   "ended": false,
+   "text": "웹 앱의 상태: 시험 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f039",
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 38,
+   "ended": false,
+   "text": "편도체 모듈의 담당자: 김민수",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f112",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 38,
+   "ended": false,
+   "text": "결제 서버의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f198",
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 38,
+   "ended": false,
+   "text": "로그인 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f205",
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 38,
+   "ended": false,
+   "text": "로그인 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f246",
+   "subject": "해마 모듈",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 39,
+   "ended": false,
+   "text": "해마 모듈의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f278",
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 39,
+   "ended": false,
+   "text": "자막 파이프라인의 배포 지역: 도쿄",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f050",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 40,
+   "ended": false,
+   "text": "웹 앱의 담당자: 윤재원",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f143",
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 40,
+   "ended": false,
+   "text": "해마 모듈의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f235",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 40,
+   "ended": false,
+   "text": "웹 앱의 상태: 장애",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f071",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 41,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f089",
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "value": "1.3.0",
+   "run": 41,
+   "ended": false,
+   "text": "데이터 웨어하우스의 버전: 1.3.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f083",
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 42,
+   "ended": false,
+   "text": "시상 모듈의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f210",
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 42,
+   "ended": false,
+   "text": "편도체 모듈의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f267",
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 42,
+   "ended": false,
+   "text": "편도체 모듈의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f072",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 43,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f101",
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 43,
+   "ended": false,
+   "text": "고객 지원팀의 배포 지역: 싱가포르",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f144",
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 43,
+   "ended": false,
+   "text": "해마 모듈의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f155",
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 43,
+   "ended": false,
+   "text": "검색 서비스의 배포 지역: 싱가포르",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f190",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 44,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f279",
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 44,
+   "ended": false,
+   "text": "자막 파이프라인의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f284",
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 44,
+   "ended": false,
+   "text": "알림 서비스의 상태: 읽기 전용",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f131",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 45,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f166",
+   "subject": "결제 서버",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 45,
+   "ended": false,
+   "text": "결제 서버의 버전: 2.1.0",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f217",
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "value": "5433",
+   "run": 45,
+   "ended": false,
+   "text": "데이터 웨어하우스의 포트: 5433",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f045",
+   "subject": "데이터 웨어하우스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 46,
+   "ended": false,
+   "text": "데이터 웨어하우스의 상태: 읽기 전용",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f102",
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 46,
+   "ended": false,
+   "text": "고객 지원팀의 배포 지역: 버지니아",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f167",
+   "subject": "결제 서버",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 46,
+   "ended": false,
+   "text": "결제 서버의 버전: 2.1.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f253",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 46,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f296",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 46,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 버지니아",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f168",
+   "subject": "결제 서버",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 47,
+   "ended": false,
+   "text": "결제 서버의 버전: 2.1.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f290",
+   "subject": "시상 모듈",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 47,
+   "ended": false,
+   "text": "시상 모듈의 배포 지역: 부산",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f161",
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 48,
+   "ended": false,
+   "text": "주간 보고서의 포트: 9000",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f224",
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 48,
+   "ended": false,
+   "text": "주간 보고서의 담당자: 최유진",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f132",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 50,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f236",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 51,
+   "ended": false,
+   "text": "웹 앱의 상태: 장애",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f247",
+   "subject": "해마 모듈",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 51,
+   "ended": false,
+   "text": "해마 모듈의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f285",
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 51,
+   "ended": false,
+   "text": "알림 서비스의 상태: 장애",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f046",
+   "subject": "데이터 웨어하우스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 53,
+   "ended": false,
+   "text": "데이터 웨어하우스의 상태: 읽기 전용",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f145",
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 53,
+   "ended": false,
+   "text": "해마 모듈의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f174",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 53,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 장애",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f029",
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 54,
+   "ended": false,
+   "text": "자막 파이프라인의 담당자: 윤재원",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f073",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 54,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f084",
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 54,
+   "ended": false,
+   "text": "시상 모듈의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f103",
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 55,
+   "ended": false,
+   "text": "고객 지원팀의 배포 지역: 버지니아",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f191",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 55,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f241",
+   "subject": "모바일 앱",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 55,
+   "ended": false,
+   "text": "모바일 앱의 담당자: 이서연",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f090",
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "value": "1.3.0",
+   "run": 56,
+   "ended": false,
+   "text": "데이터 웨어하우스의 버전: 1.3.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f230",
+   "subject": "결제 서버",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 56,
+   "ended": false,
+   "text": "결제 서버의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f211",
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 57,
+   "ended": false,
+   "text": "편도체 모듈의 포트: 9000",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f162",
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 58,
+   "ended": false,
+   "text": "주간 보고서의 포트: 9000",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f199",
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 58,
+   "ended": false,
+   "text": "로그인 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f113",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 59,
+   "ended": false,
+   "text": "결제 서버의 포트: 8443",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f254",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 59,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f017",
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "value": "정하늘",
+   "run": 60,
+   "ended": false,
+   "text": "해마 모듈의 담당자: 정하늘",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f114",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 60,
+   "ended": false,
+   "text": "결제 서버의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f047",
+   "subject": "데이터 웨어하우스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 61,
+   "ended": false,
+   "text": "데이터 웨어하우스의 상태: 읽기 전용",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f058",
+   "subject": "로그인 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 61,
+   "ended": false,
+   "text": "로그인 서비스의 담당자: 한도윤",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f097",
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 62,
+   "ended": false,
+   "text": "알림 서비스의 버전: 2.1.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f255",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 62,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f033",
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 63,
+   "ended": false,
+   "text": "모바일 앱의 상태: 읽기 전용",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f051",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 63,
+   "ended": false,
+   "text": "웹 앱의 담당자: 윤재원",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f248",
+   "subject": "해마 모듈",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 63,
+   "ended": false,
+   "text": "해마 모듈의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f169",
+   "subject": "결제 서버",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 64,
+   "ended": false,
+   "text": "결제 서버의 버전: 2.1.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f149",
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 65,
+   "ended": false,
+   "text": "번역 파이프라인의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f156",
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 66,
+   "ended": false,
+   "text": "검색 서비스의 배포 지역: 도쿄",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f200",
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 66,
+   "ended": false,
+   "text": "로그인 서비스의 배포 지역: 서울",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f218",
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "value": "5433",
+   "run": 66,
+   "ended": false,
+   "text": "데이터 웨어하우스의 포트: 5433",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f010",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 67,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f059",
+   "subject": "로그인 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 67,
+   "ended": false,
+   "text": "로그인 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f115",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 67,
+   "ended": false,
+   "text": "결제 서버의 포트: 6379",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f133",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 67,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f219",
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "value": "5433",
+   "run": 67,
+   "ended": false,
+   "text": "데이터 웨어하우스의 포트: 5433",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f271",
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 67,
+   "ended": false,
+   "text": "고객 지원팀의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f034",
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 68,
+   "ended": false,
+   "text": "모바일 앱의 상태: 축소 운영",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f259",
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "value": "3.0.2",
+   "run": 69,
+   "ended": false,
+   "text": "해마 모듈의 버전: 3.0.2",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f280",
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 69,
+   "ended": false,
+   "text": "자막 파이프라인의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f052",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "오세린",
+   "run": 70,
+   "ended": false,
+   "text": "웹 앱의 담당자: 오세린",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f225",
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 70,
+   "ended": false,
+   "text": "주간 보고서의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f272",
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 71,
+   "ended": false,
+   "text": "고객 지원팀의 포트: 8443",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f146",
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 72,
+   "ended": false,
+   "text": "해마 모듈의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f237",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 72,
+   "ended": false,
+   "text": "웹 앱의 상태: 점검 중",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f273",
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 72,
+   "ended": false,
+   "text": "고객 지원팀의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f291",
+   "subject": "시상 모듈",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 72,
+   "ended": false,
+   "text": "시상 모듈의 배포 지역: 부산",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f074",
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 73,
+   "ended": false,
+   "text": "알림 서비스의 배포 지역: 프랑크푸르트",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f147",
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 73,
+   "ended": false,
+   "text": "해마 모듈의 배포 지역: 싱가포르",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f023",
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 74,
+   "ended": false,
+   "text": "검색 서비스의 상태: 정상",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f137",
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 74,
+   "ended": false,
+   "text": "주간 보고서의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f157",
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 75,
+   "ended": false,
+   "text": "검색 서비스의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f030",
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 76,
+   "ended": false,
+   "text": "자막 파이프라인의 담당자: 김민수",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f124",
+   "subject": "번역 파이프라인",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 76,
+   "ended": false,
+   "text": "번역 파이프라인의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f206",
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 76,
+   "ended": false,
+   "text": "로그인 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f040",
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 78,
+   "ended": false,
+   "text": "편도체 모듈의 담당자: 김민수",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f242",
+   "subject": "모바일 앱",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 78,
+   "ended": false,
+   "text": "모바일 앱의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f031",
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "value": "김민수",
+   "run": 79,
+   "ended": false,
+   "text": "자막 파이프라인의 담당자: 김민수",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f192",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 79,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f201",
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 79,
+   "ended": false,
+   "text": "로그인 서비스의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f041",
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 80,
+   "ended": false,
+   "text": "편도체 모듈의 담당자: 윤재원",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f064",
+   "subject": "모바일 앱",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 80,
+   "ended": false,
+   "text": "모바일 앱의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f134",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 80,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f180",
+   "subject": "로그인 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 80,
+   "ended": false,
+   "text": "로그인 서비스의 버전: 1.2.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f193",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 80,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f122",
+   "subject": "번역 파이프라인",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 81,
+   "ended": true,
+   "text": "번역 파이프라인의 담당자: 윤재원 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f268",
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 81,
+   "ended": false,
+   "text": "편도체 모듈의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f297",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 81,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 버지니아",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f053",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "오세린",
+   "run": 82,
+   "ended": false,
+   "text": "웹 앱의 담당자: 오세린",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f085",
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 82,
+   "ended": false,
+   "text": "시상 모듈의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f170",
+   "subject": "결제 서버",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 82,
+   "ended": true,
+   "text": "결제 서버의 버전: 2.1.0 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f150",
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 83,
+   "ended": false,
+   "text": "번역 파이프라인의 배포 지역: 싱가포르",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f163",
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 83,
+   "ended": false,
+   "text": "주간 보고서의 포트: 8443",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f175",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 83,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 장애",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f011",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 84,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f048",
+   "subject": "데이터 웨어하우스",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 84,
+   "ended": true,
+   "text": "데이터 웨어하우스의 상태: 읽기 전용 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f024",
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 85,
+   "ended": false,
+   "text": "검색 서비스의 상태: 정상",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f176",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 85,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 정상",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f207",
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 85,
+   "ended": false,
+   "text": "로그인 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f138",
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 86,
+   "ended": false,
+   "text": "주간 보고서의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f238",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 86,
+   "ended": false,
+   "text": "웹 앱의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f035",
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 87,
+   "ended": false,
+   "text": "모바일 앱의 상태: 축소 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f181",
+   "subject": "로그인 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 87,
+   "ended": false,
+   "text": "로그인 서비스의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f184",
+   "subject": "시상 모듈",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 87,
+   "ended": false,
+   "text": "시상 모듈의 상태: 축소 운영",
+   "expected_effect": "create"
+  },
+  {
+   "id": "f004",
+   "subject": "검색 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 88,
+   "ended": false,
+   "text": "검색 서비스의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f249",
+   "subject": "해마 모듈",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 88,
+   "ended": false,
+   "text": "해마 모듈의 포트: 8080",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f077",
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 89,
+   "ended": false,
+   "text": "시상 모듈의 포트: 9000",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f281",
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 89,
+   "ended": false,
+   "text": "자막 파이프라인의 배포 지역: 버지니아",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f106",
+   "subject": "결제 서버",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 90,
+   "ended": false,
+   "text": "결제 서버의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f260",
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "value": "3.0.2",
+   "run": 90,
+   "ended": false,
+   "text": "해마 모듈의 버전: 3.0.2",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f005",
+   "subject": "검색 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 91,
+   "ended": false,
+   "text": "검색 서비스의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f078",
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "value": "5432",
+   "run": 91,
+   "ended": false,
+   "text": "시상 모듈의 포트: 5432",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f135",
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 91,
+   "ended": false,
+   "text": "결제 서버 백업의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f202",
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 91,
+   "ended": false,
+   "text": "로그인 서비스의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f274",
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 91,
+   "ended": false,
+   "text": "고객 지원팀의 포트: 6379",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f125",
+   "subject": "번역 파이프라인",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 92,
+   "ended": false,
+   "text": "번역 파이프라인의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f182",
+   "subject": "로그인 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 92,
+   "ended": false,
+   "text": "로그인 서비스의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f065",
+   "subject": "모바일 앱",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 93,
+   "ended": false,
+   "text": "모바일 앱의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f079",
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "value": "5432",
+   "run": 93,
+   "ended": false,
+   "text": "시상 모듈의 포트: 5432",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f091",
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 93,
+   "ended": false,
+   "text": "데이터 웨어하우스의 버전: 2.1.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f139",
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 93,
+   "ended": false,
+   "text": "주간 보고서의 배포 지역: 서울",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f164",
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 93,
+   "ended": false,
+   "text": "주간 보고서의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f042",
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 94,
+   "ended": false,
+   "text": "편도체 모듈의 담당자: 윤재원",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f054",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "정하늘",
+   "run": 94,
+   "ended": false,
+   "text": "웹 앱의 담당자: 정하늘",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f220",
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "value": "8080",
+   "run": 94,
+   "ended": false,
+   "text": "데이터 웨어하우스의 포트: 8080",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f012",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 95,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f298",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 95,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 싱가포르",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f036",
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 96,
+   "ended": false,
+   "text": "모바일 앱의 상태: 축소 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f158",
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 96,
+   "ended": false,
+   "text": "검색 서비스의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f185",
+   "subject": "시상 모듈",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 96,
+   "ended": false,
+   "text": "시상 모듈의 상태: 축소 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f212",
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "value": "9000",
+   "run": 96,
+   "ended": false,
+   "text": "편도체 모듈의 포트: 9000",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f256",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 96,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f299",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 96,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 싱가포르",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f194",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 97,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f231",
+   "subject": "결제 서버",
+   "attribute": "배포 지역",
+   "value": "프랑크푸르트",
+   "run": 97,
+   "ended": true,
+   "text": "결제 서버의 배포 지역: 프랑크푸르트 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f243",
+   "subject": "모바일 앱",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 97,
+   "ended": false,
+   "text": "모바일 앱의 담당자: 이서연",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f261",
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "value": "1.3.0",
+   "run": 97,
+   "ended": false,
+   "text": "해마 모듈의 버전: 1.3.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f151",
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 98,
+   "ended": false,
+   "text": "번역 파이프라인의 배포 지역: 싱가포르",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f126",
+   "subject": "번역 파이프라인",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 99,
+   "ended": false,
+   "text": "번역 파이프라인의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f140",
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 99,
+   "ended": false,
+   "text": "주간 보고서의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f186",
+   "subject": "시상 모듈",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 99,
+   "ended": false,
+   "text": "시상 모듈의 상태: 축소 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f195",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 99,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f086",
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "value": "박지훈",
+   "run": 102,
+   "ended": false,
+   "text": "시상 모듈의 담당자: 박지훈",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f286",
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 102,
+   "ended": false,
+   "text": "알림 서비스의 상태: 장애",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f292",
+   "subject": "시상 모듈",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 102,
+   "ended": true,
+   "text": "시상 모듈의 배포 지역: 부산 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f300",
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 102,
+   "ended": false,
+   "text": "결제 서버 백업의 배포 지역: 도쿄",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f196",
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 103,
+   "ended": false,
+   "text": "알림 서비스의 포트: 8443",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f092",
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "value": "2.1.0",
+   "run": 104,
+   "ended": false,
+   "text": "데이터 웨어하우스의 버전: 2.1.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f098",
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "value": "2.0.0",
+   "run": 104,
+   "ended": false,
+   "text": "알림 서비스의 버전: 2.0.0",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f257",
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "value": "점검 중",
+   "run": 104,
+   "ended": false,
+   "text": "로그인 서비스의 상태: 점검 중",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f262",
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "value": "1.3.0",
+   "run": 105,
+   "ended": false,
+   "text": "해마 모듈의 버전: 1.3.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f275",
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 105,
+   "ended": false,
+   "text": "고객 지원팀의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f304",
+   "subject": "모바일 앱",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 105,
+   "ended": false,
+   "text": "모바일 앱의 버전: 1.2.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f055",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "정하늘",
+   "run": 106,
+   "ended": false,
+   "text": "웹 앱의 담당자: 정하늘",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f060",
+   "subject": "로그인 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 106,
+   "ended": false,
+   "text": "로그인 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f066",
+   "subject": "모바일 앱",
+   "attribute": "배포 지역",
+   "value": "도쿄",
+   "run": 106,
+   "ended": false,
+   "text": "모바일 앱의 배포 지역: 도쿄",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f187",
+   "subject": "시상 모듈",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 106,
+   "ended": false,
+   "text": "시상 모듈의 상태: 축소 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f244",
+   "subject": "모바일 앱",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 106,
+   "ended": true,
+   "text": "모바일 앱의 담당자: 이서연 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f177",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "정상",
+   "run": 107,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 정상",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f107",
+   "subject": "결제 서버",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 108,
+   "ended": false,
+   "text": "결제 서버의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f188",
+   "subject": "시상 모듈",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 108,
+   "ended": false,
+   "text": "시상 모듈의 상태: 축소 운영",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f213",
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 108,
+   "ended": false,
+   "text": "편도체 모듈의 포트: 6379",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f025",
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 109,
+   "ended": false,
+   "text": "검색 서비스의 상태: 장애",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f108",
+   "subject": "결제 서버",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 109,
+   "ended": false,
+   "text": "결제 서버의 담당자: 최유진",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f127",
+   "subject": "번역 파이프라인",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 109,
+   "ended": false,
+   "text": "번역 파이프라인의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f159",
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "value": "싱가포르",
+   "run": 109,
+   "ended": false,
+   "text": "검색 서비스의 배포 지역: 싱가포르",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f269",
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "value": "부산",
+   "run": 109,
+   "ended": false,
+   "text": "편도체 모듈의 배포 지역: 부산",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f305",
+   "subject": "모바일 앱",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 109,
+   "ended": true,
+   "text": "모바일 앱의 버전: 1.2.0 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f056",
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "value": "이서연",
+   "run": 110,
+   "ended": false,
+   "text": "웹 앱의 담당자: 이서연",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f043",
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "value": "윤재원",
+   "run": 111,
+   "ended": true,
+   "text": "편도체 모듈의 담당자: 윤재원 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f116",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 111,
+   "ended": false,
+   "text": "결제 서버의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f263",
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "value": "1.3.0",
+   "run": 111,
+   "ended": false,
+   "text": "해마 모듈의 버전: 1.3.0",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f104",
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 112,
+   "ended": true,
+   "text": "고객 지원팀의 배포 지역: 버지니아 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f208",
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 112,
+   "ended": false,
+   "text": "로그인 서비스의 포트: 6379",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f239",
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 112,
+   "ended": false,
+   "text": "웹 앱의 상태: 축소 운영",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f018",
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "value": "정하늘",
+   "run": 113,
+   "ended": false,
+   "text": "해마 모듈의 담당자: 정하늘",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f109",
+   "subject": "결제 서버",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 113,
+   "ended": true,
+   "text": "결제 서버의 담당자: 최유진 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f214",
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "value": "6379",
+   "run": 114,
+   "ended": false,
+   "text": "편도체 모듈의 포트: 6379",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f019",
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "value": "정하늘",
+   "run": 115,
+   "ended": false,
+   "text": "해마 모듈의 담당자: 정하늘",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f141",
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "value": "서울",
+   "run": 115,
+   "ended": false,
+   "text": "주간 보고서의 배포 지역: 서울",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f152",
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 115,
+   "ended": false,
+   "text": "번역 파이프라인의 배포 지역: 버지니아",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f183",
+   "subject": "로그인 서비스",
+   "attribute": "버전",
+   "value": "1.2.0",
+   "run": 115,
+   "ended": true,
+   "text": "로그인 서비스의 버전: 1.2.0 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f061",
+   "subject": "로그인 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 116,
+   "ended": true,
+   "text": "로그인 서비스의 담당자: 한도윤 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f153",
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "value": "버지니아",
+   "run": 116,
+   "ended": false,
+   "text": "번역 파이프라인의 배포 지역: 버지니아",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f178",
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "value": "축소 운영",
+   "run": 117,
+   "ended": false,
+   "text": "자막 파이프라인의 상태: 축소 운영",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f287",
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "value": "장애",
+   "run": 117,
+   "ended": true,
+   "text": "알림 서비스의 상태: 장애 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f037",
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "value": "읽기 전용",
+   "run": 118,
+   "ended": false,
+   "text": "모바일 앱의 상태: 읽기 전용",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f013",
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "value": "한도윤",
+   "run": 119,
+   "ended": false,
+   "text": "검색 서비스의 담당자: 한도윤",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f226",
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "value": "최유진",
+   "run": 119,
+   "ended": true,
+   "text": "주간 보고서의 담당자: 최유진 (종료)",
+   "expected_effect": "ends"
+  },
+  {
+   "id": "f080",
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "value": "5432",
+   "run": 120,
+   "ended": false,
+   "text": "시상 모듈의 포트: 5432",
+   "expected_effect": "repeats"
+  },
+  {
+   "id": "f117",
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "value": "5432",
+   "run": 120,
+   "ended": false,
+   "text": "결제 서버의 포트: 5432",
+   "expected_effect": "changes"
+  },
+  {
+   "id": "f165",
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "value": "8443",
+   "run": 120,
+   "ended": true,
+   "text": "주간 보고서의 포트: 8443 (종료)",
+   "expected_effect": "ends"
+  }
+ ],
+ "shuffled_arrival": [
+  "f162",
+  "f246",
+  "f010",
+  "f167",
+  "f260",
+  "f070",
+  "f023",
+  "f085",
+  "f048",
+  "f164",
+  "f065",
+  "f285",
+  "f273",
+  "f290",
+  "f029",
+  "f252",
+  "f205",
+  "f134",
+  "f086",
+  "f106",
+  "f124",
+  "f264",
+  "f102",
+  "f188",
+  "f141",
+  "f078",
+  "f298",
+  "f210",
+  "f274",
+  "f242",
+  "f062",
+  "f287",
+  "f165",
+  "f001",
+  "f161",
+  "f148",
+  "f272",
+  "f026",
+  "f129",
+  "f286",
+  "f160",
+  "f248",
+  "f069",
+  "f227",
+  "f231",
+  "f088",
+  "f192",
+  "f236",
+  "f114",
+  "f047",
+  "f125",
+  "f034",
+  "f097",
+  "f111",
+  "f225",
+  "f009",
+  "f021",
+  "f176",
+  "f281",
+  "f058",
+  "f232",
+  "f122",
+  "f064",
+  "f219",
+  "f292",
+  "f098",
+  "f240",
+  "f005",
+  "f031",
+  "f079",
+  "f103",
+  "f016",
+  "f180",
+  "f163",
+  "f255",
+  "f032",
+  "f093",
+  "f177",
+  "f127",
+  "f187",
+  "f041",
+  "f067",
+  "f123",
+  "f109",
+  "f006",
+  "f234",
+  "f043",
+  "f218",
+  "f198",
+  "f253",
+  "f012",
+  "f211",
+  "f268",
+  "f087",
+  "f120",
+  "f140",
+  "f237",
+  "f027",
+  "f170",
+  "f172",
+  "f226",
+  "f033",
+  "f243",
+  "f038",
+  "f049",
+  "f221",
+  "f135",
+  "f220",
+  "f083",
+  "f267",
+  "f108",
+  "f193",
+  "f095",
+  "f263",
+  "f189",
+  "f082",
+  "f199",
+  "f266",
+  "f277",
+  "f112",
+  "f060",
+  "f059",
+  "f138",
+  "f251",
+  "f073",
+  "f206",
+  "f143",
+  "f203",
+  "f254",
+  "f178",
+  "f036",
+  "f184",
+  "f126",
+  "f100",
+  "f249",
+  "f115",
+  "f046",
+  "f185",
+  "f130",
+  "f003",
+  "f230",
+  "f044",
+  "f216",
+  "f011",
+  "f239",
+  "f279",
+  "f107",
+  "f136",
+  "f084",
+  "f068",
+  "f238",
+  "f039",
+  "f244",
+  "f241",
+  "f019",
+  "f004",
+  "f271",
+  "f147",
+  "f072",
+  "f179",
+  "f080",
+  "f150",
+  "f270",
+  "f171",
+  "f075",
+  "f304",
+  "f247",
+  "f168",
+  "f207",
+  "f157",
+  "f191",
+  "f118",
+  "f169",
+  "f099",
+  "f152",
+  "f197",
+  "f105",
+  "f131",
+  "f299",
+  "f037",
+  "f293",
+  "f166",
+  "f055",
+  "f228",
+  "f300",
+  "f066",
+  "f275",
+  "f196",
+  "f149",
+  "f202",
+  "f113",
+  "f296",
+  "f091",
+  "f054",
+  "f301",
+  "f173",
+  "f146",
+  "f137",
+  "f051",
+  "f194",
+  "f289",
+  "f035",
+  "f214",
+  "f224",
+  "f233",
+  "f121",
+  "f030",
+  "f265",
+  "f018",
+  "f295",
+  "f092",
+  "f061",
+  "f283",
+  "f071",
+  "f269",
+  "f116",
+  "f132",
+  "f297",
+  "f045",
+  "f257",
+  "f195",
+  "f258",
+  "f291",
+  "f305",
+  "f101",
+  "f104",
+  "f017",
+  "f096",
+  "f262",
+  "f222",
+  "f089",
+  "f153",
+  "f040",
+  "f183",
+  "f077",
+  "f053",
+  "f002",
+  "f280",
+  "f155",
+  "f139",
+  "f074",
+  "f256",
+  "f063",
+  "f024",
+  "f303",
+  "f015",
+  "f181",
+  "f223",
+  "f008",
+  "f204",
+  "f159",
+  "f278",
+  "f182",
+  "f174",
+  "f175",
+  "f302",
+  "f081",
+  "f110",
+  "f119",
+  "f288",
+  "f020",
+  "f022",
+  "f025",
+  "f261",
+  "f014",
+  "f042",
+  "f154",
+  "f076",
+  "f215",
+  "f190",
+  "f282",
+  "f052",
+  "f090",
+  "f050",
+  "f209",
+  "f245",
+  "f213",
+  "f144",
+  "f151",
+  "f094",
+  "f250",
+  "f013",
+  "f259",
+  "f056",
+  "f201",
+  "f276",
+  "f007",
+  "f229",
+  "f142",
+  "f145",
+  "f186",
+  "f294",
+  "f128",
+  "f117",
+  "f284",
+  "f208",
+  "f217",
+  "f156",
+  "f200",
+  "f028",
+  "f212",
+  "f158",
+  "f057",
+  "f235",
+  "f133"
+ ],
+ "observations": [
+  {
+   "subject": "검색 서비스",
+   "attribute": "버전",
+   "pattern": "stable",
+   "value": "1.2.0",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 5,
+   "first_run": 21,
+   "last_run": 91,
+   "history": [
+    {
+     "value": "1.2.0",
+     "from_run": 21,
+     "to_run": 91
+    }
+   ]
+  },
+  {
+   "subject": "검색 서비스",
+   "attribute": "담당자",
+   "pattern": "stable_long",
+   "value": "한도윤",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 8,
+   "first_run": 2,
+   "last_run": 119,
+   "history": [
+    {
+     "value": "한도윤",
+     "from_run": 2,
+     "to_run": 119
+    }
+   ]
+  },
+  {
+   "subject": "해마 모듈",
+   "attribute": "담당자",
+   "pattern": "one_change",
+   "value": "정하늘",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 18,
+   "last_run": 115,
+   "history": [
+    {
+     "value": "오세린",
+     "from_run": 18,
+     "to_run": 33
+    },
+    {
+     "value": "정하늘",
+     "from_run": 60,
+     "to_run": 115
+    }
+   ]
+  },
+  {
+   "subject": "검색 서비스",
+   "attribute": "상태",
+   "pattern": "change_late",
+   "value": "장애",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 15,
+   "last_run": 109,
+   "history": [
+    {
+     "value": "정상",
+     "from_run": 15,
+     "to_run": 85
+    },
+    {
+     "value": "장애",
+     "from_run": 109,
+     "to_run": 109
+    }
+   ]
+  },
+  {
+   "subject": "자막 파이프라인",
+   "attribute": "담당자",
+   "pattern": "two_changes",
+   "value": "김민수",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 2,
+   "first_run": 10,
+   "last_run": 79,
+   "history": [
+    {
+     "value": "이서연",
+     "from_run": 10,
+     "to_run": 12
+    },
+    {
+     "value": "윤재원",
+     "from_run": 31,
+     "to_run": 54
+    },
+    {
+     "value": "김민수",
+     "from_run": 76,
+     "to_run": 79
+    }
+   ]
+  },
+  {
+   "subject": "모바일 앱",
+   "attribute": "상태",
+   "pattern": "revert",
+   "value": "읽기 전용",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 26,
+   "last_run": 118,
+   "history": [
+    {
+     "value": "읽기 전용",
+     "from_run": 26,
+     "to_run": 63
+    },
+    {
+     "value": "축소 운영",
+     "from_run": 68,
+     "to_run": 96
+    },
+    {
+     "value": "읽기 전용",
+     "from_run": 118,
+     "to_run": 118
+    }
+   ]
+  },
+  {
+   "subject": "편도체 모듈",
+   "attribute": "담당자",
+   "pattern": "ends",
+   "value": "윤재원",
+   "ended": true,
+   "ended_run": 111,
+   "proof_count": 2,
+   "first_run": 23,
+   "last_run": 111,
+   "history": [
+    {
+     "value": "김민수",
+     "from_run": 23,
+     "to_run": 78
+    },
+    {
+     "value": "윤재원",
+     "from_run": 80,
+     "to_run": 94
+    }
+   ]
+  },
+  {
+   "subject": "데이터 웨어하우스",
+   "attribute": "상태",
+   "pattern": "ends_unchanged",
+   "value": "읽기 전용",
+   "ended": true,
+   "ended_run": 84,
+   "proof_count": 4,
+   "first_run": 6,
+   "last_run": 84,
+   "history": [
+    {
+     "value": "읽기 전용",
+     "from_run": 6,
+     "to_run": 61
+    }
+   ]
+  },
+  {
+   "subject": "웹 앱",
+   "attribute": "담당자",
+   "pattern": "many_changes",
+   "value": "이서연",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 27,
+   "last_run": 110,
+   "history": [
+    {
+     "value": "김민수",
+     "from_run": 27,
+     "to_run": 27
+    },
+    {
+     "value": "윤재원",
+     "from_run": 40,
+     "to_run": 63
+    },
+    {
+     "value": "오세린",
+     "from_run": 70,
+     "to_run": 82
+    },
+    {
+     "value": "정하늘",
+     "from_run": 94,
+     "to_run": 106
+    },
+    {
+     "value": "이서연",
+     "from_run": 110,
+     "to_run": 110
+    }
+   ]
+  },
+  {
+   "subject": "로그인 서비스",
+   "attribute": "담당자",
+   "pattern": "change_then_ends",
+   "value": "한도윤",
+   "ended": true,
+   "ended_run": 116,
+   "proof_count": 3,
+   "first_run": 18,
+   "last_run": 116,
+   "history": [
+    {
+     "value": "김민수",
+     "from_run": 18,
+     "to_run": 18
+    },
+    {
+     "value": "한도윤",
+     "from_run": 61,
+     "to_run": 106
+    }
+   ]
+  },
+  {
+   "subject": "모바일 앱",
+   "attribute": "배포 지역",
+   "pattern": "stable",
+   "value": "도쿄",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 5,
+   "first_run": 14,
+   "last_run": 106,
+   "history": [
+    {
+     "value": "도쿄",
+     "from_run": 14,
+     "to_run": 106
+    }
+   ]
+  },
+  {
+   "subject": "알림 서비스",
+   "attribute": "배포 지역",
+   "pattern": "stable_long",
+   "value": "프랑크푸르트",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 8,
+   "first_run": 2,
+   "last_run": 73,
+   "history": [
+    {
+     "value": "프랑크푸르트",
+     "from_run": 2,
+     "to_run": 73
+    }
+   ]
+  },
+  {
+   "subject": "시상 모듈",
+   "attribute": "포트",
+   "pattern": "one_change",
+   "value": "5432",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 21,
+   "last_run": 120,
+   "history": [
+    {
+     "value": "9000",
+     "from_run": 21,
+     "to_run": 89
+    },
+    {
+     "value": "5432",
+     "from_run": 91,
+     "to_run": 120
+    }
+   ]
+  },
+  {
+   "subject": "시상 모듈",
+   "attribute": "담당자",
+   "pattern": "change_late",
+   "value": "박지훈",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 2,
+   "last_run": 102,
+   "history": [
+    {
+     "value": "최유진",
+     "from_run": 2,
+     "to_run": 82
+    },
+    {
+     "value": "박지훈",
+     "from_run": 102,
+     "to_run": 102
+    }
+   ]
+  },
+  {
+   "subject": "데이터 웨어하우스",
+   "attribute": "버전",
+   "pattern": "two_changes",
+   "value": "2.1.0",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 2,
+   "first_run": 10,
+   "last_run": 104,
+   "history": [
+    {
+     "value": "3.0.2",
+     "from_run": 10,
+     "to_run": 33
+    },
+    {
+     "value": "1.3.0",
+     "from_run": 41,
+     "to_run": 56
+    },
+    {
+     "value": "2.1.0",
+     "from_run": 93,
+     "to_run": 104
+    }
+   ]
+  },
+  {
+   "subject": "알림 서비스",
+   "attribute": "버전",
+   "pattern": "revert",
+   "value": "2.0.0",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 7,
+   "last_run": 104,
+   "history": [
+    {
+     "value": "2.0.0",
+     "from_run": 7,
+     "to_run": 10
+    },
+    {
+     "value": "2.1.0",
+     "from_run": 13,
+     "to_run": 62
+    },
+    {
+     "value": "2.0.0",
+     "from_run": 104,
+     "to_run": 104
+    }
+   ]
+  },
+  {
+   "subject": "고객 지원팀",
+   "attribute": "배포 지역",
+   "pattern": "ends",
+   "value": "버지니아",
+   "ended": true,
+   "ended_run": 112,
+   "proof_count": 2,
+   "first_run": 3,
+   "last_run": 112,
+   "history": [
+    {
+     "value": "싱가포르",
+     "from_run": 3,
+     "to_run": 43
+    },
+    {
+     "value": "버지니아",
+     "from_run": 46,
+     "to_run": 55
+    }
+   ]
+  },
+  {
+   "subject": "결제 서버",
+   "attribute": "담당자",
+   "pattern": "ends_unchanged",
+   "value": "최유진",
+   "ended": true,
+   "ended_run": 113,
+   "proof_count": 4,
+   "first_run": 2,
+   "last_run": 113,
+   "history": [
+    {
+     "value": "최유진",
+     "from_run": 2,
+     "to_run": 109
+    }
+   ]
+  },
+  {
+   "subject": "결제 서버",
+   "attribute": "포트",
+   "pattern": "many_changes",
+   "value": "5432",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 6,
+   "last_run": 120,
+   "history": [
+    {
+     "value": "9000",
+     "from_run": 6,
+     "to_run": 6
+    },
+    {
+     "value": "8080",
+     "from_run": 8,
+     "to_run": 38
+    },
+    {
+     "value": "8443",
+     "from_run": 59,
+     "to_run": 60
+    },
+    {
+     "value": "6379",
+     "from_run": 67,
+     "to_run": 111
+    },
+    {
+     "value": "5432",
+     "from_run": 120,
+     "to_run": 120
+    }
+   ]
+  },
+  {
+   "subject": "번역 파이프라인",
+   "attribute": "담당자",
+   "pattern": "change_then_ends",
+   "value": "윤재원",
+   "ended": true,
+   "ended_run": 81,
+   "proof_count": 3,
+   "first_run": 3,
+   "last_run": 81,
+   "history": [
+    {
+     "value": "오세린",
+     "from_run": 3,
+     "to_run": 3
+    },
+    {
+     "value": "윤재원",
+     "from_run": 28,
+     "to_run": 35
+    }
+   ]
+  },
+  {
+   "subject": "번역 파이프라인",
+   "attribute": "포트",
+   "pattern": "stable",
+   "value": "6379",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 5,
+   "first_run": 10,
+   "last_run": 109,
+   "history": [
+    {
+     "value": "6379",
+     "from_run": 10,
+     "to_run": 109
+    }
+   ]
+  },
+  {
+   "subject": "결제 서버 백업",
+   "attribute": "담당자",
+   "pattern": "stable_long",
+   "value": "이서연",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 8,
+   "first_run": 4,
+   "last_run": 91,
+   "history": [
+    {
+     "value": "이서연",
+     "from_run": 4,
+     "to_run": 91
+    }
+   ]
+  },
+  {
+   "subject": "주간 보고서",
+   "attribute": "배포 지역",
+   "pattern": "one_change",
+   "value": "서울",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 34,
+   "last_run": 115,
+   "history": [
+    {
+     "value": "도쿄",
+     "from_run": 34,
+     "to_run": 86
+    },
+    {
+     "value": "서울",
+     "from_run": 93,
+     "to_run": 115
+    }
+   ]
+  },
+  {
+   "subject": "해마 모듈",
+   "attribute": "배포 지역",
+   "pattern": "change_late",
+   "value": "싱가포르",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 6,
+   "last_run": 73,
+   "history": [
+    {
+     "value": "프랑크푸르트",
+     "from_run": 6,
+     "to_run": 72
+    },
+    {
+     "value": "싱가포르",
+     "from_run": 73,
+     "to_run": 73
+    }
+   ]
+  },
+  {
+   "subject": "번역 파이프라인",
+   "attribute": "배포 지역",
+   "pattern": "two_changes",
+   "value": "버지니아",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 2,
+   "first_run": 30,
+   "last_run": 116,
+   "history": [
+    {
+     "value": "도쿄",
+     "from_run": 30,
+     "to_run": 65
+    },
+    {
+     "value": "싱가포르",
+     "from_run": 83,
+     "to_run": 98
+    },
+    {
+     "value": "버지니아",
+     "from_run": 115,
+     "to_run": 116
+    }
+   ]
+  },
+  {
+   "subject": "검색 서비스",
+   "attribute": "배포 지역",
+   "pattern": "revert",
+   "value": "싱가포르",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 9,
+   "last_run": 109,
+   "history": [
+    {
+     "value": "싱가포르",
+     "from_run": 9,
+     "to_run": 43
+    },
+    {
+     "value": "도쿄",
+     "from_run": 66,
+     "to_run": 96
+    },
+    {
+     "value": "싱가포르",
+     "from_run": 109,
+     "to_run": 109
+    }
+   ]
+  },
+  {
+   "subject": "주간 보고서",
+   "attribute": "포트",
+   "pattern": "ends",
+   "value": "8443",
+   "ended": true,
+   "ended_run": 120,
+   "proof_count": 2,
+   "first_run": 34,
+   "last_run": 120,
+   "history": [
+    {
+     "value": "9000",
+     "from_run": 34,
+     "to_run": 58
+    },
+    {
+     "value": "8443",
+     "from_run": 83,
+     "to_run": 93
+    }
+   ]
+  },
+  {
+   "subject": "결제 서버",
+   "attribute": "버전",
+   "pattern": "ends_unchanged",
+   "value": "2.1.0",
+   "ended": true,
+   "ended_run": 82,
+   "proof_count": 4,
+   "first_run": 45,
+   "last_run": 82,
+   "history": [
+    {
+     "value": "2.1.0",
+     "from_run": 45,
+     "to_run": 64
+    }
+   ]
+  },
+  {
+   "subject": "자막 파이프라인",
+   "attribute": "상태",
+   "pattern": "many_changes",
+   "value": "축소 운영",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 9,
+   "last_run": 117,
+   "history": [
+    {
+     "value": "읽기 전용",
+     "from_run": 9,
+     "to_run": 9
+    },
+    {
+     "value": "시험 운영",
+     "from_run": 18,
+     "to_run": 34
+    },
+    {
+     "value": "장애",
+     "from_run": 53,
+     "to_run": 83
+    },
+    {
+     "value": "정상",
+     "from_run": 85,
+     "to_run": 107
+    },
+    {
+     "value": "축소 운영",
+     "from_run": 117,
+     "to_run": 117
+    }
+   ]
+  },
+  {
+   "subject": "로그인 서비스",
+   "attribute": "버전",
+   "pattern": "change_then_ends",
+   "value": "1.2.0",
+   "ended": true,
+   "ended_run": 115,
+   "proof_count": 3,
+   "first_run": 4,
+   "last_run": 115,
+   "history": [
+    {
+     "value": "3.0.0",
+     "from_run": 4,
+     "to_run": 4
+    },
+    {
+     "value": "1.2.0",
+     "from_run": 80,
+     "to_run": 92
+    }
+   ]
+  },
+  {
+   "subject": "시상 모듈",
+   "attribute": "상태",
+   "pattern": "stable",
+   "value": "축소 운영",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 5,
+   "first_run": 87,
+   "last_run": 108,
+   "history": [
+    {
+     "value": "축소 운영",
+     "from_run": 87,
+     "to_run": 108
+    }
+   ]
+  },
+  {
+   "subject": "알림 서비스",
+   "attribute": "포트",
+   "pattern": "stable_long",
+   "value": "8443",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 8,
+   "first_run": 30,
+   "last_run": 103,
+   "history": [
+    {
+     "value": "8443",
+     "from_run": 30,
+     "to_run": 103
+    }
+   ]
+  },
+  {
+   "subject": "로그인 서비스",
+   "attribute": "배포 지역",
+   "pattern": "one_change",
+   "value": "서울",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 19,
+   "last_run": 91,
+   "history": [
+    {
+     "value": "프랑크푸르트",
+     "from_run": 19,
+     "to_run": 58
+    },
+    {
+     "value": "서울",
+     "from_run": 66,
+     "to_run": 91
+    }
+   ]
+  },
+  {
+   "subject": "로그인 서비스",
+   "attribute": "포트",
+   "pattern": "change_late",
+   "value": "6379",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 19,
+   "last_run": 112,
+   "history": [
+    {
+     "value": "8443",
+     "from_run": 19,
+     "to_run": 85
+    },
+    {
+     "value": "6379",
+     "from_run": 112,
+     "to_run": 112
+    }
+   ]
+  },
+  {
+   "subject": "편도체 모듈",
+   "attribute": "포트",
+   "pattern": "two_changes",
+   "value": "6379",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 2,
+   "first_run": 25,
+   "last_run": 114,
+   "history": [
+    {
+     "value": "8443",
+     "from_run": 25,
+     "to_run": 42
+    },
+    {
+     "value": "9000",
+     "from_run": 57,
+     "to_run": 96
+    },
+    {
+     "value": "6379",
+     "from_run": 108,
+     "to_run": 114
+    }
+   ]
+  },
+  {
+   "subject": "데이터 웨어하우스",
+   "attribute": "포트",
+   "pattern": "revert",
+   "value": "8080",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 31,
+   "last_run": 94,
+   "history": [
+    {
+     "value": "8080",
+     "from_run": 31,
+     "to_run": 37
+    },
+    {
+     "value": "5433",
+     "from_run": 45,
+     "to_run": 67
+    },
+    {
+     "value": "8080",
+     "from_run": 94,
+     "to_run": 94
+    }
+   ]
+  },
+  {
+   "subject": "주간 보고서",
+   "attribute": "담당자",
+   "pattern": "ends",
+   "value": "최유진",
+   "ended": true,
+   "ended_run": 119,
+   "proof_count": 2,
+   "first_run": 7,
+   "last_run": 119,
+   "history": [
+    {
+     "value": "박지훈",
+     "from_run": 7,
+     "to_run": 31
+    },
+    {
+     "value": "최유진",
+     "from_run": 48,
+     "to_run": 70
+    }
+   ]
+  },
+  {
+   "subject": "결제 서버",
+   "attribute": "배포 지역",
+   "pattern": "ends_unchanged",
+   "value": "프랑크푸르트",
+   "ended": true,
+   "ended_run": 97,
+   "proof_count": 4,
+   "first_run": 15,
+   "last_run": 97,
+   "history": [
+    {
+     "value": "프랑크푸르트",
+     "from_run": 15,
+     "to_run": 56
+    }
+   ]
+  },
+  {
+   "subject": "웹 앱",
+   "attribute": "상태",
+   "pattern": "many_changes",
+   "value": "축소 운영",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 1,
+   "last_run": 112,
+   "history": [
+    {
+     "value": "읽기 전용",
+     "from_run": 1,
+     "to_run": 1
+    },
+    {
+     "value": "시험 운영",
+     "from_run": 5,
+     "to_run": 37
+    },
+    {
+     "value": "장애",
+     "from_run": 40,
+     "to_run": 51
+    },
+    {
+     "value": "점검 중",
+     "from_run": 72,
+     "to_run": 86
+    },
+    {
+     "value": "축소 운영",
+     "from_run": 112,
+     "to_run": 112
+    }
+   ]
+  },
+  {
+   "subject": "모바일 앱",
+   "attribute": "담당자",
+   "pattern": "change_then_ends",
+   "value": "이서연",
+   "ended": true,
+   "ended_run": 106,
+   "proof_count": 3,
+   "first_run": 21,
+   "last_run": 106,
+   "history": [
+    {
+     "value": "김민수",
+     "from_run": 21,
+     "to_run": 21
+    },
+    {
+     "value": "이서연",
+     "from_run": 55,
+     "to_run": 97
+    }
+   ]
+  },
+  {
+   "subject": "해마 모듈",
+   "attribute": "포트",
+   "pattern": "stable",
+   "value": "8080",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 5,
+   "first_run": 2,
+   "last_run": 88,
+   "history": [
+    {
+     "value": "8080",
+     "from_run": 2,
+     "to_run": 88
+    }
+   ]
+  },
+  {
+   "subject": "로그인 서비스",
+   "attribute": "상태",
+   "pattern": "stable_long",
+   "value": "점검 중",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 8,
+   "first_run": 5,
+   "last_run": 104,
+   "history": [
+    {
+     "value": "점검 중",
+     "from_run": 5,
+     "to_run": 104
+    }
+   ]
+  },
+  {
+   "subject": "해마 모듈",
+   "attribute": "버전",
+   "pattern": "one_change",
+   "value": "1.3.0",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 10,
+   "last_run": 111,
+   "history": [
+    {
+     "value": "3.0.2",
+     "from_run": 10,
+     "to_run": 90
+    },
+    {
+     "value": "1.3.0",
+     "from_run": 97,
+     "to_run": 111
+    }
+   ]
+  },
+  {
+   "subject": "편도체 모듈",
+   "attribute": "배포 지역",
+   "pattern": "change_late",
+   "value": "부산",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 1,
+   "last_run": 109,
+   "history": [
+    {
+     "value": "서울",
+     "from_run": 1,
+     "to_run": 81
+    },
+    {
+     "value": "부산",
+     "from_run": 109,
+     "to_run": 109
+    }
+   ]
+  },
+  {
+   "subject": "고객 지원팀",
+   "attribute": "포트",
+   "pattern": "two_changes",
+   "value": "6379",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 2,
+   "first_run": 16,
+   "last_run": 105,
+   "history": [
+    {
+     "value": "8080",
+     "from_run": 16,
+     "to_run": 67
+    },
+    {
+     "value": "8443",
+     "from_run": 71,
+     "to_run": 72
+    },
+    {
+     "value": "6379",
+     "from_run": 91,
+     "to_run": 105
+    }
+   ]
+  },
+  {
+   "subject": "자막 파이프라인",
+   "attribute": "배포 지역",
+   "pattern": "revert",
+   "value": "버지니아",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 3,
+   "first_run": 1,
+   "last_run": 89,
+   "history": [
+    {
+     "value": "버지니아",
+     "from_run": 1,
+     "to_run": 24
+    },
+    {
+     "value": "도쿄",
+     "from_run": 39,
+     "to_run": 69
+    },
+    {
+     "value": "버지니아",
+     "from_run": 89,
+     "to_run": 89
+    }
+   ]
+  },
+  {
+   "subject": "알림 서비스",
+   "attribute": "상태",
+   "pattern": "ends",
+   "value": "장애",
+   "ended": true,
+   "ended_run": 117,
+   "proof_count": 2,
+   "first_run": 20,
+   "last_run": 117,
+   "history": [
+    {
+     "value": "읽기 전용",
+     "from_run": 20,
+     "to_run": 44
+    },
+    {
+     "value": "장애",
+     "from_run": 51,
+     "to_run": 102
+    }
+   ]
+  },
+  {
+   "subject": "시상 모듈",
+   "attribute": "배포 지역",
+   "pattern": "ends_unchanged",
+   "value": "부산",
+   "ended": true,
+   "ended_run": 102,
+   "proof_count": 4,
+   "first_run": 6,
+   "last_run": 102,
+   "history": [
+    {
+     "value": "부산",
+     "from_run": 6,
+     "to_run": 72
+    }
+   ]
+  },
+  {
+   "subject": "결제 서버 백업",
+   "attribute": "배포 지역",
+   "pattern": "many_changes",
+   "value": "도쿄",
+   "ended": false,
+   "ended_run": null,
+   "proof_count": 1,
+   "first_run": 7,
+   "last_run": 102,
+   "history": [
+    {
+     "value": "프랑크푸르트",
+     "from_run": 7,
+     "to_run": 7
+    },
+    {
+     "value": "부산",
+     "from_run": 21,
+     "to_run": 32
+    },
+    {
+     "value": "버지니아",
+     "from_run": 46,
+     "to_run": 81
+    },
+    {
+     "value": "싱가포르",
+     "from_run": 95,
+     "to_run": 96
+    },
+    {
+     "value": "도쿄",
+     "from_run": 102,
+     "to_run": 102
+    }
+   ]
+  },
+  {
+   "subject": "모바일 앱",
+   "attribute": "버전",
+   "pattern": "change_then_ends",
+   "value": "1.2.0",
+   "ended": true,
+   "ended_run": 109,
+   "proof_count": 3,
+   "first_run": 20,
+   "last_run": 109,
+   "history": [
+    {
+     "value": "3.0.2",
+     "from_run": 20,
+     "to_run": 20
+    },
+    {
+     "value": "1.2.0",
+     "from_run": 24,
+     "to_run": 105
+    }
+   ]
+  }
+ ]
+}
