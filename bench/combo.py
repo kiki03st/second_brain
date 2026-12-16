@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from brain.calc import combo as C
-from brain.calc import nx_contrast
+from brain.calc import nx_contrast, om_recency, om_recency_hl25
 
 DATA = Path(__file__).resolve().parent / "data" / "combo" / "combo.json"
 TIERS = ("T1", "T2", "T3")
@@ -303,7 +303,18 @@ TABLES = {"rules": C.S1_RULES, "arms": C.ARMS, "rescore": C.RESCORE}
 
 
 
-ATTEMPTS = {}
+
+
+def _rescore_recency_hl25(rel, runs, important, now):
+    w = [om_recency.weight(i) for i in important]
+    rec = [om_recency_hl25.recency(now, r) for r in runs]
+    return om_recency.recall_scores(rel, w, rec)
+
+
+ATTEMPTS = {
+    "A4": {"name": "A4 recency half-life 25", "slot": "s6a", "original": "recency",
+           "variant": "recency_hl25", "table": "rescore", "impl": _rescore_recency_hl25},
+}
 
 
 def tables_for(prior):
