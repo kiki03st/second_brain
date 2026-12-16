@@ -255,7 +255,19 @@ def interval(correct, idx, rs):
 
 # Attempts under trial (not yet decided). A decided attempt is either kept (moved to
 # C2.REPAIRS) or reverted (deleted; its record stays in docs/bench/combo2.md).
-ATTEMPTS = {}
+from brain.calc import nx_contrast, ppr, ppr_soft  # noqa: E402  (attempt A3)
+
+
+def _ppr_soft_arm(ctx):
+    toks = ctx["toks"]
+    return ppr_soft.episode_scores(ppr.build_graph(toks), len(toks), ctx["qtok"],
+                                   nx_contrast.kiwi_similarity(ctx["kiwi"]))
+
+
+ATTEMPTS = {
+    "A3": {"name": "A3 PPR soft seeds", "slot": "s3", "original": "ppr",
+           "variant": "ppr_soft", "table": "arms", "impl": _ppr_soft_arm},
+}
 
 
 def _watch_line(b0, b1, label, c, mode):
