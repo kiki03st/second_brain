@@ -15,6 +15,7 @@ Pure functions: the analyser is passed in, there is no IO and no clock.
 import re
 
 from brain.calc import combo as C
+from brain.calc import hs_temporal_kr
 
 SLOTS = ("s1", "s2", "s3", "s4", "s5", "s6a", "s6b")
 
@@ -22,7 +23,11 @@ SLOTS = ("s1", "s2", "s3", "s4", "s5", "s6a", "s6b")
 # Each kept repair: name, slot, the original option, the variant option, the table that holds it
 # ("rules", "arms" or "rescore") and its implementation. Filled in attempt order as repairs are
 # kept (docs/bench/combo2.md, "Repair log").
-REPAIRS = ()
+REPAIRS = (
+    {"name": "A1 temporal calendar parser", "slot": "s4", "original": "temporal",
+     "variant": "temporal_kr", "table": "arms",
+     "impl": C.temporal_arm_with(hs_temporal_kr.parse_window)},
+)
 
 
 def tables(repairs=REPAIRS):
