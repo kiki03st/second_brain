@@ -385,6 +385,322 @@ def rejudge_hs_entity():
                      f"BM25 {worst[0]:+.4f} ({worst[1]})")
     return rep
 
+# ---------------------------------------------------------------- monitoring streams
+
+
+def stream_stats(streams, alarms_by_id):
+    """Detection rate of jumps >= 0.3, false alarms per 1000 steps (all, no-change streams)."""
+    from brain.calc import nx_bocpd as m
+    big = det = false_all = false_nc = steps = steps_nc = 0
+    for s in streams:
+        cps = [c["t"] for c in s["changes"]]
+        sc = m.score(alarms_by_id[s["id"]], cps, window=m.WINDOW)
+        steps += len(s["flags"])
+        false_all += len(sc["false"])
+        if not cps:
+            steps_nc += len(s["flags"])
+            false_nc += len(sc["false"])
+        for c in s["changes"]:
+            if c["magnitude"] >= 0.3 - 1e-12:
+                big += 1
+                det += c["t"] in sc["detected"]
+    return {"rate": det / big if big else None, "det": det, "big": big,
+            "fa": 1000 * false_all / steps, "fa_nc": 1000 * false_nc / steps_nc if steps_nc else None,
+            "n_false": false_all, "n_nc_streams": sum(1 for s in streams if not s["changes"])}
+
+
+def stream_split():
+    data = load_json("streams.json")
+    by = {s["id"]: s for s in data["streams"]}
+    fit_ids, judge_ids = split_half(list(by))
+    return [by[i] for i in fit_ids], [by[i] for i in judge_ids], fit_ids, judge_ids
+
+
+BOCPD_GRID = [5, 10, 15, 20, 25, 30, 40, 50, 60]
+
+
+def bocpd_short_masses(flags, shorts):
+    """P(r_t < k) for every k in shorts, from one pass of the module's own recursion step
+    (the same as nx_bocpd.bocpd_short_mass called once per k)."""
+    from brain.calc import nx_bocpd as m
+    probs, ones = [1.0], [0]
+    out = {k: [] for k in shorts}
+    for x in flags:
+        probs, ones = m._step(probs, ones, int(x), m.HAZARD, m.MAX_RUN, 1.0, 1.0)
+        for k in shorts:
+            out[k].append(sum(probs[:k]))
+    return out
+
+
+def rejudge_nx_bocpd():
+    from brain.calc import nx_bocpd as m
+    fit_s, judge_s, fit_ids, judge_ids = stream_split()
+    masses = {s["id"]: bocpd_short_masses(s["flags"], BOCPD_GRID) for s in fit_s + judge_s}
+    first = fit_s[0]
+    assert masses[first["id"]][m.SHORT] == m.bocpd_short_mass(first["flags"])
+
+    def alarms(streams, k):
+        return {s["id"]: m.threshold_alarms(masses[s["id"]][k], m.THRESHOLD,
+                                            refractory=m.REFRACTORY, start=k, strict=True)
+                for s in streams}
+    assert alarms([first], m.SHORT)[first["id"]] == m.bocpd_alarms(first["flags"])
+    fit_stats = {k: stream_stats(fit_s, alarms(fit_s, k)) for k in BOCPD_GRID}
+    rep = Report("nx-bocpd-1", "calc-nx-bocpd", "1: detection rate, jumps >= 0.3, >= 0.9",
+                 "alarm cutoff k in P(r < k) > 0.5 (brain/calc/nx_bocpd.py SHORT)", m.SHORT,
+                 BOCPD_GRID, f"100 streams; fit {len(fit_ids)} ids {sorted(fit_ids)}; judge "
+                 f"{len(judge_ids)} ({stream_stats(judge_s, alarms(judge_s, 10))['n_nc_streams']} "
+                 "no-change)")
+    value, rows = fit(BOCPD_GRID, m.SHORT, lambda k: fit_stats[k]["rate"],
+                      lambda k: (fit_stats[k]["fa"] <= 0.5 + 1e-12, -fit_stats[k]["fa"]))
+    rep.value = value
+    rep.lines.append(grid_line(rows, "fit detection rate ((x) = false alarms per 1000 > 0.5)"))
+    rep.lines.append("fit false alarms per 1000: " + ", ".join(
+        f"{k}={fit_stats[k]['fa']:.3f}" for k in BOCPD_GRID))
+    o, r = stream_stats(judge_s, alarms(judge_s, m.SHORT)), stream_stats(judge_s, alarms(judge_s, value))
+    rep.add(f"detection rate ({o['big']} jumps)", f"{o['rate']:.3f} ({o['det']}/{o['big']})",
+            o["rate"] >= 0.9 - 1e-12, f"{r['rate']:.3f} ({r['det']}/{r['big']})",
+            r["rate"] >= 0.9 - 1e-12, o["big"] > 0)
+    rep.lines.append(f"side (criterion 2 on the judge half): false alarms per 1000 original "
+                     f"{o['fa']:.3f}, refit {r['fa']:.3f} (bar 0.5)")
+    return rep
+
+
+CONFORMAL_GRID = [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05]
+
+
+def rejudge_ex_conformal():
+    from brain.calc import ex_conformal as cf
+    fit_s, judge_s, fit_ids, judge_ids = stream_split()
+    cal = load_json("calib_streams.json")
+    fns = {"s1": cf.s1_scores, "s2": cf.s2_scores}
+    calib = {k: cf.calibration_scores([f(s["flags"]) for s in cal["streams"]])
+             for k, f in fns.items()}
+    pv = {k: {s["id"]: cf.conformal_pvalues(f(s["flags"]), calib[k]) for s in fit_s + judge_s}
+          for k, f in fns.items()}
+
+    def stats(streams, k, alpha):
+        return stream_stats(streams, {s["id"]: cf.conformal_alarms(pv[k][s["id"]], alpha)
+                                      for s in streams})
+
+    def constraint(k):
+        def c(alpha):
+            st = stats(fit_s, k, alpha)
+            nc = 0.0 if st["fa_nc"] is None else st["fa_nc"]
+            ok = st["fa"] <= 0.5 + 1e-12 and nc <= 1.0 + 1e-12
+            return ok, -max(st["fa"] - 0.5, nc - 1.0)
+        return c
+
+    reps = []
+    for k, crits in (("s1", ["1", "2"]), ("s2", ["4"])):
+        value, rows = fit(CONFORMAL_GRID, cf.ALPHA, lambda a: stats(fit_s, k, a)["rate"],
+                          constraint(k))
+        label = "1: s1 detection >= 0.9; 2: s1 false alarms per 1000 <= 0.5" if k == "s1" else \
+            "4: s2 detection >= 0.9"
+        rep = Report(f"ex-conformal-{'1-2' if k == 's1' else '4'}", "calc-ex-conformal", label,
+                     f"conformal alpha for {k} (brain/calc/ex_conformal.py ALPHA)", cf.ALPHA,
+                     CONFORMAL_GRID, f"100 test streams (same split as nx-bocpd); calibration "
+                     f"streams unchanged ({len(cal['streams'])})")
+        rep.value = value
+        rep.lines.append(grid_line(rows, f"fit {k} detection rate ((x) = false-alarm bounds "
+                                         "2/3 not kept)"))
+        rep.lines.append(f"fit {k} false alarms per 1000 (all / no-change): " + ", ".join(
+            f"{a}={stats(fit_s, k, a)['fa']:.2f}/{fmt(stats(fit_s, k, a)['fa_nc'], 2)}"
+            for a in CONFORMAL_GRID))
+        o, r = stats(judge_s, k, cf.ALPHA), stats(judge_s, k, value)
+        rep.add(f"{k} detection rate ({o['big']} jumps)", f"{o['rate']:.3f} ({o['det']}/{o['big']})",
+                o["rate"] >= 0.9 - 1e-12, f"{r['rate']:.3f} ({r['det']}/{r['big']})",
+                r["rate"] >= 0.9 - 1e-12, o["big"] > 0)
+        if k == "s1":
+            rep.add("s1 false alarms per 1000 (all)", f"{o['fa']:.3f}", o["fa"] <= 0.5 + 1e-12,
+                    f"{r['fa']:.3f}", r["fa"] <= 0.5 + 1e-12)
+        rep.lines.append(f"side (judge half): {k} false alarms per 1000 all original {o['fa']:.3f}, "
+                         f"refit {r['fa']:.3f}; no-change original {fmt(o['fa_nc'])}, refit "
+                         f"{fmt(r['fa_nc'])}")
+        reps.append(rep)
+    return reps
+
+
+# ---------------------------------------------------------------- pair decisions
+
+
+def pair_split(pairs):
+    return split_by_group(pairs, lambda p: p["id"], lambda p: p["label"])
+
+
+def pair_rates(rows, merged):
+    """rows: pairs; merged: {id: bool}. Rates per label and pooled accuracy."""
+    out = {}
+    for lab in ("exact", "paraphrase", "near", "unrelated"):
+        rs = [r for r in rows if r["label"] == lab]
+        out[lab] = sum(merged[r["id"]] for r in rs) / len(rs) if rs else None
+    want = {"exact": True, "paraphrase": True, "near": False, "unrelated": False}
+    out["accuracy"] = sum(merged[r["id"]] == want[r["label"]] for r in rows) / len(rows)
+    return out
+
+
+OM_DEDUP_GRID = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
+
+
+def rejudge_om_dedup():
+    from kiwipiepy import Kiwi
+
+    from brain.calc import om_dedup
+    kiwi = Kiwi()
+    pairs = load_json("dupes.json")["pairs"]
+    fit_ids, judge_ids = pair_split(pairs)
+    fit_p = [p for p in pairs if p["id"] in fit_ids]
+    judge_p = [p for p in pairs if p["id"] in judge_ids]
+
+    def merged(rows, t):
+        return {p["id"]: om_dedup.decide(p["a"], p["b"], kiwi, threshold=t) != om_dedup.KEEP
+                for p in rows}
+    orig = om_dedup.MERGE_THRESHOLD
+    value, rows = fit(OM_DEDUP_GRID, orig, lambda t: pair_rates(fit_p, merged(fit_p, t))["accuracy"])
+    rep = Report("om-dedup-2-3", "calc-om-dedup",
+                 "2: near false merge rate <= 0.1; 3: paraphrase recall >= 0.5",
+                 "token Jaccard merge threshold (brain/calc/om_dedup.py MERGE_THRESHOLD)", orig,
+                 OM_DEDUP_GRID, f"{len(pairs)} pairs split within each label; judge "
+                 f"{len(judge_p)} pairs")
+    rep.value = value
+    rep.lines.append(grid_line(rows, "fit pair accuracy"))
+    o, r = pair_rates(judge_p, merged(judge_p, orig)), pair_rates(judge_p, merged(judge_p, value))
+    n_near = sum(p["label"] == "near" for p in judge_p)
+    n_para = sum(p["label"] == "paraphrase" for p in judge_p)
+    rep.add(f"near false merge rate ({n_near} pairs)", fmt(o["near"]), o["near"] <= 0.1 + 1e-12,
+            fmt(r["near"]), r["near"] <= 0.1 + 1e-12)
+    rep.add(f"paraphrase recall ({n_para} pairs)", fmt(o["paraphrase"]),
+            o["paraphrase"] >= 0.5 - 1e-12, fmt(r["paraphrase"]), r["paraphrase"] >= 0.5 - 1e-12)
+    rep.lines.append(f"side (judge half): exact merged original {fmt(o['exact'])}, refit "
+                     f"{fmt(r['exact'])}; unrelated merged original {fmt(o['unrelated'])}, refit "
+                     f"{fmt(r['unrelated'])}")
+    return rep
+
+
+CONTRAST_GRID = [0.7, 0.75, 0.8, 0.85, 0.9, 0.92, 0.95, 0.97, 1.0]
+
+
+def rejudge_nx_contrast():
+    from kiwipiepy import Kiwi
+
+    from brain.calc import nx_contrast as nc
+    kiwi = Kiwi()
+    sim = nc.kiwi_similarity(kiwi)
+    pairs = load_json("dupes2.json")["pairs"]
+    toks = {p["id"]: (nc.tokens(p["a"], kiwi), nc.tokens(p["b"], kiwi)) for p in pairs}
+    syn_base = {p["id"]: nc.baseline_decide(p["a"], p["b"], kiwi) != "keep"
+                for p in pairs if p.get("sub") == "synonym"}
+    fit_ids, judge_ids = pair_split(pairs)
+    fit_p = [p for p in pairs if p["id"] in fit_ids]
+    judge_p = [p for p in pairs if p["id"] in judge_ids]
+    cache = {}
+
+    def merged(rows, t):
+        out = {}
+        for p in rows:
+            key = (p["id"], t)
+            if key not in cache:
+                ta, tb = toks[p["id"]]
+                cache[key] = nc.decide_tokens(ta, tb, sim, merge=t)["action"] == nc.MERGED
+            out[p["id"]] = cache[key]
+        return out
+
+    def syn(rows, m):
+        rs = [p for p in rows if p.get("sub") == "synonym"]
+        return (sum(m[p["id"]] for p in rs) / len(rs),
+                sum(syn_base[p["id"]] for p in rs) / len(rs))
+
+    def constraint(t):
+        m = merged(fit_p, t)
+        r = pair_rates(fit_p, m)
+        sr, sb = syn(fit_p, m)
+        c2, c3 = r["paraphrase"] - 0.6, sr - sb - 0.3
+        return c2 >= -1e-12 and c3 >= -1e-12, min(c2, c3)
+    orig = nc.MERGE
+    value, rows = fit(CONTRAST_GRID, orig, lambda t: pair_rates(fit_p, merged(fit_p, t))["accuracy"])
+    rep = Report("nx-contrast-1", "calc-nx-contrast", "1: near false merge rate <= 0.1",
+                 "soft-score merge threshold (brain/calc/nx_contrast.py MERGE)", orig,
+                 CONTRAST_GRID, f"{len(pairs)} dupes2 pairs split within each label; judge "
+                 f"{len(judge_p)} pairs")
+    rep.value = value
+    rep.lines.append(grid_line(rows, "fit pair accuracy"))
+    rep.lines.append("fit-half check of criteria 2/3 (information, not a constraint in the plan): " +
+                     ", ".join(f"{t}={'kept' if constraint(t)[0] else 'not kept'}"
+                               for t in CONTRAST_GRID))
+    mo, mr = merged(judge_p, orig), merged(judge_p, value)
+    o, r = pair_rates(judge_p, mo), pair_rates(judge_p, mr)
+    n_near = sum(p["label"] == "near" for p in judge_p)
+    rep.add(f"near false merge rate ({n_near} pairs)", fmt(o["near"]), o["near"] <= 0.1 + 1e-12,
+            fmt(r["near"]), r["near"] <= 0.1 + 1e-12)
+    (so, sb), (sr, _) = syn(judge_p, mo), syn(judge_p, mr)
+    rep.lines.append(f"side (judge half): paraphrase recall original {fmt(o['paraphrase'])}, refit "
+                     f"{fmt(r['paraphrase'])} (bar 0.6); synonym recall original {fmt(so)}, refit "
+                     f"{fmt(sr)}, baseline {fmt(sb)} (bar baseline + 0.3)")
+    return rep
+
+
+RESOLVE_PRE_GRID = [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]
+RESOLVE_THR_GRID = [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]
+
+
+def rejudge_hs_resolve():
+    from brain.calc import hs_resolve as hr
+    mentions = load_json("mentions.json")["mentions"]
+    deg = hr.degrees(mentions)
+    by = {m["id"]: m for m in mentions}
+    fit_ids, judge_ids = split_half(list(by))
+    fit_m, judge_m = [by[i] for i in fit_ids], [by[i] for i in judge_ids]
+    tri, sc = {}, {}
+
+    def decide(pre, thr):
+        # The module's same_entity with its two constants as arguments:
+        # pre-filter on trigram_jaccard, then round(score, 6) >= threshold.
+        def d(a, b):
+            key = (a["id"], b["id"])
+            if key not in tri:
+                tri[key] = hr.trigram_jaccard(a["text"], b["text"])
+            if tri[key] < pre:
+                return False
+            if key not in sc:
+                sc[key] = round(hr.score(a, b, deg), 6)
+            return sc[key] >= thr
+        return d
+    assert all(decide(hr.PREFILTER, hr.THRESHOLD)(a, b) == hr.same_entity(a, b, deg)
+               for a in fit_m[:30] for b in fit_m[:30] if a is not b)
+
+    reps = []
+    for crit, grid, orig in (("1", RESOLVE_PRE_GRID, hr.PREFILTER),
+                             ("2", RESOLVE_THR_GRID, hr.THRESHOLD)):
+        def mk(v):
+            return decide(v, hr.THRESHOLD) if crit == "1" else decide(hr.PREFILTER, v)
+        value, rows = fit(grid, orig, lambda v: hr.pair_metrics(fit_m, mk(v))["f1"])
+        if crit == "1":
+            rep = Report("hs-resolve-1", "calc-hs-resolve", "1: F1 >= baseline F1 + 0.3",
+                         "3-gram pre-filter (brain/calc/hs_resolve.py PREFILTER)", orig, grid,
+                         f"{len(mentions)} mentions, pairs within each half; judge "
+                         f"{len(judge_m)} mentions")
+        else:
+            rep = Report("hs-resolve-2", "calc-hs-resolve", "2: precision >= 0.9",
+                         "merge threshold (brain/calc/hs_resolve.py THRESHOLD)", orig, grid,
+                         f"same split as hs-resolve-1")
+        rep.value = value
+        rep.lines.append(grid_line(rows, "fit pairwise F1"))
+        o, r = hr.pair_metrics(judge_m, mk(orig)), hr.pair_metrics(judge_m, mk(value))
+        base = hr.pair_metrics(judge_m, hr.baseline_same)
+        if crit == "1":
+            bar = base["f1"] + 0.3
+            rep.add(f"F1 (baseline {base['f1']:.4f}, bar {bar:.4f})", f"{o['f1']:.4f}",
+                    o["f1"] >= bar - 1e-12, f"{r['f1']:.4f}", r["f1"] >= bar - 1e-12)
+        else:
+            rep.add(f"precision ({o['tp'] + o['fp']} / {r['tp'] + r['fp']} predicted pairs)",
+                    f"{o['precision']:.4f}", o["precision"] >= 0.9 - 1e-12,
+                    f"{r['precision']:.4f}", r["precision"] >= 0.9 - 1e-12,
+                    r["tp"] + r["fp"] > 0 and o["tp"] + o["fp"] > 0)
+        rep.lines.append(f"side (judge half): original P/R/F1 {o['precision']:.3f}/{o['recall']:.3f}/"
+                         f"{o['f1']:.3f}; refit {r['precision']:.3f}/{r['recall']:.3f}/{r['f1']:.3f};"
+                         f" baseline {base['precision']:.3f}/{base['recall']:.3f}/{base['f1']:.3f}")
+        reps.append(rep)
+    return reps
+
 
 GRIDS = [
     (ACTR_GRID, 0.0),
@@ -392,6 +708,12 @@ GRIDS = [
     (DDM_GRID, 0.3),
     (CONFLICT_GRID, 0.01),
     (ENTITY_GRID, 3),
+    (BOCPD_GRID, 10),
+    (CONFORMAL_GRID, 0.0005),
+    (OM_DEDUP_GRID, 0.75),
+    (CONTRAST_GRID, 0.8),
+    (RESOLVE_PRE_GRID, 0.3),
+    (RESOLVE_THR_GRID, 0.6),
 ]
 
 ITEMS = {
@@ -400,6 +722,11 @@ ITEMS = {
     "conflict-3": rejudge_conflict,
     "hs-entity-2": rejudge_hs_entity,
     "om-scheduler-2": rejudge_om_scheduler,
+    "nx-bocpd-1": rejudge_nx_bocpd,
+    "ex-conformal": rejudge_ex_conformal,
+    "hs-resolve": rejudge_hs_resolve,
+    "nx-contrast-1": rejudge_nx_contrast,
+    "om-dedup-2-3": rejudge_om_dedup,
 }
 
 
@@ -408,9 +735,10 @@ def main(argv=None):
     keys = argv or list(ITEMS)
     reports = []
     for key in keys:
-        rep = ITEMS[key]()
-        rep.print()
-        reports.append(rep)
+        out = ITEMS[key]()
+        for rep in out if isinstance(out, list) else [out]:
+            rep.print()
+            reports.append(rep)
     print("## Summary")
     print("| item | parameter | original | refit | criterion | original on judge half | "
           "refit on judge half | verdict |")
