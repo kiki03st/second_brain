@@ -1,0 +1,802 @@
+{
+ "description": "Hand-written Korean timeline for the hs-temporal experiment. run = the run the episode happened in (null: unknown). caused_by = ids of episodes that led to this one. now_run is the current run, not yet finished: the last finished run is now_run-1, 'last K runs' = [now_run-K, now_run-1], 'first K runs' = [1, K]. Queries: temporal (window decides among same-topic episodes; the last two use time words outside the rule set and are expected to fail), causal (target is the cause of an event inside the window; t36->t37 has no caused_by link on purpose and the last query has no parsable window: both expected to fail; t35's cause t34 has its own cause t33, a chain), plain (no window; some contain 처음/최근/실행 without a number). parse: expected windows; the four items after '처음 10번 실행 동안' are natural phrasings outside the minimum rule set.",
+ "now_run": 41,
+ "episodes": [
+  {
+   "id": "t01",
+   "run": 3,
+   "text": "운영 서버에 새 버전 배포 완료, 특이사항 없음",
+   "caused_by": []
+  },
+  {
+   "id": "t02",
+   "run": 12,
+   "text": "운영 서버 배포 진행, 캐시 초기화 후 완료",
+   "caused_by": []
+  },
+  {
+   "id": "t03",
+   "run": 21,
+   "text": "운영 서버로 버전 배포, 중간에 한 번 재시도",
+   "caused_by": []
+  },
+  {
+   "id": "t04",
+   "run": 33,
+   "text": "운영 서버 배포 마침, 헬스체크 통과",
+   "caused_by": []
+  },
+  {
+   "id": "t05",
+   "run": 39,
+   "text": "운영 서버 배포 완료, 알림 채널에 공지",
+   "caused_by": []
+  },
+  {
+   "id": "t06",
+   "run": 5,
+   "text": "통합 테스트 실패: 타임아웃 두 건",
+   "caused_by": []
+  },
+  {
+   "id": "t07",
+   "run": 14,
+   "text": "통합 테스트 실패, 픽스처 경로 문제",
+   "caused_by": []
+  },
+  {
+   "id": "t08",
+   "run": 26,
+   "text": "통합 테스트가 실패함, 네트워크 모킹 누락",
+   "caused_by": []
+  },
+  {
+   "id": "t09",
+   "run": 36,
+   "text": "통합 테스트 실패 한 건, 재실행하니 통과",
+   "caused_by": []
+  },
+  {
+   "id": "t10",
+   "run": 40,
+   "text": "통합 테스트 실패: 메모리 부족",
+   "caused_by": []
+  },
+  {
+   "id": "t11",
+   "run": 2,
+   "text": "사용자 로그인 오류 신고 접수",
+   "caused_by": []
+  },
+  {
+   "id": "t12",
+   "run": 16,
+   "text": "로그인 오류 재현됨, 세션 쿠키 만료",
+   "caused_by": []
+  },
+  {
+   "id": "t13",
+   "run": 27,
+   "text": "로그인 오류가 다시 보고됨, 모바일에서만",
+   "caused_by": []
+  },
+  {
+   "id": "t14",
+   "run": 38,
+   "text": "로그인 오류 신고, 비밀번호 재설정 후 해결",
+   "caused_by": []
+  },
+  {
+   "id": "t15",
+   "run": 7,
+   "text": "데이터베이스 마이그레이션 스크립트 작성",
+   "caused_by": []
+  },
+  {
+   "id": "t16",
+   "run": 19,
+   "text": "데이터베이스 마이그레이션 실행, 인덱스 재생성",
+   "caused_by": []
+  },
+  {
+   "id": "t17",
+   "run": 30,
+   "text": "데이터베이스 마이그레이션 롤백",
+   "caused_by": []
+  },
+  {
+   "id": "t18",
+   "run": 37,
+   "text": "데이터베이스 마이그레이션 다시 적용",
+   "caused_by": []
+  },
+  {
+   "id": "t19",
+   "run": 1,
+   "text": "코드 리뷰 요청: 설정 로더 리팩터링",
+   "caused_by": []
+  },
+  {
+   "id": "t20",
+   "run": 10,
+   "text": "코드 리뷰 코멘트 반영",
+   "caused_by": []
+  },
+  {
+   "id": "t21",
+   "run": 23,
+   "text": "코드 리뷰에서 변수 이름 지적 받음",
+   "caused_by": []
+  },
+  {
+   "id": "t22",
+   "run": 35,
+   "text": "코드 리뷰 승인 받음",
+   "caused_by": []
+  },
+  {
+   "id": "t23",
+   "run": 9,
+   "text": "결제 모듈의 커넥션 풀 크기를 5로 줄임",
+   "caused_by": []
+  },
+  {
+   "id": "t24",
+   "run": 20,
+   "text": "결제 API 장애 발생, 요청이 응답 없이 멈춤",
+   "caused_by": [
+    "t23"
+   ]
+  },
+  {
+   "id": "t25",
+   "run": 4,
+   "text": "로그 보관 기간을 1년으로 늘리는 설정 변경",
+   "caused_by": []
+  },
+  {
+   "id": "t26",
+   "run": 15,
+   "text": "디스크 사용량 경고, 남은 공간 5%",
+   "caused_by": [
+    "t25"
+   ]
+  },
+  {
+   "id": "t27",
+   "run": 11,
+   "text": "인증서 자동 갱신 크론 작업을 비활성화함",
+   "caused_by": []
+  },
+  {
+   "id": "t28",
+   "run": 25,
+   "text": "HTTPS 접속 불가, 인증서 만료",
+   "caused_by": [
+    "t27"
+   ]
+  },
+  {
+   "id": "t29",
+   "run": 17,
+   "text": "검색 인덱서 배치 주기를 1분으로 줄임",
+   "caused_by": []
+  },
+  {
+   "id": "t30",
+   "run": 18,
+   "text": "검색 서버 CPU 사용률 100% 경보",
+   "caused_by": [
+    "t29"
+   ]
+  },
+  {
+   "id": "t31",
+   "run": 22,
+   "text": "외부 환율 API 키를 새 키로 교체",
+   "caused_by": []
+  },
+  {
+   "id": "t32",
+   "run": 24,
+   "text": "환율 조회 실패, 401 응답",
+   "caused_by": [
+    "t31"
+   ]
+  },
+  {
+   "id": "t33",
+   "run": 6,
+   "text": "빌드 서버 운영체제 업그레이드",
+   "caused_by": []
+  },
+  {
+   "id": "t34",
+   "run": 13,
+   "text": "빌드 캐시가 깨져 전체 빌드가 느려짐",
+   "caused_by": [
+    "t33"
+   ]
+  },
+  {
+   "id": "t35",
+   "run": 28,
+   "text": "배포 파이프라인 시간 초과로 중단",
+   "caused_by": [
+    "t34"
+   ]
+  },
+  {
+   "id": "t36",
+   "run": 8,
+   "text": "알림 웹훅 주소를 새 주소로 바꿈",
+   "caused_by": []
+  },
+  {
+   "id": "t37",
+   "run": 31,
+   "text": "장애 알림이 슬랙에 오지 않음",
+   "caused_by": []
+  },
+  {
+   "id": "t38",
+   "run": 29,
+   "text": "메일 발송 큐 워커 수를 1로 줄임",
+   "caused_by": []
+  },
+  {
+   "id": "t39",
+   "run": 34,
+   "text": "가입 확인 메일이 30분 늦게 도착",
+   "caused_by": [
+    "t38"
+   ]
+  },
+  {
+   "id": "t40",
+   "run": 32,
+   "text": "캐시 만료 시간을 0으로 잘못 설정",
+   "caused_by": []
+  },
+  {
+   "id": "t41",
+   "run": 33,
+   "text": "메인 페이지 응답 시간 3초로 증가",
+   "caused_by": [
+    "t40"
+   ]
+  },
+  {
+   "id": "t42",
+   "run": null,
+   "text": "팀 위키에 배포 절차 문서 정리",
+   "caused_by": []
+  },
+  {
+   "id": "t43",
+   "run": null,
+   "text": "테스트 작성 규칙 메모",
+   "caused_by": []
+  },
+  {
+   "id": "t44",
+   "run": null,
+   "text": "로그인 흐름 다이어그램",
+   "caused_by": []
+  },
+  {
+   "id": "t45",
+   "run": null,
+   "text": "장애 대응 체크리스트",
+   "caused_by": []
+  },
+  {
+   "id": "t46",
+   "run": 21,
+   "text": "의존성 패키지 보안 업데이트",
+   "caused_by": []
+  },
+  {
+   "id": "t47",
+   "run": 12,
+   "text": "주간 회의록 작성",
+   "caused_by": []
+  },
+  {
+   "id": "t48",
+   "run": 14,
+   "text": "모니터링 대시보드에 패널 추가",
+   "caused_by": []
+  },
+  {
+   "id": "t49",
+   "run": 5,
+   "text": "신규 입사자 계정 발급",
+   "caused_by": []
+  },
+  {
+   "id": "t50",
+   "run": 40,
+   "text": "릴리스 노트 초안 작성",
+   "caused_by": []
+  }
+ ],
+ "queries": [
+  {
+   "id": "tq01",
+   "category": "temporal",
+   "text": "실행 12에서 배포한 거",
+   "targets": [
+    "t02"
+   ]
+  },
+  {
+   "id": "tq02",
+   "category": "temporal",
+   "text": "실행 26 통합 테스트 실패 내용",
+   "targets": [
+    "t08"
+   ]
+  },
+  {
+   "id": "tq03",
+   "category": "temporal",
+   "text": "실행 16 로그인 오류",
+   "targets": [
+    "t12"
+   ]
+  },
+  {
+   "id": "tq04",
+   "category": "temporal",
+   "text": "실행 29~31 사이 데이터베이스 마이그레이션",
+   "targets": [
+    "t17"
+   ]
+  },
+  {
+   "id": "tq05",
+   "category": "temporal",
+   "text": "10번째부터 12번째 실행 사이의 코드 리뷰",
+   "targets": [
+    "t20"
+   ]
+  },
+  {
+   "id": "tq06",
+   "category": "temporal",
+   "text": "최근 5번 로그인 오류",
+   "targets": [
+    "t14"
+   ]
+  },
+  {
+   "id": "tq07",
+   "category": "temporal",
+   "text": "직전 실행의 통합 테스트 실패",
+   "targets": [
+    "t10"
+   ]
+  },
+  {
+   "id": "tq08",
+   "category": "temporal",
+   "text": "처음 5번 실행 중 배포",
+   "targets": [
+    "t01"
+   ]
+  },
+  {
+   "id": "tq09",
+   "category": "temporal",
+   "text": "처음 3번 중에 로그인 오류",
+   "targets": [
+    "t11"
+   ]
+  },
+  {
+   "id": "tq10",
+   "category": "temporal",
+   "text": "실행 30~35 코드 리뷰",
+   "targets": [
+    "t22"
+   ]
+  },
+  {
+   "id": "tq11",
+   "category": "temporal",
+   "text": "실행 7 데이터베이스 마이그레이션",
+   "targets": [
+    "t15"
+   ]
+  },
+  {
+   "id": "tq12",
+   "category": "temporal",
+   "text": "그저께 통합 테스트 실패",
+   "targets": [
+    "t10"
+   ]
+  },
+  {
+   "id": "tq13",
+   "category": "temporal",
+   "text": "얼마 전 로그인 오류",
+   "targets": [
+    "t14"
+   ]
+  },
+  {
+   "id": "tq14",
+   "category": "causal",
+   "text": "실행 20에 결제 API 장애가 난 원인",
+   "targets": [
+    "t23"
+   ]
+  },
+  {
+   "id": "tq15",
+   "category": "causal",
+   "text": "실행 15 디스크 경고가 왜 떴는지",
+   "targets": [
+    "t25"
+   ]
+  },
+  {
+   "id": "tq16",
+   "category": "causal",
+   "text": "실행 25의 HTTPS 접속 불가는 무엇 때문",
+   "targets": [
+    "t27"
+   ]
+  },
+  {
+   "id": "tq17",
+   "category": "causal",
+   "text": "실행 18 검색 서버 CPU 경보의 원인",
+   "targets": [
+    "t29"
+   ]
+  },
+  {
+   "id": "tq18",
+   "category": "causal",
+   "text": "실행 24에 환율 조회 실패한 이유",
+   "targets": [
+    "t31"
+   ]
+  },
+  {
+   "id": "tq19",
+   "category": "causal",
+   "text": "실행 28 파이프라인 중단 원인",
+   "targets": [
+    "t34"
+   ]
+  },
+  {
+   "id": "tq20",
+   "category": "causal",
+   "text": "실행 31에 장애 알림이 안 온 원인",
+   "targets": [
+    "t36"
+   ]
+  },
+  {
+   "id": "tq21",
+   "category": "causal",
+   "text": "실행 34 메일 지연의 원인",
+   "targets": [
+    "t38"
+   ]
+  },
+  {
+   "id": "tq22",
+   "category": "causal",
+   "text": "실행 33 메인 페이지가 느려진 이유",
+   "targets": [
+    "t40"
+   ]
+  },
+  {
+   "id": "tq23",
+   "category": "causal",
+   "text": "얼마 전 HTTPS 접속 불가의 원인",
+   "targets": [
+    "t27"
+   ]
+  },
+  {
+   "id": "tq24",
+   "category": "plain",
+   "text": "커넥션 풀 크기 줄인 거",
+   "targets": [
+    "t23"
+   ]
+  },
+  {
+   "id": "tq25",
+   "category": "plain",
+   "text": "인증서 자동 갱신 끈 기록",
+   "targets": [
+    "t27"
+   ]
+  },
+  {
+   "id": "tq26",
+   "category": "plain",
+   "text": "검색 인덱서 배치 주기",
+   "targets": [
+    "t29"
+   ]
+  },
+  {
+   "id": "tq27",
+   "category": "plain",
+   "text": "환율 API 키 교체",
+   "targets": [
+    "t31"
+   ]
+  },
+  {
+   "id": "tq28",
+   "category": "plain",
+   "text": "빌드 서버 운영체제 업그레이드",
+   "targets": [
+    "t33"
+   ]
+  },
+  {
+   "id": "tq29",
+   "category": "plain",
+   "text": "웹훅 주소 변경",
+   "targets": [
+    "t36"
+   ]
+  },
+  {
+   "id": "tq30",
+   "category": "plain",
+   "text": "메일 큐 워커 수",
+   "targets": [
+    "t38"
+   ]
+  },
+  {
+   "id": "tq31",
+   "category": "plain",
+   "text": "신규 입사자 계정",
+   "targets": [
+    "t49"
+   ]
+  },
+  {
+   "id": "tq32",
+   "category": "plain",
+   "text": "모니터링 대시보드 패널",
+   "targets": [
+    "t48"
+   ]
+  },
+  {
+   "id": "tq33",
+   "category": "plain",
+   "text": "처음 입사한 사람 계정 발급",
+   "targets": [
+    "t49"
+   ]
+  },
+  {
+   "id": "tq34",
+   "category": "plain",
+   "text": "최근 보안 업데이트한 패키지",
+   "targets": [
+    "t46"
+   ]
+  },
+  {
+   "id": "tq35",
+   "category": "plain",
+   "text": "마이그레이션 실행하면서 인덱스 다시 만든 거",
+   "targets": [
+    "t16"
+   ]
+  },
+  {
+   "id": "tq36",
+   "category": "plain",
+   "text": "장애 대응 체크리스트",
+   "targets": [
+    "t45"
+   ]
+  }
+ ],
+ "parse": [
+  {
+   "text": "실행 12",
+   "window": [
+    12,
+    12
+   ]
+  },
+  {
+   "text": "실행12에서 뭐 했지",
+   "window": [
+    12,
+    12
+   ]
+  },
+  {
+   "text": "실행 3~7",
+   "window": [
+    3,
+    7
+   ]
+  },
+  {
+   "text": "실행 3 ~ 7 사이",
+   "window": [
+    3,
+    7
+   ]
+  },
+  {
+   "text": "10번째부터 12번째 실행",
+   "window": [
+    10,
+    12
+   ]
+  },
+  {
+   "text": "5번째부터 8번째 실행까지",
+   "window": [
+    5,
+    8
+   ]
+  },
+  {
+   "text": "최근 3번",
+   "window": [
+    38,
+    40
+   ]
+  },
+  {
+   "text": "최근 10번 실행",
+   "window": [
+    31,
+    40
+   ]
+  },
+  {
+   "text": "지난 실행",
+   "window": [
+    40,
+    40
+   ]
+  },
+  {
+   "text": "직전 실행에서",
+   "window": [
+    40,
+    40
+   ]
+  },
+  {
+   "text": "처음 5번",
+   "window": [
+    1,
+    5
+   ]
+  },
+  {
+   "text": "처음 2번 실행",
+   "window": [
+    1,
+    2
+   ]
+  },
+  {
+   "text": "실행 40",
+   "window": [
+    40,
+    40
+   ]
+  },
+  {
+   "text": "실행 1~40 전체",
+   "window": [
+    1,
+    40
+   ]
+  },
+  {
+   "text": "실행 25에서 실패한 테스트",
+   "window": [
+    25,
+    25
+   ]
+  },
+  {
+   "text": "지난 실행 결과 보여줘",
+   "window": [
+    40,
+    40
+   ]
+  },
+  {
+   "text": "최근 1번",
+   "window": [
+    40,
+    40
+   ]
+  },
+  {
+   "text": "처음 10번 실행 동안",
+   "window": [
+    1,
+    10
+   ]
+  },
+  {
+   "text": "7번째 실행",
+   "window": [
+    7,
+    7
+   ]
+  },
+  {
+   "text": "실행 20-25",
+   "window": [
+    20,
+    25
+   ]
+  },
+  {
+   "text": "최근 다섯 번",
+   "window": [
+    36,
+    40
+   ]
+  },
+  {
+   "text": "마지막 실행",
+   "window": [
+    40,
+    40
+   ]
+  },
+  {
+   "text": "그저께",
+   "window": null
+  },
+  {
+   "text": "얼마 전",
+   "window": null
+  },
+  {
+   "text": "어제 한 작업",
+   "window": null
+  },
+  {
+   "text": "지난주에",
+   "window": null
+  },
+  {
+   "text": "실행 권한 오류",
+   "window": null
+  },
+  {
+   "text": "처음 설치할 때",
+   "window": null
+  },
+  {
+   "text": "최근 변경된 설정",
+   "window": null
+  },
+  {
+   "text": "테스트 3번 실행해도 실패",
+   "window": null
+  }
+ ]
+}
