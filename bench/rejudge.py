@@ -83,13 +83,13 @@ def fit(grid, original, objective, constraint=None):
 
 
 def verdict(refit_pass, original_pass, computable=True):
+    """The criteria's three verdicts; a criterion the original value already passes on the judge
+    half is reported as "not failed on the judge half" (a case the criteria do not name)."""
     if not computable:
         return "inconclusive"
-    if refit_pass and not original_pass:
-        return "masked"
-    if not refit_pass:
-        return "intrinsic"
-    return "not failed on the judge half"
+    if original_pass:
+        return "not failed on the judge half"
+    return "masked" if refit_pass else "intrinsic"
 
 
 def fmt(x, nd=3):

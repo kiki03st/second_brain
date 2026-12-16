@@ -67,7 +67,7 @@ def test_fit_treats_undefined_objective_as_worst():
 def test_verdict_rules():
     assert rejudge.verdict(True, False) == "masked"
     assert rejudge.verdict(False, False) == "intrinsic"
-    assert rejudge.verdict(False, True) == "intrinsic"
+    assert rejudge.verdict(False, True) == "not failed on the judge half"
     assert rejudge.verdict(True, False, computable=False) == "inconclusive"
     assert rejudge.verdict(True, True) == "not failed on the judge half"
 
