@@ -23,6 +23,7 @@ Decisions use the dev split only; test numbers are reported, never used to choos
 
 import argparse
 import functools
+import gc
 import json
 import math
 import statistics
@@ -89,6 +90,12 @@ class Bench2(B.Bench):
         self._fit2 = {}
         self._out2 = {}
 
+    def cands(self, qi, s1, s2, s3, s4, s5):
+        """Candidate groups, not cached (cheap to rebuild; caching them all exhausts memory on
+        this data)."""
+        scores = self.fused(qi, s2, s3, s4, s5)
+        return C.group_candidates(scores, self.store(s1)["root"][:len(scores)])
+
     # ------------------------------------------------------------ per combination
     def pre(self, key):
         """As the first run's, and remembers each query's top answer id (None: no candidate)."""
@@ -148,6 +155,11 @@ class Bench2(B.Bench):
                     preds.append(None)
             self._out2[key] = (correct, ranks, preds)
         return self._out2[key]
+
+    def drop_shared(self):
+        """Free the per-query score caches once every outcome is cached (memory)."""
+        self._fused.clear()
+        self._cands.clear()
 
     def metrics(self, outcome, idx):
         return super().metrics(outcome[:2], idx)
@@ -390,6 +402,13 @@ def main(argv=None):
         repair_compare(data, kiwi, ATTEMPTS[args.attempt], C2.REPAIRS, out)
         out(f"total {time.perf_counter() - t0:.1f} s")
         return 0
+    # step 3's re-judging runs first (its output is printed in place), so that its caches are
+    # freed before the main evaluation starts
+    replay = []
+    if C2.REPAIRS and not args.no_replay:
+        for k, r in enumerate(C2.REPAIRS):
+            repair_compare(data, kiwi, r, C2.REPAIRS[:k], replay.append)
+            gc.collect()
     bench = Bench2(data, kiwi, C2.tables())
     opts = options(C2.kept_options())
     combos = combinations(opts)
@@ -424,6 +443,7 @@ def main(argv=None):
     for c in combos:
         bench.outcome(c, "true")
         bench.outcome(c, "pooled")
+    bench.drop_shared()
     out(f"\n== step 2: all {len(combos)} combinations per tier (dev, per-tier fits); evaluated in "
         f"{time.perf_counter() - t1:.1f} s after {t1 - t0:.1f} s of shared work")
     tops = {t: tier_classes(bench, combos, t) for t in TIERS}
@@ -463,8 +483,8 @@ def main(argv=None):
     elif args.no_replay:
         out("  kept: " + ", ".join(r["name"] for r in C2.REPAIRS) + " (re-judging skipped)")
     else:
-        for k, r in enumerate(C2.REPAIRS):
-            repair_compare(data, kiwi, dict(r, impl=r["impl"]), C2.REPAIRS[:k], out)
+        for line in replay:
+            out(line)
     out("  every attempt, kept or reverted, is logged in docs/bench/combo2.md")
 
     # step 4a
