@@ -255,26 +255,7 @@ def interval(correct, idx, rs):
 
 # Attempts under trial (not yet decided). A decided attempt is either kept (moved to
 # C2.REPAIRS) or reverted (deleted; its record stays in docs/bench/combo2.md).
-from brain.calc import hs_entity, hs_entity_one_seed  # noqa: E402  (attempt A5)
-
-
-def _entity_one_seed_arm(ctx):
-    lex, texts = ctx["lex"], ctx["texts"]
-    ents = hs_entity.episode_entities(texts, ctx["kiwi"])
-    order, exp = hs_entity_one_seed.entity_rank(lex, ents, hs_entity.entity_index(ents), ctx["ids"])
-    out = [0.0] * len(texts)
-    for j, v in exp.items():
-        out[j] = v
-    for i in order[:hs_entity_one_seed.N_SEEDS]:
-        if lex[i] > 0:
-            out[i] = 1.0
-    return out
-
-
-ATTEMPTS = {
-    "A5": {"name": "A5 entity expansion from one seed", "slot": "s3", "original": "entity",
-           "variant": "entity_1seed", "table": "arms", "impl": _entity_one_seed_arm},
-}
+ATTEMPTS = {}
 
 
 def _watch_line(b0, b1, label, c, mode):
