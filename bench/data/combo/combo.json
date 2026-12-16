@@ -1,0 +1,7828 @@
+{
+ "meta": {
+  "seed": 20261216,
+  "generator": "bench/data/combo/make_combo.py",
+  "run_1_date": "2026-03-02",
+  "calendar": "one run per day; run 1 is Monday 2026-03-02; weeks Monday..Sunday; March = runs 1..30, April 31..60, May 61..91, June 92..120",
+  "time_windows": "오늘=[now]; 어제=[now-1]; 그저께/이틀 전=[now-2]; N일 전/닷새 전/일주일 전=[now-N]; 지난주=Mon..Sun week before the week of now; 지난달=calendar month before now's month; N월=calendar month N",
+  "gold_rules": {
+   "exact": "the one episode the query was written for",
+   "morph": "the one episode the query was written for",
+   "distractor": "the one episode the query was written for",
+   "duplicate": "every member of the duplicate group",
+   "recent": "the latest episode of the series with run < now",
+   "temporal": "the series episode whose run lies in hidden.window",
+   "update": "the latest version with run <= now",
+   "multihop": "the one episode the query was written for; hidden.bridge links it to the query entity",
+   "paraphrase": "the one episode the query was written for",
+   "combined": "kinds[1:] name the two parts; update+temporal = latest version with run <= window end (the version in effect during the window; no other version starts inside it)",
+   "no_answer": "gold is empty: nothing in the store answers it"
+  },
+  "hidden_fields": "episode.hidden and query.hidden are labels for scoring and audit only, never inputs",
+  "kinds_note": "kinds[0] is the primary kind used for counting; combined queries list their two parts after it"
+ },
+ "episodes": [
+  {
+   "id": "e001",
+   "run": 1,
+   "text": "세탁소에 겨울 코트 두 벌 맡김. 찾는 날은 다음 주 수요일.",
+   "important": false,
+   "hidden": {
+    "key": "d_laundry_1",
+    "family": "dup",
+    "topic": "daily",
+    "entities": [
+     "세탁소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "laundry"
+   }
+  },
+  {
+   "id": "e002",
+   "run": 1,
+   "text": "세탁소에 겨울 코트 두 벌 맡김. 찾는 날은 다음 주 수요일.",
+   "important": false,
+   "hidden": {
+    "key": "d_laundry_3",
+    "family": "dup",
+    "topic": "daily",
+    "entities": [
+     "세탁소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "laundry"
+   }
+  },
+  {
+   "id": "e003",
+   "run": 1,
+   "text": "피아노 학원 앞을 지나는데 아이들 연주 소리가 들려서 괜히 배우고 싶어졌다.",
+   "important": false,
+   "hidden": {
+    "key": "f_pianoshop",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e004",
+   "run": 2,
+   "text": "회사 출입증 잃어버려서 총무팀에 다시 발급해 달라고 신청. 비용 만 원.",
+   "important": false,
+   "hidden": {
+    "key": "d_badge_1",
+    "family": "dup",
+    "topic": "work",
+    "entities": [
+     "총무팀"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "badge"
+   }
+  },
+  {
+   "id": "e005",
+   "run": 2,
+   "text": "겨울 코트 2벌 세탁소 맡겼고 수요일에 찾기.",
+   "important": false,
+   "hidden": {
+    "key": "d_laundry_2",
+    "family": "dup",
+    "topic": "daily",
+    "entities": [
+     "세탁소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "laundry"
+   }
+  },
+  {
+   "id": "e006",
+   "run": 2,
+   "text": "이사 와서 현관 도어락 비밀번호 설정. 4729*",
+   "important": true,
+   "hidden": {
+    "key": "v_doorlock_002",
+    "family": "version",
+    "topic": "home",
+    "entities": [
+     "도어락"
+    ],
+    "series": null,
+    "version_group": "doorlock",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e007",
+   "run": 3,
+   "text": "팀 회식으로 삼겹살집 갔다. 2차는 노래방, 새벽 1시에 귀가.",
+   "important": false,
+   "hidden": {
+    "key": "c_din1",
+    "family": "cluster",
+    "topic": "dinner",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e008",
+   "run": 3,
+   "text": "저녁에 엄마랑 통화. 아빠 허리가 또 안 좋으시다고 걱정하셨다.",
+   "important": false,
+   "hidden": {
+    "key": "s_mom_003",
+    "family": "series",
+    "topic": "family",
+    "entities": [
+     "엄마"
+    ],
+    "series": "mom",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e009",
+   "run": 4,
+   "text": "출입증 다시 발급 신청함 (총무팀, 만 원).",
+   "important": false,
+   "hidden": {
+    "key": "d_badge_2",
+    "family": "dup",
+    "topic": "work",
+    "entities": [
+     "총무팀"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "badge"
+   }
+  },
+  {
+   "id": "e010",
+   "run": 4,
+   "text": "옆집 할머니가 키우시는 진돗개 이름은 백구라고 한다.",
+   "important": false,
+   "hidden": {
+    "key": "m_neighbor_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "옆집 할머니",
+     "백구"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e011",
+   "run": 5,
+   "text": "안과 정기검진. 안압은 정상인데 시력이 좀 떨어졌다고 함.",
+   "important": false,
+   "hidden": {
+    "key": "t_eye",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "안과"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e012",
+   "run": 6,
+   "text": "동네 마트에서 장 봤다. 계란 한 판, 두부, 대파, 우유.",
+   "important": false,
+   "hidden": {
+    "key": "s_grocery_006",
+    "family": "series",
+    "topic": "shopping",
+    "entities": [
+     "마트"
+    ],
+    "series": "grocery",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e013",
+   "run": 6,
+   "text": "평양냉면 처음 먹어봤는데 밍밍해서 식초 잔뜩 넣었다.",
+   "important": false,
+   "hidden": {
+    "key": "t_naengmyeon",
+    "family": "single",
+    "topic": "food",
+    "entities": [
+     "평양냉면"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e014",
+   "run": 6,
+   "text": "애플워치 배터리 성능이 78%라 교체 예약 잡았다.",
+   "important": false,
+   "hidden": {
+    "key": "t_watch",
+    "family": "single",
+    "topic": "gadget",
+    "entities": [
+     "애플워치"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e015",
+   "run": 7,
+   "text": "망원동 카페 '오후세시'에서 아이스 라떼 마시면서 보고서 마무리했다.",
+   "important": false,
+   "hidden": {
+    "key": "c_cafe1",
+    "family": "cluster",
+    "topic": "cafe",
+    "entities": [
+     "오후세시",
+     "망원동"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e016",
+   "run": 7,
+   "text": "조기축구 첫 참가. 오른쪽 수비 봤는데 숨이 턱까지 참.",
+   "important": false,
+   "hidden": {
+    "key": "s_soccer_007",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "조기축구"
+    ],
+    "series": "soccer",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e017",
+   "run": 7,
+   "text": "오늘부터 도시락 싸 다니기 시작. 첫 메뉴는 제육볶음.",
+   "important": false,
+   "hidden": {
+    "key": "t_lunchbox",
+    "family": "single",
+    "topic": "food",
+    "entities": [
+     "도시락"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e018",
+   "run": 7,
+   "text": "퇴근길에 갑자기 소나기가 와서 편의점에서 우산을 또 샀다. 집에 우산만 다섯 개.",
+   "important": false,
+   "hidden": {
+    "key": "t_umbrella",
+    "family": "single",
+    "topic": "daily",
+    "entities": [
+     "편의점"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e019",
+   "run": 8,
+   "text": "중학교 동창 경수가 '해담'이라는 한우 오마카세 셰프로 일한다.",
+   "important": false,
+   "hidden": {
+    "key": "m_gyeongsu_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "경수",
+     "해담"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e020",
+   "run": 8,
+   "text": "북한산 백운대 올라갔다. 정상에서 먹은 컵라면이 최고.",
+   "important": false,
+   "hidden": {
+    "key": "t_baegundae",
+    "family": "single",
+    "topic": "outdoor",
+    "entities": [
+     "북한산",
+     "백운대"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e021",
+   "run": 9,
+   "text": "인프런 파이썬 강의 3강까지 들음. 리스트 컴프리헨션 헷갈림.",
+   "important": false,
+   "hidden": {
+    "key": "d_python_1",
+    "family": "dup",
+    "topic": "study",
+    "entities": [
+     "인프런"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "python"
+   }
+  },
+  {
+   "id": "e022",
+   "run": 9,
+   "text": "피부과 대기실에서 한 시간 기다렸다. 진료는 5분.",
+   "important": false,
+   "hidden": {
+    "key": "f_dermwait",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e023",
+   "run": 9,
+   "text": "PT 첫 수업. 인바디 재고 트레이너랑 3개월 목표 잡았다. 체지방 5kg 감량.",
+   "important": false,
+   "hidden": {
+    "key": "s_pt_009",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "PT",
+     "트레이너"
+    ],
+    "series": "pt",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e024",
+   "run": 9,
+   "text": "헬스장 개인 사물함 배정받음. 112번, 비번은 0731.",
+   "important": true,
+   "hidden": {
+    "key": "v_locker_009",
+    "family": "version",
+    "topic": "exercise",
+    "entities": [
+     "헬스장 사물함"
+    ],
+    "series": null,
+    "version_group": "locker",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e025",
+   "run": 10,
+   "text": "파이썬 강의 3강까지 수강. 리스트 컴프리헨션이 헷갈린다.",
+   "important": false,
+   "hidden": {
+    "key": "d_python_2",
+    "family": "dup",
+    "topic": "study",
+    "entities": [
+     "인프런"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "python"
+   }
+  },
+  {
+   "id": "e026",
+   "run": 10,
+   "text": "점심에 회사 앞 쌀국수집에서 양지쌀국수를 먹었는데 국물이 너무 짰다.",
+   "important": false,
+   "hidden": {
+    "key": "t_pho",
+    "family": "single",
+    "topic": "food",
+    "entities": [
+     "쌀국수집"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e027",
+   "run": 10,
+   "text": "회사 와이파이 비밀번호가 바뀌었다. 새 비번은 sky2026!",
+   "important": true,
+   "hidden": {
+    "key": "v_wifi_010",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "회사 와이파이"
+    ],
+    "series": null,
+    "version_group": "wifi",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e028",
+   "run": 11,
+   "text": "영어 회화 학원 첫날. 레벨 테스트 결과 중급반 배정.",
+   "important": false,
+   "hidden": {
+    "key": "s_english_011",
+    "family": "series",
+    "topic": "study",
+    "entities": [
+     "영어 회화",
+     "제이슨"
+    ],
+    "series": "english",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e029",
+   "run": 12,
+   "text": "민수 형 와이프가 연남동에 '밀담'이라는 빵집을 열었다.",
+   "important": false,
+   "hidden": {
+    "key": "m_minsu_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "민수",
+     "밀담"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e030",
+   "run": 13,
+   "text": "독서 모임 3월 책은 '불편한 편의점'. 다들 결말이 좀 뻔하다는 의견.",
+   "important": false,
+   "hidden": {
+    "key": "s_bookclub_013",
+    "family": "series",
+    "topic": "hobby",
+    "entities": [
+     "독서 모임"
+    ],
+    "series": "bookclub",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e031",
+   "run": 14,
+   "text": "조기축구에서 첫 골 넣었다. 코너킥 세컨볼 발리.",
+   "important": false,
+   "hidden": {
+    "key": "s_soccer_014",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "조기축구"
+    ],
+    "series": "soccer",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e032",
+   "run": 14,
+   "text": "체중계 새로 샀는데 체지방률이 22%로 나와서 충격.",
+   "important": false,
+   "hidden": {
+    "key": "t_scale",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "체중계"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e033",
+   "run": 14,
+   "text": "토익 스피킹 시험 봤다. IM3 목표.",
+   "important": false,
+   "hidden": {
+    "key": "t_toeic",
+    "family": "single",
+    "topic": "study",
+    "entities": [
+     "토익 스피킹"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e034",
+   "run": 15,
+   "text": "앱 아이디어: 냉장고 재료 사진 찍으면 레시피 추천해 주기.",
+   "important": false,
+   "hidden": {
+    "key": "d_appidea_1",
+    "family": "dup",
+    "topic": "idea",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "appidea"
+   }
+  },
+  {
+   "id": "e035",
+   "run": 15,
+   "text": "아이디어 메모 - 냉장고 재료 사진으로 레시피 추천해 주는 앱.",
+   "important": false,
+   "hidden": {
+    "key": "d_appidea_2",
+    "family": "dup",
+    "topic": "idea",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "appidea"
+   }
+  },
+  {
+   "id": "e036",
+   "run": 15,
+   "text": "박 팀장님은 칠레 와인 '몬테스 알파'만 드신다고 한다.",
+   "important": false,
+   "hidden": {
+    "key": "m_teamlead_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "박 팀장",
+     "몬테스 알파"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e037",
+   "run": 15,
+   "text": "팀 주간 회의. 2분기 KPI 초안 공유, 내 담당은 고객 이탈률 분석.",
+   "important": false,
+   "hidden": {
+    "key": "s_meeting_015",
+    "family": "series",
+    "topic": "work",
+    "entities": [
+     "주간 회의"
+    ],
+    "series": "meeting",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e038",
+   "run": 15,
+   "text": "백화점에서 엄마 선물로 가죽 핸드백 샀다.",
+   "important": false,
+   "hidden": {
+    "key": "t_handbag",
+    "family": "single",
+    "topic": "family",
+    "entities": [
+     "엄마",
+     "백화점"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e039",
+   "run": 16,
+   "text": "직장 동료가 추천한 마라탕 집: 신림 '라화쿵부'.",
+   "important": false,
+   "hidden": {
+    "key": "d_malatang_1",
+    "family": "dup",
+    "topic": "food",
+    "entities": [
+     "신림",
+     "라화쿵부"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "malatang"
+   }
+  },
+  {
+   "id": "e040",
+   "run": 16,
+   "text": "마라탕 맛집 추천받음 - 신림 라화쿵부.",
+   "important": false,
+   "hidden": {
+    "key": "d_malatang_2",
+    "family": "dup",
+    "topic": "food",
+    "entities": [
+     "신림",
+     "라화쿵부"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "malatang"
+   }
+  },
+  {
+   "id": "e041",
+   "run": 17,
+   "text": "자동차 타이어 공기압 경고등 떠서 정비소 갔다. 못이 박혀 있어서 때움.",
+   "important": false,
+   "hidden": {
+    "key": "t_tire",
+    "family": "single",
+    "topic": "car",
+    "entities": [
+     "정비소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e042",
+   "run": 17,
+   "text": "출근할 때 이제 273번 버스 타고 신촌에서 2호선 환승.",
+   "important": true,
+   "hidden": {
+    "key": "v_commute_017",
+    "family": "version",
+    "topic": "daily",
+    "entities": [
+     "출근"
+    ],
+    "series": null,
+    "version_group": "commute",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e043",
+   "run": 18,
+   "text": "영화관에서 영화 끝나고 쿠키 영상 기다렸는데 없었다. 괜히 기다림.",
+   "important": false,
+   "hidden": {
+    "key": "c_mov3",
+    "family": "cluster",
+    "topic": "movie",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e044",
+   "run": 18,
+   "text": "우리 아파트 분리수거는 화요일 저녁이랑 토요일 오전.",
+   "important": false,
+   "hidden": {
+    "key": "d_recycle_1",
+    "family": "dup",
+    "topic": "home",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "recycle"
+   }
+  },
+  {
+   "id": "e045",
+   "run": 18,
+   "text": "분리수거 요일: 화 저녁, 토 오전.",
+   "important": false,
+   "hidden": {
+    "key": "d_recycle_2",
+    "family": "dup",
+    "topic": "home",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "recycle"
+   }
+  },
+  {
+   "id": "e046",
+   "run": 18,
+   "text": "옆자리 현우 씨 고향이 전주인데, 거기 '조점례 피순대'가 원조라고 했다.",
+   "important": false,
+   "hidden": {
+    "key": "m_hyunwoo_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "현우",
+     "전주",
+     "조점례 피순대"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e047",
+   "run": 18,
+   "text": "영어 회화 수업에서 자기소개를 했는데 선생님 제이슨이 발음 좋다고 칭찬.",
+   "important": false,
+   "hidden": {
+    "key": "s_english_018",
+    "family": "series",
+    "topic": "study",
+    "entities": [
+     "영어 회화",
+     "제이슨"
+    ],
+    "series": "english",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e048",
+   "run": 18,
+   "text": "친구 강아지 콩이를 주말 동안 맡아줬다. 산책 하루 세 번.",
+   "important": false,
+   "hidden": {
+    "key": "t_dogsit",
+    "family": "single",
+    "topic": "pet",
+    "entities": [
+     "콩이"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e049",
+   "run": 19,
+   "text": "아파트 분리수거 화요일 저녁, 토요일 오전.",
+   "important": false,
+   "hidden": {
+    "key": "d_recycle_3",
+    "family": "dup",
+    "topic": "home",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "recycle"
+   }
+  },
+  {
+   "id": "e050",
+   "run": 19,
+   "text": "넷플릭스 '흑백요리사' 정주행 끝. 최애는 나폴리 맛피아.",
+   "important": false,
+   "hidden": {
+    "key": "t_netflix",
+    "family": "single",
+    "topic": "culture",
+    "entities": [
+     "넷플릭스",
+     "흑백요리사"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e051",
+   "run": 19,
+   "text": "우리 팀 자리가 7층 동쪽으로 이동했다.",
+   "important": true,
+   "hidden": {
+    "key": "v_desk_019",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "우리 팀 자리"
+    ],
+    "series": null,
+    "version_group": "desk",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e052",
+   "run": 20,
+   "text": "회식 끝나고 대리운전 불렀는데 기사님이 40분 만에 옴.",
+   "important": false,
+   "hidden": {
+    "key": "c_din4",
+    "family": "cluster",
+    "topic": "dinner",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e053",
+   "run": 20,
+   "text": "엄마랑 통화했는데 이번 주말에 반찬 보내 주신다고 함. 멸치볶음이랑 깻잎.",
+   "important": false,
+   "hidden": {
+    "key": "s_mom_020",
+    "family": "series",
+    "topic": "family",
+    "entities": [
+     "엄마"
+    ],
+    "series": "mom",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e054",
+   "run": 21,
+   "text": "부서 회식 장소 예약 담당이 됐다. 을지로 노포 고깃집으로 12명 예약.",
+   "important": false,
+   "hidden": {
+    "key": "c_din3",
+    "family": "cluster",
+    "topic": "dinner",
+    "entities": [
+     "을지로"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e055",
+   "run": 21,
+   "text": "자전거 타고 출근해 볼까 고민 중. 왕복 18km.",
+   "important": false,
+   "hidden": {
+    "key": "f_bikecommute",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e056",
+   "run": 21,
+   "text": "CGV 용산에서 '듄 파트2' 아이맥스로 봤다. 사운드가 압도적이었다.",
+   "important": false,
+   "hidden": {
+    "key": "t_dune",
+    "family": "single",
+    "topic": "culture",
+    "entities": [
+     "CGV 용산",
+     "듄 파트2"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e057",
+   "run": 21,
+   "text": "회사 식대 지원이 한 끼 8천 원으로 정해졌다.",
+   "important": true,
+   "hidden": {
+    "key": "v_meal_021",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "식대 지원"
+    ],
+    "series": null,
+    "version_group": "meal",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e058",
+   "run": 22,
+   "text": "쿠팡에서 시킨 무선 청소기 택배가 옆 동으로 잘못 배송됐다.",
+   "important": false,
+   "hidden": {
+    "key": "c_ship1",
+    "family": "cluster",
+    "topic": "parcel",
+    "entities": [
+     "쿠팡"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e059",
+   "run": 22,
+   "text": "주간 회의에서 이탈률 분석 중간 결과 발표. 팀장님이 코호트로 쪼개 보자고 함.",
+   "important": false,
+   "hidden": {
+    "key": "s_meeting_022",
+    "family": "series",
+    "topic": "work",
+    "entities": [
+     "주간 회의"
+    ],
+    "series": "meeting",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e060",
+   "run": 23,
+   "text": "청계산 올랐다가 내려와서 막걸리에 파전 먹었다.",
+   "important": false,
+   "hidden": {
+    "key": "c_hike3",
+    "family": "cluster",
+    "topic": "hike",
+    "entities": [
+     "청계산"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e061",
+   "run": 23,
+   "text": "누나네 가족이 세종시 한뜰마을 아파트로 이사했다.",
+   "important": false,
+   "hidden": {
+    "key": "m_sister_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "누나",
+     "한뜰마을"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e062",
+   "run": 24,
+   "text": "지하 주차장 B2 37번 기둥 옆에 차 세웠다.",
+   "important": false,
+   "hidden": {
+    "key": "d_park_1",
+    "family": "dup",
+    "topic": "car",
+    "entities": [
+     "B2"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "park"
+   }
+  },
+  {
+   "id": "e063",
+   "run": 24,
+   "text": "차는 B2층 37번 기둥 근처에 세워 둠.",
+   "important": false,
+   "hidden": {
+    "key": "d_park_3",
+    "family": "dup",
+    "topic": "car",
+    "entities": [
+     "B2"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "park"
+   }
+  },
+  {
+   "id": "e064",
+   "run": 24,
+   "text": "동생 새 번호 저장. 010-4821-7730",
+   "important": true,
+   "hidden": {
+    "key": "v_sibphone_024",
+    "family": "version",
+    "topic": "family",
+    "entities": [
+     "동생"
+    ],
+    "series": null,
+    "version_group": "sibphone",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e065",
+   "run": 25,
+   "text": "영어 회화 수업 주제는 여행. 공항에서 쓰는 표현 위주로 연습.",
+   "important": false,
+   "hidden": {
+    "key": "s_english_025",
+    "family": "series",
+    "topic": "study",
+    "entities": [
+     "영어 회화",
+     "제이슨"
+    ],
+    "series": "english",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e066",
+   "run": 25,
+   "text": "휴대폰 액정 깨져서 사설 수리점에서 교체. 12만 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_phonescreen",
+    "family": "single",
+    "topic": "gadget",
+    "entities": [
+     "사설 수리점"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e067",
+   "run": 26,
+   "text": "지하 주차장 B2 37번 기둥 옆에 차 세웠다.",
+   "important": false,
+   "hidden": {
+    "key": "d_park_2",
+    "family": "dup",
+    "topic": "car",
+    "entities": [
+     "B2"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "park"
+   }
+  },
+  {
+   "id": "e068",
+   "run": 26,
+   "text": "밀담 들러서 소금빵이랑 무화과 깜빠뉴 포장해 왔다.",
+   "important": false,
+   "hidden": {
+    "key": "m_minsu_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "밀담"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e069",
+   "run": 27,
+   "text": "마트 장보기. 삼겹살 세일해서 두 근 샀다.",
+   "important": false,
+   "hidden": {
+    "key": "s_grocery_027",
+    "family": "series",
+    "topic": "shopping",
+    "entities": [
+     "마트"
+    ],
+    "series": "grocery",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e070",
+   "run": 27,
+   "text": "구청 가서 여권 재발급 신청했다. 수령은 2주 뒤, 수수료 5만 3천 원.",
+   "important": true,
+   "hidden": {
+    "key": "t_passport",
+    "family": "single",
+    "topic": "admin",
+    "entities": [
+     "구청"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e071",
+   "run": 28,
+   "text": "세차장 앞을 지나가는데 줄이 너무 길어서 그냥 지나쳤다.",
+   "important": false,
+   "hidden": {
+    "key": "f_carwash",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e072",
+   "run": 28,
+   "text": "도시가스 요금이 지난달보다 두 배 나왔다. 보일러 점검 신청함.",
+   "important": false,
+   "hidden": {
+    "key": "t_gasbill",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "도시가스"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e073",
+   "run": 28,
+   "text": "치과 스케일링 예약. 4월 15일 오후 2시.",
+   "important": true,
+   "hidden": {
+    "key": "v_scaling_028",
+    "family": "version",
+    "topic": "health",
+    "entities": [
+     "치과",
+     "스케일링"
+    ],
+    "series": null,
+    "version_group": "scaling",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e074",
+   "run": 30,
+   "text": "지은이가 '파친코' 꼭 읽어 보라고 추천해 줬다.",
+   "important": false,
+   "hidden": {
+    "key": "m_jieun_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "지은",
+     "파친코"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e075",
+   "run": 30,
+   "text": "PT 수업에서 하체 위주로 스쿼트랑 런지. 트레이너가 무릎이 안으로 모인다고 지적함.",
+   "important": false,
+   "hidden": {
+    "key": "s_pt_030",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "PT",
+     "트레이너"
+    ],
+    "series": "pt",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e076",
+   "run": 30,
+   "text": "회사 의자가 너무 딱딱해서 허리 쿠션 하나 가져다 놨다.",
+   "important": false,
+   "hidden": {
+    "key": "t_cushion",
+    "family": "single",
+    "topic": "work",
+    "entities": [
+     "회사"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e077",
+   "run": 33,
+   "text": "정형외과에서 도수치료 첫 회. 골반이 틀어져 있다고 함.",
+   "important": true,
+   "hidden": {
+    "key": "s_physio_033",
+    "family": "series",
+    "topic": "health",
+    "entities": [
+     "도수치료",
+     "정형외과"
+    ],
+    "series": "physio",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e078",
+   "run": 33,
+   "text": "고양이 보리가 구토를 해서 동물병원 데려갔다. 헤어볼이라고 함.",
+   "important": false,
+   "hidden": {
+    "key": "t_cat",
+    "family": "single",
+    "topic": "pet",
+    "entities": [
+     "보리"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e079",
+   "run": 34,
+   "text": "치과에서 전화 와서 스케일링 예약을 4월 17일 오전 10시로 변경.",
+   "important": true,
+   "hidden": {
+    "key": "v_scaling_034",
+    "family": "version",
+    "topic": "health",
+    "entities": [
+     "치과",
+     "스케일링"
+    ],
+    "series": null,
+    "version_group": "scaling",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e080",
+   "run": 35,
+   "text": "대학원 서진 선배가 '오롯'이라는 도예 공방을 차렸다.",
+   "important": false,
+   "hidden": {
+    "key": "m_seojin_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "서진",
+     "오롯"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e081",
+   "run": 36,
+   "text": "도수치료 2회차. 치료사님이 엎드려 자는 습관 고치라고 했다.",
+   "important": false,
+   "hidden": {
+    "key": "s_physio_036",
+    "family": "series",
+    "topic": "health",
+    "entities": [
+     "도수치료",
+     "정형외과"
+    ],
+    "series": "physio",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e082",
+   "run": 38,
+   "text": "택배 상자가 젖은 채로 와서 안에 든 책 표지가 다 울었다.",
+   "important": false,
+   "hidden": {
+    "key": "c_ship2",
+    "family": "cluster",
+    "topic": "parcel",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e083",
+   "run": 38,
+   "text": "대학 동기 혜진이 결혼식이 5월 16일 토요일 정오, 강남 라움.",
+   "important": true,
+   "hidden": {
+    "key": "d_wedding_1",
+    "family": "dup",
+    "topic": "friend",
+    "entities": [
+     "혜진",
+     "라움"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "wedding"
+   }
+  },
+  {
+   "id": "e084",
+   "run": 38,
+   "text": "혜진 결혼식 5월 16일 12시, 라움!",
+   "important": true,
+   "hidden": {
+    "key": "d_wedding_3",
+    "family": "dup",
+    "topic": "friend",
+    "entities": [
+     "혜진",
+     "라움"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "wedding"
+   }
+  },
+  {
+   "id": "e085",
+   "run": 38,
+   "text": "회사 선배 동욱 형이 봉천동에 '라이언 치킨' 가맹점을 냈다.",
+   "important": false,
+   "hidden": {
+    "key": "m_dongwook_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "동욱",
+     "라이언 치킨"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e086",
+   "run": 39,
+   "text": "혜진이 결혼식 5/16(토) 12시 강남 라움 아트센터.",
+   "important": true,
+   "hidden": {
+    "key": "d_wedding_2",
+    "family": "dup",
+    "topic": "friend",
+    "entities": [
+     "혜진",
+     "라움"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "wedding"
+   }
+  },
+  {
+   "id": "e087",
+   "run": 39,
+   "text": "스케일링 예약 다시 옮김. 4월 22일 저녁 7시.",
+   "important": true,
+   "hidden": {
+    "key": "v_scaling_039",
+    "family": "version",
+    "topic": "health",
+    "entities": [
+     "치과",
+     "스케일링"
+    ],
+    "series": null,
+    "version_group": "scaling",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e088",
+   "run": 40,
+   "text": "PT 수업 등 운동 날. 랫풀다운 하다가 광배에 자극 오는 느낌을 처음 알았다.",
+   "important": false,
+   "hidden": {
+    "key": "s_pt_040",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "PT",
+     "트레이너"
+    ],
+    "series": "pt",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e089",
+   "run": 40,
+   "text": "보건소에서 파상풍 예방접종 맞았다. 팔이 좀 뻐근함.",
+   "important": false,
+   "hidden": {
+    "key": "t_tetanus",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "보건소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e090",
+   "run": 41,
+   "text": "독서 모임에서 '아몬드' 토론. 내가 발제 맡았다.",
+   "important": false,
+   "hidden": {
+    "key": "s_bookclub_041",
+    "family": "series",
+    "topic": "hobby",
+    "entities": [
+     "독서 모임"
+    ],
+    "series": "bookclub",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e091",
+   "run": 41,
+   "text": "제주도 항공권 예약했다. 제주항공 왕복 9만 8천 원, 다음 달 셋째 주.",
+   "important": true,
+   "hidden": {
+    "key": "t_jeju",
+    "family": "single",
+    "topic": "travel",
+    "entities": [
+     "제주항공"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e092",
+   "run": 44,
+   "text": "회사 후배 다은이가 부산 해운대 근처 '모모스 커피'를 강력 추천했다.",
+   "important": false,
+   "hidden": {
+    "key": "m_daeun_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "다은",
+     "모모스 커피"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e093",
+   "run": 44,
+   "text": "PT 수업에서 벤치프레스 40kg 성공. 트레이너가 다음엔 42.5kg 가자고 함.",
+   "important": false,
+   "hidden": {
+    "key": "s_pt_044",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "PT",
+     "트레이너"
+    ],
+    "series": "pt",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e094",
+   "run": 45,
+   "text": "여자친구랑 1000일. 성수 레스토랑 '도우룸'에서 코스 먹었다.",
+   "important": false,
+   "hidden": {
+    "key": "t_couple",
+    "family": "single",
+    "topic": "relationship",
+    "entities": [
+     "여자친구",
+     "도우룸",
+     "성수"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e095",
+   "run": 46,
+   "text": "회식 자리에서 팀장님이 하반기 조직 개편 얘기를 슬쩍 꺼냈다.",
+   "important": false,
+   "hidden": {
+    "key": "c_din2",
+    "family": "cluster",
+    "topic": "dinner",
+    "entities": [
+     "팀장님"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e096",
+   "run": 46,
+   "text": "세종 한뜰마을 놀러 감. 2층 침대 들여놨는데 조카가 신나서 안 내려옴.",
+   "important": false,
+   "hidden": {
+    "key": "m_sister_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "한뜰마을",
+     "조카"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e097",
+   "run": 47,
+   "text": "피부과에서 받은 약은 아침저녁 식후 30분에 먹으라고 함.",
+   "important": true,
+   "hidden": {
+    "key": "d_derm_1",
+    "family": "dup",
+    "topic": "health",
+    "entities": [
+     "피부과"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "derm"
+   }
+  },
+  {
+   "id": "e098",
+   "run": 47,
+   "text": "피부과 약 아침저녁 식후 30분 복용.",
+   "important": true,
+   "hidden": {
+    "key": "d_derm_2",
+    "family": "dup",
+    "topic": "health",
+    "entities": [
+     "피부과"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "derm"
+   }
+  },
+  {
+   "id": "e099",
+   "run": 47,
+   "text": "해담 다녀옴. 한우 오마카세 1인 12만 원인데 서비스로 육회까지 받았다.",
+   "important": false,
+   "hidden": {
+    "key": "m_gyeongsu_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "해담"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e100",
+   "run": 47,
+   "text": "엄마랑 통화. 이모가 다음 달에 미국에서 들어오신대.",
+   "important": false,
+   "hidden": {
+    "key": "s_mom_047",
+    "family": "series",
+    "topic": "family",
+    "entities": [
+     "엄마"
+    ],
+    "series": "mom",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e101",
+   "run": 47,
+   "text": "우리 팀에 신입 김하은 씨 입사. 사수는 내가 맡게 됨.",
+   "important": false,
+   "hidden": {
+    "key": "t_newhire",
+    "family": "single",
+    "topic": "work",
+    "entities": [
+     "김하은"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e102",
+   "run": 48,
+   "text": "동생이랑 영화 보러 갔는데 예매 시간을 착각해서 30분 늦었다.",
+   "important": false,
+   "hidden": {
+    "key": "c_mov2",
+    "family": "cluster",
+    "topic": "movie",
+    "entities": [
+     "동생"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e103",
+   "run": 48,
+   "text": "헬스장 사물함 자리 옮김. 이제 205번.",
+   "important": true,
+   "hidden": {
+    "key": "v_locker_048",
+    "family": "version",
+    "topic": "exercise",
+    "entities": [
+     "헬스장 사물함"
+    ],
+    "series": null,
+    "version_group": "locker",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e104",
+   "run": 49,
+   "text": "조기축구 하다가 발목 접질림. 한 주 쉬어야 할 듯.",
+   "important": true,
+   "hidden": {
+    "key": "s_soccer_049",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "조기축구"
+    ],
+    "series": "soccer",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e105",
+   "run": 50,
+   "text": "동생이 이사 도와주러 와서 같이 짜장면 시켜 먹었다.",
+   "important": false,
+   "hidden": {
+    "key": "f_sibling",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e106",
+   "run": 50,
+   "text": "도수치료 받고 나니 허리가 한결 가벼움. 실비 청구용 영수증 챙김.",
+   "important": false,
+   "hidden": {
+    "key": "s_physio_050",
+    "family": "series",
+    "topic": "health",
+    "entities": [
+     "도수치료",
+     "정형외과"
+    ],
+    "series": "physio",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e107",
+   "run": 50,
+   "text": "가평 캠핑장에서 1박. 밤에 텐트 폴대 하나 부러짐.",
+   "important": false,
+   "hidden": {
+    "key": "t_camping",
+    "family": "single",
+    "topic": "outdoor",
+    "entities": [
+     "가평"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e108",
+   "run": 51,
+   "text": "아파트 주차 등록하려고 관리사무소 갔는데 점심시간이라 허탕.",
+   "important": false,
+   "hidden": {
+    "key": "f_parkreg",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e109",
+   "run": 51,
+   "text": "모모스 커피 원두 택배로 주문. 에티오피아 게샤.",
+   "important": false,
+   "hidden": {
+    "key": "m_daeun_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "모모스 커피"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e110",
+   "run": 52,
+   "text": "회사 와이파이 비밀번호 또 변경됨. 이번엔 blue0421",
+   "important": true,
+   "hidden": {
+    "key": "v_wifi_052",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "회사 와이파이"
+    ],
+    "series": null,
+    "version_group": "wifi",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e111",
+   "run": 53,
+   "text": "대학 동기 태현이가 성수동에 '종이숲'이라는 문구점을 열었다.",
+   "important": false,
+   "hidden": {
+    "key": "m_taehyun_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "태현",
+     "종이숲"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e112",
+   "run": 53,
+   "text": "조카 서윤이 돌잔치. 돌잡이에서 마이크를 잡았다.",
+   "important": false,
+   "hidden": {
+    "key": "t_nephew",
+    "family": "single",
+    "topic": "family",
+    "entities": [
+     "서윤",
+     "조카"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e113",
+   "run": 54,
+   "text": "도수치료 갔는데 담당 치료사님이 바뀌었다. 새 선생님은 압이 더 셈.",
+   "important": false,
+   "hidden": {
+    "key": "s_physio_054",
+    "family": "series",
+    "topic": "health",
+    "entities": [
+     "도수치료",
+     "정형외과"
+    ],
+    "series": "physio",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e114",
+   "run": 54,
+   "text": "새우 먹고 두드러기 올라와서 알레르기 검사 예약했다.",
+   "important": true,
+   "hidden": {
+    "key": "t_allergy",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "새우"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e115",
+   "run": 55,
+   "text": "관악산 연주대까지 올랐다. 내려오는 길에 발목을 살짝 삐끗했다.",
+   "important": false,
+   "hidden": {
+    "key": "c_hike1",
+    "family": "cluster",
+    "topic": "hike",
+    "entities": [
+     "관악산"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e116",
+   "run": 55,
+   "text": "마트에서 장 보는데 수박이 한 통에 3만 원이라 그냥 내려놓음.",
+   "important": false,
+   "hidden": {
+    "key": "s_grocery_055",
+    "family": "series",
+    "topic": "shopping",
+    "entities": [
+     "마트"
+    ],
+    "series": "grocery",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e117",
+   "run": 56,
+   "text": "조기축구 복귀. 테이핑하고 뛰었는데 괜찮았다.",
+   "important": false,
+   "hidden": {
+    "key": "s_soccer_056",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "조기축구"
+    ],
+    "series": "soccer",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e118",
+   "run": 56,
+   "text": "회사 사람들이랑 볼링 쳤는데 최고 점수 142. 스트라이크 네 번.",
+   "important": false,
+   "hidden": {
+    "key": "t_bowling",
+    "family": "single",
+    "topic": "hobby",
+    "entities": [
+     "볼링"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e119",
+   "run": 56,
+   "text": "프린터 잉크 다 떨어져서 정품 카트리지 주문. 검정 하나에 2만 4천 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_printer",
+    "family": "single",
+    "topic": "gadget",
+    "entities": [
+     "프린터"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e120",
+   "run": 57,
+   "text": "회사 1층 카페 라떼가 오늘따라 너무 써서 반 남겼다.",
+   "important": false,
+   "hidden": {
+    "key": "c_cafe3",
+    "family": "cluster",
+    "topic": "cafe",
+    "entities": [
+     "회사 1층 카페"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e121",
+   "run": 57,
+   "text": "등산화 새로 사서 처음 산에 갔다. 뒤꿈치에 물집이 잡혔다.",
+   "important": false,
+   "hidden": {
+    "key": "c_hike2",
+    "family": "cluster",
+    "topic": "hike",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e122",
+   "run": 57,
+   "text": "산악회 따라 설악산 대청봉 당일치기 산행. 왕복 11시간 걸렸다.",
+   "important": false,
+   "hidden": {
+    "key": "c_hike4",
+    "family": "cluster",
+    "topic": "hike",
+    "entities": [
+     "설악산"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e123",
+   "run": 57,
+   "text": "요가 선생님이 추천해 준 폼롤러는 '트리거포인트' 제품.",
+   "important": false,
+   "hidden": {
+    "key": "m_yogateacher_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "요가 선생님",
+     "트리거포인트"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e124",
+   "run": 57,
+   "text": "오후 반차 내고 치과에서 사랑니 발치했다. 의사 선생님이 이틀은 빨대 쓰지 말래.",
+   "important": true,
+   "hidden": {
+    "key": "t_dentist",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "치과"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e125",
+   "run": 57,
+   "text": "삼성전자 주식 열 주 추가 매수. 평단 7만 1천 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_stock",
+    "family": "single",
+    "topic": "finance",
+    "entities": [
+     "삼성전자"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e126",
+   "run": 58,
+   "text": "동네에 새 수영장이 생긴다는 현수막이 붙었다. 개장은 7월.",
+   "important": false,
+   "hidden": {
+    "key": "f_pool",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e127",
+   "run": 58,
+   "text": "파친코 2권까지 다 읽었다. 선자 이야기가 오래 남는다.",
+   "important": false,
+   "hidden": {
+    "key": "m_jieun_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "파친코"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e128",
+   "run": 58,
+   "text": "영어 회화 수업 결석. 야근 때문에 못 갔다. 보강은 목요일.",
+   "important": false,
+   "hidden": {
+    "key": "s_english_058",
+    "family": "series",
+    "topic": "study",
+    "entities": [
+     "영어 회화",
+     "제이슨"
+    ],
+    "series": "english",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e129",
+   "run": 60,
+   "text": "단골 미용실에서 투블럭으로 짧게 잘랐다. 디자이너가 다음엔 다운펌 하자고.",
+   "important": false,
+   "hidden": {
+    "key": "t_haircut",
+    "family": "single",
+    "topic": "daily",
+    "entities": [
+     "미용실"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e130",
+   "run": 60,
+   "text": "요즘 잠이 안 와서 멜라토닌 처방받았다.",
+   "important": false,
+   "hidden": {
+    "key": "t_sleep",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "멜라토닌"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e131",
+   "run": 61,
+   "text": "고객사 담당자가 바뀌었다. 새 담당자는 오지훈 과장.",
+   "important": false,
+   "hidden": {
+    "key": "c_work4",
+    "family": "cluster",
+    "topic": "client",
+    "entities": [
+     "고객사",
+     "오지훈"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e132",
+   "run": 61,
+   "text": "트리거포인트 폼롤러 도착. 종아리 문질렀더니 아파서 비명 지름.",
+   "important": false,
+   "hidden": {
+    "key": "m_yogateacher_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "트리거포인트"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e133",
+   "run": 61,
+   "text": "실손보험 청구하려고 진료비 세부내역서 떼러 병원에 다시 갔다.",
+   "important": true,
+   "hidden": {
+    "key": "t_insurance",
+    "family": "single",
+    "topic": "finance",
+    "entities": [
+     "실손보험"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e134",
+   "run": 62,
+   "text": "몬테스 알파 한 병 포장해서 승진 축하 선물로 드림.",
+   "important": false,
+   "hidden": {
+    "key": "m_teamlead_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "몬테스 알파"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e135",
+   "run": 63,
+   "text": "구립도서관에서 '코스모스' 대출. 반납일은 2주 뒤.",
+   "important": false,
+   "hidden": {
+    "key": "t_library",
+    "family": "single",
+    "topic": "culture",
+    "entities": [
+     "구립도서관",
+     "코스모스"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e136",
+   "run": 63,
+   "text": "현관 도어락 비밀번호 바꿨다. 새 번호 8153*",
+   "important": true,
+   "hidden": {
+    "key": "v_doorlock_063",
+    "family": "version",
+    "topic": "home",
+    "entities": [
+     "도어락"
+    ],
+    "series": null,
+    "version_group": "doorlock",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e137",
+   "run": 64,
+   "text": "주간 회의. 신규 프로젝트 킥오프 일정이 6월 첫째 주로 잡혔다.",
+   "important": false,
+   "hidden": {
+    "key": "s_meeting_064",
+    "family": "series",
+    "topic": "work",
+    "entities": [
+     "주간 회의"
+    ],
+    "series": "meeting",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e138",
+   "run": 64,
+   "text": "지하철 2호선에 지갑을 두고 내려서 유실물센터에 전화했다. 시청역에서 찾음.",
+   "important": false,
+   "hidden": {
+    "key": "t_wallet",
+    "family": "single",
+    "topic": "daily",
+    "entities": [
+     "2호선",
+     "시청역"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e139",
+   "run": 65,
+   "text": "다음 달 워크숍은 양평 리조트, 1박 2일.",
+   "important": false,
+   "hidden": {
+    "key": "d_workshop_1",
+    "family": "dup",
+    "topic": "work",
+    "entities": [
+     "양평"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "workshop"
+   }
+  },
+  {
+   "id": "e140",
+   "run": 65,
+   "text": "오롯에서 물레 체험. 머그컵 하나 만들었는데 비뚤어짐.",
+   "important": false,
+   "hidden": {
+    "key": "m_seojin_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "오롯"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e141",
+   "run": 65,
+   "text": "마트 앞 이면도로에 잠깐 세웠다가 주차 위반 과태료 4만 원 고지서가 날아왔다.",
+   "important": false,
+   "hidden": {
+    "key": "t_parkingfine",
+    "family": "single",
+    "topic": "car",
+    "entities": [
+     "마트"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e142",
+   "run": 66,
+   "text": "누나 부탁으로 조카 피아노 학원비 18만 원 국민은행으로 이체.",
+   "important": false,
+   "hidden": {
+    "key": "d_tuition_1",
+    "family": "dup",
+    "topic": "family",
+    "entities": [
+     "누나",
+     "조카"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "tuition"
+   }
+  },
+  {
+   "id": "e143",
+   "run": 66,
+   "text": "워크숍 장소 양평 리조트로 확정, 1박 2일.",
+   "important": false,
+   "hidden": {
+    "key": "d_workshop_2",
+    "family": "dup",
+    "topic": "work",
+    "entities": [
+     "양평"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "workshop"
+   }
+  },
+  {
+   "id": "e144",
+   "run": 66,
+   "text": "윤아가 다니는 필라테스 센터 이름이 '코어앤밸런스'래.",
+   "important": false,
+   "hidden": {
+    "key": "m_yuna_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "윤아",
+     "코어앤밸런스"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e145",
+   "run": 66,
+   "text": "출근 경로 바꿈. 집 앞에서 7016번 타면 회사까지 한 번에 간다.",
+   "important": true,
+   "hidden": {
+    "key": "v_commute_066",
+    "family": "version",
+    "topic": "daily",
+    "entities": [
+     "출근"
+    ],
+    "series": null,
+    "version_group": "commute",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e146",
+   "run": 67,
+   "text": "토요일 저녁 7시에 수빈이네 집들이. 휴지 말고 와인 사 가기로.",
+   "important": false,
+   "hidden": {
+    "key": "d_housewarming_1",
+    "family": "dup",
+    "topic": "friend",
+    "entities": [
+     "수빈"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "housewarming"
+   }
+  },
+  {
+   "id": "e147",
+   "run": 67,
+   "text": "국립중앙박물관 '사유의 방' 반가사유상 보고 왔다. 조명 미쳤음.",
+   "important": false,
+   "hidden": {
+    "key": "t_museum",
+    "family": "single",
+    "topic": "culture",
+    "entities": [
+     "국립중앙박물관",
+     "반가사유상"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e148",
+   "run": 67,
+   "text": "조직 개편으로 우리 팀 자리가 9층 창가 쪽으로 옮겨졌다.",
+   "important": true,
+   "hidden": {
+    "key": "v_desk_067",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "우리 팀 자리"
+    ],
+    "series": null,
+    "version_group": "desk",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e149",
+   "run": 68,
+   "text": "조카 피아노 학원비 18만 원 이체 완료 (누나 부탁, 국민은행).",
+   "important": false,
+   "hidden": {
+    "key": "d_tuition_2",
+    "family": "dup",
+    "topic": "family",
+    "entities": [
+     "누나",
+     "조카"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "tuition"
+   }
+  },
+  {
+   "id": "e150",
+   "run": 68,
+   "text": "한강 가다가 자전거 뒷바퀴 펑크 나서 근처 수리점에서 튜브 갈았다. 만 오천 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_bike",
+    "family": "single",
+    "topic": "repair",
+    "entities": [
+     "자전거"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e151",
+   "run": 69,
+   "text": "수빈이 집들이 토요일 7시! 선물은 와인.",
+   "important": false,
+   "hidden": {
+    "key": "d_housewarming_2",
+    "family": "dup",
+    "topic": "friend",
+    "entities": [
+     "수빈"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "housewarming"
+   }
+  },
+  {
+   "id": "e152",
+   "run": 69,
+   "text": "택배 기사님이 늘 친절하셔서 음료수 하나 드렸다.",
+   "important": false,
+   "hidden": {
+    "key": "f_courier",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e153",
+   "run": 69,
+   "text": "쌀국수집 옆에 새로 생긴 타코집 줄이 엄청 길었다.",
+   "important": false,
+   "hidden": {
+    "key": "f_taco",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e154",
+   "run": 69,
+   "text": "독서 모임 장소가 강남역 스터디카페로 바뀜. 이번 책은 '물고기는 존재하지 않는다'.",
+   "important": false,
+   "hidden": {
+    "key": "s_bookclub_069",
+    "family": "series",
+    "topic": "hobby",
+    "entities": [
+     "독서 모임"
+    ],
+    "series": "bookclub",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e155",
+   "run": 70,
+   "text": "입사 동기 준호가 6월 첫 토요일에 '더채플 청담'에서 결혼한다고 청첩장을 줬다.",
+   "important": false,
+   "hidden": {
+    "key": "m_junho_bridge",
+    "family": "multihop_bridge",
+    "topic": "people",
+    "entities": [
+     "준호",
+     "더채플 청담"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e156",
+   "run": 70,
+   "text": "회사 근처 요가원 체험 수업. 생각보다 너무 힘들어서 땀범벅.",
+   "important": false,
+   "hidden": {
+    "key": "t_yoga",
+    "family": "single",
+    "topic": "sport",
+    "entities": [
+     "요가원"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e157",
+   "run": 71,
+   "text": "주간 회의에서 내가 회의록 담당으로 지정됨. 매주 월요일 오후에 공유해야 함.",
+   "important": false,
+   "hidden": {
+    "key": "s_meeting_071",
+    "family": "series",
+    "topic": "work",
+    "entities": [
+     "주간 회의"
+    ],
+    "series": "meeting",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e158",
+   "run": 71,
+   "text": "베란다 몬스테라 잎이 노랗게 변해서 물 주는 걸 열흘에 한 번으로 줄였다.",
+   "important": false,
+   "hidden": {
+    "key": "t_plant",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "몬스테라"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e159",
+   "run": 72,
+   "text": "코어앤밸런스 원데이 클래스 들음. 리포머 기구가 생각보다 어렵다.",
+   "important": false,
+   "hidden": {
+    "key": "m_yuna_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "코어앤밸런스"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e160",
+   "run": 73,
+   "text": "잠실 야구장에서 LG 경기 직관. 9회말 끝내기 안타로 이겼다.",
+   "important": false,
+   "hidden": {
+    "key": "t_baseball",
+    "family": "single",
+    "topic": "culture",
+    "entities": [
+     "LG",
+     "잠실 야구장"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e161",
+   "run": 73,
+   "text": "공유 킥보드 타다가 보도블록에 걸려 넘어졌다. 무릎 까짐.",
+   "important": false,
+   "hidden": {
+    "key": "t_kickboard",
+    "family": "single",
+    "topic": "daily",
+    "entities": [
+     "공유 킥보드"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e162",
+   "run": 74,
+   "text": "회식 2차 노래방에서 팀장님이 발라드만 부르셨다.",
+   "important": false,
+   "hidden": {
+    "key": "f_karaoke",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e163",
+   "run": 74,
+   "text": "에어컨 필터 청소하고 실외기 위에 쌓인 낙엽 치웠다.",
+   "important": false,
+   "hidden": {
+    "key": "t_aircon",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "에어컨"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e164",
+   "run": 74,
+   "text": "안경테 부러져서 안경점에서 티타늄 테로 바꿨다.",
+   "important": false,
+   "hidden": {
+    "key": "t_glasses",
+    "family": "single",
+    "topic": "daily",
+    "entities": [
+     "안경점"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e165",
+   "run": 75,
+   "text": "엄마랑 한참 통화했다. 동네 친구분들이랑 제주도 여행 다녀오셨다고 자랑.",
+   "important": false,
+   "hidden": {
+    "key": "s_mom_075",
+    "family": "series",
+    "topic": "family",
+    "entities": [
+     "엄마"
+    ],
+    "series": "mom",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e166",
+   "run": 78,
+   "text": "교통카드 잃어버려서 새로 사고 잔액 환불 신청했다.",
+   "important": false,
+   "hidden": {
+    "key": "t_buscard",
+    "family": "single",
+    "topic": "daily",
+    "entities": [
+     "교통카드"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e167",
+   "run": 78,
+   "text": "운전면허 적성검사 기간이라 경찰서 가서 갱신했다. 사진 새로 찍음.",
+   "important": true,
+   "hidden": {
+    "key": "t_license",
+    "family": "single",
+    "topic": "admin",
+    "entities": [
+     "경찰서"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e168",
+   "run": 78,
+   "text": "가을 춘천마라톤 10km 부문 신청 완료. 참가비 4만 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_marathon",
+    "family": "single",
+    "topic": "sport",
+    "entities": [
+     "춘천마라톤"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e169",
+   "run": 79,
+   "text": "지은이랑 연희동 카페 투어. 핸드드립 마시고 원두 한 봉지 샀다.",
+   "important": false,
+   "hidden": {
+    "key": "c_cafe4",
+    "family": "cluster",
+    "topic": "cafe",
+    "entities": [
+     "지은",
+     "연희동"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e170",
+   "run": 79,
+   "text": "주거래 은행 바꿨다. 급여 통장을 토스뱅크로 옮기고 자동이체 세 개 변경.",
+   "important": true,
+   "hidden": {
+    "key": "t_bank",
+    "family": "single",
+    "topic": "finance",
+    "entities": [
+     "토스뱅크"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e171",
+   "run": 79,
+   "text": "동생이 알뜰폰으로 옮기면서 번호 바꿨다. 010-9375-1048",
+   "important": true,
+   "hidden": {
+    "key": "v_sibphone_079",
+    "family": "version",
+    "topic": "family",
+    "entities": [
+     "동생"
+    ],
+    "series": null,
+    "version_group": "sibphone",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e172",
+   "run": 80,
+   "text": "라이언 치킨 봉천점에서 반반 치킨 포장. 양념이 달달했다.",
+   "important": false,
+   "hidden": {
+    "key": "m_dongwook_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "라이언 치킨"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e173",
+   "run": 81,
+   "text": "외할머니 팔순 잔치를 수원 한정식집에서 했다. 사촌들 다 모임.",
+   "important": false,
+   "hidden": {
+    "key": "t_grandma",
+    "family": "single",
+    "topic": "family",
+    "entities": [
+     "외할머니",
+     "수원"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e174",
+   "run": 81,
+   "text": "식대 지원 한 끼 1만 원으로 인상!",
+   "important": true,
+   "hidden": {
+    "key": "v_meal_081",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "식대 지원"
+    ],
+    "series": null,
+    "version_group": "meal",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e175",
+   "run": 83,
+   "text": "마트 장보기. 다음 주 도시락 재료로 닭가슴살 열 팩.",
+   "important": false,
+   "hidden": {
+    "key": "s_grocery_083",
+    "family": "series",
+    "topic": "shopping",
+    "entities": [
+     "마트"
+    ],
+    "series": "grocery",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e176",
+   "run": 83,
+   "text": "원데이 와인 클래스 들었다. 피노누아랑 까베르네 차이를 드디어 알겠다.",
+   "important": false,
+   "hidden": {
+    "key": "t_wineclass",
+    "family": "single",
+    "topic": "hobby",
+    "entities": [
+     "와인 클래스"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e177",
+   "run": 85,
+   "text": "PT 수업 마지막 회차. 인바디 다시 쟀더니 체지방 4.2kg 빠짐.",
+   "important": false,
+   "hidden": {
+    "key": "s_pt_085",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "PT",
+     "트레이너"
+    ],
+    "series": "pt",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e178",
+   "run": 85,
+   "text": "팀 점심으로 회전초밥 먹었다. 나 혼자 열두 접시.",
+   "important": false,
+   "hidden": {
+    "key": "t_sushi",
+    "family": "single",
+    "topic": "food",
+    "entities": [
+     "회전초밥"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e179",
+   "run": 86,
+   "text": "드롱기 전자동 커피머신 디스케일링 했다. 석 달에 한 번은 해야 한다고.",
+   "important": false,
+   "hidden": {
+    "key": "t_coffeemachine",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "드롱기"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e180",
+   "run": 87,
+   "text": "전주 여행 둘째 날 조점례 피순대에서 순대국밥. 웨이팅 40분.",
+   "important": false,
+   "hidden": {
+    "key": "m_hyunwoo_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "전주",
+     "조점례 피순대"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e181",
+   "run": 88,
+   "text": "아이유 신곡 나와서 출근길 내내 들었다.",
+   "important": false,
+   "hidden": {
+    "key": "f_iusong",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e182",
+   "run": 88,
+   "text": "헬스장 사물함 다시 바꿨다. 1층 37번으로.",
+   "important": true,
+   "hidden": {
+    "key": "v_locker_088",
+    "family": "version",
+    "topic": "exercise",
+    "entities": [
+     "헬스장 사물함"
+    ],
+    "series": null,
+    "version_group": "locker",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e183",
+   "run": 89,
+   "text": "엽기떡볶이 시켰다가 너무 매워서 반도 못 먹었다.",
+   "important": false,
+   "hidden": {
+    "key": "t_tteokbokki",
+    "family": "single",
+    "topic": "food",
+    "entities": [
+     "엽기떡볶이"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e184",
+   "run": 90,
+   "text": "백구가 현관 앞에 와서 꼬리 흔들길래 육포 하나 나눠 먹음.",
+   "important": false,
+   "hidden": {
+    "key": "m_neighbor_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "백구"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e185",
+   "run": 92,
+   "text": "주말에 유기견 보호소 봉사 다녀왔다. 견사 청소랑 산책 담당.",
+   "important": false,
+   "hidden": {
+    "key": "t_shelter",
+    "family": "single",
+    "topic": "volunteer",
+    "entities": [
+     "유기견 보호소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e186",
+   "run": 93,
+   "text": "오메가3는 아침 식사 직후에 먹기로 했다.",
+   "important": false,
+   "hidden": {
+    "key": "d_omega_1",
+    "family": "dup",
+    "topic": "health",
+    "entities": [
+     "오메가3"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "omega"
+   }
+  },
+  {
+   "id": "e187",
+   "run": 93,
+   "text": "잠실에서 아이유 콘서트 봤다. 앵콜 마지막 곡이 '너의 의미'였다.",
+   "important": false,
+   "hidden": {
+    "key": "t_concert",
+    "family": "single",
+    "topic": "culture",
+    "entities": [
+     "아이유",
+     "잠실"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e188",
+   "run": 93,
+   "text": "한강 공원에서 10km 달리기 기록 58분. 처음으로 1시간 안에 들어왔다.",
+   "important": false,
+   "hidden": {
+    "key": "t_running",
+    "family": "single",
+    "topic": "sport",
+    "entities": [
+     "한강 공원"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e189",
+   "run": 94,
+   "text": "오메가3 아침 식사 직후 복용으로 정함.",
+   "important": false,
+   "hidden": {
+    "key": "d_omega_2",
+    "family": "dup",
+    "topic": "health",
+    "entities": [
+     "오메가3"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "omega"
+   }
+  },
+  {
+   "id": "e190",
+   "run": 94,
+   "text": "오메가3는 아침 식사 직후에 먹기로 했다.",
+   "important": false,
+   "hidden": {
+    "key": "d_omega_3",
+    "family": "dup",
+    "topic": "health",
+    "entities": [
+     "오메가3"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "omega"
+   }
+  },
+  {
+   "id": "e191",
+   "run": 94,
+   "text": "윗집 층간소음 때문에 관리사무소에 민원 넣었다.",
+   "important": false,
+   "hidden": {
+    "key": "t_noise",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "윗집",
+     "관리사무소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e192",
+   "run": 95,
+   "text": "영어 회화 수업에서 프레젠테이션 실습. 슬라이드 세 장으로 3분 발표.",
+   "important": false,
+   "hidden": {
+    "key": "s_english_095",
+    "family": "series",
+    "topic": "study",
+    "entities": [
+     "영어 회화",
+     "제이슨"
+    ],
+    "series": "english",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e193",
+   "run": 96,
+   "text": "택배 기사님이 문 앞에 둔 생수 묶음을 누가 가져갔다. CCTV 확인 요청함.",
+   "important": false,
+   "hidden": {
+    "key": "c_ship4",
+    "family": "cluster",
+    "topic": "parcel",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e194",
+   "run": 96,
+   "text": "렌터카 반납은 일요일 오후 6시까지, 김포공항 지점.",
+   "important": true,
+   "hidden": {
+    "key": "d_rentacar_1",
+    "family": "dup",
+    "topic": "travel",
+    "entities": [
+     "김포공항"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "rentacar"
+   }
+  },
+  {
+   "id": "e195",
+   "run": 96,
+   "text": "렌터카 일요일 18시 김포공항 지점 반납.",
+   "important": true,
+   "hidden": {
+    "key": "d_rentacar_2",
+    "family": "dup",
+    "topic": "travel",
+    "entities": [
+     "김포공항"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "rentacar"
+   }
+  },
+  {
+   "id": "e196",
+   "run": 96,
+   "text": "회사 와이파이 비밀번호 바뀜. 새 비밀번호 green0605",
+   "important": true,
+   "hidden": {
+    "key": "v_wifi_096",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "회사 와이파이"
+    ],
+    "series": null,
+    "version_group": "wifi",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e197",
+   "run": 97,
+   "text": "더채플 청담 도착. 주차가 지옥이었고 식사는 뷔페였다.",
+   "important": false,
+   "hidden": {
+    "key": "m_junho_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "더채플 청담"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e198",
+   "run": 97,
+   "text": "독서 모임 회식. 다음 책 고르기 투표에서 '이처럼 사소한 것들'이 뽑혔다.",
+   "important": false,
+   "hidden": {
+    "key": "s_bookclub_097",
+    "family": "series",
+    "topic": "hobby",
+    "entities": [
+     "독서 모임"
+    ],
+    "series": "bookclub",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e199",
+   "run": 97,
+   "text": "노트북 키보드에 커피 쏟아서 서비스센터 맡겼다. 메인보드 교체 견적 38만 원 나옴.",
+   "important": false,
+   "hidden": {
+    "key": "t_laptop",
+    "family": "single",
+    "topic": "gadget",
+    "entities": [
+     "서비스센터"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e200",
+   "run": 97,
+   "text": "중고나라에서 디지털 피아노 팔았다. 35만 원에 직거래.",
+   "important": false,
+   "hidden": {
+    "key": "t_piano",
+    "family": "single",
+    "topic": "shopping",
+    "entities": [
+     "중고나라"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e201",
+   "run": 98,
+   "text": "성수동 카페에서 라떼 마시다가 노트북 충전기를 두고 나왔다. 내일 찾으러 가야 함.",
+   "important": false,
+   "hidden": {
+    "key": "c_cafe2",
+    "family": "cluster",
+    "topic": "cafe",
+    "entities": [
+     "성수동"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e202",
+   "run": 98,
+   "text": "고객사에 보낸 메일에 첨부 파일을 빼먹어서 다시 보냈다. 민망.",
+   "important": false,
+   "hidden": {
+    "key": "c_work3",
+    "family": "cluster",
+    "topic": "client",
+    "entities": [
+     "고객사"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e203",
+   "run": 98,
+   "text": "건조기 먼지 필터에 구멍 나서 부품 주문했다.",
+   "important": false,
+   "hidden": {
+    "key": "t_dryer",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "건조기"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e204",
+   "run": 99,
+   "text": "영화관 팝콘 가격이 또 올랐다. 콤보가 만 원 넘음.",
+   "important": false,
+   "hidden": {
+    "key": "c_mov4",
+    "family": "cluster",
+    "topic": "movie",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e205",
+   "run": 99,
+   "text": "도수치료 마지막 회차. 이제 집에서 스트레칭만 꾸준히 하라고 함.",
+   "important": false,
+   "hidden": {
+    "key": "s_physio_099",
+    "family": "series",
+    "topic": "health",
+    "entities": [
+     "도수치료",
+     "정형외과"
+    ],
+    "series": "physio",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e206",
+   "run": 100,
+   "text": "밀리의 서재 연간 구독 결제했다. 11만 9천 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_ebook",
+    "family": "single",
+    "topic": "finance",
+    "entities": [
+     "밀리의 서재"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e207",
+   "run": 101,
+   "text": "아빠 생신 선물 후보: 등산 스틱, 블루투스 이어폰.",
+   "important": false,
+   "hidden": {
+    "key": "d_dadgift_1",
+    "family": "dup",
+    "topic": "family",
+    "entities": [
+     "아빠"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "dadgift"
+   }
+  },
+  {
+   "id": "e208",
+   "run": 101,
+   "text": "도어락 배터리 갈면서 비밀번호도 변경. 이제 3906*",
+   "important": true,
+   "hidden": {
+    "key": "v_doorlock_101",
+    "family": "version",
+    "topic": "home",
+    "entities": [
+     "도어락"
+    ],
+    "series": null,
+    "version_group": "doorlock",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e209",
+   "run": 102,
+   "text": "동생이 부탁한 노트북 충전기, C타입 65W짜리로 사다 주기.",
+   "important": false,
+   "hidden": {
+    "key": "d_charger_1",
+    "family": "dup",
+    "topic": "family",
+    "entities": [
+     "동생"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "charger"
+   }
+  },
+  {
+   "id": "e210",
+   "run": 102,
+   "text": "아빠 생신 선물로 등산 스틱이랑 블루투스 이어폰 중 고민.",
+   "important": false,
+   "hidden": {
+    "key": "d_dadgift_2",
+    "family": "dup",
+    "topic": "family",
+    "entities": [
+     "아빠"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "dadgift"
+   }
+  },
+  {
+   "id": "e211",
+   "run": 102,
+   "text": "성수동 종이숲에서 만년필 잉크 두 병이랑 노트 샀다.",
+   "important": false,
+   "hidden": {
+    "key": "m_taehyun_gold",
+    "family": "multihop_gold",
+    "topic": "people",
+    "entities": [
+     "종이숲"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e212",
+   "run": 102,
+   "text": "연말정산 서류 중에 기부금 영수증이 빠져서 인사팀에 다시 냈다.",
+   "important": true,
+   "hidden": {
+    "key": "t_tax",
+    "family": "single",
+    "topic": "finance",
+    "entities": [
+     "인사팀"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e213",
+   "run": 103,
+   "text": "우리 팀 자리 또 이동. 이번엔 5층 라운지 옆.",
+   "important": true,
+   "hidden": {
+    "key": "v_desk_103",
+    "family": "version",
+    "topic": "work",
+    "entities": [
+     "우리 팀 자리"
+    ],
+    "series": null,
+    "version_group": "desk",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e214",
+   "run": 104,
+   "text": "동생 부탁: 65W C타입 충전기 사 가기.",
+   "important": false,
+   "hidden": {
+    "key": "d_charger_2",
+    "family": "dup",
+    "topic": "family",
+    "entities": [
+     "동생"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": "charger"
+   }
+  },
+  {
+   "id": "e215",
+   "run": 104,
+   "text": "헌혈의 집에서 전혈 헌혈. 30번째라 은장 받았다.",
+   "important": false,
+   "hidden": {
+    "key": "t_blood",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "헌혈의 집"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e216",
+   "run": 105,
+   "text": "조기축구 회비 정산. 상반기 회비 6만 원 냄.",
+   "important": false,
+   "hidden": {
+    "key": "s_soccer_105",
+    "family": "series",
+    "topic": "exercise",
+    "entities": [
+     "조기축구"
+    ],
+    "series": "soccer",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e217",
+   "run": 106,
+   "text": "무신사에서 산 셔츠 택배 반품 접수했다. 회수는 모레.",
+   "important": false,
+   "hidden": {
+    "key": "c_ship3",
+    "family": "cluster",
+    "topic": "parcel",
+    "entities": [
+     "무신사"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e218",
+   "run": 106,
+   "text": "주간 회의. 상반기 성과 리뷰 자료를 금요일까지 내라고 함.",
+   "important": false,
+   "hidden": {
+    "key": "s_meeting_106",
+    "family": "series",
+    "topic": "work",
+    "entities": [
+     "주간 회의"
+    ],
+    "series": "meeting",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e219",
+   "run": 106,
+   "text": "입주 청소 업체 '깔끔이네' 불러서 대청소. 25만 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_cleaning",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "깔끔이네"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e220",
+   "run": 106,
+   "text": "집주인이랑 전세 계약 연장했다. 보증금 2천만 원 올려서 2년 더.",
+   "important": true,
+   "hidden": {
+    "key": "t_rent",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "집주인"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e221",
+   "run": 107,
+   "text": "견적서 양식이 바뀌어서 지난 견적 전부 새 양식으로 다시 만들었다.",
+   "important": false,
+   "hidden": {
+    "key": "c_work2",
+    "family": "cluster",
+    "topic": "client",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e222",
+   "run": 107,
+   "text": "목감기 걸려서 이비인후과 갔다. 항생제 사흘치 받음.",
+   "important": false,
+   "hidden": {
+    "key": "t_cold",
+    "family": "single",
+    "topic": "health",
+    "entities": [
+     "이비인후과"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e223",
+   "run": 108,
+   "text": "회사 셔틀버스 생겨서 출근은 이제 셔틀로. 7시 40분에 역 앞에서 탑승.",
+   "important": true,
+   "hidden": {
+    "key": "v_commute_108",
+    "family": "version",
+    "topic": "daily",
+    "entities": [
+     "출근"
+    ],
+    "series": null,
+    "version_group": "commute",
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e224",
+   "run": 109,
+   "text": "주말에 소고기 장조림 처음 만들어 봤다. 간장이 부족해서 좀 싱거웠다.",
+   "important": false,
+   "hidden": {
+    "key": "t_jangjorim",
+    "family": "single",
+    "topic": "food",
+    "entities": [
+     "장조림"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e225",
+   "run": 110,
+   "text": "고객사 미팅에서 견적서 단가를 10% 낮춰 달라는 요청을 받았다.",
+   "important": false,
+   "hidden": {
+    "key": "c_work1",
+    "family": "cluster",
+    "topic": "client",
+    "entities": [
+     "고객사"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e226",
+   "run": 110,
+   "text": "엄마랑 통화. 여름휴가 때 같이 강릉 가자고 하셔서 일정 맞춰 보기로 했다.",
+   "important": false,
+   "hidden": {
+    "key": "s_mom_110",
+    "family": "series",
+    "topic": "family",
+    "entities": [
+     "엄마"
+    ],
+    "series": "mom",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e227",
+   "run": 110,
+   "text": "이사 대비해서 다이소에서 리빙박스 여섯 개 샀다.",
+   "important": false,
+   "hidden": {
+    "key": "t_livingbox",
+    "family": "single",
+    "topic": "shopping",
+    "entities": [
+     "다이소"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e228",
+   "run": 111,
+   "text": "판교에서 AI 컨퍼런스 참석. 발표 중에 RAG 평가 세션이 제일 유익했다.",
+   "important": false,
+   "hidden": {
+    "key": "t_conference",
+    "family": "single",
+    "topic": "work",
+    "entities": [
+     "판교",
+     "AI 컨퍼런스"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e229",
+   "run": 112,
+   "text": "마트에서 장 봤다. 캠핑 갈 거라 숯이랑 목살, 쌈채소.",
+   "important": false,
+   "hidden": {
+    "key": "s_grocery_112",
+    "family": "series",
+    "topic": "shopping",
+    "entities": [
+     "마트"
+    ],
+    "series": "grocery",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e230",
+   "run": 115,
+   "text": "아빠 휴대폰을 갤럭시 S24로 바꿔드렸다. 카톡 백업하는 데 한 시간 걸림.",
+   "important": false,
+   "hidden": {
+    "key": "t_dadphone",
+    "family": "single",
+    "topic": "family",
+    "entities": [
+     "아빠"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e231",
+   "run": 116,
+   "text": "아침 혈압 128/84. 커피 줄여야겠다.",
+   "important": true,
+   "hidden": {
+    "key": "d_bp_1",
+    "family": "dup",
+    "topic": "health",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "bp"
+   }
+  },
+  {
+   "id": "e232",
+   "run": 116,
+   "text": "호텔 예약 취소했는데 환불까지 영업일 기준 5일 걸린다고 함.",
+   "important": false,
+   "hidden": {
+    "key": "d_hotel_1",
+    "family": "dup",
+    "topic": "travel",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "hotel"
+   }
+  },
+  {
+   "id": "e233",
+   "run": 117,
+   "text": "아침 혈압 128/84. 커피 줄여야겠다.",
+   "important": true,
+   "hidden": {
+    "key": "d_bp_2",
+    "family": "dup",
+    "topic": "health",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "bp"
+   }
+  },
+  {
+   "id": "e234",
+   "run": 117,
+   "text": "호텔 예약 취소 완료. 환불은 영업일 기준 5일.",
+   "important": false,
+   "hidden": {
+    "key": "d_hotel_3",
+    "family": "dup",
+    "topic": "travel",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "hotel"
+   }
+  },
+  {
+   "id": "e235",
+   "run": 117,
+   "text": "냉장고 수리 기사님 오심. 냉매 부족이라 충전하고 출장비 포함 12만 원.",
+   "important": false,
+   "hidden": {
+    "key": "t_fridge",
+    "family": "single",
+    "topic": "home",
+    "entities": [
+     "냉장고"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e236",
+   "run": 118,
+   "text": "호텔 예약 취소, 환불은 영업일 5일 소요.",
+   "important": false,
+   "hidden": {
+    "key": "d_hotel_2",
+    "family": "dup",
+    "topic": "travel",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": "hotel"
+   }
+  },
+  {
+   "id": "e237",
+   "run": 118,
+   "text": "독서 모임 '이처럼 사소한 것들' 토론. 분량이 짧아서 다들 다 읽어 옴.",
+   "important": false,
+   "hidden": {
+    "key": "s_bookclub_118",
+    "family": "series",
+    "topic": "hobby",
+    "entities": [
+     "독서 모임"
+    ],
+    "series": "bookclub",
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e238",
+   "run": 118,
+   "text": "온라인에서 산 러닝화가 반 사이즈 작아서 교환 신청했다. 270으로 다시 받기로.",
+   "important": false,
+   "hidden": {
+    "key": "t_sneakers",
+    "family": "single",
+    "topic": "shopping",
+    "entities": [
+     "러닝화"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e239",
+   "run": 119,
+   "text": "혼자 조조로 '파묘' 봤다. 생각보다 무서워서 팝콘을 거의 못 먹음.",
+   "important": false,
+   "hidden": {
+    "key": "c_mov1",
+    "family": "cluster",
+    "topic": "movie",
+    "entities": [
+     "파묘"
+    ],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  },
+  {
+   "id": "e240",
+   "run": 120,
+   "text": "카페에서 케이크 사진만 찍고 먹지는 않았다. 다이어트 중.",
+   "important": false,
+   "hidden": {
+    "key": "f_cake",
+    "family": "filler",
+    "topic": "filler",
+    "entities": [],
+    "series": null,
+    "version_group": null,
+    "dup_group": null
+   }
+  }
+ ],
+ "queries": [
+  {
+   "id": "q001",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "외할머니 팔순 잔치 어디서 했지?",
+   "now": 106,
+   "gold": [
+    "e173"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q002",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "안경테 부러져서 무슨 테로 바꿨지?",
+   "now": 104,
+   "gold": [
+    "e164"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q003",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "회사 앞 쌀국수집 사장님 이름이 뭐였지?",
+   "now": 19,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q004",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "편의점에서 우산을 또 산 날 집에 우산이 몇 개였지?",
+   "now": 93,
+   "gold": [
+    "e018"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q005",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "아이유 콘서트 앵콜 마지막 곡 뭐였지?",
+   "now": 112,
+   "gold": [
+    "e187"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q006",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "안과 정기검진 결과 안압은 어땠지?",
+   "now": 32,
+   "gold": [
+    "e011"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q007",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "소고기 장조림 처음 만들었을 때 간 어땠지?",
+   "now": 118,
+   "gold": [
+    "e224"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q008",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "삼성전자 주식 평단 얼마였지?",
+   "now": 96,
+   "gold": [
+    "e125"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q009",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "잠이 안 와서 처방받은 약 이름이 뭐였지?",
+   "now": 69,
+   "gold": [
+    "e130"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q010",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "깔끔이네 대청소 비용 얼마였지?",
+   "now": 115,
+   "gold": [
+    "e219"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q011",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "아빠 휴대폰을 바꿔드렸을 때 카톡 백업 몇 시간 걸렸지?",
+   "now": 118,
+   "gold": [
+    "e230"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q012",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "밀리의 서재 연간 구독 얼마였지?",
+   "now": 118,
+   "gold": [
+    "e206"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q013",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "러닝화가 작아서 교환 신청한 거 몇으로 바꿨지?",
+   "now": 119,
+   "gold": [
+    "e238"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q014",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "지갑을 두고 내렸을 때 어느 역에서 찾았지?",
+   "now": 107,
+   "gold": [
+    "e138"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q015",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "다이소에서 리빙박스 몇 개 샀지?",
+   "now": 112,
+   "gold": [
+    "e227"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q016",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "에어컨 필터 청소할 때 실외기 위에 뭐 치웠지?",
+   "now": 120,
+   "gold": [
+    "e163"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q017",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "디지털 피아노 중고나라에서 얼마에 팔았지?",
+   "now": 109,
+   "gold": [
+    "e200"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q018",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "아이유 콘서트 티켓 예매 몇 시에 열렸지?",
+   "now": 43,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q019",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "제주항공 왕복 항공권 얼마에 예약했지?",
+   "now": 98,
+   "gold": [
+    "e091"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q020",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "연말정산 기부금 영수증 어디에 다시 냈지?",
+   "now": 120,
+   "gold": [
+    "e212"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q021",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "강아지 콩이를 맡아줬을 때 산책 하루 몇 번 했지?",
+   "now": 19,
+   "gold": [
+    "e048"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q022",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "교통카드 잃어버렸을 때 잔액 환불 신청했나?",
+   "now": 80,
+   "gold": [
+    "e166"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q023",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "프린터 잉크 카트리지 검정 얼마였지?",
+   "now": 101,
+   "gold": [
+    "e119"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q024",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "도시가스 요금이 두 배 나왔을 때 뭐 신청했지?",
+   "now": 78,
+   "gold": [
+    "e072"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q025",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "휴대폰 액정 깨진 거 교체 비용 얼마였지?",
+   "now": 48,
+   "gold": [
+    "e066"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q026",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "새우 먹고 두드러기 났을 때 뭐 예약했지?",
+   "now": 112,
+   "gold": [
+    "e114"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q027",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "여자친구랑 1000일 때 간 레스토랑 이름이 뭐였지?",
+   "now": 80,
+   "gold": [
+    "e094"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q028",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "엽기떡볶이 너무 매워서 반도 못 먹었던 거 언제야?",
+   "now": 116,
+   "gold": [
+    "e183"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q029",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "투블럭으로 자를 때 디자이너가 다음엔 뭐 하자고 했지?",
+   "now": 93,
+   "gold": [
+    "e129"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q030",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "동생 생일 선물로 뭐 샀지?",
+   "now": 88,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q031",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "서윤이 돌잔치 때 돌잡이로 뭐 잡았지?",
+   "now": 85,
+   "gold": [
+    "e112"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q032",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "여권 재발급 수수료 얼마 냈지?",
+   "now": 100,
+   "gold": [
+    "e070"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q033",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "건조기 먼지 필터에 구멍 났을 때 뭐 주문했지?",
+   "now": 113,
+   "gold": [
+    "e203"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q034",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "목감기 때 이비인후과에서 항생제 며칠치 받았지?",
+   "now": 119,
+   "gold": [
+    "e222"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q035",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "10km 달리기 기록 몇 분 나왔지?",
+   "now": 112,
+   "gold": [
+    "e188"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q036",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "구립도서관에서 빌린 코스모스 반납일 언제였지?",
+   "now": 107,
+   "gold": [
+    "e135"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q037",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "파상풍 예방접종 어디서 맞았지?",
+   "now": 48,
+   "gold": [
+    "e089"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q038",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "요가원 체험 수업 어땠지?",
+   "now": 117,
+   "gold": [
+    "e156"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q039",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "파상풍 주사 2차 접종 언제였지?",
+   "now": 116,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q040",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "dev",
+   "text": "주차 위반 과태료 얼마 나왔지?",
+   "now": 87,
+   "gold": [
+    "e141"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q041",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "전세 계약 연장하면서 보증금 얼마 올렸지?",
+   "now": 106,
+   "gold": [
+    "e220"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q042",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "급여 통장 토스뱅크로 옮기면서 자동이체 몇 개 바꿨지?",
+   "now": 117,
+   "gold": [
+    "e170"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q043",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "흑백요리사 정주행 끝내고 최애는 누구였지?",
+   "now": 88,
+   "gold": [
+    "e050"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q044",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "도시락 싸 다니기 시작한 첫 메뉴 뭐였지?",
+   "now": 44,
+   "gold": [
+    "e017"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q045",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "사랑니 뽑으러 치과에서 하지 말라고 들은 거 뭐였지?",
+   "now": 71,
+   "gold": [
+    "e124"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q046",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "엄마 선물로 산 가죽 핸드백 어디서 샀지?",
+   "now": 54,
+   "gold": [
+    "e038"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q047",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "체중계 새로 샀을 때 체지방률이 몇 퍼센트였지?",
+   "now": 100,
+   "gold": [
+    "e032"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q048",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "백운대 정상에서 뭐 먹었지?",
+   "now": 33,
+   "gold": [
+    "e020"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q049",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "자전거 앞바퀴 브레이크 수리 언제 했지?",
+   "now": 25,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q050",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "노트북 배터리 교체 비용 얼마였지?",
+   "now": 118,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q051",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "평양냉면 처음 먹었을 때 뭐 넣었지?",
+   "now": 59,
+   "gold": [
+    "e013"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q052",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "고양이 보리가 구토해서 동물병원 갔을 때 뭐라고 했지?",
+   "now": 102,
+   "gold": [
+    "e078"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q053",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "층간소음 민원 어디에 넣었지?",
+   "now": 104,
+   "gold": [
+    "e191"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q054",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "가평 캠핑장에서 텐트 뭐가 부러졌지?",
+   "now": 90,
+   "gold": [
+    "e107"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q055",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "커피머신 디스케일링 몇 달에 한 번 해야 하지?",
+   "now": 98,
+   "gold": [
+    "e179"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q056",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "전혈 헌혈 30번째라 뭐 받았지?",
+   "now": 105,
+   "gold": [
+    "e215"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q057",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "듄 파트2 아이맥스로 어디서 봤지?",
+   "now": 108,
+   "gold": [
+    "e056"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q058",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "타이어 공기압 경고등 떴을 때 원인 뭐였지?",
+   "now": 110,
+   "gold": [
+    "e041"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q059",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "LG 경기 직관 갔을 때 어떻게 이겼지?",
+   "now": 118,
+   "gold": [
+    "e160"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q060",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "볼링 쳤을 때 최고 점수 몇 점이었지?",
+   "now": 94,
+   "gold": [
+    "e118"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q061",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "몬스테라 물 주는 주기 얼마로 줄였지?",
+   "now": 100,
+   "gold": [
+    "e158"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q062",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "와인 클래스에서 피노누아랑 뭐 비교했지?",
+   "now": 112,
+   "gold": [
+    "e176"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q063",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "춘천마라톤 참가비 얼마였지?",
+   "now": 112,
+   "gold": [
+    "e168"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q064",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "회전초밥 먹은 날 나 몇 접시 먹었지?",
+   "now": 111,
+   "gold": [
+    "e178"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q065",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "제주도 숙소 체크인 몇 시였지?",
+   "now": 30,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q066",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "신입 김하은 씨 사수 누가 맡았지?",
+   "now": 89,
+   "gold": [
+    "e101"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q067",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "회사 의자 때문에 가져다 놓은 쿠션 어디용이었지?",
+   "now": 109,
+   "gold": [
+    "e076"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q068",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "토익 스피킹 목표 등급 뭐였지?",
+   "now": 30,
+   "gold": [
+    "e033"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q069",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "양지쌀국수를 먹었던 쌀국수집에서 국물 어땠더라?",
+   "now": 39,
+   "gold": [
+    "e026"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q070",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "국립중앙박물관 사유의 방에서 뭐 봤지?",
+   "now": 73,
+   "gold": [
+    "e147"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q071",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "실손보험 청구하려고 병원에서 뭐 뗐더라?",
+   "now": 107,
+   "gold": [
+    "e133"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q072",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "판교에서 AI 컨퍼런스 참석했을 때 제일 유익했던 세션 뭐였지?",
+   "now": 119,
+   "gold": [
+    "e228"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q073",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "운전면허 적성검사 어디 가서 갱신했지?",
+   "now": 91,
+   "gold": [
+    "e167"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q074",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "공유 킥보드 타다 넘어졌을 때 어디 다쳤지?",
+   "now": 118,
+   "gold": [
+    "e161"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q075",
+   "tier": "T1",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "수영장 자유수영 몇 시에 끝나지?",
+   "now": 43,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q076",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "유기견 보호소 봉사 때 뭐 담당했지?",
+   "now": 96,
+   "gold": [
+    "e185"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q077",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "노트북 메인보드 교체 견적 얼마 나왔지?",
+   "now": 105,
+   "gold": [
+    "e199"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q078",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "냉장고 냉매 충전 비용 얼마 들었지?",
+   "now": 118,
+   "gold": [
+    "e235"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q079",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "애플워치 배터리 성능 몇 퍼센트였지?",
+   "now": 110,
+   "gold": [
+    "e014"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q080",
+   "tier": "T1",
+   "kinds": [
+    "exact"
+   ],
+   "split": "test",
+   "text": "자전거 뒷바퀴 펑크 났을 때 튜브 가는 데 얼마 들었지?",
+   "now": 81,
+   "gold": [
+    "e150"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q081",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "영어 회화 수업 최근에 뭐 했더라?",
+   "now": 21,
+   "gold": [
+    "e047"
+   ],
+   "hidden": {
+    "series": "english"
+   }
+  },
+  {
+   "id": "q082",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "회식 끝나고 대리운전 얼마나 기다렸지?",
+   "now": 96,
+   "gold": [
+    "e052"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q083",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "수빈이 집들이에 뭐 사 가기로 했지?",
+   "now": 111,
+   "gold": [
+    "e146",
+    "e151"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q084",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "헌혈을 30번째로 했을 때 뭘 받았지?",
+   "now": 104,
+   "gold": [
+    "e215"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q085",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "새로 산 등산화 신고 산에 갔을 때 어디 물집 잡혔지?",
+   "now": 80,
+   "gold": [
+    "e121"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q086",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "아침 혈압 얼마 나왔었지?",
+   "now": 117,
+   "gold": [
+    "e231",
+    "e233"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q087",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "가장 최근 PT 수업에서 트레이너가 뭐래?",
+   "now": 50,
+   "gold": [
+    "e093"
+   ],
+   "hidden": {
+    "series": "pt"
+   }
+  },
+  {
+   "id": "q088",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "영화관 팝콘 콤보 가격 얼마였지?",
+   "now": 104,
+   "gold": [
+    "e204"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q089",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "택배가 옆 동으로 잘못 간 거 뭐 시킨 거였지?",
+   "now": 70,
+   "gold": [
+    "e058"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q090",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "엄마랑 마지막으로 통화했을 때 무슨 얘기했지?",
+   "now": 25,
+   "gold": [
+    "e053"
+   ],
+   "hidden": {
+    "series": "mom"
+   }
+  },
+  {
+   "id": "q091",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "마지막 영어 회화 수업 때 무슨 일 있었지?",
+   "now": 70,
+   "gold": [
+    "e128"
+   ],
+   "hidden": {
+    "series": "english"
+   }
+  },
+  {
+   "id": "q092",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "주차장 몇 번 기둥 옆에 차 세웠지?",
+   "now": 107,
+   "gold": [
+    "e062",
+    "e063",
+    "e067"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q093",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "양지쌀국수 먹은 쌀국수집 국물 짠 거 기억나?",
+   "now": 85,
+   "gold": [
+    "e026"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q094",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "엄마랑 제일 최근 통화에서 뭐라셨지?",
+   "now": 115,
+   "gold": [
+    "e226"
+   ],
+   "hidden": {
+    "series": "mom"
+   }
+  },
+  {
+   "id": "q095",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "영화 보러 갔다가 예매 시간 착각했던 거 누구랑 갔지?",
+   "now": 83,
+   "gold": [
+    "e102"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q096",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "파이썬 강의 몇 강까지 들었지?",
+   "now": 65,
+   "gold": [
+    "e021",
+    "e025"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q097",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "10km를 달렸을 때 기록이 몇 분이었지?",
+   "now": 102,
+   "gold": [
+    "e188"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q098",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "가장 최근에 수영 강습 받은 날 뭐 배웠지?",
+   "now": 55,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q099",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "체중계를 새로 사서 체지방률을 쟀더니 몇 나왔지?",
+   "now": 77,
+   "gold": [
+    "e032"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q100",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "문 앞에 둔 택배 없어졌을 때 뭐였지?",
+   "now": 118,
+   "gold": [
+    "e193"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q101",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "최근 독서 모임에서 무슨 책 했지?",
+   "now": 50,
+   "gold": [
+    "e090"
+   ],
+   "hidden": {
+    "series": "bookclub"
+   }
+  },
+  {
+   "id": "q102",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "마지막으로 세차한 게 언제였지?",
+   "now": 46,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q103",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "지난번 조기축구 때 무슨 일 있었지?",
+   "now": 110,
+   "gold": [
+    "e216"
+   ],
+   "hidden": {
+    "series": "soccer"
+   }
+  },
+  {
+   "id": "q104",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "혜진이 결혼식 몇 시였지?",
+   "now": 120,
+   "gold": [
+    "e083",
+    "e084",
+    "e086"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q105",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "카페에서 라떼 마시다가 충전기 두고 온 데가 어디였지?",
+   "now": 106,
+   "gold": [
+    "e201"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q106",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "택배 기사님한테 받은 쿠폰 어디 뒀지?",
+   "now": 112,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q107",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "회식 때 노래방에서 누가 1등 했지?",
+   "now": 3,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q108",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "고객사 미팅에서 견적 단가 얼마나 낮춰 달라고 했지?",
+   "now": 113,
+   "gold": [
+    "e225"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q109",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "dev",
+   "text": "산 내려오다가 발목 삐끗했던 데가 어디였지?",
+   "now": 56,
+   "gold": [
+    "e115"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q110",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "제일 최근 도수치료 때 들은 말이 뭐였지?",
+   "now": 105,
+   "gold": [
+    "e205"
+   ],
+   "hidden": {
+    "series": "physio"
+   }
+  },
+  {
+   "id": "q111",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "구립 도서관에서 코스모스를 빌렸을 때 반납일이 언제야?",
+   "now": 83,
+   "gold": [
+    "e135"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q112",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "세탁소에 맡긴 코트 언제 찾으러 가지?",
+   "now": 34,
+   "gold": [
+    "e001",
+    "e002",
+    "e005"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q113",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "러닝화 사이즈가 작았던 거 교환하면서 몇으로 받았지?",
+   "now": 118,
+   "gold": [
+    "e238"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q114",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "동생이 사다 달라던 충전기 몇 W짜리였지?",
+   "now": 120,
+   "gold": [
+    "e209",
+    "e214"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q115",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "dev",
+   "text": "최근에 엄마랑 통화한 내용이 뭐였지?",
+   "now": 60,
+   "gold": [
+    "e100"
+   ],
+   "hidden": {
+    "series": "mom"
+   }
+  },
+  {
+   "id": "q116",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "안압이랑 시력 검사했을 때 결과가 어땠지?",
+   "now": 38,
+   "gold": [
+    "e011"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q117",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "삼성전자를 추가로 매수했을 때 평단이 얼마였지?",
+   "now": 82,
+   "gold": [
+    "e125"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q118",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "dev",
+   "text": "뒷바퀴에 펑크가 났을 때 튜브를 가는 데 얼마 줬더라?",
+   "now": 94,
+   "gold": [
+    "e150"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q119",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "워크숍 어디로 가지?",
+   "now": 117,
+   "gold": [
+    "e139",
+    "e143"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q120",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "dev",
+   "text": "조카 피아노 학원비 얼마 보냈지?",
+   "now": 76,
+   "gold": [
+    "e142",
+    "e149"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q121",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "타이어에서 공기압이 빠져 경고등이 켜졌던 원인이 뭐였어?",
+   "now": 43,
+   "gold": [
+    "e041"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q122",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "렌터카 반납 몇 시까지였지?",
+   "now": 98,
+   "gold": [
+    "e194",
+    "e195"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q123",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "피부과 약 언제 먹어야 하지?",
+   "now": 87,
+   "gold": [
+    "e097",
+    "e098"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q124",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "몬스테라에 물을 줄 때 주기를 어떻게 바꿨더라?",
+   "now": 108,
+   "gold": [
+    "e158"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q125",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "회식 때 팀장님이 꺼낸 얘기 뭐였지?",
+   "now": 96,
+   "gold": [
+    "e095"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q126",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "동생이 빌려 간 책 제목이 뭐였지?",
+   "now": 39,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q127",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "산에 올랐다가 내려와서 막걸리 마신 데가 어디였지?",
+   "now": 64,
+   "gold": [
+    "e060"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q128",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "액정이 깨졌을 때 교체하는 데 얼마 줬지?",
+   "now": 46,
+   "gold": [
+    "e066"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q129",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "출입증 다시 발급받는 비용 얼마였지?",
+   "now": 109,
+   "gold": [
+    "e004",
+    "e009"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q130",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "냉장고에 냉매가 부족했을 때 수리비 얼마 냈지?",
+   "now": 118,
+   "gold": [
+    "e235"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q131",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "카페 가서 원두 한 봉지 사 온 게 어디였지?",
+   "now": 110,
+   "gold": [
+    "e169"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q132",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "연말정산에서 기부금이 빠졌던 거 영수증 어디로 냈지?",
+   "now": 104,
+   "gold": [
+    "e212"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q133",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "최근에 피부과 가서 받은 시술이 뭐였지?",
+   "now": 80,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q134",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "지난번 주간 회의에서 뭐 했지?",
+   "now": 26,
+   "gold": [
+    "e059"
+   ],
+   "hidden": {
+    "series": "meeting"
+   }
+  },
+  {
+   "id": "q135",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "냉장고 재료로 레시피 추천하는 앱 아이디어 언제 적었지?",
+   "now": 42,
+   "gold": [
+    "e034",
+    "e035"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q136",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "마지막으로 장 볼 때 뭐 샀더라?",
+   "now": 90,
+   "gold": [
+    "e175"
+   ],
+   "hidden": {
+    "series": "grocery"
+   }
+  },
+  {
+   "id": "q137",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "최근 도수치료 때 치료사님이 뭐라셨지?",
+   "now": 40,
+   "gold": [
+    "e081"
+   ],
+   "hidden": {
+    "series": "physio"
+   }
+  },
+  {
+   "id": "q138",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "여권을 재발급할 때 수수료가 얼마였지?",
+   "now": 111,
+   "gold": [
+    "e070"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q139",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "회식 장소 예약할 때 몇 명으로 잡았지?",
+   "now": 79,
+   "gold": [
+    "e054"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q140",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "가평에 있는 캠핑장으로 갔을 때 텐트의 폴대가 부러진 거 언제였지?",
+   "now": 66,
+   "gold": [
+    "e107"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q141",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "카페에서 라떼 마시면서 보고서 끝낸 데가 어디였지?",
+   "now": 116,
+   "gold": [
+    "e015"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q142",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "최근에 마트에서 뭐 샀지?",
+   "now": 30,
+   "gold": [
+    "e069"
+   ],
+   "hidden": {
+    "series": "grocery"
+   }
+  },
+  {
+   "id": "q143",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "셔츠 택배 반품 회수 언제라고 했지?",
+   "now": 109,
+   "gold": [
+    "e217"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q144",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "마지막으로 도수치료 받았을 때 어땠지?",
+   "now": 57,
+   "gold": [
+    "e113"
+   ],
+   "hidden": {
+    "series": "physio"
+   }
+  },
+  {
+   "id": "q145",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "지난번 독서 모임에서 뭐 했지?",
+   "now": 100,
+   "gold": [
+    "e198"
+   ],
+   "hidden": {
+    "series": "bookclub"
+   }
+  },
+  {
+   "id": "q146",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "최근 조기축구 어땠지?",
+   "now": 60,
+   "gold": [
+    "e117"
+   ],
+   "hidden": {
+    "series": "soccer"
+   }
+  },
+  {
+   "id": "q147",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "피아노 학원 상담 받았을 때 뭐래?",
+   "now": 107,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q148",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "아파트 분리수거 무슨 요일이지?",
+   "now": 86,
+   "gold": [
+    "e044",
+    "e045",
+    "e049"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q149",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "고객사 새 담당자 이름이 뭐였지?",
+   "now": 61,
+   "gold": [
+    "e131"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q150",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "호텔 예약 취소하고 환불 며칠 걸린다고 했지?",
+   "now": 120,
+   "gold": [
+    "e232",
+    "e234",
+    "e236"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q151",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "혼자 영화 보다가 무서워서 팝콘 못 먹은 거 제목이 뭐였지?",
+   "now": 119,
+   "gold": [
+    "e239"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q152",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "마지막으로 PT 받았을 때 뭐 했지?",
+   "now": 35,
+   "gold": [
+    "e075"
+   ],
+   "hidden": {
+    "series": "pt"
+   }
+  },
+  {
+   "id": "q153",
+   "tier": "T2",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "카페에서 케이크 먹다가 쏟은 거 어디였지?",
+   "now": 21,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q154",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "아빠 생신 선물 후보 뭐 적어 뒀지?",
+   "now": 112,
+   "gold": [
+    "e207",
+    "e210"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q155",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "에어컨의 필터를 청소했던 날 실외기에 뭐가 쌓여 있었지?",
+   "now": 111,
+   "gold": [
+    "e163"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q156",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "추천받은 마라탕 집 어디였지?",
+   "now": 66,
+   "gold": [
+    "e039",
+    "e040"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q157",
+   "tier": "T2",
+   "kinds": [
+    "duplicate"
+   ],
+   "split": "test",
+   "text": "오메가3 언제 먹기로 했지?",
+   "now": 95,
+   "gold": [
+    "e186",
+    "e189",
+    "e190"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q158",
+   "tier": "T2",
+   "kinds": [
+    "morph"
+   ],
+   "split": "test",
+   "text": "층간소음으로 민원을 넣은 게 어디였지?",
+   "now": 94,
+   "gold": [
+    "e191"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q159",
+   "tier": "T2",
+   "kinds": [
+    "recent"
+   ],
+   "split": "test",
+   "text": "가장 최근 주간 회의 내용이 뭐였지?",
+   "now": 75,
+   "gold": [
+    "e157"
+   ],
+   "hidden": {
+    "series": "meeting"
+   }
+  },
+  {
+   "id": "q160",
+   "tier": "T2",
+   "kinds": [
+    "distractor"
+   ],
+   "split": "test",
+   "text": "고객사에 메일 보낼 때 뭘 빼먹었지?",
+   "now": 111,
+   "gold": [
+    "e202"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q161",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "헬스장 사물함 몇 번이지?",
+   "now": 50,
+   "gold": [
+    "e103"
+   ],
+   "hidden": {
+    "version_group": "locker"
+   }
+  },
+  {
+   "id": "q162",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "3월 독서 모임 책이 뭐였지?",
+   "now": 60,
+   "gold": [
+    "e030"
+   ],
+   "hidden": {
+    "series": "bookclub",
+    "expr": [
+     "month",
+     3
+    ],
+    "window": [
+     0,
+     30
+    ]
+   }
+  },
+  {
+   "id": "q163",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "이틀 전 도수치료에서 치료사님이 뭐라고 했지?",
+   "now": 38,
+   "gold": [
+    "e081"
+   ],
+   "hidden": {
+    "series": "physio",
+    "expr": [
+     "days_ago",
+     2
+    ],
+    "window": [
+     36,
+     36
+    ]
+   }
+  },
+  {
+   "id": "q164",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "민수 형네 빵집 쉬는 날이 언제였지?",
+   "now": 24,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q165",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "치과 스케일링 예약 언제로 돼 있지?",
+   "now": 36,
+   "gold": [
+    "e079"
+   ],
+   "hidden": {
+    "version_group": "scaling"
+   }
+  },
+  {
+   "id": "q166",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "5일 전 도수치료 받았을 때 어땠지?",
+   "now": 55,
+   "gold": [
+    "e106"
+   ],
+   "hidden": {
+    "series": "physio",
+    "expr": [
+     "days_ago",
+     5
+    ],
+    "window": [
+     50,
+     50
+    ]
+   }
+  },
+  {
+   "id": "q167",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "회사 와이파이 비번 지금 뭐지?",
+   "now": 100,
+   "gold": [
+    "e196"
+   ],
+   "hidden": {
+    "version_group": "wifi"
+   }
+  },
+  {
+   "id": "q168",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "temporal",
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "지난달 어머니랑 전화했을 때 무슨 얘기 나눴더라?",
+   "now": 100,
+   "gold": [
+    "e165"
+   ],
+   "hidden": {
+    "series": "mom",
+    "expr": [
+     "last_month"
+    ],
+    "window": [
+     61,
+     91
+    ]
+   }
+  },
+  {
+   "id": "q169",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "도어락 비밀번호 지금 뭐로 돼 있지?",
+   "now": 110,
+   "gold": [
+    "e208"
+   ],
+   "hidden": {
+    "version_group": "doorlock"
+   }
+  },
+  {
+   "id": "q170",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "박 팀장님 좋아하는 술, 무슨 일 때문에 챙겼었지?",
+   "now": 109,
+   "gold": [
+    "e134"
+   ],
+   "hidden": {
+    "bridge": "e036",
+    "query_entity": "박 팀장"
+   }
+  },
+  {
+   "id": "q171",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "지난달 독서 모임에서 무슨 책 토론했지?",
+   "now": 80,
+   "gold": [
+    "e090"
+   ],
+   "hidden": {
+    "series": "bookclub",
+    "expr": [
+     "last_month"
+    ],
+    "window": [
+     31,
+     60
+    ]
+   }
+  },
+  {
+   "id": "q172",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "지난주 주간 회의 때 내 담당이 뭐였지?",
+   "now": 24,
+   "gold": [
+    "e037"
+   ],
+   "hidden": {
+    "series": "meeting",
+    "expr": [
+     "last_week"
+    ],
+    "window": [
+     15,
+     21
+    ]
+   }
+  },
+  {
+   "id": "q173",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "버려진 강아지들 쉼터에서 자원봉사 했을 때 내가 맡은 일 뭐였지?",
+   "now": 118,
+   "gold": [
+    "e185"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q174",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "지은이가 권한 소설 어디까지 봤지?",
+   "now": 76,
+   "gold": [
+    "e127"
+   ],
+   "hidden": {
+    "bridge": "e074",
+    "query_entity": "지은"
+   }
+  },
+  {
+   "id": "q175",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "5월에 쓰던 회사 와이파이 비밀번호 뭐였지?",
+   "now": 110,
+   "gold": [
+    "e110"
+   ],
+   "hidden": {
+    "version_group": "wifi",
+    "expr": [
+     "month",
+     5
+    ],
+    "window": [
+     61,
+     91
+    ]
+   }
+  },
+  {
+   "id": "q176",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "temporal",
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "이틀 전 어학원에서 뭘 연습했더라?",
+   "now": 97,
+   "gold": [
+    "e192"
+   ],
+   "hidden": {
+    "series": "english",
+    "expr": [
+     "days_ago",
+     2
+    ],
+    "window": [
+     95,
+     95
+    ]
+   }
+  },
+  {
+   "id": "q177",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "경수네 가게 가서 밥값 얼마 나왔지?",
+   "now": 53,
+   "gold": [
+    "e099"
+   ],
+   "hidden": {
+    "bridge": "e019",
+    "query_entity": "경수"
+   }
+  },
+  {
+   "id": "q178",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "temporal",
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "지난달 북클럽에서 다룬 소설 뭐였지?",
+   "now": 105,
+   "gold": [
+    "e154"
+   ],
+   "hidden": {
+    "series": "bookclub",
+    "expr": [
+     "last_month"
+    ],
+    "window": [
+     61,
+     91
+    ]
+   }
+  },
+  {
+   "id": "q179",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "컴퓨터에 음료 엎질러서 수리 맡긴 거 비용 얼마였지?",
+   "now": 101,
+   "gold": [
+    "e199"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q180",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "지난주 엄마랑 통화했을 때 뭐라셨지?",
+   "now": 40,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q181",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "헬스장 사물함 번호 뭐였더라?",
+   "now": 119,
+   "gold": [
+    "e182"
+   ],
+   "hidden": {
+    "version_group": "locker"
+   }
+  },
+  {
+   "id": "q182",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "3월 도수치료 때 치료사님이 뭐라고 했지?",
+   "now": 110,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q183",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "회사 식대 지원 한 끼에 얼마지?",
+   "now": 90,
+   "gold": [
+    "e174"
+   ],
+   "hidden": {
+    "version_group": "meal"
+   }
+  },
+  {
+   "id": "q184",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "누나네 새 아파트 방문했을 때 아이 방에 뭐가 있었지?",
+   "now": 55,
+   "gold": [
+    "e096"
+   ],
+   "hidden": {
+    "bridge": "e061",
+    "query_entity": "누나"
+   }
+  },
+  {
+   "id": "q185",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "4월에 식대 지원 한 끼 얼마였지?",
+   "now": 100,
+   "gold": [
+    "e057"
+   ],
+   "hidden": {
+    "version_group": "meal",
+    "expr": [
+     "month",
+     4
+    ],
+    "window": [
+     31,
+     60
+    ]
+   }
+  },
+  {
+   "id": "q186",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "dev",
+   "text": "지난달 조기축구 회비 얼마 냈지?",
+   "now": 95,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q187",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "불면증 때문에 받은 약 뭐였더라?",
+   "now": 66,
+   "gold": [
+    "e130"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q188",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "지난주 주간 회의에서 뭐 정해졌지?",
+   "now": 73,
+   "gold": [
+    "e137"
+   ],
+   "hidden": {
+    "series": "meeting",
+    "expr": [
+     "last_week"
+    ],
+    "window": [
+     64,
+     70
+    ]
+   }
+  },
+  {
+   "id": "q189",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "오늘 마트에서 뭐 샀지?",
+   "now": 112,
+   "gold": [
+    "e229"
+   ],
+   "hidden": {
+    "series": "grocery",
+    "expr": [
+     "today"
+    ],
+    "window": [
+     112,
+     112
+    ]
+   }
+  },
+  {
+   "id": "q190",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "옆집 할머니 강아지랑 무슨 일 있었지?",
+   "now": 95,
+   "gold": [
+    "e184"
+   ],
+   "hidden": {
+    "bridge": "e010",
+    "query_entity": "옆집 할머니"
+   }
+  },
+  {
+   "id": "q191",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "4월에는 출근할 때 어떻게 다녔지?",
+   "now": 100,
+   "gold": [
+    "e042"
+   ],
+   "hidden": {
+    "version_group": "commute",
+    "expr": [
+     "month",
+     4
+    ],
+    "window": [
+     31,
+     60
+    ]
+   }
+  },
+  {
+   "id": "q192",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "제주 가는 비행기 표 값이 얼마였더라?",
+   "now": 62,
+   "gold": [
+    "e091"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q193",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "애인이랑 천 일 기념으로 저녁 먹은 식당 이름이 뭐였지?",
+   "now": 107,
+   "gold": [
+    "e094"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q194",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "temporal",
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "지난주 동호회 경기 나갔을 때 몸 상태 어땠지?",
+   "now": 58,
+   "gold": [
+    "e117"
+   ],
+   "hidden": {
+    "series": "soccer",
+    "expr": [
+     "last_week"
+    ],
+    "window": [
+     50,
+     56
+    ]
+   }
+  },
+  {
+   "id": "q195",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "머리 하러 갔을 때 헤어 선생님이 추천한 시술 뭐였지?",
+   "now": 107,
+   "gold": [
+    "e129"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q196",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "dev",
+   "text": "갑각류 때문에 피부 뒤집어진 날 무슨 예약 잡았지?",
+   "now": 96,
+   "gold": [
+    "e114"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q197",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "dev",
+   "text": "우리 팀 자리 어디로 옮겼지?",
+   "now": 115,
+   "gold": [
+    "e213"
+   ],
+   "hidden": {
+    "version_group": "desk"
+   }
+  },
+  {
+   "id": "q198",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "dev",
+   "text": "4월 영어 회화 수업 때 무슨 일 있었지?",
+   "now": 100,
+   "gold": [
+    "e128"
+   ],
+   "hidden": {
+    "series": "english",
+    "expr": [
+     "month",
+     4
+    ],
+    "window": [
+     31,
+     60
+    ]
+   }
+  },
+  {
+   "id": "q199",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "요가 선생님이 권한 운동 도구 써 보니 어땠지?",
+   "now": 65,
+   "gold": [
+    "e132"
+   ],
+   "hidden": {
+    "bridge": "e123",
+    "query_entity": "요가 선생님"
+   }
+  },
+  {
+   "id": "q200",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "dev",
+   "text": "준호 결혼식 밥 어땠지?",
+   "now": 109,
+   "gold": [
+    "e197"
+   ],
+   "hidden": {
+    "bridge": "e155",
+    "query_entity": "준호"
+   }
+  },
+  {
+   "id": "q201",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "그저께 엄마랑 통화한 내용이 뭐였지?",
+   "now": 77,
+   "gold": [
+    "e165"
+   ],
+   "hidden": {
+    "series": "mom",
+    "expr": [
+     "days_ago",
+     2
+    ],
+    "window": [
+     75,
+     75
+    ]
+   }
+  },
+  {
+   "id": "q202",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "지난주 마트에서 장 볼 때 무슨 일 있었지?",
+   "now": 60,
+   "gold": [
+    "e116"
+   ],
+   "hidden": {
+    "series": "grocery",
+    "expr": [
+     "last_week"
+    ],
+    "window": [
+     50,
+     56
+    ]
+   }
+  },
+  {
+   "id": "q203",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "스케일링 예약 몇 시로 바꿨지?",
+   "now": 42,
+   "gold": [
+    "e087"
+   ],
+   "hidden": {
+    "version_group": "scaling"
+   }
+  },
+  {
+   "id": "q204",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "집 현관문 번호키 암호 뭐로 해 놨더라?",
+   "now": 40,
+   "gold": [
+    "e006"
+   ],
+   "hidden": {
+    "version_group": "doorlock"
+   }
+  },
+  {
+   "id": "q205",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "동생 전화번호 뭐였지?",
+   "now": 90,
+   "gold": [
+    "e171"
+   ],
+   "hidden": {
+    "version_group": "sibphone"
+   }
+  },
+  {
+   "id": "q206",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "지난달에 엄마랑 통화했을 때 무슨 얘기했지?",
+   "now": 80,
+   "gold": [
+    "e100"
+   ],
+   "hidden": {
+    "series": "mom",
+    "expr": [
+     "last_month"
+    ],
+    "window": [
+     31,
+     60
+    ]
+   }
+  },
+  {
+   "id": "q207",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "사무실 무선 인터넷 암호가 뭐더라?",
+   "now": 30,
+   "gold": [
+    "e027"
+   ],
+   "hidden": {
+    "version_group": "wifi"
+   }
+  },
+  {
+   "id": "q208",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "우리 팀 자리 지금 몇 층이지?",
+   "now": 80,
+   "gold": [
+    "e148"
+   ],
+   "hidden": {
+    "version_group": "desk"
+   }
+  },
+  {
+   "id": "q209",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "다은이가 추천한 데서 뭐 시켰지?",
+   "now": 107,
+   "gold": [
+    "e109"
+   ],
+   "hidden": {
+    "bridge": "e092",
+    "query_entity": "다은"
+   }
+  },
+  {
+   "id": "q210",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "서진 선배가 차린 곳에서 내 작품 어떻게 나왔지?",
+   "now": 82,
+   "gold": [
+    "e140"
+   ],
+   "hidden": {
+    "bridge": "e080",
+    "query_entity": "서진"
+   }
+  },
+  {
+   "id": "q211",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "요즘 출근 어떻게 하지?",
+   "now": 115,
+   "gold": [
+    "e223"
+   ],
+   "hidden": {
+    "version_group": "commute"
+   }
+  },
+  {
+   "id": "q212",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "사무실 근처 베트남 식당 점심, 맛이 어땠더라?",
+   "now": 25,
+   "gold": [
+    "e026"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q213",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "어제 마트에서 뭐 샀지?",
+   "now": 84,
+   "gold": [
+    "e175"
+   ],
+   "hidden": {
+    "series": "grocery",
+    "expr": [
+     "days_ago",
+     1
+    ],
+    "window": [
+     83,
+     83
+    ]
+   }
+  },
+  {
+   "id": "q214",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "인후염으로 의원 들렀을 때 약을 며칠 분량 줬더라?",
+   "now": 112,
+   "gold": [
+    "e222"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q215",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "민수 형네 가게에서 내가 뭐 샀더라?",
+   "now": 79,
+   "gold": [
+    "e068"
+   ],
+   "hidden": {
+    "bridge": "e029",
+    "query_entity": "민수"
+   }
+  },
+  {
+   "id": "q216",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "temporal"
+   ],
+   "split": "test",
+   "text": "3월에 우리 팀 자리 어디였지?",
+   "now": 90,
+   "gold": [
+    "e051"
+   ],
+   "hidden": {
+    "version_group": "desk",
+    "expr": [
+     "month",
+     3
+    ],
+    "window": [
+     0,
+     30
+    ]
+   }
+  },
+  {
+   "id": "q217",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "회사 주차 등록 비용 지금 얼마지?",
+   "now": 3,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q218",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "점심값 회사에서 얼마 보조해 주지?",
+   "now": 90,
+   "gold": [
+    "e174"
+   ],
+   "hidden": {
+    "version_group": "meal"
+   }
+  },
+  {
+   "id": "q219",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "temporal",
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "그저께 슈퍼에서 뭘 장바구니에 담았더라?",
+   "now": 29,
+   "gold": [
+    "e069"
+   ],
+   "hidden": {
+    "series": "grocery",
+    "expr": [
+     "days_ago",
+     2
+    ],
+    "window": [
+     27,
+     27
+    ]
+   }
+  },
+  {
+   "id": "q220",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "현관 도어락 비밀번호 뭐였지?",
+   "now": 70,
+   "gold": [
+    "e136"
+   ],
+   "hidden": {
+    "version_group": "doorlock"
+   }
+  },
+  {
+   "id": "q221",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "준호 신혼여행 어디로 갔지?",
+   "now": 8,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q222",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "회사 와이파이 비밀번호 뭐였지?",
+   "now": 60,
+   "gold": [
+    "e110"
+   ],
+   "hidden": {
+    "version_group": "wifi"
+   }
+  },
+  {
+   "id": "q223",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "아이유 공연 앙코르 때 맨 끝에 부른 노래가 뭐였지?",
+   "now": 98,
+   "gold": [
+    "e187"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q224",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "이 뽑은 날 조심하라고 들은 게 뭐였지?",
+   "now": 80,
+   "gold": [
+    "e124"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q225",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "외할머니 여든 생신 때 밥 먹은 데가 어디였지?",
+   "now": 86,
+   "gold": [
+    "e173"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q226",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "용산에 있는 큰 박물관에서 감명받은 불상이 뭐였지?",
+   "now": 71,
+   "gold": [
+    "e147"
+   ],
+   "hidden": {}
+  },
+  {
+   "id": "q227",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "어제 PT에서 뭐 했지?",
+   "now": 47,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q228",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "5일 전 PT 수업에서 뭐 배웠지?",
+   "now": 45,
+   "gold": [
+    "e088"
+   ],
+   "hidden": {
+    "series": "pt",
+    "expr": [
+     "days_ago",
+     5
+    ],
+    "window": [
+     40,
+     40
+    ]
+   }
+  },
+  {
+   "id": "q229",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "지난주 조기축구에서 무슨 일 있었지?",
+   "now": 52,
+   "gold": [
+    "e104"
+   ],
+   "hidden": {
+    "series": "soccer",
+    "expr": [
+     "last_week"
+    ],
+    "window": [
+     43,
+     49
+    ]
+   }
+  },
+  {
+   "id": "q230",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "3일 전 PT 때 트레이너가 뭐 지적했지?",
+   "now": 33,
+   "gold": [
+    "e075"
+   ],
+   "hidden": {
+    "series": "pt",
+    "expr": [
+     "days_ago",
+     3
+    ],
+    "window": [
+     30,
+     30
+    ]
+   }
+  },
+  {
+   "id": "q231",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "동욱 형이 차린 가게 메뉴 맛 어땠지?",
+   "now": 86,
+   "gold": [
+    "e172"
+   ],
+   "hidden": {
+    "bridge": "e085",
+    "query_entity": "동욱"
+   }
+  },
+  {
+   "id": "q232",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "태현이가 연 가게에서 뭐 골랐지?",
+   "now": 107,
+   "gold": [
+    "e211"
+   ],
+   "hidden": {
+    "bridge": "e111",
+    "query_entity": "태현"
+   }
+  },
+  {
+   "id": "q233",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "남동생 연락처가 어떻게 되더라?",
+   "now": 100,
+   "gold": [
+    "e171"
+   ],
+   "hidden": {
+    "version_group": "sibphone"
+   }
+  },
+  {
+   "id": "q234",
+   "tier": "T3",
+   "kinds": [
+    "temporal"
+   ],
+   "split": "test",
+   "text": "일주일 전 영어 회화 수업에서 뭐 했지?",
+   "now": 25,
+   "gold": [
+    "e047"
+   ],
+   "hidden": {
+    "series": "english",
+    "expr": [
+     "days_ago",
+     7
+    ],
+    "window": [
+     18,
+     18
+    ]
+   }
+  },
+  {
+   "id": "q235",
+   "tier": "T3",
+   "kinds": [
+    "update"
+   ],
+   "split": "test",
+   "text": "출근할 때 몇 번 버스 타지?",
+   "now": 70,
+   "gold": [
+    "e145"
+   ],
+   "hidden": {
+    "version_group": "commute"
+   }
+  },
+  {
+   "id": "q236",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "윤아가 다니는 운동 센터 가 봤을 때 어땠지?",
+   "now": 102,
+   "gold": [
+    "e159"
+   ],
+   "hidden": {
+    "bridge": "e144",
+    "query_entity": "윤아"
+   }
+  },
+  {
+   "id": "q237",
+   "tier": "T3",
+   "kinds": [
+    "combined",
+    "update",
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "이 청소 진료 잡아 둔 날짜가 언제지?",
+   "now": 30,
+   "gold": [
+    "e073"
+   ],
+   "hidden": {
+    "version_group": "scaling"
+   }
+  },
+  {
+   "id": "q238",
+   "tier": "T3",
+   "kinds": [
+    "no_answer"
+   ],
+   "split": "test",
+   "text": "그저께 독서 모임에서 뭐 읽었지?",
+   "now": 60,
+   "gold": [],
+   "hidden": {}
+  },
+  {
+   "id": "q239",
+   "tier": "T3",
+   "kinds": [
+    "multihop"
+   ],
+   "split": "test",
+   "text": "현우 씨 고향 가서 먹은 게 뭐였지?",
+   "now": 117,
+   "gold": [
+    "e180"
+   ],
+   "hidden": {
+    "bridge": "e046",
+    "query_entity": "현우"
+   }
+  },
+  {
+   "id": "q240",
+   "tier": "T3",
+   "kinds": [
+    "paraphrase"
+   ],
+   "split": "test",
+   "text": "우리 냥이 토했을 때 수의사가 원인을 뭐라고 했지?",
+   "now": 93,
+   "gold": [
+    "e078"
+   ],
+   "hidden": {}
+  }
+ ]
+}
