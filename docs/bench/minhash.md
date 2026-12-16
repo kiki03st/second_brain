@@ -79,7 +79,7 @@ lower than expected.
   36% of the true pairs in the 0.5-0.6 band; with fewer borderline pairs recall would be higher
   (inferred). A lower LSH threshold would raise recall at more candidates; not tried, the criteria
   fix 0.5.
-- Speed: the 72x query speedup needs signatures (0.53 s) and the LSH index (0.76 s) built first; for
+- Speed: the 72x query speedup needs signatures (0.52 s) and the LSH index (0.71 s) built first; for
   one batch of 100 probes that costs more than the queries save, so end to end LSH is only about 2x faster.
   The index pays off when it is built once and queried many times (inferred). Timings are single
   runs on a shared machine; two earlier runs gave 65.4x / 2.01x and 62.8x / 1.99x.
