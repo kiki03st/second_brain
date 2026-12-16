@@ -255,7 +255,13 @@ def interval(correct, idx, rs):
 
 # Attempts under trial (not yet decided). A decided attempt is either kept (moved to
 # C2.REPAIRS) or reverted (deleted; its record stays in docs/bench/combo2.md).
-ATTEMPTS = {}
+from brain.calc import hs_temporal_kr  # noqa: E402  (attempt A1)
+
+ATTEMPTS = {
+    "A1": {"name": "A1 temporal calendar parser", "slot": "s4", "original": "temporal",
+           "variant": "temporal_kr", "table": "arms",
+           "impl": C.temporal_arm_with(hs_temporal_kr.parse_window)},
+}
 
 
 def _watch_line(b0, b1, label, c, mode):
