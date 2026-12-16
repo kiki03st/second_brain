@@ -1,0 +1,9 @@
+{
+  "note": "Simulation settings for calc-ddm, fixed before implementation. Per step the accumulated difference (A minus B) moves by drift + sigma * N(0,1); option A is the correct one. A trial ends when the difference reaches +theta (choose A) or -theta (choose B). Trial i of a setting uses seed = base_seed + i, so every theta sees the same trial seeds.",
+  "drifts": [0.05, 0.1, 0.2],
+  "sigma": 1.0,
+  "trials_per_setting": 2000,
+  "thetas": [1, 2, 4, 8],
+  "base_seed": 0,
+  "max_steps": 100000
+}
