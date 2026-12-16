@@ -1,0 +1,300 @@
+{
+  "description": "작업기억 시퀀스. 각 시퀀스는 실행(run) 1..n의 입력 항목과 그 실행의 목표, 그리고 n+1번째 시점의 탐침(probe)으로 이루어진다. 탐침의 기대 상태는 구현 전에 docs/brain-roles.md 작업기억 4-5단계와 아래 labelling_rules로 정했다.",
+  "semantics": {
+    "time": "실행 번호. 탐침은 마지막 실행 다음 시점(n+1)에 일어난다.",
+    "use": "항목이 어떤 실행의 inputs에 있으면 그 실행에서 한 번 쓰인 것이다. 실행별 goal은 맥락 기록이며 사용 횟수에 들어가지 않는다.",
+    "probe_goal": "탐침 시점의 현재 목표 단어들.",
+    "cues": "탐침 시점에 목표 대신 주어지는 단서 단어들. 잠재 항목마다 하나씩 있으며, 단서를 받으면 그 항목이 다시 활성이어야 한다(5단계: 필요해지면 다시 꺼낸다)."
+  },
+  "labelling_rules": [
+    "R1 (목표, 4단계 '주의를 받는 항목'): 현재 목표 단어 중 그 항목에만 있는 단어가 있으면 활성이다. 여러 항목이 함께 가진 목표 단어는 그중 가장 최근에 쓰인 항목만 활성으로 만든다. 단, 다른 목표 단어가 이미 그 항목들 중 하나를 콕 집으면 공유 단어는 다른 항목을 활성으로 만들지 않는다.",
+    "R2 (최근/빈도, 4단계 '활동이 높게 유지된다'): 마지막 실행에 쓰인 항목, 또는 마지막 6번의 실행 중 3번 이상 쓰인 항목은 목표와 무관해도 아직 주의 안에 있으므로 활성이다.",
+    "R3 (4단계 '잠재 상태로 남는다'): 그 밖의 항목은 잠재이며 지워지지 않는다.",
+    "R4 (5단계): 잠재 항목은 그 항목만 가진 단어로 된 단서를 받으면 다시 활성이 된다."
+  ],
+  "sequences": [
+    {
+      "id": "S01",
+      "kind": "recency",
+      "items": {"A": ["배포", "스크립트"], "B": ["테스트", "결과"]},
+      "runs": [
+        {"inputs": ["A"], "goal": ["배포"]},
+        {"inputs": ["B"], "goal": ["테스트"]}
+      ],
+      "probe": {
+        "goal": ["보고서", "작성"],
+        "expected": {"A": "latent", "B": "active"},
+        "reason": "B는 바로 전 실행에 쓰였다(R2). A는 한 실행 동안 주의 밖에 있었다(R3).",
+        "cues": [{"cue": ["스크립트"], "item": "A"}]
+      }
+    },
+    {
+      "id": "S02",
+      "kind": "frequency",
+      "items": {"C": ["로그", "수집기"], "D": ["메일", "알림"], "E": ["캐시", "설정"]},
+      "runs": [
+        {"inputs": ["C"], "goal": ["로그"]},
+        {"inputs": ["D"], "goal": ["알림"]},
+        {"inputs": ["C"], "goal": ["로그"]},
+        {"inputs": ["C"], "goal": ["수집기"]},
+        {"inputs": ["C"], "goal": ["로그"]},
+        {"inputs": ["E"], "goal": ["캐시"]}
+      ],
+      "probe": {
+        "goal": ["회의", "일정"],
+        "expected": {"C": "active", "D": "latent", "E": "active"},
+        "reason": "C는 마지막 6번 중 4번 쓰였다(R2). E는 마지막 실행(R2). D는 한 번 쓰이고 버려졌다(R3).",
+        "cues": [{"cue": ["메일", "알림"], "item": "D"}]
+      }
+    },
+    {
+      "id": "S03",
+      "kind": "goal_only",
+      "items": {"F": ["계약서", "초안"], "G": ["디자인", "시안"]},
+      "runs": [
+        {"inputs": ["F"], "goal": ["계약서"]},
+        {"inputs": ["G"], "goal": ["디자인"]},
+        {"inputs": ["G"], "goal": ["디자인"]},
+        {"inputs": ["G"], "goal": ["시안"]},
+        {"inputs": ["G"], "goal": ["디자인"]},
+        {"inputs": ["G"], "goal": ["시안"]},
+        {"inputs": ["G"], "goal": ["디자인"]},
+        {"inputs": ["G"], "goal": ["디자인"]}
+      ],
+      "probe": {
+        "goal": ["계약서", "검토"],
+        "expected": {"F": "active", "G": "active"},
+        "reason": "목표의 '계약서'는 F에만 있다(R1). 오래전 항목이지만 지금 목표가 가리킨다. G는 계속 쓰였다(R2).",
+        "cues": []
+      }
+    },
+    {
+      "id": "S04",
+      "kind": "goal_only",
+      "items": {"H": ["환불", "요청"], "I": ["재고", "확인"]},
+      "runs": [
+        {"inputs": ["H"], "goal": ["환불"]},
+        {"inputs": ["I"], "goal": ["재고"]},
+        {"inputs": ["I"], "goal": ["재고"]},
+        {"inputs": ["I"], "goal": ["확인"]},
+        {"inputs": ["I"], "goal": ["재고"]}
+      ],
+      "probe": {
+        "goal": ["환불"],
+        "expected": {"H": "active", "I": "active"},
+        "reason": "목표 '환불'은 H에만 있다(R1). I는 마지막 실행이고 자주 쓰였다(R2).",
+        "cues": []
+      }
+    },
+    {
+      "id": "S05",
+      "kind": "shared_word",
+      "items": {"J": ["배포", "로그"], "K": ["에러", "로그"], "L": ["문서", "번역"]},
+      "runs": [
+        {"inputs": ["J"], "goal": ["배포"]},
+        {"inputs": ["L"], "goal": ["번역"]},
+        {"inputs": ["L"], "goal": ["문서"]},
+        {"inputs": ["L"], "goal": ["번역"]},
+        {"inputs": ["K"], "goal": ["에러"]}
+      ],
+      "probe": {
+        "goal": ["에러", "로그", "분석"],
+        "expected": {"J": "latent", "K": "active", "L": "active"},
+        "reason": "'에러'가 K를 콕 집으므로 공유 단어 '로그'는 J를 깨우지 않는다(R1). L은 마지막 6번 중 3번(R2). J는 오래전 한 번(R3).",
+        "cues": [{"cue": ["배포"], "item": "J"}]
+      }
+    },
+    {
+      "id": "S06",
+      "kind": "goal_switch",
+      "items": {"M": ["서버", "점검"], "N": ["보고서", "요약"]},
+      "runs": [
+        {"inputs": ["M"], "goal": ["서버"]},
+        {"inputs": ["M"], "goal": ["점검"]},
+        {"inputs": ["M"], "goal": ["서버"]},
+        {"inputs": ["N"], "goal": ["보고서"]},
+        {"inputs": ["N"], "goal": ["요약"]},
+        {"inputs": ["N"], "goal": ["보고서"]},
+        {"inputs": ["N"], "goal": ["보고서"]},
+        {"inputs": ["N"], "goal": ["요약"]},
+        {"inputs": ["N"], "goal": ["보고서"]},
+        {"inputs": ["N"], "goal": ["보고서"]}
+      ],
+      "probe": {
+        "goal": ["보고서", "제출"],
+        "expected": {"M": "latent", "N": "active"},
+        "reason": "목표가 보고서로 바뀌었고 M은 7번의 실행 동안 주의 밖이다(R3). N은 목표와 최근 모두(R1, R2).",
+        "cues": [{"cue": ["서버"], "item": "M"}]
+      }
+    },
+    {
+      "id": "S07",
+      "kind": "frequency",
+      "items": {"O": ["고객", "문의"], "P": ["가격", "비교"], "Q": ["일정", "조율"]},
+      "runs": [
+        {"inputs": ["O"], "goal": ["고객"]},
+        {"inputs": ["P"], "goal": ["가격"]},
+        {"inputs": ["O"], "goal": ["문의"]},
+        {"inputs": [], "goal": []},
+        {"inputs": ["O"], "goal": ["고객"]},
+        {"inputs": [], "goal": []},
+        {"inputs": ["O"], "goal": ["문의"]},
+        {"inputs": [], "goal": []},
+        {"inputs": ["O"], "goal": ["고객"]},
+        {"inputs": ["Q"], "goal": ["일정"]}
+      ],
+      "probe": {
+        "goal": ["휴가", "신청"],
+        "expected": {"O": "active", "P": "latent", "Q": "active"},
+        "reason": "O는 한 실행 걸러 계속 되뇌어졌다: 마지막 6번 중 3번(R2). Q는 마지막 실행(R2). P는 오래전 한 번(R3).",
+        "cues": [{"cue": ["가격"], "item": "P"}]
+      }
+    },
+    {
+      "id": "S08",
+      "kind": "old_cue",
+      "items": {"R": ["비밀번호", "초기화"], "S": ["회의록", "정리"]},
+      "runs": [
+        {"inputs": ["R"], "goal": ["비밀번호"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["정리"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["정리"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["정리"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["정리"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["회의록"]},
+        {"inputs": ["S"], "goal": ["정리"]}
+      ],
+      "probe": {
+        "goal": ["회의록", "공유"],
+        "expected": {"R": "latent", "S": "active"},
+        "reason": "R은 14번의 실행 동안 주의 밖이었다(R3). 그래도 지워지지 않아 단서로 돌아와야 한다(R4).",
+        "cues": [{"cue": ["비밀번호", "초기화"], "item": "R"}]
+      }
+    },
+    {
+      "id": "S09",
+      "kind": "goal_only",
+      "items": {"T": ["예산", "표"], "U": ["일정", "표"], "V": ["메일", "초안"]},
+      "runs": [
+        {"inputs": ["T"], "goal": ["예산"]},
+        {"inputs": ["U"], "goal": ["일정"]},
+        {"inputs": ["V"], "goal": ["메일"]},
+        {"inputs": ["V"], "goal": ["초안"]},
+        {"inputs": ["V"], "goal": ["메일"]},
+        {"inputs": ["V"], "goal": ["메일"]}
+      ],
+      "probe": {
+        "goal": ["예산", "일정"],
+        "expected": {"T": "active", "U": "active", "V": "active"},
+        "reason": "'예산'은 T에만, '일정'은 U에만 있다(R1). V는 최근이고 자주 쓰였다(R2).",
+        "cues": []
+      }
+    },
+    {
+      "id": "S10",
+      "kind": "recency",
+      "items": {"W": ["번역", "검수"], "X": ["사진", "정리"], "Y": ["영수증", "정산"], "Z": ["택배", "조회"]},
+      "runs": [
+        {"inputs": ["W"], "goal": ["번역"]},
+        {"inputs": ["X"], "goal": ["사진"]},
+        {"inputs": ["Y"], "goal": ["영수증"]},
+        {"inputs": ["Z"], "goal": ["택배"]}
+      ],
+      "probe": {
+        "goal": ["점심", "메뉴"],
+        "expected": {"W": "latent", "X": "latent", "Y": "latent", "Z": "active"},
+        "reason": "목표와 겹치는 항목이 없다. Z만 마지막 실행에 쓰였다(R2). 나머지는 잠재(R3).",
+        "cues": [
+          {"cue": ["검수"], "item": "W"},
+          {"cue": ["사진"], "item": "X"},
+          {"cue": ["영수증", "정산"], "item": "Y"}
+        ]
+      }
+    },
+    {
+      "id": "S11",
+      "kind": "frequency_without_recency",
+      "items": {"AA": ["백업", "정책"], "AB": ["회의", "준비"]},
+      "runs": [
+        {"inputs": ["AA"], "goal": ["백업"]},
+        {"inputs": ["AA"], "goal": ["정책"]},
+        {"inputs": ["AA"], "goal": ["백업"]},
+        {"inputs": ["AA"], "goal": ["백업"]},
+        {"inputs": ["AA"], "goal": ["정책"]},
+        {"inputs": ["AA"], "goal": ["백업"]},
+        {"inputs": ["AB"], "goal": ["회의"]},
+        {"inputs": ["AB"], "goal": ["준비"]},
+        {"inputs": ["AB"], "goal": ["회의"]},
+        {"inputs": ["AB"], "goal": ["회의"]},
+        {"inputs": ["AB"], "goal": ["준비"]},
+        {"inputs": ["AB"], "goal": ["회의"]}
+      ],
+      "probe": {
+        "goal": ["채용", "공고"],
+        "expected": {"AA": "latent", "AB": "active"},
+        "reason": "AA는 많이 쓰였지만 최근 6번의 실행 동안 주의 밖이었다(R3). AB는 최근에 계속 쓰였다(R2).",
+        "cues": [{"cue": ["백업"], "item": "AA"}]
+      }
+    },
+    {
+      "id": "S12",
+      "kind": "goal_and_recency",
+      "items": {"AC": ["발표", "자료"], "AD": ["커피", "주문"]},
+      "runs": [
+        {"inputs": ["AC"], "goal": ["발표"]},
+        {"inputs": ["AD"], "goal": ["커피"]},
+        {"inputs": ["AD"], "goal": ["주문"]}
+      ],
+      "probe": {
+        "goal": ["발표", "연습"],
+        "expected": {"AC": "active", "AD": "active"},
+        "reason": "'발표'는 AC에만 있다(R1). AD는 마지막 실행(R2).",
+        "cues": []
+      }
+    },
+    {
+      "id": "S13",
+      "kind": "shared_word",
+      "items": {"AE": ["배포", "스크립트", "v1"], "AF": ["배포", "스크립트", "v2"], "AG": ["리뷰", "요청"]},
+      "runs": [
+        {"inputs": ["AE"], "goal": ["v1"]},
+        {"inputs": ["AG"], "goal": ["리뷰"]},
+        {"inputs": ["AG"], "goal": ["요청"]},
+        {"inputs": ["AF"], "goal": ["v2"]},
+        {"inputs": ["AG"], "goal": ["리뷰"]}
+      ],
+      "probe": {
+        "goal": ["v1", "배포"],
+        "expected": {"AE": "active", "AF": "latent", "AG": "active"},
+        "reason": "'v1'이 AE를 콕 집으므로 공유 단어 '배포'는 AF를 깨우지 않는다(R1). AG는 마지막 실행이고 6번 중 3번(R2). AF는 R3.",
+        "cues": [{"cue": ["v2"], "item": "AF"}]
+      }
+    },
+    {
+      "id": "S14",
+      "kind": "frequency",
+      "items": {"AH": ["주간", "회고"], "AI": ["긴급", "패치"]},
+      "runs": [
+        {"inputs": ["AH"], "goal": ["회고"]},
+        {"inputs": ["AH"], "goal": ["주간"]},
+        {"inputs": ["AH"], "goal": ["회고"]},
+        {"inputs": ["AH"], "goal": ["회고"]},
+        {"inputs": ["AH"], "goal": ["주간"]},
+        {"inputs": ["AI"], "goal": ["긴급"]}
+      ],
+      "probe": {
+        "goal": ["점심"],
+        "expected": {"AH": "active", "AI": "active"},
+        "reason": "AH는 마지막 6번 중 5번(R2). AI는 마지막 실행(R2). 목표와는 둘 다 무관하다.",
+        "cues": []
+      }
+    }
+  ]
+}

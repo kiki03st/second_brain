@@ -1,0 +1,405 @@
+{
+ "description": "Queries with category and correct episode ids. multihop: target shares no content word with the query; the intermediate e(N+10) links them.",
+ "queries": [
+  {
+   "id": "q01",
+   "category": "exact",
+   "text": "ERR_CONN_REFUSED 났던 거 다시 보여줘",
+   "targets": [
+    "e01"
+   ]
+  },
+  {
+   "id": "q02",
+   "category": "exact",
+   "text": "config.yaml 수정 요청",
+   "targets": [
+    "e02"
+   ]
+  },
+  {
+   "id": "q03",
+   "category": "exact",
+   "text": "#482 코멘트 내용",
+   "targets": [
+    "e03"
+   ]
+  },
+  {
+   "id": "q04",
+   "category": "exact",
+   "text": "test_relay.py 실패한 거",
+   "targets": [
+    "e04"
+   ]
+  },
+  {
+   "id": "q05",
+   "category": "exact",
+   "text": "Postgres 업그레이드 얘기",
+   "targets": [
+    "e05"
+   ]
+  },
+  {
+   "id": "q06",
+   "category": "exact",
+   "text": "#infra 채널 경고",
+   "targets": [
+    "e06"
+   ]
+  },
+  {
+   "id": "q07",
+   "category": "exact",
+   "text": "503 에러 기록",
+   "targets": [
+    "e07"
+   ]
+  },
+  {
+   "id": "q08",
+   "category": "exact",
+   "text": "김하늘 님 부탁",
+   "targets": [
+    "e08"
+   ]
+  },
+  {
+   "id": "q09",
+   "category": "exact",
+   "text": "PAYMENT_API_KEY 문제",
+   "targets": [
+    "e09"
+   ]
+  },
+  {
+   "id": "q10",
+   "category": "exact",
+   "text": "a3f9c21 커밋",
+   "targets": [
+    "e10"
+   ]
+  },
+  {
+   "id": "q11",
+   "category": "morph",
+   "text": "새 버전은 운영 서버에 배포했나요",
+   "targets": [
+    "e11"
+   ]
+  },
+  {
+   "id": "q12",
+   "category": "morph",
+   "text": "로그를 압축하고 옮기는 작업",
+   "targets": [
+    "e12"
+   ]
+  },
+  {
+   "id": "q13",
+   "category": "morph",
+   "text": "가입 화면 버튼 색 바꾸기",
+   "targets": [
+    "e13"
+   ]
+  },
+  {
+   "id": "q14",
+   "category": "morph",
+   "text": "캐시 비웠더니 빨라진 페이지",
+   "targets": [
+    "e14"
+   ]
+  },
+  {
+   "id": "q15",
+   "category": "morph",
+   "text": "의존성 설치하고 테스트 돌리기",
+   "targets": [
+    "e15"
+   ]
+  },
+  {
+   "id": "q16",
+   "category": "morph",
+   "text": "비밀번호 잊은 사용자에게 재설정 메일 보내기",
+   "targets": [
+    "e16"
+   ]
+  },
+  {
+   "id": "q17",
+   "category": "morph",
+   "text": "보고서 초안 검토 부탁",
+   "targets": [
+    "e17"
+   ]
+  },
+  {
+   "id": "q18",
+   "category": "morph",
+   "text": "이미지 크기 줄이면 업로드가 빨라지나",
+   "targets": [
+    "e18"
+   ]
+  },
+  {
+   "id": "q19",
+   "category": "morph",
+   "text": "주간 회의를 목요일 오후로 옮긴 일",
+   "targets": [
+    "e19"
+   ]
+  },
+  {
+   "id": "q20",
+   "category": "morph",
+   "text": "번역 파일 빠진 문장 채우기",
+   "targets": [
+    "e20"
+   ]
+  },
+  {
+   "id": "q21",
+   "category": "synonym",
+   "text": "어젯밤 장애 났던 일",
+   "targets": [
+    "e21"
+   ]
+  },
+  {
+   "id": "q22",
+   "category": "synonym",
+   "text": "급여 들어오는 날짜 변경",
+   "targets": [
+    "e22"
+   ]
+  },
+  {
+   "id": "q23",
+   "category": "synonym",
+   "text": "랩탑 교체 구매",
+   "targets": [
+    "e23"
+   ]
+  },
+  {
+   "id": "q24",
+   "category": "synonym",
+   "text": "손님이 돈 돌려 달라고 한 건",
+   "targets": [
+    "e24"
+   ]
+  },
+  {
+   "id": "q25",
+   "category": "synonym",
+   "text": "미팅룸 잡아 둔 거 없앤 일",
+   "targets": [
+    "e25"
+   ]
+  },
+  {
+   "id": "q26",
+   "category": "synonym",
+   "text": "글자 틀린 부분 수정",
+   "targets": [
+    "e26"
+   ]
+  },
+  {
+   "id": "q27",
+   "category": "synonym",
+   "text": "인쇄기 용지 끼임",
+   "targets": [
+    "e27"
+   ]
+  },
+  {
+   "id": "q28",
+   "category": "synonym",
+   "text": "상사에게 좋은 평가 받은 날",
+   "targets": [
+    "e28"
+   ]
+  },
+  {
+   "id": "q29",
+   "category": "synonym",
+   "text": "날씨 때문에 바깥 이벤트 연기",
+   "targets": [
+    "e29"
+   ]
+  },
+  {
+   "id": "q30",
+   "category": "synonym",
+   "text": "DB 패스워드 변경",
+   "targets": [
+    "e30"
+   ]
+  },
+  {
+   "id": "q31",
+   "category": "multihop",
+   "text": "결제 모듈 담당자 언제 복귀해?",
+   "targets": [
+    "e31"
+   ]
+  },
+  {
+   "id": "q32",
+   "category": "multihop",
+   "text": "로그인 오류 원인이 된 라이브러리 버전",
+   "targets": [
+    "e32"
+   ]
+  },
+  {
+   "id": "q33",
+   "category": "multihop",
+   "text": "디자인 시안 보낸 사람 연락처",
+   "targets": [
+    "e33"
+   ]
+  },
+  {
+   "id": "q34",
+   "category": "multihop",
+   "text": "다음 분기 예산 승인권자 일정",
+   "targets": [
+    "e34"
+   ]
+  },
+  {
+   "id": "q35",
+   "category": "multihop",
+   "text": "검색 API 관리하는 쪽 상황",
+   "targets": [
+    "e35"
+   ]
+  },
+  {
+   "id": "q36",
+   "category": "multihop",
+   "text": "고객사 계약서 보관 위치에 들어가는 방법",
+   "targets": [
+    "e36"
+   ]
+  },
+  {
+   "id": "q37",
+   "category": "multihop",
+   "text": "온보딩 문서를 쓴 사람 근황",
+   "targets": [
+    "e37"
+   ]
+  },
+  {
+   "id": "q38",
+   "category": "multihop",
+   "text": "야간 배치 작업이 쓰는 서버 상태",
+   "targets": [
+    "e38"
+   ]
+  },
+  {
+   "id": "q39",
+   "category": "multihop",
+   "text": "모바일 앱 출시 날짜 누가 언제 결정해",
+   "targets": [
+    "e39"
+   ]
+  },
+  {
+   "id": "q40",
+   "category": "multihop",
+   "text": "번역 검수 맡은 외주 업체 진행 상황",
+   "targets": [
+    "e40"
+   ]
+  },
+  {
+   "id": "q41",
+   "category": "distractor",
+   "text": "스테이징 배포 실패",
+   "targets": [
+    "e51"
+   ]
+  },
+  {
+   "id": "q42",
+   "category": "distractor",
+   "text": "프로덕션 배포 실패",
+   "targets": [
+    "e52"
+   ]
+  },
+  {
+   "id": "q43",
+   "category": "distractor",
+   "text": "3월 매출 보고서 어디 있어",
+   "targets": [
+    "e53"
+   ]
+  },
+  {
+   "id": "q44",
+   "category": "distractor",
+   "text": "4월 매출 보고서",
+   "targets": [
+    "e54"
+   ]
+  },
+  {
+   "id": "q45",
+   "category": "distractor",
+   "text": "안드로이드에서 로그인 안 되는 문제",
+   "targets": [
+    "e55"
+   ]
+  },
+  {
+   "id": "q46",
+   "category": "distractor",
+   "text": "iOS 로그인 버튼 신고",
+   "targets": [
+    "e56"
+   ]
+  },
+  {
+   "id": "q47",
+   "category": "distractor",
+   "text": "users 테이블 인덱스",
+   "targets": [
+    "e57"
+   ]
+  },
+  {
+   "id": "q48",
+   "category": "distractor",
+   "text": "orders 테이블 인덱스 추가",
+   "targets": [
+    "e58"
+   ]
+  },
+  {
+   "id": "q49",
+   "category": "distractor",
+   "text": "영어 자막이 늦게 나와",
+   "targets": [
+    "e59"
+   ]
+  },
+  {
+   "id": "q50",
+   "category": "distractor",
+   "text": "일본어 자막 싱크",
+   "targets": [
+    "e60"
+   ]
+  }
+ ]
+}

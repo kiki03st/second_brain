@@ -1,0 +1,1828 @@
+{
+ "generator": "bench/data/gen_review_sim.py",
+ "seed": 20261216,
+ "n_runs": 200,
+ "budget": 5,
+ "measure_runs": [
+  100,
+  199
+ ],
+ "true_model": {
+  "recall": "exp(-t / S_true)",
+  "initial_stability": {
+   "easy": 3.0,
+   "mid": 1.5,
+   "hard": 0.7
+  },
+  "pass_multiplier": {
+   "easy": 2.5,
+   "mid": 2.0,
+   "hard": 1.5
+  },
+  "fail_multiplier": 0.5,
+  "stability_floor": 0.3
+ },
+ "uniform_seed": 668986299,
+ "items": [
+  {
+   "id": 0,
+   "difficulty": "hard",
+   "intro_run": 0,
+   "seed": 366578929
+  },
+  {
+   "id": 1,
+   "difficulty": "mid",
+   "intro_run": 0,
+   "seed": 321139888
+  },
+  {
+   "id": 2,
+   "difficulty": "easy",
+   "intro_run": 0,
+   "seed": 2079787024
+  },
+  {
+   "id": 3,
+   "difficulty": "hard",
+   "intro_run": 0,
+   "seed": 904467195
+  },
+  {
+   "id": 4,
+   "difficulty": "easy",
+   "intro_run": 0,
+   "seed": 1597375450
+  },
+  {
+   "id": 5,
+   "difficulty": "hard",
+   "intro_run": 1,
+   "seed": 1062951525
+  },
+  {
+   "id": 6,
+   "difficulty": "easy",
+   "intro_run": 1,
+   "seed": 117913273
+  },
+  {
+   "id": 7,
+   "difficulty": "hard",
+   "intro_run": 1,
+   "seed": 1670077446
+  },
+  {
+   "id": 8,
+   "difficulty": "mid",
+   "intro_run": 1,
+   "seed": 1492964511
+  },
+  {
+   "id": 9,
+   "difficulty": "easy",
+   "intro_run": 1,
+   "seed": 166399960
+  },
+  {
+   "id": 10,
+   "difficulty": "mid",
+   "intro_run": 2,
+   "seed": 237856903
+  },
+  {
+   "id": 11,
+   "difficulty": "mid",
+   "intro_run": 2,
+   "seed": 1099700257
+  },
+  {
+   "id": 12,
+   "difficulty": "mid",
+   "intro_run": 2,
+   "seed": 1989686728
+  },
+  {
+   "id": 13,
+   "difficulty": "easy",
+   "intro_run": 2,
+   "seed": 352356037
+  },
+  {
+   "id": 14,
+   "difficulty": "hard",
+   "intro_run": 2,
+   "seed": 1206605908
+  },
+  {
+   "id": 15,
+   "difficulty": "easy",
+   "intro_run": 3,
+   "seed": 656737116
+  },
+  {
+   "id": 16,
+   "difficulty": "easy",
+   "intro_run": 3,
+   "seed": 1118054693
+  },
+  {
+   "id": 17,
+   "difficulty": "mid",
+   "intro_run": 3,
+   "seed": 934932184
+  },
+  {
+   "id": 18,
+   "difficulty": "hard",
+   "intro_run": 3,
+   "seed": 948739110
+  },
+  {
+   "id": 19,
+   "difficulty": "mid",
+   "intro_run": 3,
+   "seed": 1476901901
+  },
+  {
+   "id": 20,
+   "difficulty": "hard",
+   "intro_run": 4,
+   "seed": 852419250
+  },
+  {
+   "id": 21,
+   "difficulty": "easy",
+   "intro_run": 4,
+   "seed": 1411818049
+  },
+  {
+   "id": 22,
+   "difficulty": "easy",
+   "intro_run": 4,
+   "seed": 1312099007
+  },
+  {
+   "id": 23,
+   "difficulty": "hard",
+   "intro_run": 4,
+   "seed": 1763657928
+  },
+  {
+   "id": 24,
+   "difficulty": "easy",
+   "intro_run": 4,
+   "seed": 197270423
+  },
+  {
+   "id": 25,
+   "difficulty": "hard",
+   "intro_run": 5,
+   "seed": 1077969919
+  },
+  {
+   "id": 26,
+   "difficulty": "easy",
+   "intro_run": 5,
+   "seed": 952945867
+  },
+  {
+   "id": 27,
+   "difficulty": "easy",
+   "intro_run": 5,
+   "seed": 743690686
+  },
+  {
+   "id": 28,
+   "difficulty": "hard",
+   "intro_run": 5,
+   "seed": 1180009807
+  },
+  {
+   "id": 29,
+   "difficulty": "easy",
+   "intro_run": 5,
+   "seed": 997495331
+  },
+  {
+   "id": 30,
+   "difficulty": "hard",
+   "intro_run": 6,
+   "seed": 970988351
+  },
+  {
+   "id": 31,
+   "difficulty": "mid",
+   "intro_run": 6,
+   "seed": 192946855
+  },
+  {
+   "id": 32,
+   "difficulty": "mid",
+   "intro_run": 6,
+   "seed": 236816594
+  },
+  {
+   "id": 33,
+   "difficulty": "easy",
+   "intro_run": 6,
+   "seed": 1075120933
+  },
+  {
+   "id": 34,
+   "difficulty": "hard",
+   "intro_run": 6,
+   "seed": 669422244
+  },
+  {
+   "id": 35,
+   "difficulty": "mid",
+   "intro_run": 7,
+   "seed": 1412223377
+  },
+  {
+   "id": 36,
+   "difficulty": "easy",
+   "intro_run": 7,
+   "seed": 293359224
+  },
+  {
+   "id": 37,
+   "difficulty": "mid",
+   "intro_run": 7,
+   "seed": 605027749
+  },
+  {
+   "id": 38,
+   "difficulty": "mid",
+   "intro_run": 7,
+   "seed": 41852884
+  },
+  {
+   "id": 39,
+   "difficulty": "mid",
+   "intro_run": 7,
+   "seed": 121484722
+  },
+  {
+   "id": 40,
+   "difficulty": "easy",
+   "intro_run": 8,
+   "seed": 1939146942
+  },
+  {
+   "id": 41,
+   "difficulty": "mid",
+   "intro_run": 8,
+   "seed": 1578070150
+  },
+  {
+   "id": 42,
+   "difficulty": "mid",
+   "intro_run": 8,
+   "seed": 1135387018
+  },
+  {
+   "id": 43,
+   "difficulty": "easy",
+   "intro_run": 8,
+   "seed": 1594262280
+  },
+  {
+   "id": 44,
+   "difficulty": "hard",
+   "intro_run": 8,
+   "seed": 539180056
+  },
+  {
+   "id": 45,
+   "difficulty": "hard",
+   "intro_run": 9,
+   "seed": 1791661496
+  },
+  {
+   "id": 46,
+   "difficulty": "mid",
+   "intro_run": 9,
+   "seed": 615452684
+  },
+  {
+   "id": 47,
+   "difficulty": "hard",
+   "intro_run": 9,
+   "seed": 1164293374
+  },
+  {
+   "id": 48,
+   "difficulty": "hard",
+   "intro_run": 9,
+   "seed": 2114011146
+  },
+  {
+   "id": 49,
+   "difficulty": "easy",
+   "intro_run": 9,
+   "seed": 1490141189
+  },
+  {
+   "id": 50,
+   "difficulty": "easy",
+   "intro_run": 10,
+   "seed": 1577055446
+  },
+  {
+   "id": 51,
+   "difficulty": "hard",
+   "intro_run": 10,
+   "seed": 1523630516
+  },
+  {
+   "id": 52,
+   "difficulty": "hard",
+   "intro_run": 10,
+   "seed": 924272410
+  },
+  {
+   "id": 53,
+   "difficulty": "hard",
+   "intro_run": 10,
+   "seed": 1527649111
+  },
+  {
+   "id": 54,
+   "difficulty": "easy",
+   "intro_run": 10,
+   "seed": 102098588
+  },
+  {
+   "id": 55,
+   "difficulty": "easy",
+   "intro_run": 11,
+   "seed": 2080593414
+  },
+  {
+   "id": 56,
+   "difficulty": "mid",
+   "intro_run": 11,
+   "seed": 2023686895
+  },
+  {
+   "id": 57,
+   "difficulty": "hard",
+   "intro_run": 11,
+   "seed": 1108701274
+  },
+  {
+   "id": 58,
+   "difficulty": "easy",
+   "intro_run": 11,
+   "seed": 1132541521
+  },
+  {
+   "id": 59,
+   "difficulty": "hard",
+   "intro_run": 11,
+   "seed": 1752325819
+  },
+  {
+   "id": 60,
+   "difficulty": "hard",
+   "intro_run": 12,
+   "seed": 602650433
+  },
+  {
+   "id": 61,
+   "difficulty": "mid",
+   "intro_run": 12,
+   "seed": 283231373
+  },
+  {
+   "id": 62,
+   "difficulty": "hard",
+   "intro_run": 12,
+   "seed": 896350436
+  },
+  {
+   "id": 63,
+   "difficulty": "hard",
+   "intro_run": 12,
+   "seed": 273705700
+  },
+  {
+   "id": 64,
+   "difficulty": "mid",
+   "intro_run": 12,
+   "seed": 1906203651
+  },
+  {
+   "id": 65,
+   "difficulty": "easy",
+   "intro_run": 13,
+   "seed": 116296044
+  },
+  {
+   "id": 66,
+   "difficulty": "hard",
+   "intro_run": 13,
+   "seed": 451566115
+  },
+  {
+   "id": 67,
+   "difficulty": "mid",
+   "intro_run": 13,
+   "seed": 1806753644
+  },
+  {
+   "id": 68,
+   "difficulty": "mid",
+   "intro_run": 13,
+   "seed": 1550093187
+  },
+  {
+   "id": 69,
+   "difficulty": "hard",
+   "intro_run": 13,
+   "seed": 1195595164
+  },
+  {
+   "id": 70,
+   "difficulty": "easy",
+   "intro_run": 14,
+   "seed": 2124510730
+  },
+  {
+   "id": 71,
+   "difficulty": "hard",
+   "intro_run": 14,
+   "seed": 98173886
+  },
+  {
+   "id": 72,
+   "difficulty": "easy",
+   "intro_run": 14,
+   "seed": 1395092346
+  },
+  {
+   "id": 73,
+   "difficulty": "mid",
+   "intro_run": 14,
+   "seed": 1237722543
+  },
+  {
+   "id": 74,
+   "difficulty": "mid",
+   "intro_run": 14,
+   "seed": 722215049
+  },
+  {
+   "id": 75,
+   "difficulty": "hard",
+   "intro_run": 15,
+   "seed": 1807419919
+  },
+  {
+   "id": 76,
+   "difficulty": "easy",
+   "intro_run": 15,
+   "seed": 152895247
+  },
+  {
+   "id": 77,
+   "difficulty": "mid",
+   "intro_run": 15,
+   "seed": 1825381719
+  },
+  {
+   "id": 78,
+   "difficulty": "mid",
+   "intro_run": 15,
+   "seed": 1449520726
+  },
+  {
+   "id": 79,
+   "difficulty": "mid",
+   "intro_run": 15,
+   "seed": 984344639
+  },
+  {
+   "id": 80,
+   "difficulty": "mid",
+   "intro_run": 16,
+   "seed": 922352595
+  },
+  {
+   "id": 81,
+   "difficulty": "mid",
+   "intro_run": 16,
+   "seed": 1895413650
+  },
+  {
+   "id": 82,
+   "difficulty": "hard",
+   "intro_run": 16,
+   "seed": 839933264
+  },
+  {
+   "id": 83,
+   "difficulty": "easy",
+   "intro_run": 16,
+   "seed": 597104064
+  },
+  {
+   "id": 84,
+   "difficulty": "mid",
+   "intro_run": 16,
+   "seed": 1006115481
+  },
+  {
+   "id": 85,
+   "difficulty": "easy",
+   "intro_run": 17,
+   "seed": 1262888662
+  },
+  {
+   "id": 86,
+   "difficulty": "hard",
+   "intro_run": 17,
+   "seed": 1925749285
+  },
+  {
+   "id": 87,
+   "difficulty": "hard",
+   "intro_run": 17,
+   "seed": 619829885
+  },
+  {
+   "id": 88,
+   "difficulty": "mid",
+   "intro_run": 17,
+   "seed": 1687833536
+  },
+  {
+   "id": 89,
+   "difficulty": "easy",
+   "intro_run": 17,
+   "seed": 1448667977
+  },
+  {
+   "id": 90,
+   "difficulty": "easy",
+   "intro_run": 18,
+   "seed": 1911323004
+  },
+  {
+   "id": 91,
+   "difficulty": "hard",
+   "intro_run": 18,
+   "seed": 1461082821
+  },
+  {
+   "id": 92,
+   "difficulty": "mid",
+   "intro_run": 18,
+   "seed": 942713533
+  },
+  {
+   "id": 93,
+   "difficulty": "hard",
+   "intro_run": 18,
+   "seed": 616767382
+  },
+  {
+   "id": 94,
+   "difficulty": "mid",
+   "intro_run": 18,
+   "seed": 1270961843
+  },
+  {
+   "id": 95,
+   "difficulty": "easy",
+   "intro_run": 19,
+   "seed": 609760988
+  },
+  {
+   "id": 96,
+   "difficulty": "easy",
+   "intro_run": 19,
+   "seed": 714941073
+  },
+  {
+   "id": 97,
+   "difficulty": "mid",
+   "intro_run": 19,
+   "seed": 2137539040
+  },
+  {
+   "id": 98,
+   "difficulty": "hard",
+   "intro_run": 19,
+   "seed": 1738950361
+  },
+  {
+   "id": 99,
+   "difficulty": "mid",
+   "intro_run": 19,
+   "seed": 232919999
+  },
+  {
+   "id": 100,
+   "difficulty": "hard",
+   "intro_run": 20,
+   "seed": 1271008093
+  },
+  {
+   "id": 101,
+   "difficulty": "easy",
+   "intro_run": 20,
+   "seed": 1801046692
+  },
+  {
+   "id": 102,
+   "difficulty": "easy",
+   "intro_run": 20,
+   "seed": 819451983
+  },
+  {
+   "id": 103,
+   "difficulty": "easy",
+   "intro_run": 20,
+   "seed": 1906068339
+  },
+  {
+   "id": 104,
+   "difficulty": "hard",
+   "intro_run": 20,
+   "seed": 1392617214
+  },
+  {
+   "id": 105,
+   "difficulty": "easy",
+   "intro_run": 21,
+   "seed": 809739981
+  },
+  {
+   "id": 106,
+   "difficulty": "mid",
+   "intro_run": 21,
+   "seed": 1837703843
+  },
+  {
+   "id": 107,
+   "difficulty": "hard",
+   "intro_run": 21,
+   "seed": 381685661
+  },
+  {
+   "id": 108,
+   "difficulty": "mid",
+   "intro_run": 21,
+   "seed": 1788130886
+  },
+  {
+   "id": 109,
+   "difficulty": "hard",
+   "intro_run": 21,
+   "seed": 1508418976
+  },
+  {
+   "id": 110,
+   "difficulty": "hard",
+   "intro_run": 22,
+   "seed": 1235410332
+  },
+  {
+   "id": 111,
+   "difficulty": "mid",
+   "intro_run": 22,
+   "seed": 1015309664
+  },
+  {
+   "id": 112,
+   "difficulty": "mid",
+   "intro_run": 22,
+   "seed": 229201245
+  },
+  {
+   "id": 113,
+   "difficulty": "easy",
+   "intro_run": 22,
+   "seed": 498260766
+  },
+  {
+   "id": 114,
+   "difficulty": "hard",
+   "intro_run": 22,
+   "seed": 1493416066
+  },
+  {
+   "id": 115,
+   "difficulty": "hard",
+   "intro_run": 23,
+   "seed": 204717803
+  },
+  {
+   "id": 116,
+   "difficulty": "mid",
+   "intro_run": 23,
+   "seed": 1019392574
+  },
+  {
+   "id": 117,
+   "difficulty": "easy",
+   "intro_run": 23,
+   "seed": 759901352
+  },
+  {
+   "id": 118,
+   "difficulty": "easy",
+   "intro_run": 23,
+   "seed": 1593576673
+  },
+  {
+   "id": 119,
+   "difficulty": "mid",
+   "intro_run": 23,
+   "seed": 1135921352
+  },
+  {
+   "id": 120,
+   "difficulty": "hard",
+   "intro_run": 24,
+   "seed": 492727579
+  },
+  {
+   "id": 121,
+   "difficulty": "mid",
+   "intro_run": 24,
+   "seed": 1725104821
+  },
+  {
+   "id": 122,
+   "difficulty": "mid",
+   "intro_run": 24,
+   "seed": 76960600
+  },
+  {
+   "id": 123,
+   "difficulty": "hard",
+   "intro_run": 24,
+   "seed": 555304953
+  },
+  {
+   "id": 124,
+   "difficulty": "easy",
+   "intro_run": 24,
+   "seed": 473577572
+  },
+  {
+   "id": 125,
+   "difficulty": "mid",
+   "intro_run": 25,
+   "seed": 1872988269
+  },
+  {
+   "id": 126,
+   "difficulty": "hard",
+   "intro_run": 25,
+   "seed": 1063236940
+  },
+  {
+   "id": 127,
+   "difficulty": "easy",
+   "intro_run": 25,
+   "seed": 1899852930
+  },
+  {
+   "id": 128,
+   "difficulty": "hard",
+   "intro_run": 25,
+   "seed": 1205074291
+  },
+  {
+   "id": 129,
+   "difficulty": "hard",
+   "intro_run": 25,
+   "seed": 89589219
+  },
+  {
+   "id": 130,
+   "difficulty": "hard",
+   "intro_run": 26,
+   "seed": 273887
+  },
+  {
+   "id": 131,
+   "difficulty": "easy",
+   "intro_run": 26,
+   "seed": 1734034673
+  },
+  {
+   "id": 132,
+   "difficulty": "easy",
+   "intro_run": 26,
+   "seed": 1213548462
+  },
+  {
+   "id": 133,
+   "difficulty": "mid",
+   "intro_run": 26,
+   "seed": 28103209
+  },
+  {
+   "id": 134,
+   "difficulty": "easy",
+   "intro_run": 26,
+   "seed": 158640902
+  },
+  {
+   "id": 135,
+   "difficulty": "easy",
+   "intro_run": 27,
+   "seed": 1312775015
+  },
+  {
+   "id": 136,
+   "difficulty": "mid",
+   "intro_run": 27,
+   "seed": 1684538903
+  },
+  {
+   "id": 137,
+   "difficulty": "easy",
+   "intro_run": 27,
+   "seed": 191027466
+  },
+  {
+   "id": 138,
+   "difficulty": "easy",
+   "intro_run": 27,
+   "seed": 696316708
+  },
+  {
+   "id": 139,
+   "difficulty": "mid",
+   "intro_run": 27,
+   "seed": 434456903
+  },
+  {
+   "id": 140,
+   "difficulty": "mid",
+   "intro_run": 28,
+   "seed": 694284399
+  },
+  {
+   "id": 141,
+   "difficulty": "hard",
+   "intro_run": 28,
+   "seed": 1838374019
+  },
+  {
+   "id": 142,
+   "difficulty": "hard",
+   "intro_run": 28,
+   "seed": 824291741
+  },
+  {
+   "id": 143,
+   "difficulty": "mid",
+   "intro_run": 28,
+   "seed": 1685041590
+  },
+  {
+   "id": 144,
+   "difficulty": "mid",
+   "intro_run": 28,
+   "seed": 1076854468
+  },
+  {
+   "id": 145,
+   "difficulty": "easy",
+   "intro_run": 29,
+   "seed": 1523482498
+  },
+  {
+   "id": 146,
+   "difficulty": "mid",
+   "intro_run": 29,
+   "seed": 1997468840
+  },
+  {
+   "id": 147,
+   "difficulty": "easy",
+   "intro_run": 29,
+   "seed": 48657801
+  },
+  {
+   "id": 148,
+   "difficulty": "easy",
+   "intro_run": 29,
+   "seed": 2105731537
+  },
+  {
+   "id": 149,
+   "difficulty": "hard",
+   "intro_run": 29,
+   "seed": 1702221150
+  },
+  {
+   "id": 150,
+   "difficulty": "easy",
+   "intro_run": 30,
+   "seed": 1307708435
+  },
+  {
+   "id": 151,
+   "difficulty": "mid",
+   "intro_run": 30,
+   "seed": 1222920661
+  },
+  {
+   "id": 152,
+   "difficulty": "mid",
+   "intro_run": 30,
+   "seed": 51074746
+  },
+  {
+   "id": 153,
+   "difficulty": "mid",
+   "intro_run": 30,
+   "seed": 282542235
+  },
+  {
+   "id": 154,
+   "difficulty": "easy",
+   "intro_run": 30,
+   "seed": 1398974857
+  },
+  {
+   "id": 155,
+   "difficulty": "hard",
+   "intro_run": 31,
+   "seed": 2052412537
+  },
+  {
+   "id": 156,
+   "difficulty": "easy",
+   "intro_run": 31,
+   "seed": 1979381815
+  },
+  {
+   "id": 157,
+   "difficulty": "mid",
+   "intro_run": 31,
+   "seed": 1529929660
+  },
+  {
+   "id": 158,
+   "difficulty": "mid",
+   "intro_run": 31,
+   "seed": 842884604
+  },
+  {
+   "id": 159,
+   "difficulty": "easy",
+   "intro_run": 31,
+   "seed": 1529308905
+  },
+  {
+   "id": 160,
+   "difficulty": "easy",
+   "intro_run": 32,
+   "seed": 2073510374
+  },
+  {
+   "id": 161,
+   "difficulty": "hard",
+   "intro_run": 32,
+   "seed": 143398879
+  },
+  {
+   "id": 162,
+   "difficulty": "mid",
+   "intro_run": 32,
+   "seed": 975962139
+  },
+  {
+   "id": 163,
+   "difficulty": "easy",
+   "intro_run": 32,
+   "seed": 1552793838
+  },
+  {
+   "id": 164,
+   "difficulty": "hard",
+   "intro_run": 32,
+   "seed": 2010575787
+  },
+  {
+   "id": 165,
+   "difficulty": "mid",
+   "intro_run": 33,
+   "seed": 886074739
+  },
+  {
+   "id": 166,
+   "difficulty": "easy",
+   "intro_run": 33,
+   "seed": 881605935
+  },
+  {
+   "id": 167,
+   "difficulty": "easy",
+   "intro_run": 33,
+   "seed": 318167044
+  },
+  {
+   "id": 168,
+   "difficulty": "mid",
+   "intro_run": 33,
+   "seed": 809668089
+  },
+  {
+   "id": 169,
+   "difficulty": "hard",
+   "intro_run": 33,
+   "seed": 153912045
+  },
+  {
+   "id": 170,
+   "difficulty": "mid",
+   "intro_run": 34,
+   "seed": 1445083056
+  },
+  {
+   "id": 171,
+   "difficulty": "easy",
+   "intro_run": 34,
+   "seed": 173777246
+  },
+  {
+   "id": 172,
+   "difficulty": "mid",
+   "intro_run": 34,
+   "seed": 1425164716
+  },
+  {
+   "id": 173,
+   "difficulty": "easy",
+   "intro_run": 34,
+   "seed": 695702061
+  },
+  {
+   "id": 174,
+   "difficulty": "mid",
+   "intro_run": 34,
+   "seed": 1381637995
+  },
+  {
+   "id": 175,
+   "difficulty": "hard",
+   "intro_run": 35,
+   "seed": 723108899
+  },
+  {
+   "id": 176,
+   "difficulty": "easy",
+   "intro_run": 35,
+   "seed": 14723675
+  },
+  {
+   "id": 177,
+   "difficulty": "easy",
+   "intro_run": 35,
+   "seed": 1476264088
+  },
+  {
+   "id": 178,
+   "difficulty": "mid",
+   "intro_run": 35,
+   "seed": 1718847254
+  },
+  {
+   "id": 179,
+   "difficulty": "mid",
+   "intro_run": 35,
+   "seed": 1948044867
+  },
+  {
+   "id": 180,
+   "difficulty": "hard",
+   "intro_run": 36,
+   "seed": 1827458040
+  },
+  {
+   "id": 181,
+   "difficulty": "mid",
+   "intro_run": 36,
+   "seed": 511789546
+  },
+  {
+   "id": 182,
+   "difficulty": "hard",
+   "intro_run": 36,
+   "seed": 920318959
+  },
+  {
+   "id": 183,
+   "difficulty": "easy",
+   "intro_run": 36,
+   "seed": 525283066
+  },
+  {
+   "id": 184,
+   "difficulty": "mid",
+   "intro_run": 36,
+   "seed": 1433637126
+  },
+  {
+   "id": 185,
+   "difficulty": "hard",
+   "intro_run": 37,
+   "seed": 28334086
+  },
+  {
+   "id": 186,
+   "difficulty": "hard",
+   "intro_run": 37,
+   "seed": 1475053443
+  },
+  {
+   "id": 187,
+   "difficulty": "mid",
+   "intro_run": 37,
+   "seed": 792708420
+  },
+  {
+   "id": 188,
+   "difficulty": "hard",
+   "intro_run": 37,
+   "seed": 1283540768
+  },
+  {
+   "id": 189,
+   "difficulty": "mid",
+   "intro_run": 37,
+   "seed": 561205676
+  },
+  {
+   "id": 190,
+   "difficulty": "mid",
+   "intro_run": 38,
+   "seed": 367228874
+  },
+  {
+   "id": 191,
+   "difficulty": "easy",
+   "intro_run": 38,
+   "seed": 753972464
+  },
+  {
+   "id": 192,
+   "difficulty": "mid",
+   "intro_run": 38,
+   "seed": 750133186
+  },
+  {
+   "id": 193,
+   "difficulty": "easy",
+   "intro_run": 38,
+   "seed": 638228749
+  },
+  {
+   "id": 194,
+   "difficulty": "easy",
+   "intro_run": 38,
+   "seed": 708696294
+  },
+  {
+   "id": 195,
+   "difficulty": "hard",
+   "intro_run": 39,
+   "seed": 1458805721
+  },
+  {
+   "id": 196,
+   "difficulty": "easy",
+   "intro_run": 39,
+   "seed": 1698915996
+  },
+  {
+   "id": 197,
+   "difficulty": "hard",
+   "intro_run": 39,
+   "seed": 106772885
+  },
+  {
+   "id": 198,
+   "difficulty": "hard",
+   "intro_run": 39,
+   "seed": 367837960
+  },
+  {
+   "id": 199,
+   "difficulty": "hard",
+   "intro_run": 39,
+   "seed": 287990464
+  },
+  {
+   "id": 200,
+   "difficulty": "mid",
+   "intro_run": 40,
+   "seed": 1988366369
+  },
+  {
+   "id": 201,
+   "difficulty": "easy",
+   "intro_run": 40,
+   "seed": 1353806252
+  },
+  {
+   "id": 202,
+   "difficulty": "mid",
+   "intro_run": 40,
+   "seed": 173562771
+  },
+  {
+   "id": 203,
+   "difficulty": "hard",
+   "intro_run": 40,
+   "seed": 1572701203
+  },
+  {
+   "id": 204,
+   "difficulty": "easy",
+   "intro_run": 40,
+   "seed": 878007393
+  },
+  {
+   "id": 205,
+   "difficulty": "hard",
+   "intro_run": 41,
+   "seed": 1324674432
+  },
+  {
+   "id": 206,
+   "difficulty": "easy",
+   "intro_run": 41,
+   "seed": 577661359
+  },
+  {
+   "id": 207,
+   "difficulty": "easy",
+   "intro_run": 41,
+   "seed": 699549924
+  },
+  {
+   "id": 208,
+   "difficulty": "mid",
+   "intro_run": 41,
+   "seed": 1525746985
+  },
+  {
+   "id": 209,
+   "difficulty": "mid",
+   "intro_run": 41,
+   "seed": 1065512743
+  },
+  {
+   "id": 210,
+   "difficulty": "mid",
+   "intro_run": 42,
+   "seed": 203257832
+  },
+  {
+   "id": 211,
+   "difficulty": "hard",
+   "intro_run": 42,
+   "seed": 484021309
+  },
+  {
+   "id": 212,
+   "difficulty": "easy",
+   "intro_run": 42,
+   "seed": 1307064026
+  },
+  {
+   "id": 213,
+   "difficulty": "hard",
+   "intro_run": 42,
+   "seed": 1739728601
+  },
+  {
+   "id": 214,
+   "difficulty": "hard",
+   "intro_run": 42,
+   "seed": 124164288
+  },
+  {
+   "id": 215,
+   "difficulty": "hard",
+   "intro_run": 43,
+   "seed": 2021584136
+  },
+  {
+   "id": 216,
+   "difficulty": "mid",
+   "intro_run": 43,
+   "seed": 775009957
+  },
+  {
+   "id": 217,
+   "difficulty": "hard",
+   "intro_run": 43,
+   "seed": 805445136
+  },
+  {
+   "id": 218,
+   "difficulty": "hard",
+   "intro_run": 43,
+   "seed": 661017078
+  },
+  {
+   "id": 219,
+   "difficulty": "mid",
+   "intro_run": 43,
+   "seed": 1833955309
+  },
+  {
+   "id": 220,
+   "difficulty": "easy",
+   "intro_run": 44,
+   "seed": 1036722318
+  },
+  {
+   "id": 221,
+   "difficulty": "hard",
+   "intro_run": 44,
+   "seed": 1798692899
+  },
+  {
+   "id": 222,
+   "difficulty": "easy",
+   "intro_run": 44,
+   "seed": 1368728466
+  },
+  {
+   "id": 223,
+   "difficulty": "hard",
+   "intro_run": 44,
+   "seed": 452058568
+  },
+  {
+   "id": 224,
+   "difficulty": "easy",
+   "intro_run": 44,
+   "seed": 1110764405
+  },
+  {
+   "id": 225,
+   "difficulty": "easy",
+   "intro_run": 45,
+   "seed": 1965281510
+  },
+  {
+   "id": 226,
+   "difficulty": "hard",
+   "intro_run": 45,
+   "seed": 475069318
+  },
+  {
+   "id": 227,
+   "difficulty": "mid",
+   "intro_run": 45,
+   "seed": 1321194389
+  },
+  {
+   "id": 228,
+   "difficulty": "easy",
+   "intro_run": 45,
+   "seed": 1772268755
+  },
+  {
+   "id": 229,
+   "difficulty": "mid",
+   "intro_run": 45,
+   "seed": 232944588
+  },
+  {
+   "id": 230,
+   "difficulty": "easy",
+   "intro_run": 46,
+   "seed": 1671349640
+  },
+  {
+   "id": 231,
+   "difficulty": "hard",
+   "intro_run": 46,
+   "seed": 1306634410
+  },
+  {
+   "id": 232,
+   "difficulty": "hard",
+   "intro_run": 46,
+   "seed": 1815291010
+  },
+  {
+   "id": 233,
+   "difficulty": "mid",
+   "intro_run": 46,
+   "seed": 1743599429
+  },
+  {
+   "id": 234,
+   "difficulty": "mid",
+   "intro_run": 46,
+   "seed": 975158442
+  },
+  {
+   "id": 235,
+   "difficulty": "hard",
+   "intro_run": 47,
+   "seed": 1067937048
+  },
+  {
+   "id": 236,
+   "difficulty": "hard",
+   "intro_run": 47,
+   "seed": 973361316
+  },
+  {
+   "id": 237,
+   "difficulty": "mid",
+   "intro_run": 47,
+   "seed": 1557091257
+  },
+  {
+   "id": 238,
+   "difficulty": "mid",
+   "intro_run": 47,
+   "seed": 1213576215
+  },
+  {
+   "id": 239,
+   "difficulty": "easy",
+   "intro_run": 47,
+   "seed": 1183590584
+  },
+  {
+   "id": 240,
+   "difficulty": "easy",
+   "intro_run": 48,
+   "seed": 1915068438
+  },
+  {
+   "id": 241,
+   "difficulty": "easy",
+   "intro_run": 48,
+   "seed": 50480286
+  },
+  {
+   "id": 242,
+   "difficulty": "easy",
+   "intro_run": 48,
+   "seed": 1684007770
+  },
+  {
+   "id": 243,
+   "difficulty": "hard",
+   "intro_run": 48,
+   "seed": 467294204
+  },
+  {
+   "id": 244,
+   "difficulty": "easy",
+   "intro_run": 48,
+   "seed": 108125061
+  },
+  {
+   "id": 245,
+   "difficulty": "mid",
+   "intro_run": 49,
+   "seed": 2089859050
+  },
+  {
+   "id": 246,
+   "difficulty": "easy",
+   "intro_run": 49,
+   "seed": 784257126
+  },
+  {
+   "id": 247,
+   "difficulty": "hard",
+   "intro_run": 49,
+   "seed": 1261628934
+  },
+  {
+   "id": 248,
+   "difficulty": "mid",
+   "intro_run": 49,
+   "seed": 1201718286
+  },
+  {
+   "id": 249,
+   "difficulty": "hard",
+   "intro_run": 49,
+   "seed": 1784683945
+  },
+  {
+   "id": 250,
+   "difficulty": "hard",
+   "intro_run": 50,
+   "seed": 2054581514
+  },
+  {
+   "id": 251,
+   "difficulty": "hard",
+   "intro_run": 50,
+   "seed": 1749723607
+  },
+  {
+   "id": 252,
+   "difficulty": "easy",
+   "intro_run": 50,
+   "seed": 411169469
+  },
+  {
+   "id": 253,
+   "difficulty": "mid",
+   "intro_run": 50,
+   "seed": 748801276
+  },
+  {
+   "id": 254,
+   "difficulty": "hard",
+   "intro_run": 50,
+   "seed": 433629416
+  },
+  {
+   "id": 255,
+   "difficulty": "hard",
+   "intro_run": 51,
+   "seed": 108466537
+  },
+  {
+   "id": 256,
+   "difficulty": "hard",
+   "intro_run": 51,
+   "seed": 1588071133
+  },
+  {
+   "id": 257,
+   "difficulty": "easy",
+   "intro_run": 51,
+   "seed": 1796469752
+  },
+  {
+   "id": 258,
+   "difficulty": "easy",
+   "intro_run": 51,
+   "seed": 635429437
+  },
+  {
+   "id": 259,
+   "difficulty": "easy",
+   "intro_run": 51,
+   "seed": 1288744724
+  },
+  {
+   "id": 260,
+   "difficulty": "hard",
+   "intro_run": 52,
+   "seed": 349555346
+  },
+  {
+   "id": 261,
+   "difficulty": "mid",
+   "intro_run": 52,
+   "seed": 114252968
+  },
+  {
+   "id": 262,
+   "difficulty": "easy",
+   "intro_run": 52,
+   "seed": 202141805
+  },
+  {
+   "id": 263,
+   "difficulty": "hard",
+   "intro_run": 52,
+   "seed": 178471598
+  },
+  {
+   "id": 264,
+   "difficulty": "mid",
+   "intro_run": 52,
+   "seed": 162445616
+  },
+  {
+   "id": 265,
+   "difficulty": "mid",
+   "intro_run": 53,
+   "seed": 1918948310
+  },
+  {
+   "id": 266,
+   "difficulty": "mid",
+   "intro_run": 53,
+   "seed": 992628865
+  },
+  {
+   "id": 267,
+   "difficulty": "hard",
+   "intro_run": 53,
+   "seed": 921326507
+  },
+  {
+   "id": 268,
+   "difficulty": "easy",
+   "intro_run": 53,
+   "seed": 675807664
+  },
+  {
+   "id": 269,
+   "difficulty": "mid",
+   "intro_run": 53,
+   "seed": 1324229576
+  },
+  {
+   "id": 270,
+   "difficulty": "hard",
+   "intro_run": 54,
+   "seed": 123057492
+  },
+  {
+   "id": 271,
+   "difficulty": "hard",
+   "intro_run": 54,
+   "seed": 249129418
+  },
+  {
+   "id": 272,
+   "difficulty": "easy",
+   "intro_run": 54,
+   "seed": 945042496
+  },
+  {
+   "id": 273,
+   "difficulty": "easy",
+   "intro_run": 54,
+   "seed": 395176339
+  },
+  {
+   "id": 274,
+   "difficulty": "hard",
+   "intro_run": 54,
+   "seed": 1046267933
+  },
+  {
+   "id": 275,
+   "difficulty": "hard",
+   "intro_run": 55,
+   "seed": 1234850115
+  },
+  {
+   "id": 276,
+   "difficulty": "mid",
+   "intro_run": 55,
+   "seed": 1569978431
+  },
+  {
+   "id": 277,
+   "difficulty": "easy",
+   "intro_run": 55,
+   "seed": 31012235
+  },
+  {
+   "id": 278,
+   "difficulty": "mid",
+   "intro_run": 55,
+   "seed": 877673658
+  },
+  {
+   "id": 279,
+   "difficulty": "hard",
+   "intro_run": 55,
+   "seed": 1276276413
+  },
+  {
+   "id": 280,
+   "difficulty": "mid",
+   "intro_run": 56,
+   "seed": 654331772
+  },
+  {
+   "id": 281,
+   "difficulty": "mid",
+   "intro_run": 56,
+   "seed": 1488114843
+  },
+  {
+   "id": 282,
+   "difficulty": "mid",
+   "intro_run": 56,
+   "seed": 357410857
+  },
+  {
+   "id": 283,
+   "difficulty": "mid",
+   "intro_run": 56,
+   "seed": 1597987398
+  },
+  {
+   "id": 284,
+   "difficulty": "mid",
+   "intro_run": 56,
+   "seed": 283404977
+  },
+  {
+   "id": 285,
+   "difficulty": "easy",
+   "intro_run": 57,
+   "seed": 1732133018
+  },
+  {
+   "id": 286,
+   "difficulty": "mid",
+   "intro_run": 57,
+   "seed": 1680905406
+  },
+  {
+   "id": 287,
+   "difficulty": "hard",
+   "intro_run": 57,
+   "seed": 1841299852
+  },
+  {
+   "id": 288,
+   "difficulty": "easy",
+   "intro_run": 57,
+   "seed": 1349727852
+  },
+  {
+   "id": 289,
+   "difficulty": "mid",
+   "intro_run": 57,
+   "seed": 745523424
+  },
+  {
+   "id": 290,
+   "difficulty": "mid",
+   "intro_run": 58,
+   "seed": 1941551924
+  },
+  {
+   "id": 291,
+   "difficulty": "hard",
+   "intro_run": 58,
+   "seed": 1177144800
+  },
+  {
+   "id": 292,
+   "difficulty": "easy",
+   "intro_run": 58,
+   "seed": 1980087213
+  },
+  {
+   "id": 293,
+   "difficulty": "easy",
+   "intro_run": 58,
+   "seed": 1008904002
+  },
+  {
+   "id": 294,
+   "difficulty": "hard",
+   "intro_run": 58,
+   "seed": 1534526475
+  },
+  {
+   "id": 295,
+   "difficulty": "easy",
+   "intro_run": 59,
+   "seed": 925867355
+  },
+  {
+   "id": 296,
+   "difficulty": "easy",
+   "intro_run": 59,
+   "seed": 299989834
+  },
+  {
+   "id": 297,
+   "difficulty": "hard",
+   "intro_run": 59,
+   "seed": 228073237
+  },
+  {
+   "id": 298,
+   "difficulty": "hard",
+   "intro_run": 59,
+   "seed": 497607052
+  },
+  {
+   "id": 299,
+   "difficulty": "easy",
+   "intro_run": 59,
+   "seed": 2027045982
+  }
+ ]
+}

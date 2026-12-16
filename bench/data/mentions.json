@@ -1,0 +1,1196 @@
+{
+ "note": "Hand-written mentions for the hs-resolve experiment (docs/bench/hs_criteria.md). Each mention has its text, the run it appeared in, its co-mentioned entities (given as true entity ids: they stand for neighbours that are already resolved) and its true entity id. Includes case/spacing variants, abbreviations, Korean-English pairs and distinct entities with similar names (LA nucleus vs LA city, TH vs TH2, Kiwi tokenizer vs kiwi fruit, git vs GitHub, thalamus vs hypothalamus vs lateral hypothalamus). Region names are from brain/data/regions/allen.toml.",
+ "entities": [
+  "amygdala",
+  "basolateral_nucleus",
+  "bm25",
+  "busan",
+  "caudate_nucleus",
+  "cerebellum",
+  "datasketch",
+  "git",
+  "github",
+  "hippocampus",
+  "hypothalamus",
+  "interleukin_4",
+  "kiwi_fruit",
+  "kiwipiepy",
+  "lateral_amygdala",
+  "lateral_hypothalamic_area",
+  "lateral_septal_nucleus",
+  "locus_coeruleus",
+  "los_angeles",
+  "nucleus_accumbens",
+  "pagerank",
+  "postgresql",
+  "putamen",
+  "pytest",
+  "python",
+  "raphe_nuclei",
+  "rdflib",
+  "seoul",
+  "th2_cell",
+  "thalamus"
+ ],
+ "mentions": [
+  {
+   "id": "m001",
+   "text": "PostgreSQL",
+   "run": 3,
+   "co": [
+    "python",
+    "pytest"
+   ],
+   "entity": "postgresql"
+  },
+  {
+   "id": "m002",
+   "text": "postgresql",
+   "run": 4,
+   "co": [
+    "python",
+    "github"
+   ],
+   "entity": "postgresql"
+  },
+  {
+   "id": "m003",
+   "text": "Postgres",
+   "run": 12,
+   "co": [
+    "python"
+   ],
+   "entity": "postgresql"
+  },
+  {
+   "id": "m004",
+   "text": "포스트그레스",
+   "run": 13,
+   "co": [
+    "python",
+    "seoul"
+   ],
+   "entity": "postgresql"
+  },
+  {
+   "id": "m005",
+   "text": "PostgreSQL 15",
+   "run": 30,
+   "co": [
+    "github"
+   ],
+   "entity": "postgresql"
+  },
+  {
+   "id": "m006",
+   "text": "Postgre SQL",
+   "run": 31,
+   "co": [
+    "pytest",
+    "python"
+   ],
+   "entity": "postgresql"
+  },
+  {
+   "id": "m007",
+   "text": "amygdala",
+   "run": 1,
+   "co": [
+    "hippocampus",
+    "thalamus",
+    "basolateral_nucleus"
+   ],
+   "entity": "amygdala"
+  },
+  {
+   "id": "m008",
+   "text": "Amygdala",
+   "run": 2,
+   "co": [
+    "hippocampus",
+    "hypothalamus"
+   ],
+   "entity": "amygdala"
+  },
+  {
+   "id": "m009",
+   "text": "Amg",
+   "run": 2,
+   "co": [
+    "basolateral_nucleus",
+    "lateral_amygdala"
+   ],
+   "entity": "amygdala"
+  },
+  {
+   "id": "m010",
+   "text": "편도체",
+   "run": 5,
+   "co": [
+    "hippocampus",
+    "hypothalamus"
+   ],
+   "entity": "amygdala"
+  },
+  {
+   "id": "m011",
+   "text": "편도",
+   "run": 20,
+   "co": [
+    "hippocampus"
+   ],
+   "entity": "amygdala"
+  },
+  {
+   "id": "m012",
+   "text": "the amygdala",
+   "run": 6,
+   "co": [
+    "thalamus"
+   ],
+   "entity": "amygdala"
+  },
+  {
+   "id": "m013",
+   "text": "LA",
+   "run": 2,
+   "co": [
+    "amygdala",
+    "basolateral_nucleus"
+   ],
+   "entity": "lateral_amygdala"
+  },
+  {
+   "id": "m014",
+   "text": "lateral nucleus",
+   "run": 3,
+   "co": [
+    "amygdala",
+    "basolateral_nucleus",
+    "thalamus"
+   ],
+   "entity": "lateral_amygdala"
+  },
+  {
+   "id": "m015",
+   "text": "lateral amygdala",
+   "run": 8,
+   "co": [
+    "amygdala"
+   ],
+   "entity": "lateral_amygdala"
+  },
+  {
+   "id": "m016",
+   "text": "외측핵",
+   "run": 9,
+   "co": [
+    "amygdala",
+    "basolateral_nucleus"
+   ],
+   "entity": "lateral_amygdala"
+  },
+  {
+   "id": "m017",
+   "text": "LA nucleus",
+   "run": 25,
+   "co": [
+    "basolateral_nucleus"
+   ],
+   "entity": "lateral_amygdala"
+  },
+  {
+   "id": "m018",
+   "text": "LA",
+   "run": 15,
+   "co": [
+    "seoul",
+    "busan"
+   ],
+   "entity": "los_angeles"
+  },
+  {
+   "id": "m019",
+   "text": "Los Angeles",
+   "run": 16,
+   "co": [
+    "seoul"
+   ],
+   "entity": "los_angeles"
+  },
+  {
+   "id": "m020",
+   "text": "로스앤젤레스",
+   "run": 16,
+   "co": [
+    "busan"
+   ],
+   "entity": "los_angeles"
+  },
+  {
+   "id": "m021",
+   "text": "L.A.",
+   "run": 33,
+   "co": [
+    "seoul",
+    "github"
+   ],
+   "entity": "los_angeles"
+  },
+  {
+   "id": "m022",
+   "text": "thalamus",
+   "run": 1,
+   "co": [
+    "amygdala",
+    "cerebellum"
+   ],
+   "entity": "thalamus"
+  },
+  {
+   "id": "m023",
+   "text": "Thalamus",
+   "run": 7,
+   "co": [
+    "hypothalamus",
+    "cerebellum"
+   ],
+   "entity": "thalamus"
+  },
+  {
+   "id": "m024",
+   "text": "TH",
+   "run": 7,
+   "co": [
+    "amygdala",
+    "hypothalamus"
+   ],
+   "entity": "thalamus"
+  },
+  {
+   "id": "m025",
+   "text": "시상",
+   "run": 10,
+   "co": [
+    "hypothalamus"
+   ],
+   "entity": "thalamus"
+  },
+  {
+   "id": "m026",
+   "text": "the thalamus",
+   "run": 22,
+   "co": [
+    "cerebellum",
+    "raphe_nuclei"
+   ],
+   "entity": "thalamus"
+  },
+  {
+   "id": "m027",
+   "text": "TH2",
+   "run": 18,
+   "co": [
+    "interleukin_4"
+   ],
+   "entity": "th2_cell"
+  },
+  {
+   "id": "m028",
+   "text": "Th2 cell",
+   "run": 19,
+   "co": [
+    "interleukin_4"
+   ],
+   "entity": "th2_cell"
+  },
+  {
+   "id": "m029",
+   "text": "Th2",
+   "run": 35,
+   "co": [
+    "interleukin_4"
+   ],
+   "entity": "th2_cell"
+  },
+  {
+   "id": "m030",
+   "text": "IL-4",
+   "run": 18,
+   "co": [
+    "th2_cell"
+   ],
+   "entity": "interleukin_4"
+  },
+  {
+   "id": "m031",
+   "text": "IL4",
+   "run": 19,
+   "co": [
+    "th2_cell"
+   ],
+   "entity": "interleukin_4"
+  },
+  {
+   "id": "m032",
+   "text": "인터루킨-4",
+   "run": 35,
+   "co": [
+    "th2_cell"
+   ],
+   "entity": "interleukin_4"
+  },
+  {
+   "id": "m033",
+   "text": "hippocampus",
+   "run": 1,
+   "co": [
+    "amygdala",
+    "thalamus"
+   ],
+   "entity": "hippocampus"
+  },
+  {
+   "id": "m034",
+   "text": "Hippocampus",
+   "run": 5,
+   "co": [
+    "amygdala"
+   ],
+   "entity": "hippocampus"
+  },
+  {
+   "id": "m035",
+   "text": "해마",
+   "run": 5,
+   "co": [
+    "amygdala",
+    "hypothalamus"
+   ],
+   "entity": "hippocampus"
+  },
+  {
+   "id": "m036",
+   "text": "HPC",
+   "run": 11,
+   "co": [
+    "amygdala",
+    "cerebellum"
+   ],
+   "entity": "hippocampus"
+  },
+  {
+   "id": "m037",
+   "text": "hippocampal formation",
+   "run": 21,
+   "co": [
+    "amygdala"
+   ],
+   "entity": "hippocampus"
+  },
+  {
+   "id": "m038",
+   "text": "hypothalamus",
+   "run": 2,
+   "co": [
+    "amygdala",
+    "thalamus",
+    "lateral_hypothalamic_area"
+   ],
+   "entity": "hypothalamus"
+  },
+  {
+   "id": "m039",
+   "text": "Hy",
+   "run": 7,
+   "co": [
+    "thalamus"
+   ],
+   "entity": "hypothalamus"
+  },
+  {
+   "id": "m040",
+   "text": "시상하부",
+   "run": 10,
+   "co": [
+    "thalamus",
+    "lateral_hypothalamic_area"
+   ],
+   "entity": "hypothalamus"
+  },
+  {
+   "id": "m041",
+   "text": "Hypothalamus",
+   "run": 26,
+   "co": [
+    "raphe_nuclei",
+    "locus_coeruleus"
+   ],
+   "entity": "hypothalamus"
+  },
+  {
+   "id": "m042",
+   "text": "caudate nucleus",
+   "run": 4,
+   "co": [
+    "putamen",
+    "nucleus_accumbens"
+   ],
+   "entity": "caudate_nucleus"
+  },
+  {
+   "id": "m043",
+   "text": "Cd",
+   "run": 4,
+   "co": [
+    "putamen"
+   ],
+   "entity": "caudate_nucleus"
+  },
+  {
+   "id": "m044",
+   "text": "미상핵",
+   "run": 14,
+   "co": [
+    "putamen"
+   ],
+   "entity": "caudate_nucleus"
+  },
+  {
+   "id": "m045",
+   "text": "caudate",
+   "run": 14,
+   "co": [
+    "putamen",
+    "nucleus_accumbens"
+   ],
+   "entity": "caudate_nucleus"
+  },
+  {
+   "id": "m046",
+   "text": "Caudate Nucleus",
+   "run": 28,
+   "co": [
+    "nucleus_accumbens"
+   ],
+   "entity": "caudate_nucleus"
+  },
+  {
+   "id": "m047",
+   "text": "putamen",
+   "run": 4,
+   "co": [
+    "caudate_nucleus",
+    "nucleus_accumbens"
+   ],
+   "entity": "putamen"
+  },
+  {
+   "id": "m048",
+   "text": "Pu",
+   "run": 4,
+   "co": [
+    "caudate_nucleus"
+   ],
+   "entity": "putamen"
+  },
+  {
+   "id": "m049",
+   "text": "조가비핵",
+   "run": 14,
+   "co": [
+    "caudate_nucleus"
+   ],
+   "entity": "putamen"
+  },
+  {
+   "id": "m050",
+   "text": "Putamen",
+   "run": 28,
+   "co": [
+    "caudate_nucleus"
+   ],
+   "entity": "putamen"
+  },
+  {
+   "id": "m051",
+   "text": "nucleus accumbens",
+   "run": 4,
+   "co": [
+    "caudate_nucleus",
+    "putamen"
+   ],
+   "entity": "nucleus_accumbens"
+  },
+  {
+   "id": "m052",
+   "text": "Acb",
+   "run": 6,
+   "co": [
+    "caudate_nucleus"
+   ],
+   "entity": "nucleus_accumbens"
+  },
+  {
+   "id": "m053",
+   "text": "NAc",
+   "run": 14,
+   "co": [
+    "caudate_nucleus",
+    "putamen",
+    "raphe_nuclei"
+   ],
+   "entity": "nucleus_accumbens"
+  },
+  {
+   "id": "m054",
+   "text": "측좌핵",
+   "run": 15,
+   "co": [
+    "putamen"
+   ],
+   "entity": "nucleus_accumbens"
+  },
+  {
+   "id": "m055",
+   "text": "accumbens nucleus",
+   "run": 29,
+   "co": [
+    "caudate_nucleus"
+   ],
+   "entity": "nucleus_accumbens"
+  },
+  {
+   "id": "m056",
+   "text": "basolateral nucleus",
+   "run": 2,
+   "co": [
+    "amygdala",
+    "lateral_amygdala"
+   ],
+   "entity": "basolateral_nucleus"
+  },
+  {
+   "id": "m057",
+   "text": "BLA",
+   "run": 3,
+   "co": [
+    "amygdala",
+    "lateral_amygdala"
+   ],
+   "entity": "basolateral_nucleus"
+  },
+  {
+   "id": "m058",
+   "text": "basolateral amygdala",
+   "run": 8,
+   "co": [
+    "amygdala"
+   ],
+   "entity": "basolateral_nucleus"
+  },
+  {
+   "id": "m059",
+   "text": "기저외측핵",
+   "run": 9,
+   "co": [
+    "amygdala",
+    "lateral_amygdala"
+   ],
+   "entity": "basolateral_nucleus"
+  },
+  {
+   "id": "m060",
+   "text": "kiwipiepy",
+   "run": 11,
+   "co": [
+    "python",
+    "bm25"
+   ],
+   "entity": "kiwipiepy"
+  },
+  {
+   "id": "m061",
+   "text": "Kiwi",
+   "run": 12,
+   "co": [
+    "python",
+    "bm25"
+   ],
+   "entity": "kiwipiepy"
+  },
+  {
+   "id": "m062",
+   "text": "kiwi piepy",
+   "run": 12,
+   "co": [
+    "python"
+   ],
+   "entity": "kiwipiepy"
+  },
+  {
+   "id": "m063",
+   "text": "키위",
+   "run": 24,
+   "co": [
+    "python",
+    "bm25"
+   ],
+   "entity": "kiwipiepy"
+  },
+  {
+   "id": "m064",
+   "text": "kiwi",
+   "run": 24,
+   "co": [
+    "busan"
+   ],
+   "entity": "kiwi_fruit"
+  },
+  {
+   "id": "m065",
+   "text": "키위 과일",
+   "run": 36,
+   "co": [
+    "busan",
+    "seoul"
+   ],
+   "entity": "kiwi_fruit"
+  },
+  {
+   "id": "m066",
+   "text": "Kiwi fruit",
+   "run": 37,
+   "co": [
+    "seoul"
+   ],
+   "entity": "kiwi_fruit"
+  },
+  {
+   "id": "m067",
+   "text": "rdflib",
+   "run": 13,
+   "co": [
+    "python",
+    "pagerank"
+   ],
+   "entity": "rdflib"
+  },
+  {
+   "id": "m068",
+   "text": "RDFLib",
+   "run": 13,
+   "co": [
+    "python"
+   ],
+   "entity": "rdflib"
+  },
+  {
+   "id": "m069",
+   "text": "rdf lib",
+   "run": 27,
+   "co": [
+    "python"
+   ],
+   "entity": "rdflib"
+  },
+  {
+   "id": "m070",
+   "text": "datasketch",
+   "run": 13,
+   "co": [
+    "python"
+   ],
+   "entity": "datasketch"
+  },
+  {
+   "id": "m071",
+   "text": "DataSketch",
+   "run": 14,
+   "co": [
+    "python",
+    "bm25"
+   ],
+   "entity": "datasketch"
+  },
+  {
+   "id": "m072",
+   "text": "data sketch",
+   "run": 32,
+   "co": [
+    "python"
+   ],
+   "entity": "datasketch"
+  },
+  {
+   "id": "m073",
+   "text": "Python",
+   "run": 3,
+   "co": [
+    "postgresql",
+    "pytest"
+   ],
+   "entity": "python"
+  },
+  {
+   "id": "m074",
+   "text": "python3",
+   "run": 11,
+   "co": [
+    "kiwipiepy",
+    "pytest"
+   ],
+   "entity": "python"
+  },
+  {
+   "id": "m075",
+   "text": "파이썬",
+   "run": 12,
+   "co": [
+    "kiwipiepy"
+   ],
+   "entity": "python"
+  },
+  {
+   "id": "m076",
+   "text": "Python 3",
+   "run": 13,
+   "co": [
+    "rdflib",
+    "datasketch"
+   ],
+   "entity": "python"
+  },
+  {
+   "id": "m077",
+   "text": "python",
+   "run": 30,
+   "co": [
+    "pytest",
+    "github"
+   ],
+   "entity": "python"
+  },
+  {
+   "id": "m078",
+   "text": "pytest",
+   "run": 3,
+   "co": [
+    "python"
+   ],
+   "entity": "pytest"
+  },
+  {
+   "id": "m079",
+   "text": "PyTest",
+   "run": 11,
+   "co": [
+    "python"
+   ],
+   "entity": "pytest"
+  },
+  {
+   "id": "m080",
+   "text": "py.test",
+   "run": 31,
+   "co": [
+    "python",
+    "postgresql"
+   ],
+   "entity": "pytest"
+  },
+  {
+   "id": "m081",
+   "text": "파이테스트",
+   "run": 31,
+   "co": [
+    "python"
+   ],
+   "entity": "pytest"
+  },
+  {
+   "id": "m082",
+   "text": "GitHub",
+   "run": 4,
+   "co": [
+    "git",
+    "python"
+   ],
+   "entity": "github"
+  },
+  {
+   "id": "m083",
+   "text": "github",
+   "run": 30,
+   "co": [
+    "git"
+   ],
+   "entity": "github"
+  },
+  {
+   "id": "m084",
+   "text": "깃허브",
+   "run": 30,
+   "co": [
+    "git",
+    "postgresql"
+   ],
+   "entity": "github"
+  },
+  {
+   "id": "m085",
+   "text": "Git Hub",
+   "run": 33,
+   "co": [
+    "git"
+   ],
+   "entity": "github"
+  },
+  {
+   "id": "m086",
+   "text": "git",
+   "run": 4,
+   "co": [
+    "github"
+   ],
+   "entity": "git"
+  },
+  {
+   "id": "m087",
+   "text": "Git",
+   "run": 30,
+   "co": [
+    "github",
+    "python"
+   ],
+   "entity": "git"
+  },
+  {
+   "id": "m088",
+   "text": "깃",
+   "run": 33,
+   "co": [
+    "github"
+   ],
+   "entity": "git"
+  },
+  {
+   "id": "m089",
+   "text": "서울",
+   "run": 15,
+   "co": [
+    "busan",
+    "los_angeles"
+   ],
+   "entity": "seoul"
+  },
+  {
+   "id": "m090",
+   "text": "Seoul",
+   "run": 16,
+   "co": [
+    "los_angeles"
+   ],
+   "entity": "seoul"
+  },
+  {
+   "id": "m091",
+   "text": "서울시",
+   "run": 36,
+   "co": [
+    "busan"
+   ],
+   "entity": "seoul"
+  },
+  {
+   "id": "m092",
+   "text": "SEOUL",
+   "run": 37,
+   "co": [
+    "kiwi_fruit"
+   ],
+   "entity": "seoul"
+  },
+  {
+   "id": "m093",
+   "text": "부산",
+   "run": 15,
+   "co": [
+    "seoul"
+   ],
+   "entity": "busan"
+  },
+  {
+   "id": "m094",
+   "text": "Busan",
+   "run": 16,
+   "co": [
+    "seoul",
+    "los_angeles"
+   ],
+   "entity": "busan"
+  },
+  {
+   "id": "m095",
+   "text": "부산시",
+   "run": 36,
+   "co": [
+    "seoul"
+   ],
+   "entity": "busan"
+  },
+  {
+   "id": "m096",
+   "text": "Pusan",
+   "run": 37,
+   "co": [
+    "seoul"
+   ],
+   "entity": "busan"
+  },
+  {
+   "id": "m097",
+   "text": "raphe nuclei",
+   "run": 22,
+   "co": [
+    "locus_coeruleus",
+    "hypothalamus"
+   ],
+   "entity": "raphe_nuclei"
+  },
+  {
+   "id": "m098",
+   "text": "raphe",
+   "run": 26,
+   "co": [
+    "locus_coeruleus"
+   ],
+   "entity": "raphe_nuclei"
+  },
+  {
+   "id": "m099",
+   "text": "봉선핵",
+   "run": 26,
+   "co": [
+    "locus_coeruleus",
+    "hypothalamus"
+   ],
+   "entity": "raphe_nuclei"
+  },
+  {
+   "id": "m100",
+   "text": "Raphe Nuclei",
+   "run": 34,
+   "co": [
+    "locus_coeruleus"
+   ],
+   "entity": "raphe_nuclei"
+  },
+  {
+   "id": "m101",
+   "text": "locus coeruleus",
+   "run": 22,
+   "co": [
+    "raphe_nuclei"
+   ],
+   "entity": "locus_coeruleus"
+  },
+  {
+   "id": "m102",
+   "text": "LC",
+   "run": 26,
+   "co": [
+    "raphe_nuclei",
+    "hypothalamus"
+   ],
+   "entity": "locus_coeruleus"
+  },
+  {
+   "id": "m103",
+   "text": "청반",
+   "run": 26,
+   "co": [
+    "raphe_nuclei"
+   ],
+   "entity": "locus_coeruleus"
+  },
+  {
+   "id": "m104",
+   "text": "locus ceruleus",
+   "run": 34,
+   "co": [
+    "raphe_nuclei"
+   ],
+   "entity": "locus_coeruleus"
+  },
+  {
+   "id": "m105",
+   "text": "lateral septal nucleus",
+   "run": 23,
+   "co": [
+    "hippocampus",
+    "lateral_hypothalamic_area"
+   ],
+   "entity": "lateral_septal_nucleus"
+  },
+  {
+   "id": "m106",
+   "text": "LS",
+   "run": 23,
+   "co": [
+    "hippocampus"
+   ],
+   "entity": "lateral_septal_nucleus"
+  },
+  {
+   "id": "m107",
+   "text": "외측중격핵",
+   "run": 38,
+   "co": [
+    "lateral_hypothalamic_area"
+   ],
+   "entity": "lateral_septal_nucleus"
+  },
+  {
+   "id": "m108",
+   "text": "lateral hypothalamic area",
+   "run": 23,
+   "co": [
+    "hypothalamus",
+    "lateral_septal_nucleus"
+   ],
+   "entity": "lateral_hypothalamic_area"
+  },
+  {
+   "id": "m109",
+   "text": "LHA",
+   "run": 24,
+   "co": [
+    "hypothalamus"
+   ],
+   "entity": "lateral_hypothalamic_area"
+  },
+  {
+   "id": "m110",
+   "text": "외측시상하부",
+   "run": 38,
+   "co": [
+    "hypothalamus",
+    "lateral_septal_nucleus"
+   ],
+   "entity": "lateral_hypothalamic_area"
+  },
+  {
+   "id": "m111",
+   "text": "lateral hypothalamus",
+   "run": 39,
+   "co": [
+    "lateral_septal_nucleus"
+   ],
+   "entity": "lateral_hypothalamic_area"
+  },
+  {
+   "id": "m112",
+   "text": "cerebellum",
+   "run": 1,
+   "co": [
+    "thalamus"
+   ],
+   "entity": "cerebellum"
+  },
+  {
+   "id": "m113",
+   "text": "소뇌",
+   "run": 7,
+   "co": [
+    "thalamus"
+   ],
+   "entity": "cerebellum"
+  },
+  {
+   "id": "m114",
+   "text": "Cerebellum",
+   "run": 22,
+   "co": [
+    "thalamus",
+    "hippocampus"
+   ],
+   "entity": "cerebellum"
+  },
+  {
+   "id": "m115",
+   "text": "PageRank",
+   "run": 20,
+   "co": [
+    "bm25",
+    "python"
+   ],
+   "entity": "pagerank"
+  },
+  {
+   "id": "m116",
+   "text": "page rank",
+   "run": 21,
+   "co": [
+    "bm25"
+   ],
+   "entity": "pagerank"
+  },
+  {
+   "id": "m117",
+   "text": "페이지랭크",
+   "run": 21,
+   "co": [
+    "bm25"
+   ],
+   "entity": "pagerank"
+  },
+  {
+   "id": "m118",
+   "text": "Personalized PageRank",
+   "run": 40,
+   "co": [
+    "bm25",
+    "rdflib"
+   ],
+   "entity": "pagerank"
+  },
+  {
+   "id": "m119",
+   "text": "BM25",
+   "run": 11,
+   "co": [
+    "kiwipiepy",
+    "pagerank"
+   ],
+   "entity": "bm25"
+  },
+  {
+   "id": "m120",
+   "text": "bm25",
+   "run": 20,
+   "co": [
+    "pagerank"
+   ],
+   "entity": "bm25"
+  },
+  {
+   "id": "m121",
+   "text": "Okapi BM25",
+   "run": 21,
+   "co": [
+    "kiwipiepy"
+   ],
+   "entity": "bm25"
+  },
+  {
+   "id": "m122",
+   "text": "BM 25",
+   "run": 40,
+   "co": [
+    "pagerank"
+   ],
+   "entity": "bm25"
+  }
+ ]
+}
