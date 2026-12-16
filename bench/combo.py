@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from brain.calc import combo as C
-from brain.calc import nx_contrast
+from brain.calc import hs_entity, hs_entity_one_seed, nx_contrast
 
 DATA = Path(__file__).resolve().parent / "data" / "combo" / "combo.json"
 TIERS = ("T1", "T2", "T3")
@@ -305,7 +305,25 @@ TABLES = {"rules": C.S1_RULES, "arms": C.ARMS, "rescore": C.RESCORE}
 
 
 
-ATTEMPTS = {}
+
+
+def _entity_one_seed_arm(ctx):
+    lex, texts = ctx["lex"], ctx["texts"]
+    ents = hs_entity.episode_entities(texts, ctx["kiwi"])
+    order, exp = hs_entity_one_seed.entity_rank(lex, ents, hs_entity.entity_index(ents), ctx["ids"])
+    out = [0.0] * len(texts)
+    for j, v in exp.items():
+        out[j] = v
+    for i in order[:hs_entity_one_seed.N_SEEDS]:
+        if lex[i] > 0:
+            out[i] = 1.0
+    return out
+
+
+ATTEMPTS = {
+    "A5": {"name": "A5 entity expansion from one seed", "slot": "s3", "original": "entity",
+           "variant": "entity_1seed", "table": "arms", "impl": _entity_one_seed_arm},
+}
 
 
 def tables_for(prior):
