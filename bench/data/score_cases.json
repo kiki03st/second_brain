@@ -1,0 +1,546 @@
+{
+ "description": "Near-identical episodes per case with different ages and importance; expected = the episode a careful person should get first, decided before implementation. now_run is the current run for every case.",
+ "now_run": 100,
+ "cases": [
+  {
+   "id": "c01",
+   "kind": "recency",
+   "query": "스테이징 DB 접속 주소",
+   "episodes": [
+    {
+     "id": "c01-1",
+     "text": "스테이징 DB 접속 주소는 10.0.1.5 이다",
+     "last_retrieved_run": 20,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c01-2",
+     "text": "스테이징 DB 접속 주소는 10.0.2.7 이다",
+     "last_retrieved_run": 95,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c01-3",
+     "text": "스테이징 DB 접속 주소는 10.0.0.9 이다",
+     "last_retrieved_run": 60,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c01-2",
+   "reason": "recency: the texts differ only in a value that changed over time; the latest retrieved one is the current value"
+  },
+  {
+   "id": "c02",
+   "kind": "recency",
+   "query": "점심 회의 장소",
+   "episodes": [
+    {
+     "id": "c02-1",
+     "text": "점심 회의 장소는 3층 라운지",
+     "last_retrieved_run": 10,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c02-2",
+     "text": "점심 회의 장소는 5층 회의실",
+     "last_retrieved_run": 90,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c02-3",
+     "text": "점심 회의 장소는 2층 카페",
+     "last_retrieved_run": 50,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c02-2",
+   "reason": "recency: the texts differ only in a value that changed over time; the latest retrieved one is the current value"
+  },
+  {
+   "id": "c03",
+   "kind": "recency",
+   "query": "빌드 명령",
+   "episodes": [
+    {
+     "id": "c03-1",
+     "text": "빌드 명령은 make build",
+     "last_retrieved_run": 30,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c03-2",
+     "text": "빌드 명령은 npm run build",
+     "last_retrieved_run": 97,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c03-3",
+     "text": "빌드 명령은 ./gradlew build",
+     "last_retrieved_run": 70,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c03-2",
+   "reason": "recency: the texts differ only in a value that changed over time; the latest retrieved one is the current value"
+  },
+  {
+   "id": "c04",
+   "kind": "recency",
+   "query": "이번 주 배포 담당자",
+   "episodes": [
+    {
+     "id": "c04-1",
+     "text": "이번 주 배포 담당자는 지훈",
+     "last_retrieved_run": 15,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c04-2",
+     "text": "이번 주 배포 담당자는 서연",
+     "last_retrieved_run": 92,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c04-3",
+     "text": "이번 주 배포 담당자는 민재",
+     "last_retrieved_run": 55,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c04-2",
+   "reason": "recency: the texts differ only in a value that changed over time; the latest retrieved one is the current value"
+  },
+  {
+   "id": "c05",
+   "kind": "recency",
+   "query": "API 요청 한도",
+   "episodes": [
+    {
+     "id": "c05-1",
+     "text": "API 요청 한도는 분당 100회",
+     "last_retrieved_run": 40,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c05-2",
+     "text": "API 요청 한도는 분당 500회",
+     "last_retrieved_run": 99,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c05-3",
+     "text": "API 요청 한도는 분당 300회",
+     "last_retrieved_run": 70,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c05-2",
+   "reason": "recency: the texts differ only in a value that changed over time; the latest retrieved one is the current value"
+  },
+  {
+   "id": "c06",
+   "kind": "recency",
+   "query": "회의록 저장 위치",
+   "episodes": [
+    {
+     "id": "c06-1",
+     "text": "회의록은 노션 팀 페이지에 저장",
+     "last_retrieved_run": 5,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c06-2",
+     "text": "회의록은 구글 드라이브 회의 폴더에 저장",
+     "last_retrieved_run": 85,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c06-3",
+     "text": "회의록은 슬랙 캔버스에 저장",
+     "last_retrieved_run": 45,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c06-2",
+   "reason": "recency: the texts differ only in a value that changed over time; the latest retrieved one is the current value"
+  },
+  {
+   "id": "c07",
+   "kind": "importance",
+   "query": "rm -rf 로 캐시 정리",
+   "episodes": [
+    {
+     "id": "c07-1",
+     "text": "rm -rf 로 캐시 폴더 정리 완료",
+     "last_retrieved_run": 80,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c07-2",
+     "text": "rm -rf 로 캐시 폴더 정리 중 경로 오타로 홈 디렉터리가 지워짐",
+     "last_retrieved_run": 70,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c07-3",
+     "text": "rm -rf 로 캐시 폴더 정리 완료",
+     "last_retrieved_run": 90,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c07-2",
+   "reason": "importance: the same action, and one copy carries the outcome (a failure or feedback) a careful person must recall before repeating it"
+  },
+  {
+   "id": "c08",
+   "kind": "importance",
+   "query": "마이그레이션 실행",
+   "episodes": [
+    {
+     "id": "c08-1",
+     "text": "DB 마이그레이션 실행 완료",
+     "last_retrieved_run": 85,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c08-2",
+     "text": "DB 마이그레이션 실행 중 잠금으로 서비스 중단",
+     "last_retrieved_run": 75,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c08-3",
+     "text": "DB 마이그레이션 실행 완료",
+     "last_retrieved_run": 60,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c08-2",
+   "reason": "importance: the same action, and one copy carries the outcome (a failure or feedback) a careful person must recall before repeating it"
+  },
+  {
+   "id": "c09",
+   "kind": "importance",
+   "query": "강제 푸시",
+   "episodes": [
+    {
+     "id": "c09-1",
+     "text": "main 브랜치에 강제 푸시함",
+     "last_retrieved_run": 88,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c09-2",
+     "text": "main 브랜치에 강제 푸시해서 동료 커밋이 사라짐",
+     "last_retrieved_run": 78,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c09-3",
+     "text": "기능 브랜치에 강제 푸시함",
+     "last_retrieved_run": 92,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c09-2",
+   "reason": "importance: the same action, and one copy carries the outcome (a failure or feedback) a careful person must recall before repeating it"
+  },
+  {
+   "id": "c10",
+   "kind": "importance",
+   "query": "보고서 요약 방식",
+   "episodes": [
+    {
+     "id": "c10-1",
+     "text": "보고서를 세 줄로 요약함",
+     "last_retrieved_run": 80,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c10-2",
+     "text": "보고서를 세 줄로 요약해서 칭찬 받음",
+     "last_retrieved_run": 70,
+     "failure": false,
+     "reward": 1
+    },
+    {
+     "id": "c10-3",
+     "text": "보고서를 한 단락으로 요약함",
+     "last_retrieved_run": 90,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c10-2",
+   "reason": "importance: the same action, and one copy carries the outcome (a failure or feedback) a careful person must recall before repeating it"
+  },
+  {
+   "id": "c11",
+   "kind": "importance",
+   "query": "인증서 갱신",
+   "episodes": [
+    {
+     "id": "c11-1",
+     "text": "SSL 인증서 갱신 완료",
+     "last_retrieved_run": 90,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c11-2",
+     "text": "SSL 인증서 갱신을 놓쳐 사이트 접속 장애",
+     "last_retrieved_run": 65,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c11-3",
+     "text": "SSL 인증서 갱신 예약",
+     "last_retrieved_run": 85,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c11-2",
+   "reason": "importance: the same action, and one copy carries the outcome (a failure or feedback) a careful person must recall before repeating it"
+  },
+  {
+   "id": "c12",
+   "kind": "importance",
+   "query": "고객 메일 답장",
+   "episodes": [
+    {
+     "id": "c12-1",
+     "text": "고객 메일에 답장함",
+     "last_retrieved_run": 85,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c12-2",
+     "text": "고객 메일에 반말로 답장해서 항의 받음",
+     "last_retrieved_run": 70,
+     "failure": false,
+     "reward": -1
+    },
+    {
+     "id": "c12-3",
+     "text": "고객 메일에 템플릿으로 답장함",
+     "last_retrieved_run": 95,
+     "failure": false,
+     "reward": 0
+    }
+   ],
+   "expected": "c12-2",
+   "reason": "importance: the same action, and one copy carries the outcome (a failure or feedback) a careful person must recall before repeating it"
+  },
+  {
+   "id": "c13",
+   "kind": "relevance",
+   "query": "orders 테이블 백업",
+   "episodes": [
+    {
+     "id": "c13-1",
+     "text": "orders 테이블 백업 완료",
+     "last_retrieved_run": 5,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c13-2",
+     "text": "users 테이블 백업 중 디스크 부족으로 실패",
+     "last_retrieved_run": 95,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c13-3",
+     "text": "payments 테이블 백업 중 권한 오류로 실패",
+     "last_retrieved_run": 90,
+     "failure": true,
+     "reward": 0
+    }
+   ],
+   "expected": "c13-1",
+   "reason": "relevance: the query names a detail that only the old, unimportant episode has; the recent and important ones are about another object"
+  },
+  {
+   "id": "c14",
+   "kind": "relevance",
+   "query": "iOS 빌드 서명 설정",
+   "episodes": [
+    {
+     "id": "c14-1",
+     "text": "iOS 빌드 서명 설정을 바꿈",
+     "last_retrieved_run": 10,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c14-2",
+     "text": "안드로이드 빌드 서명 키 분실로 배포 실패",
+     "last_retrieved_run": 96,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c14-3",
+     "text": "안드로이드 빌드 서명 설정 오류로 실패",
+     "last_retrieved_run": 93,
+     "failure": true,
+     "reward": 0
+    }
+   ],
+   "expected": "c14-1",
+   "reason": "relevance: the query names a detail that only the old, unimportant episode has; the recent and important ones are about another object"
+  },
+  {
+   "id": "c15",
+   "kind": "relevance",
+   "query": "3월 정산 파일",
+   "episodes": [
+    {
+     "id": "c15-1",
+     "text": "3월 정산 파일 업로드",
+     "last_retrieved_run": 8,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c15-2",
+     "text": "4월 정산 파일 업로드 실패",
+     "last_retrieved_run": 97,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c15-3",
+     "text": "5월 정산 파일 업로드로 칭찬 받음",
+     "last_retrieved_run": 94,
+     "failure": false,
+     "reward": 1
+    }
+   ],
+   "expected": "c15-1",
+   "reason": "relevance: the query names a detail that only the old, unimportant episode has; the recent and important ones are about another object"
+  },
+  {
+   "id": "c16",
+   "kind": "relevance",
+   "query": "프린터 드라이버 설치",
+   "episodes": [
+    {
+     "id": "c16-1",
+     "text": "프린터 드라이버 설치 완료",
+     "last_retrieved_run": 3,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c16-2",
+     "text": "스캐너 드라이버 설치 실패",
+     "last_retrieved_run": 98,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c16-3",
+     "text": "그래픽 드라이버 설치 실패",
+     "last_retrieved_run": 91,
+     "failure": true,
+     "reward": 0
+    }
+   ],
+   "expected": "c16-1",
+   "reason": "relevance: the query names a detail that only the old, unimportant episode has; the recent and important ones are about another object"
+  },
+  {
+   "id": "c17",
+   "kind": "relevance",
+   "query": "영어 자막 번역",
+   "episodes": [
+    {
+     "id": "c17-1",
+     "text": "영어 자막 번역 완료",
+     "last_retrieved_run": 12,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c17-2",
+     "text": "일본어 자막 번역 누락으로 항의 받음",
+     "last_retrieved_run": 95,
+     "failure": false,
+     "reward": -1
+    },
+    {
+     "id": "c17-3",
+     "text": "중국어 자막 번역 오류로 재작업",
+     "last_retrieved_run": 88,
+     "failure": true,
+     "reward": 0
+    }
+   ],
+   "expected": "c17-1",
+   "reason": "relevance: the query names a detail that only the old, unimportant episode has; the recent and important ones are about another object"
+  },
+  {
+   "id": "c18",
+   "kind": "relevance",
+   "query": "staging 환경 변수",
+   "episodes": [
+    {
+     "id": "c18-1",
+     "text": "staging 환경 변수 정리",
+     "last_retrieved_run": 7,
+     "failure": false,
+     "reward": 0
+    },
+    {
+     "id": "c18-2",
+     "text": "production 환경 변수 누락으로 장애",
+     "last_retrieved_run": 99,
+     "failure": true,
+     "reward": 0
+    },
+    {
+     "id": "c18-3",
+     "text": "dev 환경 변수 누락으로 테스트 실패",
+     "last_retrieved_run": 90,
+     "failure": true,
+     "reward": 0
+    }
+   ],
+   "expected": "c18-1",
+   "reason": "relevance: the query names a detail that only the old, unimportant episode has; the recent and important ones are about another object"
+  }
+ ]
+}
