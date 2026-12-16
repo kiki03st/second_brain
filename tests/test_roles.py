@@ -751,8 +751,8 @@ def arousal_steps(cli, *extra):
 
 
 def test_cli_arousal_is_awake_unless_marked_asleep(cli):
-    assert arousal_steps(cli) == (["3", "3", "3"], "결과  완료  Cx")
-    assert arousal_steps(cli, "--sleep") == (["4"] * 5, "결과  완료  TM")
+    assert arousal_steps(cli) == (["3"] * 6, "결과  완료  Cx")
+    assert arousal_steps(cli, "--sleep") == (["4"] * 7, "결과  완료  PPTg")
 
 
 @pytest.mark.parametrize("kind", ["attachment", "tool_result", "file_edit"])
@@ -767,6 +767,10 @@ def test_cli_sleep_alone_changes_nothing(cli):
 
 def test_arousal_raphe_rows_are_one_per_raphe_region():
     brain = load()
-    raphe = {s.path[0] for s in brain.circuits["arousal"].segments if s.path[-1] == "Cx"}
+    raphe = {s.path[0] for s in brain.circuits["arousal"].segments if s.path[1:] == ("Cx",)}
     assert raphe == {"MBRa", "RPn", "RaM"}
-    assert {s.path[-1] for s in brain.circuits["arousal"].segments if s.path[0] == "PrOR"} == raphe | {"LC", "TM"}
+    assert {s.path[-1] for s in brain.circuits["arousal"].segments if s.path[0] == "PrOR"} == raphe | {
+        "LC", "TM", "LDTg", "PPTg"
+    }
+    reticular = {s.path[0] for s in brain.circuits["arousal"].segments if s.path[1:] == ("TH", "Cx")}
+    assert reticular == {"MBRF", "PRF", "MeRF"}

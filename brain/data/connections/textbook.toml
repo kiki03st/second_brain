@@ -469,7 +469,7 @@ evidence = "pathway_textbook"
 species = "human"
 source = "openstax_ibn"
 locator = "modules/m00097/index.cnxml para para-00045"
-note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: locus coeruleus. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: locus coeruleus. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
 
 [[connection]]
 a = "PrOR"
@@ -479,7 +479,7 @@ evidence = "pathway_textbook"
 species = "human"
 source = "openstax_ibn"
 locator = "modules/m00097/index.cnxml para para-00045"
-note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: raphe nuclei (midbrain). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: raphe nuclei (midbrain). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
 
 [[connection]]
 a = "PrOR"
@@ -489,7 +489,7 @@ evidence = "pathway_textbook"
 species = "human"
 source = "openstax_ibn"
 locator = "modules/m00097/index.cnxml para para-00045"
-note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: raphe nuclei (pontine). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: raphe nuclei (pontine). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
 
 [[connection]]
 a = "PrOR"
@@ -499,7 +499,7 @@ evidence = "pathway_textbook"
 species = "human"
 source = "openstax_ibn"
 locator = "modules/m00097/index.cnxml para para-00045"
-note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: raphe nuclei (medullary). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: raphe nuclei (medullary). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
 
 [[connection]]
 a = "PrOR"
@@ -509,4 +509,54 @@ evidence = "pathway_textbook"
 species = "human"
 source = "openstax_ibn"
 locator = "modules/m00097/index.cnxml para para-00045"
-note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: tuberomammillary nuclei. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: tuberomammillary nuclei. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "LDTg"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: lateral dorsal tegmentum. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "PPTg"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei, the tuberomammillary nuclei, and the lateral dorsal and pontine peduncular tegmentum. Target here: pontine peduncular tegmentum (pedunculopontine tegmental nucleus). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "MBRF"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00067/index.cnxml para para-00030"
+note = "Text: deep in the posterior regions of the brainstem is a cluster of nuclei known as the reticular formation that sends signals up to the thalamus and then onto other cortical regions through a circuit called the ascending reticular activation system. The text does not say which part of the reticular formation; the row is repeated for each of the structure's three (midbrain here), as the human decided for the raphe nuclei. Thalamus as a whole (decision 3). Added for the arousal role."
+
+[[connection]]
+a = "PRF"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00067/index.cnxml para para-00030"
+note = "Text: deep in the posterior regions of the brainstem is a cluster of nuclei known as the reticular formation that sends signals up to the thalamus and then onto other cortical regions through a circuit called the ascending reticular activation system. The text does not say which part of the reticular formation; the row is repeated for each of the structure's three (pontine here), as the human decided for the raphe nuclei. Thalamus as a whole (decision 3). Added for the arousal role."
+
+[[connection]]
+a = "MeRF"
+b = "TH"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00067/index.cnxml para para-00030"
+note = "Text: deep in the posterior regions of the brainstem is a cluster of nuclei known as the reticular formation that sends signals up to the thalamus and then onto other cortical regions through a circuit called the ascending reticular activation system. The text does not say which part of the reticular formation; the row is repeated for each of the structure's three (medullary here), as the human decided for the raphe nuclei. Thalamus as a whole (decision 3). Added for the arousal role."

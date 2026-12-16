@@ -573,10 +573,20 @@ $ python -m brain relay human_text x --role arousal
     RPn → Cx  연결 pathway_textbook  출처=openstax_ibn
   단계 3  솔기핵(연수)이 대뇌피질로 감
     RaM → Cx  연결 pathway_textbook  출처=openstax_ibn
+  단계 3  망상체(중뇌)가 시상을 거쳐 대뇌피질로 감
+    MBRF → TH  연결 pathway_textbook  출처=openstax_ibn
+    TH → Cx  연결 pathway_textbook  출처=openstax_ap2e
+  단계 3  망상체(교뇌)가 시상을 거쳐 대뇌피질로 감
+    PRF → TH  연결 pathway_textbook  출처=openstax_ibn
+    TH → Cx  연결 pathway_textbook  출처=openstax_ap2e
+  단계 3  망상체(연수)가 시상을 거쳐 대뇌피질로 감
+    MeRF → TH  연결 pathway_textbook  출처=openstax_ibn
+    TH → Cx  연결 pathway_textbook  출처=openstax_ap2e
   생략 1  시교차상핵에서 실방핵하 구역을 거쳐 등쪽내측 시상하부로 가는 연결이 교과서에 없음(세 영역은 구조에 있음)
   생략 2  1단계가 없어 등쪽내측 시상하부에 주기 신호가 닿지 않고, 먹이와 체온 단서는 모형에 없음
-  생략 3  청반, 결절유두핵, 오렉신 뉴런은 교과서가 뇌 전체로 간다고만 적어 대상 영역이 없음
-  생략 3  각성핵이 시상으로 간다는 문장이 교과서에 없음
+  생략 3  결절유두핵은 교과서가 뇌의 나머지로 투사한다고만 적어 대상 영역이 없음
+  생략 3  청반은 교과서가 뇌 전체와 파페즈 회로를 조절하는 전전두 구조로 간다고 적지만 어느 전전두 영역인지 적지 않음
+  생략 3  오렉신 뉴런은 교과서가 외측 시상하부에 있다고만 적고 투사 대상을 적지 않음
 결과  완료  Cx
 
 $ python -m brain relay human_text x --sleep --role arousal
@@ -599,9 +609,14 @@ $ python -m brain relay human_text x --sleep --role arousal
     PrOR → RaM  연결 pathway_textbook  출처=openstax_ibn
   단계 4  시각앞 구역이 결절유두핵을 억제
     PrOR → TM  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  시각앞 구역이 외측 등쪽 피개핵을 억제
+    PrOR → LDTg  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  시각앞 구역이 다리뇌다리 피개핵을 억제
+    PrOR → PPTg  연결 pathway_textbook  출처=openstax_ibn
   생략 1  시교차상핵에서 실방핵하 구역을 거쳐 등쪽내측 시상하부로 가는 연결이 교과서에 없음(세 영역은 구조에 있음)
   생략 2  1단계가 없어 등쪽내측 시상하부에 주기 신호가 닿지 않고, 먹이와 체온 단서는 모형에 없음
-  생략 3  청반, 결절유두핵, 오렉신 뉴런은 교과서가 뇌 전체로 간다고만 적어 대상 영역이 없음
-  생략 3  각성핵이 시상으로 간다는 문장이 교과서에 없음
-결과  완료  TM
+  생략 3  결절유두핵은 교과서가 뇌의 나머지로 투사한다고만 적어 대상 영역이 없음
+  생략 3  청반은 교과서가 뇌 전체와 파페즈 회로를 조절하는 전전두 구조로 간다고 적지만 어느 전전두 영역인지 적지 않음
+  생략 3  오렉신 뉴런은 교과서가 외측 시상하부에 있다고만 적고 투사 대상을 적지 않음
+결과  완료  PPTg
 

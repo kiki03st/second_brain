@@ -44,6 +44,34 @@ source = "brain_roles"
 locator = "각성과 항상성 3"
 
 [[segment]]
+step = 3
+label = "망상체(중뇌)가 시상을 거쳐 대뇌피질로 감"
+path = ["MBRF", "TH", "Cx"]
+entry = true
+needs = "awake"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+note = "The textbook's ascending reticular activating system: the reticular formation sends signals to the thalamus and on to cortical regions. The survey's list of arousal nuclei ends with 등; the reticular formation is read as one of them. One segment per structure reticular region, as for the raphe nuclei."
+
+[[segment]]
+step = 3
+label = "망상체(교뇌)가 시상을 거쳐 대뇌피질로 감"
+path = ["PRF", "TH", "Cx"]
+entry = true
+needs = "awake"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+
+[[segment]]
+step = 3
+label = "망상체(연수)가 시상을 거쳐 대뇌피질로 감"
+path = ["MeRF", "TH", "Cx"]
+entry = true
+needs = "awake"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+
+[[segment]]
 step = 4
 label = "시각앞 구역이 청반을 억제"
 path = ["PrOR", "LC"]
@@ -89,6 +117,24 @@ needs = "asleep"
 source = "brain_roles"
 locator = "각성과 항상성 4"
 
+[[segment]]
+step = 4
+label = "시각앞 구역이 외측 등쪽 피개핵을 억제"
+path = ["PrOR", "LDTg"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+
+[[segment]]
+step = 4
+label = "시각앞 구역이 다리뇌다리 피개핵을 억제"
+path = ["PrOR", "PPTg"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+
 [[omitted]]
 step = 1
 reason = "시교차상핵에서 실방핵하 구역을 거쳐 등쪽내측 시상하부로 가는 연결이 교과서에 없음(세 영역은 구조에 있음)"
@@ -103,12 +149,18 @@ locator = "각성과 항상성 2"
 
 [[omitted]]
 step = 3
-reason = "청반, 결절유두핵, 오렉신 뉴런은 교과서가 뇌 전체로 간다고만 적어 대상 영역이 없음"
+reason = "결절유두핵은 교과서가 뇌의 나머지로 투사한다고만 적어 대상 영역이 없음"
 source = "brain_roles"
 locator = "각성과 항상성 3"
 
 [[omitted]]
 step = 3
-reason = "각성핵이 시상으로 간다는 문장이 교과서에 없음"
+reason = "청반은 교과서가 뇌 전체와 파페즈 회로를 조절하는 전전두 구조로 간다고 적지만 어느 전전두 영역인지 적지 않음"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+
+[[omitted]]
+step = 3
+reason = "오렉신 뉴런은 교과서가 외측 시상하부에 있다고만 적고 투사 대상을 적지 않음"
 source = "brain_roles"
 locator = "각성과 항상성 3"
