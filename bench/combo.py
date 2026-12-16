@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from brain.calc import combo as C
-from brain.calc import nx_contrast
+from brain.calc import nx_contrast, ppr, ppr_soft
 
 DATA = Path(__file__).resolve().parent / "data" / "combo" / "combo.json"
 TIERS = ("T1", "T2", "T3")
@@ -33,6 +33,7 @@ class MemoKiwi:
     def __init__(self, kiwi):
         self._kiwi = kiwi
         self._cache = {}
+        self._sim = {}
 
     def tokenize(self, text):
         if text not in self._cache:
@@ -40,7 +41,16 @@ class MemoKiwi:
         return self._cache[text]
 
     def morpheme_similarity(self, a, b):
-        return self._kiwi.morpheme_similarity(a, b)
+        key = (a, b)
+        if key not in self._sim:
+            try:
+                self._sim[key] = (self._kiwi.morpheme_similarity(a, b), None)
+            except Exception as e:  # remembered and raised again, as Kiwi would
+                self._sim[key] = (None, e)
+        v, e = self._sim[key]
+        if e is not None:
+            raise e
+        return v
 
 
 def make_kiwi():
@@ -291,7 +301,18 @@ TABLES = {"rules": C.S1_RULES, "arms": C.ARMS, "rescore": C.RESCORE}
 # docs/bench/combo.md).
 
 
-ATTEMPTS = {}
+
+
+def _ppr_soft_arm(ctx):
+    toks = ctx["toks"]
+    return ppr_soft.episode_scores(ppr.build_graph(toks), len(toks), ctx["qtok"],
+                                   nx_contrast.kiwi_similarity(ctx["kiwi"]))
+
+
+ATTEMPTS = {
+    "A3": {"name": "A3 PPR soft seeds", "slot": "s3", "original": "ppr",
+           "variant": "ppr_soft", "table": "arms", "impl": _ppr_soft_arm},
+}
 
 
 def tables_for(prior):
