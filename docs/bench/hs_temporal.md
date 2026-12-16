@@ -94,7 +94,7 @@ per-query first-target ranks (bm25, prox, fused) and fused top 3:
 ## What limits these numbers
 
 - Small set: 13 / 10 / 13 queries; one query moves temporal R@3 by 0.077 and causal R@3 by 0.1.
-- The temporal queries were written so that the window decides (5-5 same-topic episodes at
+- The temporal queries were written so that the window decides (4-5 same-topic episodes at
   different runs, texts that never mention the run). That is the category's definition, so the
   +0.385 shows the mechanism works when time is the only signal, not how often that happens.
 - Episodes with no run get proximity 0.5 and become entry points for every narrow window: the
