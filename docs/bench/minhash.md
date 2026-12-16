@@ -61,7 +61,7 @@ recall of true pairs: 9160/10883 = 0.8417
 |---|---|---|---|
 | 1 | agreement with exact on all pairs >= 95% | 1.0000 (1770/1770) | met |
 | 2 | small scale: exact within 2x of MinHash or faster | exact 2.3 ms vs MinHash 3.2 ms | met (exact is faster, as predicted) |
-| 3 | large scale: LSH >= 10x faster than brute force | 65x for the queries alone; 2.0x counting signatures and index build | met for queries only; lower than expected end to end |
+| 3 | large scale: LSH >= 10x faster than brute force | 72x for the queries alone; 2.1x counting signatures and index build | met for queries only; lower than expected end to end |
 | 3 | large scale: recall of true >= 0.5 pairs >= 0.9 | 0.8417 (9160/10883) | lower than expected |
 
 Criterion 3 asks for both speed and recall; recall falls short, so criterion 3 as a whole is
@@ -79,9 +79,9 @@ lower than expected.
   36% of the true pairs in the 0.5-0.6 band; with fewer borderline pairs recall would be higher
   (inferred). A lower LSH threshold would raise recall at more candidates; not tried, the criteria
   fix 0.5.
-- Speed: the 65x query speedup needs signatures (0.53 s) and the LSH index (0.76 s) built first; for
-  one batch of 100 probes that costs more than the queries save, so end to end LSH is only 2x faster.
+- Speed: the 72x query speedup needs signatures (0.53 s) and the LSH index (0.76 s) built first; for
+  one batch of 100 probes that costs more than the queries save, so end to end LSH is only about 2x faster.
   The index pays off when it is built once and queried many times (inferred). Timings are single
-  runs on a shared machine; a second run gave 62.8x and 1.99x.
+  runs on a shared machine; two earlier runs gave 65.4x / 2.01x and 62.8x / 1.99x.
 - The generated set comes from 60 bases, so each probe has on average 109 true near-duplicates;
   real episode stores would have far fewer (inferred), which changes the candidate counts.
