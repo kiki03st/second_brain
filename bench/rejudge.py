@@ -702,6 +702,262 @@ def rejudge_hs_resolve():
     return reps
 
 
+# ---------------------------------------------------------------- om-heat
+
+HEAT_GRID = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0, 12.0, 15.0]
+
+
+def rejudge_om_heat():
+    from brain.calc import om_heat
+    data = load_json("access.json")
+    req, phases, cap = data["requests"], data["phases"], data["capacity"]
+    fit_t, judge_t = split_half(list(set(req)))
+    fit_t, judge_t = set(fit_t), set(judge_t)
+    lru = om_heat.simulate_lru(req, capacity=cap)
+    runs = {}
+
+    def sim(h):
+        if h not in runs:
+            runs[h] = om_heat.simulate_memoryos(req, capacity=cap, threshold=h)
+        return runs[h]
+
+    def share(h, topics):
+        n = n_in = 0
+        for t, k in sim(h)["promotions"]:
+            if k not in topics:
+                continue
+            p = next(p for p in phases if p["start"] <= t < p["end"])
+            n += 1
+            n_in += k in set(p["top20"])
+        return (n_in / n if n else None), n_in, n
+
+    def stationary(h, topics):
+        p = phases[0]
+        idx = [t for t in range(p["start"], p["end"]) if req[t] in topics]
+        hits = sim(h)["hits"]
+        return sum(hits[t] for t in idx) / len(idx), sum(lru[t] for t in idx) / len(idx)
+
+    def constraint(h):
+        mos, l = stationary(h, fit_t)
+        return mos >= l + 0.05 - 1e-12, mos - l - 0.05
+    orig = om_heat.THRESHOLD
+    value, rows = fit(HEAT_GRID, orig, lambda h: share(h, fit_t)[0], constraint)
+    rep = Report("om-heat-3", "calc-om-heat", "3: promoted segments in phase top-20 >= 0.8 (events)",
+                 "promotion threshold H (brain/calc/om_heat.py THRESHOLD)", orig, HEAT_GRID,
+                 f"{len(fit_t) + len(judge_t)} requested topics; promotion events and requests "
+                 f"split by topic ({len(fit_t)} fit, {len(judge_t)} judge)")
+    rep.value = value
+    rep.lines.append(grid_line(rows, "fit event share ((x) = criterion 1 not kept)"))
+    rep.lines.append("fit events (in top-20 / all): " + ", ".join(
+        f"{h}={share(h, fit_t)[1]}/{share(h, fit_t)[2]}" for h in HEAT_GRID))
+    o, r = share(orig, judge_t), share(value, judge_t)
+    rep.add("event share", f"{fmt(o[0])} ({o[1]}/{o[2]})", o[0] is not None and o[0] >= 0.8 - 1e-12,
+            f"{fmt(r[0])} ({r[1]}/{r[2]})", r[0] is not None and r[0] >= 0.8 - 1e-12,
+            o[2] > 0 and r[2] > 0)
+    mo, lo = stationary(value, judge_t)
+    rep.lines.append(f"side (criterion 1 on judge topics at refit): stationary hit {mo:.3f} vs LRU "
+                     f"{lo:.3f} + 0.05")
+    return rep
+
+
+# ---------------------------------------------------------------- ex-causal
+
+CAUSAL_GRID = [0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3]
+
+
+def rejudge_ex_causal():
+    from brain.calc import ex_causal as m
+    a = load_json("causal.json")["cases"]["A"]
+    rows, cols, x, y = a["samples"], a["columns"], a["treatment"], a["outcome"]
+    fit_i, judge_i = split_half(list(range(len(rows))))
+    fit_r, judge_r = [rows[i] for i in fit_i], [rows[i] for i in judge_i]
+    ate = a["ate"]
+
+    def run(rs, alpha):
+        pc = m.learn_pc(rs, cols, alpha)
+        res = m.causal_effect(pc["dag"], [], rs, cols, x, y, cols)
+        est = res["ate"]
+        return est, (None if est is None else abs(est - ate)), pc["dag"]
+    fits = {al: run(fit_r, al) for al in CAUSAL_GRID}
+    value, rws = fit(CAUSAL_GRID, 0.01, lambda al: None if fits[al][1] is None else -fits[al][1])
+    rep = Report("ex-causal-5", "calc-ex-causal", "5: A, PC-learned DAG |estimate - ATE| <= 0.05",
+                 "PC significance level (bench/ex_causal.py, brain/calc/ex_causal.py learn_pc)",
+                 0.01, CAUSAL_GRID, f"case A's {len(rows)} samples by row index; fit "
+                 f"{len(fit_r)}, judge {len(judge_r)}; true ATE {ate}")
+    rep.value = value
+    rep.lines.append(grid_line(rws, "fit -|error|"))
+    o, r = run(judge_r, 0.01), run(judge_r, value)
+    rep.add("abs(estimate - ATE)", f"{fmt(o[1], 4)} (estimate {fmt(o[0], 4)})",
+            o[1] is not None and o[1] <= 0.05 + 1e-12,
+            f"{fmt(r[1], 4)} (estimate {fmt(r[0], 4)})", r[1] is not None and r[1] <= 0.05 + 1e-12)
+    rep.lines.append(f"judge-half learned DAG at refit: {r[2]}")
+    rep.lines.append(f"judge-half learned DAG at original: {o[2]}")
+    return rep
+
+
+# ---------------------------------------------------------------- ex-recal
+
+RECAL_GRID = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95]
+
+
+def per_item_recall(data, reviews):
+    """Each item's true recall at the start of every run, rebuilt from a simulation's review log
+    with the module's own true model (nx_fsrs.true_recall / true_update)."""
+    from brain.calc.nx_fsrs import true_recall, true_update
+    model, items = data["true_model"], data["items"]
+    by_run = {}
+    for run, i, _, passed in reviews:
+        by_run.setdefault(run, []).append((i, passed))
+    stab, last = {}, {}
+    out = []
+    for run in range(data["n_runs"]):
+        out.append({i: true_recall(run - last[i], stab[i]) for i in sorted(stab)})
+        for it in items:
+            if it["intro_run"] == run:
+                stab[it["id"]] = model["initial_stability"][it["difficulty"]]
+                last[it["id"]] = run
+        for i, passed in by_run.get(run, []):
+            stab[i] = true_update(stab[i], items[i]["difficulty"], passed, model)
+            last[i] = run
+    return out
+
+
+def rejudge_ex_recal():
+    from brain.calc.ex_recal import RecalibratedDueFirstScheduler, isotonic_fit, isotonic_predict
+    from brain.calc.nx_fsrs import mean_recall, simulate
+    from brain.calc.nx_fsrs2 import FSRSDueFirstScheduler, window_reviews
+
+    data = load_json("review_sim2.json")
+    orig = data["due_threshold"]
+    switch, first, last_run = 100, 100, 199
+
+    # Harness only: the threshold attribute is set per run, so that the original threshold holds
+    # before run 100 and the refit one from run 100 on; pick() itself is the module's.
+    class Recal(RecalibratedDueFirstScheduler):
+        def __init__(self, model, post):
+            super().__init__(switch, isotonic_predict, model, orig)
+            self.post = post
+
+        def pick(self, run, candidates, k):
+            self.threshold = orig if run < switch else self.post
+            return super().pick(run, candidates, k)
+
+    class Raw(FSRSDueFirstScheduler):
+        def __init__(self, post):
+            super().__init__(orig)
+            self.post = post
+
+        def pick(self, run, candidates, k):
+            self.threshold = orig if run < switch else self.post
+            return super().pick(run, candidates, k)
+
+    raw = simulate(data, FSRSDueFirstScheduler(orig))
+    iso = isotonic_fit([(rv[2], rv[3]) for rv in window_reviews(raw["reviews"], 0, 99)])
+    sims = {}
+
+    def sim(kind, t):
+        if (kind, t) not in sims:
+            sched = Recal(iso, t) if kind == "recal" else Raw(t)
+            res = simulate(data, sched)
+            per = per_item_recall(data, res["reviews"])
+            for run in (first, last_run):
+                assert abs(sum(per[run].values()) / len(per[run]) - res["recall"][run]) < 1e-9
+            sims[(kind, t)] = (res, per)
+        return sims[(kind, t)]
+
+    loop_orig = sim("recal", orig)[0]
+    assert loop_orig["recall"] == simulate(data, RecalibratedDueFirstScheduler(
+        switch, isotonic_predict, iso, orig))["recall"]
+    assert sim("raw", orig)[0]["recall"] == raw["recall"]
+
+    ids = [it["id"] for it in data["items"]]
+    fit_ids, judge_ids = split_half(ids)
+
+    def half_recall(kind, t, half):
+        per = sim(kind, t)[1]
+        return sum(sum(per[r][i] for i in half) / len(half)
+                   for r in range(first, last_run + 1)) / (last_run - first + 1)
+
+    value, rows = fit(RECAL_GRID, orig, lambda t: half_recall("recal", t, fit_ids))
+    base_t, brows = fit(RECAL_GRID, orig, lambda t: half_recall("raw", t, fit_ids))
+    rep = Report("ex-recal-3", "calc-ex-recal",
+                 "3: closed-loop mean true recall 100..199 >= a2 - 0.01",
+                 "due threshold from run 100 on, recalibrated scale (brain/calc/nx_fsrs2.py "
+                 "DUE_THRESHOLD)", orig, RECAL_GRID,
+                 f"{len(ids)} items (recall averaged over the half's items); fit {len(fit_ids)}, "
+                 f"judge {len(judge_ids)}; whole-set closed loop at 0.9 "
+                 f"{mean_recall(loop_orig['recall'], first, last_run):.4f}, a2 "
+                 f"{mean_recall(raw['recall'], first, last_run):.4f}")
+    rep.value = value
+    rep.lines.append(grid_line(rows, "fit recall (recalibrated loop)"))
+    rep.lines.append(grid_line(brows, "fit recall (a2 baseline, threshold from run 100)"))
+    rep.lines.append(f"a2 baseline threshold refit: {base_t}")
+    lo, bo = half_recall("recal", orig, judge_ids), half_recall("raw", orig, judge_ids)
+    lr, br = half_recall("recal", value, judge_ids), half_recall("raw", base_t, judge_ids)
+    rep.add("loop recall vs a2 - 0.01", f"{lo:.4f} vs {bo - 0.01:.4f}", lo >= bo - 0.01 - 1e-12,
+            f"{lr:.4f} vs {br - 0.01:.4f}", lr >= br - 0.01 - 1e-12)
+    rep.lines.append(f"side: whole-set recall at refit, loop "
+                     f"{mean_recall(sim('recal', value)[0]['recall'], first, last_run):.4f}, a2 "
+                     f"{mean_recall(sim('raw', base_t)[0]['recall'], first, last_run):.4f}")
+    return rep
+
+
+# ---------------------------------------------------------------- minhash
+
+MINHASH_GRID = [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7]
+
+
+def rejudge_minhash():
+    import importlib.util
+
+    from brain.calc import minhash as mh
+    spec = importlib.util.spec_from_file_location("gen_large", DATA / "gen_large.py")
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    num_perm, seed, true_thr = 128, 1, 0.5   # bench/minhash.py NUM_PERM, SEED, THRESHOLD
+    texts = [e["text"] for e in load_json("episodes.json")["episodes"]]
+    items = gen.generate(texts)
+    probe_ids = gen.probes(len(items))
+    perms = mh.permutations(num_perm, seed)
+    sets = [mh.char_bigrams(t) for t in items]
+    sigs = [mh.signature(st, perms, num_perm, seed) for st in sets]
+    truth = {p: set(mh.exact_near_duplicates(sets, sets[p], true_thr, exclude=p)) for p in probe_ids}
+    fit_p, judge_p = split_half(probe_ids)
+    res = {}
+    for thr in MINHASH_GRID:
+        lsh = mh.build_lsh(sigs, thr, num_perm)
+        res[thr] = {p: (set(mh.lsh_near_duplicates(lsh, sigs[p], sets, sets[p], true_thr, exclude=p)),
+                        len(lsh.query(sigs[p])) - 1) for p in probe_ids}
+
+    def recall(thr, ps):
+        hit = sum(len(res[thr][p][0] & truth[p]) for p in ps)
+        tot = sum(len(truth[p]) for p in ps)
+        return hit / tot, hit, tot
+
+    def cand(thr, ps):
+        return sum(res[thr][p][1] for p in ps) / len(ps)
+
+    limit = len(items) / 10
+    value, rows = fit(MINHASH_GRID, true_thr, lambda t: recall(t, fit_p)[0],
+                      lambda t: (cand(t, fit_p) <= limit, limit - cand(t, fit_p)))
+    rep = Report("minhash-3r", "calc-minhash", "3 (recall part): recall of true >= 0.5 pairs >= 0.9",
+                 "LSH index threshold (bench/minhash.py THRESHOLD passed to build_lsh)", true_thr,
+                 MINHASH_GRID, f"{len(probe_ids)} probes over {len(items)} generated episodes; fit "
+                 f"{len(fit_p)}, judge {len(judge_p)}; the true-pair bar 0.5 is not refit")
+    rep.value = value
+    rep.lines.append(grid_line(rows, f"fit recall ((x) = mean candidates per probe > {limit:.0f})"))
+    rep.lines.append("fit mean LSH candidates per probe: " + ", ".join(
+        f"{t}={cand(t, fit_p):.0f}" for t in MINHASH_GRID))
+    o, r = recall(true_thr, judge_p), recall(value, judge_p)
+    rep.add(f"recall ({o[2]} true pairs)", f"{o[0]:.4f} ({o[1]}/{o[2]})", o[0] >= 0.9 - 1e-12,
+            f"{r[0]:.4f} ({r[1]}/{r[2]})", r[0] >= 0.9 - 1e-12)
+    rep.lines.append(f"side (judge half): mean candidates per probe original "
+                     f"{cand(true_thr, judge_p):.0f}, refit {cand(value, judge_p):.0f} "
+                     f"(brute force compares {len(items) - 1}); the speed part of criterion 3 is "
+                     f"class I and is not re-judged")
+    return rep
+
+
 GRIDS = [
     (ACTR_GRID, 0.0),
     (SCHED_GRID, 3),
@@ -714,6 +970,10 @@ GRIDS = [
     (CONTRAST_GRID, 0.8),
     (RESOLVE_PRE_GRID, 0.3),
     (RESOLVE_THR_GRID, 0.6),
+    (HEAT_GRID, 5.0),
+    (CAUSAL_GRID, 0.01),
+    (RECAL_GRID, 0.9),
+    (MINHASH_GRID, 0.5),
 ]
 
 ITEMS = {
@@ -727,6 +987,10 @@ ITEMS = {
     "hs-resolve": rejudge_hs_resolve,
     "nx-contrast-1": rejudge_nx_contrast,
     "om-dedup-2-3": rejudge_om_dedup,
+    "om-heat-3": rejudge_om_heat,
+    "ex-causal-5": rejudge_ex_causal,
+    "ex-recal-3": rejudge_ex_recal,
+    "minhash-3r": rejudge_minhash,
 }
 
 

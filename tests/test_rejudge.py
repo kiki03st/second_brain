@@ -69,3 +69,20 @@ def test_verdict_rules():
     assert rejudge.verdict(False, False) == "intrinsic"
     assert rejudge.verdict(False, True) == "intrinsic"
     assert rejudge.verdict(True, False, computable=False) == "inconclusive"
+    assert rejudge.verdict(True, True) == "not failed on the judge half"
+
+
+def test_every_item_is_registered_once():
+    assert len(rejudge.ITEMS) == len(set(rejudge.ITEMS))
+    assert set(rejudge.ITEMS) == {
+        "actr-2", "ddm-3", "conflict-3", "hs-entity-2", "om-scheduler-2", "nx-bocpd-1",
+        "ex-conformal", "hs-resolve", "nx-contrast-1", "om-dedup-2-3", "om-heat-3",
+        "ex-causal-5", "ex-recal-3", "minhash-3r"}
+
+
+def test_rerun_is_deterministic_on_a_small_item(capsys):
+    rejudge.main(["ddm-3", "conflict-3"])
+    first = capsys.readouterr().out
+    rejudge.main(["ddm-3", "conflict-3"])
+    assert capsys.readouterr().out == first
+    assert "verdict intrinsic" in first
