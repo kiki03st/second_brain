@@ -1,0 +1,6926 @@
+{
+ "seed": 20261216,
+ "generator": "bench/data/gen_traces.py",
+ "fields": [
+  "kind",
+  "region",
+  "context",
+  "run_bucket"
+ ],
+ "vocab": {
+  "kind": [
+   "관찰",
+   "결정",
+   "실패",
+   "성공",
+   "질문",
+   "기록"
+  ],
+  "region": [
+   "ARH",
+   "BLA",
+   "BLAp",
+   "BMApc",
+   "CGMe",
+   "DBh",
+   "DMH",
+   "DTA",
+   "Dt",
+   "He-X",
+   "IFH",
+   "LTu",
+   "PARA",
+   "PCom",
+   "PVHam",
+   "SG",
+   "SNR",
+   "Sm",
+   "SolG",
+   "SolIM",
+   "SolM",
+   "Tec",
+   "VM",
+   "VPLp",
+   "Ve-VI",
+   "ZI",
+   "ctx-47l",
+   "ctx-7m",
+   "ctx-8C",
+   "ctx-FFC",
+   "ctx-IFSa",
+   "ctx-IP0",
+   "ctx-PGp",
+   "ctx-PH",
+   "ctx-PeEc",
+   "ctx-STSdp",
+   "ctx-TPOJ2",
+   "ctx-VMV2",
+   "ctx-i6-8",
+   "sec-orbital_and_polar_frontal_cortex"
+  ],
+  "context": [
+   "회의",
+   "배포",
+   "검토",
+   "디버깅",
+   "설계",
+   "학습",
+   "산책",
+   "독서",
+   "통화",
+   "메일",
+   "점심",
+   "출근",
+   "퇴근",
+   "운동",
+   "면담",
+   "발표",
+   "테스트",
+   "장애",
+   "계획",
+   "회고",
+   "글쓰기",
+   "정리",
+   "요리",
+   "여행",
+   "병원",
+   "은행",
+   "쇼핑",
+   "청소",
+   "수면",
+   "명상"
+  ],
+  "run_bucket": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ "stored": [
+  {
+   "kind": "관찰",
+   "region": "DMH",
+   "context": "면담",
+   "run_bucket": 7
+  },
+  {
+   "kind": "질문",
+   "region": "PCom",
+   "context": "테스트",
+   "run_bucket": 12
+  },
+  {
+   "kind": "관찰",
+   "region": "VPLp",
+   "context": "쇼핑",
+   "run_bucket": 1
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-TPOJ2",
+   "context": "배포",
+   "run_bucket": 14
+  },
+  {
+   "kind": "질문",
+   "region": "IFH",
+   "context": "메일",
+   "run_bucket": 11
+  },
+  {
+   "kind": "결정",
+   "region": "BLA",
+   "context": "출근",
+   "run_bucket": 5
+  },
+  {
+   "kind": "결정",
+   "region": "ctx-7m",
+   "context": "면담",
+   "run_bucket": 5
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-IFSa",
+   "context": "면담",
+   "run_bucket": 12
+  },
+  {
+   "kind": "질문",
+   "region": "PCom",
+   "context": "명상",
+   "run_bucket": 17
+  },
+  {
+   "kind": "질문",
+   "region": "ARH",
+   "context": "검토",
+   "run_bucket": 12
+  },
+  {
+   "kind": "결정",
+   "region": "LTu",
+   "context": "요리",
+   "run_bucket": 7
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-8C",
+   "context": "설계",
+   "run_bucket": 11
+  },
+  {
+   "kind": "결정",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "명상",
+   "run_bucket": 16
+  },
+  {
+   "kind": "질문",
+   "region": "ZI",
+   "context": "명상",
+   "run_bucket": 8
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PH",
+   "context": "글쓰기",
+   "run_bucket": 3
+  },
+  {
+   "kind": "결정",
+   "region": "LTu",
+   "context": "회의",
+   "run_bucket": 9
+  },
+  {
+   "kind": "결정",
+   "region": "ctx-VMV2",
+   "context": "발표",
+   "run_bucket": 15
+  },
+  {
+   "kind": "관찰",
+   "region": "SNR",
+   "context": "설계",
+   "run_bucket": 6
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-PGp",
+   "context": "발표",
+   "run_bucket": 14
+  },
+  {
+   "kind": "관찰",
+   "region": "BLA",
+   "context": "독서",
+   "run_bucket": 18
+  },
+  {
+   "kind": "관찰",
+   "region": "DTA",
+   "context": "학습",
+   "run_bucket": 18
+  },
+  {
+   "kind": "기록",
+   "region": "SNR",
+   "context": "병원",
+   "run_bucket": 4
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-VMV2",
+   "context": "산책",
+   "run_bucket": 13
+  },
+  {
+   "kind": "성공",
+   "region": "DBh",
+   "context": "계획",
+   "run_bucket": 2
+  },
+  {
+   "kind": "성공",
+   "region": "SG",
+   "context": "회고",
+   "run_bucket": 5
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-TPOJ2",
+   "context": "여행",
+   "run_bucket": 19
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-IFSa",
+   "context": "산책",
+   "run_bucket": 6
+  },
+  {
+   "kind": "성공",
+   "region": "PARA",
+   "context": "정리",
+   "run_bucket": 16
+  },
+  {
+   "kind": "기록",
+   "region": "VM",
+   "context": "요리",
+   "run_bucket": 5
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-TPOJ2",
+   "context": "여행",
+   "run_bucket": 18
+  },
+  {
+   "kind": "실패",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "메일",
+   "run_bucket": 19
+  },
+  {
+   "kind": "결정",
+   "region": "He-X",
+   "context": "여행",
+   "run_bucket": 14
+  },
+  {
+   "kind": "결정",
+   "region": "PCom",
+   "context": "통화",
+   "run_bucket": 14
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-47l",
+   "context": "배포",
+   "run_bucket": 11
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-PeEc",
+   "context": "메일",
+   "run_bucket": 0
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-PeEc",
+   "context": "통화",
+   "run_bucket": 15
+  },
+  {
+   "kind": "기록",
+   "region": "PCom",
+   "context": "장애",
+   "run_bucket": 9
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-PGp",
+   "context": "산책",
+   "run_bucket": 10
+  },
+  {
+   "kind": "결정",
+   "region": "IFH",
+   "context": "여행",
+   "run_bucket": 13
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-IFSa",
+   "context": "설계",
+   "run_bucket": 12
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-FFC",
+   "context": "점심",
+   "run_bucket": 9
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-IP0",
+   "context": "설계",
+   "run_bucket": 3
+  },
+  {
+   "kind": "기록",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "배포",
+   "run_bucket": 12
+  },
+  {
+   "kind": "관찰",
+   "region": "CGMe",
+   "context": "점심",
+   "run_bucket": 0
+  },
+  {
+   "kind": "관찰",
+   "region": "ARH",
+   "context": "점심",
+   "run_bucket": 4
+  },
+  {
+   "kind": "결정",
+   "region": "Tec",
+   "context": "계획",
+   "run_bucket": 13
+  },
+  {
+   "kind": "기록",
+   "region": "Sm",
+   "context": "수면",
+   "run_bucket": 15
+  },
+  {
+   "kind": "성공",
+   "region": "PARA",
+   "context": "요리",
+   "run_bucket": 8
+  },
+  {
+   "kind": "기록",
+   "region": "IFH",
+   "context": "요리",
+   "run_bucket": 5
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-FFC",
+   "context": "회고",
+   "run_bucket": 5
+  },
+  {
+   "kind": "실패",
+   "region": "ARH",
+   "context": "독서",
+   "run_bucket": 13
+  },
+  {
+   "kind": "관찰",
+   "region": "SolM",
+   "context": "병원",
+   "run_bucket": 16
+  },
+  {
+   "kind": "결정",
+   "region": "BMApc",
+   "context": "쇼핑",
+   "run_bucket": 6
+  },
+  {
+   "kind": "관찰",
+   "region": "SNR",
+   "context": "여행",
+   "run_bucket": 10
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-PH",
+   "context": "은행",
+   "run_bucket": 1
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-47l",
+   "context": "메일",
+   "run_bucket": 12
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-8C",
+   "context": "은행",
+   "run_bucket": 2
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-IFSa",
+   "context": "검토",
+   "run_bucket": 3
+  },
+  {
+   "kind": "성공",
+   "region": "BMApc",
+   "context": "학습",
+   "run_bucket": 5
+  },
+  {
+   "kind": "기록",
+   "region": "Tec",
+   "context": "독서",
+   "run_bucket": 4
+  },
+  {
+   "kind": "결정",
+   "region": "Tec",
+   "context": "출근",
+   "run_bucket": 13
+  },
+  {
+   "kind": "결정",
+   "region": "BLA",
+   "context": "쇼핑",
+   "run_bucket": 19
+  },
+  {
+   "kind": "실패",
+   "region": "LTu",
+   "context": "회의",
+   "run_bucket": 1
+  },
+  {
+   "kind": "관찰",
+   "region": "SNR",
+   "context": "요리",
+   "run_bucket": 3
+  },
+  {
+   "kind": "실패",
+   "region": "BLAp",
+   "context": "계획",
+   "run_bucket": 8
+  },
+  {
+   "kind": "성공",
+   "region": "SolG",
+   "context": "명상",
+   "run_bucket": 1
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-PH",
+   "context": "배포",
+   "run_bucket": 6
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PeEc",
+   "context": "정리",
+   "run_bucket": 9
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PGp",
+   "context": "검토",
+   "run_bucket": 7
+  },
+  {
+   "kind": "기록",
+   "region": "BLA",
+   "context": "통화",
+   "run_bucket": 6
+  },
+  {
+   "kind": "실패",
+   "region": "PVHam",
+   "context": "회의",
+   "run_bucket": 8
+  },
+  {
+   "kind": "성공",
+   "region": "PARA",
+   "context": "병원",
+   "run_bucket": 2
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-VMV2",
+   "context": "검토",
+   "run_bucket": 2
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-IFSa",
+   "context": "산책",
+   "run_bucket": 11
+  },
+  {
+   "kind": "결정",
+   "region": "BLA",
+   "context": "퇴근",
+   "run_bucket": 11
+  },
+  {
+   "kind": "관찰",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "테스트",
+   "run_bucket": 1
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-FFC",
+   "context": "수면",
+   "run_bucket": 2
+  },
+  {
+   "kind": "실패",
+   "region": "He-X",
+   "context": "병원",
+   "run_bucket": 8
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-TPOJ2",
+   "context": "수면",
+   "run_bucket": 6
+  },
+  {
+   "kind": "질문",
+   "region": "PVHam",
+   "context": "수면",
+   "run_bucket": 11
+  },
+  {
+   "kind": "기록",
+   "region": "PARA",
+   "context": "점심",
+   "run_bucket": 9
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-TPOJ2",
+   "context": "운동",
+   "run_bucket": 1
+  },
+  {
+   "kind": "기록",
+   "region": "SNR",
+   "context": "독서",
+   "run_bucket": 5
+  },
+  {
+   "kind": "실패",
+   "region": "PVHam",
+   "context": "글쓰기",
+   "run_bucket": 16
+  },
+  {
+   "kind": "결정",
+   "region": "BLAp",
+   "context": "테스트",
+   "run_bucket": 1
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-PGp",
+   "context": "글쓰기",
+   "run_bucket": 4
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-PGp",
+   "context": "여행",
+   "run_bucket": 10
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PGp",
+   "context": "계획",
+   "run_bucket": 4
+  },
+  {
+   "kind": "관찰",
+   "region": "BLA",
+   "context": "면담",
+   "run_bucket": 11
+  },
+  {
+   "kind": "기록",
+   "region": "SNR",
+   "context": "은행",
+   "run_bucket": 11
+  },
+  {
+   "kind": "결정",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "수면",
+   "run_bucket": 13
+  },
+  {
+   "kind": "결정",
+   "region": "Sm",
+   "context": "발표",
+   "run_bucket": 11
+  },
+  {
+   "kind": "실패",
+   "region": "VM",
+   "context": "글쓰기",
+   "run_bucket": 6
+  },
+  {
+   "kind": "실패",
+   "region": "BLA",
+   "context": "발표",
+   "run_bucket": 15
+  },
+  {
+   "kind": "기록",
+   "region": "SNR",
+   "context": "통화",
+   "run_bucket": 13
+  },
+  {
+   "kind": "기록",
+   "region": "Dt",
+   "context": "검토",
+   "run_bucket": 6
+  },
+  {
+   "kind": "질문",
+   "region": "CGMe",
+   "context": "요리",
+   "run_bucket": 17
+  },
+  {
+   "kind": "성공",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "정리",
+   "run_bucket": 0
+  },
+  {
+   "kind": "기록",
+   "region": "DMH",
+   "context": "명상",
+   "run_bucket": 13
+  },
+  {
+   "kind": "실패",
+   "region": "Sm",
+   "context": "발표",
+   "run_bucket": 17
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-PeEc",
+   "context": "회의",
+   "run_bucket": 10
+  },
+  {
+   "kind": "실패",
+   "region": "IFH",
+   "context": "수면",
+   "run_bucket": 13
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-7m",
+   "context": "점심",
+   "run_bucket": 19
+  },
+  {
+   "kind": "질문",
+   "region": "PVHam",
+   "context": "산책",
+   "run_bucket": 14
+  },
+  {
+   "kind": "결정",
+   "region": "Dt",
+   "context": "독서",
+   "run_bucket": 9
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-PGp",
+   "context": "설계",
+   "run_bucket": 19
+  },
+  {
+   "kind": "성공",
+   "region": "Tec",
+   "context": "명상",
+   "run_bucket": 18
+  },
+  {
+   "kind": "성공",
+   "region": "Tec",
+   "context": "병원",
+   "run_bucket": 7
+  },
+  {
+   "kind": "결정",
+   "region": "SolG",
+   "context": "청소",
+   "run_bucket": 4
+  },
+  {
+   "kind": "질문",
+   "region": "IFH",
+   "context": "정리",
+   "run_bucket": 15
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-VMV2",
+   "context": "정리",
+   "run_bucket": 19
+  },
+  {
+   "kind": "기록",
+   "region": "BMApc",
+   "context": "병원",
+   "run_bucket": 9
+  },
+  {
+   "kind": "성공",
+   "region": "PARA",
+   "context": "쇼핑",
+   "run_bucket": 14
+  },
+  {
+   "kind": "실패",
+   "region": "PARA",
+   "context": "운동",
+   "run_bucket": 2
+  },
+  {
+   "kind": "질문",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "글쓰기",
+   "run_bucket": 13
+  },
+  {
+   "kind": "기록",
+   "region": "VM",
+   "context": "테스트",
+   "run_bucket": 16
+  },
+  {
+   "kind": "실패",
+   "region": "SG",
+   "context": "요리",
+   "run_bucket": 1
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PeEc",
+   "context": "회고",
+   "run_bucket": 11
+  },
+  {
+   "kind": "관찰",
+   "region": "SG",
+   "context": "학습",
+   "run_bucket": 11
+  },
+  {
+   "kind": "질문",
+   "region": "SNR",
+   "context": "테스트",
+   "run_bucket": 18
+  },
+  {
+   "kind": "질문",
+   "region": "DTA",
+   "context": "퇴근",
+   "run_bucket": 0
+  },
+  {
+   "kind": "결정",
+   "region": "DTA",
+   "context": "병원",
+   "run_bucket": 13
+  },
+  {
+   "kind": "결정",
+   "region": "ctx-8C",
+   "context": "통화",
+   "run_bucket": 0
+  },
+  {
+   "kind": "관찰",
+   "region": "ZI",
+   "context": "청소",
+   "run_bucket": 9
+  },
+  {
+   "kind": "기록",
+   "region": "ARH",
+   "context": "배포",
+   "run_bucket": 17
+  },
+  {
+   "kind": "실패",
+   "region": "ZI",
+   "context": "배포",
+   "run_bucket": 16
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-TPOJ2",
+   "context": "학습",
+   "run_bucket": 19
+  },
+  {
+   "kind": "관찰",
+   "region": "IFH",
+   "context": "회고",
+   "run_bucket": 13
+  },
+  {
+   "kind": "결정",
+   "region": "ZI",
+   "context": "통화",
+   "run_bucket": 18
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-FFC",
+   "context": "정리",
+   "run_bucket": 0
+  },
+  {
+   "kind": "성공",
+   "region": "ZI",
+   "context": "메일",
+   "run_bucket": 9
+  },
+  {
+   "kind": "기록",
+   "region": "ARH",
+   "context": "여행",
+   "run_bucket": 16
+  },
+  {
+   "kind": "질문",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "병원",
+   "run_bucket": 19
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PeEc",
+   "context": "점심",
+   "run_bucket": 15
+  },
+  {
+   "kind": "성공",
+   "region": "VM",
+   "context": "산책",
+   "run_bucket": 11
+  },
+  {
+   "kind": "성공",
+   "region": "BLAp",
+   "context": "독서",
+   "run_bucket": 11
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-PGp",
+   "context": "면담",
+   "run_bucket": 6
+  },
+  {
+   "kind": "결정",
+   "region": "CGMe",
+   "context": "장애",
+   "run_bucket": 6
+  },
+  {
+   "kind": "관찰",
+   "region": "Tec",
+   "context": "글쓰기",
+   "run_bucket": 19
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PeEc",
+   "context": "수면",
+   "run_bucket": 10
+  },
+  {
+   "kind": "결정",
+   "region": "SolM",
+   "context": "학습",
+   "run_bucket": 0
+  },
+  {
+   "kind": "기록",
+   "region": "Tec",
+   "context": "퇴근",
+   "run_bucket": 14
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-7m",
+   "context": "디버깅",
+   "run_bucket": 16
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-STSdp",
+   "context": "정리",
+   "run_bucket": 6
+  },
+  {
+   "kind": "관찰",
+   "region": "Tec",
+   "context": "회의",
+   "run_bucket": 17
+  },
+  {
+   "kind": "실패",
+   "region": "LTu",
+   "context": "요리",
+   "run_bucket": 9
+  },
+  {
+   "kind": "질문",
+   "region": "Dt",
+   "context": "요리",
+   "run_bucket": 2
+  },
+  {
+   "kind": "결정",
+   "region": "LTu",
+   "context": "설계",
+   "run_bucket": 5
+  },
+  {
+   "kind": "실패",
+   "region": "ZI",
+   "context": "은행",
+   "run_bucket": 0
+  },
+  {
+   "kind": "관찰",
+   "region": "CGMe",
+   "context": "병원",
+   "run_bucket": 14
+  },
+  {
+   "kind": "기록",
+   "region": "Ve-VI",
+   "context": "점심",
+   "run_bucket": 9
+  },
+  {
+   "kind": "결정",
+   "region": "LTu",
+   "context": "명상",
+   "run_bucket": 7
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-7m",
+   "context": "발표",
+   "run_bucket": 16
+  },
+  {
+   "kind": "기록",
+   "region": "BLA",
+   "context": "발표",
+   "run_bucket": 15
+  },
+  {
+   "kind": "결정",
+   "region": "BMApc",
+   "context": "쇼핑",
+   "run_bucket": 3
+  },
+  {
+   "kind": "성공",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "병원",
+   "run_bucket": 19
+  },
+  {
+   "kind": "기록",
+   "region": "SolG",
+   "context": "퇴근",
+   "run_bucket": 14
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-TPOJ2",
+   "context": "쇼핑",
+   "run_bucket": 6
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-PeEc",
+   "context": "메일",
+   "run_bucket": 16
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-IP0",
+   "context": "설계",
+   "run_bucket": 4
+  },
+  {
+   "kind": "결정",
+   "region": "DMH",
+   "context": "수면",
+   "run_bucket": 13
+  },
+  {
+   "kind": "성공",
+   "region": "SNR",
+   "context": "요리",
+   "run_bucket": 3
+  },
+  {
+   "kind": "결정",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "명상",
+   "run_bucket": 4
+  },
+  {
+   "kind": "기록",
+   "region": "VM",
+   "context": "수면",
+   "run_bucket": 5
+  },
+  {
+   "kind": "관찰",
+   "region": "He-X",
+   "context": "병원",
+   "run_bucket": 8
+  },
+  {
+   "kind": "관찰",
+   "region": "PVHam",
+   "context": "산책",
+   "run_bucket": 14
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-IFSa",
+   "context": "면담",
+   "run_bucket": 12
+  },
+  {
+   "kind": "질문",
+   "region": "PVHam",
+   "context": "퇴근",
+   "run_bucket": 0
+  },
+  {
+   "kind": "기록",
+   "region": "SolM",
+   "context": "수면",
+   "run_bucket": 15
+  },
+  {
+   "kind": "관찰",
+   "region": "IFH",
+   "context": "요리",
+   "run_bucket": 5
+  },
+  {
+   "kind": "질문",
+   "region": "DBh",
+   "context": "설계",
+   "run_bucket": 12
+  },
+  {
+   "kind": "질문",
+   "region": "SolIM",
+   "context": "정리",
+   "run_bucket": 15
+  },
+  {
+   "kind": "결정",
+   "region": "BLA",
+   "context": "회의",
+   "run_bucket": 19
+  },
+  {
+   "kind": "결정",
+   "region": "SolM",
+   "context": "발표",
+   "run_bucket": 11
+  },
+  {
+   "kind": "기록",
+   "region": "sec-orbital_and_polar_frontal_cortex",
+   "context": "검토",
+   "run_bucket": 6
+  },
+  {
+   "kind": "관찰",
+   "region": "SNR",
+   "context": "수면",
+   "run_bucket": 10
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-FFC",
+   "context": "점심",
+   "run_bucket": 9
+  },
+  {
+   "kind": "질문",
+   "region": "ZI",
+   "context": "통화",
+   "run_bucket": 18
+  },
+  {
+   "kind": "실패",
+   "region": "PVHam",
+   "context": "글쓰기",
+   "run_bucket": 17
+  },
+  {
+   "kind": "실패",
+   "region": "PVHam",
+   "context": "회의",
+   "run_bucket": 11
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-PH",
+   "context": "명상",
+   "run_bucket": 8
+  },
+  {
+   "kind": "기록",
+   "region": "ctx-47l",
+   "context": "배포",
+   "run_bucket": 8
+  },
+  {
+   "kind": "성공",
+   "region": "BMApc",
+   "context": "학습",
+   "run_bucket": 8
+  },
+  {
+   "kind": "실패",
+   "region": "SG",
+   "context": "산책",
+   "run_bucket": 1
+  },
+  {
+   "kind": "결정",
+   "region": "ctx-PH",
+   "context": "글쓰기",
+   "run_bucket": 3
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-FFC",
+   "context": "정리",
+   "run_bucket": 0
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-PeEc",
+   "context": "요리",
+   "run_bucket": 9
+  },
+  {
+   "kind": "결정",
+   "region": "ctx-7m",
+   "context": "설계",
+   "run_bucket": 5
+  },
+  {
+   "kind": "질문",
+   "region": "ctx-PeEc",
+   "context": "운동",
+   "run_bucket": 1
+  },
+  {
+   "kind": "질문",
+   "region": "PCom",
+   "context": "여행",
+   "run_bucket": 10
+  },
+  {
+   "kind": "결정",
+   "region": "LTu",
+   "context": "쇼핑",
+   "run_bucket": 5
+  },
+  {
+   "kind": "성공",
+   "region": "DMH",
+   "context": "명상",
+   "run_bucket": 13
+  },
+  {
+   "kind": "성공",
+   "region": "ctx-i6-8",
+   "context": "회고",
+   "run_bucket": 5
+  },
+  {
+   "kind": "성공",
+   "region": "IFH",
+   "context": "여행",
+   "run_bucket": 13
+  },
+  {
+   "kind": "실패",
+   "region": "ctx-PH",
+   "context": "은행",
+   "run_bucket": 1
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-PGp",
+   "context": "병원",
+   "run_bucket": 16
+  },
+  {
+   "kind": "질문",
+   "region": "PVHam",
+   "context": "요리",
+   "run_bucket": 2
+  },
+  {
+   "kind": "관찰",
+   "region": "Tec",
+   "context": "회의",
+   "run_bucket": 19
+  },
+  {
+   "kind": "관찰",
+   "region": "ctx-TPOJ2",
+   "context": "여행",
+   "run_bucket": 14
+  },
+  {
+   "kind": "결정",
+   "region": "He-X",
+   "context": "여행",
+   "run_bucket": 3
+  }
+ ],
+ "twin_pairs": [
+  [
+   80,
+   150
+  ],
+  [
+   10,
+   151
+  ],
+  [
+   142,
+   152
+  ],
+  [
+   93,
+   153
+  ],
+  [
+   52,
+   154
+  ],
+  [
+   132,
+   155
+  ],
+  [
+   141,
+   156
+  ],
+  [
+   78,
+   157
+  ],
+  [
+   34,
+   158
+  ],
+  [
+   41,
+   159
+  ],
+  [
+   90,
+   160
+  ],
+  [
+   63,
+   161
+  ],
+  [
+   12,
+   162
+  ],
+  [
+   28,
+   163
+  ],
+  [
+   77,
+   164
+  ],
+  [
+   103,
+   165
+  ],
+  [
+   7,
+   166
+  ],
+  [
+   120,
+   167
+  ],
+  [
+   46,
+   168
+  ],
+  [
+   48,
+   169
+  ],
+  [
+   39,
+   170
+  ],
+  [
+   109,
+   171
+  ],
+  [
+   61,
+   172
+  ],
+  [
+   91,
+   173
+  ],
+  [
+   95,
+   174
+  ],
+  [
+   53,
+   175
+  ],
+  [
+   40,
+   176
+  ],
+  [
+   128,
+   177
+  ],
+  [
+   83,
+   178
+  ],
+  [
+   70,
+   179
+  ],
+  [
+   13,
+   180
+  ],
+  [
+   33,
+   181
+  ],
+  [
+   58,
+   182
+  ],
+  [
+   116,
+   183
+  ],
+  [
+   14,
+   184
+  ],
+  [
+   129,
+   185
+  ],
+  [
+   145,
+   186
+  ],
+  [
+   6,
+   187
+  ],
+  [
+   81,
+   188
+  ],
+  [
+   86,
+   189
+  ],
+  [
+   147,
+   190
+  ],
+  [
+   98,
+   191
+  ],
+  [
+   49,
+   192
+  ],
+  [
+   38,
+   193
+  ],
+  [
+   54,
+   194
+  ],
+  [
+   51,
+   195
+  ],
+  [
+   146,
+   196
+  ],
+  [
+   144,
+   197
+  ],
+  [
+   29,
+   198
+  ],
+  [
+   31,
+   199
+  ]
+ ],
+ "partial": [
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PVHam",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    167
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-FFC",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "answer": [
+    76
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "쇼핑",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "answer": [
+    112
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "CGMe",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "answer": [
+    149
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "여행",
+    "run_bucket": 3
+   },
+   "missing": "region",
+   "answer": [
+    199
+   ]
+  },
+  {
+   "cue": {
+    "region": "PARA",
+    "context": "병원",
+    "run_bucket": 2
+   },
+   "missing": "kind",
+   "answer": [
+    71
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-TPOJ2",
+    "context": "배포",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "answer": [
+    3
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-IFSa",
+    "context": "산책",
+    "run_bucket": 11
+   },
+   "missing": "kind",
+   "answer": [
+    73
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "IFH",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    38
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    10
+   ]
+  },
+  {
+   "cue": {
+    "region": "IFH",
+    "context": "정리",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "answer": [
+    109
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "Tec",
+    "context": "계획"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    45
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-IFSa",
+    "context": "면담"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    7
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "VM",
+    "context": "산책"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    134
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-PeEc",
+    "context": "통화"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    35
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ZI",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "answer": [
+    148
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "회의",
+    "run_bucket": 17
+   },
+   "missing": "region",
+   "answer": [
+    144
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "SG",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    116
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "수면",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "answer": [
+    163
+   ]
+  },
+  {
+   "cue": {
+    "region": "PCom",
+    "context": "여행",
+    "run_bucket": 10
+   },
+   "missing": "kind",
+   "answer": [
+    189
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "DTA",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    120
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "테스트"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    75
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "BLAp",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "answer": [
+    64
+   ]
+  },
+  {
+   "cue": {
+    "region": "PVHam",
+    "context": "글쓰기",
+    "run_bucket": 16
+   },
+   "missing": "kind",
+   "answer": [
+    83
+   ]
+  },
+  {
+   "cue": {
+    "region": "BMApc",
+    "context": "쇼핑",
+    "run_bucket": 6
+   },
+   "missing": "kind",
+   "answer": [
+    52
+   ]
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "출근",
+    "run_bucket": 5
+   },
+   "missing": "kind",
+   "answer": [
+    5
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "BLA",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "answer": [
+    5
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-7m",
+    "context": "설계"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    187
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "요리",
+    "run_bucket": 7
+   },
+   "missing": "region",
+   "answer": [
+    10
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "answer": [
+    132
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-PeEc",
+    "context": "점심"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    133
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "명상",
+    "run_bucket": 7
+   },
+   "missing": "region",
+   "answer": [
+    151
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "He-X",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "answer": [
+    77
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ZI",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "answer": [
+    148
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "통화",
+    "run_bucket": 18
+   },
+   "missing": "region",
+   "answer": [
+    177
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ARH",
+    "run_bucket": 12
+   },
+   "missing": "context",
+   "answer": [
+    9
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "장애",
+    "run_bucket": 6
+   },
+   "missing": "region",
+   "answer": [
+    137
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "IFH",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    101
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "PVHam",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "answer": [
+    178
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SolM",
+    "run_bucket": 15
+   },
+   "missing": "context",
+   "answer": [
+    168
+   ]
+  },
+  {
+   "cue": {
+    "region": "PCom",
+    "context": "통화",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "answer": [
+    32
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "VM",
+    "context": "산책"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    134
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "면담",
+    "run_bucket": 12
+   },
+   "missing": "region",
+   "answer": [
+    7
+   ]
+  },
+  {
+   "cue": {
+    "region": "PCom",
+    "context": "명상",
+    "run_bucket": 17
+   },
+   "missing": "kind",
+   "answer": [
+    8
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-PeEc",
+    "context": "정리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    67
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "Dt",
+    "run_bucket": 9
+   },
+   "missing": "context",
+   "answer": [
+    104
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-PeEc",
+    "context": "회의"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    100
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-PGp",
+    "context": "검토",
+    "run_bucket": 7
+   },
+   "missing": "kind",
+   "answer": [
+    68
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "글쓰기",
+    "run_bucket": 19
+   },
+   "missing": "region",
+   "answer": [
+    138
+   ]
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "회의",
+    "run_bucket": 19
+   },
+   "missing": "kind",
+   "answer": [
+    172
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "Tec",
+    "context": "독서"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    59
+   ]
+  },
+  {
+   "cue": {
+    "region": "BLAp",
+    "context": "계획",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "answer": [
+    64
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "여행",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "answer": [
+    198
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "DMH",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    98
+   ]
+  },
+  {
+   "cue": {
+    "region": "LTu",
+    "context": "회의",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "answer": [
+    62
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "IFH",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    127
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "LTu",
+    "context": "회의"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    62
+   ]
+  },
+  {
+   "cue": {
+    "region": "LTu",
+    "context": "요리",
+    "run_bucket": 7
+   },
+   "missing": "kind",
+   "answer": [
+    10
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "통화",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "answer": [
+    94
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "CGMe",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "answer": [
+    43
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "IFH",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    169
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "명상",
+    "run_bucket": 16
+   },
+   "missing": "region",
+   "answer": [
+    12
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "여행",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "answer": [
+    193
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "CGMe",
+    "context": "점심"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    43
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "VM",
+    "context": "수면"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    163
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "학습",
+    "run_bucket": 8
+   },
+   "missing": "region",
+   "answer": [
+    182
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ARH",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    131
+   ]
+  },
+  {
+   "cue": {
+    "region": "IFH",
+    "context": "수면",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "answer": [
+    101
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-VMV2",
+    "run_bucket": 15
+   },
+   "missing": "context",
+   "answer": [
+    16
+   ]
+  },
+  {
+   "cue": {
+    "region": "ARH",
+    "context": "점심",
+    "run_bucket": 4
+   },
+   "missing": "kind",
+   "answer": [
+    44
+   ]
+  },
+  {
+   "cue": {
+    "region": "PCom",
+    "context": "명상",
+    "run_bucket": 17
+   },
+   "missing": "kind",
+   "answer": [
+    8
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "발표",
+    "run_bucket": 15
+   },
+   "missing": "region",
+   "answer": [
+    153
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "메일",
+    "run_bucket": 11
+   },
+   "missing": "region",
+   "answer": [
+    4
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "명상",
+    "run_bucket": 17
+   },
+   "missing": "region",
+   "answer": [
+    8
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "VM",
+    "context": "글쓰기"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    92
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "CGMe",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    96
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-TPOJ2",
+    "context": "학습"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    126
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-PeEc",
+    "run_bucket": 16
+   },
+   "missing": "context",
+   "answer": [
+    158
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "학습",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "answer": [
+    58
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "Tec",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    106
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "Tec",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "answer": [
+    144
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "BLA",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    74
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "Tec",
+    "run_bucket": 18
+   },
+   "missing": "context",
+   "answer": [
+    106
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "은행",
+    "run_bucket": 0
+   },
+   "missing": "region",
+   "answer": [
+    148
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "수면",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "answer": [
+    163
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-PH",
+    "run_bucket": 1
+   },
+   "missing": "context",
+   "answer": [
+    194
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "산책",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "answer": [
+    103
+   ]
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "회의",
+    "run_bucket": 19
+   },
+   "missing": "kind",
+   "answer": [
+    172
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PVHam",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "answer": [
+    196
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "CGMe",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    96
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "BLAp",
+    "context": "테스트"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    84
+   ]
+  },
+  {
+   "cue": {
+    "region": "He-X",
+    "context": "여행",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "answer": [
+    31
+   ]
+  },
+  {
+   "cue": {
+    "region": "VM",
+    "context": "요리",
+    "run_bucket": 5
+   },
+   "missing": "kind",
+   "answer": [
+    28
+   ]
+  },
+  {
+   "cue": {
+    "region": "ZI",
+    "context": "명상",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "answer": [
+    13
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ZI",
+    "context": "통화"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    128
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "IFH",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    169
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "메일",
+    "run_bucket": 0
+   },
+   "missing": "region",
+   "answer": [
+    34
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-PGp",
+    "context": "산책"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    37
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "산책",
+    "run_bucket": 11
+   },
+   "missing": "region",
+   "answer": [
+    73
+   ]
+  },
+  {
+   "cue": {
+    "region": "LTu",
+    "context": "회의",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "answer": [
+    15
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "글쓰기",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "answer": [
+    114
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "He-X",
+    "context": "병원"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    77
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "PCom",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "answer": [
+    32
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ARH",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    50
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ZI",
+    "context": "배포"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    125
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "PVHam",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "answer": [
+    70
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "Dt",
+    "context": "검토"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    95
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-IP0",
+    "context": "설계",
+    "run_bucket": 4
+   },
+   "missing": "kind",
+   "answer": [
+    159
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ARH",
+    "context": "점심"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    44
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "발표",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "answer": [
+    18
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "PARA",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "answer": [
+    71
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SolG",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    156
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "여행",
+    "run_bucket": 16
+   },
+   "missing": "region",
+   "answer": [
+    131
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "He-X",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "answer": [
+    31
+   ]
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "출근",
+    "run_bucket": 5
+   },
+   "missing": "kind",
+   "answer": [
+    5
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "DMH",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    191
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "메일",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "answer": [
+    130
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "회의",
+    "run_bucket": 19
+   },
+   "missing": "region",
+   "answer": [
+    197
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "병원",
+    "run_bucket": 8
+   },
+   "missing": "region",
+   "answer": [
+    164
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-7m",
+    "context": "디버깅"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    142
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-FFC",
+    "context": "정리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    129
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SNR",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    94
+   ]
+  },
+  {
+   "cue": {
+    "region": "SolM",
+    "context": "병원",
+    "run_bucket": 16
+   },
+   "missing": "kind",
+   "answer": [
+    51
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "context": "회의"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    15
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-PeEc",
+    "context": "운동"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    188
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "명상",
+    "run_bucket": 17
+   },
+   "missing": "region",
+   "answer": [
+    8
+   ]
+  },
+  {
+   "cue": {
+    "region": "ARH",
+    "context": "여행",
+    "run_bucket": 16
+   },
+   "missing": "kind",
+   "answer": [
+    131
+   ]
+  },
+  {
+   "cue": {
+    "region": "DTA",
+    "context": "퇴근",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "answer": [
+    120
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "PARA",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "answer": [
+    112
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-TPOJ2",
+    "context": "운동",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "answer": [
+    81
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "수면",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "answer": [
+    101
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-PeEc",
+    "context": "통화",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "answer": [
+    35
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "SNR",
+    "run_bucket": 3
+   },
+   "missing": "context",
+   "answer": [
+    161
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "통화",
+    "run_bucket": 6
+   },
+   "missing": "region",
+   "answer": [
+    69
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "Sm",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "answer": [
+    99
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "PCom",
+    "run_bucket": 9
+   },
+   "missing": "context",
+   "answer": [
+    36
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "BLAp",
+    "context": "독서"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    135
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "쇼핑",
+    "run_bucket": 6
+   },
+   "missing": "region",
+   "answer": [
+    157
+   ]
+  },
+  {
+   "cue": {
+    "region": "Tec",
+    "context": "퇴근",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "answer": [
+    141
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "He-X",
+    "run_bucket": 3
+   },
+   "missing": "context",
+   "answer": [
+    199
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-8C",
+    "context": "통화",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "answer": [
+    122
+   ]
+  },
+  {
+   "cue": {
+    "region": "PCom",
+    "context": "장애",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "answer": [
+    36
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    151
+   ]
+  },
+  {
+   "cue": {
+    "region": "Tec",
+    "context": "출근",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "answer": [
+    60
+   ]
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "테스트",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "answer": [
+    75
+   ]
+  },
+  {
+   "cue": {
+    "region": "Tec",
+    "context": "명상",
+    "run_bucket": 18
+   },
+   "missing": "kind",
+   "answer": [
+    106
+   ]
+  },
+  {
+   "cue": {
+    "region": "LTu",
+    "context": "회의",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "answer": [
+    15
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PVHam",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    167
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-PeEc",
+    "context": "운동",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "answer": [
+    188
+   ]
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "글쓰기",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "answer": [
+    114
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "명상",
+    "run_bucket": 4
+   },
+   "missing": "region",
+   "answer": [
+    162
+   ]
+  },
+  {
+   "cue": {
+    "region": "PARA",
+    "context": "요리",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "answer": [
+    47
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "Sm",
+    "context": "발표"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    91
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "회고",
+    "run_bucket": 11
+   },
+   "missing": "region",
+   "answer": [
+    117
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "SNR",
+    "run_bucket": 18
+   },
+   "missing": "context",
+   "answer": [
+    119
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-VMV2",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    22
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-PGp",
+    "run_bucket": 7
+   },
+   "missing": "context",
+   "answer": [
+    68
+   ]
+  },
+  {
+   "cue": {
+    "region": "PVHam",
+    "context": "수면",
+    "run_bucket": 11
+   },
+   "missing": "kind",
+   "answer": [
+    79
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "계획",
+    "run_bucket": 8
+   },
+   "missing": "region",
+   "answer": [
+    64
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "점심",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "answer": [
+    40
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-47l",
+    "context": "메일",
+    "run_bucket": 12
+   },
+   "missing": "kind",
+   "answer": [
+    55
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ZI",
+    "context": "통화"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    177
+   ]
+  },
+  {
+   "cue": {
+    "region": "SG",
+    "context": "요리",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "answer": [
+    116
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "BLAp",
+    "context": "계획"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    64
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "IFH",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    193
+   ]
+  },
+  {
+   "cue": {
+    "region": "BMApc",
+    "context": "학습",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "answer": [
+    182
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "Sm",
+    "context": "발표"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    99
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "은행",
+    "run_bucket": 1
+   },
+   "missing": "region",
+   "answer": [
+    54
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-PH",
+    "run_bucket": 3
+   },
+   "missing": "context",
+   "answer": [
+    184
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PVHam",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    167
+   ]
+  },
+  {
+   "cue": {
+    "region": "ZI",
+    "context": "메일",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "answer": [
+    130
+   ]
+  },
+  {
+   "cue": {
+    "region": "PCom",
+    "context": "통화",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "answer": [
+    32
+   ]
+  },
+  {
+   "cue": {
+    "region": "LTu",
+    "context": "회의",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "answer": [
+    15
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PCom",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    189
+   ]
+  },
+  {
+   "cue": {
+    "region": "SolG",
+    "context": "청소",
+    "run_bucket": 4
+   },
+   "missing": "kind",
+   "answer": [
+    108
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "Dt",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    146
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-PH",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "answer": [
+    180
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "점심",
+    "run_bucket": 0
+   },
+   "missing": "region",
+   "answer": [
+    43
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "정리",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "answer": [
+    67
+   ]
+  },
+  {
+   "cue": {
+    "region": "PVHam",
+    "context": "요리",
+    "run_bucket": 2
+   },
+   "missing": "kind",
+   "answer": [
+    196
+   ]
+  },
+  {
+   "cue": {
+    "region": "PVHam",
+    "context": "글쓰기",
+    "run_bucket": 17
+   },
+   "missing": "kind",
+   "answer": [
+    178
+   ]
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "배포",
+    "run_bucket": 12
+   },
+   "missing": "kind",
+   "answer": [
+    42
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "수면",
+    "run_bucket": 2
+   },
+   "missing": "region",
+   "answer": [
+    76
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "DMH",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "answer": [
+    191
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "BMApc",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "answer": [
+    182
+   ]
+  },
+  {
+   "cue": {
+    "region": "BMApc",
+    "context": "쇼핑",
+    "run_bucket": 6
+   },
+   "missing": "kind",
+   "answer": [
+    52
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "회의",
+    "run_bucket": 19
+   },
+   "missing": "region",
+   "answer": [
+    197
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ZI",
+    "run_bucket": 18
+   },
+   "missing": "context",
+   "answer": [
+    177
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "은행",
+    "run_bucket": 1
+   },
+   "missing": "region",
+   "answer": [
+    54
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "SolG",
+    "run_bucket": 1
+   },
+   "missing": "context",
+   "answer": [
+    65
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "BMApc",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "answer": [
+    58
+   ]
+  },
+  {
+   "cue": {
+    "region": "SolG",
+    "context": "청소",
+    "run_bucket": 4
+   },
+   "missing": "kind",
+   "answer": [
+    108
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PVHam",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "answer": [
+    103
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "면담",
+    "run_bucket": 12
+   },
+   "missing": "region",
+   "answer": [
+    7
+   ]
+  },
+  {
+   "cue": {
+    "region": "ARH",
+    "context": "검토",
+    "run_bucket": 12
+   },
+   "missing": "kind",
+   "answer": [
+    9
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "VM",
+    "context": "테스트"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    115
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "BLAp",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "answer": [
+    64
+   ]
+  },
+  {
+   "cue": {
+    "region": "Sm",
+    "context": "수면",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "answer": [
+    46
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "SG",
+    "run_bucket": 11
+   },
+   "missing": "context",
+   "answer": [
+    118
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ARH",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    131
+   ]
+  }
+ ],
+ "noisy": [
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "점심",
+    "run_bucket": 0
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    43
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "SolG",
+    "context": "메일",
+    "run_bucket": 11
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    4
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "BMApc",
+    "context": "병원"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    111
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "CGMe",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    167
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-IFSa",
+    "context": "장애"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    57
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-IFSa",
+    "run_bucket": 12
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    166
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "DMH",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    191
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "Sm",
+    "context": "병원",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    121
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ARH",
+    "run_bucket": 1
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    124
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-FFC",
+    "context": "산책",
+    "run_bucket": 5
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    49
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "CGMe",
+    "context": "계획",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    43
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-TPOJ2",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    126
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "면담",
+    "run_bucket": 18
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    6
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-47l",
+    "context": "수면",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    181
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "메일",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    130
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "산책",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    93
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "LTu",
+    "context": "설계"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    62
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SNR",
+    "run_bucket": 10
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    53
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PVHam",
+    "context": "쇼핑"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    79
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-i6-8",
+    "context": "산책",
+    "run_bucket": 10
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    37
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-IFSa",
+    "context": "설계",
+    "run_bucket": 2
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    39
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "BMApc",
+    "context": "장애"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    58
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "DMH",
+    "context": "정리",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    129
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ARH",
+    "run_bucket": 16
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    158
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "여행",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    29
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "설계",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    123
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "BLA",
+    "context": "정리"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    88
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "Dt",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    95
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "SolG",
+    "context": "청소",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    108
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-STSdp",
+    "context": "점심"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    43
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "SNR",
+    "run_bucket": 18
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    119
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "VM",
+    "context": "요리"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    28
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "출근",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    5
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-47l",
+    "context": "배포"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    181
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "배포",
+    "run_bucket": 6
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    69
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "DBh",
+    "context": "면담",
+    "run_bucket": 11
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    88
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "CGMe",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    146
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "SG",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    183
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-i6-8",
+    "run_bucket": 8
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    180
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "SG",
+    "context": "메일"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    118
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-PeEc",
+    "context": "산책",
+    "run_bucket": 11
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    117
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SNR",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    94
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "DBh",
+    "context": "계획",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    23
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "회고",
+    "run_bucket": 16
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    195
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "PVHam",
+    "context": "독서",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    167
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-PGp",
+    "context": "쇼핑",
+    "run_bucket": 6
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    52
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "DTA",
+    "context": "은행"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    121
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "DMH",
+    "context": "은행",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    148
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "Tec",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    60
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-VMV2",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    98
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "VM",
+    "run_bucket": 6
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    136
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "SNR",
+    "run_bucket": 7
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    17
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-FFC",
+    "context": "병원",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    176
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-IFSa",
+    "context": "면담"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    166
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "명상",
+    "run_bucket": 17
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    8
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "run_bucket": 10
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    190
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "Dt",
+    "context": "산책",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    104
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PCom",
+    "context": "통화"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    32
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "DBh",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    23
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "LTu",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    190
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "점심",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    80
+   ],
+   "difficulty": "lost"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "LTu",
+    "context": "회의"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    15
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "SG",
+    "context": "학습",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    140
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-VMV2",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    22
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "통화",
+    "run_bucket": 6
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    157
+   ],
+   "difficulty": "lost"
+  },
+  {
+   "cue": {
+    "region": "DTA",
+    "context": "학습",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    20
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-PH",
+    "context": "배포"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    14
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "LTu",
+    "context": "쇼핑"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    190
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-PeEc",
+    "run_bucket": 9
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    186
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "PARA",
+    "context": "통화",
+    "run_bucket": 2
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    113
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "PCom",
+    "context": "계획"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    36
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "산책",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    48
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "병원",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    111
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "SG",
+    "context": "회고",
+    "run_bucket": 19
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    24
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "PARA",
+    "context": "수면"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    27
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-TPOJ2",
+    "context": "배포",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    3
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "Sm",
+    "run_bucket": 15
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    91
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "CGMe",
+    "context": "점심"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    43
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-FFC",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    196
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "Dt",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    95
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-VMV2",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    22
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-8C",
+    "run_bucket": 16
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    11
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-PeEc",
+    "run_bucket": 18
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    158
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-VMV2",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    113
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "글쓰기",
+    "run_bucket": 17
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    178
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "BMApc",
+    "context": "학습",
+    "run_bucket": 19
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    182
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-PGp",
+    "context": "설계"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    136
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-PeEc",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    133
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "SG",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    116
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SolG",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    156
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "PARA",
+    "context": "운동"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    113
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-8C",
+    "context": "배포",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    122
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PARA",
+    "run_bucket": 10
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    86
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "SNR",
+    "context": "쇼핑",
+    "run_bucket": 6
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    17
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "산책",
+    "run_bucket": 6
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    26
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "명상",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    13
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "SG",
+    "context": "회고"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    24
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "쇼핑",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    61
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ZI",
+    "context": "배포",
+    "run_bucket": 7
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    125
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "회의",
+    "run_bucket": 10
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    100
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-VMV2",
+    "context": "검토",
+    "run_bucket": 18
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    72
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "정리",
+    "run_bucket": 11
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    88
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "BLA",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    74
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "명상",
+    "run_bucket": 18
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    151
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "CGMe",
+    "run_bucket": 9
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    130
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "Dt",
+    "context": "배포"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    146
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "장애",
+    "run_bucket": 15
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    93
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "정리",
+    "run_bucket": 15
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    35
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-8C",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    172
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "CGMe",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    86
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "BLA",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    112
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ARH",
+    "run_bucket": 12
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    9
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "SolIM",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    148
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "검토",
+    "run_bucket": 18
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    19
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-PGp",
+    "context": "계획"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    87
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ZI",
+    "context": "은행"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    148
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "회고",
+    "run_bucket": 11
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    117
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "SolIM",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    197
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "요리",
+    "run_bucket": 19
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    30
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "Sm",
+    "context": "발표",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    99
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "PVHam",
+    "run_bucket": 16
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    83
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "VM",
+    "run_bucket": 12
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    134
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "청소",
+    "run_bucket": 4
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    108
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "SNR",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    89
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "PCom",
+    "run_bucket": 12
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    1
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "퇴근",
+    "run_bucket": 1
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    81
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-FFC",
+    "context": "회고"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    192
+   ],
+   "difficulty": "lost"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "LTu",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    147
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "디버깅",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    192
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "학습",
+    "run_bucket": 18
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    20
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "퇴근",
+    "run_bucket": 18
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    141
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "배포",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    28
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "쇼핑",
+    "run_bucket": 0
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    190
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-i6-8",
+    "context": "정리",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    171
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-PGp",
+    "context": "회고"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    49
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-7m",
+    "run_bucket": 6
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    157
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-PH",
+    "run_bucket": 1
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    54
+   ],
+   "difficulty": "lost"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-VMV2",
+    "run_bucket": 7
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    110
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-PH",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    82
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-7m",
+    "run_bucket": 17
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    6
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "PARA",
+    "context": "발표"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    112
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "IFH",
+    "context": "산책"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    38
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "점심",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    80
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-PH",
+    "run_bucket": 18
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    14
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-VMV2",
+    "context": "면담",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    22
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-IP0",
+    "run_bucket": 9
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    159
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-7m",
+    "context": "은행"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    194
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-TPOJ2",
+    "context": "은행"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    29
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "BMApc",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    58
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "run_bucket": 6
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    174
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-PGp",
+    "context": "면담"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    136
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "PCom",
+    "run_bucket": 13
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    8
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-FFC",
+    "context": "독서"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    129
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "테스트",
+    "run_bucket": 19
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    84
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "VM",
+    "run_bucket": 0
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    28
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "Sm",
+    "context": "면담"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    166
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "BLA",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    172
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-VMV2",
+    "context": "독서"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    135
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "context": "퇴근"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    74
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-VMV2",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    110
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "IFH",
+    "context": "회고"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    193
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "회의",
+    "run_bucket": 11
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    88
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "회의",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    70
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "병원",
+    "run_bucket": 16
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    155
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "CGMe",
+    "context": "발표"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    152
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-7m",
+    "context": "여행",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    193
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "테스트",
+    "run_bucket": 2
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    84
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-47l",
+    "context": "배포",
+    "run_bucket": 10
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    181
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "DTA",
+    "context": "청소",
+    "run_bucket": 18
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    20
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "IFH",
+    "run_bucket": 3
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    14
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "설계",
+    "run_bucket": 12
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    170
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "CGMe",
+    "run_bucket": 14
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    149
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "계획",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "wrong": "kind",
+   "answer": [
+    45
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-TPOJ2",
+    "context": "운동"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    81
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "면담",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    156
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-PGp",
+    "context": "산책",
+    "run_bucket": 17
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    37
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "region": "ctx-47l",
+    "context": "쇼핑",
+    "run_bucket": 12
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    55
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ZI",
+    "context": "청소"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    130
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "BLA",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "wrong": "context",
+   "answer": [
+    93
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "Sm",
+    "context": "독서"
+   },
+   "missing": "run_bucket",
+   "wrong": "region",
+   "answer": [
+    135
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "산책",
+    "run_bucket": 7
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    165
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-IFSa",
+    "run_bucket": 12
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    39
+   ],
+   "difficulty": "lost"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-TPOJ2",
+    "run_bucket": 6
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    29
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-8C",
+    "run_bucket": 3
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    184
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "회의",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    197
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-PH",
+    "context": "은행",
+    "run_bucket": 2
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    194
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "디버깅",
+    "run_bucket": 3
+   },
+   "missing": "region",
+   "wrong": "context",
+   "answer": [
+    57
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "IFH",
+    "run_bucket": 10
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    38
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "발표",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    18
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "ctx-7m",
+    "context": "점심",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    102
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ZI",
+    "run_bucket": 9
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    130
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "CGMe",
+    "context": "점심",
+    "run_bucket": 6
+   },
+   "missing": "kind",
+   "wrong": "context",
+   "answer": [
+    137
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "Tec",
+    "context": "출근",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    60
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "배포",
+    "run_bucket": 16
+   },
+   "missing": "region",
+   "wrong": "run_bucket",
+   "answer": [
+    33
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "Ve-VI",
+    "context": "수면",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "wrong": "region",
+   "answer": [
+    160
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "Sm",
+    "run_bucket": 15
+   },
+   "missing": "context",
+   "wrong": "kind",
+   "answer": [
+    46
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "Dt",
+    "run_bucket": 2
+   },
+   "missing": "context",
+   "wrong": "region",
+   "answer": [
+    23
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "region": "SG",
+    "context": "산책",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "wrong": "run_bucket",
+   "answer": [
+    183
+   ],
+   "difficulty": "unique"
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-47l",
+    "run_bucket": 10
+   },
+   "missing": "context",
+   "wrong": "run_bucket",
+   "answer": [
+    33
+   ],
+   "difficulty": "tied"
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-PGp",
+    "context": "산책"
+   },
+   "missing": "run_bucket",
+   "wrong": "kind",
+   "answer": [
+    37
+   ],
+   "difficulty": "tied"
+  }
+ ],
+ "ambiguous": [
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "점심",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "answer": [
+    80,
+    150
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "run_bucket": 7
+   },
+   "missing": "context",
+   "answer": [
+    10,
+    151
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "region": "ctx-7m",
+    "run_bucket": 16
+   },
+   "missing": "context",
+   "answer": [
+    142,
+    152
+   ]
+  },
+  {
+   "cue": {
+    "region": "BLA",
+    "context": "발표",
+    "run_bucket": 15
+   },
+   "missing": "kind",
+   "answer": [
+    93,
+    153
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "BMApc",
+    "context": "쇼핑"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    52,
+    154
+   ]
+  },
+  {
+   "cue": {
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "병원",
+    "run_bucket": 19
+   },
+   "missing": "kind",
+   "answer": [
+    132,
+    155
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "퇴근",
+    "run_bucket": 14
+   },
+   "missing": "region",
+   "answer": [
+    141,
+    156
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-TPOJ2",
+    "run_bucket": 6
+   },
+   "missing": "context",
+   "answer": [
+    78,
+    157
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "ctx-PeEc",
+    "context": "메일"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    34,
+    158
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "ctx-IP0",
+    "context": "설계"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    41,
+    159
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "수면",
+    "run_bucket": 13
+   },
+   "missing": "region",
+   "answer": [
+    90,
+    160
+   ]
+  },
+  {
+   "cue": {
+    "region": "SNR",
+    "context": "요리",
+    "run_bucket": 3
+   },
+   "missing": "kind",
+   "answer": [
+    63,
+    161
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "sec-orbital_and_polar_frontal_cortex",
+    "context": "명상"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    12,
+    162
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "VM",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "answer": [
+    28,
+    163
+   ]
+  },
+  {
+   "cue": {
+    "region": "He-X",
+    "context": "병원",
+    "run_bucket": 8
+   },
+   "missing": "kind",
+   "answer": [
+    77,
+    164
+   ]
+  },
+  {
+   "cue": {
+    "region": "PVHam",
+    "context": "산책",
+    "run_bucket": 14
+   },
+   "missing": "kind",
+   "answer": [
+    103,
+    165
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-IFSa",
+    "context": "면담",
+    "run_bucket": 12
+   },
+   "missing": "kind",
+   "answer": [
+    7,
+    166
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "퇴근",
+    "run_bucket": 0
+   },
+   "missing": "region",
+   "answer": [
+    120,
+    167
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "수면",
+    "run_bucket": 15
+   },
+   "missing": "region",
+   "answer": [
+    46,
+    168
+   ]
+  },
+  {
+   "cue": {
+    "region": "IFH",
+    "context": "요리",
+    "run_bucket": 5
+   },
+   "missing": "kind",
+   "answer": [
+    48,
+    169
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "설계",
+    "run_bucket": 12
+   },
+   "missing": "region",
+   "answer": [
+    39,
+    170
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "정리",
+    "run_bucket": 15
+   },
+   "missing": "region",
+   "answer": [
+    109,
+    171
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "BLA",
+    "run_bucket": 19
+   },
+   "missing": "context",
+   "answer": [
+    61,
+    172
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "context": "발표",
+    "run_bucket": 11
+   },
+   "missing": "region",
+   "answer": [
+    91,
+    173
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "context": "검토",
+    "run_bucket": 6
+   },
+   "missing": "region",
+   "answer": [
+    95,
+    174
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "SNR",
+    "run_bucket": 10
+   },
+   "missing": "context",
+   "answer": [
+    53,
+    175
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-FFC",
+    "context": "점심",
+    "run_bucket": 9
+   },
+   "missing": "kind",
+   "answer": [
+    40,
+    176
+   ]
+  },
+  {
+   "cue": {
+    "region": "ZI",
+    "context": "통화",
+    "run_bucket": 18
+   },
+   "missing": "kind",
+   "answer": [
+    128,
+    177
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "PVHam",
+    "context": "글쓰기"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    83,
+    178
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "PVHam",
+    "context": "회의"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    70,
+    179
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "명상",
+    "run_bucket": 8
+   },
+   "missing": "region",
+   "answer": [
+    13,
+    180
+   ]
+  },
+  {
+   "cue": {
+    "kind": "기록",
+    "region": "ctx-47l",
+    "context": "배포"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    33,
+    181
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "region": "BMApc",
+    "context": "학습"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    58,
+    182
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "region": "SG",
+    "run_bucket": 1
+   },
+   "missing": "context",
+   "answer": [
+    116,
+    183
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-PH",
+    "context": "글쓰기",
+    "run_bucket": 3
+   },
+   "missing": "kind",
+   "answer": [
+    14,
+    184
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-FFC",
+    "context": "정리",
+    "run_bucket": 0
+   },
+   "missing": "kind",
+   "answer": [
+    129,
+    185
+   ]
+  },
+  {
+   "cue": {
+    "kind": "실패",
+    "context": "요리",
+    "run_bucket": 9
+   },
+   "missing": "region",
+   "answer": [
+    145,
+    186
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "ctx-7m",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "answer": [
+    6,
+    187
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "운동",
+    "run_bucket": 1
+   },
+   "missing": "region",
+   "answer": [
+    81,
+    188
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "여행",
+    "run_bucket": 10
+   },
+   "missing": "region",
+   "answer": [
+    86,
+    189
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "LTu",
+    "run_bucket": 5
+   },
+   "missing": "context",
+   "answer": [
+    147,
+    190
+   ]
+  },
+  {
+   "cue": {
+    "region": "DMH",
+    "context": "명상",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "answer": [
+    98,
+    191
+   ]
+  },
+  {
+   "cue": {
+    "kind": "성공",
+    "context": "회고",
+    "run_bucket": 5
+   },
+   "missing": "region",
+   "answer": [
+    49,
+    192
+   ]
+  },
+  {
+   "cue": {
+    "region": "IFH",
+    "context": "여행",
+    "run_bucket": 13
+   },
+   "missing": "kind",
+   "answer": [
+    38,
+    193
+   ]
+  },
+  {
+   "cue": {
+    "region": "ctx-PH",
+    "context": "은행",
+    "run_bucket": 1
+   },
+   "missing": "kind",
+   "answer": [
+    54,
+    194
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "context": "병원",
+    "run_bucket": 16
+   },
+   "missing": "region",
+   "answer": [
+    51,
+    195
+   ]
+  },
+  {
+   "cue": {
+    "kind": "질문",
+    "context": "요리",
+    "run_bucket": 2
+   },
+   "missing": "region",
+   "answer": [
+    146,
+    196
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "Tec",
+    "context": "회의"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    144,
+    197
+   ]
+  },
+  {
+   "cue": {
+    "kind": "관찰",
+    "region": "ctx-TPOJ2",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    29,
+    198
+   ]
+  },
+  {
+   "cue": {
+    "kind": "결정",
+    "region": "He-X",
+    "context": "여행"
+   },
+   "missing": "run_bucket",
+   "answer": [
+    31,
+    199
+   ]
+  }
+ ]
+}
