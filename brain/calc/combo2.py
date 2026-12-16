@@ -15,7 +15,7 @@ Pure functions: the analyser is passed in, there is no IO and no clock.
 import re
 
 from brain.calc import combo as C
-from brain.calc import hs_temporal_kr
+from brain.calc import hs_temporal_kr, hs_temporal_kr_week
 
 SLOTS = ("s1", "s2", "s3", "s4", "s5", "s6a", "s6b")
 
@@ -27,6 +27,9 @@ REPAIRS = (
     {"name": "A1 temporal calendar parser", "slot": "s4", "original": "temporal",
      "variant": "temporal_kr", "table": "arms",
      "impl": C.temporal_arm_with(hs_temporal_kr.parse_window)},
+    {"name": "A6 calendar parser: this week, last weekend", "slot": "s4",
+     "original": "temporal_kr", "variant": "temporal_kr_week", "table": "arms",
+     "impl": C.temporal_arm_with(hs_temporal_kr_week.parse_window)},
 )
 
 
