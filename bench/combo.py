@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from brain.calc import combo as C
-from brain.calc import nx_contrast
+from brain.calc import nx_contrast, om_recency, om_recency_abs
 
 DATA = Path(__file__).resolve().parent / "data" / "combo" / "combo.json"
 TIERS = ("T1", "T2", "T3")
@@ -289,7 +289,18 @@ TABLES = {"rules": C.S1_RULES, "arms": C.ARMS, "rescore": C.RESCORE}
 # Attempts under trial (not yet decided). A decided attempt is either kept (moved to C.REPAIRS,
 # its implementation into the combo tables) or reverted (deleted; its record stays in
 # docs/bench/combo.md).
-ATTEMPTS = {}
+
+
+def _rescore_recency_abs(rel, runs, important, now):
+    w = [om_recency.weight(i) for i in important]
+    rec = [om_recency.recency(now, r) for r in runs]
+    return om_recency_abs.recall_scores(rel, w, rec)
+
+
+ATTEMPTS = {
+    "A2": {"name": "A2 recency without scaling by the top", "slot": "s6a", "original": "recency",
+           "variant": "recency_abs", "table": "rescore", "impl": _rescore_recency_abs},
+}
 
 
 def tables_for(prior):
