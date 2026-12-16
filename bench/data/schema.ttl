@@ -1,0 +1,44 @@
+# Cardinality schema for the relations in bench/data/edges.json (branch nx-cardinality).
+# Written by hand before any implementation, from the meaning of each relation name only.
+# A relation with sh:maxCount 1 is single-valued: one object is true per subject at a time.
+# A relation with no sh:maxCount is multi-valued: several objects can be true at once.
+# One-line reason per relation in its rdfs:comment.
+
+@prefix ex:   <http://example.org/brain/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+ex:residenceCity a rdf:Property ; rdfs:label "거주 도시" ;
+    rdfs:comment "single: a person has one city of residence at a time; moving replaces it." .
+ex:assignedClient a rdf:Property ; rdfs:label "담당 고객사" ;
+    rdfs:comment "single: read as a person's client assignment; a new assignment is a handover that ends the old one (ambiguous: an account manager can also hold several)." .
+ex:assignedServer a rdf:Property ; rdfs:label "담당 서버" ;
+    rdfs:comment "single: read as a person's server assignment; a new assignment is a handover that ends the old one (ambiguous: an engineer can also run several)." .
+ex:heldCertificate a rdf:Property ; rdfs:label "보유 자격증" ;
+    rdfs:comment "multi: certificates accumulate; earning one does not end another." .
+ex:workLaptop a rdf:Property ; rdfs:label "사용 노트북" ;
+    rdfs:comment "single: one issued work laptop at a time; a new one replaces the old." .
+ex:programmingLanguage a rdf:Property ; rdfs:label "사용 언어" ;
+    rdfs:comment "multi: a developer uses several languages at once." .
+ex:team a rdf:Property ; rdfs:label "소속 팀" ;
+    rdfs:comment "single: one team in the org chart at a time." .
+ex:jobTitle a rdf:Property ; rdfs:label "직책" ;
+    rdfs:comment "single: one job title at a time; a promotion replaces it." .
+ex:project a rdf:Property ; rdfs:label "참여 프로젝트" ;
+    rdfs:comment "multi: a person can be on several projects at once." .
+ex:office a rdf:Property ; rdfs:label "출근 사무실" ;
+    rdfs:comment "single: one office a person commutes to at a time." .
+
+ex:PersonShape a sh:NodeShape ;
+    sh:targetClass ex:Person ;
+    sh:property [ sh:path ex:residenceCity ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:assignedClient ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:assignedServer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:heldCertificate ] ;
+    sh:property [ sh:path ex:workLaptop ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:programmingLanguage ] ;
+    sh:property [ sh:path ex:team ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:jobTitle ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:project ] ;
+    sh:property [ sh:path ex:office ; sh:maxCount 1 ] .
