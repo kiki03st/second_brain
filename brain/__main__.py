@@ -166,7 +166,7 @@ def relay_cmd(brain: Brain, args) -> int:
             return 2
     state = State(
         gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle, args.body, args.conflict,
-        args.surprise, memory,
+        args.surprise, args.sleep, memory,
     )
     outcome = process(brain, state, Signal(args.kind, args.content))
     result = outcome.relay
@@ -317,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
     relay_parser.add_argument(
         "--surprise", action="store_true", help="an outcome differed from the prediction (state for reward prediction error)"
     )
+    relay_parser.add_argument("--sleep", action="store_true", help="the model is asleep (state for arousal)")
     relay_parser.add_argument(
         "--memory", type=Path, metavar="PATH", help="threat memory file, read and updated (state for threat learning)"
     )

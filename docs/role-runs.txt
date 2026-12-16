@@ -557,3 +557,51 @@ $ python -m brain relay human_text 배포해줘 --role threat_learning --memory 
   생략 4  변연하 전전두피질과 편도체 사이세포 사이의 연결이 교과서에 없어 내측 전전두 섹션에서 편도체 전체로 감
 결과  완료  Amg
 
+$ python -m brain relay human_text x --role arousal
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  arousal  각성과 항상성  근거=확립(동물)
+  조건  sleep_mark  출처=design
+  단계 3  솔기핵(중뇌)이 대뇌피질로 감
+    MBRa → Cx  연결 pathway_textbook  출처=openstax_ibn
+  단계 3  솔기핵(교뇌)이 대뇌피질로 감
+    RPn → Cx  연결 pathway_textbook  출처=openstax_ibn
+  단계 3  솔기핵(연수)이 대뇌피질로 감
+    RaM → Cx  연결 pathway_textbook  출처=openstax_ibn
+  생략 1  시교차상핵에서 실방핵하 구역을 거쳐 등쪽내측 시상하부로 가는 연결이 교과서에 없음(세 영역은 구조에 있음)
+  생략 2  1단계가 없어 등쪽내측 시상하부에 주기 신호가 닿지 않고, 먹이와 체온 단서는 모형에 없음
+  생략 3  청반, 결절유두핵, 오렉신 뉴런은 교과서가 뇌 전체로 간다고만 적어 대상 영역이 없음
+  생략 3  각성핵이 시상으로 간다는 문장이 교과서에 없음
+결과  완료  Cx
+
+$ python -m brain relay human_text x --sleep --role arousal
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  x
+역할  arousal  각성과 항상성  근거=확립(동물)
+  조건  sleep_mark  출처=design
+  단계 4  시각앞 구역이 청반을 억제
+    PrOR → LC  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  시각앞 구역이 솔기핵(중뇌)을 억제
+    PrOR → MBRa  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  시각앞 구역이 솔기핵(교뇌)을 억제
+    PrOR → RPn  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  시각앞 구역이 솔기핵(연수)을 억제
+    PrOR → RaM  연결 pathway_textbook  출처=openstax_ibn
+  단계 4  시각앞 구역이 결절유두핵을 억제
+    PrOR → TM  연결 pathway_textbook  출처=openstax_ibn
+  생략 1  시교차상핵에서 실방핵하 구역을 거쳐 등쪽내측 시상하부로 가는 연결이 교과서에 없음(세 영역은 구조에 있음)
+  생략 2  1단계가 없어 등쪽내측 시상하부에 주기 신호가 닿지 않고, 먹이와 체온 단서는 모형에 없음
+  생략 3  청반, 결절유두핵, 오렉신 뉴런은 교과서가 뇌 전체로 간다고만 적어 대상 영역이 없음
+  생략 3  각성핵이 시상으로 간다는 문장이 교과서에 없음
+결과  완료  TM
+

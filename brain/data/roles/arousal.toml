@@ -1,0 +1,114 @@
+# Arousal and homeostasis (docs/brain-roles.md, "각성과 항상성"). The model runs once per command
+# and has no clock or body, so wake and sleep are a mark the human gives: awake unless --sleep.
+# Awake, the raphe nuclei go to the cortex (step 3); asleep, the preoptic region, which holds the
+# VLPO, goes to the arousal nuclei (step 4). The role starts from that state, not from an input,
+# and its result affects no other role.
+
+[role]
+id = "arousal"
+label = "각성과 항상성"
+status = "확립(동물)"
+source = "brain_roles"
+locator = "각성과 항상성"
+
+[[trigger]]
+rule = "sleep_mark"
+source = "design"
+note = "Runs whenever it is switched on. Awake unless the human marks sleep (--sleep): the model runs once per command and has no clock, so it cannot tell the time of day itself."
+
+[[segment]]
+step = 3
+label = "솔기핵(중뇌)이 대뇌피질로 감"
+path = ["MBRa", "Cx"]
+needs = "awake"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+note = "The textbook says the raphe nuclei without saying which; each of the structure's three raphe regions gets its own segment (human decision). It names the cerebral cortex, not the thalamus."
+
+[[segment]]
+step = 3
+label = "솔기핵(교뇌)이 대뇌피질로 감"
+path = ["RPn", "Cx"]
+entry = true
+needs = "awake"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+
+[[segment]]
+step = 3
+label = "솔기핵(연수)이 대뇌피질로 감"
+path = ["RaM", "Cx"]
+entry = true
+needs = "awake"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+
+[[segment]]
+step = 4
+label = "시각앞 구역이 청반을 억제"
+path = ["PrOR", "LC"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+note = "The survey names the ventrolateral preoptic nucleus; the structure has no such region, so the segment starts at the preoptic region that contains it."
+
+[[segment]]
+step = 4
+label = "시각앞 구역이 솔기핵(중뇌)을 억제"
+path = ["PrOR", "MBRa"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+
+[[segment]]
+step = 4
+label = "시각앞 구역이 솔기핵(교뇌)을 억제"
+path = ["PrOR", "RPn"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+
+[[segment]]
+step = 4
+label = "시각앞 구역이 솔기핵(연수)을 억제"
+path = ["PrOR", "RaM"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+
+[[segment]]
+step = 4
+label = "시각앞 구역이 결절유두핵을 억제"
+path = ["PrOR", "TM"]
+entry = true
+needs = "asleep"
+source = "brain_roles"
+locator = "각성과 항상성 4"
+
+[[omitted]]
+step = 1
+reason = "시교차상핵에서 실방핵하 구역을 거쳐 등쪽내측 시상하부로 가는 연결이 교과서에 없음(세 영역은 구조에 있음)"
+source = "brain_roles"
+locator = "각성과 항상성 1"
+
+[[omitted]]
+step = 2
+reason = "1단계가 없어 등쪽내측 시상하부에 주기 신호가 닿지 않고, 먹이와 체온 단서는 모형에 없음"
+source = "brain_roles"
+locator = "각성과 항상성 2"
+
+[[omitted]]
+step = 3
+reason = "청반, 결절유두핵, 오렉신 뉴런은 교과서가 뇌 전체로 간다고만 적어 대상 영역이 없음"
+source = "brain_roles"
+locator = "각성과 항상성 3"
+
+[[omitted]]
+step = 3
+reason = "각성핵이 시상으로 간다는 문장이 교과서에 없음"
+source = "brain_roles"
+locator = "각성과 항상성 3"

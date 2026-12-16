@@ -430,3 +430,83 @@ species = "human"
 source = "openstax_ibn"
 locator = "modules/m00047/index.cnxml para para-00016"
 note = "Text: top-down control from the ventromedial prefrontal cortex to the periaqueductal gray, hypothalamus, and amygdala. The structure has no ventromedial prefrontal region; the row starts at the Glasser section that holds the medial prefrontal areas and is not read as an area's connection. Added for the threat learning role."
+
+[[connection]]
+a = "MBRa"
+b = "Cx"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00105/index.cnxml para para-00020"
+note = "Text: these neurons primarily originate in a group of nuclei in the brainstem called the raphe nuclei. From the raphe nuclei, serotonergic neurons project to various parts of the brain, including the cerebral cortex. The text does not say which raphe nuclei; the row is repeated for each of the structure's three (midbrain here), as the human decided. Added for the arousal role."
+
+[[connection]]
+a = "RPn"
+b = "Cx"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00105/index.cnxml para para-00020"
+note = "Text: these neurons primarily originate in a group of nuclei in the brainstem called the raphe nuclei. From the raphe nuclei, serotonergic neurons project to various parts of the brain, including the cerebral cortex. The text does not say which raphe nuclei; the row is repeated for each of the structure's three (pontine here), as the human decided. Added for the arousal role."
+
+[[connection]]
+a = "RaM"
+b = "Cx"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00105/index.cnxml para para-00020"
+note = "Text: these neurons primarily originate in a group of nuclei in the brainstem called the raphe nuclei. From the raphe nuclei, serotonergic neurons project to various parts of the brain, including the cerebral cortex. The text does not say which raphe nuclei; the row is repeated for each of the structure's three (medullary here), as the human decided. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "LC"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: locus coeruleus. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "MBRa"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: raphe nuclei (midbrain). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "RPn"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: raphe nuclei (pontine). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "RaM"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: raphe nuclei (medullary). The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."
+
+[[connection]]
+a = "PrOR"
+b = "TM"
+directed = true
+evidence = "pathway_textbook"
+species = "human"
+source = "openstax_ibn"
+locator = "modules/m00097/index.cnxml para para-00045"
+note = "Text: there is a mutual inhibition between the sleep-promoting regions of the VLPO and the wake-promoting regions of the brainstem and hypothalamus (para-00044: the VLPO communicates back to the wake-promoting system, and inhibits these structures); the wake-promoting areas named are the locus coeruleus, the raphe nuclei and the tuberomammillary nuclei. Target here: tuberomammillary nuclei. The structure has no VLPO; the row starts at the preoptic region that contains it and is not read as another preoptic area's connection. Added for the arousal role."

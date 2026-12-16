@@ -14,7 +14,7 @@ python -m brain show <region>                  # one region: 상위 chain, 하�
 python -m brain validate                       # counts and OK, or every error and exit 1
 python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD] [--role ID ...]
                        [--urgent] [--goal TEXT] [--idle] [--body] [--conflict] [--surprise]
-                       [--memory PATH]
+                       [--sleep] [--memory PATH]
                                                # pass an outside input through its thalamic relay
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q

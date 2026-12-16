@@ -6,6 +6,7 @@ from brain.model import Brain
 from brain.pathway import Arrival
 from brain.record import Outcome, State, reached
 from brain.roles.action_selection import action_selection
+from brain.roles.arousal import arousal
 from brain.roles.attention import attend
 from brain.roles.conflict_monitoring import conflict_monitoring
 from brain.roles.declarative_memory import declarative_memory
@@ -40,6 +41,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "interoception": interoception,
     "conflict_monitoring": conflict_monitoring,
     "reward_prediction_error": reward_prediction_error,
+    "arousal": arousal,
     "threat_learning": threat_learning,
 }
 """Circuit roles in the order they run, after the relay and attention."""

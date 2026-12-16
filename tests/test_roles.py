@@ -41,6 +41,7 @@ EXAMPLES = {
     "valuation": ["relay", "attachment", "견적서.pdf", "--role", "sensory_processing", "--role", "valuation"],
     "reward_prediction_error": ["relay", "human_text", "x", "--surprise", "--role", "reward_prediction_error"],
     "working_memory": ["relay", "tool_result", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"],
+    "arousal": ["relay", "human_text", "x", "--role", "arousal"],
     "threat_learning": [
         "relay", "human_text", "배포해줘", "--goal", "배포", "--role", "threat_learning", "--memory", "{learned}",
     ],
@@ -49,6 +50,7 @@ EXAMPLES = {
 ALSO = {
     "working_memory": [["relay", "human_text", "빌드 실패", "--goal", "빌드 고치기", "--role", "working_memory"]],
     "threat_learning": [["relay", "human_text", "배포해줘", "--role", "threat_learning", "--memory", "{extinguished}"]],
+    "arousal": [["relay", "human_text", "x", "--sleep", "--role", "arousal"]],
 }
 """More commands for a role whose `if_reached` or `needs` segments depend on where the input arrived
 or on what its memory holds."""
@@ -79,7 +81,9 @@ def write_memory(path, traces):
 
 
 def holds_of(argv):
-    return MEMORIES[Path(argv[argv.index("--memory") + 1]).stem][1] if "--memory" in argv else set()
+    """The `needs` a command's state holds: the threat memory's, and asleep or awake."""
+    memory = MEMORIES[Path(argv[argv.index("--memory") + 1]).stem][1] if "--memory" in argv else set()
+    return memory | {"asleep" if "--sleep" in argv else "awake"}
 
 
 def arrival(plain):
@@ -738,3 +742,31 @@ def test_cli_a_write_that_fails_leaves_the_old_memory_file_whole(data, cli, tmp_
 def test_threat_output_to_the_hypothalamus_is_marked_design():
     [step] = [s for s in load().circuits["threat_learning"].segments if s.needs == "learned"]
     assert step.source == "design" and "names no hypothalamus" in step.note
+
+
+def arousal_steps(cli, *extra):
+    _, out, _ = cli("relay", "human_text", "x", *extra, "--role", "arousal")
+    lines = out[out.index("역할  arousal") :].splitlines()
+    return [line.split()[1] for line in lines if line.startswith("  단계 ")], lines[-1]
+
+
+def test_cli_arousal_is_awake_unless_marked_asleep(cli):
+    assert arousal_steps(cli) == (["3", "3", "3"], "결과  완료  Cx")
+    assert arousal_steps(cli, "--sleep") == (["4"] * 5, "결과  완료  TM")
+
+
+@pytest.mark.parametrize("kind", ["attachment", "tool_result", "file_edit"])
+def test_cli_arousal_starts_from_its_state_whatever_the_input(cli, kind):
+    _, out, _ = cli("relay", kind, "x", "--role", "arousal")
+    assert out.splitlines()[-1] == "결과  완료  Cx"
+
+
+def test_cli_sleep_alone_changes_nothing(cli):
+    assert cli("relay", "human_text", "x", "--sleep", "--role", "language") == cli("relay", "human_text", "x", "--role", "language")
+
+
+def test_arousal_raphe_rows_are_one_per_raphe_region():
+    brain = load()
+    raphe = {s.path[0] for s in brain.circuits["arousal"].segments if s.path[-1] == "Cx"}
+    assert raphe == {"MBRa", "RPn", "RaM"}
+    assert {s.path[-1] for s in brain.circuits["arousal"].segments if s.path[0] == "PrOR"} == raphe | {"LC", "TM"}
