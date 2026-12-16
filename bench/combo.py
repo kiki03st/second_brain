@@ -563,6 +563,10 @@ def main(argv=None):
             out(f"  {k:>2} single  {name(x[1])}  fitted {bench.fitted(x[1]) if x[1][6] == 'fixed' else ''}")
         else:
             out(f"  {k:>2} routed  T1 {name(x[1]['T1'])} | T2 {name(x[1]['T2'])} | T3 {name(x[1]['T3'])}")
+    singles = [x for x in cands if x[0] == "single"][:10]
+    out("  for reference, not a ranking step: the 10 best single combinations by the same key "
+        "(without the time tie-break)")
+    show_combo_rows(bench, [(name(x[1]), x[2], x[3]) for x in singles], out)
     if timed:
         out(f"  ties broken by median time per query on {len(sample)} dev queries: "
             f"{len(timed)} candidates timed")
