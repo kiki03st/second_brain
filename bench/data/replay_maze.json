@@ -1,0 +1,105 @@
+{
+  "generator": "bench/data/gen_replay_maze.py",
+  "seed": 20261216,
+  "maze": {
+    "rows": 6,
+    "cols": 9,
+    "start": [
+      2,
+      0
+    ],
+    "walls": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        7
+      ]
+    ],
+    "actions": {
+      "up": [
+        -1,
+        0
+      ],
+      "down": [
+        1,
+        0
+      ],
+      "left": [
+        0,
+        -1
+      ],
+      "right": [
+        0,
+        1
+      ]
+    },
+    "action_order": [
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "reward_goal": 1.0,
+    "reward_step": 0.0
+  },
+  "phases": [
+    {
+      "name": "A",
+      "goal": [
+        0,
+        8
+      ],
+      "episodes": 50
+    },
+    {
+      "name": "B",
+      "goal": [
+        5,
+        8
+      ],
+      "episodes": 30
+    }
+  ],
+  "agent": {
+    "alpha": 1.0,
+    "gamma": 0.9,
+    "inverse_temperature": 5.0,
+    "replay_per_step": 5,
+    "ps_threshold": 0.0001
+  },
+  "run_seeds": [
+    163643302,
+    943588983,
+    439869634,
+    1612440133,
+    1184098559,
+    1132827213,
+    1349566580,
+    1704271840,
+    1965850188,
+    1560106042
+  ]
+}
