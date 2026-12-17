@@ -24,6 +24,7 @@ import numpy as np
 
 from brain.calc import combo as C
 from brain.calc import decoy as D
+from brain.calc import nx_contrast
 
 SEED = D.SEED
 VARIANTS = ("V0", "VT", "VC", "VQ")
@@ -118,3 +119,32 @@ def vq_snapshot(store, now, query_tokens, seed=SEED):
     toks = query_free_tokens(store["tokens"][:nv], query_tokens, seed)
     runs, imp = permuted_stamps(store["runs"][:nv], store["important"][:nv], seed)
     return _snapshot(store["episodes"][:nv], toks, [" ".join(t) for t in toks], runs, imp)
+
+
+# ---------------------------------------------------------------- grouping many similar stores
+
+def memo_contrast(memo):
+    """The S1 contrast rule (`combo._rule_contrast`) with its merge decision remembered per pair of
+    texts in `memo` (a dict the caller owns and clears). The decision reads only the two texts, so
+    the groups are those of the plain rule; VQ's stores of one snapshot share most texts."""
+
+    def rule(texts, kiwi, sim):
+        toks = {}
+        s = sim or nx_contrast.kiwi_similarity(kiwi)
+
+        def tok(t):
+            if t not in toks:
+                toks[t] = nx_contrast.tokens(t, kiwi)
+            return toks[t]
+
+        def merges(i, j):
+            k = (texts[i], texts[j])
+            v = memo.get(k)
+            if v is None:
+                v = memo[k] = nx_contrast.decide_tokens(tok(texts[i]), tok(texts[j]), s)["action"] \
+                    == nx_contrast.MERGED
+            return v
+
+        return merges
+
+    return rule

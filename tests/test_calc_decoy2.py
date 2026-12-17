@@ -124,3 +124,17 @@ def test_query_free_tokens_drops_when_the_pool_is_all_query():
     assert D2.query_free_tokens([["a", "a"], ["a"]], ["a"]) == [[], []]
     out = D2.query_free_tokens([["a", "b"], ["c", "a"]], ["a"])
     assert [len(x) for x in out] == [2, 2] and "a" not in sum(out, [])
+
+
+def test_memo_contrast_groups_as_the_plain_rule(store, kiwi):
+    memo = {}
+    rules = dict(C.S1_RULES, contrast=D2.memo_contrast(memo))
+    for q in (["카페"], ["회의"], []):
+        snap = D2.vq_snapshot(store, 5, q)
+        plain = D.with_groups(snap, "contrast", kiwi)["root"]
+        assert D.with_groups(snap, "contrast", kiwi, rules=rules)["root"] == plain
+    assert memo
+    texts = [t for _, t in TEXTS]
+    snap = {"texts": texts}
+    assert D.with_groups(snap, "contrast", kiwi, rules=rules)["root"] == \
+        D.with_groups(snap, "contrast", kiwi)["root"]
