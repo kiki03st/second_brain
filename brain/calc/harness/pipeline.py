@@ -19,9 +19,15 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
                                          its top (an arm where the episode scores 0 adds 0)
           10. groups                     a group scores as its best member and is represented by
                                          its newest visible member; groups scoring > 0 are kept
-          11. rescoring   [rescoring]   none in H_0
+          11. rescoring   [rescoring]   per episode, before grouping (dialogue.py): evidence
+                                         only asked about in question sentences is discounted;
+                                         in an attributed store, memories by an author other
+                                         than the one the query names are down-weighted. After
+                                         grouping: recency among equal evidence (recency.py)
           12. order                      by score, ties by the representative's id
-  decide  13. decision    [decision]    answer iff the top score >= a threshold fitted to
+  decide  13. decision    [decision]    answer iff coverage (discounted when the top memory is
+                                         by another author than the named one) >= a gate and the
+                                         top score >= its stratum's threshold, all fitted to
                                          maximise accuracy on the calibration queries
   [config] the constants below.
 
@@ -33,11 +39,13 @@ import functools
 import math
 
 from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
-from brain.calc.harness import english, recency
+from brain.calc.harness import dialogue, english, recency
 
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
 BM25_B = 0.75
+Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
 
 
 # ---------------------------------------------------------------- 1. [tokenizer]
@@ -91,6 +99,7 @@ def build(episodes, kiwi):
     analyser = Analyser(kiwi)
     eps = sorted(episodes, key=lambda e: (e["run"], e["id"]))
     texts = [e["text"] for e in eps]
+    author, author_terms = dialogue.attribution(texts, lambda t: lexical_tokens(t, analyser))
     return {
         "analyser": analyser,
         "ids": [e["id"] for e in eps],
@@ -99,6 +108,9 @@ def build(episodes, kiwi):
         "texts": texts,
         "root": dedup_roots(texts, analyser),
         "tokens": [lexical_tokens(t, analyser) for t in texts],
+        "stated": [dialogue.stated_terms(t, analyser) for t in texts],
+        "author": author,
+        "author_terms": author_terms,
         "bm25": {},  # BM25 index per visible-store size, built on first use
     }
 
@@ -169,6 +181,7 @@ class Ranking(list):
 
     window = False
     coverage = 1.0
+    other_author = False
 
 
 def query_terms(store, nv, qtok):
@@ -185,6 +198,24 @@ def coverage(terms, tokens):
         return 1.0
     present = set(tokens)
     return sum(w for t, w in terms.items() if t in present) / total
+
+
+def evidence_form(scores, store, nv, terms, named):
+    """[rescoring] Per episode: a memory whose evidence sits in its questions loses up to
+    Q_DISCOUNT of its score (in proportion to the asked share); a memory by an author the query
+    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged."""
+    index = store["bm25"][nv]
+    out = list(scores)
+    for pos, s in enumerate(scores):
+        if s <= 0:
+            continue
+        share = dialogue.asked_share(index, terms, store["stated"][pos], pos)
+        if share > 0:
+            s *= 1 - Q_DISCOUNT * share
+        if dialogue.by_other_author(store["author"][pos], named):
+            s *= ATTR_WEIGHT
+        out[pos] = s
+    return out
 
 
 def rescore(order, groups, final, best_pos, rep, store, terms, current):
@@ -217,6 +248,9 @@ def search(store, query, now):
     lex = lexical_scores(store, nv, qtok)
     arms = [temporal_scores(store, nv, query, now, lex)]
     scores = fuse(lex, arms, len(qtok))
+    terms = query_terms(store, nv, qtok)
+    named = dialogue.named_authors(store["author_terms"], qtok)
+    scores = evidence_form(scores, store, nv, terms, named)
 
     root = store["root"][:nv]
     best, best_pos, rep, members = {}, {}, {}, {}
@@ -231,7 +265,6 @@ def search(store, query, now):
     final = [best[g] for g in groups]
     # Exact ties go to the newest group (its newest visible member is later in ingest order).
     order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
-    terms = query_terms(store, nv, qtok)
     order, final = rescore(order, groups, final, best_pos, rep, store, terms,
                            recency.asks_for_current(query, analyser))
 
@@ -241,6 +274,7 @@ def search(store, query, now):
         g = groups[order[0]]
         out.coverage = max(coverage(terms, store["tokens"][p])
                            for p in range(nv) if root[p] == g)
+        out.other_author = dialogue.by_other_author(store["author"][best_pos[g]], named)
     return out
 
 
@@ -248,6 +282,9 @@ def search(store, query, now):
 
 # Coverage gates tried by the calibration (0 = no gate, the old rule).
 COVERAGE_GRID = tuple(i / 10 for i in range(10))
+# Factors on the coverage of a query whose top memory is by an author it does not name (1 = no
+# discount, the old rule; tried first so it wins ties).
+ATTRIBUTION_GRID = (1.0, 0.75, 0.5, 0.25)
 # A stratum (window / no window) gets its own threshold only with this many calibration queries;
 # otherwise it uses the threshold fitted on all of them.
 MIN_STRATUM = 20
@@ -279,41 +316,53 @@ def fit_threshold(tops, correct, empty):
     return best_t, best
 
 
+def effective_coverage(ranking, factor):
+    """The ranking's coverage, times `factor` when its top memory is by an author the query does
+    not name (that memory mentions the named author rather than speaking as them)."""
+    cov = getattr(ranking, "coverage", 1.0)
+    return cov * factor if getattr(ranking, "other_author", False) else cov
+
+
 def calibrate(rankings, correct_if_answered, no_answer):
-    """Answer iff coverage >= gate and top >= the threshold of the query's stratum (names a time
-    window or not). The windowed and plain queries' fused scores live on different scales (a
-    temporal-only match scores 1/2), so one threshold cannot fit both. The gate comes from
-    COVERAGE_GRID (smallest on ties), each stratum's threshold from its own calibration queries
-    (all of them when the stratum is small). Gate 0 with equal thresholds is the old rule."""
-    rows = [(top_score(r), getattr(r, "coverage", 1.0), bool(getattr(r, "window", False)), c, e)
-            for r, c, e in zip(rankings, correct_if_answered, no_answer)]
+    """Answer iff effective coverage >= gate and top >= the threshold of the query's stratum
+    (names a time window or not). The windowed and plain queries' fused scores live on different
+    scales (a temporal-only match scores 1/2), so one threshold cannot fit both. The attribution
+    factor comes from ATTRIBUTION_GRID and the gate from COVERAGE_GRID (first on ties: no
+    discount, smallest gate), each stratum's threshold from its own calibration queries (all of
+    them when the stratum is small). Factor 1 and gate 0 with equal thresholds is the old rule."""
     best = None
-    for gate in COVERAGE_GRID:
-        # a query below the gate abstains whatever its top score
-        passed = [(t, w, c, e) for t, cov, w, c, e in rows if cov >= gate]
-        fixed = sum(e for _, cov, _, _, e in rows if cov < gate)
-        pooled, pooled_acc = fit_threshold([t for t, *_ in passed], [c for *_, c, _ in passed],
-                                           [e for *_, e in passed])
-        thr, acc = {}, fixed
-        for w in (False, True):
-            part = [(t, c, e) for t, ww, c, e in passed if ww == w]
-            n_all = sum(1 for row in rows if row[2] == w)
-            if n_all >= MIN_STRATUM:
-                thr[w], a = fit_threshold(*zip(*part)) if part else (-math.inf, 0)
-            else:
-                thr[w] = pooled
-                a = sum((c if t >= pooled else e) for t, c, e in part)
-            acc += a
-        if best is None or acc > best[0]:
-            best = (acc, gate, thr)
-    _, gate, thr = best
-    return {"gate": gate, "threshold": thr[False], "threshold_window": thr[True]}
+    for factor in ATTRIBUTION_GRID:
+        rows = [(top_score(r), effective_coverage(r, factor), bool(getattr(r, "window", False)),
+                 c, e) for r, c, e in zip(rankings, correct_if_answered, no_answer)]
+        for gate in COVERAGE_GRID:
+            # a query below the gate abstains whatever its top score
+            passed = [(t, w, c, e) for t, cov, w, c, e in rows if cov >= gate]
+            fixed = sum(e for _, cov, _, _, e in rows if cov < gate)
+            pooled, _ = fit_threshold([t for t, *_ in passed], [c for *_, c, _ in passed],
+                                      [e for *_, e in passed])
+            thr, acc = {}, fixed
+            for w in (False, True):
+                part = [(t, c, e) for t, ww, c, e in passed if ww == w]
+                n_all = sum(1 for row in rows if row[2] == w)
+                if n_all >= MIN_STRATUM:
+                    thr[w], a = fit_threshold(*zip(*part)) if part else (-math.inf, 0)
+                else:
+                    thr[w] = pooled
+                    a = sum((c if t >= pooled else e) for t, c, e in part)
+                acc += a
+            if best is None or acc > best[0]:
+                best = (acc, factor, gate, thr)
+    _, factor, gate, thr = best
+    return {"attribution": factor, "gate": gate, "threshold": thr[False],
+            "threshold_window": thr[True]}
 
 
 def decide(ranking, params):
     """True to return the top group, False to abstain."""
     top = top_score(ranking)
-    if top == -math.inf or getattr(ranking, "coverage", 1.0) < params["gate"]:
+    if top == -math.inf:
+        return False
+    if effective_coverage(ranking, params.get("attribution", 1.0)) < params["gate"]:
         return False
     key = "threshold_window" if getattr(ranking, "window", False) else "threshold"
     return top >= params[key]
