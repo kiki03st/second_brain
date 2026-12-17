@@ -37,7 +37,7 @@ def header(text):
 
 
 def body(text):
-    """`text` without its author header (all of it when it has none)."""
+    """`text` minus its author header; unchanged if headerless."""
     m = _HEADER.match(text)
     return text[m.end():] if m else text
 
