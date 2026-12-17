@@ -1,0 +1,21 @@
+KLUE-MRC v1.1 (KLUE: Korean Language Understanding Evaluation), dev split
+
+File:     klue-mrc-v1.1_dev.json (unchanged copy)
+Source:   https://github.com/KLUE-benchmark/KLUE, klue_benchmark/klue-mrc-v1.1/klue-mrc-v1.1_dev.json
+          at commit 3efd98708a40ff49251fddde35453f8fbb11f536
+          https://github.com/KLUE-benchmark/KLUE/blob/3efd98708a40ff49251fddde35453f8fbb11f536/klue_benchmark/klue-mrc-v1.1/klue-mrc-v1.1_dev.json
+sha256:   b31bb073e47cdeb19f2f1bae03d916ecabf945140334c75842d6994f700d4f47
+Authors:  Sungjoon Park, Jihyung Moon, Sungdong Kim, Won Ik Cho, Jiyoon Han, Jangwon Park,
+          Chisung Song, Junseong Kim, Yongsook Song, Taehwan Oh, Joohong Lee, Juhyun Oh,
+          Sungwon Lyu, Younghoon Jeong, Inkwon Lee, Sangwoo Seo, Dongjun Lee, Hyunwoo Kim,
+          Myeonghwa Lee, Seongbo Jang, Seungwon Do, Sunkyoung Kim, Kyungtae Lim, Jongwon Lee,
+          Kyumin Park, Jamin Shin, Seonghyun Kim, Lucy Park, Alice Oh, Jungwoo Ha, Kyunghyun Cho
+Paper:    "KLUE: Korean Language Understanding Evaluation", NeurIPS 2021 Datasets and
+          Benchmarks Track (arXiv:2105.09680)
+Licence:  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+          https://creativecommons.org/licenses/by-sa/4.0/
+
+The raw file is committed unchanged. episodes.json, queries.json and meta.json are adapted from it
+by convert.py in this directory (paragraphs become episodes, questions become queries, see
+convert.py); they are adapted material under the same licence, CC BY-SA 4.0. Only the dev file
+is used. The raw file is data: read it with `python -I`, never execute it.
