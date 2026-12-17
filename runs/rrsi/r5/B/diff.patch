@@ -1,0 +1,183 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 753df66..6bb9f60 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -33,9 +33,10 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+                                          grouping: recency among equal evidence (recency.py)
+           12. order                      by score, ties by the representative's id
+   decide  13. decision    [decision]    answer iff coverage (discounted when the top memory is
+-                                         by another author than the named one) >= a gate and the
+-                                         top score >= its stratum's threshold, all fitted to
+-                                         maximise accuracy on the calibration queries
++                                         by another author than the named one; undated calendar
++                                         terms left out) >= a gate and the top score >= its
++                                         stratum's threshold (plain, window, second hop), all
++                                         fitted to maximise accuracy on the calibration queries
+   [config] the constants below.
+ 
+ Pure and deterministic: the analyser comes in with the episodes, there is no IO and no clock. The
+@@ -196,6 +197,7 @@ class Ranking(list):
+     that the top group's best-covering member contains). A plain list to every other reader."""
+ 
+     window = False
++    chain = False
+     coverage = 1.0
+     other_author = False
+ 
+@@ -207,6 +209,31 @@ def query_terms(store, nv, qtok):
+     return {t: bm25.idf(index, t) for t in dict.fromkeys(qtok)}
+ 
+ 
++# [decision] Calendar words: English month and weekday names (stemmed like every Latin token).
++CALENDAR_WORDS = frozenset(english.normalise([
++    "january", "february", "march", "april", "may", "june", "july", "august", "september",
++    "october", "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday",
++    "saturday", "sunday"]))
++
++
++def is_calendar(term):
++    """A number (with an ordinal suffix or not) or a month / weekday name."""
++    t = term.rstrip(".")
++    if t[:-2].isdigit() and t[-2:] in ("st", "nd", "rd", "th"):
++        return True
++    return t.isdigit() or t in CALENDAR_WORDS
++
++
++def coverage_terms(terms, window, store, nv):
++    """The query terms coverage weighs. In a query with no time window, a calendar term the
++    visible store never holds says when something happened, which memory text rarely spells out:
++    its absence is no evidence that a memory lacks the answer, so it is left out of the mass."""
++    if window:
++        return terms
++    df = store["bm25"][nv]["df"]
++    return {t: w for t, w in terms.items() if not (is_calendar(t) and df.get(t, 0) == 0)}
++
++
+ def coverage(terms, tokens):
+     """Share of the query's IDF mass present in `tokens`; 1 when the query has no terms."""
+     total = sum(terms.values())
+@@ -346,15 +373,17 @@ def search(store, query, now):
+         ranked = [(ranked[0][0], chain[0])] + ranked
+     out = Ranking((s, members[g]) for s, g in ranked)
+     out.window = any(x > 0 for x in arms[0])
++    out.chain = bool(chain)
++    cterms = coverage_terms(terms, out.window, store, nv)
+     if ranked:
+         if chain:
+             # a chain's evidence is the bridge's and the hop's together
+             toks = [t for p in range(nv) if root[p] in (bridge, chain[0])
+                     for t in evidence_tokens(store, p, via)]
+-            out.coverage = coverage(terms, toks)
++            out.coverage = coverage(cterms, toks)
+         else:
+             # a reply lifted by its question carries the question's terms as its evidence
+-            out.coverage = max(coverage(terms, evidence_tokens(store, p, via))
++            out.coverage = max(coverage(cterms, evidence_tokens(store, p, via))
+                                for p in range(nv) if root[p] == bridge)
+         # attribution is the bridge's: the hop is reached through it, not by its own author
+         out.other_author = dialogue.by_other_author(store["author"][best_pos[bridge]], named)
+@@ -384,9 +413,24 @@ COVERAGE_GRID = tuple(i / 10 for i in range(10))
+ # Factors on the coverage of a query whose top memory is by an author it does not name (1 = no
+ # discount, the old rule; tried first so it wins ties).
+ ATTRIBUTION_GRID = (1.0, 0.75, 0.5, 0.25)
+-# A stratum (window / no window) gets its own threshold only with this many calibration queries;
+-# otherwise it uses the threshold fitted on all of them.
++# A stratum gets its own threshold outright with this many calibration queries. A smaller stratum
++# gets one only if its own threshold beats the pooled one under leave-one-out (each of its queries
++# decided by a threshold fitted without it): with few queries an in-sample fit is optimistic, and
++# held-out accuracy is the standard small-sample check. Below MIN_LOO queries it uses the pooled
++# threshold.
+ MIN_STRATUM = 20
++MIN_LOO = 5
++# The strata: a ranking led by a second hop (graph.py) scores at its bridge's score, which says how
++# well the query matched the bridge, not the hop, so it is calibrated apart; otherwise the query
++# names a time window or not.
++STRATA = ("plain", "window", "chain")
++
++
++def stratum(ranking):
++    """The calibration stratum of a ranking (one of STRATA)."""
++    if getattr(ranking, "chain", False):
++        return "chain"
++    return "window" if getattr(ranking, "window", False) else "plain"
+ 
+ 
+ def top_score(ranking):
+@@ -422,17 +466,36 @@ def effective_coverage(ranking, factor):
+     return cov * factor if getattr(ranking, "other_author", False) else cov
+ 
+ 
++def stratum_threshold(part, n_all, pooled):
++    """(threshold, accuracy on `part`) for one stratum: its own fit with MIN_STRATUM calibration
++    queries; between MIN_LOO and MIN_STRATUM its own fit only if that wins under leave-one-out
++    against the pooled threshold; else the pooled threshold."""
++    if n_all >= MIN_STRATUM:
++        return fit_threshold(*zip(*part)) if part else (-math.inf, 0)
++    pooled_acc = sum((c if t >= pooled else e) for t, c, e in part)
++    if n_all >= MIN_LOO and len(part) >= MIN_LOO:
++        loo = 0
++        for i, (t, c, e) in enumerate(part):
++            rest = part[:i] + part[i + 1:]
++            thr, _ = fit_threshold(*zip(*rest))
++            loo += c if t >= thr else e
++        if loo > pooled_acc:
++            return fit_threshold(*zip(*part))
++    return pooled, pooled_acc
++
++
+ def calibrate(rankings, correct_if_answered, no_answer):
+     """Answer iff effective coverage >= gate and top >= the threshold of the query's stratum
+-    (names a time window or not). The windowed and plain queries' fused scores live on different
+-    scales (a temporal-only match scores 1/2), so one threshold cannot fit both. The attribution
+-    factor comes from ATTRIBUTION_GRID and the gate from COVERAGE_GRID (first on ties: no
+-    discount, smallest gate), each stratum's threshold from its own calibration queries (all of
+-    them when the stratum is small). Factor 1 and gate 0 with equal thresholds is the old rule."""
++    (plain, names a time window, or led by a second hop). The strata's top scores live on
++    different scales (a temporal-only match scores 1/2; a hop scores as its bridge), so one
++    threshold cannot fit them all. The attribution factor comes from ATTRIBUTION_GRID and the
++    gate from COVERAGE_GRID (first on ties: no discount, smallest gate), each stratum's threshold
++    from its own calibration queries (stratum_threshold). Factor 1 and gate 0 with equal
++    thresholds is the old rule."""
+     best = None
+     for factor in ATTRIBUTION_GRID:
+-        rows = [(top_score(r), effective_coverage(r, factor), bool(getattr(r, "window", False)),
+-                 c, e) for r, c, e in zip(rankings, correct_if_answered, no_answer)]
++        rows = [(top_score(r), effective_coverage(r, factor), stratum(r), c, e)
++                for r, c, e in zip(rankings, correct_if_answered, no_answer)]
+         for gate in COVERAGE_GRID:
+             # a query below the gate abstains whatever its top score
+             passed = [(t, w, c, e) for t, cov, w, c, e in rows if cov >= gate]
+@@ -440,20 +503,16 @@ def calibrate(rankings, correct_if_answered, no_answer):
+             pooled, _ = fit_threshold([t for t, *_ in passed], [c for *_, c, _ in passed],
+                                       [e for *_, e in passed])
+             thr, acc = {}, fixed
+-            for w in (False, True):
++            for w in STRATA:
+                 part = [(t, c, e) for t, ww, c, e in passed if ww == w]
+                 n_all = sum(1 for row in rows if row[2] == w)
+-                if n_all >= MIN_STRATUM:
+-                    thr[w], a = fit_threshold(*zip(*part)) if part else (-math.inf, 0)
+-                else:
+-                    thr[w] = pooled
+-                    a = sum((c if t >= pooled else e) for t, c, e in part)
++                thr[w], a = stratum_threshold(part, n_all, pooled)
+                 acc += a
+             if best is None or acc > best[0]:
+                 best = (acc, factor, gate, thr)
+     _, factor, gate, thr = best
+-    return {"attribution": factor, "gate": gate, "threshold": thr[False],
+-            "threshold_window": thr[True]}
++    return {"attribution": factor, "gate": gate, "threshold": thr["plain"],
++            "threshold_window": thr["window"], "threshold_chain": thr["chain"]}
+ 
+ 
+ def decide(ranking, params):
+@@ -463,5 +522,6 @@ def decide(ranking, params):
+         return False
+     if effective_coverage(ranking, params.get("attribution", 1.0)) < params["gate"]:
+         return False
+-    key = "threshold_window" if getattr(ranking, "window", False) else "threshold"
+-    return top >= params[key]
++    key = {"plain": "threshold", "window": "threshold_window",
++           "chain": "threshold_chain"}[stratum(ranking)]
++    return top >= params.get(key, params["threshold"])
