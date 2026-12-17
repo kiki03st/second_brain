@@ -32,14 +32,14 @@
    "locomo/dev"
   ]
  },
- "S_star": 0.5282674772036474,
+ "S_star": 0.5768996960486322,
  "incumbent": {
-  "t": 2,
-  "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
-  "S": 0.5282674772036474,
-  "C": 0.7060781804351198,
-  "harness_digest": "2084d0026078543a",
-  "eval": "runs/rrsi/r1/A/eval.json",
+  "t": 3,
+  "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+  "S": 0.5768996960486322,
+  "C": 0.6340142368438242,
+  "harness_digest": "4f3f7b00295a0856",
+  "eval": "runs/rrsi/r2/A/eval.json",
   "variant": "A"
  },
  "trajectory": [
@@ -60,6 +60,12 @@
    "S": 0.5282674772036474,
    "C": 0.7060781804351198,
    "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a"
+  },
+  {
+   "t": 3,
+   "S": 0.5768996960486322,
+   "C": 0.6340142368438242,
+   "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377"
   }
  ]
 }

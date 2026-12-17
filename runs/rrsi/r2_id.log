@@ -1,0 +1,20 @@
+set id  S 0.5234  C 389.82 ms/query (median of 1: 389.82)
+  combo2/test    acc@1 0.7267 (218/300)  R@3 0.8196  MRR 0.7908  params {'gate': 0.0, 'threshold': 0.8835181406733837, 'threshold_window': 0.5939026313025395}
+      combined     0.0588 (1/17)
+      distractor   1.0000 (21/21)
+      duplicate    1.0000 (21/21)
+      exact        1.0000 (85/85)
+      morph        1.0000 (22/22)
+      multihop     0.0000 (0/17)
+      noanswer     0.9111 (41/45)
+      paraphrase   0.0000 (0/17)
+      recent       0.1905 (4/21)
+      temporal     0.7647 (13/17)
+      update       0.5882 (10/17)
+  locomo/test    acc@1 0.3202 (317/990)  R@3 0.5124  MRR 0.4674  params {'gate': 0.6, 'threshold': None, 'threshold_window': None}
+      multihop     0.1064 (15/141)
+      noanswer     0.5740 (128/223)
+      open         0.1111 (5/45)
+      single       0.2684 (113/421)
+      temporal     0.3500 (56/160)
+total 538.7 s
