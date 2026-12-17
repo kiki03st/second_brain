@@ -34,6 +34,7 @@ import math
 
 from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
 from brain.calc import combo as _combo
+from brain.calc.harness import english
 
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
@@ -60,8 +61,9 @@ class Analyser:
 
 
 def lexical_tokens(text, analyser):
-    """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers."""
-    return bm25.tokenize(text, analyser)
+    """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers. Latin-script words
+    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py)."""
+    return english.normalise(bm25.tokenize(text, analyser))
 
 
 # ---------------------------------------------------------------- 3. [dedup]
@@ -151,9 +153,11 @@ def scaled(scores):
 
 def fuse(lex, arms, n_query_tokens):
     """mem0's additive fusion: the mean of BM25 through mem0's logistic curve and each arm over
-    its top; an arm where the episode scores 0 adds 0."""
+    its top; an arm where the episode scores 0 adds 0. An arm that is empty for the whole query
+    (e.g. the temporal arm when the query names no window) is left out of the mean, so a query
+    without a window is not capped at 1 / (number of arms)."""
     first = [om_hybrid.mem0_bm25_norm(b, n_query_tokens) if b > 0 else 0.0 for b in lex]
-    parts = [first] + [scaled(a) for a in arms]
+    parts = [first] + [scaled(a) for a in arms if any(x > 0 for x in a)]
     return [sum(p[k] for p in parts) / len(parts) for k in range(len(lex))]
 
 
