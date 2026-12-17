@@ -1,0 +1,17 @@
+LoCoMo: Long-term Conversational Memory benchmark
+
+File:     locomo10.json (unchanged copy)
+Source:   https://github.com/snap-research/locomo, data/locomo10.json at commit
+          3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376
+          https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json
+sha256:   79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4
+Authors:  Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri,
+          Yuwei Fang
+Paper:    "Evaluating Very Long-Term Conversational Memory of LLM Agents", ACL 2024
+          (arXiv:2402.17753)
+Licence:  Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
+          https://creativecommons.org/licenses/by-nc/4.0/
+
+episodes.json, queries.json and meta.json are derived from locomo10.json by convert.py in this
+directory (turns become episodes, qa items become queries, see convert.py) and are under the same
+licence. Non-commercial use only. The raw file is data: read it with `python -I`, never execute it.

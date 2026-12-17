@@ -1,0 +1,138 @@
+{
+ "source": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+ "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+ "seed": 7,
+ "licence": "CC BY-NC 4.0",
+ "kinds": {
+  "1": "multihop",
+  "2": "temporal",
+  "3": "open",
+  "4": "single",
+  "5": "noanswer"
+ },
+ "n_conversations": 10,
+ "n_episodes": 5882,
+ "n_queries": 1977,
+ "n_dropped": 9,
+ "dropped": [
+  {
+   "id": "conv-26:q30",
+   "category": 3,
+   "evidence": []
+  },
+  {
+   "id": "conv-26:q37",
+   "category": 1,
+   "evidence": [
+    "D8:6; D9:17"
+   ]
+  },
+  {
+   "id": "conv-26:q46",
+   "category": 3,
+   "evidence": []
+  },
+  {
+   "id": "conv-49:q31",
+   "category": 3,
+   "evidence": [
+    "D9:1 D4:4 D4:6"
+   ]
+  },
+  {
+   "id": "conv-49:q38",
+   "category": 3,
+   "evidence": [
+    "D22:1 D22:2 D9:10 D9:11"
+   ]
+  },
+  {
+   "id": "conv-49:q46",
+   "category": 3,
+   "evidence": [
+    "D21:18 D21:22 D11:15 D11:19"
+   ]
+  },
+  {
+   "id": "conv-50:q39",
+   "category": 3,
+   "evidence": []
+  },
+  {
+   "id": "conv-50:q42",
+   "category": 3,
+   "evidence": []
+  },
+  {
+   "id": "conv-50:q69",
+   "category": 2,
+   "evidence": [
+    "D30:05"
+   ]
+  }
+ ],
+ "counts": {
+  "multihop/dev": 140,
+  "multihop/test": 141,
+  "noanswer/dev": 223,
+  "noanswer/test": 223,
+  "open/dev": 44,
+  "open/test": 45,
+  "single/dev": 420,
+  "single/test": 421,
+  "temporal/dev": 160,
+  "temporal/test": 160
+ },
+ "per_conversation": {
+  "conv-26": {
+   "episodes": 419,
+   "queries": 196,
+   "now": 169
+  },
+  "conv-30": {
+   "episodes": 369,
+   "queries": 105,
+   "now": 186
+  },
+  "conv-41": {
+   "episodes": 663,
+   "queries": 193,
+   "now": 244
+  },
+  "conv-42": {
+   "episodes": 629,
+   "queries": 260,
+   "now": 296
+  },
+  "conv-43": {
+   "episodes": 680,
+   "queries": 242,
+   "now": 238
+  },
+  "conv-44": {
+   "episodes": 675,
+   "queries": 158,
+   "now": 242
+  },
+  "conv-47": {
+   "episodes": 689,
+   "queries": 190,
+   "now": 237
+  },
+  "conv-48": {
+   "episodes": 681,
+   "queries": 239,
+   "now": 242
+  },
+  "conv-49": {
+   "episodes": 509,
+   "queries": 193,
+   "now": 240
+  },
+  "conv-50": {
+   "episodes": 568,
+   "queries": 201,
+   "now": 241
+  }
+ }
+}
