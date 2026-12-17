@@ -1,0 +1,8 @@
+{
+ "argmax": "jaccard/bm25/ppr/temporal_kr_week/additive/none/fixed",
+ "S": 0.4804052684903749,
+ "combo2_dev_hits": 208,
+ "locomo_dev_hits": 264,
+ "components": 6,
+ "n_chains": 5100
+}
