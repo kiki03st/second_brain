@@ -1,0 +1,10 @@
+[
+ {
+  "component": "decision",
+  "hypothesis": "Port of r5B-E1 onto the r5A incumbent (English tokenizer). A ranking led by a second hop (graph.py) carries its bridge's score, which says how well the query matched the bridge, not the hop, so it sits on its own scale; the plain threshold (0.812) abstained on correct chains (digest mode 8). Chain-led rankings become a third calibration stratum (plain / window / chain). Small strata get a principled floor instead of the hard MIN_STRATUM=20 cut: a stratum with 5..19 calibration queries gets its own threshold only if that beats the pooled threshold under leave-one-out (each query decided by a threshold fitted without it), else the pooled one; >= 20 fits its own as before, < 5 pools. With no chains (every English store) this is the old rule. Dev sweep: combo2 237 -> 239 (14 chain rankings, 11 hit; chain threshold -inf), LoCoMo unchanged."
+ },
+ {
+  "component": "decision",
+  "hypothesis": "Port of r5B-E2 onto the r5A incumbent; CALENDAR_WORDS go through the new english.normalise, which drops 'may' as a stop word in both query and set, so it stays consistent. Port of r3B-E3 (digest runner-up B, never evaluated alone). In a query with no parsed time window, a calendar term (a number, an ordinal like 1st/10th, or an English month/weekday name) the visible store never holds says when something happened, which memory text rarely spells out; at df=0 it takes the largest idf and pulls coverage under the gate for answerable dated questions. Such terms are left out of the coverage mass only (ranking unchanged). Dev sweep: LoCoMo 435 -> 437, combo2 unchanged."
+ }
+]

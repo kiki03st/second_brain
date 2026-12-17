@@ -1,0 +1,4 @@
+[
+ {"component": "rescoring", "hypothesis": "BM25 length normalisation lets a short turn holding a subset of the query's terms outrank a longer turn holding a strict superset (digest mode 1). Lucene's classic coord factor fixes this: each lexically matched memory's score (after question discount and handoff) is multiplied by its own IDF coverage of the query to the power COORD_POWER=0.5, counting a lifted reply's question terms as its evidence. Memories matched only by the time window are exempt, since their evidence is when, not what."},
+ {"component": "rescoring", "hypothesis": "A turn whose query evidence sits entirely in its question sentences asks about the topic and states nothing; the 0.5 cap on the question discount left such turns at top-1 (digest mode 2). Q_DISCOUNT 0.5 -> 1.0 makes a fully asked memory zero evidence (partially asked ones lose proportionally more); handoff still lifts the reply because it reads the undiscounted fused score."}
+]
