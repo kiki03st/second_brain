@@ -58,7 +58,7 @@ def attribution(texts, lexical_tokens):
 
 
 def named_authors(author_terms, query_tokens):
-    """The authors the query names: every lexical term of the name occurs in the query."""
+    """The authors the query names: each lexical term of their header appears among the query tokens."""
     q = set(query_tokens)
     return frozenset(h for h, toks in author_terms.items() if toks <= q)
 
