@@ -7,7 +7,7 @@ parts of its selection side are ported in `brain/calc/rrsi_select.py` (attributi
 
 Status: **infrastructure and H_0 only; no round has been run.** The loop itself (proposer,
 analyst and critic as Opus 5.5 subagents of the main session) is run by the orchestrator with the
-commands below, and its results go in the sections marked "(to fill)".
+commands below, and its results are in "Rounds" and "Final measurement".
 
 ## Layout
 
@@ -163,12 +163,83 @@ At the end: `python -m bench.rrsi_eval --set ood --json ...` for H_0 (at its com
 `claude/calc-klue`; without it the command exits with a message). `python -m
 brain.calc.rrsi_select status` prints the frontier.
 
-## Rounds (to fill)
+## Rounds
 
-Edit history table (from `runs/rrsi/history.jsonl`), per-round decisions, trajectory, cost.
+From `runs/rrsi/history.jsonl` (evolve S, 3 runs; C seconds per evolve store). ID is the held-out
+mean logged after the round's winner was merged (`runs/rrsi/heldout.jsonl`, never used to select).
 
-## Final measurement and expectations (to fill)
+| round | winner | what the winner changed | evolve S | dS | C | ID after | loser (S, why) |
+|---|---|---|---|---|---|---|---|
+| H_0 | | | 0.4786 | | 0.624 | 0.4607 | |
+| 0 | A | English stop words, Porter stemming, empty arms left out of fusion | 0.4855 | +0.0069 | 0.628 | 0.4938 | B 0.4643, rejected (dS < 0) |
+| 1 | A | recency ties, window-aware threshold, IDF coverage gate | 0.5283 | +0.0427 | 0.706 | 0.5234 | B 0.4853, lower |
+| 2 | A | question discount 0.5, author attribution, attribution factor in the gate | 0.5769 | +0.0486 | 0.634 | 0.5744 | B 0.5566, lower |
+| 3 | A | Korean stop morphemes, **graph second hop** (port of r2B), recency versions | 0.6052 | +0.0283 | 0.680 | 0.6113 | B 0.5886, lower |
+| 4 | A | author header not indexed, question-then-answer handoff | 0.6154 | +0.0101 | 0.689 | 0.6244 | B 0.6105, lower |
+| 5 | A | English tokenizer fixes (trailing dots, stemming) | 0.6250 | +0.0096 | 0.577 | 0.6310 | B 0.6197, lower |
+| 6 | B | coord factor (IDF coverage^0.5), Q_DISCOUNT 1.0 | 0.6390 | +0.0140 | 0.667 | 0.6259 | A 0.6298, rejected by the cost rule |
+| 7 | A | near-duplicate grouping removed (identity groups) | 0.6390 | 0 | 0.009 | 0.6259 | B 0.6390, lower shaped score |
 
-R1 (ID held-out mean of the final incumbent > H_0's), R2 (OOD >= H_0 - 0.01), R3 (OOD >= the
-dev-argmax chain's), R4 (evolve-to-held-out drop <= the dev-argmax chain's), each holds / fails
-with numbers; per-kind tables; cost; deviations.
+Every winner from round 3 on moved evolve S by less than delta (0.0424) and was accepted on the
+shaped score. ID held-out rose through round 5 and fell for the first time after round 6
+(combo2 test 241 -> 231, LoCoMo test 454 -> 477).
+
+## Final measurement
+
+Final incumbent: d716534 (round 7). Files: `runs/rrsi/r8_id.json`, `runs/rrsi/ood_final.json`.
+
+| | evolve S | ID held-out | evolve - ID | OOD (KLUE, all 5841) |
+|---|---|---|---|---|
+| H_0 | 0.4786 | 0.4607 | 0.0179 | about 0.594 (*) |
+| dev-argmax chain | 0.4804 | 0.4747 | 0.0057 | about 0.547 (*) |
+| final incumbent | 0.6390 | 0.6259 | 0.0131 | **0.3256** (1902/5841) |
+
+(*) Not through `rrsi_eval --set ood`; see deviations. H_0: the KLUE bench's baseline B on the full
+set (dev 0.5978, test 0.5897), which `bench.rrsi_ood_diag` reproduces as H_0 without dedup
+(0.5934). Argmax chain: the KLUE bench's full-set row (dev 0.5536, test 0.5397). Both are the
+query-weighted mean of dev and test.
+
+| criterion | test | result |
+|---|---|---|
+| R1 | ID 0.6259 > 0.4607 | holds |
+| R2 | OOD 0.3256 >= 0.594 - 0.01 | **fails** |
+| R3 | OOD 0.3256 >= 0.547 | **fails** |
+| R4 | drop 0.0131 <= 0.0057 | **fails** |
+
+Final OOD per kind: lexical 0.103, paraphrase 0.199, noanswer 0.730; R@3 0.8865, MRR 0.633;
+fitted attribution 1.0, gate 0.6, threshold 0.914; C 327 ms per store query. Ranking keeps gold in
+the top 3, but the decision almost always abstains (always-abstain scores 0.314).
+
+### Cause of the OOD collapse
+
+`docs/bench/rrsi_ood_diag.md` (branch `claude/calc-rrsi-ood`, merged here). The round-3 graph
+second hop moves a paragraph that shares a rare proper noun with the top hit, and no query term,
+to rank 1. KLUE paragraphs are dense in proper nouns, so it fires on 3208 of 5841 queries; the hop
+target is gold in 0 of 2185 answerable cases, the displaced bridge in 1726. hit@1 falls 0.827 ->
+0.368 and the accuracy-optimal threshold abstains. Turning the hop off brings the final incumbent
+to 0.5554 on the full set; also turning the round-6 coord factor off brings it to 0.5867. The
+calibration is dev-optimal in every run. On evolve the hop fixed combo2 multihop and never fired
+on LoCoMo (English names are not tagged NNP), so selection could not see the cost.
+
+Verified by the orchestrator: a fresh rerun of `--data sample --commits r2,r3,r7 --ablations
+base,hop_off` gives r2 0.6221, r3 0.3553 -> 0.6169 hop off, r7 0.3432 -> 0.5986 hop off, equal to
+the committed sample; pytest 526 passed, 5 skipped.
+
+### Deviations
+
+- Proposers ran evolve evaluations of their own while developing (r0B, r2A, r5A about 4 runs, r5B
+  its own sweep). Selection used only the orchestrator's 3-run evaluation, but those proposers saw
+  more evolve feedback than the protocol's one evaluation per candidate.
+- The literal screen raised false positives on docstrings (for example the word "question"); the
+  affected docstrings were reworded and the Opus review judged the code.
+- r6A's C (912 ms) was measured while r6B's evaluation shared the CPU; it lost on the cost rule.
+  r6B would have won on S regardless.
+- Round 7 had no analyst; proposers used the round-6 digest and the round-7 traces.
+- r7A was repaired by the critic: dropping only the English recency cues acted as a per-benchmark
+  switch, so `recency.py` was restored and the pre-repair evaluation kept in `r7/A/pre_repair/`.
+- H_0 and the argmax chain could not run through `rrsi_eval --set ood` on full KLUE (H_0's contrast
+  dedup at 60-85 ms per pair over about 14.1M pairs; the chain's PPR at 50-61 s per query). Their
+  OOD comes from the KLUE bench (`docs/bench/klue_full.tsv`, exact prefilter and exactly verified
+  FastPPR).
+- A KLUE worker's broad `pkill` at about 06:40 UTC killed rrsi_eval pool workers of this run; the
+  affected logs show no error and a broken pool raises, so the numbers stand (inferred).
