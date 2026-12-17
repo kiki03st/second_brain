@@ -46,6 +46,7 @@ BM25_K1 = 1.2
 BM25_B = 0.75
 Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
+HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
 
 
 # ---------------------------------------------------------------- 1. [tokenizer]
@@ -100,17 +101,22 @@ def build(episodes, kiwi):
     eps = sorted(episodes, key=lambda e: (e["run"], e["id"]))
     texts = [e["text"] for e in eps]
     author, author_terms = dialogue.attribution(texts, lambda t: lexical_tokens(t, analyser))
+    ids = [e["id"] for e in eps]
+    runs = [e["run"] for e in eps]
+    # [index] An attributed memory's author header is metadata, not text: only its body is indexed.
+    indexed = [dialogue.body(t) if a is not None else t for t, a in zip(texts, author)]
     return {
         "analyser": analyser,
-        "ids": [e["id"] for e in eps],
-        "runs": [e["run"] for e in eps],
+        "ids": ids,
+        "runs": runs,
         "important": [bool(e.get("important")) for e in eps],
         "texts": texts,
         "root": dedup_roots(texts, analyser),
-        "tokens": [lexical_tokens(t, analyser) for t in texts],
+        "tokens": [lexical_tokens(t, analyser) for t in indexed],
         "stated": [dialogue.stated_terms(t, analyser) for t in texts],
         "author": author,
         "author_terms": author_terms,
+        "next_turn": dialogue.next_turns(ids, runs, author),
         "bm25": {},  # BM25 index per visible-store size, built on first use
     }
 
@@ -191,6 +197,28 @@ def query_terms(store, nv, qtok):
     return {t: bm25.idf(index, t) for t in dict.fromkeys(qtok)}
 
 
+# [decision] Calendar words: English month and weekday names (stemmed like every Latin token).
+CALENDAR_WORDS = frozenset(english.normalise([
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday",
+    "saturday", "sunday"]))
+
+
+def is_calendar(term):
+    """A number (with an ordinal suffix or not) or a month / weekday name."""
+    t = term.rstrip(".")
+    if t[:-2].isdigit() and t[-2:] in ("st", "nd", "rd", "th"):
+        return True
+    return t.isdigit() or t in CALENDAR_WORDS
+
+
+def undated_calendar(term, window, store, nv):
+    """True for a calendar term the visible store never holds, in a query with no time window:
+    the date says when something happened, which memory text rarely spells out, so its absence
+    is no evidence that the memory lacks the answer. Kept out of the coverage mass."""
+    return not window and is_calendar(term) and store["bm25"][nv]["df"].get(term, 0) == 0
+
+
 def coverage(terms, tokens):
     """Share of the query's IDF mass present in `tokens`; 1 when the query has no terms."""
     total = sum(terms.values())
@@ -216,6 +244,28 @@ def evidence_form(scores, store, nv, terms, named):
             s *= ATTR_WEIGHT
         out[pos] = s
     return out
+
+
+def handoff(scores, fused, store, nv, terms, named):
+    """[graph] Question then answer. In an attributed store a turn whose evidence sits in its
+    questions asks someone about the topic; the reply is the next turn by another author
+    (dialogue.next_turns). The reply gets at least HANDOFF x the question's fused score x its
+    asked share, if the query names no author or names the reply's. {reply: question} for the
+    replies lifted this way. A store that is not attributed is unchanged."""
+    nxt = store["next_turn"]
+    if not nxt:
+        return scores, {}
+    index = store["bm25"][nv]
+    out, via = list(scores), {}
+    for p, q in nxt.items():
+        if q >= nv or fused[p] <= 0 or (named and store["author"][q] not in named):
+            continue
+        share = dialogue.asked_share(index, terms, store["stated"][p], p)
+        lift = HANDOFF * fused[p] * share
+        if lift > out[q]:
+            out[q] = lift
+            via[q] = p
+    return out, via
 
 
 def rescore(order, groups, final, best_pos, rep, store, terms, current):
@@ -245,12 +295,14 @@ def search(store, query, now):
     analyser = store["analyser"]
     nv = visible_count(store["runs"], now)
     qtok = lexical_tokens(query, analyser)
+    named = dialogue.named_authors(store["author_terms"], qtok)
+    qtok = dialogue.without_named(qtok, store["author_terms"], named)
     lex = lexical_scores(store, nv, qtok)
     arms = [temporal_scores(store, nv, query, now, lex)]
-    scores = fuse(lex, arms, len(qtok))
+    fused = fuse(lex, arms, len(qtok))
     terms = query_terms(store, nv, qtok)
-    named = dialogue.named_authors(store["author_terms"], qtok)
-    scores = evidence_form(scores, store, nv, terms, named)
+    scores = evidence_form(fused, store, nv, terms, named)
+    scores, via = handoff(scores, fused, store, nv, terms, named)
 
     root = store["root"][:nv]
     best, best_pos, rep, members = {}, {}, {}, {}
@@ -272,7 +324,11 @@ def search(store, query, now):
     out.window = any(x > 0 for x in arms[0])
     if order:
         g = groups[order[0]]
-        out.coverage = max(coverage(terms, store["tokens"][p])
+        # a reply lifted by its question carries the question's terms as its evidence
+        cov_terms = {t: w for t, w in terms.items()
+                     if not undated_calendar(t, out.window, store, nv)}
+        out.coverage = max(coverage(cov_terms, list(store["tokens"][p]) + (
+            store["tokens"][via[p]] if p in via else []))
                            for p in range(nv) if root[p] == g)
         out.other_author = dialogue.by_other_author(store["author"][best_pos[g]], named)
     return out

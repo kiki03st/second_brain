@@ -36,6 +36,23 @@ def header(text):
     return m.group(1).strip() if m else None
 
 
+def body(text):
+    """`text` without its author header (all of it when it has none)."""
+    m = _HEADER.match(text)
+    return text[m.end():] if m else text
+
+
+def without_named(query_tokens, author_terms, named):
+    """[index] The query's lexical tokens without the header terms of the authors it names. In an
+    attributed store the header is metadata (attribution carries who wrote a memory), so the name
+    is not a text term; the tokens are kept whole when nothing else would remain."""
+    if not named:
+        return query_tokens
+    drop = frozenset().union(*(author_terms[h] for h in named))
+    rest = [t for t in query_tokens if t not in drop]
+    return rest or query_tokens
+
+
 def attribution(texts, lexical_tokens):
     """(author of each position or None, {author name: its lexical terms}) for an attributed
     store; (all None, {}) otherwise. A name must recur, at least two names must recur, and headed
@@ -66,6 +83,34 @@ def named_authors(author_terms, query_tokens):
 def by_other_author(author, named):
     """True when the memory has a known author and the query names authors, none of them it."""
     return bool(named) and author is not None and author not in named
+
+
+# ---------------------------------------------------------------- turn order
+
+_DIGITS = re.compile(r"(\d+)")
+
+
+def natural_key(ident):
+    """Sort key of an id with its digit runs compared as numbers ("x:2" before "x:10")."""
+    return tuple((0, int(p)) if p.isdigit() else (1, p) for p in _DIGITS.split(str(ident)))
+
+
+def next_turns(ids, runs, author):
+    """[graph] {position: position of the next turn} in an attributed store: within one run the
+    memories in natural id order are the turns of a conversation, and a turn's reply is the next
+    one by a different known author. Empty when the store is not attributed."""
+    if not any(a is not None for a in author):
+        return {}
+    by_run = {}
+    for pos, r in enumerate(runs):
+        by_run.setdefault(r, []).append(pos)
+    out = {}
+    for seq in by_run.values():
+        seq.sort(key=lambda p: natural_key(ids[p]))
+        for a, b in zip(seq, seq[1:]):
+            if author[a] is not None and author[b] is not None and author[a] != author[b]:
+                out[a] = b
+    return out
 
 
 # ---------------------------------------------------------------- questions
