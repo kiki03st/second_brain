@@ -1,0 +1,90 @@
+H_0 44eb003: identity roots (dedup_roots call replaced)
+r0 cc1b132: identity roots (dedup_roots call replaced)
+r1 3cd68a1: identity roots (dedup_roots call replaced)
+r2 31759a0: identity roots (dedup_roots call replaced)
+r3 ce7feee: identity roots (dedup_roots call replaced)
+r4 cdfd485: identity roots (dedup_roots call replaced)
+r5 1f9cca8: identity roots (dedup_roots call replaced)
+r6 41a0f83: identity roots (dedup_roots call replaced)
+r7 d716534: no dedup in this commit (unchanged)
+H_0   base        acc 0.6125 lex 0.882 para 0.880 noans 0.063 R@3 0.9560 MRR 0.9268 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6125 hop None params {'threshold': 0.44779410740411413} (29 s)
+H_0   hop_off     n/a
+H_0   coord_off   n/a
+H_0   qdisc_off   n/a
+H_0   attr_off    n/a
+H_0   gate_off    n/a
+H_0   kstop_off   n/a
+H_0   recency_off n/a
+H_0   hop_off+coord_off n/a
+r0    base        acc 0.6229 lex 0.846 para 0.839 noans 0.172 R@3 0.9547 MRR 0.9262 hit1 0.8926 dev 0.6322 plain dev 0.6322 all 0.6229 hop None params {'threshold': 0.9751347050673694} (28 s)
+r0    hop_off     n/a
+r0    coord_off   n/a
+r0    qdisc_off   n/a
+r0    attr_off    n/a
+r0    gate_off    n/a
+r0    kstop_off   n/a
+r0    recency_off n/a
+r0    hop_off+coord_off n/a
+r1    base        acc 0.6229 lex 0.844 para 0.843 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6229 hop None params {'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (30 s)
+r1    hop_off     n/a
+r1    coord_off   n/a
+r1    qdisc_off   n/a
+r1    attr_off    n/a
+r1    gate_off    acc 0.6229 lex 0.844 para 0.843 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6229 hop None params {'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (30 s)
+r1    kstop_off   n/a
+r1    recency_off acc 0.6229 lex 0.844 para 0.843 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6229 hop None params {'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (29 s)
+r1    hop_off+coord_off n/a
+r2    base        acc 0.6221 lex 0.844 para 0.839 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6221 hop None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (30 s)
+r2    hop_off     n/a
+r2    coord_off   n/a
+r2    qdisc_off   acc 0.6229 lex 0.844 para 0.843 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6229 hop None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (30 s)
+r2    attr_off    acc 0.6221 lex 0.844 para 0.839 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6221 hop None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (31 s)
+r2    gate_off    acc 0.6221 lex 0.844 para 0.839 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6221 hop None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (32 s)
+r2    kstop_off   n/a
+r2    recency_off acc 0.6221 lex 0.844 para 0.839 noans 0.172 R@3 0.9534 MRR 0.9261 hit1 0.8926 dev 0.6305 plain dev 0.6305 all 0.6221 hop None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9751347050673694, 'threshold_window': 0.9751347050673694} (28 s)
+r2    hop_off+coord_off n/a
+r3    base        acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (41 s)
+r3    hop_off     acc 0.6169 lex 0.833 para 0.836 noans 0.172 R@3 0.9534 MRR 0.9226 hit1 0.8862 dev 0.6305 plain dev 0.6305 all 0.6169 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.975861852775551, 'threshold_window': 0.975861852775551} (35 s)
+r3    coord_off   n/a
+r3    qdisc_off   acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (42 s)
+r3    attr_off    acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (42 s)
+r3    gate_off    acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (43 s)
+r3    kstop_off   acc 0.3588 lex 0.063 para 0.080 noans 0.950 R@3 0.9444 MRR 0.6787 hit1 0.4127 dev 0.3555 plain dev 0.3555 all 0.3588 hop 661 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999323033998, 'threshold_window': 0.9999999323033998} (42 s)
+r3    recency_off acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6766 hit1 0.4075 dev 0.3555 plain dev 0.3555 all 0.3553 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (39 s)
+r3    hop_off+coord_off n/a
+r4    base        acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (40 s)
+r4    hop_off     acc 0.6169 lex 0.833 para 0.836 noans 0.172 R@3 0.9534 MRR 0.9226 hit1 0.8862 dev 0.6305 plain dev 0.6305 all 0.6169 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.975861852775551, 'threshold_window': 0.975861852775551} (26 s)
+r4    coord_off   n/a
+r4    qdisc_off   acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (36 s)
+r4    attr_off    acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (36 s)
+r4    gate_off    acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (37 s)
+r4    kstop_off   acc 0.3588 lex 0.063 para 0.080 noans 0.950 R@3 0.9444 MRR 0.6787 hit1 0.4127 dev 0.3555 plain dev 0.3555 all 0.3588 hop 661 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999323033998, 'threshold_window': 0.9999999323033998} (39 s)
+r4    recency_off acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6766 hit1 0.4075 dev 0.3555 plain dev 0.3555 all 0.3553 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.999999981601467, 'threshold_window': 0.999999981601467} (38 s)
+r4    hop_off+coord_off n/a
+r5    base        acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (35 s)
+r5    hop_off     acc 0.6169 lex 0.833 para 0.836 noans 0.172 R@3 0.9534 MRR 0.9226 hit1 0.8862 dev 0.6305 plain dev 0.6305 all 0.6169 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9758611802442099, 'threshold_window': 0.9758611802442099} (25 s)
+r5    coord_off   n/a
+r5    qdisc_off   acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (33 s)
+r5    attr_off    acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (34 s)
+r5    gate_off    acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6747 hit1 0.4049 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (34 s)
+r5    kstop_off   acc 0.3588 lex 0.063 para 0.080 noans 0.950 R@3 0.9444 MRR 0.6787 hit1 0.4127 dev 0.3555 plain dev 0.3555 all 0.3588 hop 661 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999323007255, 'threshold_window': 0.9999999323007255} (35 s)
+r5    recency_off acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6766 hit1 0.4075 dev 0.3555 plain dev 0.3555 all 0.3553 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (36 s)
+r5    hop_off+coord_off n/a
+r6    base        acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3354 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (41 s)
+r6    hop_off     acc 0.5986 lex 0.831 para 0.866 noans 0.095 R@3 0.9521 MRR 0.9138 hit1 0.8706 dev 0.6112 plain dev 0.6112 all 0.5986 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.6205134186329135, 'threshold_window': 0.6205134186329135} (31 s)
+r6    coord_off   acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6740 hit1 0.4036 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (39 s)
+r6    qdisc_off   acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3362 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (42 s)
+r6    attr_off    acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3354 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (41 s)
+r6    gate_off    acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3354 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (38 s)
+r6    kstop_off   acc 0.3345 lex 0.046 para 0.077 noans 0.899 R@3 0.9431 MRR 0.6747 hit1 0.4101 dev 0.3433 plain dev 0.3433 all 0.3345 hop 662 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9709586315983112, 'threshold_window': 0.9709586315983112} (39 s)
+r6    recency_off acc 0.3440 lex 0.095 para 0.161 noans 0.802 R@3 0.9457 MRR 0.6726 hit1 0.4049 dev 0.3415 plain dev 0.3415 all 0.3354 hop 675 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (40 s)
+r6    hop_off+coord_off acc 0.6169 lex 0.833 para 0.836 noans 0.172 R@3 0.9534 MRR 0.9220 hit1 0.8849 dev 0.6305 plain dev 0.6305 all 0.6169 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9758611802442099, 'threshold_window': 0.9758611802442099} (28 s)
+r7    base        acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3354 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (36 s)
+r7    hop_off     acc 0.5986 lex 0.831 para 0.866 noans 0.095 R@3 0.9521 MRR 0.9138 hit1 0.8706 dev 0.6112 plain dev 0.6112 all 0.5986 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.6205134186329135, 'threshold_window': 0.6205134186329135} (28 s)
+r7    coord_off   acc 0.3553 lex 0.053 para 0.064 noans 0.966 R@3 0.9431 MRR 0.6740 hit1 0.4036 dev 0.3555 plain dev 0.3555 all 0.3553 hop 672 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9999999816010571, 'threshold_window': 0.9999999816010571} (39 s)
+r7    qdisc_off   acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3362 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (40 s)
+r7    attr_off    acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3354 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (39 s)
+r7    gate_off    acc 0.3432 lex 0.093 para 0.161 noans 0.802 R@3 0.9444 MRR 0.6707 hit1 0.4023 dev 0.3415 plain dev 0.3415 all 0.3354 hop 674 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (39 s)
+r7    kstop_off   acc 0.3345 lex 0.046 para 0.077 noans 0.899 R@3 0.9431 MRR 0.6747 hit1 0.4101 dev 0.3433 plain dev 0.3433 all 0.3345 hop 662 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9709586315983112, 'threshold_window': 0.9709586315983112} (41 s)
+r7    recency_off acc 0.3440 lex 0.095 para 0.161 noans 0.802 R@3 0.9457 MRR 0.6726 hit1 0.4049 dev 0.3415 plain dev 0.3415 all 0.3354 hop 675 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9215198039831235, 'threshold_window': 0.9709586315867644} (38 s)
+r7    hop_off+coord_off acc 0.6169 lex 0.833 para 0.836 noans 0.172 R@3 0.9534 MRR 0.9220 hit1 0.8849 dev 0.6305 plain dev 0.6305 all 0.6169 hop 0 params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9758611802442099, 'threshold_window': 0.9758611802442099} (29 s)
