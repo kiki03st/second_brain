@@ -7,9 +7,10 @@ present / latest adverbs of Korean and English; they say nothing about any parti
 
 import re
 
-# Korean: Kiwi forms of the present / latest adverbs and nouns (지금 and 현재 are tagged MAG, so
+# Korean: Kiwi forms of the present / latest adverbs and nouns, and 마지막 ("the last time")
+# (지금 and 현재 are tagged MAG, so
 # they never reach the BM25 tokens; 최근 and 요즘 are NNG).
-KOREAN_CUES = frozenset({"지금", "현재", "요즘", "요새", "최근", "최신", "근래", "이제"})
+KOREAN_CUES = frozenset({"지금", "현재", "요즘", "요새", "최근", "최신", "근래", "이제", "마지막"})
 
 # English: present / latest adverbs and adjectives, matched as whole words.
 _ENGLISH_CUES = re.compile(
