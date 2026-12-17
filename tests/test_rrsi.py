@@ -220,9 +220,46 @@ def kiwi():
     return Kiwi()
 
 
-def test_h0_reproduces_b_on_combo2(kiwi):
+H0_COMMIT = "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3"  # H_0: brain/calc/harness/ as baseline B
+
+
+@pytest.fixture(scope="module")
+def h0_root(tmp_path_factory):
+    """A checkout root holding brain/calc/harness/ exactly as at H0_COMMIT, so these tests pin
+    H_0's code and not the harness the RRSI loop has evolved since."""
+    import io
+    import subprocess
+    import tarfile
+    from pathlib import Path
+    repo = Path(__file__).resolve().parent.parent
+    tar = subprocess.run(["git", "-C", str(repo), "archive", H0_COMMIT, "brain/calc/harness"],
+                         check=True, capture_output=True).stdout
+    root = tmp_path_factory.mktemp("h0")
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+        t.extractall(root)
+    return root
+
+
+@pytest.fixture
+def h0(h0_root):
+    """H_0's harness package, loaded under brain.calc.harness; the current one is restored after."""
+    import sys
     from bench import rrsi_eval as E
-    import brain.calc.harness as H
+    name = "brain.calc.harness"
+    saved = {k: m for k, m in sys.modules.items() if k == name or k.startswith(name + ".")}
+    try:
+        h = E.load_harness(h0_root)
+        assert h.pipeline.__file__.startswith(str(h0_root))
+        yield h
+    finally:
+        for k in [k for k in sys.modules if k == name or k.startswith(name + ".")]:
+            del sys.modules[k]
+        sys.modules.update(saved)
+
+
+def test_h0_reproduces_b_on_combo2(kiwi, h0):
+    from bench import rrsi_eval as E
+    H = h0
     stores = E.load_data("combo2")
     dev, _, _, _ = E.evaluate_data(H, stores, "dev", kiwi)
     test, _, _, _ = E.evaluate_data(H, stores, "test", kiwi)
@@ -230,17 +267,39 @@ def test_h0_reproduces_b_on_combo2(kiwi):
     assert (sum(r["correct"] for r in test), len(test)) == (204, 300)  # 0.680
 
 
-def test_h0_equals_the_chain_on_a_locomo_conversation(kiwi):
+def test_h0_equals_the_chain_on_a_locomo_conversation(kiwi, h0):
     # per query identical rankings to brain.calc.combo's B on the smallest conversation; the full
     # LoCoMo reproduction (dev 0.247 / test 0.241) is in docs/bench/rrsi.md
     from bench import rrsi_eval as E
-    import brain.calc.harness as H
+    H = h0
     stores = E.load_data("locomo")
     st = min(stores, key=lambda s: len(s["episodes"]) * len(s["queries"]))
     chain = E.ChainHarness("contrast/bm25/none/temporal_kr_week/additive/none/fixed".split("/"))
     a, b = H.build(st["episodes"], kiwi), chain.build(st["episodes"], kiwi)
     for q in st["queries"]:
         assert H.search(a, q["text"], q["now"]) == chain.search(b, q["text"], q["now"])
+
+
+def test_current_harness_runs_end_to_end(kiwi):
+    # the evolving harness, whatever its numbers: build, search, calibrate and decide on a tiny store
+    import brain.calc.harness as H
+    eps = [{"id": "e1", "run": 1, "text": "카페 알바 시급이 만 원으로 정해졌다.", "important": False},
+           {"id": "e2", "run": 2, "text": "Caroline went to the LGBTQ support group", "important": True},
+           {"id": "e3", "run": 3, "text": "Melanie painted a sunrise by the lake", "important": False}]
+    store = H.build(eps, kiwi)
+    qs = [("카페 알바 시급은 얼마야?", 3), ("Where did Caroline go?", 3), ("What did Melanie paint?", 1)]
+    rankings = [H.search(store, text, now) for text, now in qs]
+    for r in rankings:
+        assert isinstance(r, list)
+        assert all(isinstance(m, list) and set(m) <= {"e1", "e2", "e3"} for _, m in r)
+        assert [s for s, _ in r] == sorted((s for s, _ in r), reverse=True)
+    assert rankings[0] and "e1" in rankings[0][0][1]
+    assert rankings[1] and "e2" in rankings[1][0][1]
+    assert all("e3" not in m for _, m in rankings[2])  # e3 is not visible at now = 1
+    params = H.calibrate(rankings, [True, True, False], [False, False, True])
+    decisions = [H.decide(r, params) for r in rankings]
+    assert all(isinstance(d, bool) for d in decisions)
+    assert H.decide([], params) is False
 
 
 def test_argmax_from_grid_tables():
