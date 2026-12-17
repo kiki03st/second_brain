@@ -1,0 +1,16 @@
+brain/calc/rrsi_select.py contains code ported from RRSI (regularized recursive
+self-improvement), https://github.com/google-research/rrsi, commit be50316:
+rrsi/schedule.py (edit_budget, budget_table), rrsi/selection.py (cost_rule, judge,
+select_round), rrsi/history.py (History, stall_flag, exploration),
+rrsi/components.py (novelty) and rrsi/calibrate.py (the noise band delta).
+
+Copyright 2026 Google LLC; Copyright 2026 The rrsi Authors.
+Licensed under the Apache License, Version 2.0; a copy is in brain/calc/LICENSE.rrsi
+and at http://www.apache.org/licenses/LICENSE-2.0. Distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
+
+Modified: the component vocabulary, the cost unit (wall seconds per query instead
+of policy tokens), delta from a query bootstrap of one deterministic evaluation,
+the hyperparameters of docs/bench/rrsi_criteria.md, and a command line for the
+orchestrator with a context printer and a denylist screen. No other file in this
+repository contains RRSI code.
