@@ -25,7 +25,10 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
           10. groups                     a group scores as its best member and is represented by
                                          its newest visible member; groups scoring > 0 are kept
           11. rescoring   [rescoring]   per episode, before grouping (dialogue.py): evidence
-                                         only asked about in question sentences is discounted;
+                                         only asked about in question sentences is discounted
+                                         (a fully asked memory is no evidence; handoff still
+                                         lifts its reply); a lexically matched memory is scaled
+                                         by its query coverage ** COORD_POWER (coord factor);
                                          in an attributed store, memories by an author other
                                          than the one the query names are down-weighted. After
                                          grouping: recency among equal evidence (recency.py)
@@ -49,7 +52,8 @@ from brain.calc.harness import dialogue, english, korean, recency
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
 BM25_B = 0.75
-Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+Q_DISCOUNT = 1.0    # [rescoring] share of an episode's score lost when all its evidence is asked
+COORD_POWER = 0.5   # [rescoring] exponent of the coverage (coord) factor on lexically matched scores
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
 ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
 HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
@@ -262,6 +266,19 @@ def handoff(scores, fused, weak, store, nv, terms, named):
     return out, weak, via
 
 
+def coord(scores, lex, store, terms, via):
+    """[rescoring] Lucene's classic coord factor: a lexically matched memory's score is scaled by
+    its own IDF coverage of the query to the power COORD_POWER, so a turn holding more of what
+    the query asks about beats a shorter one that BM25's length normalisation favours. Coverage
+    counts a lifted reply's evidence (its question's terms). A memory matched only by the time
+    window (no lexical evidence) is unchanged: its evidence is when, not what."""
+    out = list(scores)
+    for p, s in enumerate(scores):
+        if s > 0 and (lex[p] > 0 or p in via):
+            out[p] = s * coverage(terms, evidence_tokens(store, p, via)) ** COORD_POWER
+    return out
+
+
 def evidence_tokens(store, pos, via):
     """The lexical tokens that are a memory's evidence: its own, plus its question's when it is a
     reply lifted by handoff."""
@@ -314,6 +331,7 @@ def search(store, query, now):
     terms = query_terms(store, nv, qtok)
     scores, weak = evidence_form(fused, store, nv, terms, named)
     scores, weak, via = handoff(scores, fused, weak, store, nv, terms, named)
+    scores = coord(scores, lex, store, terms, via)
 
     root = store["root"][:nv]
     best, best_pos, rep, members = {}, {}, {}, {}
