@@ -1,0 +1,21 @@
+set evolve  S 0.4643  C 659.38 ms/query (median of 3: 594.48, 659.38, 664.99)
+  combo2/dev     acc@1 0.6733 (202/300)  R@3 0.7882  MRR 0.7500  params {'weight': 2.0, 'threshold': 0.9603160590413455}
+      combined     0.0000 (0/17)
+      distractor   1.0000 (21/21)
+      duplicate    1.0000 (21/21)
+      exact        1.0000 (85/85)
+      morph        1.0000 (22/22)
+      multihop     0.0000 (0/17)
+      noanswer     0.7333 (33/45)
+      paraphrase   0.0000 (0/17)
+      recent       0.2857 (6/21)
+      temporal     0.4706 (8/17)
+      update       0.3529 (6/17)
+  locomo/dev     acc@1 0.2553 (252/987)  R@3 0.4215  MRR 0.3688  params {'weight': 1.0, 'threshold': 1.0206489021833267}
+      multihop     0.0857 (12/140)
+      noanswer     0.5561 (124/223)
+      open         0.0455 (2/44)
+      single       0.1881 (79/420)
+      temporal     0.2188 (35/160)
+traces: 25 failing, 5 passing -> runs/rrsi/r0/B/traces.json
+total 1339.1 s

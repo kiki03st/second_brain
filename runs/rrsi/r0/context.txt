@@ -1,0 +1,76 @@
+{
+ "t": 0,
+ "T": 8,
+ "b_t": 3,
+ "m": 2,
+ "delta": 0.04239951772418747,
+ "S_star": 0.47860688956433634,
+ "incumbent": {
+  "t": 0,
+  "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "S": 0.47860688956433634,
+  "C": 0.6242180481274302,
+  "harness_digest": "4f96303f438696c0",
+  "eval": "runs/rrsi/h0_evolve.json"
+ },
+ "trajectory": [
+  {
+   "t": 0,
+   "S": 0.47860688956433634,
+   "C": 0.6242180481274302,
+   "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3"
+  }
+ ],
+ "components": [
+  "tokenizer",
+  "lexical",
+  "graph",
+  "temporal",
+  "fusion",
+  "rescoring",
+  "decision",
+  "dedup",
+  "config",
+  "new_arm",
+  "index"
+ ],
+ "structural": [
+  "new_arm",
+  "index"
+ ],
+ "tried": [],
+ "untried": [
+  "tokenizer",
+  "lexical",
+  "graph",
+  "temporal",
+  "fusion",
+  "rescoring",
+  "decision",
+  "dedup",
+  "config",
+  "new_arm",
+  "index"
+ ],
+ "explore": {
+  "sigma": 0,
+  "untried": [
+   "tokenizer",
+   "lexical",
+   "graph",
+   "temporal",
+   "fusion",
+   "rescoring",
+   "decision",
+   "dedup",
+   "config",
+   "new_arm",
+   "index"
+  ],
+  "m_draft": 1,
+  "text": "Components not yet exercised in this run: ['tokenizer', 'lexical', 'graph', 'temporal', 'fusion', 'rescoring', 'decision', 'dedup', 'config', 'new_arm', 'index']. Not mandatory this round (sigma_t = 0), but evidence about them is still missing."
+ },
+ "reserved_slots": 0,
+ "prune_set": [],
+ "history": []
+}

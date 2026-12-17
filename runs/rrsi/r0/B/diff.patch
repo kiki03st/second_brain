@@ -1,0 +1,161 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index c15fd4c..cef94be 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -1,6 +1,5 @@
+-"""H_0: baseline B as one pipeline.
+-
+-    B = contrast / bm25 / none / temporal_kr_week / additive / none / fixed
++"""The harness, grown from H_0 (baseline B = contrast / bm25 / none / temporal_kr_week / additive /
++none / fixed) as one pipeline.
+ 
+ Stages, in order (each one a place where an edit may go; component tag in brackets):
+ 
+@@ -12,21 +11,21 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+   search   5. visible store              episodes with run <= now (a prefix of the ingest order)
+            6. lexical     [lexical]     BM25 over Kiwi content morphemes
+            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
+-                                         words, then hindsight's run rules); 1 / rank in
+-                                         hindsight's temporal arm, nothing when no window
++                                         words, then hindsight's run rules); hindsight's
++                                         proximity to it, for lexically matched episodes only
+            8. graph       [graph]       none in H_0
+-           9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
+-                                         its top (an arm where the episode scores 0 adds 0)
++           9. fusion      [fusion]      mem0's logistic BM25, scaled into [TEMPORAL_FLOOR, 1]
++                                         by the temporal proximity when there is a window
+           10. groups                     a group scores as its best member and is represented by
+                                          its newest visible member; groups scoring > 0 are kept
+           11. rescoring   [rescoring]   none in H_0
+           12. order                      by score, ties by the representative's id
+-  decide  13. decision    [decision]    answer iff the top score >= a threshold fitted to
+-                                         maximise accuracy on the calibration queries
++  decide  13. decision    [decision]    answer iff top score + w * (top - runner-up) >= a
++                                         threshold; w and the threshold fitted to maximise
++                                         accuracy on the calibration queries
+   [config] the constants below.
+ 
+-Pure and deterministic: the analyser comes in with the episodes, there is no IO and no clock. The
+-rankings equal brain.calc.combo's for B with the temporal_kr_week arm (tests/test_rrsi.py).
++Pure and deterministic: the analyser comes in with the episodes, there is no IO and no clock.
+ """
+ 
+ import functools
+@@ -38,6 +37,12 @@ from brain.calc import combo as _combo
+ # ---------------------------------------------------------------- [config]
+ BM25_K1 = 1.2
+ BM25_B = 0.75
++# [fusion] share of the lexical score an episode keeps when it lies wholly outside the query's
++# time window (an episode inside it keeps all of it)
++TEMPORAL_FLOOR = 0.5
++# [decision] weights tried for the top-1 / top-2 score margin in the answer decision; 0 is the
++# top score alone
++MARGIN_WEIGHTS = (0.0, 0.25, 0.5, 1.0, 2.0)
+ 
+ 
+ # ---------------------------------------------------------------- 1. [tokenizer]
+@@ -126,35 +131,28 @@ def lexical_scores(store, nv, query_tokens):
+ # ---------------------------------------------------------------- 7. [temporal]
+ 
+ def temporal_scores(store, nv, query, now, lex):
+-    """1 / rank in hindsight's temporal arm (with spreading; ties by the lexical score, then id)
+-    for the window the query names; all 0 when it names none."""
+-    out = [0.0] * nv
++    """Temporal evidence per visible episode for the window the query names, or None when it
++    names none: hindsight's proximity to the window (1 inside, falling to 0 half a window
++    outside), counted only for episodes the lexical arm matched, so a time window alone never
++    makes an unrelated episode relevant."""
+     window = hs_temporal_kr_week.parse_window(query, now)
+     if window is None:
+-        return out
+-    ids = store["ids"][:nv]
+-    eps = [{"id": i, "run": r, "caused_by": []} for i, r in zip(ids, store["runs"][:nv])]
+-    by_id = dict(zip(ids, lex))
+-    pos = {i: k for k, i in enumerate(ids)}
+-    for rank, i in enumerate(hs_temporal.temporal_arm(eps, window, by_id), 1):
+-        out[pos[i]] = 1.0 / rank
+-    return out
++        return None
++    runs = store["runs"][:nv]
++    return [hs_temporal.proximity(runs[k], window) if lex[k] > 0 else 0.0 for k in range(nv)]
+ 
+ 
+ # ---------------------------------------------------------------- 9. [fusion]
+ 
+-def scaled(scores):
+-    """Each score over the top score; 0 where the score is 0."""
+-    top = max(scores) if scores else 0.0
+-    return [s / top if s > 0 and top > 0 else 0.0 for s in scores]
+-
+-
+-def fuse(lex, arms, n_query_tokens):
+-    """mem0's additive fusion: the mean of BM25 through mem0's logistic curve and each arm over
+-    its top; an arm where the episode scores 0 adds 0."""
++def fuse(lex, temporal, n_query_tokens):
++    """mem0's logistic BM25, scaled by the temporal evidence when the query names a window: an
++    episode keeps TEMPORAL_FLOOR of its lexical score outside the window and all of it inside.
++    With no window the score is the lexical one alone (an empty arm is not averaged in), so the
++    score has the same scale for every query and one answer threshold fits them all."""
+     first = [om_hybrid.mem0_bm25_norm(b, n_query_tokens) if b > 0 else 0.0 for b in lex]
+-    parts = [first] + [scaled(a) for a in arms]
+-    return [sum(p[k] for p in parts) / len(parts) for k in range(len(lex))]
++    if temporal is None:
++        return first
++    return [f * (TEMPORAL_FLOOR + (1.0 - TEMPORAL_FLOOR) * t) for f, t in zip(first, temporal)]
+ 
+ 
+ # ---------------------------------------------------------------- 10-12. groups, [rescoring], order
+@@ -170,8 +168,8 @@ def search(store, query, now):
+     nv = visible_count(store["runs"], now)
+     qtok = lexical_tokens(query, analyser)
+     lex = lexical_scores(store, nv, qtok)
+-    arms = [temporal_scores(store, nv, query, now, lex)]
+-    scores = fuse(lex, arms, len(qtok))
++    temporal = temporal_scores(store, nv, query, now, lex)
++    scores = fuse(lex, temporal, len(qtok))
+ 
+     root = store["root"][:nv]
+     best, rep, members = {}, {}, {}
+@@ -193,14 +191,36 @@ def top_score(ranking):
+     return ranking[0][0] if ranking else -math.inf
+ 
+ 
++def margin(ranking):
++    """Top score minus the runner-up's (the top score alone without a runner-up)."""
++    if not ranking:
++        return 0.0
++    return ranking[0][0] - (ranking[1][0] if len(ranking) > 1 else 0.0)
++
++
++def evidence(ranking, weight):
++    """Decision evidence: the top score plus `weight` times its margin over the runner-up. A top
++    hit that stands clear of the rest is surer than one tied with other candidates."""
++    if not ranking:
++        return -math.inf
++    return top_score(ranking) + weight * margin(ranking)
++
++
+ def calibrate(rankings, correct_if_answered, no_answer):
+-    """The threshold on the top score that maximises calibration accuracy (answer iff top >=
+-    threshold; an abstention is right exactly when the query has no answer)."""
+-    tops = [top_score(r) for r in rankings]
+-    return {"threshold": _combo.fit_fixed(tops, correct_if_answered, no_answer)}
++    """The margin weight (from MARGIN_WEIGHTS) and threshold on the evidence that maximise
++    calibration accuracy (answer iff evidence >= threshold; an abstention is right exactly when
++    the query has no answer). Ties go to the smaller weight, then the smaller threshold."""
++    best = None
++    for w in MARGIN_WEIGHTS:
++        ev = [evidence(r, w) for r in rankings]
++        t = _combo.fit_fixed(ev, correct_if_answered, no_answer)
++        acc = sum((c if e != -math.inf and e >= t else n) for e, c, n in zip(ev, correct_if_answered, no_answer))
++        if best is None or acc > best[0]:
++            best = (acc, w, t)
++    return {"weight": best[1], "threshold": best[2]}
+ 
+ 
+ def decide(ranking, params):
+     """True to return the top group, False to abstain."""
+-    top = top_score(ranking)
+-    return top != -math.inf and top >= params["threshold"]
++    ev = evidence(ranking, params["weight"])
++    return ev != -math.inf and ev >= params["threshold"]

@@ -1,0 +1,5 @@
+[
+ {"component": "temporal", "hypothesis": "The temporal arm adds rank-1 credit (0.5) to episodes with no word overlap, so windowed no-answer queries get answered by unrelated in-window episodes. Using hindsight's proximity to the window only for lexically matched episodes keeps time as evidence about relevant episodes, not relevance by itself."},
+ {"component": "fusion", "hypothesis": "Averaging an empty temporal arm caps no-window scores at 0.5 while windowed queries score >= 0.5, so one answer threshold cannot fit both. Fusing multiplicatively (logistic BM25 scaled into [0.5, 1] by window proximity; lexical alone when no window) puts every query on the same score scale and keeps in-window matches ahead of equal out-of-window ones."},
+ {"component": "decision", "hypothesis": "The absolute top score barely separates answerable from no-answer queries. Adding the top-1/top-2 margin (evidence = top + w * margin, w fitted from a small fixed grid that includes 0, threshold fitted as before) lets the decision use how clearly the top hit stands out; w = 0 reduces to the old rule."}
+]

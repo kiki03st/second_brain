@@ -1,0 +1,5 @@
+[
+ {"component": "tokenizer", "hypothesis": "Kiwi keeps every Latin-script word (SL), so English queries match on function words (45% of LoCoMo query tokens). Dropping the closed class of English function words and contraction fragments from both index and query makes BM25 rank on content words, and feeds mem0's logistic curve the content-token count."},
+ {"component": "lexical", "hypothesis": "English inflections split one term into several (jog/jogging/jogs; 340 OOV query tokens share a prefix with a vocabulary token). Porter (1980) stemming of Latin-script tokens on both sides lets inflected forms match."},
+ {"component": "fusion", "hypothesis": "With no time window the temporal arm is empty yet still averaged in, capping the fused score at 0.5; leaving query-wide empty arms out of the mean puts window and no-window queries on one scale, so the single calibrated threshold separates answer from abstain better on combo2 (no ranking change within a query)."}
+]

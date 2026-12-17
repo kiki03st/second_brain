@@ -1,0 +1,787 @@
+{
+ "per_kind": {
+  "combo2/dev exact": {
+   "failing": 0,
+   "n": 85
+  },
+  "combo2/dev noanswer": {
+   "failing": 12,
+   "n": 45
+  },
+  "combo2/dev distractor": {
+   "failing": 0,
+   "n": 21
+  },
+  "combo2/dev morph": {
+   "failing": 0,
+   "n": 22
+  },
+  "combo2/dev recent": {
+   "failing": 15,
+   "n": 21
+  },
+  "combo2/dev duplicate": {
+   "failing": 0,
+   "n": 21
+  },
+  "combo2/dev temporal": {
+   "failing": 9,
+   "n": 17
+  },
+  "combo2/dev paraphrase": {
+   "failing": 17,
+   "n": 17
+  },
+  "combo2/dev update": {
+   "failing": 11,
+   "n": 17
+  },
+  "combo2/dev multihop": {
+   "failing": 17,
+   "n": 17
+  },
+  "combo2/dev combined": {
+   "failing": 17,
+   "n": 17
+  },
+  "locomo/dev open": {
+   "failing": 42,
+   "n": 44
+  },
+  "locomo/dev multihop": {
+   "failing": 128,
+   "n": 140
+  },
+  "locomo/dev temporal": {
+   "failing": 125,
+   "n": 160
+  },
+  "locomo/dev single": {
+   "failing": 341,
+   "n": 420
+  },
+  "locomo/dev noanswer": {
+   "failing": 99,
+   "n": 223
+  }
+ },
+ "failing": [
+  {
+   "set": "combo2/dev",
+   "kind": "combined",
+   "query": "아침에 사무실 몇 시까지 와야 하더라?",
+   "now": 84,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.483212,
+     "text": "사무실 출입문 비밀번호가 4821로 정해졌다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.483212,
+     "text": "사무실 프린터가 종이 걸림으로 멈췄다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.376554,
+     "text": "통영에서 올라온 굴 한 상자를 사무실에서 나눠 먹었다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "multihop",
+   "query": "아빠 동창분이 도와주신 게 뭐였더라?",
+   "now": 115,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.982612,
+     "text": "아빠 대학 동창분 성함이 남궁철이다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.430018,
+     "text": "본가에 들러서 아빠 컴퓨터를 고쳐 드렸다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.376991,
+     "text": "본가에 갔더니 아빠가 텃밭에 상추를 심어 두셨다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "temporal",
+   "query": "그저께 스터디 때 무슨 문제 했지?",
+   "now": 117,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.4111,
+     "text": "알고리즘 스터디에서 그래프 탐색 문제를 발표했다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.381004,
+     "text": "알고리즘 스터디에서 동적 계획법 문제를 다 같이 풀었다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.230739,
+     "text": "알고리즘 스터디에서 이분 탐색 실수 정리를 했다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "paraphrase",
+   "query": "기간 끝난 저축 상품 이자 포함 얼마 나왔지?",
+   "now": 77,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.161416,
+     "text": "소개팅 끝나고 애프터 연락이 왔다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.080423,
+     "text": "에어컨 필터 청소를 했는데 먼지가 엄청 나왔다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.063034,
+     "text": "우체국에서 해외로 소포를 보냈다. 배송비가 삼만 원 나왔다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "multihop",
+   "query": "새 본부장님이 근무 방식 바꾼다던 거 뭐였지?",
+   "now": 110,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.444607,
+     "text": "새로 오신 본부장님 성함은 문태식이다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.254823,
+     "text": "지호가 군대에 간다며 마지막 근무라고 인사했다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.254823,
+     "text": "유연근무로 출근 시간이 열 시로 바뀌었다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "update",
+   "query": "산악회 회비 지금 얼마야?",
+   "now": 60,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.979783,
+     "text": "산악회 회비가 한 달 이만 원으로 정해졌다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.979783,
+     "text": "산악회 회비가 삼만 원으로 올랐다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "update",
+   "query": "팀 회의실 옮긴 곳이 어디였지?",
+   "now": 120,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.99165,
+     "text": "팀 회의실이 9층 대회의실로 옮겨졌다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.821103,
+     "text": "우리 팀 전용 회의실이 7층 소회의실로 정해졌다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.673736,
+     "text": "팀 회의실을 다시 3층 세미나실로 바꿨다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "combined",
+   "query": "지난주 누나 아이 돌봐 줄 때 뭐 했었지?",
+   "now": 54,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.075258,
+     "text": "마트에서 계산할 때 포인트 적립을 깜빡했다.",
+     "group_size": 2
+    },
+    {
+     "score": 0.06516,
+     "text": "세탁기 탈수할 때 덜컹거림. 수평 맞춤.",
+     "group_size": 1
+    },
+    {
+     "score": 0.051092,
+     "text": "주간 회의 때 마케팅 예산 삭감 얘기가 나왔다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "paraphrase",
+   "query": "석 달 실적 문서 초안 냈을 때 차트 다시 하라고 했나?",
+   "now": 91,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.244397,
+     "text": "분기 보고서 초안을 팀장님께 드렸더니 그래프를 다시 그리라고 하셨다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.199899,
+     "text": "마트에서 계산할 때 포인트 적립을 깜빡했다.",
+     "group_size": 2
+    },
+    {
+     "score": 0.170984,
+     "text": "세탁기 탈수할 때 덜컹거림. 수평 맞춤.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "temporal",
+   "query": "When did Caroline encounter people on a hike and have a negative experience?",
+   "now": 169,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.638572,
+     "text": "Caroline: Hey Mel! How're ya doin'? Recently, I had a not-so-great experience on a hike. I ran into a group of religious conservatives who said something that really upset me. It made me think how much work we still have to do for LGBTQ rights. It's been so helpful to have people around me who accept and support me, so I know I'll be ok!",
+     "group_size": 1
+    },
+    {
+     "score": 0.579719,
+     "text": "Melanie: Hey Caroline, sorry about the hike. It sucks when people are so closed-minded. Strong support really helps. FYI, I finished another pottery project - want to see a pic?",
+     "group_size": 1
+    },
+    {
+     "score": 0.323579,
+     "text": "Melanie: Wow, what an experience! How did it make you feel?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What kind of pot did Mel and her kids make with clay?",
+   "now": 169,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.659083,
+     "text": "Melanie: The kids loved it! They were so excited to get their hands dirty and make something with clay. It was special to watch their creativity and imagination come to life, they made this!",
+     "group_size": 1
+    },
+    {
+     "score": 0.499864,
+     "text": "Caroline: The kids look so cute, Mel! I bet they bring lots of joy. How did they handle the accident?",
+     "group_size": 1
+    },
+    {
+     "score": 0.402195,
+     "text": "Melanie: Wow, what an experience! How did it make you feel?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "noanswer",
+   "query": "What book is Gina currently reading?",
+   "now": 186,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.943509,
+     "text": "Jon: I'm currently reading \"The Lean Startup\" and hoping it'll give me tips for my biz.",
+     "group_size": 1
+    },
+    {
+     "score": 0.684558,
+     "text": "Gina: Nice idea! Having something visual can help with organizing and motivation. What're you working on currently?",
+     "group_size": 1
+    },
+    {
+     "score": 0.440736,
+     "text": "Jon: Yeah, the book got me thinking about building a focused and efficient business. Adapting and tweaking from customer feedback is important too, so I'm gonna try it out!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "temporal",
+   "query": "When did John participate in a 5K charity run?",
+   "now": 244,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.998866,
+     "text": "John: I set up a 5K charity run in our neighborhood. It was all for a good cause - to help out veterans and their families. We were able to raise some funds! Here's a pic from the day.",
+     "group_size": 1
+    },
+    {
+     "score": 0.996899,
+     "text": "Maria: Last weekend I did something new that had an impact on me. I participated in a 5K charity run for a homeless shelter. It was awesome being surrounded by people all there for the same cause. There's something special about the energy and sense of unity. It was truly rewarding and reminded me why I'm passionate about charity work.",
+     "group_size": 1
+    },
+    {
+     "score": 0.277254,
+     "text": "Maria: Hey John! Long time no talk. I just wanted to let you know I challenged myself last Friday and did a charity event. It was great! I truly felt the power of our collective effort to help people in need, so heartwarming.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What color did Nate choose for his hair?",
+   "now": 296,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.993396,
+     "text": "Joanna: Wow, your new hair color looks amazing! What made you choose that shade? Tell me all about it!",
+     "group_size": 1
+    },
+    {
+     "score": 0.887879,
+     "text": "Nate: Hey Jo, guess what I did? Dyed my hair last week - come see!",
+     "group_size": 1
+    },
+    {
+     "score": 0.362866,
+     "text": "Joanna: That pic's adorable! They always look so relaxed outside. What made you choose them as pets?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "noanswer",
+   "query": "How did Nate celebrate after sharing his book with a writers group?",
+   "now": 296,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.848104,
+     "text": "Joanna: I'm good! Was super nervous last week when I shared my book with my writers group but got some great feedback. My hard work is paying off, it's such an awesome feeling!",
+     "group_size": 1
+    },
+    {
+     "score": 0.642481,
+     "text": "Nate: Wow Jo, you're killing it! Getting this kind of feedback means people are really connecting with your writing. Pretty cool! Did you celebrate?",
+     "group_size": 1
+    },
+    {
+     "score": 0.43691,
+     "text": "Nate: Wow Joanna, nice work! How did it go with those producer meetings?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "temporal",
+   "query": "When did John get married at a greenhouse?",
+   "now": 238,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.480533,
+     "text": "John: They look comfortable. Where did you get them?",
+     "group_size": 1
+    },
+    {
+     "score": 0.45684,
+     "text": "John: That looks awesome! Where did you get this tree?",
+     "group_size": 1
+    },
+    {
+     "score": 0.275503,
+     "text": "John: Hey Tim! Sounds awesome! So glad you had a blast at the Harry Potter party. Last August I told you about my fun time at a charity event with Harry Potter trivia. Love being with people who are as passionate about Harry Potter as us! Did you dress up as any character?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How was John's experience in New York City?",
+   "now": 238,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.878729,
+     "text": "John: Wow, Tim, that's an awesome book collection! It's cool to escape to different worlds with a hobby. By the way, I love discovering new cities - check out this pic from one of my trips to New York City!",
+     "group_size": 1
+    },
+    {
+     "score": 0.766849,
+     "text": "John: I was in Chicago, it was awesome! It had so much energy and the locals were really friendly. It's great to experience other cultures and connect with new folks.",
+     "group_size": 1
+    },
+    {
+     "score": 0.70149,
+     "text": "John: Thanks! It was amazing. Everywhere you go there's something new and exciting. Exploring the city and trying all the restaurants was awesome. It's a must-visit!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What does John want to do after his basketball career?",
+   "now": 238,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.917991,
+     "text": "Tim: Wow, that looks amazing! What do you love most about your basketball career?",
+     "group_size": 1
+    },
+    {
+     "score": 0.65655,
+     "text": "John: Learning an instrument is really cool. What instrument are you playing? What genres of music do you want to learn?",
+     "group_size": 1
+    },
+    {
+     "score": 0.327813,
+     "text": "John: Yeah! Winning a championship is my number one goal. But I also want to make a difference away from the court, like through charity or inspiring people. Basketball has been great to me, so I want to give something back.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What genre is the novel that Tim is writing?",
+   "now": 238,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.57777,
+     "text": "Tim: That castle looks amazing! I hope I get to visit it someday. My writing is going well: I'm in the middle of fantasy novel and it's a bit nerve-wracking but so exciting! All my hard work is paying off. Writing brings such joy and it's incredible how it can create a whole new world. Thanks so much for believing in me!",
+     "group_size": 1
+    },
+    {
+     "score": 0.447585,
+     "text": "John: Sounds like a blast! Movie marathons with friends and popcorn, right? So, what's your favorite genre?",
+     "group_size": 1
+    },
+    {
+     "score": 0.443365,
+     "text": "John: Congratulations! That's awesome. What kind of articles have you been writing?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How often does Audrey take her dogs for walks?",
+   "now": 242,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.987823,
+     "text": "Andrew: Wow, teaching them tricks must be super fun! How often do you take them for walks?",
+     "group_size": 1
+    },
+    {
+     "score": 0.534239,
+     "text": "Audrey: That looks great! How often are you able to go hiking now?",
+     "group_size": 1
+    },
+    {
+     "score": 0.401475,
+     "text": "Andrew: Nice! Glad the pups had a great road trip. Do you take them on road trips often?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "open",
+   "query": "Which country did James book tickets for in July 2022?",
+   "now": 237,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.606926,
+     "text": "James: Cool, which company did you choose? And what other devices did you buy?",
+     "group_size": 1
+    },
+    {
+     "score": 0.357142,
+     "text": "John: Our main goal was to raise money for a dog shelter, which is not far from the street where I live. And we did it!",
+     "group_size": 1
+    },
+    {
+     "score": 0.275437,
+     "text": "James: Great, then I'll start looking for a country where we can go!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "temporal",
+   "query": "When did John and his gaming friends organize the charity tournament?",
+   "now": 237,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.590003,
+     "text": "John: That online gaming tournament looks awesome! Glad you had a blast. How did it go for you?",
+     "group_size": 1
+    },
+    {
+     "score": 0.452385,
+     "text": "James: Wow John, organizing that tournament for charity must have been a ton of effort, but it sounds like it was so worth it!",
+     "group_size": 1
+    },
+    {
+     "score": 0.435692,
+     "text": "John: Nope, not a new game. We put together a tournament for our favorite game, CS:GO. Lots showed up and we made a bunch of money for charity!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "Who does James support in football matches?",
+   "now": 237,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.276453,
+     "text": "James: Thanks, I appreciate your support. I'll definitely keep that in mind.",
+     "group_size": 1
+    },
+    {
+     "score": 0.237959,
+     "text": "John: Does he enjoy swimming?",
+     "group_size": 1
+    },
+    {
+     "score": 0.209043,
+     "text": "John: Nice pic, James! Who are they?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What sparked James' passion for gaming when he was a kid?",
+   "now": 237,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.98019,
+     "text": "James: Oh yeah! I had a blast with it when I was a kid. It was my first gaming system and I'd play Super Mario and The Legend of Zelda for hours. It totally sparked my passion for gaming.",
+     "group_size": 1
+    },
+    {
+     "score": 0.959241,
+     "text": "John: Wow, James! Those games really sparked your passion for gaming, didn't they?",
+     "group_size": 1
+    },
+    {
+     "score": 0.655747,
+     "text": "John: Oh yeah, that`s funny! Did you have fun with Nintendo when you were a kid?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How long has Jolene been doing yoga?",
+   "now": 242,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.991015,
+     "text": "Deborah: Funny photo! How long have you been doing yoga?",
+     "group_size": 1
+    },
+    {
+     "score": 0.933079,
+     "text": "Deborah: Nice job, Jolene! How long have you been doing yoga and meditation? It looks like it's really helping you regroup and recharge.",
+     "group_size": 1
+    },
+    {
+     "score": 0.873355,
+     "text": "Deborah: Hey, that's Susie or Seraphim? How long has he been hanging out with you?",
+     "group_size": 1
+    }
+   ]
+  }
+ ],
+ "passing": [
+  {
+   "set": "combo2/dev",
+   "kind": "exact",
+   "query": "해커톤에 나가서 만든 요약 봇이 몇 등 했지?",
+   "now": 81,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.999753,
+     "text": "사내 해커톤에 나가서 회의록 요약 봇을 만들었다. 3등 상을 받았다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.217742,
+     "text": "배드민턴 동호회에 나가서 복식 경기를 다섯 판 했다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.202829,
+     "text": "플라워 클래스에서 리스를 만들었다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "duplicate",
+   "query": "회사 냉장고 요거트 사라진 거 언제였지?",
+   "now": 51,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.974388,
+     "text": "회사 냉장고 내 요거트 누가 먹음.",
+     "group_size": 2
+    },
+    {
+     "score": 0.111218,
+     "text": "냉장고 정리를 하다가 유통기한 지난 소스를 한 봉지 버렸다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.089282,
+     "text": "회사 근처 헌책방 폐점 안내문.",
+     "group_size": 2
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "Which movie's theme is Tim's favorite to play on the piano?",
+   "now": 238,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.997388,
+     "text": "Tim: Thanks! I love playing different songs on the piano, but my favorite one to jam to is a theme from a movie I really enjoy. It brings back lots of great memories.",
+     "group_size": 1
+    },
+    {
+     "score": 0.630078,
+     "text": "John: Wow! You're staying busy and having fun. Learning to play this is awesome - it's such a beautiful instrument. Do you have any favorite songs you like playing on it?",
+     "group_size": 1
+    },
+    {
+     "score": 0.625965,
+     "text": "John: Wow! I hope I can hear you play the violin some day. How long have you been playing the piano again?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "noanswer",
+   "query": "What movie did Tim just finish watching on 8th December, 2023?",
+   "now": 238,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.544449,
+     "text": "Tim: Yeah, watching movies is a fun way to relax. We love having movie marathons with our friends.",
+     "group_size": 1
+    },
+    {
+     "score": 0.466521,
+     "text": "Tim: Nice job, John! What did you write on that whiteboard?",
+     "group_size": 1
+    },
+    {
+     "score": 0.318763,
+     "text": "John: Hey Tim! Congrats on the opportunity to write about what you're into! How did it happen?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "noanswer",
+   "query": "In which area has Tim's team seen the most growth during training?",
+   "now": 238,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.999975,
+     "text": "Tim: What areas have you seen the most growth in during your training?",
+     "group_size": 1
+    },
+    {
+     "score": 0.998941,
+     "text": "John: Our team has seen the most growth in communication and bonding. It has really helped our performances by allowing us to understand each other's strengths and weaknesses.",
+     "group_size": 1
+    },
+    {
+     "score": 0.682565,
+     "text": "Tim: Woohoo! Congrats on the new team. Which team did you sign with?",
+     "group_size": 1
+    }
+   ]
+  }
+ ]
+}
