@@ -29,7 +29,7 @@ Harness-only changes for this store size (results unchanged, see docs/bench/klue
   aligned to each other or to another token of that tag, a veto). Every other pair is decided by
   the original nx_contrast.decide_tokens (through C.S1_RULES' contrast rule), in parallel.
 - On the full set only, the PPR arm is computed by FastPPR, the same iteration as
-  brain.calc.ppr.personalized_pagerank in numpy (the original takes ~50 s a query there). It is
+  brain.calc.ppr.personalized_pagerank in numpy (the original takes 50-60 s a query there). It is
   checked against the original on the sample: every PPR setting's per-query outcome must match.
 
 Decisions use the dev split only; test numbers are reported, never used to choose.
@@ -81,6 +81,7 @@ LOCOMO_TOP10 = (
     ("none", "bm25", "ppr", "none", "additive", "rerank", "always"),
 )
 LIMIT_MIN = 90
+FULL_CHUNKS = 96  # query chunks on the full set (fixed, so a resumed run finds its chunks)
 
 
 def load(path=DATA):
@@ -685,7 +686,7 @@ def main(argv=None):
         fstores, _ = build_stores(feps, args.full_jobs, out, args.cache)
         t = time.perf_counter()
         fpre, fsecs = evaluate(feps, fqs, fstores, ckeys, args.full_jobs, fast_ppr=True,
-                               n_chunks=args.full_jobs * 32, cache=args.cache, out=out)
+                               n_chunks=FULL_CHUNKS, cache=args.cache, out=out)
         out(f"  evaluated in {time.perf_counter() - t:.1f} s (chunks {min(fsecs):.0f}-{max(fsecs):.0f} s)")
         full_pool = Pooled(fqs, fpre)
         full_rows = report_set("full set", full_pool, chosen, out)
