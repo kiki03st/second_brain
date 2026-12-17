@@ -1,0 +1,282 @@
+diff --git a/brain/calc/harness/graph.py b/brain/calc/harness/graph.py
+new file mode 100644
+index 0000000..f60e684
+--- /dev/null
++++ b/brain/calc/harness/graph.py
+@@ -0,0 +1,50 @@
++"""[graph] A second hop through a proper noun.
++
++A memory often names a thing in two steps: one episode says who or what a description refers to
++("my old teacher is <name>"), a later one says what happened to <name> and never repeats the
++description. A query that asks with the description matches only the first episode, the bridge;
++the episode it is after shares no word with the query.
++
++When the top group's best member (the bridge) matches the query lexically and holds a proper noun the query does not (Kiwi tags
++it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), the episodes
++holding it that carry no query evidence of their own are what the bridge leads to. The one with
++the most link evidence (sum of the link nouns' idf; ties: newest) is put first, ahead of the
++bridge, at the bridge's score; the bridge follows it. The chain answers the query only through
++the bridge, so it is not scored above the bridge. Nothing changes when the bridge names no rare
++proper noun the query lacks, or when no episode without query evidence holds one.
++"""
++
++# A link noun names one thing: at most this many visible episodes may hold it (the bridge, the
++# episodes about the thing). A noun held more widely is a topic, not an identity.
++MAX_DF = 3
++PROPER_TAGS = frozenset({"NNP"})
++# A one-character proper noun is a surname or an analysis fragment, not a name.
++MIN_LEN = 2
++
++
++def proper_forms(texts, analyser):
++    """Forms (lowercased) Kiwi tags NNP across all store texts."""
++    out = set()
++    for t in texts:
++        for tok in analyser.tokenize(t):
++            if tok.tag in PROPER_TAGS:
++                out.add(tok.form.lower())
++    return out
++
++
++def link_terms(bridge_tokens, query_terms, proper, df, max_df=MAX_DF):
++    """The bridge's rare proper nouns that the query does not name."""
++    return {t for t in set(bridge_tokens)
++            if len(t) >= MIN_LEN and t in proper and t not in query_terms
++            and 0 < df.get(t, 0) <= max_df}
++
++
++def hop(links, candidates, idf):
++    """The candidate (key, token set, recency) with the most link idf, ties to the most recent;
++    None when no candidate holds a link noun."""
++    best = None
++    for key, toks, recent in candidates:
++        w = sum(idf(t) for t in links & toks)
++        if w > 0 and (best is None or (w, recent) > best[0]):
++            best = ((w, recent), key)
++    return None if best is None else best[1]
+diff --git a/brain/calc/harness/korean.py b/brain/calc/harness/korean.py
+new file mode 100644
+index 0000000..ce3246f
+--- /dev/null
++++ b/brain/calc/harness/korean.py
+@@ -0,0 +1,28 @@
++"""Korean token handling for the lexical arm: a closed list of function-like content morphemes.
++
++Kiwi tags some words NNG / VA that carry no topic of their own in a question about memory: the
++existential 있 (VA; the VV reading is already a light verb), the generic time nouns of a
++relative clause ("…할 때", "…한 날", "…한 적"), and the present / latest adverbial nouns that
++only ask for recency (recency.py reads those from the raw query). Matching on them ranks any
++memory that happens to say "때" or "최근" with the one that holds the topic, and they inflate the
++query length that mem0's logistic curve divides by. Dropping them from both the index and the
++query is a standard stop-word rule; it names no topic and no data set.
++"""
++
++STOPWORDS = frozenset({
++    # existential / copular-like predicate (VA)
++    "있",
++    # generic time nouns heading a relative clause
++    "때", "날", "적",
++    # present / latest adverbial nouns (recency cues, not topics)
++    "최근", "요즘", "요새", "최신", "근래", "지금", "현재", "이제", "마지막",
++})
++
++
++def is_hangul(token):
++    return any("\uac00" <= c <= "\ud7a3" for c in token)
++
++
++def normalise(tokens):
++    """Hangul function-like morphemes dropped; other tokens unchanged."""
++    return [t for t in tokens if t not in STOPWORDS]
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index db5c9be..6390533 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -14,7 +14,9 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
+                                          words, then hindsight's run rules); 1 / rank in
+                                          hindsight's temporal arm, nothing when no window
+-           8. graph       [graph]       none in H_0
++           8. graph       [graph]       a second hop: when the top group names a rare proper noun
++                                         the query lacks, the group holding it with no query
++                                         evidence goes first at the top score (graph.py)
+            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
+                                          its top (an arm where the episode scores 0 adds 0)
+           10. groups                     a group scores as its best member and is represented by
+@@ -39,13 +41,14 @@ import functools
+ import math
+ 
+ from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
+-from brain.calc.harness import dialogue, english, recency
++from brain.calc.harness import dialogue, english, graph, korean, recency
+ 
+ # ---------------------------------------------------------------- [config]
+ BM25_K1 = 1.2
+ BM25_B = 0.75
+ Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+ ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
++ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
+ 
+ 
+ # ---------------------------------------------------------------- 1. [tokenizer]
+@@ -69,8 +72,9 @@ class Analyser:
+ 
+ def lexical_tokens(text, analyser):
+     """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers. Latin-script words
+-    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py)."""
+-    return english.normalise(bm25.tokenize(text, analyser))
++    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py);
++    Hangul function-like morphemes are dropped (korean.py)."""
++    return korean.normalise(english.normalise(bm25.tokenize(text, analyser)))
+ 
+ 
+ # ---------------------------------------------------------------- 3. [dedup]
+@@ -111,6 +115,7 @@ def build(episodes, kiwi):
+         "stated": [dialogue.stated_terms(t, analyser) for t in texts],
+         "author": author,
+         "author_terms": author_terms,
++        "proper": graph.proper_forms(texts, analyser),
+         "bm25": {},  # BM25 index per visible-store size, built on first use
+     }
+ 
+@@ -203,26 +208,36 @@ def coverage(terms, tokens):
+ def evidence_form(scores, store, nv, terms, named):
+     """[rescoring] Per episode: a memory whose evidence sits in its questions loses up to
+     Q_DISCOUNT of its score (in proportion to the asked share); a memory by an author the query
+-    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged."""
++    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged.
++    Returns (scores, weak): `weak` holds the positions that were discounted as evidence of the
++    wrong kind (mostly asked, or by another author); recency never promotes them."""
+     index = store["bm25"][nv]
+     out = list(scores)
++    weak = set()
+     for pos, s in enumerate(scores):
+         if s <= 0:
+             continue
+         share = dialogue.asked_share(index, terms, store["stated"][pos], pos)
+         if share > 0:
+             s *= 1 - Q_DISCOUNT * share
++            if share >= ASKED_WEAK:
++                weak.add(pos)
+         if dialogue.by_other_author(store["author"][pos], named):
+             s *= ATTR_WEIGHT
++            weak.add(pos)
+         out[pos] = s
+-    return out
+-
+-
+-def rescore(order, groups, final, best_pos, rep, store, terms, current):
+-    """Recency among equal evidence. When the query asks for the current state (recency.py), the
+-    newest group whose best member matches every query term the top group's best member matches
+-    goes first, with the top score: those versions carry the same evidence, and BM25's length
+-    and frequency terms should not outweigh recency between them. Otherwise unchanged."""
++    return out, weak
++
++
++def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset()):
++    """Recency among versions of one fact. When the query asks for the current state
++    (recency.py), the newest group whose best member matches at least half of the IDF mass of the
++    query terms the top group's best member matches goes first, with the top score: those are
++    versions of what the top group is about (the query terms they differ on are the ones asking
++    what happened, which each version answers differently), and BM25's length and frequency
++    terms should not outweigh recency between them. A group whose best member is weak evidence
++    (mostly asks, or is by an author the query does not name; `weak`) is not a version: recency
++    must not undo those discounts. Otherwise unchanged."""
+     if not current or not order:
+         return order, final
+     toks = store["tokens"]
+@@ -231,7 +246,11 @@ def rescore(order, groups, final, best_pos, rep, store, terms, current):
+     need = matched(top)
+     if not need:
+         return order, final
+-    cohort = [k for k in order if need <= matched(groups[k])]
++    mass = lambda ts: sum(terms[t] for t in ts)  # noqa: E731
++    cohort = [k for k in order if best_pos[groups[k]] not in weak
++              and 2 * mass(need & matched(groups[k])) >= mass(need)]
++    if not cohort:
++        return order, final
+     newest = max(cohort, key=lambda k: rep[groups[k]])
+     if newest == order[0]:
+         return order, final
+@@ -250,7 +269,7 @@ def search(store, query, now):
+     scores = fuse(lex, arms, len(qtok))
+     terms = query_terms(store, nv, qtok)
+     named = dialogue.named_authors(store["author_terms"], qtok)
+-    scores = evidence_form(scores, store, nv, terms, named)
++    scores, weak = evidence_form(scores, store, nv, terms, named)
+ 
+     root = store["root"][:nv]
+     best, best_pos, rep, members = {}, {}, {}, {}
+@@ -266,18 +285,47 @@ def search(store, query, now):
+     # Exact ties go to the newest group (its newest visible member is later in ingest order).
+     order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
+     order, final = rescore(order, groups, final, best_pos, rep, store, terms,
+-                           recency.asks_for_current(query, analyser))
+-
+-    out = Ranking((final[k], members[groups[k]]) for k in order)
++                           recency.asks_for_current(query, analyser), weak)
++
++    ranked = [(final[k], groups[k]) for k in order]
++    chain = []
++    if ranked and lex[best_pos[ranked[0][1]]] > 0:
++        chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], terms)
++    bridge = ranked[0][1] if ranked else None
++    if chain:
++        ranked = [(ranked[0][0], chain[0])] + ranked
++    out = Ranking((s, members[g]) for s, g in ranked)
+     out.window = any(x > 0 for x in arms[0])
+-    if order:
+-        g = groups[order[0]]
+-        out.coverage = max(coverage(terms, store["tokens"][p])
+-                           for p in range(nv) if root[p] == g)
+-        out.other_author = dialogue.by_other_author(store["author"][best_pos[g]], named)
++    if ranked:
++        if chain:
++            # a chain's evidence is the bridge's and the hop's together
++            toks = [t for p in range(nv) if root[p] in (bridge, chain[0])
++                    for t in store["tokens"][p]]
++            out.coverage = coverage(terms, toks)
++        else:
++            out.coverage = max(coverage(terms, store["tokens"][p])
++                               for p in range(nv) if root[p] == bridge)
++        # attribution is the bridge's: the hop is reached through it, not by its own author
++        out.other_author = dialogue.by_other_author(store["author"][best_pos[bridge]], named)
+     return out
+ 
+ 
++def second_hop(store, nv, root, best, rep, bridge_pos, terms):
++    """[graph] [hop group] when the bridge (the top group's best member) links, through a rare
++    proper noun the query lacks, to a group with no query evidence (graph.py); else []."""
++    index = store["bm25"][nv]
++    links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
++    if not links:
++        return []
++    toks = {}
++    for p in range(nv):
++        if best.get(root[p], 0) <= 0:
++            toks.setdefault(root[p], set()).update(store["tokens"][p])
++    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()],
++                  lambda t: bm25.idf(index, t))
++    return [] if g is None else [g]
++
++
+ # ---------------------------------------------------------------- 13. [decision]
+ 
+ # Coverage gates tried by the calibration (0 = no gate, the old rule).
+diff --git a/brain/calc/harness/recency.py b/brain/calc/harness/recency.py
+index 0ecbc74..cf12f95 100644
+--- a/brain/calc/harness/recency.py
++++ b/brain/calc/harness/recency.py
+@@ -7,9 +7,10 @@ present / latest adverbs of Korean and English; they say nothing about any parti
+ 
+ import re
+ 
+-# Korean: Kiwi forms of the present / latest adverbs and nouns (지금 and 현재 are tagged MAG, so
++# Korean: Kiwi forms of the present / latest adverbs and nouns, and 마지막 ("the last time")
++# (지금 and 현재 are tagged MAG, so
+ # they never reach the BM25 tokens; 최근 and 요즘 are NNG).
+-KOREAN_CUES = frozenset({"지금", "현재", "요즘", "요새", "최근", "최신", "근래", "이제"})
++KOREAN_CUES = frozenset({"지금", "현재", "요즘", "요새", "최근", "최신", "근래", "이제", "마지막"})
+ 
+ # English: present / latest adverbs and adjectives, matched as whole words.
+ _ENGLISH_CUES = re.compile(
