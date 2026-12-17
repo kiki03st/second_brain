@@ -34,13 +34,13 @@
  },
  "S_star": 0.6389614994934144,
  "incumbent": {
-  "t": 7,
-  "commit": "41a0f83466bdf76075e23b4075e257c3fedc6f9c",
+  "t": 8,
+  "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
   "S": 0.6389614994934144,
-  "C": 0.66726433199068,
-  "harness_digest": "e2d55cb8a0e10a1e",
-  "eval": "runs/rrsi/r6/B/eval.json",
-  "variant": "B"
+  "C": 0.009132740749806252,
+  "harness_digest": "b3241eea7b5db56d",
+  "eval": "runs/rrsi/r7/A/eval.json",
+  "variant": "A"
  },
  "trajectory": [
   {
@@ -90,6 +90,12 @@
    "S": 0.6389614994934144,
    "C": 0.66726433199068,
    "commit": "41a0f83466bdf76075e23b4075e257c3fedc6f9c"
+  },
+  {
+   "t": 8,
+   "S": 0.6389614994934144,
+   "C": 0.009132740749806252,
+   "commit": "d7165341cb89aa0725b85d842f52a961442218f2"
   }
  ]
 }

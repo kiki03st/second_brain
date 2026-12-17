@@ -1,0 +1,6 @@
+[
+ {
+  "component": "dedup",
+  "hypothesis": "nx_contrast near-duplicate grouping costs about 99.5% of query time (577 -> 3 ms/query in the r6 ablation) and changes no acc@1: every LoCoMo trace group is size 1 and combo2 duplicate stays 21/21 because recency and tie-to-newest already pick the newest version. Making every episode its own memory (identity groups) and removing dedup_roots, the nx_contrast import, the morpheme-similarity passthrough and the group bookkeeping in search/rescore/second_hop keeps rankings and cuts cost."
+ }
+]
