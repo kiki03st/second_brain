@@ -1,0 +1,6 @@
+set ood  S 0.3256  C 327.43 ms/query (median of 1: 327.43)
+  klue/all       acc@1 0.3256 (1902/5841)  R@3 0.8865  MRR 0.6329  params {'attribution': 1.0, 'gate': 0.6, 'threshold': 0.9141391133036828, 'threshold_window': None}
+      lexical      0.1030 (251/2437)
+      noanswer     0.7300 (1338/1833)
+      paraphrase   0.1992 (313/1571)
+total 1925.3 s
