@@ -1,0 +1,4 @@
+[
+ {"component": "new_arm", "hypothesis": "Exact-term BM25 cannot match a paraphrase (애인/여자친구, 통화/전화, 도어/도어락). Kiwi's CoNg morpheme similarity already links these pairs; letting each Hangul query term also match store terms with similarity >= 0.65 at weight similarity^2 (best of exact and soft per query term and document, so no double credit) lets paraphrased memories rank. Latin terms are not expanded, so English scoring is unchanged."},
+ {"component": "rescoring", "hypothesis": "Conversation turns that merely ask about a topic ('What type are they?') outrank the turns that state the fact. Discounting each episode's fused score by up to 0.5 in proportion to the share of its matched query-term evidence that occurs only in its question sentences (sentences ending in '?') demotes question echoes and leaves episodes that ask nothing unchanged."}
+]

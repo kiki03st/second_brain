@@ -1,0 +1,20 @@
+set evolve  S 0.5283  C 636.24 ms/query (median of 1: 636.24)
+  combo2/dev     acc@1 0.7333 (220/300)  R@3 0.8157  MRR 0.7974  params {'gate': 0.0, 'threshold': 0.8835181406733837, 'threshold_window': 0.5939026313025395}
+      combined     0.0588 (1/17)
+      distractor   1.0000 (21/21)
+      duplicate    1.0000 (21/21)
+      exact        1.0000 (85/85)
+      morph        0.9545 (21/22)
+      multihop     0.0000 (0/17)
+      noanswer     0.8889 (40/45)
+      paraphrase   0.0000 (0/17)
+      recent       0.3333 (7/21)
+      temporal     0.8235 (14/17)
+      update       0.5882 (10/17)
+  locomo/dev     acc@1 0.3232 (319/987)  R@3 0.5157  MRR 0.4495  params {'gate': 0.6, 'threshold': None, 'threshold_window': None}
+      multihop     0.1714 (24/140)
+      noanswer     0.6637 (148/223)
+      open         0.0455 (2/44)
+      single       0.2024 (85/420)
+      temporal     0.3750 (60/160)
+total 820.5 s

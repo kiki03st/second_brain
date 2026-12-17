@@ -1,0 +1,214 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index a8accfd..1732268 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -33,8 +33,7 @@ import functools
+ import math
+ 
+ from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
+-from brain.calc import combo as _combo
+-from brain.calc.harness import english
++from brain.calc.harness import english, recency
+ 
+ # ---------------------------------------------------------------- [config]
+ BM25_K1 = 1.2
+@@ -163,13 +162,55 @@ def fuse(lex, arms, n_query_tokens):
+ 
+ # ---------------------------------------------------------------- 10-12. groups, [rescoring], order
+ 
+-def rescore(scores, positions, store, now):
+-    """H_0: no re-scoring."""
+-    return list(scores)
++class Ranking(list):
++    """[(score, [member ids])], best first, carrying what the decision reads about the query:
++    `window` (the query names a time window) and `coverage` (the share of the query's IDF mass
++    that the top group's best-covering member contains). A plain list to every other reader."""
++
++    window = False
++    coverage = 1.0
++
++
++def query_terms(store, nv, qtok):
++    """{distinct query term: idf}; a term the visible store never saw gets the largest idf
++    (df = 0), so a query naming something absent from memory has low coverage."""
++    index = store["bm25"][nv]
++    return {t: bm25.idf(index, t) for t in dict.fromkeys(qtok)}
++
++
++def coverage(terms, tokens):
++    """Share of the query's IDF mass present in `tokens`; 1 when the query has no terms."""
++    total = sum(terms.values())
++    if total <= 0:
++        return 1.0
++    present = set(tokens)
++    return sum(w for t, w in terms.items() if t in present) / total
++
++
++def rescore(order, groups, final, best_pos, rep, store, terms, current):
++    """Recency among equal evidence. When the query asks for the current state (recency.py), the
++    newest group whose best member matches every query term the top group's best member matches
++    goes first, with the top score: those versions carry the same evidence, and BM25's length
++    and frequency terms should not outweigh recency between them. Otherwise unchanged."""
++    if not current or not order:
++        return order, final
++    toks = store["tokens"]
++    matched = lambda g: set(terms) & set(toks[best_pos[g]])  # noqa: E731
++    top = groups[order[0]]
++    need = matched(top)
++    if not need:
++        return order, final
++    cohort = [k for k in order if need <= matched(groups[k])]
++    newest = max(cohort, key=lambda k: rep[groups[k]])
++    if newest == order[0]:
++        return order, final
++    final = list(final)
++    final[newest] = final[order[0]]
++    return [newest] + [k for k in order if k != newest], final
+ 
+ 
+ def search(store, query, now):
+-    """[(score, [visible member ids in ingest order])] for every group scoring > 0, best first."""
++    """Ranking of every group scoring > 0, best first."""
+     analyser = store["analyser"]
+     nv = visible_count(store["runs"], now)
+     qtok = lexical_tokens(query, analyser)
+@@ -178,33 +219,101 @@ def search(store, query, now):
+     scores = fuse(lex, arms, len(qtok))
+ 
+     root = store["root"][:nv]
+-    best, rep, members = {}, {}, {}
++    best, best_pos, rep, members = {}, {}, {}, {}
+     for pos, s in enumerate(scores):
+         g = root[pos]
+         if s > best.get(g, -math.inf):
+             best[g] = s
++            best_pos[g] = pos
+         rep[g] = pos
+         members.setdefault(g, []).append(store["ids"][pos])
+     groups = sorted(g for g in best if best[g] > 0)
+-    final = rescore([best[g] for g in groups], [rep[g] for g in groups], store, now)
+-    order = sorted(range(len(groups)), key=lambda k: (-final[k], store["ids"][rep[groups[k]]]))
+-    return [(final[k], members[groups[k]]) for k in order]
++    final = [best[g] for g in groups]
++    # Exact ties go to the newest group (its newest visible member is later in ingest order).
++    order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
++    terms = query_terms(store, nv, qtok)
++    order, final = rescore(order, groups, final, best_pos, rep, store, terms,
++                           recency.asks_for_current(query, analyser))
++
++    out = Ranking((final[k], members[groups[k]]) for k in order)
++    out.window = any(x > 0 for x in arms[0])
++    if order:
++        g = groups[order[0]]
++        out.coverage = max(coverage(terms, store["tokens"][p])
++                           for p in range(nv) if root[p] == g)
++    return out
+ 
+ 
+ # ---------------------------------------------------------------- 13. [decision]
+ 
++# Coverage gates tried by the calibration (0 = no gate, the old rule).
++COVERAGE_GRID = tuple(i / 10 for i in range(10))
++# A stratum (window / no window) gets its own threshold only with this many calibration queries;
++# otherwise it uses the threshold fitted on all of them.
++MIN_STRATUM = 20
++
++
+ def top_score(ranking):
+     return ranking[0][0] if ranking else -math.inf
+ 
+ 
++def fit_threshold(tops, correct, empty):
++    """(threshold, accuracy): answer iff top >= threshold, maximising accuracy; candidates are
++    -inf and every observed finite top, ties to the smallest (as combo.fit_fixed), in n log n."""
++    items = sorted((t, c, e) for t, c, e in zip(tops, correct, empty) if t > -math.inf)
++    abstain_always = sum(e for t, _, e in zip(tops, correct, empty) if t == -math.inf)
++    # threshold -inf: every finite top answered
++    acc = abstain_always + sum(c for _, c, _ in items)
++    best_t, best = -math.inf, acc
++    k = 0
++    while k < len(items):
++        t = items[k][0]
++        if acc > best:
++            best_t, best = t, acc
++        # raising the threshold above t turns these answers into abstentions
++        while k < len(items) and items[k][0] == t:
++            acc += items[k][2] - items[k][1]
++            k += 1
++        if k < len(items) and acc > best:
++            best_t, best = items[k][0], acc
++    return best_t, best
++
++
+ def calibrate(rankings, correct_if_answered, no_answer):
+-    """The threshold on the top score that maximises calibration accuracy (answer iff top >=
+-    threshold; an abstention is right exactly when the query has no answer)."""
+-    tops = [top_score(r) for r in rankings]
+-    return {"threshold": _combo.fit_fixed(tops, correct_if_answered, no_answer)}
++    """Answer iff coverage >= gate and top >= the threshold of the query's stratum (names a time
++    window or not). The windowed and plain queries' fused scores live on different scales (a
++    temporal-only match scores 1/2), so one threshold cannot fit both. The gate comes from
++    COVERAGE_GRID (smallest on ties), each stratum's threshold from its own calibration queries
++    (all of them when the stratum is small). Gate 0 with equal thresholds is the old rule."""
++    rows = [(top_score(r), getattr(r, "coverage", 1.0), bool(getattr(r, "window", False)), c, e)
++            for r, c, e in zip(rankings, correct_if_answered, no_answer)]
++    best = None
++    for gate in COVERAGE_GRID:
++        # a query below the gate abstains whatever its top score
++        passed = [(t, w, c, e) for t, cov, w, c, e in rows if cov >= gate]
++        fixed = sum(e for _, cov, _, _, e in rows if cov < gate)
++        pooled, pooled_acc = fit_threshold([t for t, *_ in passed], [c for *_, c, _ in passed],
++                                           [e for *_, e in passed])
++        thr, acc = {}, fixed
++        for w in (False, True):
++            part = [(t, c, e) for t, ww, c, e in passed if ww == w]
++            n_all = sum(1 for row in rows if row[2] == w)
++            if n_all >= MIN_STRATUM:
++                thr[w], a = fit_threshold(*zip(*part)) if part else (-math.inf, 0)
++            else:
++                thr[w] = pooled
++                a = sum((c if t >= pooled else e) for t, c, e in part)
++            acc += a
++        if best is None or acc > best[0]:
++            best = (acc, gate, thr)
++    _, gate, thr = best
++    return {"gate": gate, "threshold": thr[False], "threshold_window": thr[True]}
+ 
+ 
+ def decide(ranking, params):
+     """True to return the top group, False to abstain."""
+     top = top_score(ranking)
+-    return top != -math.inf and top >= params["threshold"]
++    if top == -math.inf or getattr(ranking, "coverage", 1.0) < params["gate"]:
++        return False
++    key = "threshold_window" if getattr(ranking, "window", False) else "threshold"
++    return top >= params[key]
+diff --git a/brain/calc/harness/recency.py b/brain/calc/harness/recency.py
+new file mode 100644
+index 0000000..0ecbc74
+--- /dev/null
++++ b/brain/calc/harness/recency.py
+@@ -0,0 +1,23 @@
++"""Recency cues: does a query ask for the current state of something?
++
++A memory that holds several versions of a fact (a schedule that moved, a contact that changed)
++should return the newest one when the query asks what holds *now*. The cue words are the standard
++present / latest adverbs of Korean and English; they say nothing about any particular topic.
++"""
++
++import re
++
++# Korean: Kiwi forms of the present / latest adverbs and nouns (지금 and 현재 are tagged MAG, so
++# they never reach the BM25 tokens; 최근 and 요즘 are NNG).
++KOREAN_CUES = frozenset({"지금", "현재", "요즘", "요새", "최근", "최신", "근래", "이제"})
++
++# English: present / latest adverbs and adjectives, matched as whole words.
++_ENGLISH_CUES = re.compile(
++    r"\b(now|nowadays|currently|current|latest|newest|recent|recently|these days)\b")
++
++
++def asks_for_current(query, analyser):
++    """True when the query carries a present / latest cue."""
++    if _ENGLISH_CUES.search(query.lower()):
++        return True
++    return any(t.form in KOREAN_CUES for t in analyser.tokenize(query))

@@ -1,0 +1,292 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index a8accfd..c434d1d 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -10,7 +10,9 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+                                          episode that nx_contrast merges it with
+            4. index       [index]       BM25 tokens per episode
+   search   5. visible store              episodes with run <= now (a prefix of the ingest order)
+-           6. lexical     [lexical]     BM25 over Kiwi content morphemes
++           6. lexical     [lexical]     BM25 over Kiwi content morphemes; each Hangul query
++                         [new_arm]     term also matches Kiwi-similar store terms at a reduced
++                                         weight (soft.py)
+            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
+                                          words, then hindsight's run rules); 1 / rank in
+                                          hindsight's temporal arm, nothing when no window
+@@ -19,7 +21,8 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+                                          its top (an arm where the episode scores 0 adds 0)
+           10. groups                     a group scores as its best member and is represented by
+                                          its newest visible member; groups scoring > 0 are kept
+-          11. rescoring   [rescoring]   none in H_0
++          11. rescoring   [rescoring]   per episode, before grouping: evidence found only in
++                                         the episode's question sentences is discounted
+           12. order                      by score, ties by the representative's id
+   decide  13. decision    [decision]    answer iff the top score >= a threshold fitted to
+                                          maximise accuracy on the calibration queries
+@@ -31,14 +34,16 @@ rankings equal brain.calc.combo's for B with the temporal_kr_week arm (tests/tes
+ 
+ import functools
+ import math
++import re
+ 
+ from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
+ from brain.calc import combo as _combo
+-from brain.calc.harness import english
++from brain.calc.harness import english, soft
+ 
+ # ---------------------------------------------------------------- [config]
+ BM25_K1 = 1.2
+ BM25_B = 0.75
++Q_DISCOUNT = 0.5   # [rescoring] share of an episode's score lost when all its matches sit in questions
+ 
+ 
+ # ---------------------------------------------------------------- 1. [tokenizer]
+@@ -85,6 +90,51 @@ def dedup_roots(texts, analyser):
+     return root
+ 
+ 
++# ---------------------------------------------------------------- 4. [index] side tables
++
++_SENTENCE_END = re.compile(r"(?<=[.!?\uff1f\u3002])\s+")
++_TRAILING = " \t\"'\u201d\u2019)]"
++
++
++def is_question(sentence):
++    return sentence.rstrip(_TRAILING).endswith(("?", "\uff1f"))
++
++
++def stated_terms(text, analyser):
++    """The lexical terms of `text` that occur outside its questions; None when it asks nothing
++    (every term is stated). The text is analysed once; each morpheme belongs to the sentence its
++    start offset falls in, so the terms are the same as `lexical_tokens` gives."""
++    if "?" not in text and "\uff1f" not in text:
++        return None
++    asked, start, idents = [], 0, []
++    for m in list(_SENTENCE_END.finditer(text)) + [None]:
++        end = m.start() if m else len(text)
++        sent = text[start:end]
++        if is_question(sent):
++            asked.append((start, end))
++        else:
++            idents.extend(bm25.identifiers(sent))
++        start = m.end() if m else end
++    forms = []
++    for t in analyser.tokenize(text):
++        if t.tag not in bm25.CONTENT_TAGS or (t.tag == "VV" and t.form in bm25.LIGHT_VERBS):
++            continue
++        if any(a <= t.start < b for a, b in asked):
++            continue
++        forms.append(t.form.lower())
++    return frozenset(english.normalise(forms + idents))
++
++
++def hangul_tags(texts, analyser):
++    """{form: Kiwi tag} for the store's Hangul content terms (the first tag seen), for soft
++    matching."""
++    tags = {}
++    for t in texts:
++        for form, tag in soft.tagged_terms(t, analyser):
++            tags.setdefault(form, tag)
++    return tags
++
++
+ # ---------------------------------------------------------------- build
+ 
+ def build(episodes, kiwi):
+@@ -100,6 +150,9 @@ def build(episodes, kiwi):
+         "texts": texts,
+         "root": dedup_roots(texts, analyser),
+         "tokens": [lexical_tokens(t, analyser) for t in texts],
++        "stated": [stated_terms(t, analyser) for t in texts],
++        "tags": hangul_tags(texts, analyser),
++        "sim": soft.make_similarity(kiwi),
+         "bm25": {},  # BM25 index per visible-store size, built on first use
+     }
+ 
+@@ -118,11 +171,49 @@ def visible_count(runs, now):
+ 
+ # ---------------------------------------------------------------- 6. [lexical]
+ 
+-def lexical_scores(store, nv, query_tokens):
+-    """BM25 score of each visible episode."""
++def bm25_index(store, nv):
+     if nv not in store["bm25"]:
+         store["bm25"][nv] = bm25.bm25_index(store["tokens"][:nv], BM25_K1, BM25_B)
+-    return bm25.bm25_scores(store["bm25"][nv], query_tokens)
++    return store["bm25"][nv]
++
++
++def lexical_scores(store, nv, query_tokens):
++    """BM25 score of each visible episode."""
++    return bm25.bm25_scores(bm25_index(store, nv), query_tokens)
++
++
++def query_expansion(store, nv, query, query_tokens):
++    """[new_arm] {query term: [(index term, weight)]}: exact terms at 1 plus Kiwi-similar Hangul
++    terms of the visible store (soft.py)."""
++    index = bm25_index(store, nv)
++    qset = set(query_tokens)
++    tagged = [ft for ft in soft.tagged_terms(query, store["analyser"]) if ft[0] in qset]
++    return soft.expansions(tagged, list(dict.fromkeys(query_tokens)), store["tags"], index["df"],
++                           store["sim"])
++
++
++def term_scorer(store, nv, expanded):
++    """term_score(term, pos): the episode's BM25 contribution for one term (a query term through
++    its expansion, any other term exactly)."""
++    index = bm25_index(store, nv)
++    k1, b, avgdl = index["k1"], index["b"], index["avgdl"]
++
++    def one(u, w, pos):
++        f = index["tf"][pos].get(u, 0)
++        if not f:
++            return 0.0
++        norm = k1 * (1 - b + b * index["len"][pos] / avgdl) if avgdl else k1
++        return w * bm25.idf(index, u) * f * (k1 + 1) / (f + norm)
++
++    def term_score(t, pos):
++        return max((one(u, w, pos) for u, w in expanded.get(t, [(t, 1.0)])), default=0.0)
++
++    return term_score
++
++
++def matched_in(expanded, term, tokens_present):
++    """The index terms through which `term` matches an episode holding `tokens_present`."""
++    return [u for u, _ in expanded.get(term, [(term, 1.0)]) if u in tokens_present]
+ 
+ 
+ # ---------------------------------------------------------------- 7. [temporal]
+@@ -163,6 +254,29 @@ def fuse(lex, arms, n_query_tokens):
+ 
+ # ---------------------------------------------------------------- 10-12. groups, [rescoring], order
+ 
++def question_discount(scores, store, query_terms, expanded, term_score):
++    """[rescoring] A memory that only asks about something is weak evidence of it: the share of an
++    episode's lexical evidence that comes from terms occurring only in its question sentences
++    costs it up to Q_DISCOUNT of its score. Episodes that ask nothing are unchanged."""
++    out = list(scores)
++    for pos, s in enumerate(scores):
++        stated = store["stated"][pos]
++        if s <= 0 or stated is None:
++            continue
++        toks = set(store["tokens"][pos])
++        total = asked = 0.0
++        for t in query_terms:
++            v = term_score(t, pos)
++            if v <= 0:
++                continue
++            total += v
++            if not any(u in stated for u in matched_in(expanded, t, toks)):
++                asked += v
++        if total > 0 and asked > 0:
++            out[pos] = s * (1 - Q_DISCOUNT * asked / total)
++    return out
++
++
+ def rescore(scores, positions, store, now):
+     """H_0: no re-scoring."""
+     return list(scores)
+@@ -173,9 +287,13 @@ def search(store, query, now):
+     analyser = store["analyser"]
+     nv = visible_count(store["runs"], now)
+     qtok = lexical_tokens(query, analyser)
+-    lex = lexical_scores(store, nv, qtok)
++    expanded = query_expansion(store, nv, query, qtok)
++    lex = soft.weighted_bm25(bm25_index(store, nv), expanded) if nv else []
+     arms = [temporal_scores(store, nv, query, now, lex)]
+     scores = fuse(lex, arms, len(qtok))
++    terms = list(dict.fromkeys(qtok))
++    term_score = term_scorer(store, nv, expanded)
++    scores = question_discount(scores, store, terms, expanded, term_score)
+ 
+     root = store["root"][:nv]
+     best, rep, members = {}, {}, {}
+diff --git a/brain/calc/harness/soft.py b/brain/calc/harness/soft.py
+new file mode 100644
+index 0000000..b0e319b
+--- /dev/null
++++ b/brain/calc/harness/soft.py
+@@ -0,0 +1,83 @@
++"""[new_arm] Soft lexical matching through Kiwi's morpheme embeddings.
++
++Exact-term BM25 cannot match a paraphrase: a query that uses a synonym misses a memory that
++uses another word for the same thing. Kiwi (CoNg) already carries a morpheme similarity, which nx_contrast
++uses for dedup. Here each Hangul content term of the query also matches the store's terms whose
++similarity to it is at least SOFT_MIN, at a reduced weight (similarity squared, so borderline
++neighbours count little and an exact match always counts most). Per query term and document the
++best of its exact and soft matches counts, so a document never gains twice for one query term.
++
++Latin-script terms are not expanded (Kiwi has no embedding for them), so English text is scored
++exactly as plain BM25.
++"""
++
++import functools
++
++# Kiwi's content tags that carry an embedding worth using (Hangul nouns, verb/adjective stems,
++# roots). Light verbs are already dropped by the lexical tokenizer.
++SOFT_TAGS = frozenset({"NNG", "NNP", "VV", "VA", "XR"})
++from brain.calc.nx_contrast import SOFT_MATCH as SOFT_MIN  # least similarity for a soft match, shared with dedup
++
++
++def is_hangul(form):
++    return any("\uac00" <= c <= "\ud7a3" for c in form)
++
++
++def tagged_terms(text, analyser):
++    """[(form, tag)] for the Hangul content morphemes of `text` that soft matching may use."""
++    return [(t.form, t.tag) for t in analyser.tokenize(text)
++            if t.tag in SOFT_TAGS and is_hangul(t.form)]
++
++
++def make_similarity(kiwi):
++    """sim((form, tag), (form, tag)) -> float or None (unknown or ambiguous morpheme)."""
++
++    @functools.lru_cache(maxsize=None)
++    def sim(a, b):
++        try:
++            return float(kiwi.morpheme_similarity(a, b))
++        except (ValueError, KeyError, RuntimeError):
++            return None
++
++    return sim
++
++
++def expansions(query_tagged, exact_terms, vocab_tags, df, sim):
++    """{query term: [(index term, weight)]}: the term itself at weight 1 when the index holds it,
++    plus every soft neighbour in the index at weight similarity ** 2."""
++    out = {}
++    for t in exact_terms:
++        if t in df:
++            out.setdefault(t, []).append((t, 1.0))
++    for form, tag in dict.fromkeys(query_tagged):
++        lst = out.setdefault(form, [])
++        for u, utag in vocab_tags.items():
++            if u == form or u not in df:
++                continue
++            s = sim((form, tag), (u, utag))
++            if s is not None and s >= SOFT_MIN:
++                lst.append((u, s * s))
++    return {t: v for t, v in out.items() if v}
++
++
++def weighted_bm25(index, expanded):
++    """BM25 where each query term scores, per document, its best (index term, weight) match."""
++    from brain.calc import bm25
++
++    k1, b, avgdl = index["k1"], index["b"], index["avgdl"]
++    idf = {u: bm25.idf(index, u) for lst in expanded.values() for u, _ in lst}
++    scores = []
++    for tf, dl in zip(index["tf"], index["len"]):
++        norm = k1 * (1 - b + b * dl / avgdl) if avgdl else k1
++        s = 0.0
++        for lst in expanded.values():
++            best = 0.0
++            for u, w in lst:
++                f = tf.get(u, 0)
++                if f:
++                    v = w * idf[u] * f * (k1 + 1) / (f + norm)
++                    if v > best:
++                        best = v
++            s += best
++        scores.append(s)
++    return scores

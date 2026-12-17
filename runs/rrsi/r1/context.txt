@@ -1,0 +1,163 @@
+{
+ "t": 1,
+ "T": 8,
+ "b_t": 3,
+ "m": 2,
+ "delta": 0.04239951772418747,
+ "S_star": 0.4855369807497467,
+ "incumbent": {
+  "t": 1,
+  "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+  "S": 0.4855369807497467,
+  "C": 0.6281544601810318,
+  "harness_digest": "8ef09cee99c47385",
+  "eval": "runs/rrsi/r0/A/eval.json",
+  "variant": "A"
+ },
+ "trajectory": [
+  {
+   "t": 0,
+   "S": 0.47860688956433634,
+   "C": 0.6242180481274302,
+   "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3"
+  },
+  {
+   "t": 1,
+   "S": 0.4855369807497467,
+   "C": 0.6281544601810318,
+   "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08"
+  }
+ ],
+ "components": [
+  "tokenizer",
+  "lexical",
+  "graph",
+  "temporal",
+  "fusion",
+  "rescoring",
+  "decision",
+  "dedup",
+  "config",
+  "new_arm",
+  "index"
+ ],
+ "structural": [
+  "new_arm",
+  "index"
+ ],
+ "tried": [
+  "decision",
+  "fusion",
+  "lexical",
+  "temporal",
+  "tokenizer"
+ ],
+ "untried": [
+  "graph",
+  "rescoring",
+  "dedup",
+  "config",
+  "new_arm",
+  "index"
+ ],
+ "explore": {
+  "sigma": 0,
+  "untried": [
+   "graph",
+   "rescoring",
+   "dedup",
+   "config",
+   "new_arm",
+   "index"
+  ],
+  "m_draft": 1,
+  "text": "Components not yet exercised in this run: ['graph', 'rescoring', 'dedup', 'config', 'new_arm', 'index']. Not mandatory this round (sigma_t = 0), but evidence about them is still missing."
+ },
+ "reserved_slots": 0,
+ "prune_set": [
+  {
+   "component": "decision",
+   "recent_best_gain": -0.01428,
+   "accepted_edits_in_incumbent": []
+  },
+  {
+   "component": "temporal",
+   "recent_best_gain": -0.01428,
+   "accepted_edits_in_incumbent": []
+  }
+ ],
+ "history": [
+  {
+   "t": 0,
+   "variant": "A",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "Kiwi keeps every Latin-script word (SL), so English queries match on function words (45% of LoCoMo query tokens). Dropping the closed class of English function words and contraction fragments from both index and query makes BM25 rank on content words, and feeds mem0's logistic curve the content-token count.",
+   "delta_S": 0.00693,
+   "delta_C": 0.006306,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "A",
+   "edit_id": "E2",
+   "component": "lexical",
+   "hypothesis": "English inflections split one term into several (jog/jogging/jogs; 340 OOV query tokens share a prefix with a vocabulary token). Porter (1980) stemming of Latin-script tokens on both sides lets inflected forms match.",
+   "delta_S": 0.00693,
+   "delta_C": 0.006306,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "A",
+   "edit_id": "E3",
+   "component": "fusion",
+   "hypothesis": "With no time window the temporal arm is empty yet still averaged in, capping the fused score at 0.5; leaving query-wide empty arms out of the mean puts window and no-window queries on one scale, so the single calibrated threshold separates answer from abstain better on combo2 (no ranking change within a query).",
+   "delta_S": 0.00693,
+   "delta_C": 0.006306,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "B",
+   "edit_id": "E1",
+   "component": "temporal",
+   "hypothesis": "The temporal arm adds rank-1 credit (0.5) to episodes with no word overlap, so windowed no-answer queries get answered by unrelated in-window episodes. Using hindsight's proximity to the window only for lexically matched episodes keeps time as evidence about relevant episodes, not relevance by itself.",
+   "delta_S": -0.014281,
+   "delta_C": 0.056335,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "B",
+   "edit_id": "E2",
+   "component": "fusion",
+   "hypothesis": "Averaging an empty temporal arm caps no-window scores at 0.5 while windowed queries score >= 0.5, so one answer threshold cannot fit both. Fusing multiplicatively (logistic BM25 scaled into [0.5, 1] by window proximity; lexical alone when no window) puts every query on the same score scale and keeps in-window matches ahead of equal out-of-window ones.",
+   "delta_S": -0.014281,
+   "delta_C": 0.056335,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "B",
+   "edit_id": "E3",
+   "component": "decision",
+   "hypothesis": "The absolute top score barely separates answerable from no-answer queries. Adding the top-1/top-2 margin (evidence = top + w * margin, w fitted from a small fixed grid that includes 0, threshold fitted as before) lets the decision use how clearly the top hit stands out; w = 0 reduces to the old rule.",
+   "delta_S": -0.014281,
+   "delta_C": 0.056335,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  }
+ ]
+}
