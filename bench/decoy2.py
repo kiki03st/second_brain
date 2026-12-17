@@ -586,9 +586,9 @@ def main(argv=None):
     out("\n== label-free result: the same four numbers for D1")
     criteria(f"{chosen} D1", b_got[chosen]["d1"], pnums(chosen, "d1"), out)
     for v in D2.VARIANTS:
-        if v == chosen:
-            continue
         for r in RULES:
+            if v == chosen and r in (rule, "d1"):
+                continue
             out("")
             criteria(f"{v} {r.upper()} (reported, not judged)", b_got[v][r], pnums(v, r), out)
     out(f"\ntotal {time.perf_counter() - t0:.1f} s")
