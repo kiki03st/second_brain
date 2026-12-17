@@ -1,0 +1,10 @@
+[
+ {
+  "component": "tokenizer",
+  "hypothesis": "One English word became several BM25 terms, so query and memory missed each other. (a) Kiwi glues a sentence-final period to the last word ('home.', 'wait...'), so about 2% of English memory tokens escaped the stop list and stemmer and never matched the bare word; trailing dots are stripped from an otherwise alphabetic token (abbreviations with inner dots stay whole). (b) Porter strips only regular suffixes, so irregular past forms never met their verb (went/go, won/win, saw/seen/see); the standard table of common English irregular verbs maps past and participle forms to the base before stemming, except a form that is itself a base in the table (lay). (c) Negative contraction fragments (don, won, isn, ...) are dropped only when 't' follows, so 'won' as the past of 'win' and names like 'Don' are kept. Korean text is unchanged."
+ },
+ {
+  "component": "config",
+  "hypothesis": "BM25_B 0.75 -> 0.5. The default assumes long documents are verbose (same topic, more words); a memory is one note or one dialogue turn, where extra length is extra scope, so full length normalisation lets a three-word turn repeating a common query word ('Take care!') outrank the longer turn that holds the rare term (digest mode 1, 5 traces). Halving the normalisation keeps some protection against long turns matching on common words; the thresholds and gate are refitted by calibrate as before."
+ }
+]
