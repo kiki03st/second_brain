@@ -14,7 +14,7 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
                                          words, then hindsight's run rules); 1 / rank in
                                          hindsight's temporal arm, nothing when no window
-           8. graph       [graph]       none in H_0
+           8. graph       [graph]       none (the round-3 second hop was removed)
            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
                                          its top (an arm where the episode scores 0 adds 0)
           10. groups                     a group scores as its best member and is represented by
@@ -39,13 +39,14 @@ import functools
 import math
 
 from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
-from brain.calc.harness import dialogue, english, recency
+from brain.calc.harness import dialogue, english, korean, recency
 
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
 BM25_B = 0.75
 Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
+ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
 
 
 # ---------------------------------------------------------------- 1. [tokenizer]
@@ -69,8 +70,9 @@ class Analyser:
 
 def lexical_tokens(text, analyser):
     """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers. Latin-script words
-    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py)."""
-    return english.normalise(bm25.tokenize(text, analyser))
+    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py);
+    Hangul function-like morphemes are dropped (korean.py)."""
+    return korean.normalise(english.normalise(bm25.tokenize(text, analyser)))
 
 
 # ---------------------------------------------------------------- 3. [dedup]
@@ -203,26 +205,36 @@ def coverage(terms, tokens):
 def evidence_form(scores, store, nv, terms, named):
     """[rescoring] Per episode: a memory whose evidence sits in its questions loses up to
     Q_DISCOUNT of its score (in proportion to the asked share); a memory by an author the query
-    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged."""
+    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged.
+    Returns (scores, weak): `weak` holds the positions that were discounted as evidence of the
+    wrong kind (mostly asked, or by another author); recency never promotes them."""
     index = store["bm25"][nv]
     out = list(scores)
+    weak = set()
     for pos, s in enumerate(scores):
         if s <= 0:
             continue
         share = dialogue.asked_share(index, terms, store["stated"][pos], pos)
         if share > 0:
             s *= 1 - Q_DISCOUNT * share
+            if share >= ASKED_WEAK:
+                weak.add(pos)
         if dialogue.by_other_author(store["author"][pos], named):
             s *= ATTR_WEIGHT
+            weak.add(pos)
         out[pos] = s
-    return out
+    return out, weak
 
 
-def rescore(order, groups, final, best_pos, rep, store, terms, current):
-    """Recency among equal evidence. When the query asks for the current state (recency.py), the
-    newest group whose best member matches every query term the top group's best member matches
-    goes first, with the top score: those versions carry the same evidence, and BM25's length
-    and frequency terms should not outweigh recency between them. Otherwise unchanged."""
+def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset()):
+    """Recency among versions of one fact. When the query asks for the current state
+    (recency.py), the newest group whose best member matches at least half of the IDF mass of the
+    query terms the top group's best member matches goes first, with the top score: those are
+    versions of what the top group is about (the query terms they differ on are the ones asking
+    what happened, which each version answers differently), and BM25's length and frequency
+    terms should not outweigh recency between them. A group whose best member is weak evidence
+    (mostly asks, or is by an author the query does not name; `weak`) is not a version: recency
+    must not undo those discounts. Otherwise unchanged."""
     if not current or not order:
         return order, final
     toks = store["tokens"]
@@ -231,7 +243,11 @@ def rescore(order, groups, final, best_pos, rep, store, terms, current):
     need = matched(top)
     if not need:
         return order, final
-    cohort = [k for k in order if need <= matched(groups[k])]
+    mass = lambda ts: sum(terms[t] for t in ts)  # noqa: E731
+    cohort = [k for k in order if best_pos[groups[k]] not in weak
+              and 2 * mass(need & matched(groups[k])) >= mass(need)]
+    if not cohort:
+        return order, final
     newest = max(cohort, key=lambda k: rep[groups[k]])
     if newest == order[0]:
         return order, final
@@ -250,7 +266,7 @@ def search(store, query, now):
     scores = fuse(lex, arms, len(qtok))
     terms = query_terms(store, nv, qtok)
     named = dialogue.named_authors(store["author_terms"], qtok)
-    scores = evidence_form(scores, store, nv, terms, named)
+    scores, weak = evidence_form(scores, store, nv, terms, named)
 
     root = store["root"][:nv]
     best, best_pos, rep, members = {}, {}, {}, {}
@@ -266,7 +282,7 @@ def search(store, query, now):
     # Exact ties go to the newest group (its newest visible member is later in ingest order).
     order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
     order, final = rescore(order, groups, final, best_pos, rep, store, terms,
-                           recency.asks_for_current(query, analyser))
+                           recency.asks_for_current(query, analyser), weak)
 
     out = Ranking((final[k], members[groups[k]]) for k in order)
     out.window = any(x > 0 for x in arms[0])
