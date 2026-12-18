@@ -315,14 +315,15 @@ def second_hop(store, nv, root, best, rep, bridge_pos, terms):
     proper noun the query lacks, to a group with no query evidence (graph.py); else []."""
     index = store["bm25"][nv]
     links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
-    if not links:
+    idf = lambda t: bm25.idf(index, t)  # noqa: E731
+    # a bridge that tells about the thing may answer the query itself: no hop over it
+    if not links or not graph.names_only(links, store["tokens"][bridge_pos], idf):
         return []
     toks = {}
     for p in range(nv):
         if best.get(root[p], 0) <= 0:
             toks.setdefault(root[p], set()).update(store["tokens"][p])
-    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()],
-                  lambda t: bm25.idf(index, t))
+    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()], idf)
     return [] if g is None else [g]
 
 
