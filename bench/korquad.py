@@ -1,9 +1,11 @@
-"""KorQuAD 1.0 dev as a retrieval bench in the KLUE shape (docs/bench/rrsi_hopfix_criteria.md).
+"""KorQuAD 1.0 dev, or a sample of train, as a retrieval bench in the KLUE shape
+(docs/bench/rrsi_hopfix_criteria.md; train sample: docs/bench/rrsi_nohop_criteria.md).
 
-    python -I bench/korquad.py PATH [--fetch]
+    python -I bench/korquad.py PATH [--fetch] [--train]
 
 The data is not in this repository: KorQuAD 1.0 is CC BY-ND 2.0 KR, so neither the raw file nor a
-converted copy is committed. `load(path)` reads the raw dev file from `path` (with `fetch`, first
+converted copy is committed. `load(path)` reads the raw dev file (`load(path, which="train")`
+the raw train file) from `path` (with `fetch`, first
 downloads it there from SOURCE when it is absent), checks its sha256 and converts it in memory.
 The raw file is untrusted data: it is parsed as JSON and its strings are copied; nothing in it is
 executed. Keep it in a directory of its own, outside this checkout.
@@ -21,6 +23,11 @@ Conversion (deterministic, standard library only), mirroring bench/data/klue/con
 - Split by article, as calibration needs a dev half that shares no article with the rest: the
   articles sorted by title (titles are unique), alternate halves in that order: positions 0, 2,
   4, ... are dev, 1, 3, 5, ... test. Every query of an article gets its split.
+
+Train sample (which="train"; the train file is far larger than dev): the SAMPLE_ARTICLES articles
+with the smallest sha256 (hex) of their UTF-8 title, all their paragraphs in one store, built as
+above (ids keep the article's index in the train file). Split by rank in that hash order: ranks
+0, 2, 4, ... are dev (calibration), 1, 3, 5, ... test; every question is scored either way.
 """
 
 import hashlib
@@ -33,6 +40,11 @@ SOURCE = ("https://raw.githubusercontent.com/korquad/korquad.github.io/master/da
           "KorQuAD_v1.0_dev.json")
 FILE = "KorQuAD_v1.0_dev.json"
 SHA256 = "25ffeb51e6c51ec02c071b60a10188e10005c144110f0d876b26079d80a35bdf"
+TRAIN_SOURCE = ("https://raw.githubusercontent.com/korquad/korquad.github.io/master/dataset/"
+                "KorQuAD_v1.0_train.json")
+TRAIN_FILE = "KorQuAD_v1.0_train.json"
+TRAIN_SHA256 = "40d5115879a701751781df721d901abfa736d8db5f89000f2619433f39bf2dd2"
+SAMPLE_ARTICLES = 280
 KIND = "answerable"
 RUN = 1
 NOW = 2
@@ -50,12 +62,30 @@ def article_split(titles):
     return {a: ("dev" if k % 2 == 0 else "test") for k, a in enumerate(order)}
 
 
-def convert(raw):
-    """(episodes, queries, meta) from the parsed raw file."""
+def title_hash(title):
+    return hashlib.sha256(title.encode("utf-8")).hexdigest()
+
+
+def sample_split(titles, n=SAMPLE_ARTICLES):
+    """{article index: 'dev' | 'test'} for the n articles with the smallest sha256 of the UTF-8
+    title (ties, impossible for unique titles, to the file order); rank 0, 2, ... dev."""
+    if len(set(titles)) != len(titles):
+        raise ValueError("article titles are not unique")
+    order = sorted(range(len(titles)), key=lambda i: (title_hash(titles[i]), i))[:n]
+    return {a: ("dev" if k % 2 == 0 else "test") for k, a in enumerate(order)}
+
+
+def convert(raw, sample=None):
+    """(episodes, queries, meta) from the parsed raw file. With `sample` (a number of articles),
+    only the train-sample articles (sample_split), split by their hash rank; else every article,
+    split by sorted title (article_split)."""
     arts = raw["data"]
-    sp = article_split([a["title"] for a in arts])
+    titles = [a["title"] for a in arts]
+    sp = article_split(titles) if sample is None else sample_split(titles, sample)
     episodes, by_text = [], {}
     for d, art in enumerate(arts):
+        if d not in sp:
+            continue
         for p, para in enumerate(art["paragraphs"]):
             eid = f"{d}:{p}"
             episodes.append({"id": eid, "doc": d, "run": RUN, "text": para["context"],
@@ -63,6 +93,8 @@ def convert(raw):
             by_text.setdefault(para["context"], []).append(eid)
     queries = []
     for d, art in enumerate(arts):
+        if d not in sp:
+            continue
         for para in art["paragraphs"]:
             gold = list(by_text[para["context"]])
             for qa in para["qas"]:
@@ -76,47 +108,61 @@ def convert(raw):
     for q in queries:
         key = f"{q['kind']}/{q['split']}"
         counts[key] = counts.get(key, 0) + 1
-    meta = {"source": SOURCE, "file": FILE, "sha256": SHA256, "version": raw.get("version"),
+    if sample is None:
+        src = {"source": SOURCE, "file": FILE, "sha256": SHA256,
+               "split": "articles sorted by title, even positions dev, odd test"}
+    else:
+        src = {"source": TRAIN_SOURCE, "file": TRAIN_FILE, "sha256": TRAIN_SHA256,
+               "sample": f"{sample} articles with the smallest sha256 of the UTF-8 title",
+               "n_file_documents": len(arts),
+               "split": "hash rank in the sample, even ranks dev, odd test"}
+    meta = {**src, "version": raw.get("version"),
             "licence": "CC BY-ND 2.0 KR (not committed)", "run": RUN, "now": NOW,
-            "split": "articles sorted by title, even positions dev, odd test",
-            "n_documents": len(arts), "n_episodes": len(episodes), "n_queries": len(queries),
+            "n_documents": len(sp), "n_episodes": len(episodes), "n_queries": len(queries),
             "n_dev_documents": sum(1 for v in sp.values() if v == "dev"),
             "duplicate_paragraph_groups": sum(1 for v in by_text.values() if len(v) > 1),
             "counts": dict(sorted(counts.items()))}
     return episodes, queries, meta
 
 
-def fetch(path):
-    """Download SOURCE to `path` (its parent must exist); returns the bytes."""
-    with urllib.request.urlopen(SOURCE, timeout=120) as r:  # noqa: S310 (fixed https URL)
+def fetch(path, source=None):
+    """Download `source` (default SOURCE) to `path` (its parent must exist); returns the bytes."""
+    with urllib.request.urlopen(source or SOURCE, timeout=300) as r:  # noqa: S310 (fixed https)
         data = r.read()
     Path(path).write_bytes(data)
     return data
 
 
-def load(path, fetch_missing=False, sha=None):
-    """(episodes, queries, meta) from the raw dev file at `path` (a file, or a directory holding
-    FILE), after the sha256 check."""
+def load(path, fetch_missing=False, sha=None, which="dev"):
+    """(episodes, queries, meta) from the raw file at `path` (a file, or a directory holding
+    FILE, or TRAIN_FILE with which="train"), after the sha256 check. which="train" converts the
+    train sample (SAMPLE_ARTICLES articles)."""
+    if which not in ("dev", "train"):
+        raise ValueError(which)
+    train = which == "train"
     path = Path(path)
     if path.is_dir():
-        path = path / FILE
+        path = path / (TRAIN_FILE if train else FILE)
     if not path.exists():
         if not fetch_missing:
-            raise SystemExit(f"KorQuAD dev not found at {path}; fetch it with "
-                             f"`python -I bench/korquad.py {path} --fetch` (not committed: CC BY-ND)")
-        fetch(path)
+            flag = " --train" if train else ""
+            raise SystemExit(f"KorQuAD {which} not found at {path}; fetch it with "
+                             f"`python -I bench/korquad.py {path.parent} --fetch{flag}` "
+                             "(not committed: CC BY-ND)")
+        fetch(path, TRAIN_SOURCE if train else SOURCE)
     data = path.read_bytes()
-    got, sha = sha256_bytes(data), sha or SHA256
+    got, sha = sha256_bytes(data), sha or (TRAIN_SHA256 if train else SHA256)
     if got != sha:
         raise SystemExit(f"{path}: sha256 {got} != {sha}")
-    return convert(json.loads(data.decode("utf-8")))
+    return convert(json.loads(data.decode("utf-8")), SAMPLE_ARTICLES if train else None)
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
         raise SystemExit(__doc__.split("\n\n")[1])
-    _, _, meta = load(argv[0], fetch_missing="--fetch" in argv)
+    _, _, meta = load(argv[0], fetch_missing="--fetch" in argv,
+                      which="train" if "--train" in argv else "dev")
     print("sha256 ok; " + json.dumps(meta, ensure_ascii=False))
     return 0
 

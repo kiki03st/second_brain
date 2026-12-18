@@ -1,0 +1,814 @@
+{
+ "data": "korquad/train",
+ "patch": {
+  "44eb003": "identity roots (dedup_roots call replaced)",
+  "d716534": "no dedup in this commit (unchanged)",
+  "ac58822": "no dedup in this commit (unchanged)",
+  "034dc62": "no dedup in this commit (unchanged)"
+ },
+ "runs": [
+  {
+   "label": "H_0",
+   "commit": "44eb003",
+   "ablation": "base",
+   "data": "korquad",
+   "applicable": true,
+   "n": 12813,
+   "acc": 0.8771560134238664,
+   "hits": 11239,
+   "r3": 0.9527823304456411,
+   "mrr": 0.9179303741219083,
+   "per_kind": {
+    "answerable": {
+     "acc": 0.8771560134238664,
+     "hits": 11239,
+     "n": 12813
+    }
+   },
+   "hit1_answerable": 0.8771560134238664,
+   "answered": 12813,
+   "params": {
+    "threshold": null
+   },
+   "dev_n": 6298,
+   "dev_hits": 5610,
+   "dev_acc": 0.8907589711019371,
+   "plain_threshold": null,
+   "plain_dev_acc": 0.8907589711019371,
+   "plain_all_acc": 0.8771560134238664,
+   "grid": null,
+   "grid_best_dev_hits": null,
+   "hop_fired": null,
+   "hop_detail": null,
+   "hop_blocked": null,
+   "hop_blocked_detail": null,
+   "n_queries_searched": 12813,
+   "other_author_dev": 0,
+   "dev_coverage_mean": null,
+   "seconds": 499.37175380700046
+  },
+  {
+   "label": "F_old",
+   "commit": "d716534",
+   "ablation": "base",
+   "data": "korquad",
+   "applicable": true,
+   "n": 12813,
+   "acc": 0.4865371107468977,
+   "hits": 6234,
+   "r3": 0.9481776320924061,
+   "mrr": 0.7182274604489178,
+   "per_kind": {
+    "answerable": {
+     "acc": 0.4865371107468977,
+     "hits": 6234,
+     "n": 12813
+    }
+   },
+   "hit1_answerable": 0.4865371107468977,
+   "answered": 12813,
+   "params": {
+    "attribution": 1.0,
+    "gate": 0.0,
+    "threshold": null,
+    "threshold_window": null
+   },
+   "dev_n": 6298,
+   "dev_hits": 2994,
+   "dev_acc": 0.47538901238488407,
+   "plain_threshold": null,
+   "plain_dev_acc": 0.47538901238488407,
+   "plain_all_acc": 0.4865371107468977,
+   "grid": [
+    {
+     "attribution": 1.0,
+     "gate": 0.0,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.1,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.2,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.3,
+     "dev_hits": 2988
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.4,
+     "dev_hits": 2979
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.5,
+     "dev_hits": 2934
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.6,
+     "dev_hits": 2822
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.7,
+     "dev_hits": 2539
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.8,
+     "dev_hits": 2075
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.9,
+     "dev_hits": 1386
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.0,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.1,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.2,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.3,
+     "dev_hits": 2988
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.4,
+     "dev_hits": 2979
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.5,
+     "dev_hits": 2934
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.6,
+     "dev_hits": 2822
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.7,
+     "dev_hits": 2539
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.8,
+     "dev_hits": 2075
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.9,
+     "dev_hits": 1386
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.0,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.1,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.2,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.3,
+     "dev_hits": 2988
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.4,
+     "dev_hits": 2979
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.5,
+     "dev_hits": 2934
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.6,
+     "dev_hits": 2822
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.7,
+     "dev_hits": 2539
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.8,
+     "dev_hits": 2075
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.9,
+     "dev_hits": 1386
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.0,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.1,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.2,
+     "dev_hits": 2994
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.3,
+     "dev_hits": 2988
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.4,
+     "dev_hits": 2979
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.5,
+     "dev_hits": 2934
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.6,
+     "dev_hits": 2822
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.7,
+     "dev_hits": 2539
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.8,
+     "dev_hits": 2075
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.9,
+     "dev_hits": 1386
+    }
+   ],
+   "grid_best_dev_hits": 2994,
+   "hop_fired": 5804,
+   "hop_detail": {
+    "fired": 5804,
+    "by_kind": {
+     "answerable": 5804
+    },
+    "answerable": 5804,
+    "gold_is_hop": 2,
+    "gold_is_bridge": 5053,
+    "gold_lower_or_absent": 749,
+    "answered": 5804
+   },
+   "hop_blocked": null,
+   "hop_blocked_detail": null,
+   "n_queries_searched": 12813,
+   "other_author_dev": 0,
+   "dev_coverage_mean": 0.8273705346254283,
+   "seconds": 617.9784869120003
+  },
+  {
+   "label": "F_fix",
+   "commit": "ac58822",
+   "ablation": "base",
+   "data": "korquad",
+   "applicable": true,
+   "n": 12813,
+   "acc": 0.6543354405681729,
+   "hits": 8384,
+   "r3": 0.9509872785452275,
+   "mrr": 0.8044538579966932,
+   "per_kind": {
+    "answerable": {
+     "acc": 0.6543354405681729,
+     "hits": 8384,
+     "n": 12813
+    }
+   },
+   "hit1_answerable": 0.6543354405681729,
+   "answered": 12813,
+   "params": {
+    "attribution": 1.0,
+    "gate": 0.0,
+    "threshold": null,
+    "threshold_window": null
+   },
+   "dev_n": 6298,
+   "dev_hits": 4045,
+   "dev_acc": 0.6422673864718959,
+   "plain_threshold": null,
+   "plain_dev_acc": 0.6422673864718959,
+   "plain_all_acc": 0.6543354405681729,
+   "grid": [
+    {
+     "attribution": 1.0,
+     "gate": 0.0,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.1,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.2,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.3,
+     "dev_hits": 4037
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.4,
+     "dev_hits": 4020
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.5,
+     "dev_hits": 3956
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.6,
+     "dev_hits": 3787
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.7,
+     "dev_hits": 3400
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.8,
+     "dev_hits": 2767
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.9,
+     "dev_hits": 1840
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.0,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.1,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.2,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.3,
+     "dev_hits": 4037
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.4,
+     "dev_hits": 4020
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.5,
+     "dev_hits": 3956
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.6,
+     "dev_hits": 3787
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.7,
+     "dev_hits": 3400
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.8,
+     "dev_hits": 2767
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.9,
+     "dev_hits": 1840
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.0,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.1,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.2,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.3,
+     "dev_hits": 4037
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.4,
+     "dev_hits": 4020
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.5,
+     "dev_hits": 3956
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.6,
+     "dev_hits": 3787
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.7,
+     "dev_hits": 3400
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.8,
+     "dev_hits": 2767
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.9,
+     "dev_hits": 1840
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.0,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.1,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.2,
+     "dev_hits": 4045
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.3,
+     "dev_hits": 4037
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.4,
+     "dev_hits": 4020
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.5,
+     "dev_hits": 3956
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.6,
+     "dev_hits": 3787
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.7,
+     "dev_hits": 3400
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.8,
+     "dev_hits": 2767
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.9,
+     "dev_hits": 1840
+    }
+   ],
+   "grid_best_dev_hits": 4045,
+   "hop_fired": 3336,
+   "hop_detail": {
+    "fired": 3336,
+    "by_kind": {
+     "answerable": 3336
+    },
+    "answerable": 3336,
+    "gold_is_hop": 0,
+    "gold_is_bridge": 2901,
+    "gold_lower_or_absent": 435,
+    "answered": 3336
+   },
+   "hop_blocked": 2468,
+   "hop_blocked_detail": {
+    "blocked": 2468,
+    "by_kind": {
+     "answerable": 2468
+    },
+    "answerable": 2468,
+    "gold_at_1": 2152,
+    "gold_at_2": 151,
+    "gold_lower_or_absent": 165,
+    "answered": 2468,
+    "correct": 2152
+   },
+   "n_queries_searched": 12813,
+   "other_author_dev": 0,
+   "dev_coverage_mean": 0.8273705346254283,
+   "seconds": 635.6692620270005
+  },
+  {
+   "label": "F_nohop",
+   "commit": "034dc62",
+   "ablation": "base",
+   "data": "korquad",
+   "applicable": true,
+   "n": 12813,
+   "acc": 0.8807461172246936,
+   "hits": 11285,
+   "r3": 0.9561382970420667,
+   "mrr": 0.9208493045418418,
+   "per_kind": {
+    "answerable": {
+     "acc": 0.8807461172246936,
+     "hits": 11285,
+     "n": 12813
+    }
+   },
+   "hit1_answerable": 0.8807461172246936,
+   "answered": 12813,
+   "params": {
+    "attribution": 1.0,
+    "gate": 0.0,
+    "threshold": null,
+    "threshold_window": null
+   },
+   "dev_n": 6298,
+   "dev_hits": 5624,
+   "dev_acc": 0.8929818990155605,
+   "plain_threshold": null,
+   "plain_dev_acc": 0.8929818990155605,
+   "plain_all_acc": 0.8807461172246936,
+   "grid": [
+    {
+     "attribution": 1.0,
+     "gate": 0.0,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.1,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.2,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.3,
+     "dev_hits": 5614
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.4,
+     "dev_hits": 5583
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.5,
+     "dev_hits": 5475
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.6,
+     "dev_hits": 5207
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.7,
+     "dev_hits": 4646
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.8,
+     "dev_hits": 3738
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.9,
+     "dev_hits": 2477
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.0,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.1,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.2,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.3,
+     "dev_hits": 5614
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.4,
+     "dev_hits": 5583
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.5,
+     "dev_hits": 5475
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.6,
+     "dev_hits": 5207
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.7,
+     "dev_hits": 4646
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.8,
+     "dev_hits": 3738
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.9,
+     "dev_hits": 2477
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.0,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.1,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.2,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.3,
+     "dev_hits": 5614
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.4,
+     "dev_hits": 5583
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.5,
+     "dev_hits": 5475
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.6,
+     "dev_hits": 5207
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.7,
+     "dev_hits": 4646
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.8,
+     "dev_hits": 3738
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.9,
+     "dev_hits": 2477
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.0,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.1,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.2,
+     "dev_hits": 5624
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.3,
+     "dev_hits": 5614
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.4,
+     "dev_hits": 5583
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.5,
+     "dev_hits": 5475
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.6,
+     "dev_hits": 5207
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.7,
+     "dev_hits": 4646
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.8,
+     "dev_hits": 3738
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.9,
+     "dev_hits": 2477
+    }
+   ],
+   "grid_best_dev_hits": 5624,
+   "hop_fired": null,
+   "hop_detail": null,
+   "hop_blocked": null,
+   "hop_blocked_detail": null,
+   "n_queries_searched": 12813,
+   "other_author_dev": 0,
+   "dev_coverage_mean": 0.8273705346254283,
+   "seconds": 513.0857602490005
+  }
+ ]
+}

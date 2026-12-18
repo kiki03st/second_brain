@@ -84,3 +84,61 @@ def test_diag_store_shape(tmp_path, monkeypatch):
     q = st["queries"][3]
     assert q == {"text": "같은?", "now": 2, "gold": ["1:0", "1:2"], "kind": "answerable",
                  "split": "dev", "id": "q4"}
+
+
+# ---------------------------------------------------------------- train sample
+
+def train_raw():
+    """Six articles; the sample keeps the 4 with the smallest sha256 of the title."""
+    para = lambda ctx, *qs: {"context": ctx, "qas": [  # noqa: E731
+        {"id": i, "question": q, "answers": [{"text": "x", "answer_start": 0}]} for i, q in qs]}
+    titles = ["t0", "t1", "t2", "t3", "t4", "t5"]
+    return {"version": "KorQuAD_v1.0_train", "data": [
+        {"title": t, "paragraphs": [para(f"{t} 문단 하나", (f"{t}a", f"{t} 하나?")),
+                                    para(f"{t} 문단 둘", (f"{t}b", f"{t} 둘?"), (f"{t}c", "셋?"))]}
+        for t in titles]}
+
+
+def hash_order(titles):
+    return sorted(range(len(titles)), key=lambda i: hashlib.sha256(titles[i].encode()).hexdigest())
+
+
+def test_sample_split_smallest_title_hashes_even_rank_dev():
+    titles = [a["title"] for a in train_raw()["data"]]
+    order = hash_order(titles)
+    sp = K.sample_split(titles, 4)
+    assert set(sp) == set(order[:4])
+    assert [sp[a] for a in order[:4]] == ["dev", "test", "dev", "test"]
+    with pytest.raises(ValueError):
+        K.sample_split(["a", "a"], 1)
+
+
+def test_train_sample_convert():
+    r = train_raw()
+    titles = [a["title"] for a in r["data"]]
+    keep = hash_order(titles)[:4]
+    eps, qs, meta = K.convert(r, sample=4)
+    assert {e["doc"] for e in eps} == set(keep)
+    assert len(eps) == 8 and len(qs) == 12  # every paragraph and every question of the sample
+    # ids keep the article's index in the file
+    assert sorted(e["id"] for e in eps) == sorted(f"{d}:{p}" for d in keep for p in (0, 1))
+    dev = {keep[0], keep[2]}
+    assert all(q["split"] == ("dev" if q["doc"] in dev else "test") for q in qs)
+    assert meta["n_documents"] == 4 and meta["n_file_documents"] == 6
+    assert meta["sha256"] == K.TRAIN_SHA256 and meta["counts"] == {
+        "answerable/dev": 6, "answerable/test": 6}
+
+
+def test_load_train_checks_its_own_hash(tmp_path, monkeypatch):
+    b = json.dumps(train_raw(), ensure_ascii=False).encode("utf-8")
+    (tmp_path / K.TRAIN_FILE).write_bytes(b)
+    with pytest.raises(SystemExit):
+        K.load(tmp_path, which="train")  # the real train file's hash, not the fixture's
+    monkeypatch.setattr(K, "TRAIN_SHA256", hashlib.sha256(b).hexdigest())
+    monkeypatch.setattr(K, "SAMPLE_ARTICLES", 4)
+    eps, qs, _ = K.load(tmp_path, which="train")
+    assert len(eps) == 8 and len(qs) == 12
+    with pytest.raises(SystemExit):
+        K.load(tmp_path)  # dev is looked up under its own name: absent, never downloaded
+    st = D.load_store("korquad", str(tmp_path), "train")
+    assert len(st["episodes"]) == 8 and len(st["queries"]) == 12

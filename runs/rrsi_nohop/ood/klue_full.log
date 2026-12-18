@@ -1,0 +1,4 @@
+start 20:14:08 load 0.09 0.79 1.43
+F_nohop 034dc62: no dedup in this commit (unchanged)
+F_nohop base        acc 0.5554 lexic 0.746 noans 0.061 parap 0.836 R@3 0.9039 MRR 0.8575 hit1 0.7984 answered 5544 dev 0.5618 plain dev 0.5605 all 0.5549 hop None blocked None params {'attribution': 1.0, 'gate': 0.4, 'threshold': 0.6442435842078283, 'threshold_window': 0.7819053431150023} (1318 s)
+end 20:36:07 load 1.03 1.01 1.09

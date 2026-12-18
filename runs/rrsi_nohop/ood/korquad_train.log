@@ -1,0 +1,10 @@
+start 19:50:31 load 0.79 1.13 1.64
+H_0 44eb003: identity roots (dedup_roots call replaced)
+F_old d716534: no dedup in this commit (unchanged)
+F_fix ac58822: no dedup in this commit (unchanged)
+F_nohop 034dc62: no dedup in this commit (unchanged)
+H_0   base        acc 0.8772 answe 0.877 R@3 0.9528 MRR 0.9179 hit1 0.8772 answered 12813 dev 0.8908 plain dev 0.8908 all 0.8772 hop None blocked None params {'threshold': None} (499 s)
+F_old base        acc 0.4865 answe 0.487 R@3 0.9482 MRR 0.7182 hit1 0.4865 answered 12813 dev 0.4754 plain dev 0.4754 all 0.4865 hop 5804 blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (618 s)
+F_fix base        acc 0.6543 answe 0.654 R@3 0.9510 MRR 0.8045 hit1 0.6543 answered 12813 dev 0.6423 plain dev 0.6423 all 0.6543 hop 3336 blocked 2468 params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (636 s)
+F_nohop base        acc 0.8807 answe 0.881 R@3 0.9561 MRR 0.9208 hit1 0.8807 answered 12813 dev 0.8930 plain dev 0.8930 all 0.8807 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (513 s)
+end 20:09:28 load 1.93 1.99 1.93
