@@ -1,0 +1,6 @@
+[
+ {
+  "component": "tokenizer",
+  "hypothesis": "One English word became several BM25 terms, so query and memory missed each other. (a) Kiwi glues a sentence-final period to the last word ('home.'), so that word escaped the stop list and stemmer; trailing dots are stripped from an otherwise alphabetic token (abbreviations with inner dots stay whole). (b) Porter strips only regular suffixes, so irregular past forms never met their verb (went/go, won/win, saw/see); the standard table of common English irregular verbs maps past and participle forms to the base before stemming, except a form that is itself a base in the table (lay). (c) Negative contraction fragments (don, won, isn, ...) are dropped only when 't' follows. Korean text is unchanged. Port of r4B-E1 onto the r4A incumbent without r4B's BM25_B change, which measured net-negative here (combo2 -2, LoCoMo +3)."
+ }
+]

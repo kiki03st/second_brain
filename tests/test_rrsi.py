@@ -302,8 +302,9 @@ def test_current_harness_runs_end_to_end(kiwi):
     assert H.decide([], params) is False
 
 
-# ---------------------------------------------------------------- the repaired second hop
-# (docs/bench/rrsi_hopfix.md): what a caller of search observes
+# ---------------------------------------------------------------- no second hop
+# (docs/bench/rrsi_nohop.md): the round-3 graph hop is removed; a memory with no query evidence
+# is never put above one that matches the query
 
 _FILLER = ["오늘 점심으로 김치찌개를 먹었다.", "주말에 공원에서 산책을 했다.",
            "새 노트북 배터리가 금방 닳는다.", "엄마가 반찬을 보내 주셨다.",
@@ -317,15 +318,22 @@ def _hop_store(kiwi, extra):
     return H, H.build(eps, kiwi)
 
 
-def test_hop_follows_a_bridge_that_only_names_the_link(kiwi):
-    # the bridge says who the description refers to; the memory about that name shares no word
-    # with the query: it goes first, at the bridge's score, and the bridge follows
+def test_no_hop_past_a_bridge_that_only_names_a_link(kiwi):
+    # the old hop put the memory about the name (no query word) above the bridge; now the
+    # bridge, which matches the query, stays first and the other memory is not ranked
     H, store = _hop_store(kiwi, [
         ("bridge", 1, "고등학교 은사님 성함은 최병철 선생님이다."),
         ("news", 2, "최병철 선생님이 올해 정년퇴임을 하신다는 문자가 왔다.")])
     r = H.search(store, "고등학교 은사님 무슨 소식 있으셨지?", 3)
-    assert [m for _, m in r[:2]] == [["news"], ["bridge"]]
-    assert r[0][0] == r[1][0]
+    assert r and r[0][1] == ["bridge"]
+    assert all(m != ["news"] for _, m in r)
+
+
+def test_the_hop_code_is_gone():
+    import importlib.util
+    from brain.calc.harness import pipeline
+    assert not hasattr(pipeline, "second_hop")
+    assert importlib.util.find_spec("brain.calc.harness.graph") is None
 
 
 def test_no_hop_over_a_bridge_that_tells_about_the_link(kiwi):
@@ -339,14 +347,6 @@ def test_no_hop_over_a_bridge_that_tells_about_the_link(kiwi):
     r = H.search(store, "동창회 모임 참가비 얼마였지?", 3)
     assert r and r[0][1] == ["long"]
     assert all(m != ["other"] for _, m in r)
-
-
-def test_names_only_is_the_link_share_of_the_bridge():
-    from brain.calc.harness import graph
-    idf = {"a": 2.0, "b": 2.0, "n": 1.0}.get
-    assert graph.names_only({"n"}, ["a", "b", "n"], idf, share=0.2)       # 1 / 5
-    assert not graph.names_only({"n"}, ["a", "b", "n"], idf, share=0.21)
-    assert not graph.names_only({"n"}, [], idf)
 
 
 def test_argmax_from_grid_tables():
