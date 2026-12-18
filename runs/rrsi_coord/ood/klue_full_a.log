@@ -1,0 +1,6 @@
+start 22:50:36 load 1.78 1.92 1.45
+K1 8da3b53: no dedup in this commit (unchanged)
+K2 dad12c8: no dedup in this commit (unchanged)
+K1    base        acc 0.5867 lexic 0.737 noans 0.215 parap 0.787 R@3 0.9144 MRR 0.8701 hit1 0.8159 answered 4866 dev 0.5923 plain dev 0.5923 all 0.5869 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9942378359996766, 'threshold_window': 0.9961597228880107} (1378 s)
+K2    base        acc 0.5554 lexic 0.746 noans 0.061 parap 0.836 R@3 0.9039 MRR 0.8575 hit1 0.7984 answered 5544 dev 0.5618 plain dev 0.5605 all 0.5549 hop None blocked None params {'attribution': 1.0, 'gate': 0.4, 'threshold': 0.6442435842078283, 'threshold_window': 0.7819053431150023} (1377 s)
+end 23:13:35 load 2.00 2.00 1.91

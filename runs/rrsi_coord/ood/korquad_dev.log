@@ -1,0 +1,10 @@
+start 23:36:14 load 1.85 1.97 1.99
+K1 8da3b53: no dedup in this commit (unchanged)
+K2 dad12c8: no dedup in this commit (unchanged)
+K3 7528425: no dedup in this commit (unchanged)
+K4 e79c818: no dedup in this commit (unchanged)
+K1    base        acc 0.8995 answe 0.900 R@3 0.9723 MRR 0.9366 hit1 0.8995 answered 5772 dev 0.8977 plain dev 0.8977 all 0.8995 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (70 s)
+K2    base        acc 0.9054 answe 0.905 R@3 0.9751 MRR 0.9407 hit1 0.9054 answered 5772 dev 0.9012 plain dev 0.9012 all 0.9054 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (64 s)
+K3    base        acc 0.8995 answe 0.900 R@3 0.9723 MRR 0.9367 hit1 0.8995 answered 5772 dev 0.8977 plain dev 0.8977 all 0.8995 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (65 s)
+K4    base        acc 0.9054 answe 0.905 R@3 0.9749 MRR 0.9407 hit1 0.9054 answered 5772 dev 0.9012 plain dev 0.9012 all 0.9054 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None, 'score': 'ranked'} (67 s)
+end 23:38:31 load 1.90 1.96 1.99

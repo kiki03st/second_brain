@@ -1,0 +1,6 @@
+start 22:30:43 load 0.00 0.00 0.00
+H_0 44eb003: identity roots (dedup_roots call replaced)
+N 034dc62: no dedup in this commit (unchanged)
+H_0   base        acc 0.8916 answe 0.892 R@3 0.9619 MRR 0.9287 hit1 0.8916 answered 11704 dev 0.8976 plain dev 0.8976 all 0.8916 hop None blocked None params {'threshold': None} (382 s)
+N     base        acc 0.8952 answe 0.895 R@3 0.9632 MRR 0.9311 hit1 0.8952 answered 11704 dev 0.9055 plain dev 0.9055 all 0.8952 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (381 s)
+end 22:37:06 load 1.92 1.44 0.69
