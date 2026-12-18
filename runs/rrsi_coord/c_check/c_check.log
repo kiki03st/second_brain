@@ -1,0 +1,4 @@
+N 1 22:14:23 load 1.08: set evolve  S 0.6256  C 8.02 ms/query (median of 3: 8.02, 7.76, 8.04)
+K4 1 22:15:02 load 1.38: set evolve  S 0.6256  C 8.56 ms/query (median of 3: 9.01, 8.56, 8.51)
+N 2 22:15:42 load 1.56: set evolve  S 0.6256  C 8.13 ms/query (median of 3: 8.54, 8.13, 8.03)
+K4 2 22:16:22 load 1.64: set evolve  S 0.6256  C 7.81 ms/query (median of 3: 7.83, 7.45, 7.81)

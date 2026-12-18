@@ -1,0 +1,6 @@
+[
+ {
+  "component": "decision",
+  "hypothesis": "The coord factor folds coverage into the top score the threshold reads; where the fused score saturates near 1 (KLUE) coverage ** 0.5 then dominates it and separates answerable from no-answer queries worse than the score before the factor, while coverage already reaches the decision through the gate. The ranking is unchanged; the calibration also chooses whether the threshold reads the top score (first, old rule on ties) or the top memory's score before the coord factor (Ranking.evidence)."
+ }
+]

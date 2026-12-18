@@ -1,0 +1,68 @@
+{
+ "round": 9,
+ "winner": "K4",
+ "S_star": 0.6256281661600811,
+ "incumbent": {
+  "t": 10,
+  "commit": "e79c8180d1cca8dc6746001fb309374f74934739",
+  "S": 0.6256281661600811,
+  "C": 0.008023494376844976,
+  "harness_digest": "9030668eba79dfc6",
+  "eval": "runs/rrsi_coord/K4/eval.json",
+  "variant": "K4"
+ },
+ "decisions": [
+  {
+   "variant": "K1",
+   "admissible": false,
+   "reason": "cost rule failed: gain -0.0104 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.1144 <= 0 (nu=0)",
+   "S": 0.6152026342451874,
+   "C": 0.008945411967365983,
+   "delta_S": -0.010425531914893704,
+   "delta_C": 0.014650104804929275,
+   "novelty": 0,
+   "components": [
+    "rescoring"
+   ]
+  },
+  {
+   "variant": "K2",
+   "admissible": false,
+   "reason": "cost rule failed: gain -0.0051 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -1.0165 <= 0 (nu=0)",
+   "S": 0.6205623100303952,
+   "C": 0.008831121085470107,
+   "delta_S": -0.005065856129685908,
+   "delta_C": 0.001686447489094757,
+   "novelty": 0,
+   "components": [
+    "rescoring"
+   ]
+  },
+  {
+   "variant": "K3",
+   "admissible": false,
+   "reason": "cost rule failed: gain -0.0140 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.8135 <= 0 (nu=0)",
+   "S": 0.6116565349544073,
+   "C": 0.008900850422688393,
+   "delta_S": -0.013971631205673796,
+   "delta_C": 0.009595628147807853,
+   "novelty": 0,
+   "components": [
+    "rescoring"
+   ]
+  },
+  {
+   "variant": "K4",
+   "admissible": true,
+   "reason": "admissible: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.1798 > 0 (nu=0)",
+   "S": 0.6256281661600811,
+   "C": 0.008023494376844976,
+   "delta_S": 0.0,
+   "delta_C": -0.08992012440935329,
+   "novelty": 0,
+   "components": [
+    "decision"
+   ]
+  }
+ ]
+}

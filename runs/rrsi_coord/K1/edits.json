@@ -1,0 +1,6 @@
+[
+ {
+  "component": "rescoring",
+  "hypothesis": "Undo round 6's coord factor (COORD_POWER = 0), keep Q_DISCOUNT 1.0: tests whether the coord factor alone causes N's KLUE noanswer loss (docs/bench/rrsi_coord_criteria.md)."
+ }
+]
