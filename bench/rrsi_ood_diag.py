@@ -1,7 +1,12 @@
 """Diagnose the RRSI harness's collapse on KLUE-MRC (out of distribution). Measurement only.
 
-    python -m bench.rrsi_ood_diag [--data sample|full] [--commits C1,C2,...]
-                                  [--ablations base,hop_off,...] [--jobs 2] --json OUT
+    python -m bench.rrsi_ood_diag [--data sample|full|korquad] [--korquad PATH]
+                                  [--commits C1,C2,...] [--ablations base,hop_off,...]
+                                  [--jobs 2] --json OUT
+
+--data korquad runs the same measurement on KorQuAD 1.0 dev (bench/korquad.py: not committed,
+read from PATH, a file or the directory holding it, after its sha256 check; every query is
+answerable, the dev half is every other article by sorted title).
 
 For each incumbent commit the harness package (brain/calc/harness/) is extracted with
 `git archive` into a temporary directory and evaluated on KLUE with this checkout's evaluator
@@ -35,7 +40,9 @@ Per run it reports, for all queries (dev and test, the scored set of `--set ood`
 and per kind, R@3, MRR, hit@1 of answerable queries (the top group holds gold), the fitted
 params, the dev acc@1 under them, the dev acc@1 of every (attribution, gate) cell of the commit's
 own calibration grid, and the plain top-score threshold fitted on dev (answer iff top >= t, the
-H_0 decision) with its dev and all-query acc@1. It also counts how often the second hop fired.
+H_0 decision) with its dev and all-query acc@1. It also counts how often the second hop fired,
+and, for a commit with the link-share check (graph.names_only, the hop fix), how often that check
+blocked a hop the unchecked rule would have made (`hop_blocked`).
 
 KLUE files are read as JSON data only.
 """
@@ -57,6 +64,8 @@ KLUE = ROOT / "bench" / "data" / "klue"
 INCUMBENTS = [("H_0", "44eb003"), ("r0", "cc1b132"), ("r1", "3cd68a1"), ("r2", "31759a0"),
               ("r3", "ce7feee"), ("r4", "cdfd485"), ("r5", "1f9cca8"), ("r6", "41a0f83"),
               ("r7", "d716534")]
+# labels accepted by --commits that are not in the default sweep
+ALIASES = {"F_old": "d716534", "F_fix": "ac58822"}
 DEDUP_LINE = '"root": dedup_roots(texts, analyser),'
 IDENTITY_LINE = '"root": list(range(len(texts))),'
 ABLATIONS = ("base", "hop_off", "coord_off", "qdisc_off", "attr_off", "gate_off", "kstop_off",
@@ -84,6 +93,16 @@ def extract(commit, dest):
 
 
 # ---------------------------------------------------------------- data
+
+def load_store(data, korquad=None):
+    """The store of `data` (bench.rrsi_eval shape): KLUE (`sample` or `full`) or KorQuAD."""
+    if data == "korquad":
+        from bench import korquad as K
+        from bench.rrsi_eval import _store
+        eps, qs, _ = K.load(korquad)
+        return _store(eps, qs)
+    return klue_store(data)
+
 
 def klue_store(data):
     """The KLUE store (bench.rrsi_eval shape); `sample`: only meta.json's sample documents."""
@@ -204,6 +223,20 @@ def hop_detail(rows):
             "answered": sum(r["answered"] for r in rows)}
 
 
+def blocked_detail(rows):
+    """Where gold sits in the rankings where the check kept the bridge on top (answerable)."""
+    ans = [r for r in rows if not r["no_answer"]]
+    by_kind = {}
+    for r in rows:
+        by_kind[r["q"]["kind"]] = by_kind.get(r["q"]["kind"], 0) + 1
+    return {"blocked": len(rows), "by_kind": by_kind, "answerable": len(ans),
+            "gold_at_1": sum(r["rank"] == 1 for r in ans),
+            "gold_at_2": sum(r["rank"] == 2 for r in ans),
+            "gold_lower_or_absent": sum(r["rank"] not in (1, 2) for r in ans),
+            "answered": sum(r["answered"] for r in rows),
+            "correct": sum(r["correct"] for r in rows)}
+
+
 def _num(x):
     return None if isinstance(x, float) and math.isinf(x) else x
 
@@ -211,7 +244,7 @@ def _num(x):
 # ---------------------------------------------------------------- one run
 
 def run_one(task):
-    label, commit, harness_root, ablation, data = task
+    label, commit, harness_root, ablation, data, korquad = task
     from bench import rrsi_eval as E
     t0 = time.perf_counter()
     h = E.load_harness(harness_root)
@@ -228,6 +261,12 @@ def run_one(task):
         return inner_search(*a, **k)
     pl.search = numbered
     h.search = numbered
+    # queries where the link-share check (graph.names_only) stopped a hop that the unchecked
+    # rule would have made: second_hop is called again with the check passing every bridge
+    blocked = []
+    graph = sys.modules.get("brain.calc.harness.graph")
+    checks = (graph is not None and hasattr(graph, "names_only")
+              and "hop_off" not in ablation.split("+"))
     if hasattr(pl, "second_hop"):
         inner = pl.second_hop
 
@@ -235,9 +274,17 @@ def run_one(task):
             out = inner(*a, **k)
             if out:
                 fired.append(calls[0] - 1)
+            elif checks:
+                saved = graph.names_only
+                graph.names_only = lambda *x, **y: True
+                try:
+                    if inner(*a, **k):
+                        blocked.append(calls[0] - 1)
+                finally:
+                    graph.names_only = saved
             return out
         pl.second_hop = counted
-    store = klue_store(data)
+    store = load_store(data, korquad)
     rows, _ = E.search_store(h, store, "all", E._kiwi())
     calib = [r for r in rows if r["q"]["split"] == "dev"]
     params = h.calibrate([r["ranking"] for r in calib], [r["hit"] for r in calib],
@@ -275,6 +322,8 @@ def run_one(task):
         "grid_best_dev_hits": max(c["dev_hits"] for c in cells) if cells else None,
         "hop_fired": len(fired) if hasattr(pl, "second_hop") else None,
         "hop_detail": hop_detail([rows[i] for i in fired]) if fired else None,
+        "hop_blocked": len(blocked) if checks else None,
+        "hop_blocked_detail": blocked_detail([rows[i] for i in blocked]) if blocked else None,
         "n_queries_searched": len(rows),
         "other_author_dev": sum(bool(getattr(r["ranking"], "other_author", False)) for r in dev),
         "dev_coverage_mean": (sum(c for c in cov_dev if c is not None) / len(cov_dev)
@@ -289,24 +338,26 @@ def run_one(task):
 def line(r):
     if not r["applicable"]:
         return f"{r['label']:<5} {r['ablation']:<11} n/a"
-    k = r["per_kind"]
+    kinds = " ".join(f"{k[:5]} {v['acc']:.3f}" for k, v in r["per_kind"].items())
     p = r["params"]
-    return (f"{r['label']:<5} {r['ablation']:<11} acc {r['acc']:.4f} lex {k['lexical']['acc']:.3f} "
-            f"para {k['paraphrase']['acc']:.3f} noans {k['noanswer']['acc']:.3f} R@3 {r['r3']:.4f} "
-            f"MRR {r['mrr']:.4f} hit1 {r['hit1_answerable']:.4f} dev {r['dev_acc']:.4f} "
-            f"plain dev {r['plain_dev_acc']:.4f} all {r['plain_all_acc']:.4f} "
-            f"hop {r['hop_fired']} params {p} ({r['seconds']:.0f} s)")
+    return (f"{r['label']:<5} {r['ablation']:<11} acc {r['acc']:.4f} {kinds} R@3 {r['r3']:.4f} "
+            f"MRR {r['mrr']:.4f} hit1 {r['hit1_answerable']:.4f} answered {r['answered']} "
+            f"dev {r['dev_acc']:.4f} plain dev {r['plain_dev_acc']:.4f} all {r['plain_all_acc']:.4f} "
+            f"hop {r['hop_fired']} blocked {r['hop_blocked']} params {p} ({r['seconds']:.0f} s)")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--data", choices=("sample", "full"), default="sample")
+    ap.add_argument("--data", choices=("sample", "full", "korquad"), default="sample")
+    ap.add_argument("--korquad", help="KorQuAD 1.0 dev file, or its directory (--data korquad)")
     ap.add_argument("--commits", help="comma list of labels or shas (default: all incumbents)")
     ap.add_argument("--ablations", default="base", help=f"comma list of {', '.join(ABLATIONS)}")
     ap.add_argument("--jobs", type=int, default=2, help="processes (at most 2 on a shared box)")
     ap.add_argument("--json", required=True)
     args = ap.parse_args(argv)
-    known = dict(INCUMBENTS)
+    if args.data == "korquad" and not args.korquad:
+        ap.error("--data korquad needs --korquad PATH")
+    known = {**dict(INCUMBENTS), **ALIASES}
     picks = INCUMBENTS if not args.commits else [
         (c, known[c]) if c in known else (next((l for l, s in INCUMBENTS if s == c), c), c)
         for c in args.commits.split(",")]
@@ -320,7 +371,7 @@ def main(argv=None):
         dest = Path(tmp.name) / sha
         notes[sha] = extract(sha, dest)
         print(f"{label} {sha}: {notes[sha]}", flush=True)
-        tasks += [(label, sha, str(dest), a, args.data) for a in abl]
+        tasks += [(label, sha, str(dest), a, args.data, args.korquad) for a in abl]
     results = []
     ctx = mp.get_context("spawn")
     with ProcessPoolExecutor(max(1, min(2, args.jobs)), mp_context=ctx,

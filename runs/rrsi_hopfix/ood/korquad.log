@@ -1,0 +1,9 @@
+H_0 44eb003: identity roots (dedup_roots call replaced)
+F_old d716534: no dedup in this commit (unchanged)
+F_fix ac58822: no dedup in this commit (unchanged)
+H_0   base        acc 0.9034 answe 0.903 R@3 0.9718 MRR 0.9387 hit1 0.9034 answered 5772 dev 0.8999 plain dev 0.8999 all 0.9034 hop None blocked None params {'threshold': None} (66 s)
+H_0   hop_off     n/a
+F_old base        acc 0.5220 answe 0.522 R@3 0.9688 MRR 0.7444 hit1 0.5220 answered 5772 dev 0.5118 plain dev 0.5118 all 0.5220 hop 2449 blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (88 s)
+F_old hop_off     acc 0.9054 answe 0.905 R@3 0.9749 MRR 0.9407 hit1 0.9054 answered 5772 dev 0.9012 plain dev 0.9012 all 0.9054 hop 0 blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (70 s)
+F_fix base        acc 0.6888 answe 0.689 R@3 0.9728 MRR 0.8303 hit1 0.6888 answered 5772 dev 0.7068 plain dev 0.7068 all 0.6888 hop 1372 blocked 1077 params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (92 s)
+F_fix hop_off     acc 0.9054 answe 0.905 R@3 0.9749 MRR 0.9407 hit1 0.9054 answered 5772 dev 0.9012 plain dev 0.9012 all 0.9054 hop 0 blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (70 s)
