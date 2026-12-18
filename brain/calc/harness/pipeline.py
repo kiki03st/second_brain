@@ -50,7 +50,7 @@ from brain.calc.harness import dialogue, english, korean, recency
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
 BM25_B = 0.75
-Q_DISCOUNT = 1.0    # [rescoring] share of an episode's score lost when all its evidence is asked
+Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
 COORD_POWER = 0.5   # [rescoring] exponent of the coverage (coord) factor on lexically matched scores
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
 ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
