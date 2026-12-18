@@ -1,0 +1,44 @@
+{
+ "data": "korquad",
+ "calls": 5266,
+ "summary": {
+  "pass": {
+   "n": 2264,
+   "links_quartiles": [
+    6.0,
+    8.0,
+    11.0
+   ],
+   "bridge_types_quartiles": [
+    62.0,
+    72.0,
+    89.0
+   ],
+   "share_quartiles": [
+    0.12352452883082823,
+    0.1540396025608035,
+    0.19332727825695953
+   ],
+   "one_link": 0
+  },
+  "blocked": {
+   "n": 3002,
+   "links_quartiles": [
+    2.0,
+    3.0,
+    4.0
+   ],
+   "bridge_types_quartiles": [
+    61.0,
+    72.0,
+    90.0
+   ],
+   "share_quartiles": [
+    0.03412773786839997,
+    0.055971479922904806,
+    0.07502879256563608
+   ],
+   "one_link": 599
+  }
+ }
+}

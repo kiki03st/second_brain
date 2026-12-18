@@ -99,12 +99,127 @@ Against the criteria (phase-1 part only): H1 holds (0.6259 > 0.4607) [M]. H5 fai
 evolve-to-ID drop 0.0131 > 0.0057 [M]; the fix does not touch ID, so it cannot change H5 [I].
 H2-H4 need the OOD runs.
 
-## OOD (to fill)
+## OOD (phase 2)
 
-Phase 2 (another worker): KorQuAD 1.0 dev acc@1 for H_0, F_old, F_fix and F_old with the hop
-removed; KLUE (seen) for F_fix. Arms to evaluate: F_fix = this branch's harness (ac58822 content);
-F_old = d716534; hop removed = 08120a7 (branch-local commit, reproduce with the patch in
-`runs/rrsi_hopfix/variants/V0/diff_vs_r3.patch` applied to d716534's `second_hop`).
+Harness code unchanged since the choice (98bf5a1) and the replay final (ac58822); nothing was tuned
+on these numbers. Measured with `bench/rrsi_ood_diag.py` (identity roots for H_0, as in the
+diagnosis; calibration on the dev half, every query scored, as `--set ood` does). Results:
+`runs/rrsi_hopfix/ood/korquad.json`, `klue_full.json`, `link_share_*.json` and their logs.
+
+Arms: H_0 = 44eb003 (identity roots); F_old = d716534; F_fix = ac58822 (this branch's harness);
+"F_old, hop removed" = d716534 with the `hop_off` ablation (`pipeline.second_hop` returns []),
+the same code as 08120a7.
+
+### KorQuAD 1.0 dev (fresh OOD; 140 articles, 964 paragraphs, 5774 questions, all answerable)
+
+Converter: `bench/korquad.py` (fetches or reads the raw dev file, checks sha256 25ffeb51...,
+converts in memory; the data and any converted copy are not committed, CC BY-ND). One store of
+964 paragraphs; gold = the question's paragraph (plus its identical-text copies, see deviations).
+Calibration split by article: titles sorted, even positions dev (70 articles, 3138 questions),
+odd test (70 articles, 2636). With no unanswerable question, every fit answers everything
+(threshold -inf), so acc@1 = hit@1.
+
+| arm | acc@1 | R@3 | MRR | hit@1 | fitted params | answered | hop fired | blocked by V1 |
+|---|---|---|---|---|---|---|---|---|
+| H_0 44eb003 | **0.9034** (5216) | 0.9718 | 0.9387 | 0.9034 | threshold -inf | 5772 | - | - |
+| F_old d716534 | 0.5220 (3014) | 0.9688 | 0.7444 | 0.5220 | attr 1.0, gate 0, thr -inf, thr_w -inf | 5772 | 2449 | - |
+| **F_fix ac58822** | **0.6888** (3977) | 0.9728 | 0.8303 | 0.6888 | attr 1.0, gate 0, thr -inf, thr_w -inf | 5772 | 1372 | 1077 |
+| F_old, hop removed | 0.9054 (5228) | 0.9749 | 0.9407 | 0.9054 | attr 1.0, gate 0, thr -inf, thr_w -inf | 5772 | 0 | - |
+
+All [M]. Dev acc@1 under the fit: H_0 0.8999, F_old 0.5118, F_fix 0.7068, hop removed 0.9012 [M];
+the fit equals the best cell of each commit's own grid and the plain top-score threshold [M].
+"answered" is 5772 of 5774 in every arm: two questions get an empty ranking [I]. F_fix with the hop
+removed scores the same 5228 as F_old with the hop removed [M], so the hop is the only difference
+between the two finals [M]. Fired + blocked for F_fix = 1372 + 1077 = 2449 = F_old's fires [M].
+
+Where gold sits when the hop fired [M]: F_old 2449 fires, gold = hop 0, gold = displaced bridge
+(rank 2) 2214, lower 235; F_fix 1372 fires, gold = hop 0, bridge 1251, lower 121. Where V1 blocked
+the hop (1077), gold is at rank 1 in 963, rank 2 in 71, lower in 43 [M].
+
+### KLUE-MRC dev (seen; 5841 queries, dev 2919)
+
+| arm | acc@1 | lexical | paraphrase | noanswer | R@3 | MRR | hit@1 | fitted params | answered | hop fired | blocked by V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H_0 44eb003 (diag) | 0.5934 (3466) | 0.754 | 0.803 | 0.200 | 0.9147 | 0.8764 | 0.8278 | threshold 0.4967 | 4930 | - | - |
+| F_old d716534 (rerun) | 0.3256 (1902) | 0.103 | 0.199 | 0.730 | 0.8865 | 0.6329 | 0.3678 | attr 1.0, gate 0.6, thr 0.9141, thr_w -inf | 1791 | 3208 | - |
+| **F_fix ac58822** | **0.4052** (2367) | 0.427 (1040/2437) | 0.561 (881/1571) | 0.243 (446/1833) | 0.8957 | 0.7402 | 0.5721 | attr 1.0, gate 0.6, thr 0.7749, thr_w -inf | 4463 | 1579 | 1629 |
+| F_old, hop removed (diag) | 0.5554 (3244) | 0.746 | 0.836 | 0.061 | 0.9039 | 0.8575 | 0.7984 | attr 1.0, gate 0.4, thr 0.6442, thr_w 0.7819 | 5544 | 0 | - |
+| F_old, hop and coord removed (diag) | 0.5867 (3427) | 0.737 | 0.787 | 0.215 | 0.9144 | 0.8701 | 0.8159 | attr 1.0, gate 0, thr 0.9942, thr_w 0.9962 | 4866 | 0 | - |
+
+All [M]. "(diag)" rows are from `runs/rrsi/ood_diag/full.json`; F_old was rerun here and
+reproduces it exactly (1902/5841, same per-kind hits, params, R@3, MRR and fires) [M]. F_fix dev
+acc@1 0.4152 (1212/2919), equal to the best cell of its grid; plain top-score threshold 0.4138 dev
+[M].
+
+### Verdicts
+
+| criterion | rule | numbers | verdict |
+|---|---|---|---|
+| H1 | ID held-out of F_fix > H_0 | 0.6259 > 0.4607 (phase 1) [M] | **holds** |
+| H2 | KorQuAD F_fix >= H_0 - 0.01 | 0.6888 vs 0.9034 - 0.01 = 0.8934; short by 0.2046 [M] | **fails** |
+| H3 | KorQuAD F_fix > F_old | 0.6888 > 0.5220 (+0.1668, +963 questions) [M] | **holds** |
+| H4 | KLUE F_fix >= 0.594 - 0.01 = 0.584 | 0.4052; short by 0.1788 [M] | **fails** |
+| H5 | evolve-to-ID drop of F_fix <= 0.0057 | 0.0131 (phase 1) [M] | **fails** |
+
+### Why: the fix blocks only about half of the harmful hops
+
+- KLUE: V1's check blocked 1629 of the 3208 hops F_old makes (50.8%) and let 1579 through [M].
+  The hop target is still never gold (0 of 1108 answerable fires), and in 907 of them the bridge it
+  displaced was gold [M]. Where the check blocked, gold is at rank 1 in 819 of 1077 answerable
+  queries [M]. hit@1 rises from 0.3678 to 0.5721 but stays under the hop-off 0.7984 [M], and the
+  calibration still abstains a lot more than with the hop off (answered 4463 vs 5544) [M].
+- F_fix reaches neither reference level: 0.4052 against 0.5554 (hop off) and 0.5867 (hop and coord
+  off) [M]. It closes about 35% of the gap from F_old to hop-off ((0.4052 - 0.3256) /
+  (0.5554 - 0.3256)) [I]. The coord-factor loss (0.5554 -> 0.5867) is untouched by the fix, which
+  only changes the hop [I].
+- Why the check lets these through: the phase-1 expectation ("a paragraph holds a single rare
+  name at about 1/80 of its IDF mass") was wrong for these stores. Bridges that pass hold many link
+  nouns, not one. On KorQuAD the passing bridges hold a median of 8 link nouns (quartiles 6-11),
+  none holds just one, and their link share has quartiles 0.12 / 0.15 / 0.19; the blocked ones
+  hold 2-4 link nouns, share quartiles 0.03 / 0.06 / 0.08 [M] (`link_share_korquad.json`; counted
+  per call of the check, 5266 calls, before the candidate step). KLUE (5488 calls): passing
+  bridges hold a median of 11 link nouns (quartiles 8-15), none holds one, share quartiles 0.12 /
+  0.15 / 0.19; blocked ones 2-5 link nouns, share 0.03 / 0.05 / 0.07 [M] (`link_share_klue.json`).
+  A Wikipedia or news paragraph names many people, places and works that the query does not, and
+  where each name appears in only a few paragraphs most of them are rare (df <= 3), so
+  together they pass 0.1 of the IDF mass [I]. On evolve every fire had exactly one link noun
+  (phase 1), so evolve could not show this [I].
+- KorQuAD is hurt more than its H_0 margin allows for the same reason: the hop fires on 1372 of
+  5774 questions (23.8%), never on gold, with the bridge gold in 1251 [M]. With the hop removed
+  F_old scores 0.9054, 0.0020 above H_0 [M], so on KorQuAD the rest of the r3-r7 edits are neutral
+  and the hop alone accounts for the whole loss [I].
+
+### Commands (from the repository root)
+
+    python -I bench/korquad.py /path/to/empty_dir --fetch     # download, check sha256, print counts
+    python -m bench.rrsi_ood_diag --data korquad --korquad /path/to/empty_dir \
+        --commits H_0,F_old,F_fix --ablations base,hop_off --jobs 2 \
+        --json runs/rrsi_hopfix/ood/korquad.json                 # about 5 min
+    python -m bench.rrsi_ood_diag --data full --commits F_fix,F_old --ablations base --jobs 2 \
+        --json runs/rrsi_hopfix/ood/klue_full.json               # about 30 min
+    PYTHONPATH=. python runs/rrsi_hopfix/ood/link_share.py korquad /path/to/empty_dir \
+        runs/rrsi_hopfix/ood/link_share_korquad.json
+    PYTHONPATH=. python runs/rrsi_hopfix/ood/link_share.py full - runs/rrsi_hopfix/ood/link_share_klue.json
+
+`--commits` takes the labels F_old (d716534) and F_fix (ac58822) besides the incumbent labels.
+The `hop_blocked` count (and its detail) is made by calling `second_hop` a second time with
+`graph.names_only` passing every bridge, so it counts the hops the unchecked rule would have made
+[M: fired + blocked = F_old's fires on both sets].
+
+### Deviations (phase 2)
+
+- Gold for KorQuAD also includes identical-text copies of the paragraph: the dev file holds two
+  groups of identical contexts (3 paragraphs in article 68, 2 in article 125; 31 questions), which
+  identity roots keep as separate memories that cannot be told apart.
+- The article split gives 70/70 articles but 3138/2636 questions, not equal query halves.
+- Before the full KorQuAD run, the new code paths were smoke-tested on 14 of the 140 articles for
+  F_fix, F_old and H_0 (no files kept); nothing was changed after it except a default-argument
+  refactor in `bench/korquad.py` (the hash check reads `SHA256` at call time, for the tests).
+- F_fix with the hop removed was also run on KorQuAD (not asked; 5228, equal to F_old's).
+- The hop-removed arm is the `hop_off` ablation on d716534, not a checkout of 08120a7 (same code).
+- KLUE rows marked "(diag)" are cited from the diagnosis, not rerun; F_old was rerun to confirm.
+- Converter tests: `tests/test_korquad_data.py` (inline fixture, no network). Full pytest:
+  534 passed, 5 skipped [M].
 
 ## Reproduce
 
