@@ -16,12 +16,10 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
                                          words, then hindsight's run rules); 1 / rank in
                                          hindsight's temporal arm, nothing when no window
-           8. graph       [graph]       a second hop: when the top group names a rare proper noun
-                                         the query lacks, the group holding it with no query
-                                         evidence goes first at the top score (graph.py)
-                                         Question then answer: in an attributed store the
+           8. graph       [graph]       Question then answer: in an attributed store the
                                          next turn by another author answers a question turn
-                                         and gets a share of its asked evidence (handoff)
+                                         and gets a share of its asked evidence (handoff); the
+                                         round-3 second hop was removed
            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
                                          its top (an arm where the episode scores 0 adds 0)
           10. candidates                 episodes scoring > 0 are kept
@@ -47,7 +45,7 @@ rankings equal brain.calc.combo's for B with the temporal_kr_week arm (tests/tes
 import math
 
 from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, om_hybrid
-from brain.calc.harness import dialogue, english, graph, korean, recency
+from brain.calc.harness import dialogue, english, korean, recency
 
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
@@ -106,7 +104,6 @@ def build(episodes, kiwi):
         "author": author,
         "author_terms": author_terms,
         "next_turn": dialogue.next_turns(ids, runs, author),
-        "proper": graph.proper_forms(texts, analyser),
         "bm25": {},  # BM25 index per visible-store size, built on first use
     }
 
@@ -318,43 +315,14 @@ def search(store, query, now):
     order, final = rescore(order, cands, final, store, terms,
                            recency.asks_for_current(query, analyser), weak, via)
 
-    ranked = [(final[k], cands[k]) for k in order]
-    chain = []
-    if ranked and lex[ranked[0][1]] > 0:
-        # a named author's header terms left the query, but the query still names them: they
-        # are no link to a second hop
-        named_terms = set(terms).union(*(store["author_terms"][h] for h in named))
-        chain = second_hop(store, nv, scores, ranked[0][1], named_terms)
-    bridge = ranked[0][1] if ranked else None
-    if chain:
-        ranked = [(ranked[0][0], chain[0])] + ranked
-    out = Ranking((s, [store["ids"][p]]) for s, p in ranked)
+    out = Ranking((final[k], [store["ids"][cands[k]]]) for k in order)
     out.window = any(x > 0 for x in arms[0])
-    if ranked:
-        if chain:
-            # a chain's evidence is the bridge's and the hop's together
-            toks = [t for p in (bridge, chain[0]) for t in evidence_tokens(store, p, via)]
-            out.coverage = coverage(terms, toks)
-        else:
-            # a reply lifted by its question carries the question's terms as its evidence
-            out.coverage = coverage(terms, evidence_tokens(store, bridge, via))
-        # attribution is the bridge's: the hop is reached through it, not by its own author
-        out.other_author = dialogue.by_other_author(store["author"][bridge], named)
+    if order:
+        top = cands[order[0]]
+        # a reply lifted by its question carries the question's terms as its evidence
+        out.coverage = coverage(terms, evidence_tokens(store, top, via))
+        out.other_author = dialogue.by_other_author(store["author"][top], named)
     return out
-
-
-def second_hop(store, nv, scores, bridge_pos, terms):
-    """[graph] [hop position] when the bridge (the top memory) links, through a rare proper noun
-    the query lacks, to a memory with no query evidence (graph.py); else []."""
-    index = store["bm25"][nv]
-    links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
-    idf = lambda t: bm25.idf(index, t)  # noqa: E731
-    # a bridge that tells about the thing may answer the query itself: no hop over it
-    if not links or not graph.names_only(links, store["tokens"][bridge_pos], idf):
-        return []
-    cands = [(p, set(store["tokens"][p]), p) for p in range(nv) if scores[p] <= 0]
-    g = graph.hop(links, cands, idf)
-    return [] if g is None else [g]
 
 
 # ---------------------------------------------------------------- 13. [decision]
