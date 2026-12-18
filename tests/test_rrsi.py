@@ -405,3 +405,35 @@ def test_cli_judge_round_trip(tmp_path, capsys):
     assert R.History(tmp_path / "history.jsonl").records()[0]["outcome"] == "ACCEPTED"
     assert run("context", "--round", "1") == 0
     assert json.loads(capsys.readouterr().out)["tried"] == ["config"]
+
+
+# ---------------------------------------------------------------- decision score (coord arm K4)
+# (docs/bench/rrsi_coord.md): the threshold reads the top score or the top memory's score before
+# the coord factor, whichever the calibration queries prefer; the top score wins ties.
+
+def _ranked(top, evidence, coverage=1.0):
+    from brain.calc.harness import pipeline as P
+    r = P.Ranking([(top, ["m"])])
+    r.coverage, r.evidence = coverage, evidence
+    return r
+
+
+def test_decision_score_falls_back_to_the_top_score():
+    from brain.calc.harness import pipeline as P
+    assert P.decision_score([], "evidence") == -math.inf
+    assert P.decision_score([(0.7, ["m"])], "evidence") == 0.7  # a plain list carries no evidence
+    assert P.decision_score(_ranked(0.7, 0.99), "ranked") == 0.7
+    assert P.decision_score(_ranked(0.7, 0.99), "evidence") == 0.99
+
+
+def test_calibration_reads_evidence_only_where_it_separates_better():
+    from brain.calc.harness import pipeline as P
+    # top scores (after the coord factor) mix the two kinds; the scores before it separate them
+    rs = [_ranked(0.9, 0.95), _ranked(0.8, 0.999), _ranked(0.85, 0.998), _ranked(0.7, 0.97)]
+    correct, empty = [False, True, True, False], [True, False, False, True]
+    params = P.calibrate(rs, correct, empty)
+    assert params["score"] == "evidence"
+    assert [P.decide(r, params) for r in rs] == [False, True, True, False]
+    # where both scores separate equally, the old rule (the top score) is kept
+    same = [_ranked(0.9, 0.999), _ranked(0.5, 0.95)]
+    assert P.calibrate(same, [True, False], [False, True])["score"] == "ranked"
