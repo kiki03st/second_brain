@@ -1,7 +1,7 @@
 """KorQuAD 1.0 dev, or a sample of train, as a retrieval bench in the KLUE shape
 (docs/bench/rrsi_hopfix_criteria.md; train sample: docs/bench/rrsi_nohop_criteria.md).
 
-    python -I bench/korquad.py PATH [--fetch] [--train]
+    python -I bench/korquad.py PATH [--fetch] [--train [--offset N]]
 
 The data is not in this repository: KorQuAD 1.0 is CC BY-ND 2.0 KR, so neither the raw file nor a
 converted copy is committed. `load(path)` reads the raw dev file (`load(path, which="train")`
@@ -28,6 +28,11 @@ Train sample (which="train"; the train file is far larger than dev): the SAMPLE_
 with the smallest sha256 (hex) of their UTF-8 title, all their paragraphs in one store, built as
 above (ids keep the article's index in the train file). Split by rank in that hash order: ranks
 0, 2, 4, ... are dev (calibration), 1, 3, 5, ... test; every question is scored either way.
+
+Second train sample (`offset`, docs/bench/rrsi_coord_criteria.md): with offset N the sample is the
+SAMPLE_ARTICLES articles at hash ranks N, N+1, ... (0-based; offset SAMPLE2_OFFSET = 280 is ranks
+281-560 counted from 1), disjoint from the first sample; dev is the even rank counted from the
+sample's start (with an even offset, the same as the even rank in the whole order).
 """
 
 import hashlib
@@ -45,6 +50,7 @@ TRAIN_SOURCE = ("https://raw.githubusercontent.com/korquad/korquad.github.io/mas
 TRAIN_FILE = "KorQuAD_v1.0_train.json"
 TRAIN_SHA256 = "40d5115879a701751781df721d901abfa736d8db5f89000f2619433f39bf2dd2"
 SAMPLE_ARTICLES = 280
+SAMPLE2_OFFSET = 280  # the second train sample: hash ranks 281-560 (docs/bench/rrsi_coord_criteria.md)
 KIND = "answerable"
 RUN = 1
 NOW = 2
@@ -66,22 +72,25 @@ def title_hash(title):
     return hashlib.sha256(title.encode("utf-8")).hexdigest()
 
 
-def sample_split(titles, n=SAMPLE_ARTICLES):
-    """{article index: 'dev' | 'test'} for the n articles with the smallest sha256 of the UTF-8
-    title (ties, impossible for unique titles, to the file order); rank 0, 2, ... dev."""
+def sample_split(titles, n=SAMPLE_ARTICLES, offset=0):
+    """{article index: 'dev' | 'test'} for the n articles at ranks offset, offset+1, ... when the
+    articles are ordered by the sha256 of the UTF-8 title (ties, impossible for unique titles, to
+    the file order); rank 0, 2, ... in the sample dev. offset 0: the n smallest hashes."""
     if len(set(titles)) != len(titles):
         raise ValueError("article titles are not unique")
-    order = sorted(range(len(titles)), key=lambda i: (title_hash(titles[i]), i))[:n]
+    if offset < 0 or offset + n > len(titles):
+        raise ValueError(f"sample ranks {offset}..{offset + n - 1} outside {len(titles)} articles")
+    order = sorted(range(len(titles)), key=lambda i: (title_hash(titles[i]), i))[offset:offset + n]
     return {a: ("dev" if k % 2 == 0 else "test") for k, a in enumerate(order)}
 
 
-def convert(raw, sample=None):
+def convert(raw, sample=None, offset=0):
     """(episodes, queries, meta) from the parsed raw file. With `sample` (a number of articles),
-    only the train-sample articles (sample_split), split by their hash rank; else every article,
-    split by sorted title (article_split)."""
+    only the train-sample articles (sample_split, from hash rank `offset`), split by their hash
+    rank; else every article, split by sorted title (article_split)."""
     arts = raw["data"]
     titles = [a["title"] for a in arts]
-    sp = article_split(titles) if sample is None else sample_split(titles, sample)
+    sp = article_split(titles) if sample is None else sample_split(titles, sample, offset)
     episodes, by_text = [], {}
     for d, art in enumerate(arts):
         if d not in sp:
@@ -113,7 +122,10 @@ def convert(raw, sample=None):
                "split": "articles sorted by title, even positions dev, odd test"}
     else:
         src = {"source": TRAIN_SOURCE, "file": TRAIN_FILE, "sha256": TRAIN_SHA256,
-               "sample": f"{sample} articles with the smallest sha256 of the UTF-8 title",
+               "sample": (f"{sample} articles with the smallest sha256 of the UTF-8 title"
+                          if not offset else f"{sample} articles at sha256-of-title ranks "
+                          f"{offset + 1}-{offset + sample} (1-based)"),
+               "sample_offset": offset,
                "n_file_documents": len(arts),
                "split": "hash rank in the sample, even ranks dev, odd test"}
     meta = {**src, "version": raw.get("version"),
@@ -133,12 +145,14 @@ def fetch(path, source=None):
     return data
 
 
-def load(path, fetch_missing=False, sha=None, which="dev"):
+def load(path, fetch_missing=False, sha=None, which="dev", offset=0):
     """(episodes, queries, meta) from the raw file at `path` (a file, or a directory holding
     FILE, or TRAIN_FILE with which="train"), after the sha256 check. which="train" converts the
-    train sample (SAMPLE_ARTICLES articles)."""
+    train sample (SAMPLE_ARTICLES articles from hash rank `offset`)."""
     if which not in ("dev", "train"):
         raise ValueError(which)
+    if offset and which != "train":
+        raise ValueError("offset is for the train sample only")
     train = which == "train"
     path = Path(path)
     if path.is_dir():
@@ -154,15 +168,16 @@ def load(path, fetch_missing=False, sha=None, which="dev"):
     got, sha = sha256_bytes(data), sha or (TRAIN_SHA256 if train else SHA256)
     if got != sha:
         raise SystemExit(f"{path}: sha256 {got} != {sha}")
-    return convert(json.loads(data.decode("utf-8")), SAMPLE_ARTICLES if train else None)
+    return convert(json.loads(data.decode("utf-8")), SAMPLE_ARTICLES if train else None, offset)
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
         raise SystemExit(__doc__.split("\n\n")[1])
+    offset = int(argv[argv.index("--offset") + 1]) if "--offset" in argv else 0
     _, _, meta = load(argv[0], fetch_missing="--fetch" in argv,
-                      which="train" if "--train" in argv else "dev")
+                      which="train" if "--train" in argv else "dev", offset=offset)
     print("sha256 ok; " + json.dumps(meta, ensure_ascii=False))
     return 0
 

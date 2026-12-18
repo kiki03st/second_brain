@@ -1,7 +1,7 @@
 """Diagnose the RRSI harness's collapse on KLUE-MRC (out of distribution). Measurement only.
 
     python -m bench.rrsi_ood_diag [--data sample|full|korquad] [--korquad PATH]
-                                  [--korquad-set dev|train]
+                                  [--korquad-set dev|train] [--korquad-offset N]
                                   [--commits C1,C2,...] [--ablations base,hop_off,...]
                                   [--jobs 2] --json OUT
 
@@ -9,7 +9,9 @@
 read from PATH, a file or the directory holding it, after its sha256 check; every query is
 answerable, the dev half is every other article by sorted title). With --korquad-set train it
 reads KorQuAD 1.0 train instead and keeps its sample (bench/korquad.py: the 280 articles with the
-smallest sha256 of the UTF-8 title, the dev half the even hash ranks; docs/bench/rrsi_nohop_criteria.md).
+smallest sha256 of the UTF-8 title, the dev half the even hash ranks; docs/bench/rrsi_nohop_criteria.md);
+--korquad-offset 280 takes the second train sample instead (hash ranks 281-560,
+docs/bench/rrsi_coord_criteria.md).
 
 For each incumbent commit the harness package (brain/calc/harness/) is extracted with
 `git archive` into a temporary directory and evaluated on KLUE with this checkout's evaluator
@@ -69,7 +71,9 @@ INCUMBENTS = [("H_0", "44eb003"), ("r0", "cc1b132"), ("r1", "3cd68a1"), ("r2", "
               ("r7", "d716534")]
 # labels accepted by --commits that are not in the default sweep (F_nohop: the hop-removal
 # replay final, docs/bench/rrsi_nohop.md)
-ALIASES = {"F_old": "d716534", "F_fix": "ac58822", "F_nohop": "034dc62"}
+ALIASES = {"F_old": "d716534", "F_fix": "ac58822", "F_nohop": "034dc62",
+           # the coord rerun's arms (docs/bench/rrsi_coord_criteria.md); N is F_nohop
+           "N": "034dc62", "K1": "8da3b53", "K2": "dad12c8", "K3": "7528425", "K4": "e79c818"}
 DEDUP_LINE = '"root": dedup_roots(texts, analyser),'
 IDENTITY_LINE = '"root": list(range(len(texts))),'
 ABLATIONS = ("base", "hop_off", "coord_off", "qdisc_off", "attr_off", "gate_off", "kstop_off",
@@ -98,13 +102,13 @@ def extract(commit, dest):
 
 # ---------------------------------------------------------------- data
 
-def load_store(data, korquad=None, korquad_set="dev"):
+def load_store(data, korquad=None, korquad_set="dev", korquad_offset=0):
     """The store of `data` (bench.rrsi_eval shape): KLUE (`sample` or `full`) or KorQuAD
-    (`korquad_set` dev, or the train sample)."""
+    (`korquad_set` dev, or the train sample from hash rank `korquad_offset`)."""
     if data == "korquad":
         from bench import korquad as K
         from bench.rrsi_eval import _store
-        eps, qs, _ = K.load(korquad, which=korquad_set)
+        eps, qs, _ = K.load(korquad, which=korquad_set, offset=korquad_offset)
         return _store(eps, qs)
     return klue_store(data)
 
@@ -249,7 +253,7 @@ def _num(x):
 # ---------------------------------------------------------------- one run
 
 def run_one(task):
-    label, commit, harness_root, ablation, data, korquad, korquad_set = task
+    label, commit, harness_root, ablation, data, korquad, korquad_set, korquad_offset = task
     from bench import rrsi_eval as E
     t0 = time.perf_counter()
     h = E.load_harness(harness_root)
@@ -289,7 +293,7 @@ def run_one(task):
                     graph.names_only = saved
             return out
         pl.second_hop = counted
-    store = load_store(data, korquad, korquad_set)
+    store = load_store(data, korquad, korquad_set, korquad_offset)
     rows, _ = E.search_store(h, store, "all", E._kiwi())
     calib = [r for r in rows if r["q"]["split"] == "dev"]
     params = h.calibrate([r["ranking"] for r in calib], [r["hit"] for r in calib],
@@ -357,6 +361,8 @@ def main(argv=None):
     ap.add_argument("--korquad", help="KorQuAD 1.0 raw file, or its directory (--data korquad)")
     ap.add_argument("--korquad-set", choices=("dev", "train"), default="dev",
                     help="KorQuAD dev, or the train sample (--data korquad)")
+    ap.add_argument("--korquad-offset", type=int, default=0,
+                    help="train sample from this hash rank (0: the first sample; 280: the second)")
     ap.add_argument("--commits", help="comma list of labels or shas (default: all incumbents)")
     ap.add_argument("--ablations", default="base", help=f"comma list of {', '.join(ABLATIONS)}")
     ap.add_argument("--jobs", type=int, default=2, help="processes (at most 2 on a shared box)")
@@ -364,6 +370,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.data == "korquad" and not args.korquad:
         ap.error("--data korquad needs --korquad PATH")
+    if args.korquad_offset and not (args.data == "korquad" and args.korquad_set == "train"):
+        ap.error("--korquad-offset needs --data korquad --korquad-set train")
     known = {**dict(INCUMBENTS), **ALIASES}
     picks = INCUMBENTS if not args.commits else [
         (c, known[c]) if c in known else (next((l for l, s in INCUMBENTS if s == c), c), c)
@@ -378,8 +386,8 @@ def main(argv=None):
         dest = Path(tmp.name) / sha
         notes[sha] = extract(sha, dest)
         print(f"{label} {sha}: {notes[sha]}", flush=True)
-        tasks += [(label, sha, str(dest), a, args.data, args.korquad, args.korquad_set)
-                  for a in abl]
+        tasks += [(label, sha, str(dest), a, args.data, args.korquad, args.korquad_set,
+                   args.korquad_offset) for a in abl]
     results = []
     ctx = mp.get_context("spawn")
     with ProcessPoolExecutor(max(1, min(2, args.jobs)), mp_context=ctx,
@@ -389,6 +397,8 @@ def main(argv=None):
             results.append(r)
     Path(args.json).parent.mkdir(parents=True, exist_ok=True)
     data = "korquad/train" if args.data == "korquad" and args.korquad_set == "train" else args.data
+    if args.korquad_offset:
+        data += f"@{args.korquad_offset}"
     Path(args.json).write_text(json.dumps({"data": data, "patch": notes, "runs": results},
                                           ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     tmp.cleanup()

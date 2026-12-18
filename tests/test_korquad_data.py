@@ -142,3 +142,39 @@ def test_load_train_checks_its_own_hash(tmp_path, monkeypatch):
         K.load(tmp_path)  # dev is looked up under its own name: absent, never downloaded
     st = D.load_store("korquad", str(tmp_path), "train")
     assert len(st["episodes"]) == 8 and len(st["queries"]) == 12
+
+
+# ---------------------------------------------------------------- second train sample (offset)
+
+def test_offset_sample_is_the_next_hash_ranks_disjoint_from_the_first():
+    titles = [a["title"] for a in train_raw()["data"]]
+    order = hash_order(titles)
+    first = K.sample_split(titles, 2)
+    second = K.sample_split(titles, 2, offset=2)
+    assert set(first) == set(order[:2]) and set(second) == set(order[2:4])
+    assert not set(first) & set(second)
+    # dev is the even rank counted from the sample's start
+    assert [second[a] for a in order[2:4]] == ["dev", "test"]
+    with pytest.raises(ValueError):
+        K.sample_split(titles, 4, offset=4)  # past the last article
+
+
+def test_offset_convert_and_load(tmp_path, monkeypatch):
+    r = train_raw()
+    order = hash_order([a["title"] for a in r["data"]])
+    eps, qs, meta = K.convert(r, sample=2, offset=2)
+    assert {e["doc"] for e in eps} == set(order[2:4]) and len(eps) == 4 and len(qs) == 6
+    assert meta["sample_offset"] == 2 and "ranks 3-4" in meta["sample"]
+    assert all(q["split"] == ("dev" if q["doc"] == order[2] else "test") for q in qs)
+    b = json.dumps(r, ensure_ascii=False).encode("utf-8")
+    (tmp_path / K.TRAIN_FILE).write_bytes(b)
+    monkeypatch.setattr(K, "TRAIN_SHA256", hashlib.sha256(b).hexdigest())
+    monkeypatch.setattr(K, "SAMPLE_ARTICLES", 2)
+    eps2, _, _ = K.load(tmp_path, which="train", offset=2)
+    assert [e["id"] for e in eps2] == [e["id"] for e in eps]
+    with pytest.raises(ValueError):
+        K.load(tmp_path, offset=2)  # dev has no sample
+    st = D.load_store("korquad", str(tmp_path), "train", 2)
+    first = D.load_store("korquad", str(tmp_path), "train")
+    assert len(st["queries"]) == 6
+    assert not {q["id"] for q in st["queries"]} & {q["id"] for q in first["queries"]}
