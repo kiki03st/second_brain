@@ -1,0 +1,436 @@
+diff --git a/brain/calc/harness/dialogue.py b/brain/calc/harness/dialogue.py
+index 4e83d87..6b9c26e 100644
+--- a/brain/calc/harness/dialogue.py
++++ b/brain/calc/harness/dialogue.py
+@@ -36,6 +36,23 @@ def header(text):
+     return m.group(1).strip() if m else None
+ 
+ 
++def body(text):
++    """`text` minus its author header; unchanged if headerless."""
++    m = _HEADER.match(text)
++    return text[m.end():] if m else text
++
++
++def without_named(query_tokens, author_terms, named):
++    """[index] The query's lexical tokens without the header terms of the authors it names. In an
++    attributed store the header is metadata (attribution carries who wrote a memory), so the name
++    is not a text term; the tokens are kept whole when nothing else would remain."""
++    if not named:
++        return query_tokens
++    drop = frozenset().union(*(author_terms[h] for h in named))
++    rest = [t for t in query_tokens if t not in drop]
++    return rest or query_tokens
++
++
+ def attribution(texts, lexical_tokens):
+     """(author of each position or None, {author name: its lexical terms}) for an attributed
+     store; (all None, {}) otherwise. A name must recur, at least two names must recur, and headed
+@@ -68,6 +85,34 @@ def by_other_author(author, named):
+     return bool(named) and author is not None and author not in named
+ 
+ 
++# ---------------------------------------------------------------- turn order
++
++_DIGITS = re.compile(r"(\d+)")
++
++
++def natural_key(ident):
++    """Sort key of an id with its digit runs compared as numbers ("x:2" before "x:10")."""
++    return tuple((0, int(p)) if p.isdigit() else (1, p) for p in _DIGITS.split(str(ident)))
++
++
++def next_turns(ids, runs, author):
++    """[graph] {position: position of the next turn} in an attributed store: within one run the
++    memories in natural id order are the turns of a conversation, and a turn's reply is the next
++    one by a different known author. Empty when the store is not attributed."""
++    if not any(a is not None for a in author):
++        return {}
++    by_run = {}
++    for pos, r in enumerate(runs):
++        by_run.setdefault(r, []).append(pos)
++    out = {}
++    for seq in by_run.values():
++        seq.sort(key=lambda p: natural_key(ids[p]))
++        for a, b in zip(seq, seq[1:]):
++            if author[a] is not None and author[b] is not None and author[a] != author[b]:
++                out[a] = b
++    return out
++
++
+ # ---------------------------------------------------------------- questions
+ 
+ _SENTENCE_END = re.compile(r"(?<=[.!?\uff1f\u3002])\s+")
+diff --git a/brain/calc/harness/english.py b/brain/calc/harness/english.py
+index c29ee82..bb25b22 100644
+--- a/brain/calc/harness/english.py
++++ b/brain/calc/harness/english.py
+@@ -6,6 +6,18 @@ Kiwi tags every Latin-script word SL and keeps it, so in English text BM25 match
+ are language-general: the stop list is the usual closed class of English function words (articles,
+ pronouns, auxiliaries, prepositions, conjunctions, wh-words, contraction fragments), and the
+ stemmer is Porter's published algorithm. Neither depends on any data set.
++
++Two surface rules make one word one term before stemming (also data-independent):
++  - Kiwi leaves a sentence-final period glued to the last word ("home." / "wait..."), so that word
++    escaped the stop list and the stemmer and never matched its unpunctuated form. Trailing dots
++    are stripped from an otherwise alphabetic token; abbreviations with inner dots ("u.s.",
++    "e.g.") are not alphabetic and stay whole.
++  - Porter only strips regular suffixes, so irregular past forms never met their verb
++    (went/go, won/win, saw/seen/see). The standard table of common English irregular verbs maps
++    each past and past-participle form to its base before stemming. A form that is itself the base
++    of another verb in the table (e.g. "lay", past of "lie") is left alone.
++  - Contraction fragments ("don", "won", "isn" ...) are dropped only where the rest of the contraction
++    really follows (the next token is "t"); elsewhere "won" is the past of "win".
+ """
+ 
+ import functools
+@@ -42,8 +54,7 @@ STOPWORDS = frozenset((
+     "still", "again", "ever", "here", "there", "now", "not", "else", "instead", "rather",
+     "quite", "really",
+     # contraction fragments left after splitting at the apostrophe
+-    "s", "t", "d", "ll", "m", "re", "ve", "don", "didn", "doesn", "isn", "aren", "wasn",
+-    "weren", "won", "wouldn", "couldn", "shouldn", "haven", "hasn", "hadn",
++    "s", "t", "d", "ll", "m", "re", "ve",
+     # interjections and fillers
+     "oh", "ah", "um", "uh", "yeah", "yes", "ok", "okay", "hey", "hi", "wow", "lol",
+ ))
+@@ -173,13 +184,83 @@ def stem(w):
+     return w
+ 
+ 
++# "<fragment> ' t": the negative contractions Kiwi splits at the apostrophe; a fragment is dropped
++# only when "t" follows it.
++NEGATIVE_FRAGMENTS = frozenset((
++    "don", "didn", "doesn", "isn", "aren", "wasn", "weren", "won", "wouldn", "couldn",
++    "shouldn", "haven", "hasn", "hadn", "ain", "mustn", "needn", "mightn", "shan",
++))
++
++# Common English irregular verbs: base, simple past, past participle (a "/" separates variants).
++# The usual reference table of English grammars; the be / have / do forms are stop words anyway.
++_IRREGULAR = """
++arise arose arisen|awake awoke awoken|bear bore borne/born|beat beat beaten|become became become|
++begin began begun|bend bent bent|bet bet bet|bind bound bound|bite bit bitten|bleed bled bled|
++blow blew blown|break broke broken|breed bred bred|bring brought brought|build built built|
++burn burnt burnt|burst burst burst|buy bought bought|catch caught caught|choose chose chosen|
++cling clung clung|come came come|cost cost cost|creep crept crept|cut cut cut|deal dealt dealt|
++dig dug dug|draw drew drawn|dream dreamt dreamt|drink drank drunk|drive drove driven|
++eat ate eaten|fall fell fallen|feed fed fed|feel felt felt|fight fought fought|find found found|
++flee fled fled|fly flew flown|forbid forbade forbidden|forget forgot forgotten|
++forgive forgave forgiven|freeze froze frozen|get got got/gotten|give gave given|go went gone|
++grind ground ground|grow grew grown|hang hung hung|hear heard heard|hide hid hidden|hit hit hit|
++hold held held|hurt hurt hurt|keep kept kept|kneel knelt knelt|know knew known|lay laid laid|
++lead led led|lean leant leant|leap leapt leapt|learn learnt learnt|leave left left|lend lent lent|
++let let let|lie lay lain|light lit lit|lose lost lost|make made made|mean meant meant|
++meet met met|pay paid paid|prove proved proven|put put put|quit quit quit|read read read|
++ride rode ridden|ring rang rung|rise rose risen|run ran run|say said said|see saw seen|
++seek sought sought|sell sold sold|send sent sent|set set set|sew sewed sewn|shake shook shaken|
++shine shone shone|shoot shot shot|show showed shown|shrink shrank shrunk|shut shut shut|
++sing sang sung|sink sank sunk|sit sat sat|sleep slept slept|slide slid slid|speak spoke spoken|
++speed sped sped|spend spent spent|spill spilt spilt|spin spun spun|spit spat spat|
++spread spread spread|spring sprang sprung|stand stood stood|steal stole stolen|stick stuck stuck|
++sting stung stung|stink stank stunk|strike struck struck|string strung strung|strive strove striven|
++swear swore sworn|sweep swept swept|swell swelled swollen|swim swam swum|swing swung swung|
++take took taken|teach taught taught|tear tore torn|tell told told|think thought thought|
++throw threw thrown|understand understood understood|wake woke woken|wear wore worn|
++weave wove woven|weep wept wept|win won won|wind wound wound|withdraw withdrew withdrawn|
++write wrote written
++"""
++
++
++def _irregular_table(text):
++    """{past or participle form: base}, without forms that are themselves a base in the table."""
++    rows = [r.split() for r in text.replace("\n", "").split("|") if r.strip()]
++    bases = {r[0] for r in rows}
++    out = {}
++    for base, *forms in rows:
++        for f in "/".join(forms).split("/"):
++            if f != base and f not in bases:
++                out[f] = base
++    return out
++
++
++IRREGULAR = _irregular_table(_IRREGULAR)
++
++
++def surface(token):
++    """A Latin-script token without the sentence-final dots that Kiwi leaves attached."""
++    if token.endswith("."):
++        bare = token.rstrip(".")
++        if bare.isalpha():
++            return bare
++    return token
++
++
+ def normalise(tokens):
+-    """Latin-script tokens: function words dropped, the rest stemmed. Other tokens unchanged."""
++    """Latin-script tokens: trailing sentence dots stripped, function words (and negative
++    contraction fragments followed by "t") dropped, irregular verb forms mapped to their base, the
++    rest stemmed. Other tokens unchanged."""
+     out = []
+-    for t in tokens:
+-        if is_latin(t) and t.isalpha():
+-            if t in STOPWORDS:
+-                continue
+-            t = stem(t)
++    for k, t in enumerate(tokens):
++        if is_latin(t):
++            t = surface(t)
++            if t.isalpha():
++                if t in STOPWORDS:
++                    continue
++                if (t in NEGATIVE_FRAGMENTS and k + 1 < len(tokens)
++                        and surface(tokens[k + 1]) == "t"):
++                    continue
++                t = stem(IRREGULAR.get(t, t))
+         out.append(t)
+     return out
+diff --git a/brain/calc/harness/graph.py b/brain/calc/harness/graph.py
+index f60e684..f2b843d 100644
+--- a/brain/calc/harness/graph.py
++++ b/brain/calc/harness/graph.py
+@@ -6,7 +6,8 @@ description. A query that asks with the description matches only the first episo
+ the episode it is after shares no word with the query.
+ 
+ When the top group's best member (the bridge) matches the query lexically and holds a proper noun the query does not (Kiwi tags
+-it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), the episodes
++it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), and the bridge
++only names it (the link nouns hold at least LINK_SHARE of the bridge's IDF mass), the episodes
+ holding it that carry no query evidence of their own are what the bridge leads to. The one with
+ the most link evidence (sum of the link nouns' idf; ties: newest) is put first, ahead of the
+ bridge, at the bridge's score; the bridge follows it. The chain answers the query only through
+@@ -20,6 +21,10 @@ MAX_DF = 3
+ PROPER_TAGS = frozenset({"NNP"})
+ # A one-character proper noun is a surname or an analysis fragment, not a name.
+ MIN_LEN = 2
++# A bridge only names the thing when the link nouns are one of its handful of content words: they
++# hold at least this share of its IDF mass. A passage that tells about the thing (and so may
++# answer the query itself) holds many other words, and the link is a small share of it.
++LINK_SHARE = 0.1
+ 
+ 
+ def proper_forms(texts, analyser):
+@@ -39,6 +44,13 @@ def link_terms(bridge_tokens, query_terms, proper, df, max_df=MAX_DF):
+             and 0 < df.get(t, 0) <= max_df}
+ 
+ 
++def names_only(links, bridge_tokens, idf, share=LINK_SHARE):
++    """True when the link nouns hold at least `share` of the bridge's IDF mass (distinct
++    tokens): the bridge says who or what something is rather than what happened."""
++    total = sum(idf(t) for t in set(bridge_tokens))
++    return total > 0 and sum(idf(t) for t in links) >= share * total
++
++
+ def hop(links, candidates, idf):
+     """The candidate (key, token set, recency) with the most link idf, ties to the most recent;
+     None when no candidate holds a link noun."""
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 6390533..4117586 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -8,7 +8,9 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+            2. ingest order               episodes sorted by (run, id)
+            3. dedup       [dedup]       an episode joins the group of the most recent earlier
+                                          episode that nx_contrast merges it with
+-           4. index       [index]       BM25 tokens per episode
++           4. index       [index]       BM25 tokens per episode (an attributed memory's author
++                                         header is metadata: only its body is indexed, and the
++                                         query drops the header terms of the authors it names)
+   search   5. visible store              episodes with run <= now (a prefix of the ingest order)
+            6. lexical     [lexical]     BM25 over Kiwi content morphemes
+            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
+@@ -17,12 +19,18 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+            8. graph       [graph]       a second hop: when the top group names a rare proper noun
+                                          the query lacks, the group holding it with no query
+                                          evidence goes first at the top score (graph.py)
++                                         Question then answer: in an attributed store the
++                                         next turn by another author answers a question turn
++                                         and gets a share of its asked evidence (handoff)
+            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
+                                          its top (an arm where the episode scores 0 adds 0)
+           10. groups                     a group scores as its best member and is represented by
+                                          its newest visible member; groups scoring > 0 are kept
+           11. rescoring   [rescoring]   per episode, before grouping (dialogue.py): evidence
+-                                         only asked about in question sentences is discounted;
++                                         only asked about in question sentences is discounted
++                                         (a fully asked memory is no evidence; handoff still
++                                         lifts its reply); a lexically matched memory is scaled
++                                         by its query coverage ** COORD_POWER (coord factor);
+                                          in an attributed store, memories by an author other
+                                          than the one the query names are down-weighted. After
+                                          grouping: recency among equal evidence (recency.py)
+@@ -46,9 +54,11 @@ from brain.calc.harness import dialogue, english, graph, korean, recency
+ # ---------------------------------------------------------------- [config]
+ BM25_K1 = 1.2
+ BM25_B = 0.75
+-Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
++Q_DISCOUNT = 1.0    # [rescoring] share of an episode's score lost when all its evidence is asked
++COORD_POWER = 0.5   # [rescoring] exponent of the coverage (coord) factor on lexically matched scores
+ ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
+ ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
++HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
+ 
+ 
+ # ---------------------------------------------------------------- 1. [tokenizer]
+@@ -104,17 +114,22 @@ def build(episodes, kiwi):
+     eps = sorted(episodes, key=lambda e: (e["run"], e["id"]))
+     texts = [e["text"] for e in eps]
+     author, author_terms = dialogue.attribution(texts, lambda t: lexical_tokens(t, analyser))
++    ids = [e["id"] for e in eps]
++    runs = [e["run"] for e in eps]
++    # [index] An attributed memory's author header is metadata, not text: only its body is indexed.
++    indexed = [dialogue.body(t) if a is not None else t for t, a in zip(texts, author)]
+     return {
+         "analyser": analyser,
+-        "ids": [e["id"] for e in eps],
+-        "runs": [e["run"] for e in eps],
++        "ids": ids,
++        "runs": runs,
+         "important": [bool(e.get("important")) for e in eps],
+         "texts": texts,
+         "root": dedup_roots(texts, analyser),
+-        "tokens": [lexical_tokens(t, analyser) for t in texts],
++        "tokens": [lexical_tokens(t, analyser) for t in indexed],
+         "stated": [dialogue.stated_terms(t, analyser) for t in texts],
+         "author": author,
+         "author_terms": author_terms,
++        "next_turn": dialogue.next_turns(ids, runs, author),
+         "proper": graph.proper_forms(texts, analyser),
+         "bm25": {},  # BM25 index per visible-store size, built on first use
+     }
+@@ -229,7 +244,53 @@ def evidence_form(scores, store, nv, terms, named):
+     return out, weak
+ 
+ 
+-def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset()):
++def handoff(scores, fused, weak, store, nv, terms, named):
++    """[graph] Question then answer. In an attributed store a turn whose evidence sits in its
++    questions asks someone about the topic; the reply is the next turn by another author
++    (dialogue.next_turns). The reply gets at least HANDOFF x the question's fused score x its
++    asked share, if the query names no author or names the reply's (so it is never weak by
++    attribution, and a lifted reply is not weak evidence: its evidence is the question's, which
++    it answers). Returns (scores, weak, {reply: question}) for the replies lifted this way. A
++    store that is not attributed is unchanged."""
++    nxt = store["next_turn"]
++    if not nxt:
++        return scores, weak, {}
++    index = store["bm25"][nv]
++    out, via, weak = list(scores), {}, set(weak)
++    for p, q in nxt.items():
++        if q >= nv or fused[p] <= 0 or (named and store["author"][q] not in named):
++            continue
++        share = dialogue.asked_share(index, terms, store["stated"][p], p)
++        lift = HANDOFF * fused[p] * share
++        if lift > out[q]:
++            out[q] = lift
++            via[q] = p
++            weak.discard(q)
++    return out, weak, via
++
++
++def coord(scores, lex, store, terms, via):
++    """[rescoring] Lucene's classic coord factor: a lexically matched memory's score is scaled by
++    its own IDF coverage of the query to the power COORD_POWER, so a turn holding more of what
++    the query asks about beats a shorter one that BM25's length normalisation favours. Coverage
++    counts a lifted reply's evidence (its question's terms). A memory matched only by the time
++    window (no lexical evidence) is unchanged: its evidence is when, not what."""
++    out = list(scores)
++    for p, s in enumerate(scores):
++        if s > 0 and (lex[p] > 0 or p in via):
++            out[p] = s * coverage(terms, evidence_tokens(store, p, via)) ** COORD_POWER
++    return out
++
++
++def evidence_tokens(store, pos, via):
++    """The lexical tokens that are a memory's evidence: its own, plus its question's when it is a
++    reply lifted by handoff."""
++    toks = store["tokens"][pos]
++    return list(toks) + list(store["tokens"][via[pos]]) if pos in via else toks
++
++
++def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset(),
++            via=None):
+     """Recency among versions of one fact. When the query asks for the current state
+     (recency.py), the newest group whose best member matches at least half of the IDF mass of the
+     query terms the top group's best member matches goes first, with the top score: those are
+@@ -240,8 +301,8 @@ def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=fro
+     must not undo those discounts. Otherwise unchanged."""
+     if not current or not order:
+         return order, final
+-    toks = store["tokens"]
+-    matched = lambda g: set(terms) & set(toks[best_pos[g]])  # noqa: E731
++    via = via or {}
++    matched = lambda g: set(terms) & set(evidence_tokens(store, best_pos[g], via))  # noqa: E731
+     top = groups[order[0]]
+     need = matched(top)
+     if not need:
+@@ -264,12 +325,16 @@ def search(store, query, now):
+     analyser = store["analyser"]
+     nv = visible_count(store["runs"], now)
+     qtok = lexical_tokens(query, analyser)
++    named = dialogue.named_authors(store["author_terms"], qtok)
++    # [index] the named authors' header terms are metadata (attribution carries them), not text
++    qtok = dialogue.without_named(qtok, store["author_terms"], named)
+     lex = lexical_scores(store, nv, qtok)
+     arms = [temporal_scores(store, nv, query, now, lex)]
+-    scores = fuse(lex, arms, len(qtok))
++    fused = fuse(lex, arms, len(qtok))
+     terms = query_terms(store, nv, qtok)
+-    named = dialogue.named_authors(store["author_terms"], qtok)
+-    scores, weak = evidence_form(scores, store, nv, terms, named)
++    scores, weak = evidence_form(fused, store, nv, terms, named)
++    scores, weak, via = handoff(scores, fused, weak, store, nv, terms, named)
++    scores = coord(scores, lex, store, terms, via)
+ 
+     root = store["root"][:nv]
+     best, best_pos, rep, members = {}, {}, {}, {}
+@@ -285,12 +350,15 @@ def search(store, query, now):
+     # Exact ties go to the newest group (its newest visible member is later in ingest order).
+     order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
+     order, final = rescore(order, groups, final, best_pos, rep, store, terms,
+-                           recency.asks_for_current(query, analyser), weak)
++                           recency.asks_for_current(query, analyser), weak, via)
+ 
+     ranked = [(final[k], groups[k]) for k in order]
+     chain = []
+     if ranked and lex[best_pos[ranked[0][1]]] > 0:
+-        chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], terms)
++        # a named author's header terms left the query, but the query still names them: they
++        # are no link to a second hop
++        named_terms = set(terms).union(*(store["author_terms"][h] for h in named))
++        chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], named_terms)
+     bridge = ranked[0][1] if ranked else None
+     if chain:
+         ranked = [(ranked[0][0], chain[0])] + ranked
+@@ -300,10 +368,11 @@ def search(store, query, now):
+         if chain:
+             # a chain's evidence is the bridge's and the hop's together
+             toks = [t for p in range(nv) if root[p] in (bridge, chain[0])
+-                    for t in store["tokens"][p]]
++                    for t in evidence_tokens(store, p, via)]
+             out.coverage = coverage(terms, toks)
+         else:
+-            out.coverage = max(coverage(terms, store["tokens"][p])
++            # a reply lifted by its question carries the question's terms as its evidence
++            out.coverage = max(coverage(terms, evidence_tokens(store, p, via))
+                                for p in range(nv) if root[p] == bridge)
+         # attribution is the bridge's: the hop is reached through it, not by its own author
+         out.other_author = dialogue.by_other_author(store["author"][best_pos[bridge]], named)
+@@ -315,14 +384,15 @@ def second_hop(store, nv, root, best, rep, bridge_pos, terms):
+     proper noun the query lacks, to a group with no query evidence (graph.py); else []."""
+     index = store["bm25"][nv]
+     links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
+-    if not links:
++    idf = lambda t: bm25.idf(index, t)  # noqa: E731
++    # a bridge that tells about the thing may answer the query itself: no hop over it
++    if not links or not graph.names_only(links, store["tokens"][bridge_pos], idf):
+         return []
+     toks = {}
+     for p in range(nv):
+         if best.get(root[p], 0) <= 0:
+             toks.setdefault(root[p], set()).update(store["tokens"][p])
+-    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()],
+-                  lambda t: bm25.idf(index, t))
++    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()], idf)
+     return [] if g is None else [g]
+ 
+ 

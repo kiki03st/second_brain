@@ -32,14 +32,14 @@
    "locomo/dev"
   ]
  },
- "S_star": 0.5768996960486322,
+ "S_star": 0.6389614994934144,
  "incumbent": {
-  "t": 3,
-  "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
-  "S": 0.5768996960486322,
-  "C": 0.6247819371305361,
-  "harness_digest": "4f3f7b00295a0856",
-  "eval": "runs/rrsi_hopfix/base_r2/eval.json",
+  "t": 8,
+  "commit": "ac58822dd10e17c5ef514efd64f032c2e580920c",
+  "S": 0.6389614994934144,
+  "C": 0.009138997691533451,
+  "harness_digest": "02b6a833b40ee3fa",
+  "eval": "runs/rrsi_hopfix/r7/eval.json",
   "variant": "A"
  },
  "trajectory": [
@@ -66,6 +66,36 @@
    "S": 0.5768996960486322,
    "C": 0.6247819371305361,
    "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377"
+  },
+  {
+   "t": 4,
+   "S": 0.6052330293819655,
+   "C": 0.6197709062913755,
+   "commit": "aa39bebdecf3b9945a1ff65e6ddbe04c70bc8e79"
+  },
+  {
+   "t": 5,
+   "S": 0.6153647416413374,
+   "C": 0.6766639720854702,
+   "commit": "c02fc8c1079129208076c9011b3ffba476e028e3"
+  },
+  {
+   "t": 6,
+   "S": 0.6249898682877406,
+   "C": 0.6379313444646466,
+   "commit": "b502a97f0a1269766c4138459e32b8aceab89228"
+  },
+  {
+   "t": 7,
+   "S": 0.6389614994934144,
+   "C": 0.6313926986208228,
+   "commit": "bee65e8b77c0ba06827008d064be3e2887816b5b"
+  },
+  {
+   "t": 8,
+   "S": 0.6389614994934144,
+   "C": 0.009138997691533451,
+   "commit": "ac58822dd10e17c5ef514efd64f032c2e580920c"
   }
  ],
  "note": "replay frontier: runs/rrsi/frontier.json up to t=3 (incumbent r2, 62c985d), r2 re-evaluated on this box (S identical, C re-measured)"

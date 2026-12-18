@@ -1,0 +1,29 @@
+{
+ "round": 7,
+ "winner": "A",
+ "S_star": 0.6389614994934144,
+ "incumbent": {
+  "t": 8,
+  "commit": "ac58822dd10e17c5ef514efd64f032c2e580920c",
+  "S": 0.6389614994934144,
+  "C": 0.009138997691533451,
+  "harness_digest": "02b6a833b40ee3fa",
+  "eval": "runs/rrsi_hopfix/r7/eval.json",
+  "variant": "A"
+ },
+ "decisions": [
+  {
+   "variant": "A",
+   "admissible": true,
+   "reason": "admissible: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.9711 > 0 (nu=0)",
+   "S": 0.6389614994934144,
+   "C": 0.009138997691533451,
+   "delta_S": 0.0,
+   "delta_C": -0.9855256519255035,
+   "novelty": 0,
+   "components": [
+    "dedup"
+   ]
+  }
+ ]
+}

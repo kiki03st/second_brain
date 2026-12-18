@@ -1,0 +1,260 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 4117586..f58c3f0 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -6,8 +6,8 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+ 
+   build    1. tokenizer   [tokenizer]   Kiwi analyses, remembered per text
+            2. ingest order               episodes sorted by (run, id)
+-           3. dedup       [dedup]       an episode joins the group of the most recent earlier
+-                                         episode that nx_contrast merges it with
++           3. dedup       [dedup]       none: every episode is its own memory (identity
++                                         groups); near-duplicate merging changed no answer
+            4. index       [index]       BM25 tokens per episode (an attributed memory's author
+                                          header is metadata: only its body is indexed, and the
+                                          query drops the header terms of the authors it names)
+@@ -24,17 +24,16 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+                                          and gets a share of its asked evidence (handoff)
+            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
+                                          its top (an arm where the episode scores 0 adds 0)
+-          10. groups                     a group scores as its best member and is represented by
+-                                         its newest visible member; groups scoring > 0 are kept
++          10. candidates                 episodes scoring > 0 are kept
+           11. rescoring   [rescoring]   per episode, before grouping (dialogue.py): evidence
+                                          only asked about in question sentences is discounted
+                                          (a fully asked memory is no evidence; handoff still
+                                          lifts its reply); a lexically matched memory is scaled
+                                          by its query coverage ** COORD_POWER (coord factor);
+                                          in an attributed store, memories by an author other
+-                                         than the one the query names are down-weighted. After
+-                                         grouping: recency among equal evidence (recency.py)
+-          12. order                      by score, ties by the representative's id
++                                         than the one the query names are down-weighted. Then
++                                         recency among equal evidence (recency.py)
++          12. order                      by score, ties to the newer episode
+   decide  13. decision    [decision]    answer iff coverage (discounted when the top memory is
+                                          by another author than the named one) >= a gate and the
+                                          top score >= its stratum's threshold, all fitted to
+@@ -45,10 +44,9 @@ Pure and deterministic: the analyser comes in with the episodes, there is no IO
+ rankings equal brain.calc.combo's for B with the temporal_kr_week arm (tests/test_rrsi.py).
+ """
+ 
+-import functools
+ import math
+ 
+-from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
++from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, om_hybrid
+ from brain.calc.harness import dialogue, english, graph, korean, recency
+ 
+ # ---------------------------------------------------------------- [config]
+@@ -64,8 +62,7 @@ HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed t
+ # ---------------------------------------------------------------- 1. [tokenizer]
+ 
+ class Analyser:
+-    """The Kiwi analyser with each text's analysis remembered (Kiwi is deterministic). Kiwi's
+-    morpheme similarity is passed through; nx_contrast reads it."""
++    """The Kiwi analyser with each text's analysis remembered (Kiwi is deterministic)."""
+ 
+     def __init__(self, kiwi):
+         self._kiwi = kiwi
+@@ -76,9 +73,6 @@ class Analyser:
+             self._seen[text] = self._kiwi.tokenize(text)
+         return self._seen[text]
+ 
+-    def morpheme_similarity(self, a, b):
+-        return self._kiwi.morpheme_similarity(a, b)
+-
+ 
+ def lexical_tokens(text, analyser):
+     """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers. Latin-script words
+@@ -87,29 +81,12 @@ def lexical_tokens(text, analyser):
+     return korean.normalise(english.normalise(bm25.tokenize(text, analyser)))
+ 
+ 
+-# ---------------------------------------------------------------- 3. [dedup]
+-
+-def dedup_roots(texts, analyser):
+-    """Group root (earliest member position) of each position. Position j joins the group of the
+-    most recent earlier position i that nx_contrast merges with j (soft match >= 0.8, no
+-    contrast veto); otherwise it starts its own group."""
+-    sim = functools.lru_cache(maxsize=None)(nx_contrast.kiwi_similarity(analyser))
+-    toks = [nx_contrast.tokens(t, analyser) for t in texts]
+-    root = []
+-    for j in range(len(texts)):
+-        r = j
+-        for i in range(j - 1, -1, -1):
+-            if nx_contrast.decide_tokens(toks[i], toks[j], sim)["action"] == nx_contrast.MERGED:
+-                r = root[i]
+-                break
+-        root.append(r)
+-    return root
+-
+-
+ # ---------------------------------------------------------------- build
+ 
+ def build(episodes, kiwi):
+-    """The memory store: episodes in ingest order with their group roots and BM25 tokens."""
++    """The memory store: episodes in ingest order with their BM25 tokens. [dedup] none: each
++    episode is its own memory (near-duplicate merging cost ~99% of query time and changed no
++    answer)."""
+     analyser = Analyser(kiwi)
+     eps = sorted(episodes, key=lambda e: (e["run"], e["id"]))
+     texts = [e["text"] for e in eps]
+@@ -124,7 +101,6 @@ def build(episodes, kiwi):
+         "runs": runs,
+         "important": [bool(e.get("important")) for e in eps],
+         "texts": texts,
+-        "root": dedup_roots(texts, analyser),
+         "tokens": [lexical_tokens(t, analyser) for t in indexed],
+         "stated": [dialogue.stated_terms(t, analyser) for t in texts],
+         "author": author,
+@@ -192,12 +168,12 @@ def fuse(lex, arms, n_query_tokens):
+     return [sum(p[k] for p in parts) / len(parts) for k in range(len(lex))]
+ 
+ 
+-# ---------------------------------------------------------------- 10-12. groups, [rescoring], order
++# ---------------------------------------------------------------- 10-12. candidates, [rescoring], order
+ 
+ class Ranking(list):
+     """[(score, [member ids])], best first, carrying what the decision reads about the query:
+     `window` (the query names a time window) and `coverage` (the share of the query's IDF mass
+-    that the top group's best-covering member contains). A plain list to every other reader."""
++    that the top memory contains). A plain list to every other reader."""
+ 
+     window = False
+     coverage = 1.0
+@@ -289,30 +265,28 @@ def evidence_tokens(store, pos, via):
+     return list(toks) + list(store["tokens"][via[pos]]) if pos in via else toks
+ 
+ 
+-def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset(),
+-            via=None):
++def rescore(order, cands, final, store, terms, current, weak=frozenset(), via=None):
+     """Recency among versions of one fact. When the query asks for the current state
+-    (recency.py), the newest group whose best member matches at least half of the IDF mass of the
+-    query terms the top group's best member matches goes first, with the top score: those are
+-    versions of what the top group is about (the query terms they differ on are the ones asking
+-    what happened, which each version answers differently), and BM25's length and frequency
+-    terms should not outweigh recency between them. A group whose best member is weak evidence
+-    (mostly asks, or is by an author the query does not name; `weak`) is not a version: recency
+-    must not undo those discounts. Otherwise unchanged."""
++    (recency.py), the newest memory that matches at least half of the IDF mass of the query terms
++    the top memory matches goes first, with the top score: those are versions of what the top
++    memory is about (the query terms they differ on are the ones asking what happened, which each
++    version answers differently), and BM25's length and frequency terms should not outweigh
++    recency between them. A memory that is weak evidence (mostly asks, or is by an author the
++    query does not name; `weak`) is not a version: recency must not undo those discounts.
++    `order` indexes `cands` (store positions) and `final`. Otherwise unchanged."""
+     if not current or not order:
+         return order, final
+     via = via or {}
+-    matched = lambda g: set(terms) & set(evidence_tokens(store, best_pos[g], via))  # noqa: E731
+-    top = groups[order[0]]
+-    need = matched(top)
++    matched = lambda p: set(terms) & set(evidence_tokens(store, p, via))  # noqa: E731
++    need = matched(cands[order[0]])
+     if not need:
+         return order, final
+     mass = lambda ts: sum(terms[t] for t in ts)  # noqa: E731
+-    cohort = [k for k in order if best_pos[groups[k]] not in weak
+-              and 2 * mass(need & matched(groups[k])) >= mass(need)]
++    cohort = [k for k in order if cands[k] not in weak
++              and 2 * mass(need & matched(cands[k])) >= mass(need)]
+     if not cohort:
+         return order, final
+-    newest = max(cohort, key=lambda k: rep[groups[k]])
++    newest = max(cohort, key=lambda k: cands[k])
+     if newest == order[0]:
+         return order, final
+     final = list(final)
+@@ -321,7 +295,7 @@ def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=fro
+ 
+ 
+ def search(store, query, now):
+-    """Ranking of every group scoring > 0, best first."""
++    """Ranking of every memory scoring > 0, best first."""
+     analyser = store["analyser"]
+     nv = visible_count(store["runs"], now)
+     qtok = lexical_tokens(query, analyser)
+@@ -336,63 +310,50 @@ def search(store, query, now):
+     scores, weak, via = handoff(scores, fused, weak, store, nv, terms, named)
+     scores = coord(scores, lex, store, terms, via)
+ 
+-    root = store["root"][:nv]
+-    best, best_pos, rep, members = {}, {}, {}, {}
+-    for pos, s in enumerate(scores):
+-        g = root[pos]
+-        if s > best.get(g, -math.inf):
+-            best[g] = s
+-            best_pos[g] = pos
+-        rep[g] = pos
+-        members.setdefault(g, []).append(store["ids"][pos])
+-    groups = sorted(g for g in best if best[g] > 0)
+-    final = [best[g] for g in groups]
+-    # Exact ties go to the newest group (its newest visible member is later in ingest order).
+-    order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
+-    order, final = rescore(order, groups, final, best_pos, rep, store, terms,
++    # [dedup] none: every visible episode is its own memory (a store position)
++    cands = [p for p in range(nv) if scores[p] > 0]
++    final = [scores[p] for p in cands]
++    # Exact ties go to the newer memory (later in ingest order).
++    order = sorted(range(len(cands)), key=lambda k: (-final[k], -cands[k]))
++    order, final = rescore(order, cands, final, store, terms,
+                            recency.asks_for_current(query, analyser), weak, via)
+ 
+-    ranked = [(final[k], groups[k]) for k in order]
++    ranked = [(final[k], cands[k]) for k in order]
+     chain = []
+-    if ranked and lex[best_pos[ranked[0][1]]] > 0:
++    if ranked and lex[ranked[0][1]] > 0:
+         # a named author's header terms left the query, but the query still names them: they
+         # are no link to a second hop
+         named_terms = set(terms).union(*(store["author_terms"][h] for h in named))
+-        chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], named_terms)
++        chain = second_hop(store, nv, scores, ranked[0][1], named_terms)
+     bridge = ranked[0][1] if ranked else None
+     if chain:
+         ranked = [(ranked[0][0], chain[0])] + ranked
+-    out = Ranking((s, members[g]) for s, g in ranked)
++    out = Ranking((s, [store["ids"][p]]) for s, p in ranked)
+     out.window = any(x > 0 for x in arms[0])
+     if ranked:
+         if chain:
+             # a chain's evidence is the bridge's and the hop's together
+-            toks = [t for p in range(nv) if root[p] in (bridge, chain[0])
+-                    for t in evidence_tokens(store, p, via)]
++            toks = [t for p in (bridge, chain[0]) for t in evidence_tokens(store, p, via)]
+             out.coverage = coverage(terms, toks)
+         else:
+             # a reply lifted by its question carries the question's terms as its evidence
+-            out.coverage = max(coverage(terms, evidence_tokens(store, p, via))
+-                               for p in range(nv) if root[p] == bridge)
++            out.coverage = coverage(terms, evidence_tokens(store, bridge, via))
+         # attribution is the bridge's: the hop is reached through it, not by its own author
+-        out.other_author = dialogue.by_other_author(store["author"][best_pos[bridge]], named)
++        out.other_author = dialogue.by_other_author(store["author"][bridge], named)
+     return out
+ 
+ 
+-def second_hop(store, nv, root, best, rep, bridge_pos, terms):
+-    """[graph] [hop group] when the bridge (the top group's best member) links, through a rare
+-    proper noun the query lacks, to a group with no query evidence (graph.py); else []."""
++def second_hop(store, nv, scores, bridge_pos, terms):
++    """[graph] [hop position] when the bridge (the top memory) links, through a rare proper noun
++    the query lacks, to a memory with no query evidence (graph.py); else []."""
+     index = store["bm25"][nv]
+     links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
+     idf = lambda t: bm25.idf(index, t)  # noqa: E731
+     # a bridge that tells about the thing may answer the query itself: no hop over it
+     if not links or not graph.names_only(links, store["tokens"][bridge_pos], idf):
+         return []
+-    toks = {}
+-    for p in range(nv):
+-        if best.get(root[p], 0) <= 0:
+-            toks.setdefault(root[p], set()).update(store["tokens"][p])
+-    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()], idf)
++    cands = [(p, set(store["tokens"][p]), p) for p in range(nv) if scores[p] <= 0]
++    g = graph.hop(links, cands, idf)
+     return [] if g is None else [g]
+ 
+ 

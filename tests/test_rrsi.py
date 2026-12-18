@@ -302,6 +302,53 @@ def test_current_harness_runs_end_to_end(kiwi):
     assert H.decide([], params) is False
 
 
+# ---------------------------------------------------------------- the repaired second hop
+# (docs/bench/rrsi_hopfix.md): what a caller of search observes
+
+_FILLER = ["오늘 점심으로 김치찌개를 먹었다.", "주말에 공원에서 산책을 했다.",
+           "새 노트북 배터리가 금방 닳는다.", "엄마가 반찬을 보내 주셨다.",
+           "회사 회의가 길어져서 피곤했다.", "비가 와서 우산을 샀다."]
+
+
+def _hop_store(kiwi, extra):
+    import brain.calc.harness as H
+    eps = [{"id": f"f{i}", "run": 1, "text": t, "important": False} for i, t in enumerate(_FILLER)]
+    eps += [{"id": i, "run": r, "text": t, "important": False} for i, r, t in extra]
+    return H, H.build(eps, kiwi)
+
+
+def test_hop_follows_a_bridge_that_only_names_the_link(kiwi):
+    # the bridge says who the description refers to; the memory about that name shares no word
+    # with the query: it goes first, at the bridge's score, and the bridge follows
+    H, store = _hop_store(kiwi, [
+        ("bridge", 1, "고등학교 은사님 성함은 최병철 선생님이다."),
+        ("news", 2, "최병철 선생님이 올해 정년퇴임을 하신다는 문자가 왔다.")])
+    r = H.search(store, "고등학교 은사님 무슨 소식 있으셨지?", 3)
+    assert [m for _, m in r[:2]] == [["news"], ["bridge"]]
+    assert r[0][0] == r[1][0]
+
+
+def test_no_hop_over_a_bridge_that_tells_about_the_link(kiwi):
+    # a long memory that matches the query and mentions a rare name among many other words
+    # answers the query itself: the memory about the name is not put above it
+    H, store = _hop_store(kiwi, [
+        ("long", 1, "동창회 모임 안내: 올해 모임은 강릉 바닷가 펜션에서 열리고 참가비는 오만 원이며 "
+                    "저녁 식사와 기념 사진 촬영, 경품 추첨까지 준비되어 있고 회장 김태수가 "
+                    "인사말을 한다."),
+        ("other", 2, "김태수 사장님이 새 공장을 지었다.")])
+    r = H.search(store, "동창회 모임 참가비 얼마였지?", 3)
+    assert r and r[0][1] == ["long"]
+    assert all(m != ["other"] for _, m in r)
+
+
+def test_names_only_is_the_link_share_of_the_bridge():
+    from brain.calc.harness import graph
+    idf = {"a": 2.0, "b": 2.0, "n": 1.0}.get
+    assert graph.names_only({"n"}, ["a", "b", "n"], idf, share=0.2)       # 1 / 5
+    assert not graph.names_only({"n"}, ["a", "b", "n"], idf, share=0.21)
+    assert not graph.names_only({"n"}, [], idf)
+
+
 def test_argmax_from_grid_tables():
     from bench import rrsi_eval as E
     rows = E.grid_rows()

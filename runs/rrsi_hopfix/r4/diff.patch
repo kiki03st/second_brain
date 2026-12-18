@@ -1,0 +1,226 @@
+diff --git a/brain/calc/harness/dialogue.py b/brain/calc/harness/dialogue.py
+index 4e83d87..6b9c26e 100644
+--- a/brain/calc/harness/dialogue.py
++++ b/brain/calc/harness/dialogue.py
+@@ -36,6 +36,23 @@ def header(text):
+     return m.group(1).strip() if m else None
+ 
+ 
++def body(text):
++    """`text` minus its author header; unchanged if headerless."""
++    m = _HEADER.match(text)
++    return text[m.end():] if m else text
++
++
++def without_named(query_tokens, author_terms, named):
++    """[index] The query's lexical tokens without the header terms of the authors it names. In an
++    attributed store the header is metadata (attribution carries who wrote a memory), so the name
++    is not a text term; the tokens are kept whole when nothing else would remain."""
++    if not named:
++        return query_tokens
++    drop = frozenset().union(*(author_terms[h] for h in named))
++    rest = [t for t in query_tokens if t not in drop]
++    return rest or query_tokens
++
++
+ def attribution(texts, lexical_tokens):
+     """(author of each position or None, {author name: its lexical terms}) for an attributed
+     store; (all None, {}) otherwise. A name must recur, at least two names must recur, and headed
+@@ -68,6 +85,34 @@ def by_other_author(author, named):
+     return bool(named) and author is not None and author not in named
+ 
+ 
++# ---------------------------------------------------------------- turn order
++
++_DIGITS = re.compile(r"(\d+)")
++
++
++def natural_key(ident):
++    """Sort key of an id with its digit runs compared as numbers ("x:2" before "x:10")."""
++    return tuple((0, int(p)) if p.isdigit() else (1, p) for p in _DIGITS.split(str(ident)))
++
++
++def next_turns(ids, runs, author):
++    """[graph] {position: position of the next turn} in an attributed store: within one run the
++    memories in natural id order are the turns of a conversation, and a turn's reply is the next
++    one by a different known author. Empty when the store is not attributed."""
++    if not any(a is not None for a in author):
++        return {}
++    by_run = {}
++    for pos, r in enumerate(runs):
++        by_run.setdefault(r, []).append(pos)
++    out = {}
++    for seq in by_run.values():
++        seq.sort(key=lambda p: natural_key(ids[p]))
++        for a, b in zip(seq, seq[1:]):
++            if author[a] is not None and author[b] is not None and author[a] != author[b]:
++                out[a] = b
++    return out
++
++
+ # ---------------------------------------------------------------- questions
+ 
+ _SENTENCE_END = re.compile(r"(?<=[.!?\uff1f\u3002])\s+")
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index a244615..258b50a 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -8,7 +8,9 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+            2. ingest order               episodes sorted by (run, id)
+            3. dedup       [dedup]       an episode joins the group of the most recent earlier
+                                          episode that nx_contrast merges it with
+-           4. index       [index]       BM25 tokens per episode
++           4. index       [index]       BM25 tokens per episode (an attributed memory's author
++                                         header is metadata: only its body is indexed, and the
++                                         query drops the header terms of the authors it names)
+   search   5. visible store              episodes with run <= now (a prefix of the ingest order)
+            6. lexical     [lexical]     BM25 over Kiwi content morphemes
+            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
+@@ -17,6 +19,9 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
+            8. graph       [graph]       a second hop: when the top group names a rare proper noun
+                                          the query lacks, the group holding it with no query
+                                          evidence goes first at the top score (graph.py)
++                                         Question then answer: in an attributed store the
++                                         next turn by another author answers a question turn
++                                         and gets a share of its asked evidence (handoff)
+            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
+                                          its top (an arm where the episode scores 0 adds 0)
+           10. groups                     a group scores as its best member and is represented by
+@@ -49,6 +54,7 @@ BM25_B = 0.75
+ Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+ ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
+ ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
++HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
+ 
+ 
+ # ---------------------------------------------------------------- 1. [tokenizer]
+@@ -104,17 +110,22 @@ def build(episodes, kiwi):
+     eps = sorted(episodes, key=lambda e: (e["run"], e["id"]))
+     texts = [e["text"] for e in eps]
+     author, author_terms = dialogue.attribution(texts, lambda t: lexical_tokens(t, analyser))
++    ids = [e["id"] for e in eps]
++    runs = [e["run"] for e in eps]
++    # [index] An attributed memory's author header is metadata, not text: only its body is indexed.
++    indexed = [dialogue.body(t) if a is not None else t for t, a in zip(texts, author)]
+     return {
+         "analyser": analyser,
+-        "ids": [e["id"] for e in eps],
+-        "runs": [e["run"] for e in eps],
++        "ids": ids,
++        "runs": runs,
+         "important": [bool(e.get("important")) for e in eps],
+         "texts": texts,
+         "root": dedup_roots(texts, analyser),
+-        "tokens": [lexical_tokens(t, analyser) for t in texts],
++        "tokens": [lexical_tokens(t, analyser) for t in indexed],
+         "stated": [dialogue.stated_terms(t, analyser) for t in texts],
+         "author": author,
+         "author_terms": author_terms,
++        "next_turn": dialogue.next_turns(ids, runs, author),
+         "proper": graph.proper_forms(texts, analyser),
+         "bm25": {},  # BM25 index per visible-store size, built on first use
+     }
+@@ -229,7 +240,40 @@ def evidence_form(scores, store, nv, terms, named):
+     return out, weak
+ 
+ 
+-def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset()):
++def handoff(scores, fused, weak, store, nv, terms, named):
++    """[graph] Question then answer. In an attributed store a turn whose evidence sits in its
++    questions asks someone about the topic; the reply is the next turn by another author
++    (dialogue.next_turns). The reply gets at least HANDOFF x the question's fused score x its
++    asked share, if the query names no author or names the reply's (so it is never weak by
++    attribution, and a lifted reply is not weak evidence: its evidence is the question's, which
++    it answers). Returns (scores, weak, {reply: question}) for the replies lifted this way. A
++    store that is not attributed is unchanged."""
++    nxt = store["next_turn"]
++    if not nxt:
++        return scores, weak, {}
++    index = store["bm25"][nv]
++    out, via, weak = list(scores), {}, set(weak)
++    for p, q in nxt.items():
++        if q >= nv or fused[p] <= 0 or (named and store["author"][q] not in named):
++            continue
++        share = dialogue.asked_share(index, terms, store["stated"][p], p)
++        lift = HANDOFF * fused[p] * share
++        if lift > out[q]:
++            out[q] = lift
++            via[q] = p
++            weak.discard(q)
++    return out, weak, via
++
++
++def evidence_tokens(store, pos, via):
++    """The lexical tokens that are a memory's evidence: its own, plus its question's when it is a
++    reply lifted by handoff."""
++    toks = store["tokens"][pos]
++    return list(toks) + list(store["tokens"][via[pos]]) if pos in via else toks
++
++
++def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=frozenset(),
++            via=None):
+     """Recency among versions of one fact. When the query asks for the current state
+     (recency.py), the newest group whose best member matches at least half of the IDF mass of the
+     query terms the top group's best member matches goes first, with the top score: those are
+@@ -240,8 +284,8 @@ def rescore(order, groups, final, best_pos, rep, store, terms, current, weak=fro
+     must not undo those discounts. Otherwise unchanged."""
+     if not current or not order:
+         return order, final
+-    toks = store["tokens"]
+-    matched = lambda g: set(terms) & set(toks[best_pos[g]])  # noqa: E731
++    via = via or {}
++    matched = lambda g: set(terms) & set(evidence_tokens(store, best_pos[g], via))  # noqa: E731
+     top = groups[order[0]]
+     need = matched(top)
+     if not need:
+@@ -264,12 +308,15 @@ def search(store, query, now):
+     analyser = store["analyser"]
+     nv = visible_count(store["runs"], now)
+     qtok = lexical_tokens(query, analyser)
++    named = dialogue.named_authors(store["author_terms"], qtok)
++    # [index] the named authors' header terms are metadata (attribution carries them), not text
++    qtok = dialogue.without_named(qtok, store["author_terms"], named)
+     lex = lexical_scores(store, nv, qtok)
+     arms = [temporal_scores(store, nv, query, now, lex)]
+-    scores = fuse(lex, arms, len(qtok))
++    fused = fuse(lex, arms, len(qtok))
+     terms = query_terms(store, nv, qtok)
+-    named = dialogue.named_authors(store["author_terms"], qtok)
+-    scores, weak = evidence_form(scores, store, nv, terms, named)
++    scores, weak = evidence_form(fused, store, nv, terms, named)
++    scores, weak, via = handoff(scores, fused, weak, store, nv, terms, named)
+ 
+     root = store["root"][:nv]
+     best, best_pos, rep, members = {}, {}, {}, {}
+@@ -285,12 +332,15 @@ def search(store, query, now):
+     # Exact ties go to the newest group (its newest visible member is later in ingest order).
+     order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
+     order, final = rescore(order, groups, final, best_pos, rep, store, terms,
+-                           recency.asks_for_current(query, analyser), weak)
++                           recency.asks_for_current(query, analyser), weak, via)
+ 
+     ranked = [(final[k], groups[k]) for k in order]
+     chain = []
+     if ranked and lex[best_pos[ranked[0][1]]] > 0:
+-        chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], terms)
++        # a named author's header terms left the query, but the query still names them: they
++        # are no link to a second hop
++        named_terms = set(terms).union(*(store["author_terms"][h] for h in named))
++        chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], named_terms)
+     bridge = ranked[0][1] if ranked else None
+     if chain:
+         ranked = [(ranked[0][0], chain[0])] + ranked
+@@ -300,10 +350,11 @@ def search(store, query, now):
+         if chain:
+             # a chain's evidence is the bridge's and the hop's together
+             toks = [t for p in range(nv) if root[p] in (bridge, chain[0])
+-                    for t in store["tokens"][p]]
++                    for t in evidence_tokens(store, p, via)]
+             out.coverage = coverage(terms, toks)
+         else:
+-            out.coverage = max(coverage(terms, store["tokens"][p])
++            # a reply lifted by its question carries the question's terms as its evidence
++            out.coverage = max(coverage(terms, evidence_tokens(store, p, via))
+                                for p in range(nv) if root[p] == bridge)
+         # attribution is the bridge's: the hop is reached through it, not by its own author
+         out.other_author = dialogue.by_other_author(store["author"][best_pos[bridge]], named)

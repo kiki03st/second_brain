@@ -1,0 +1,14 @@
+[
+ {
+  "component": "tokenizer",
+  "hypothesis": "Port of r2B-E1. Kiwi tags some Korean words NNG/VA that carry no topic in a question about memory: the existential 있, the generic time nouns heading a relative clause (때, 날, 적), and the present/latest adverbial nouns that only ask for recency (최근, 요즘, 요새, 최신, 근래, 지금, 현재, 이제, 마지막; recency.py still reads them from the raw query). Dropping this closed class from index and query (korean.py) is a standard stop-word rule; English text is unchanged, so LoCoMo is untouched."
+ },
+ {
+  "component": "graph",
+  "hypothesis": "Port of r2B-E2. A bridge episode says who a description refers to; a later one talks about that name without the description. When the top group's best member matches the query lexically and holds a proper noun (Kiwi NNP, >= 2 chars) the query lacks and at most 3 visible episodes hold, the group holding it with no query evidence of its own goes first at the bridge's score, the bridge second (graph.py). Coverage is the bridge's and hop's together; attribution (other_author) is taken from the bridge, not the hop. English names are tagged SL, so LoCoMo is untouched. Hop fix (V1, docs/bench/rrsi_hopfix.md): the hop fires only when the bridge only names the link, i.e. the link nouns hold at least LINK_SHARE = 0.1 of the bridge's IDF mass; a bridge that tells about the thing may answer the query itself."
+ },
+ {
+  "component": "rescoring",
+  "hypothesis": "Port of r2B-E3, made compatible with r2A's discounts. Under a present/latest cue (마지막 added), a group is a version of the top fact if its best member matches at least half of the IDF mass of the query terms the top group matches (was: all of them). Groups whose best member is weak evidence, i.e. by an author the query does not name or with asked share >= 0.5 (ASKED_WEAK), are excluded from the cohort, so recency never re-promotes a memory the question-only discount or speaker attribution demoted; if no group qualifies, the order is unchanged."
+ }
+]
