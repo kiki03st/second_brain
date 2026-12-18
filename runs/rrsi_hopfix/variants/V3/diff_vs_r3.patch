@@ -1,0 +1,32 @@
+diff --git a/brain/calc/harness/graph.py b/brain/calc/harness/graph.py
+index f60e684..882517f 100644
+--- a/brain/calc/harness/graph.py
++++ b/brain/calc/harness/graph.py
+@@ -8,9 +8,9 @@ the episode it is after shares no word with the query.
+ When the top group's best member (the bridge) matches the query lexically and holds a proper noun the query does not (Kiwi tags
+ it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), the episodes
+ holding it that carry no query evidence of their own are what the bridge leads to. The one with
+-the most link evidence (sum of the link nouns' idf; ties: newest) is put first, ahead of the
+-bridge, at the bridge's score; the bridge follows it. The chain answers the query only through
+-the bridge, so it is not scored above the bridge. Nothing changes when the bridge names no rare
++the most link evidence (sum of the link nouns' idf; ties: newest) is put right after the bridge,
++at the bridge's score. The chain answers the query only through the bridge, and the bridge may
++answer it by itself, so the hop never goes above the bridge. Nothing changes when the bridge names no rare
+ proper noun the query lacks, or when no episode without query evidence holds one.
+ """
+ 
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 6390533..ed0d44a 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -293,7 +293,9 @@ def search(store, query, now):
+         chain = second_hop(store, nv, root, best, rep, best_pos[ranked[0][1]], terms)
+     bridge = ranked[0][1] if ranked else None
+     if chain:
+-        ranked = [(ranked[0][0], chain[0])] + ranked
++        # the hop comes right after the bridge, at its score: the bridge may answer the query
++        # itself, the hop only through it
++        ranked = [ranked[0], (ranked[0][0], chain[0])] + ranked[1:]
+     out = Ranking((s, members[g]) for s, g in ranked)
+     out.window = any(x > 0 for x in arms[0])
+     if ranked:

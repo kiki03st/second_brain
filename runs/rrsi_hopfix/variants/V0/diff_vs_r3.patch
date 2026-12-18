@@ -1,0 +1,27 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 6390533..4659839 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -311,19 +311,9 @@ def search(store, query, now):
+ 
+ 
+ def second_hop(store, nv, root, best, rep, bridge_pos, terms):
+-    """[graph] [hop group] when the bridge (the top group's best member) links, through a rare
+-    proper noun the query lacks, to a group with no query evidence (graph.py); else []."""
+-    index = store["bm25"][nv]
+-    links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
+-    if not links:
+-        return []
+-    toks = {}
+-    for p in range(nv):
+-        if best.get(root[p], 0) <= 0:
+-            toks.setdefault(root[p], set()).update(store["tokens"][p])
+-    g = graph.hop(links, [(g, t, rep[g]) for g, t in toks.items()],
+-                  lambda t: bm25.idf(index, t))
+-    return [] if g is None else [g]
++    """[graph] removed: the second hop never fires (it put a memory with no query evidence above
++    a bridge that already answered the query)."""
++    return []
+ 
+ 
+ # ---------------------------------------------------------------- 13. [decision]

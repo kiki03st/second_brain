@@ -1,0 +1,23 @@
+start 14:06:30 load 3.53 3.73 3.22
+set evolve  S 0.6052  C 619.77 ms/query (median of 3: 619.77, 592.77, 650.12)
+  combo2/dev     acc@1 0.7900 (237/300)  R@3 0.8824  MRR 0.8689  params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.8122213481082956, 'threshold_window': 0.5934727315467925}
+      combined     0.0588 (1/17)
+      distractor   1.0000 (21/21)
+      duplicate    1.0000 (21/21)
+      exact        1.0000 (85/85)
+      morph        1.0000 (22/22)
+      multihop     0.5294 (9/17)
+      noanswer     0.7778 (35/45)
+      paraphrase   0.0000 (0/17)
+      recent       0.7619 (16/21)
+      temporal     0.8235 (14/17)
+      update       0.7647 (13/17)
+  locomo/dev     acc@1 0.4205 (415/987)  R@3 0.5524  MRR 0.4937  params {'attribution': 0.25, 'gate': 0.3, 'threshold': 0.23461179884457428, 'threshold_window': 0.23461179884457428}
+      multihop     0.2786 (39/140)
+      noanswer     0.6233 (139/223)
+      open         0.1364 (6/44)
+      single       0.3714 (156/420)
+      temporal     0.4688 (75/160)
+traces: 25 failing, 5 passing -> /tmp/claude-0/s/370711979819/scratchpad/hopfix/runs/rrsi_hopfix/variants/V1/traces.json
+total 1298.2 s
+end 14:28:08 load 3.61 3.80 3.67

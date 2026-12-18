@@ -1,0 +1,72 @@
+{
+ "config": {
+  "T": 8,
+  "m": 2,
+  "b_min": 1,
+  "b_max": 3,
+  "w": 3,
+  "m_draft": 1,
+  "delta_z": 2.0,
+  "boot_n": 1000,
+  "boot_seed": 7,
+  "beta0": 0.15,
+  "beta1": 20.0,
+  "w_s": 200.0,
+  "w_c": 2.0,
+  "w_n": 0.5,
+  "n_prune": 3,
+  "repair_rounds": 2,
+  "n_fail_traces": 25,
+  "n_success_traces": 5
+ },
+ "delta": 0.04239951772418747,
+ "calibration": {
+  "delta": 0.04239951772418747,
+  "z": 2.0,
+  "sd_null": 0.021199758862093736,
+  "se": 0.014990493250906086,
+  "resamples": 1000,
+  "seed": 7,
+  "sets": [
+   "combo2/dev",
+   "locomo/dev"
+  ]
+ },
+ "S_star": 0.5768996960486322,
+ "incumbent": {
+  "t": 3,
+  "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+  "S": 0.5768996960486322,
+  "C": 0.6247819371305361,
+  "harness_digest": "4f3f7b00295a0856",
+  "eval": "runs/rrsi_hopfix/base_r2/eval.json",
+  "variant": "A"
+ },
+ "trajectory": [
+  {
+   "t": 0,
+   "S": 0.47860688956433634,
+   "C": 0.6242180481274302,
+   "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3"
+  },
+  {
+   "t": 1,
+   "S": 0.4855369807497467,
+   "C": 0.6281544601810318,
+   "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08"
+  },
+  {
+   "t": 2,
+   "S": 0.5282674772036474,
+   "C": 0.7060781804351198,
+   "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a"
+  },
+  {
+   "t": 3,
+   "S": 0.5768996960486322,
+   "C": 0.6247819371305361,
+   "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377"
+  }
+ ],
+ "note": "replay frontier: runs/rrsi/frontier.json up to t=3 (incumbent r2, 62c985d), r2 re-evaluated on this box (S identical, C re-measured)"
+}

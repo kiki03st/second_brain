@@ -1,0 +1,48 @@
+{
+ "rule": "highest 3-run evolve S; ties to the smaller diff (docs/bench/rrsi_hopfix_criteria.md)",
+ "base": "ce7feee (round-3 incumbent)",
+ "variants": {
+  "V0": {
+   "what": "hop removed (second_hop returns [])",
+   "commit": "899cd6f6e7eebc7df554a3893a49dcd3e0553440",
+   "S": 0.5918996960486322,
+   "C": 0.6245429716130534,
+   "combo2_dev": 229,
+   "combo2_multihop": 0,
+   "locomo_dev": 415,
+   "diff_lines": 16
+  },
+  "V1": {
+   "what": "hop only when the bridge only names the link: link nouns hold >= LINK_SHARE = 0.1 of the bridge's IDF mass",
+   "commit": "aa39bebdecf3b9945a1ff65e6ddbe04c70bc8e79",
+   "S": 0.6052330293819655,
+   "C": 0.6197709062913755,
+   "combo2_dev": 237,
+   "combo2_multihop": 9,
+   "locomo_dev": 415,
+   "diff_lines": 21
+  },
+  "V2": {
+   "what": "no hop when the bridge holds every query term (IDF coverage of the query = 1)",
+   "commit": "e3e3ab358fd31fcdeb9b960aaa0f9853fc0268f5",
+   "S": 0.6035663627152988,
+   "C": 0.6086431579704734,
+   "combo2_dev": 236,
+   "combo2_multihop": 8,
+   "locomo_dev": 415,
+   "diff_lines": 6
+  },
+  "V3": {
+   "what": "hop target placed right after the bridge (rank 2) instead of above it",
+   "commit": "94af5261050a84f642f9209c9799fa71638c38f4",
+   "S": 0.5918996960486322,
+   "C": 0.6377651506317015,
+   "combo2_dev": 229,
+   "combo2_multihop": 0,
+   "locomo_dev": 415,
+   "diff_lines": 10
+  }
+ },
+ "chosen": "V1",
+ "reference_r3_original_S": 0.6052330293819655
+}

@@ -1,0 +1,28 @@
+diff --git a/brain/calc/harness/graph.py b/brain/calc/harness/graph.py
+index f60e684..2eb7ffd 100644
+--- a/brain/calc/harness/graph.py
++++ b/brain/calc/harness/graph.py
+@@ -6,7 +6,8 @@ description. A query that asks with the description matches only the first episo
+ the episode it is after shares no word with the query.
+ 
+ When the top group's best member (the bridge) matches the query lexically and holds a proper noun the query does not (Kiwi tags
+-it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), the episodes
++it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), and the bridge
++leaves some of the query's IDF mass uncovered (else it answers the query itself), the episodes
+ holding it that carry no query evidence of their own are what the bridge leads to. The one with
+ the most link evidence (sum of the link nouns' idf; ties: newest) is put first, ahead of the
+ bridge, at the bridge's score; the bridge follows it. The chain answers the query only through
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 6390533..cbb84b4 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -315,7 +315,8 @@ def second_hop(store, nv, root, best, rep, bridge_pos, terms):
+     proper noun the query lacks, to a group with no query evidence (graph.py); else []."""
+     index = store["bm25"][nv]
+     links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
+-    if not links:
++    # a bridge holding every query term answers the query itself: no hop over it
++    if not links or coverage(terms, store["tokens"][bridge_pos]) >= 1:
+         return []
+     toks = {}
+     for p in range(nv):
