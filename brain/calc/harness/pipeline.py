@@ -348,10 +348,12 @@ def second_hop(store, nv, scores, bridge_pos, terms):
     the query lacks, to a memory with no query evidence (graph.py); else []."""
     index = store["bm25"][nv]
     links = graph.link_terms(store["tokens"][bridge_pos], terms, store["proper"], index["df"])
-    if not links:
+    idf = lambda t: bm25.idf(index, t)  # noqa: E731
+    # a bridge that tells about the thing may answer the query itself: no hop over it
+    if not links or not graph.names_only(links, store["tokens"][bridge_pos], idf):
         return []
     cands = [(p, set(store["tokens"][p]), p) for p in range(nv) if scores[p] <= 0]
-    g = graph.hop(links, cands, lambda t: bm25.idf(index, t))
+    g = graph.hop(links, cands, idf)
     return [] if g is None else [g]
 
 

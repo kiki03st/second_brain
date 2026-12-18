@@ -6,7 +6,8 @@ description. A query that asks with the description matches only the first episo
 the episode it is after shares no word with the query.
 
 When the top group's best member (the bridge) matches the query lexically and holds a proper noun the query does not (Kiwi tags
-it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), the episodes
+it NNP) and that noun is rare in the visible store (at most MAX_DF episodes hold it), and the bridge
+only names it (the link nouns hold at least LINK_SHARE of the bridge's IDF mass), the episodes
 holding it that carry no query evidence of their own are what the bridge leads to. The one with
 the most link evidence (sum of the link nouns' idf; ties: newest) is put first, ahead of the
 bridge, at the bridge's score; the bridge follows it. The chain answers the query only through
@@ -20,6 +21,10 @@ MAX_DF = 3
 PROPER_TAGS = frozenset({"NNP"})
 # A one-character proper noun is a surname or an analysis fragment, not a name.
 MIN_LEN = 2
+# A bridge only names the thing when the link nouns are one of its handful of content words: they
+# hold at least this share of its IDF mass. A passage that tells about the thing (and so may
+# answer the query itself) holds many other words, and the link is a small share of it.
+LINK_SHARE = 0.1
 
 
 def proper_forms(texts, analyser):
@@ -37,6 +42,13 @@ def link_terms(bridge_tokens, query_terms, proper, df, max_df=MAX_DF):
     return {t for t in set(bridge_tokens)
             if len(t) >= MIN_LEN and t in proper and t not in query_terms
             and 0 < df.get(t, 0) <= max_df}
+
+
+def names_only(links, bridge_tokens, idf, share=LINK_SHARE):
+    """True when the link nouns hold at least `share` of the bridge's IDF mass (distinct
+    tokens): the bridge says who or what something is rather than what happened."""
+    total = sum(idf(t) for t in set(bridge_tokens))
+    return total > 0 and sum(idf(t) for t in links) >= share * total
 
 
 def hop(links, candidates, idf):
