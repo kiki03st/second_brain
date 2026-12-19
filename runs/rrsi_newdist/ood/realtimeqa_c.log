@@ -1,0 +1,4 @@
+K1 8da3b53: no dedup in this commit (unchanged)
+K3 7528425: no dedup in this commit (unchanged)
+K1    base        acc 0.8491 answe 0.870 noans 0.807 R@3 0.9888 MRR 0.9605 hit1 0.9310 answered 991 dev 0.8471 plain dev 0.7618 all 0.7747 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9746868660753651, 'threshold_window': 0.9992367728786995} (96 s)
+K3    base        acc 0.8498 answe 0.870 noans 0.809 R@3 0.9898 MRR 0.9606 hit1 0.9310 answered 990 dev 0.8484 plain dev 0.7618 all 0.7747 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9873434288198975, 'threshold_window': 0.9992367728786995} (101 s)

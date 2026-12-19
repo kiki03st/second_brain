@@ -1,0 +1,4 @@
+H_0 44eb003: identity roots (dedup_roots call replaced)
+F_old d716534: no dedup in this commit (unchanged)
+H_0   base        acc 0.7578 answe 0.858 noans 0.558 R@3 0.9898 MRR 0.9648 hit1 0.9391 answered 1104 dev 0.7537 plain dev 0.7537 all 0.7578 hop None blocked None params {'threshold': 0.4999950552325652} (83 s)
+F_old base        acc 0.8004 answe 0.821 noans 0.759 R@3 0.9898 MRR 0.9305 hit1 0.8721 answered 1033 dev 0.8106 plain dev 0.8078 all 0.7984 hop 99 blocked None params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8354333200661821, 'threshold_window': 0.839179242847699} (103 s)

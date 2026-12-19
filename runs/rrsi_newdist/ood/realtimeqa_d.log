@@ -1,0 +1,2 @@
+K4 e79c818: no dedup in this commit (unchanged)
+K4    base        acc 0.8363 answe 0.865 noans 0.779 R@3 0.9919 MRR 0.9561 hit1 0.9218 answered 1014 dev 0.8403 plain dev 0.8363 all 0.8288 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9918292299769735, 'threshold_window': 0.9992367728786995, 'score': 'evidence'} (95 s)

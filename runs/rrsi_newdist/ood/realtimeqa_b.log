@@ -1,0 +1,4 @@
+F_fix ac58822: no dedup in this commit (unchanged)
+N 034dc62: no dedup in this commit (unchanged)
+F_fix base        acc 0.8234 answe 0.856 noans 0.759 R@3 0.9919 MRR 0.9505 hit1 0.9107 answered 1033 dev 0.8322 plain dev 0.8295 all 0.8214 hop 22 blocked 77 params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8354333200661821, 'threshold_window': 0.839179242847699} (98 s)
+N     base        acc 0.8309 answe 0.867 noans 0.759 R@3 0.9919 MRR 0.9561 hit1 0.9218 answered 1033 dev 0.8390 plain dev 0.8363 all 0.8288 hop None blocked None params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8354333200661821, 'threshold_window': 0.839179242847699} (97 s)

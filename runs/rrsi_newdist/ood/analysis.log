@@ -1,0 +1,22 @@
+H_0 {"acc": 0.7577807848443843, "hits": 1120, "ans_acc": 0.8578680203045685, "ans_hits": 845, "na_acc": 0.5578093306288032, "na_hits": 275, "hit1": 0.9390862944162437, "hit1_n": 925, "r3": 0.9898477157360406, "mrr": 0.9648350516547383, "answered": 1104, "dev_acc": 0.7537212449255751, "params": {"threshold": 0.4999950552325652}}
+F_old {"acc": 0.800405953991881, "hits": 1183, "ans_acc": 0.8213197969543147, "ans_hits": 809, "na_acc": 0.7586206896551724, "na_hits": 374, "hit1": 0.8720812182741117, "hit1_n": 859, "r3": 0.9898477157360406, "mrr": 0.930542663766014, "answered": 1033, "dev_acc": 0.8105548037889039, "params": {"attribution": 1.0, "gate": 0.5, "threshold": 0.8354333200661821, "threshold_window": 0.839179242847699}}
+F_fix {"acc": 0.8234100135317998, "hits": 1217, "ans_acc": 0.8558375634517766, "ans_hits": 843, "na_acc": 0.7586206896551724, "na_hits": 374, "hit1": 0.9106598984771573, "hit1_n": 897, "r3": 0.9918781725888325, "mrr": 0.9505088228184675, "answered": 1033, "dev_acc": 0.8322056833558863, "params": {"attribution": 1.0, "gate": 0.5, "threshold": 0.8354333200661821, "threshold_window": 0.839179242847699}}
+N {"acc": 0.8308525033829499, "hits": 1228, "ans_acc": 0.867005076142132, "ans_hits": 854, "na_acc": 0.7586206896551724, "na_hits": 374, "hit1": 0.9218274111675127, "hit1_n": 908, "r3": 0.9918781725888325, "mrr": 0.9560925791636451, "answered": 1033, "dev_acc": 0.8389715832205683, "params": {"attribution": 1.0, "gate": 0.5, "threshold": 0.8354333200661821, "threshold_window": 0.839179242847699}}
+K1 {"acc": 0.8491204330175913, "hits": 1255, "ans_acc": 0.8700507614213198, "ans_hits": 857, "na_acc": 0.8073022312373225, "na_hits": 398, "hit1": 0.9309644670050762, "hit1_n": 917, "r3": 0.9888324873096447, "mrr": 0.9605203308425555, "answered": 991, "dev_acc": 0.8470906630581867, "params": {"attribution": 1.0, "gate": 0.7, "threshold": 0.9746868660753651, "threshold_window": 0.9992367728786995}}
+K3 {"acc": 0.8497970230040596, "hits": 1256, "ans_acc": 0.8700507614213198, "ans_hits": 857, "na_acc": 0.8093306288032455, "na_hits": 399, "hit1": 0.9309644670050762, "hit1_n": 917, "r3": 0.9898477157360406, "mrr": 0.9606049332114218, "answered": 990, "dev_acc": 0.8484438430311232, "params": {"attribution": 1.0, "gate": 0.7, "threshold": 0.9873434288198975, "threshold_window": 0.9992367728786995}}
+K4 {"acc": 0.8362652232746955, "hits": 1236, "ans_acc": 0.86497461928934, "ans_hits": 852, "na_acc": 0.7789046653144016, "na_hits": 384, "hit1": 0.9218274111675127, "hit1_n": 908, "r3": 0.9918781725888325, "mrr": 0.9560925791636451, "answered": 1014, "dev_acc": 0.8403247631935047, "params": {"attribution": 1.0, "gate": 0.7, "threshold": 0.9918292299769735, "threshold_window": 0.9992367728786995, "score": "evidence"}}
+E1 F_old vs H_0 acc@1: F_old better 205, H_0 better 142, p = 0.000848
+E2 N vs H_0 acc@1: N better 213, H_0 better 105, p = 1.38e-09
+E3 K4 vs N noanswer: K4 better 12, N better 2, p = 0.0129
+E4 K1 vs N hit@1 (answerable): K1 better 32, N better 23, p = 0.281
+E5 K4 vs N acc@1: K4 better 12, N better 4, p = 0.0768
+E5 K4 vs K1 acc@1: K4 better 26, K1 better 45, p = 0.0319
+E5 K4 vs K3 acc@1: K4 better 25, K3 better 45, p = 0.0225
+F_fix vs F_old acc@1: F_fix better 34, F_old better 0, p = 1.16e-10
+F_fix vs H_0 acc@1: F_fix better 212, H_0 better 115, p = 8.95e-08
+N vs F_old acc@1: N better 45, F_old better 0, p = 5.68e-14
+K1 vs N acc@1: K1 better 52, N better 25, p = 0.0028
+K4 vs N answerable: K4 better 0, N better 2, p = 0.5
+evolve S {'H_0': 0.4786, 'F_old': 0.639, 'F_fix': 0.639, 'N': 0.6256, 'K1': 0.6152, 'K3': 0.6117, 'K4': 0.6256}
+acc {'H_0': 0.7578, 'F_old': 0.8004, 'F_fix': 0.8234, 'N': 0.8309, 'K1': 0.8491, 'K3': 0.8498, 'K4': 0.8363}
+spearman -0.21821789023599236 [1.0, 6.5, 6.5, 4.5, 3.0, 2.0, 4.5] [1.0, 2.0, 3.0, 4.0, 6.0, 7.0, 5.0]
