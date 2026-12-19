@@ -1,9 +1,10 @@
 """Diagnose the RRSI harness's collapse on KLUE-MRC (out of distribution). Measurement only.
 
-    python -m bench.rrsi_ood_diag [--data sample|full|korquad] [--korquad PATH]
+    python -m bench.rrsi_ood_diag [--data sample|full|korquad|realtimeqa] [--korquad PATH]
                                   [--korquad-set dev|train] [--korquad-offset N]
-                                  [--commits C1,C2,...] [--ablations base,hop_off,...]
-                                  [--jobs 2] --json OUT
+                                  [--realtimeqa PATH] [--commits C1,C2,...]
+                                  [--ablations base,hop_off,...] [--jobs 2]
+                                  [--dump PER_QUERY.jsonl] --json OUT
 
 --data korquad runs the same measurement on KorQuAD 1.0 dev (bench/korquad.py: not committed,
 read from PATH, a file or the directory holding it, after its sha256 check; every query is
@@ -12,6 +13,14 @@ reads KorQuAD 1.0 train instead and keeps its sample (bench/korquad.py: the 280 
 smallest sha256 of the UTF-8 title, the dev half the even hash ranks; docs/bench/rrsi_nohop_criteria.md);
 --korquad-offset 280 takes the second train sample instead (hash ranks 281-560,
 docs/bench/rrsi_coord_criteria.md).
+
+--data realtimeqa reads Ko-RealtimeQA (bench/realtimeqa.py: not committed, read from PATH, its
+release directory or the repo root, after the sha256 check of every file; a third of the articles
+are left out of the store and their questions are no-answer; the dev half is the even rank of the
+sha256 of the id; docs/bench/rrsi_newdist_criteria.md).
+
+--dump FILE writes one JSON line per run with each query's id, split, kind, gold rank, hit,
+answered and correct (ids and numbers only), for per-query comparisons such as sign tests.
 
 For each incumbent commit the harness package (brain/calc/harness/) is extracted with
 `git archive` into a temporary directory and evaluated on KLUE with this checkout's evaluator
@@ -102,9 +111,15 @@ def extract(commit, dest):
 
 # ---------------------------------------------------------------- data
 
-def load_store(data, korquad=None, korquad_set="dev", korquad_offset=0):
-    """The store of `data` (bench.rrsi_eval shape): KLUE (`sample` or `full`) or KorQuAD
-    (`korquad_set` dev, or the train sample from hash rank `korquad_offset`)."""
+def load_store(data, korquad=None, korquad_set="dev", korquad_offset=0, realtimeqa=None):
+    """The store of `data` (bench.rrsi_eval shape): KLUE (`sample` or `full`), KorQuAD
+    (`korquad_set` dev, or the train sample from hash rank `korquad_offset`) or Ko-RealtimeQA
+    (from `realtimeqa`)."""
+    if data == "realtimeqa":
+        from bench import realtimeqa as R
+        from bench.rrsi_eval import _store
+        eps, qs, _ = R.load(realtimeqa)
+        return _store(eps, qs)
     if data == "korquad":
         from bench import korquad as K
         from bench.rrsi_eval import _store
@@ -253,7 +268,8 @@ def _num(x):
 # ---------------------------------------------------------------- one run
 
 def run_one(task):
-    label, commit, harness_root, ablation, data, korquad, korquad_set, korquad_offset = task
+    label, commit, harness_root, ablation, data, korquad, korquad_set, korquad_offset = task[:8]
+    realtimeqa, dump = (tuple(task[8:]) + (None, False))[:2]
     from bench import rrsi_eval as E
     t0 = time.perf_counter()
     h = E.load_harness(harness_root)
@@ -293,7 +309,7 @@ def run_one(task):
                     graph.names_only = saved
             return out
         pl.second_hop = counted
-    store = load_store(data, korquad, korquad_set, korquad_offset)
+    store = load_store(data, korquad, korquad_set, korquad_offset, realtimeqa)
     rows, _ = E.search_store(h, store, "all", E._kiwi())
     calib = [r for r in rows if r["q"]["split"] == "dev"]
     params = h.calibrate([r["ranking"] for r in calib], [r["hit"] for r in calib],
@@ -339,7 +355,15 @@ def run_one(task):
                               if cov_dev and cov_dev[0] is not None else None),
         "seconds": time.perf_counter() - t0,
     }
+    if dump:
+        out["per_query"] = per_query(rows)
     return out
+
+
+def per_query(rows):
+    """[id, split, kind, rank, hit, answered, correct] per query (ids and numbers only)."""
+    return [[r["q"]["id"], r["q"]["split"], r["q"]["kind"], r["rank"], int(r["hit"]),
+             int(r["answered"]), int(r["correct"])] for r in rows]
 
 
 # ---------------------------------------------------------------- CLI
@@ -357,7 +381,11 @@ def line(r):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--data", choices=("sample", "full", "korquad"), default="sample")
+    ap.add_argument("--data", choices=("sample", "full", "korquad", "realtimeqa"),
+                    default="sample")
+    ap.add_argument("--realtimeqa", help="Ko-RealtimeQA release directory or repo root "
+                    "(--data realtimeqa)")
+    ap.add_argument("--dump", help="per-query outcomes, one JSON line per run (ids, numbers)")
     ap.add_argument("--korquad", help="KorQuAD 1.0 raw file, or its directory (--data korquad)")
     ap.add_argument("--korquad-set", choices=("dev", "train"), default="dev",
                     help="KorQuAD dev, or the train sample (--data korquad)")
@@ -370,6 +398,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.data == "korquad" and not args.korquad:
         ap.error("--data korquad needs --korquad PATH")
+    if args.data == "realtimeqa" and not args.realtimeqa:
+        ap.error("--data realtimeqa needs --realtimeqa PATH")
     if args.korquad_offset and not (args.data == "korquad" and args.korquad_set == "train"):
         ap.error("--korquad-offset needs --data korquad --korquad-set train")
     known = {**dict(INCUMBENTS), **ALIASES}
@@ -387,13 +417,20 @@ def main(argv=None):
         notes[sha] = extract(sha, dest)
         print(f"{label} {sha}: {notes[sha]}", flush=True)
         tasks += [(label, sha, str(dest), a, args.data, args.korquad, args.korquad_set,
-                   args.korquad_offset) for a in abl]
+                   args.korquad_offset, args.realtimeqa, bool(args.dump)) for a in abl]
     results = []
     ctx = mp.get_context("spawn")
     with ProcessPoolExecutor(max(1, min(2, args.jobs)), mp_context=ctx,
                              max_tasks_per_child=1) as pool:
         for r in pool.map(run_one, tasks):
             print(line(r), flush=True)
+            pq = r.pop("per_query", None)
+            if args.dump and pq is not None:
+                Path(args.dump).parent.mkdir(parents=True, exist_ok=True)
+                with open(args.dump, "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"label": r["label"], "commit": r["commit"],
+                                        "ablation": r["ablation"], "data": args.data,
+                                        "per_query": pq}) + "\n")
             results.append(r)
     Path(args.json).parent.mkdir(parents=True, exist_ok=True)
     data = "korquad/train" if args.data == "korquad" and args.korquad_set == "train" else args.data
