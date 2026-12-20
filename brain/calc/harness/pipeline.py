@@ -43,7 +43,12 @@ from brain.calc.harness import dialogue, english, recency
 
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
-BM25_B = 0.75
+# BM25 length normalisation, half of the Robertson / Lucene default 0.75. That default assumes
+# long documents are mostly verbose (the same topic in more words). A memory is one short note or
+# one dialogue turn; a longer one says more things (Robertson's "scope" case), and full
+# normalisation lets a three-word turn that repeats one common query word outrank the turn that
+# holds the rare one.
+BM25_B = 0.5
 Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
 HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
