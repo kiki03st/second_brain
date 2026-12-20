@@ -1,6 +1,7 @@
 """Diagnose the RRSI harness's collapse on KLUE-MRC (out of distribution). Measurement only.
 
-    python -m bench.rrsi_ood_diag [--data sample|full|korquad|realtimeqa] [--korquad PATH]
+    python -m bench.rrsi_ood_diag [--data sample|full|korquad|realtimeqa|v_kq|v_rt|t_kq|t_rt]
+                                  [--korquad PATH]
                                   [--korquad-set dev|train] [--korquad-offset N]
                                   [--realtimeqa PATH] [--commits C1,C2,...]
                                   [--ablations base,hop_off,...] [--jobs 2]
@@ -18,6 +19,11 @@ docs/bench/rrsi_coord_criteria.md).
 release directory or the repo root, after the sha256 check of every file; a third of the articles
 are left out of the store and their questions are no-answer; the dev half is the even rank of the
 sha256 of the id; docs/bench/rrsi_newdist_criteria.md).
+
+--data v_kq | t_kq | v_rt | t_rt are the selection-rule rerun's sets
+(docs/bench/rrsi_rule_criteria.md): v_kq the 100 KorQuAD train articles at sha256-of-title ranks
+561-660, t_kq the 280 at ranks 841-1120 (--korquad: the train file or its directory); v_rt
+Ko-RealtimeQA 2026-06..08, t_rt 2026-09..11, each built over its own months (--realtimeqa).
 
 --dump FILE writes one JSON line per run with each query's id, split, kind, gold rank, hit,
 answered and correct (ids and numbers only), for per-query comparisons such as sign tests.
@@ -111,10 +117,27 @@ def extract(commit, dest):
 
 # ---------------------------------------------------------------- data
 
+# the selection-rule rerun's sets (docs/bench/rrsi_rule_criteria.md): V_* validation (read by
+# the rules), T_* test. *_kq: KorQuAD train hash-rank samples; *_rt: Ko-RealtimeQA month subsets.
+RULE_SETS = ("v_kq", "v_rt", "t_kq", "t_rt")
+
+
 def load_store(data, korquad=None, korquad_set="dev", korquad_offset=0, realtimeqa=None):
     """The store of `data` (bench.rrsi_eval shape): KLUE (`sample` or `full`), KorQuAD
-    (`korquad_set` dev, or the train sample from hash rank `korquad_offset`) or Ko-RealtimeQA
-    (from `realtimeqa`)."""
+    (`korquad_set` dev, or the train sample from hash rank `korquad_offset`), Ko-RealtimeQA
+    (from `realtimeqa`), or a selection-rule set (RULE_SETS: v_kq / t_kq from the KorQuAD train
+    file at `korquad`, v_rt / t_rt from the Ko-RealtimeQA clone at `realtimeqa`)."""
+    if data in ("v_kq", "t_kq"):
+        from bench import korquad as K
+        from bench.rrsi_eval import _store
+        off, n = K.V_KQ if data == "v_kq" else K.T_KQ
+        eps, qs, _ = K.load(korquad, which="train", offset=off, n=n)
+        return _store(eps, qs)
+    if data in ("v_rt", "t_rt"):
+        from bench import realtimeqa as R
+        from bench.rrsi_eval import _store
+        eps, qs, _ = R.load(realtimeqa, months=R.MONTHS_V if data == "v_rt" else R.MONTHS_T)
+        return _store(eps, qs)
     if data == "realtimeqa":
         from bench import realtimeqa as R
         from bench.rrsi_eval import _store
@@ -381,7 +404,7 @@ def line(r):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--data", choices=("sample", "full", "korquad", "realtimeqa"),
+    ap.add_argument("--data", choices=("sample", "full", "korquad", "realtimeqa") + RULE_SETS,
                     default="sample")
     ap.add_argument("--realtimeqa", help="Ko-RealtimeQA release directory or repo root "
                     "(--data realtimeqa)")
@@ -396,10 +419,10 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=2, help="processes (at most 2 on a shared box)")
     ap.add_argument("--json", required=True)
     args = ap.parse_args(argv)
-    if args.data == "korquad" and not args.korquad:
-        ap.error("--data korquad needs --korquad PATH")
-    if args.data == "realtimeqa" and not args.realtimeqa:
-        ap.error("--data realtimeqa needs --realtimeqa PATH")
+    if args.data in ("korquad", "v_kq", "t_kq") and not args.korquad:
+        ap.error(f"--data {args.data} needs --korquad PATH")
+    if args.data in ("realtimeqa", "v_rt", "t_rt") and not args.realtimeqa:
+        ap.error(f"--data {args.data} needs --realtimeqa PATH")
     if args.korquad_offset and not (args.data == "korquad" and args.korquad_set == "train"):
         ap.error("--korquad-offset needs --data korquad --korquad-set train")
     known = {**dict(INCUMBENTS), **ALIASES}

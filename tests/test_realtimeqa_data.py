@@ -180,3 +180,50 @@ def _run_fixture(path):
     R.SHA256 = {m: tuple(v) for m, v in json.loads(os.environ["RRSI_TEST_SHA"]).items()}
     R.N_ARTICLES, R.N_HELD_OUT = 7, 3
     return D.run_one(("this", "HEAD", None, "base", "realtimeqa", None, "dev", 0, path, True))
+
+
+# ---------------------------------------------------------------- month subsets (V_rt, T_rt)
+
+def test_month_subsets_are_built_over_their_own_months(tmp_path, monkeypatch):
+    table = write(tmp_path)
+    monkeypatch.setattr(R, "SHA256", table)
+    monkeypatch.setattr(R, "N_PER_MONTH", {"2026-06": 4, "2026-07": 3})
+    eps, qs, meta = R.load(tmp_path, months=["2026-06"])
+    ids = [a["id"] for a in articles()["2026-06"][0]]
+    order = by_hash(ids)
+    out = set(order[:2])  # ceil(4 / 3) of this month alone
+    assert [q["id"] for q in qs] == ids and meta["months"] == ["2026-06"]
+    assert [e["id"] for e in eps] == [i for i in ids if i not in out]
+    assert all(q["split"] == ("dev" if order.index(q["id"]) % 2 == 0 else "test") for q in qs)
+    assert all(q["kind"] == ("noanswer" if q["id"] in out else "answerable") for q in qs)
+    assert R.expected(["2026-06"]) == (4, 2) and R.expected() == (R.N_ARTICLES, R.N_HELD_OUT)
+    # another month's files are not needed: remove them
+    for f in (tmp_path / "release" / "2026-07").iterdir():
+        f.unlink()
+    assert R.load(tmp_path, months=["2026-06"])[1] == qs
+    with pytest.raises(SystemExit):
+        R.load(tmp_path, months=["2026-07"])
+    with pytest.raises(ValueError):
+        R.load(tmp_path, months=["2026-12"])
+    monkeypatch.setattr(R, "N_PER_MONTH", {"2026-06": 5, "2026-07": 3})
+    with pytest.raises(SystemExit):
+        R.load(tmp_path, months=["2026-06"])  # counts other than the criteria's are refused
+
+
+def test_rule_sets_and_diag_stores(tmp_path, monkeypatch):
+    assert R.MONTHS_V == ("2026-06", "2026-07", "2026-08")
+    assert R.MONTHS_T == ("2026-09", "2026-10", "2026-11")
+    assert R.expected(R.MONTHS_V) == (770, 257) and R.expected(R.MONTHS_T) == (708, 236)
+    assert sum(R.N_PER_MONTH.values()) == R.N_ARTICLES
+    table = write(tmp_path)
+    monkeypatch.setattr(R, "SHA256", table)
+    monkeypatch.setattr(R, "N_PER_MONTH", {"2026-06": 4, "2026-07": 3})
+    monkeypatch.setattr(R, "MONTHS_V", ("2026-06",))
+    monkeypatch.setattr(R, "MONTHS_T", ("2026-07",))
+    v = D.load_store("v_rt", realtimeqa=str(tmp_path))
+    t = D.load_store("t_rt", realtimeqa=str(tmp_path))
+    assert len(v["queries"]) == 4 and len(t["queries"]) == 3
+    assert len(v["episodes"]) == 2 and len(t["episodes"]) == 2
+    assert {q["id"][:6] for q in v["queries"]} == {"202606"}
+    with pytest.raises(SystemExit):
+        D.main(["--data", "t_rt", "--json", str(tmp_path / "x.json")])  # no --realtimeqa

@@ -1,7 +1,7 @@
 """KorQuAD 1.0 dev, or a sample of train, as a retrieval bench in the KLUE shape
 (docs/bench/rrsi_hopfix_criteria.md; train sample: docs/bench/rrsi_nohop_criteria.md).
 
-    python -I bench/korquad.py PATH [--fetch] [--train [--offset N]]
+    python -I bench/korquad.py PATH [--fetch] [--train [--offset N] [--n ARTICLES]]
 
 The data is not in this repository: KorQuAD 1.0 is CC BY-ND 2.0 KR, so neither the raw file nor a
 converted copy is committed. `load(path)` reads the raw dev file (`load(path, which="train")`
@@ -33,6 +33,11 @@ Second train sample (`offset`, docs/bench/rrsi_coord_criteria.md): with offset N
 SAMPLE_ARTICLES articles at hash ranks N, N+1, ... (0-based; offset SAMPLE2_OFFSET = 280 is ranks
 281-560 counted from 1), disjoint from the first sample; dev is the even rank counted from the
 sample's start (with an even offset, the same as the even rank in the whole order).
+
+Selection-rule sets (`load(..., which="train", offset, n)`, docs/bench/rrsi_rule_criteria.md):
+V_KQ = 100 articles at hash ranks 561-660 (validation, read by the rules) and T_KQ = 280 articles
+at ranks 841-1120 (test), each built as the samples above (one store, dev on even rank from the
+sample's start, every question scored).
 """
 
 import hashlib
@@ -51,6 +56,9 @@ TRAIN_FILE = "KorQuAD_v1.0_train.json"
 TRAIN_SHA256 = "40d5115879a701751781df721d901abfa736d8db5f89000f2619433f39bf2dd2"
 SAMPLE_ARTICLES = 280
 SAMPLE2_OFFSET = 280  # the second train sample: hash ranks 281-560 (docs/bench/rrsi_coord_criteria.md)
+# the selection-rule rerun's sets (docs/bench/rrsi_rule_criteria.md): (offset, articles)
+V_KQ = (560, 100)   # validation: hash ranks 561-660
+T_KQ = (840, 280)   # test: hash ranks 841-1120
 KIND = "answerable"
 RUN = 1
 NOW = 2
@@ -145,14 +153,14 @@ def fetch(path, source=None):
     return data
 
 
-def load(path, fetch_missing=False, sha=None, which="dev", offset=0):
+def load(path, fetch_missing=False, sha=None, which="dev", offset=0, n=None):
     """(episodes, queries, meta) from the raw file at `path` (a file, or a directory holding
     FILE, or TRAIN_FILE with which="train"), after the sha256 check. which="train" converts the
-    train sample (SAMPLE_ARTICLES articles from hash rank `offset`)."""
+    train sample (`n` articles, default SAMPLE_ARTICLES, from hash rank `offset`)."""
     if which not in ("dev", "train"):
         raise ValueError(which)
-    if offset and which != "train":
-        raise ValueError("offset is for the train sample only")
+    if (offset or n is not None) and which != "train":
+        raise ValueError("offset and n are for the train sample only")
     train = which == "train"
     path = Path(path)
     if path.is_dir():
@@ -168,7 +176,8 @@ def load(path, fetch_missing=False, sha=None, which="dev", offset=0):
     got, sha = sha256_bytes(data), sha or (TRAIN_SHA256 if train else SHA256)
     if got != sha:
         raise SystemExit(f"{path}: sha256 {got} != {sha}")
-    return convert(json.loads(data.decode("utf-8")), SAMPLE_ARTICLES if train else None, offset)
+    size = (SAMPLE_ARTICLES if n is None else n) if train else None
+    return convert(json.loads(data.decode("utf-8")), size, offset)
 
 
 def main(argv=None):
@@ -176,8 +185,9 @@ def main(argv=None):
     if not argv:
         raise SystemExit(__doc__.split("\n\n")[1])
     offset = int(argv[argv.index("--offset") + 1]) if "--offset" in argv else 0
+    n = int(argv[argv.index("--n") + 1]) if "--n" in argv else None
     _, _, meta = load(argv[0], fetch_missing="--fetch" in argv,
-                      which="train" if "--train" in argv else "dev", offset=offset)
+                      which="train" if "--train" in argv else "dev", offset=offset, n=n)
     print("sha256 ok; " + json.dumps(meta, ensure_ascii=False))
     return 0
 

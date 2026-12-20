@@ -1,7 +1,8 @@
 """Ko-RealtimeQA (policy news, months 2026-06 to 2026-11) as a retrieval bench in the KLUE shape
 (docs/bench/rrsi_newdist_criteria.md).
 
-    python -I bench/realtimeqa.py PATH      # sha256 check and counts; PATH: release/ or repo root
+    python -I bench/realtimeqa.py PATH [--months 2026-06,2026-07,2026-08]
+                                            # sha256 check and counts; PATH: release/ or repo root
 
 The data is not in this repository: neither the files nor a converted copy is committed. Source:
 github.com/UpstageAI/Ko-RealtimeQA (commit f8f46b5), articles from korea.kr (KOGL type 1),
@@ -22,6 +23,11 @@ Conversion (deterministic, standard library only), mirroring bench/korquad.py:
   questions are kind "answerable", gold = their own article.
 - Split: the questions ranked by sha256 of the id over all articles; even ranks (0, 2, ...) dev
   (calibration), odd test. Every question is scored either way.
+
+Month subsets (`load(path, months=...)`, docs/bench/rrsi_rule_criteria.md): MONTHS_V (2026-06
+to 2026-08, V_rt, validation) and MONTHS_T (2026-09 to 2026-11, T_rt, test), each built as above
+over its own months only (its own ceil third held out, its own hash-rank split); only those
+months' files are read and checked.
 """
 
 import hashlib
@@ -49,6 +55,12 @@ SHA256 = {
 }
 N_ARTICLES = 1478
 N_HELD_OUT = 493
+# articles per month (docs/bench/rrsi_newdist.md); a month subset must have exactly these
+N_PER_MONTH = {"2026-06": 256, "2026-07": 272, "2026-08": 242, "2026-09": 251, "2026-10": 227,
+               "2026-11": 230}
+# the selection-rule rerun's sets (docs/bench/rrsi_rule_criteria.md)
+MONTHS_V = ("2026-06", "2026-07", "2026-08")   # V_rt, validation
+MONTHS_T = ("2026-09", "2026-10", "2026-11")   # T_rt, test
 RUN = 1
 NOW = 2
 LICENCE = ("CC BY 4.0 (Ko-RealtimeQA, Upstage; articles: korea.kr, KOGL type 1); not committed")
@@ -79,12 +91,18 @@ def release_dir(path):
     return path / "release" if (path / "release").is_dir() else path
 
 
-def read_checked(path, sha=None):
+def read_checked(path, sha=None, months=None):
     """{month: (source bytes, qa_public bytes)} after every file's sha256 check (`sha`: the
-    table, default SHA256). Nothing is parsed before all files pass."""
+    table, default SHA256; `months`: only these, in this order, default every month of the
+    table). Nothing is parsed before all files pass."""
     rel, sha = release_dir(path), sha or SHA256
+    months = list(sha) if months is None else list(months)
+    unknown = [m for m in months if m not in sha]
+    if unknown or len(set(months)) != len(months):
+        raise ValueError(f"months {months}: unknown or repeated")
     out = {}
-    for month, (s_sha, q_sha) in sha.items():
+    for month in months:
+        s_sha, q_sha = sha[month]
         got = []
         for name, want in zip(files(month), (s_sha, q_sha)):
             f = rel / month / name
@@ -145,16 +163,28 @@ def convert(months):
     return episodes, queries, meta
 
 
-def load(path, sha=None, expect=True):
+def expected(months=None):
+    """(articles, held out) the criteria expect: all months N_ARTICLES, N_HELD_OUT; a subset the
+    sum of N_PER_MONTH and its ceil third."""
+    if months is None:
+        return N_ARTICLES, N_HELD_OUT
+    n = sum(N_PER_MONTH[m] for m in months)
+    return n, held_out(n)
+
+
+def load(path, sha=None, expect=True, months=None):
     """(episodes, queries, meta) from the release directory (or the repo root) at `path`, after
-    the sha256 check (`sha`: the table, default SHA256). With `expect` the counts must be the
-    criteria's (N_ARTICLES articles, N_HELD_OUT left out)."""
-    raw = read_checked(path, sha)
-    months = {m: (jsonl(s), jsonl(q)) for m, (s, q) in raw.items()}
-    eps, qs, meta = convert(months)
-    if expect and (meta["n_articles"], meta["n_held_out"]) != (N_ARTICLES, N_HELD_OUT):
+    the sha256 check (`sha`: the table, default SHA256). `months`: only these months (e.g.
+    MONTHS_V), built as the whole set but over them alone: the held-out third, the split and
+    the doc positions are computed within the subset. With `expect` the counts must be the
+    criteria's (expected(months))."""
+    raw = read_checked(path, sha, months)
+    data = {m: (jsonl(s), jsonl(q)) for m, (s, q) in raw.items()}
+    eps, qs, meta = convert(data)
+    want = expected(months)
+    if expect and (meta["n_articles"], meta["n_held_out"]) != want:
         raise SystemExit(f"counts {meta['n_articles']}, {meta['n_held_out']} != "
-                         f"{N_ARTICLES}, {N_HELD_OUT}")
+                         f"{want[0]}, {want[1]}")
     return eps, qs, meta
 
 
@@ -162,7 +192,10 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
         raise SystemExit(__doc__.split("\n\n")[1])
-    _, _, meta = load(argv[0])
+    months = None
+    if "--months" in argv:
+        months = argv[argv.index("--months") + 1].split(",")
+    _, _, meta = load(argv[0], months=months)
     print("sha256 ok; " + json.dumps(meta, ensure_ascii=False))
     return 0
 

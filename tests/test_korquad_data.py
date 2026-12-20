@@ -178,3 +178,35 @@ def test_offset_convert_and_load(tmp_path, monkeypatch):
     first = D.load_store("korquad", str(tmp_path), "train")
     assert len(st["queries"]) == 6
     assert not {q["id"] for q in st["queries"]} & {q["id"] for q in first["queries"]}
+
+
+# ---------------------------------------------------------------- selection-rule sets (n, V_KQ, T_KQ)
+
+def test_rule_sets_are_the_criteria_ranks():
+    assert K.V_KQ == (560, 100) and K.T_KQ == (840, 280)  # ranks 561-660 and 841-1120
+    assert K.V_KQ[0] + K.V_KQ[1] <= K.T_KQ[0]  # disjoint, and from every earlier sample
+    assert K.SAMPLE2_OFFSET + K.SAMPLE_ARTICLES <= K.V_KQ[0]
+
+
+def test_load_train_sample_of_n_articles_and_rule_stores(tmp_path, monkeypatch):
+    r = train_raw()
+    order = hash_order([a["title"] for a in r["data"]])
+    b = json.dumps(r, ensure_ascii=False).encode("utf-8")
+    (tmp_path / K.TRAIN_FILE).write_bytes(b)
+    monkeypatch.setattr(K, "TRAIN_SHA256", hashlib.sha256(b).hexdigest())
+    eps, qs, meta = K.load(tmp_path, which="train", offset=1, n=3)
+    assert {e["doc"] for e in eps} == set(order[1:4]) and meta["n_documents"] == 3
+    assert "ranks 2-4" in meta["sample"]
+    # dev is the even rank counted from the sample's start
+    assert all(q["split"] == ("dev" if q["doc"] in (order[1], order[3]) else "test") for q in qs)
+    with pytest.raises(ValueError):
+        K.load(tmp_path, n=3)  # dev has no sample
+    monkeypatch.setattr(K, "V_KQ", (1, 2))
+    monkeypatch.setattr(K, "T_KQ", (3, 3))
+    v = D.load_store("v_kq", str(tmp_path))
+    t = D.load_store("t_kq", str(tmp_path))
+    docs = lambda st: {e["id"].split(":")[0] for e in st["episodes"]}  # noqa: E731
+    assert docs(v) == {str(d) for d in order[1:3]} and docs(t) == {str(d) for d in order[3:6]}
+    assert not {q["id"] for q in v["queries"]} & {q["id"] for q in t["queries"]}
+    with pytest.raises(SystemExit):
+        D.main(["--data", "v_kq", "--json", str(tmp_path / "x.json")])  # no --korquad
