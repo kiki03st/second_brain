@@ -1,0 +1,178 @@
+# 2026-12-20 14:12:30 load 0.56 v_rt 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3: identity roots (dedup_roots call replaced)
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 base        acc 0.7662 answe 0.895 noans 0.510 R@3 0.9922 MRR 0.9673 hit1 0.9435 answered 607 dev 0.7688 plain dev 0.7688 all 0.7662 hop None blocked None params {'threshold': 0.49990662240851963} (24 s)
+# 2026-12-20 14:12:55 exit 0
+# 2026-12-20 14:13:40 load 1.05 v_rt 44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf,cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08
+44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf 44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf: identity roots (dedup_roots call replaced)
+cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08 cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08: identity roots (dedup_roots call replaced)
+44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf base        acc 0.7961 answe 0.920 noans 0.549 R@3 0.9922 MRR 0.9673 hit1 0.9435 answered 595 dev 0.8026 plain dev 0.7844 all 0.7961 hop None blocked None params {'weight': 0.25, 'threshold': 0.9999999977320835} (18 s)
+cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08 base        acc 0.8013 answe 0.840 noans 0.724 R@3 0.9922 MRR 0.9673 hit1 0.9435 answered 517 dev 0.7844 plain dev 0.7844 all 0.8013 hop None blocked None params {'threshold': 0.9999849513374887} (27 s)
+# 2026-12-20 14:14:07 exit 0
+# 2026-12-20 14:45:43 load 1.00 v_rt 3cd68a13db4db38fbdf90f1c474146531a39f34a,6f7393abb283e09e22fa3476a30989e84e654d38
+3cd68a13db4db38fbdf90f1c474146531a39f34a 3cd68a13db4db38fbdf90f1c474146531a39f34a: identity roots (dedup_roots call replaced)
+6f7393abb283e09e22fa3476a30989e84e654d38 6f7393abb283e09e22fa3476a30989e84e654d38: identity roots (dedup_roots call replaced)
+3cd68a13db4db38fbdf90f1c474146531a39f34a base        acc 0.8545 answe 0.862 noans 0.840 R@3 0.9922 MRR 0.9673 hit1 0.9435 answered 503 dev 0.8701 plain dev 0.7844 all 0.8013 hop None blocked None params {'gate': 0.7, 'threshold': 0.9893219711156005, 'threshold_window': None} (21 s)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 336, in run_one
+    rows, _ = E.search_store(h, store, "all", E._kiwi())
+              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_eval.py", line 188, in search_store
+    ranking = h.search(store, q["text"], q["now"])
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 309, in numbered
+    return inner_search(*a, **k)
+  File "/tmp/rrsi_ood_diag_xrs9fvye/6f7393abb283e09e22fa3476a30989e84e654d38/brain/calc/harness/pipeline.py", line 290, in search
+    expanded = query_expansion(store, nv, query, qtok)
+  File "/tmp/rrsi_ood_diag_xrs9fvye/6f7393abb283e09e22fa3476a30989e84e654d38/brain/calc/harness/pipeline.py", line 191, in query_expansion
+    return soft.expansions(tagged, list(dict.fromkeys(query_tokens)), store["tags"], index["df"],
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           store["sim"])
+                           ^^^^^^^^^^^^^
+  File "/tmp/rrsi_ood_diag_xrs9fvye/6f7393abb283e09e22fa3476a30989e84e654d38/brain/calc/harness/soft.py", line 57, in expansions
+    s = sim((form, tag), (u, utag))
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 469, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 448, in main
+    for r in pool.map(run_one, tasks):
+             ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+MemoryError
+# 2026-12-20 14:47:48 exit 1
+# 2026-12-20 14:47:48 load 1.05 v_rt 3cd68a13db4db38fbdf90f1c474146531a39f34a
+3cd68a13db4db38fbdf90f1c474146531a39f34a 3cd68a13db4db38fbdf90f1c474146531a39f34a: identity roots (dedup_roots call replaced)
+3cd68a13db4db38fbdf90f1c474146531a39f34a base        acc 0.8545 answe 0.862 noans 0.840 R@3 0.9922 MRR 0.9673 hit1 0.9435 answered 503 dev 0.8701 plain dev 0.7844 all 0.8013 hop None blocked None params {'gate': 0.7, 'threshold': 0.9893219711156005, 'threshold_window': None} (19 s)
+# 2026-12-20 14:48:07 exit 0
+# 2026-12-20 14:48:07 load 1.03 v_rt 6f7393abb283e09e22fa3476a30989e84e654d38
+6f7393abb283e09e22fa3476a30989e84e654d38 6f7393abb283e09e22fa3476a30989e84e654d38: identity roots (dedup_roots call replaced)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 336, in run_one
+    rows, _ = E.search_store(h, store, "all", E._kiwi())
+              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_eval.py", line 188, in search_store
+    ranking = h.search(store, q["text"], q["now"])
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 309, in numbered
+    return inner_search(*a, **k)
+  File "/tmp/rrsi_ood_diag_bdr62tu3/6f7393abb283e09e22fa3476a30989e84e654d38/brain/calc/harness/pipeline.py", line 290, in search
+    expanded = query_expansion(store, nv, query, qtok)
+  File "/tmp/rrsi_ood_diag_bdr62tu3/6f7393abb283e09e22fa3476a30989e84e654d38/brain/calc/harness/pipeline.py", line 191, in query_expansion
+    return soft.expansions(tagged, list(dict.fromkeys(query_tokens)), store["tags"], index["df"],
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           store["sim"])
+                           ^^^^^^^^^^^^^
+  File "/tmp/rrsi_ood_diag_bdr62tu3/6f7393abb283e09e22fa3476a30989e84e654d38/brain/calc/harness/soft.py", line 57, in expansions
+    s = sim((form, tag), (u, utag))
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 469, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/rule/bench/rrsi_ood_diag.py", line 448, in main
+    for r in pool.map(run_one, tasks):
+             ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+MemoryError
+# 2026-12-20 14:50:04 exit 1
+# 2026-12-20 14:50:46 load 1.38 v_rt 62c985d93f67b57bf9a1b17d31a3f2ece227c377,89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a
+62c985d93f67b57bf9a1b17d31a3f2ece227c377 62c985d93f67b57bf9a1b17d31a3f2ece227c377: identity roots (dedup_roots call replaced)
+89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a 89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a: identity roots (dedup_roots call replaced)
+62c985d93f67b57bf9a1b17d31a3f2ece227c377 base        acc 0.8519 answe 0.860 noans 0.837 R@3 0.9922 MRR 0.9660 hit1 0.9415 answered 503 dev 0.8649 plain dev 0.7818 all 0.8000 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870982986045714, 'threshold_window': None} (18 s)
+89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a base        acc 0.8169 answe 0.797 noans 0.856 R@3 0.9903 MRR 0.9386 hit1 0.8869 answered 488 dev 0.8338 plain dev 0.7610 all 0.7779 hop 51 blocked None params {'gate': 0.7, 'threshold': 0.989398562884581, 'threshold_window': 0.9999965668938873} (18 s)
+# 2026-12-20 14:51:05 exit 0
+# 2026-12-20 14:52:26 load 1.32 v_rt 6deb3abc29af1779cc992fd5d9ab121515e8d6b2,899cd6f6e7eebc7df554a3893a49dcd3e0553440
+6deb3abc29af1779cc992fd5d9ab121515e8d6b2 6deb3abc29af1779cc992fd5d9ab121515e8d6b2: identity roots (dedup_roots call replaced)
+899cd6f6e7eebc7df554a3893a49dcd3e0553440 899cd6f6e7eebc7df554a3893a49dcd3e0553440: identity roots (dedup_roots call replaced)
+6deb3abc29af1779cc992fd5d9ab121515e8d6b2 base        acc 0.8519 answe 0.860 noans 0.837 R@3 0.9922 MRR 0.9660 hit1 0.9415 answered 503 dev 0.8649 plain dev 0.7818 all 0.8000 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870982986045714, 'threshold_window': None} (20 s)
+899cd6f6e7eebc7df554a3893a49dcd3e0553440 base        acc 0.8506 answe 0.854 noans 0.844 R@3 0.9922 MRR 0.9631 hit1 0.9357 answered 499 dev 0.8675 plain dev 0.7818 all 0.7961 hop 0 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870451730494486, 'threshold_window': None} (20 s)
+# 2026-12-20 14:52:47 exit 0
+# 2026-12-20 14:52:47 load 1.51 v_rt ce7feeeccf7c7707d52895a12790224e5b8c0b34
+ce7feeeccf7c7707d52895a12790224e5b8c0b34 ce7feeeccf7c7707d52895a12790224e5b8c0b34: identity roots (dedup_roots call replaced)
+ce7feeeccf7c7707d52895a12790224e5b8c0b34 base        acc 0.8156 answe 0.795 noans 0.856 R@3 0.9903 MRR 0.9373 hit1 0.8850 answered 487 dev 0.8312 plain dev 0.7584 all 0.7766 hop 51 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870451730494486, 'threshold_window': 0.9999965668938873} (20 s)
+# 2026-12-20 14:53:07 exit 0
+# 2026-12-20 15:26:04 load 1.26 v_rt 21317b7fdd4847d012136c2867d6ab806c24eb73,a5f90ba2fd51b8717ea9bb6bc7f9b5251761c29e
+21317b7fdd4847d012136c2867d6ab806c24eb73 21317b7fdd4847d012136c2867d6ab806c24eb73: identity roots (dedup_roots call replaced)
+a5f90ba2fd51b8717ea9bb6bc7f9b5251761c29e a5f90ba2fd51b8717ea9bb6bc7f9b5251761c29e: identity roots (dedup_roots call replaced)
+21317b7fdd4847d012136c2867d6ab806c24eb73 base        acc 0.8506 answe 0.864 noans 0.825 R@3 0.9942 MRR 0.9703 hit1 0.9474 answered 507 dev 0.8649 plain dev 0.7870 all 0.8026 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9875328784362409, 'threshold_window': None} (25 s)
+a5f90ba2fd51b8717ea9bb6bc7f9b5251761c29e base        acc 0.8117 answe 0.799 noans 0.837 R@3 0.9903 MRR 0.9417 hit1 0.8908 answered 494 dev 0.8286 plain dev 0.7636 all 0.7753 hop 55 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9842531529083011, 'threshold_window': 0.9999967119838001} (25 s)
+# 2026-12-20 15:26:30 exit 0
+# 2026-12-20 15:26:30 load 1.51 v_rt cdfd48526f3d4547a94808459b74b51da31c3222
+cdfd48526f3d4547a94808459b74b51da31c3222 cdfd48526f3d4547a94808459b74b51da31c3222: identity roots (dedup_roots call replaced)
+cdfd48526f3d4547a94808459b74b51da31c3222 base        acc 0.8156 answe 0.795 noans 0.856 R@3 0.9903 MRR 0.9373 hit1 0.8850 answered 487 dev 0.8312 plain dev 0.7584 all 0.7766 hop 51 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870451730494486, 'threshold_window': 0.9999965668938873} (27 s)
+# 2026-12-20 15:26:57 exit 0
+# 2026-12-20 15:27:53 load 1.73 v_rt 04ba962b8d30189eedb1bc016c4e6257b8c1697d,1f9cca8abe708c35b8f375c7fae32d1e26e8a24b
+04ba962b8d30189eedb1bc016c4e6257b8c1697d 04ba962b8d30189eedb1bc016c4e6257b8c1697d: identity roots (dedup_roots call replaced)
+1f9cca8abe708c35b8f375c7fae32d1e26e8a24b 1f9cca8abe708c35b8f375c7fae32d1e26e8a24b: identity roots (dedup_roots call replaced)
+04ba962b8d30189eedb1bc016c4e6257b8c1697d base        acc 0.8182 answe 0.795 noans 0.864 R@3 0.9903 MRR 0.9373 hit1 0.8850 answered 468 dev 0.8338 plain dev 0.7584 all 0.7766 hop 51 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870451730494486, 'threshold_window': 0.9999965668938873, 'threshold_chain': 0.9999999999905684} (25 s)
+1f9cca8abe708c35b8f375c7fae32d1e26e8a24b base        acc 0.8156 answe 0.795 noans 0.856 R@3 0.9903 MRR 0.9373 hit1 0.8850 answered 487 dev 0.8312 plain dev 0.7584 all 0.7766 hop 51 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870452408243345, 'threshold_window': 0.9999965664194072} (25 s)
+# 2026-12-20 15:28:18 exit 0
+# 2026-12-20 16:14:47 load 1.83 v_rt 3814a60685f4f372eefc3b7cdd88efc1bb0344bc,3927904a5447a98e94187fd6dab48f04225dea9a
+3814a60685f4f372eefc3b7cdd88efc1bb0344bc 3814a60685f4f372eefc3b7cdd88efc1bb0344bc: identity roots (dedup_roots call replaced)
+3927904a5447a98e94187fd6dab48f04225dea9a 3927904a5447a98e94187fd6dab48f04225dea9a: identity roots (dedup_roots call replaced)
+3814a60685f4f372eefc3b7cdd88efc1bb0344bc base        acc 0.8182 answe 0.795 noans 0.864 R@3 0.9903 MRR 0.9373 hit1 0.8850 answered 468 dev 0.8338 plain dev 0.7584 all 0.7766 hop 51 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9870452408243345, 'threshold_window': 0.9999965664194072, 'threshold_chain': 0.9999999999905653} (23 s)
+3927904a5447a98e94187fd6dab48f04225dea9a base        acc 0.8143 answe 0.795 noans 0.852 R@3 0.9903 MRR 0.9373 hit1 0.8850 answered 488 dev 0.8312 plain dev 0.7584 all 0.7766 hop 51 blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9740905403808746, 'threshold_window': 0.9999965664194072} (23 s)
+# 2026-12-20 16:15:10 exit 0
+# 2026-12-20 16:15:10 load 1.88 v_rt 41a0f83466bdf76075e23b4075e257c3fedc6f9c,41b497fd920b116603393f259bb2d11de64b3e48
+41a0f83466bdf76075e23b4075e257c3fedc6f9c 41a0f83466bdf76075e23b4075e257c3fedc6f9c: identity roots (dedup_roots call replaced)
+41b497fd920b116603393f259bb2d11de64b3e48 41b497fd920b116603393f259bb2d11de64b3e48: identity roots (dedup_roots call replaced)
+41a0f83466bdf76075e23b4075e257c3fedc6f9c base        acc 0.8117 answe 0.825 noans 0.786 R@3 0.9922 MRR 0.9398 hit1 0.8869 answered 524 dev 0.8286 plain dev 0.8208 all 0.8130 hop 60 blocked None params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8226790658166295, 'threshold_window': 0.8617346033120297} (29 s)
+41b497fd920b116603393f259bb2d11de64b3e48 base        acc 0.8130 answe 0.827 noans 0.786 R@3 0.9922 MRR 0.9408 hit1 0.8889 answered 524 dev 0.8312 plain dev 0.8234 all 0.8143 hop 60 blocked None params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8226790658166295, 'threshold_window': 0.8617346033120297} (28 s)
+# 2026-12-20 16:15:39 exit 0
+# 2026-12-20 16:16:36 load 1.89 v_rt 519ae4dac338ef2eb5d1ac703e11e10563609d38,d7165341cb89aa0725b85d842f52a961442218f2
+519ae4dac338ef2eb5d1ac703e11e10563609d38 519ae4dac338ef2eb5d1ac703e11e10563609d38: identity roots (dedup_roots call replaced)
+d7165341cb89aa0725b85d842f52a961442218f2 d7165341cb89aa0725b85d842f52a961442218f2: no dedup in this commit (unchanged)
+519ae4dac338ef2eb5d1ac703e11e10563609d38 base        acc 0.8117 answe 0.825 noans 0.786 R@3 0.9922 MRR 0.9398 hit1 0.8869 answered 524 dev 0.8286 plain dev 0.8208 all 0.8130 hop 60 blocked None params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8226790658166295, 'threshold_window': 0.8617346033120297} (30 s)
+d7165341cb89aa0725b85d842f52a961442218f2 base        acc 0.8117 answe 0.825 noans 0.786 R@3 0.9922 MRR 0.9398 hit1 0.8869 answered 524 dev 0.8286 plain dev 0.8208 all 0.8130 hop 60 blocked None params {'attribution': 1.0, 'gate': 0.5, 'threshold': 0.8226790658166295, 'threshold_window': 0.8617346033120297} (29 s)
+# 2026-12-20 16:17:06 exit 0

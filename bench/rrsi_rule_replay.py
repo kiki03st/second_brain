@@ -212,7 +212,8 @@ class Meter:
         with open(logf, "w", encoding="utf-8") as f:
             f.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} load {_load()}\n# {' '.join(cmd)}\n")
             f.flush()
-            r = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+            r = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT,
+                               preexec_fn=_cap_memory)
             f.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} load {_load()} exit {r.returncode}\n")
         if r.returncode or not p.exists():
             write(p, {"error": f"rrsi_eval exit {r.returncode}", "commit": commit, "tree": tr})

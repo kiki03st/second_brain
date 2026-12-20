@@ -1,0 +1,48 @@
+{
+ "label": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+ "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+ "ablation": "base",
+ "data": "v_rt",
+ "applicable": true,
+ "n": 770,
+ "acc": 0.7662337662337663,
+ "hits": 590,
+ "r3": 0.9922027290448343,
+ "mrr": 0.9673489278752436,
+ "per_kind": {
+  "answerable": {
+   "acc": 0.8947368421052632,
+   "hits": 459,
+   "n": 513
+  },
+  "noanswer": {
+   "acc": 0.5097276264591439,
+   "hits": 131,
+   "n": 257
+  }
+ },
+ "hit1_answerable": 0.9434697855750487,
+ "answered": 607,
+ "params": {
+  "threshold": 0.49990662240851963
+ },
+ "dev_n": 385,
+ "dev_hits": 296,
+ "dev_acc": 0.7688311688311689,
+ "plain_threshold": 0.49990662240851963,
+ "plain_dev_acc": 0.7688311688311689,
+ "plain_all_acc": 0.7662337662337663,
+ "grid": null,
+ "grid_best_dev_hits": null,
+ "hop_fired": null,
+ "hop_detail": null,
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 770,
+ "other_author_dev": 0,
+ "dev_coverage_mean": null,
+ "seconds": 24.270224303999953,
+ "set": "v_rt",
+ "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+ "patch": "identity roots (dedup_roots call replaced)"
+}

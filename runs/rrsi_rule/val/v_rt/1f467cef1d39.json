@@ -1,0 +1,263 @@
+{
+ "label": "519ae4dac338ef2eb5d1ac703e11e10563609d38",
+ "commit": "519ae4dac338ef2eb5d1ac703e11e10563609d38",
+ "ablation": "base",
+ "data": "v_rt",
+ "applicable": true,
+ "n": 770,
+ "acc": 0.8116883116883117,
+ "hits": 625,
+ "r3": 0.9922027290448343,
+ "mrr": 0.9397985705003249,
+ "per_kind": {
+  "answerable": {
+   "acc": 0.8245614035087719,
+   "hits": 423,
+   "n": 513
+  },
+  "noanswer": {
+   "acc": 0.7859922178988327,
+   "hits": 202,
+   "n": 257
+  }
+ },
+ "hit1_answerable": 0.8869395711500975,
+ "answered": 524,
+ "params": {
+  "attribution": 1.0,
+  "gate": 0.5,
+  "threshold": 0.8226790658166295,
+  "threshold_window": 0.8617346033120297
+ },
+ "dev_n": 385,
+ "dev_hits": 319,
+ "dev_acc": 0.8285714285714286,
+ "plain_threshold": 0.8226790658166295,
+ "plain_dev_acc": 0.8207792207792208,
+ "plain_all_acc": 0.812987012987013,
+ "grid": [
+  {
+   "attribution": 1.0,
+   "gate": 0.0,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.1,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.2,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.3,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.4,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.5,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.6,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.7,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.8,
+   "dev_hits": 279
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.9,
+   "dev_hits": 192
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.0,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.1,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.2,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.3,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.4,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.5,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.6,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.7,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.8,
+   "dev_hits": 279
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.9,
+   "dev_hits": 192
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.0,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.1,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.2,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.3,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.4,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.5,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.6,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.7,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.8,
+   "dev_hits": 279
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.9,
+   "dev_hits": 192
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.0,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.1,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.2,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.3,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.4,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.5,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.6,
+   "dev_hits": 319
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.7,
+   "dev_hits": 318
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.8,
+   "dev_hits": 279
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.9,
+   "dev_hits": 192
+  }
+ ],
+ "grid_best_dev_hits": 319,
+ "hop_fired": 60,
+ "hop_detail": {
+  "fired": 60,
+  "by_kind": {
+   "answerable": 31,
+   "noanswer": 29
+  },
+  "answerable": 31,
+  "gold_is_hop": 0,
+  "gold_is_bridge": 26,
+  "gold_lower_or_absent": 5,
+  "answered": 29
+ },
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 770,
+ "other_author_dev": 0,
+ "dev_coverage_mean": 0.7470111140235854,
+ "seconds": 30.166296751000118,
+ "set": "v_rt",
+ "tree": "1f467cef1d39514ec93cf9fd14e5ec7c77ef16cc",
+ "patch": "identity roots (dedup_roots call replaced)"
+}

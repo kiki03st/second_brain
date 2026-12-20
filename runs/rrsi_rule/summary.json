@@ -1,0 +1,90 @@
+{
+ "R0": {
+  "winners": [
+   "r0A",
+   "r1A",
+   "r2A",
+   "r3A",
+   "r4A",
+   "r5A",
+   "r6B",
+   "r7A"
+  ],
+  "final": {
+   "label": "r7A",
+   "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
+   "tree": "bf93822246723f3c8146627cc804976649a67f4b",
+   "S": 0.6389614994934144,
+   "v_kq": 0.5251408755960122,
+   "v_rt": 0.8116883116883117,
+   "pooled": 0.6585968955925794
+  },
+  "complete": true
+ },
+ "R1": {
+  "winners": [
+   "r0A",
+   "r1A",
+   "r2A",
+   "r3B",
+   "r4B",
+   null,
+   null,
+   null
+  ],
+  "final": {
+   "label": "r4B",
+   "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+   "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+   "S": 0.5946960486322188,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "pooled": 0.7815217217371161
+  },
+  "complete": true
+ },
+ "R2": {
+  "winners": [
+   "r0A",
+   "r1A",
+   "r2A",
+   "r3B",
+   "r4B",
+   null,
+   null,
+   null
+  ],
+  "final": {
+   "label": "r4B",
+   "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+   "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+   "S": 0.5946960486322188,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "pooled": 0.7815217217371161
+  },
+  "complete": true
+ },
+ "R3": {
+  "winners": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "final": {
+   "label": "H_0",
+   "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+   "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+   "S": 0.47860688956433634,
+   "v_kq": 0.8983528391850889,
+   "v_rt": 0.7662337662337663,
+   "pooled": 0.7143978316610639
+  },
+  "complete": true
+ }
+}

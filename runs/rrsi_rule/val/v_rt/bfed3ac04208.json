@@ -1,0 +1,252 @@
+{
+ "label": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+ "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+ "ablation": "base",
+ "data": "v_rt",
+ "applicable": true,
+ "n": 770,
+ "acc": 0.8519480519480519,
+ "hits": 656,
+ "r3": 0.9922027290448343,
+ "mrr": 0.9660493827160493,
+ "per_kind": {
+  "answerable": {
+   "acc": 0.8596491228070176,
+   "hits": 441,
+   "n": 513
+  },
+  "noanswer": {
+   "acc": 0.8365758754863813,
+   "hits": 215,
+   "n": 257
+  }
+ },
+ "hit1_answerable": 0.9415204678362573,
+ "answered": 503,
+ "params": {
+  "attribution": 1.0,
+  "gate": 0.7,
+  "threshold": 0.9870982986045714,
+  "threshold_window": null
+ },
+ "dev_n": 385,
+ "dev_hits": 333,
+ "dev_acc": 0.8649350649350649,
+ "plain_threshold": 0.9999849513374887,
+ "plain_dev_acc": 0.7818181818181819,
+ "plain_all_acc": 0.8,
+ "grid": [
+  {
+   "attribution": 1.0,
+   "gate": 0.0,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.1,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.2,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.3,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.4,
+   "dev_hits": 306
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.5,
+   "dev_hits": 310
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.6,
+   "dev_hits": 327
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.7,
+   "dev_hits": 333
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.8,
+   "dev_hits": 286
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.9,
+   "dev_hits": 195
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.0,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.1,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.2,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.3,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.4,
+   "dev_hits": 306
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.5,
+   "dev_hits": 310
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.6,
+   "dev_hits": 327
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.7,
+   "dev_hits": 333
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.8,
+   "dev_hits": 286
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.9,
+   "dev_hits": 195
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.0,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.1,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.2,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.3,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.4,
+   "dev_hits": 306
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.5,
+   "dev_hits": 310
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.6,
+   "dev_hits": 327
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.7,
+   "dev_hits": 333
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.8,
+   "dev_hits": 286
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.9,
+   "dev_hits": 195
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.0,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.1,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.2,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.3,
+   "dev_hits": 301
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.4,
+   "dev_hits": 306
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.5,
+   "dev_hits": 310
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.6,
+   "dev_hits": 327
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.7,
+   "dev_hits": 333
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.8,
+   "dev_hits": 286
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.9,
+   "dev_hits": 195
+  }
+ ],
+ "grid_best_dev_hits": 333,
+ "hop_fired": null,
+ "hop_detail": null,
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 770,
+ "other_author_dev": 0,
+ "dev_coverage_mean": 0.7326543972290588,
+ "seconds": 18.157562553999924,
+ "set": "v_rt",
+ "tree": "bfed3ac04208e8d8dd95293681d65d5b8f9ed348",
+ "patch": "identity roots (dedup_roots call replaced)"
+}

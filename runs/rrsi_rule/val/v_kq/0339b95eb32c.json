@@ -1,0 +1,6 @@
+{
+ "set": "v_kq",
+ "commit": "6f7393abb283e09e22fa3476a30989e84e654d38",
+ "tree": "0339b95eb32c3c519044c9c21caaee71c62d9aaf",
+ "error": "rrsi_ood_diag exit 1 (alone, --jobs 1); see runs/rrsi_rule/val/v_kq/batches.log"
+}

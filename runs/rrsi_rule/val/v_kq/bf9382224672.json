@@ -1,0 +1,257 @@
+{
+ "label": "d7165341cb89aa0725b85d842f52a961442218f2",
+ "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
+ "ablation": "base",
+ "data": "v_kq",
+ "applicable": true,
+ "n": 4614,
+ "acc": 0.5251408755960122,
+ "hits": 2423,
+ "r3": 0.9603381014304291,
+ "mrr": 0.743991446961082,
+ "per_kind": {
+  "answerable": {
+   "acc": 0.5251408755960122,
+   "hits": 2423,
+   "n": 4614
+  }
+ },
+ "hit1_answerable": 0.5251408755960122,
+ "answered": 4613,
+ "params": {
+  "attribution": 1.0,
+  "gate": 0.0,
+  "threshold": null,
+  "threshold_window": null
+ },
+ "dev_n": 2405,
+ "dev_hits": 1253,
+ "dev_acc": 0.520997920997921,
+ "plain_threshold": null,
+ "plain_dev_acc": 0.520997920997921,
+ "plain_all_acc": 0.5251408755960122,
+ "grid": [
+  {
+   "attribution": 1.0,
+   "gate": 0.0,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.1,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.2,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.3,
+   "dev_hits": 1252
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.4,
+   "dev_hits": 1244
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.5,
+   "dev_hits": 1214
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.6,
+   "dev_hits": 1153
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.7,
+   "dev_hits": 1011
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.8,
+   "dev_hits": 806
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.9,
+   "dev_hits": 521
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.0,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.1,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.2,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.3,
+   "dev_hits": 1252
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.4,
+   "dev_hits": 1244
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.5,
+   "dev_hits": 1214
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.6,
+   "dev_hits": 1153
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.7,
+   "dev_hits": 1011
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.8,
+   "dev_hits": 806
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.9,
+   "dev_hits": 521
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.0,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.1,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.2,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.3,
+   "dev_hits": 1252
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.4,
+   "dev_hits": 1244
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.5,
+   "dev_hits": 1214
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.6,
+   "dev_hits": 1153
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.7,
+   "dev_hits": 1011
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.8,
+   "dev_hits": 806
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.9,
+   "dev_hits": 521
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.0,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.1,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.2,
+   "dev_hits": 1253
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.3,
+   "dev_hits": 1252
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.4,
+   "dev_hits": 1244
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.5,
+   "dev_hits": 1214
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.6,
+   "dev_hits": 1153
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.7,
+   "dev_hits": 1011
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.8,
+   "dev_hits": 806
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.9,
+   "dev_hits": 521
+  }
+ ],
+ "grid_best_dev_hits": 1253,
+ "hop_fired": 1968,
+ "hop_detail": {
+  "fired": 1968,
+  "by_kind": {
+   "answerable": 1968
+  },
+  "answerable": 1968,
+  "gold_is_hop": 0,
+  "gold_is_bridge": 1741,
+  "gold_lower_or_absent": 227,
+  "answered": 1968
+ },
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 4614,
+ "other_author_dev": 0,
+ "dev_coverage_mean": 0.8156255472146082,
+ "seconds": 51.692641859000105,
+ "set": "v_kq",
+ "tree": "bf93822246723f3c8146627cc804976649a67f4b",
+ "patch": "no dedup in this commit (unchanged)"
+}

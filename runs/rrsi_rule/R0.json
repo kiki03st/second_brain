@@ -1,0 +1,697 @@
+{
+ "rule": "R0",
+ "delta": 0.04239951772418747,
+ "start": {
+  "label": "H_0",
+  "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+  "S": 0.47860688956433634,
+  "C": 0.6242180481274302,
+  "v_kq": 0.8983528391850889,
+  "v_rt": 0.7662337662337663,
+  "evolve_source": "runs/rrsi/h0_evolve.json",
+  "pooled": 0.7143978316610639
+ },
+ "rounds": [
+  {
+   "t": 0,
+   "incumbent": {
+    "label": "H_0",
+    "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+    "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+    "S": 0.47860688956433634,
+    "C": 0.6242180481274302,
+    "v_kq": 0.8983528391850889,
+    "v_rt": 0.7662337662337663,
+    "evolve_source": "runs/rrsi/h0_evolve.json",
+    "pooled": 0.7143978316610639
+   },
+   "S_star_before": 0.47860688956433634,
+   "candidates": [
+    {
+     "label": "r0A",
+     "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+     "tree": "50c4f838507ab10a993dbf083be93ecd478d4260",
+     "S": 0.4855369807497467,
+     "C": 0.6281544601810318,
+     "v_kq": 0.8979193758127438,
+     "v_rt": 0.8012987012987013,
+     "evolve_source": "runs/rrsi/r0/A/eval.json",
+     "pooled": 0.7282516859537306,
+     "build": {
+      "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)",
+      "S": 0.4855369807497467,
+      "delta_S": 0.006930091185410381,
+      "delta_C": 0.0063061490538607904,
+      "novelty": 0,
+      "gains": {
+       "S": 0.006930091185410381
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r0B",
+     "commit": "44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf",
+     "tree": "063cb0cb6d0453af6d09399bc76c38212959a2cc",
+     "S": 0.46432624113475174,
+     "C": 0.6593835818298364,
+     "v_kq": 0.8983528391850889,
+     "v_rt": 0.7961038961038961,
+     "evolve_source": "runs/rrsi/r0/B/eval.json",
+     "pooled": 0.7195943254745789,
+     "build": {
+      "commit": "44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)",
+      "S": 0.46432624113475174,
+      "delta_S": -0.014280648429584597,
+      "delta_C": 0.056335336358661864,
+      "novelty": 0,
+      "gains": {
+       "S": -0.014280648429584597
+      }
+     },
+     "outcome": "REJECTED"
+    }
+   ],
+   "winner": "r0A",
+   "S_star_after": 0.4855369807497467
+  },
+  {
+   "t": 1,
+   "incumbent": {
+    "label": "r0A",
+    "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+    "tree": "50c4f838507ab10a993dbf083be93ecd478d4260",
+    "S": 0.4855369807497467,
+    "C": 0.6281544601810318,
+    "v_kq": 0.8979193758127438,
+    "v_rt": 0.8012987012987013,
+    "evolve_source": "runs/rrsi/r0/A/eval.json",
+    "pooled": 0.7282516859537306
+   },
+   "S_star_before": 0.4855369807497467,
+   "candidates": [
+    {
+     "label": "r1A",
+     "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+     "tree": "fdbea66e6be220260e57ec25059f007b43a3112f",
+     "S": 0.5282674772036474,
+     "C": 0.7060781804351198,
+     "v_kq": 0.8972691807542262,
+     "v_rt": 0.8545454545454545,
+     "evolve_source": "runs/rrsi/r1/A/eval.json",
+     "pooled": 0.7600273708344427,
+     "build": {
+      "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0427 > delta 0.0424; cost change +0.124 <= budget 1.005 (0.15 + 20.0 * dS)",
+      "S": 0.5282674772036474,
+      "delta_S": 0.0427304964539007,
+      "delta_C": 0.12405184583363568,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0427304964539007
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r1B",
+     "commit": "6f7393abb283e09e22fa3476a30989e84e654d38",
+     "tree": "0339b95eb32c3c519044c9c21caaee71c62d9aaf",
+     "S": 0.48529381965552176,
+     "C": 0.7091336571849275,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": "runs/rrsi/r1/B/eval.json",
+     "val_error": {
+      "v_kq": "rrsi_ood_diag exit 1 (alone, --jobs 1); see runs/rrsi_rule/val/v_kq/batches.log",
+      "v_rt": "rrsi_ood_diag exit 1 (alone, --jobs 1); see runs/rrsi_rule/val/v_rt/batches.log"
+     },
+     "build": {
+      "commit": "6f7393abb283e09e22fa3476a30989e84e654d38",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain -0.0002 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.1935 > 0 (nu=1)",
+      "S": 0.48529381965552176,
+      "delta_S": -0.0002431610942249529,
+      "delta_C": 0.12891605829011826,
+      "novelty": 1,
+      "gains": {
+       "S": -0.0002431610942249529
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r1A",
+   "S_star_after": 0.5282674772036474
+  },
+  {
+   "t": 2,
+   "incumbent": {
+    "label": "r1A",
+    "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+    "tree": "fdbea66e6be220260e57ec25059f007b43a3112f",
+    "S": 0.5282674772036474,
+    "C": 0.7060781804351198,
+    "v_kq": 0.8972691807542262,
+    "v_rt": 0.8545454545454545,
+    "evolve_source": "runs/rrsi/r1/A/eval.json",
+    "pooled": 0.7600273708344427
+   },
+   "S_star_before": 0.5282674772036474,
+   "candidates": [
+    {
+     "label": "r2A",
+     "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+     "tree": "bfed3ac04208e8d8dd95293681d65d5b8f9ed348",
+     "S": 0.5768996960486322,
+     "C": 0.6340142368438242,
+     "v_kq": 0.8970524490680537,
+     "v_rt": 0.8519480519480519,
+     "evolve_source": "runs/rrsi/r2/A/eval.json",
+     "pooled": 0.7753000656882459,
+     "build": {
+      "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0486 > delta 0.0424; cost change -0.102 <= budget 1.123 (0.15 + 20.0 * dS)",
+      "S": 0.5768996960486322,
+      "delta_S": 0.04863221884498481,
+      "delta_C": -0.10206227240570771,
+      "novelty": 0,
+      "gains": {
+       "S": 0.04863221884498481
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r2B",
+     "commit": "89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a",
+     "tree": "1496addda20489f700d9579fc3eb0e95c6a807ad",
+     "S": 0.5566008105369807,
+     "C": 0.6676310085431234,
+     "v_kq": 0.517988729952319,
+     "v_rt": 0.8168831168831169,
+     "evolve_source": "runs/rrsi/r2/B/eval.json",
+     "pooled": 0.6304908857908056,
+     "build": {
+      "commit": "89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0283 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +5.7756 > 0 (nu=0)",
+      "S": 0.5566008105369807,
+      "delta_S": 0.02833333333333332,
+      "delta_C": -0.05445172072631305,
+      "novelty": 0,
+      "gains": {
+       "S": 0.02833333333333332
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r2A",
+   "S_star_after": 0.5768996960486322
+  },
+  {
+   "t": 3,
+   "incumbent": {
+    "label": "r2A",
+    "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+    "tree": "bfed3ac04208e8d8dd95293681d65d5b8f9ed348",
+    "S": 0.5768996960486322,
+    "C": 0.6340142368438242,
+    "v_kq": 0.8970524490680537,
+    "v_rt": 0.8519480519480519,
+    "evolve_source": "runs/rrsi/r2/A/eval.json",
+    "pooled": 0.7753000656882459
+   },
+   "S_star_before": 0.5768996960486322,
+   "candidates": [
+    {
+     "label": "r3A",
+     "commit": "ce7feeeccf7c7707d52895a12790224e5b8c0b34",
+     "tree": "f24c0397a018eb3a8fbb11c61c1b6373de3276bb",
+     "S": 0.6052330293819655,
+     "C": 0.6795447367498009,
+     "v_kq": 0.5177719982661465,
+     "v_rt": 0.8155844155844156,
+     "evolve_source": "runs/rrsi/r3/A/eval.json",
+     "pooled": 0.6461964810775093,
+     "build": {
+      "commit": "ce7feeeccf7c7707d52895a12790224e5b8c0b34",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0283 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +5.5230 > 0 (nu=0)",
+      "S": 0.6052330293819655,
+      "delta_S": 0.02833333333333332,
+      "delta_C": 0.07181305601689848,
+      "novelty": 0,
+      "gains": {
+       "S": 0.02833333333333332
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r3B",
+     "commit": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+     "tree": "cc3e1bd0da11181142b56004057438220370b771",
+     "S": 0.5885511651469097,
+     "C": 0.692401242057493,
+     "v_kq": 0.8970524490680537,
+     "v_rt": 0.8519480519480519,
+     "evolve_source": "runs/rrsi/r3/B/eval.json",
+     "pooled": 0.7791838887210051,
+     "build": {
+      "commit": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0117 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.6461 > 0 (nu=1)",
+      "S": 0.5885511651469097,
+      "delta_S": 0.011651469098277523,
+      "delta_C": 0.09209100020265189,
+      "novelty": 1,
+      "gains": {
+       "S": 0.011651469098277523
+      }
+     },
+     "outcome": "LOST"
+    },
+    {
+     "label": "r3V0",
+     "commit": "899cd6f6e7eebc7df554a3893a49dcd3e0553440",
+     "tree": "7c13a5478718c0207a6819cb40cee39a7dc97f37",
+     "S": 0.5918996960486322,
+     "C": 0.6245429716130534,
+     "v_kq": 0.8916341569137408,
+     "v_rt": 0.8506493506493507,
+     "evolve_source": "runs/rrsi_hopfix/variants/V0/eval.json",
+     "pooled": 0.7780610678705746,
+     "build": {
+      "commit": "899cd6f6e7eebc7df554a3893a49dcd3e0553440",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0150 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +3.0299 > 0 (nu=0)",
+      "S": 0.5918996960486322,
+      "delta_S": 0.015000000000000013,
+      "delta_C": -0.014938568695112505,
+      "novelty": 0,
+      "gains": {
+       "S": 0.015000000000000013
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r3A",
+   "S_star_after": 0.6052330293819655
+  },
+  {
+   "t": 4,
+   "incumbent": {
+    "label": "r3A",
+    "commit": "ce7feeeccf7c7707d52895a12790224e5b8c0b34",
+    "tree": "f24c0397a018eb3a8fbb11c61c1b6373de3276bb",
+    "S": 0.6052330293819655,
+    "C": 0.6795447367498009,
+    "v_kq": 0.5177719982661465,
+    "v_rt": 0.8155844155844156,
+    "evolve_source": "runs/rrsi/r3/A/eval.json",
+    "pooled": 0.6461964810775093
+   },
+   "S_star_before": 0.6052330293819655,
+   "candidates": [
+    {
+     "label": "r4A",
+     "commit": "cdfd48526f3d4547a94808459b74b51da31c3222",
+     "tree": "04222a20b65c62c91cb4ac7cebc84e590428624e",
+     "S": 0.6153647416413374,
+     "C": 0.6890069757280639,
+     "v_kq": 0.5177719982661465,
+     "v_rt": 0.8155844155844156,
+     "evolve_source": "runs/rrsi/r4/A/eval.json",
+     "pooled": 0.6495737184972998,
+     "build": {
+      "commit": "cdfd48526f3d4547a94808459b74b51da31c3222",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0101 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.4985 > 0 (nu=1)",
+      "S": 0.6153647416413374,
+      "delta_S": 0.010131712259371817,
+      "delta_C": 0.013924379759778649,
+      "novelty": 1,
+      "gains": {
+       "S": 0.010131712259371817
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r4B",
+     "commit": "a5f90ba2fd51b8717ea9bb6bc7f9b5251761c29e",
+     "tree": "6d93cb30b9a6f437672ea352e2fbcd12ae1cff6f",
+     "S": 0.6105116514690982,
+     "C": 0.7466165520637074,
+     "v_kq": 0.5184221933246641,
+     "v_rt": 0.8116883116883117,
+     "evolve_source": "runs/rrsi/r4/B/eval.json",
+     "pooled": 0.6468740521606914,
+     "build": {
+      "commit": "a5f90ba2fd51b8717ea9bb6bc7f9b5251761c29e",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0053 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.8583 > 0 (nu=0)",
+      "S": 0.6105116514690982,
+      "delta_S": 0.0052786220871327005,
+      "delta_C": 0.09870110338092637,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0052786220871327005
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r4A",
+   "S_star_after": 0.6153647416413374
+  },
+  {
+   "t": 5,
+   "incumbent": {
+    "label": "r4A",
+    "commit": "cdfd48526f3d4547a94808459b74b51da31c3222",
+    "tree": "04222a20b65c62c91cb4ac7cebc84e590428624e",
+    "S": 0.6153647416413374,
+    "C": 0.6890069757280639,
+    "v_kq": 0.5177719982661465,
+    "v_rt": 0.8155844155844156,
+    "evolve_source": "runs/rrsi/r4/A/eval.json",
+    "pooled": 0.6495737184972998
+   },
+   "S_star_before": 0.6153647416413374,
+   "candidates": [
+    {
+     "label": "r5A",
+     "commit": "1f9cca8abe708c35b8f375c7fae32d1e26e8a24b",
+     "tree": "83e89257476ec3c2257643bab23eed801bf8c3c4",
+     "S": 0.6249898682877406,
+     "C": 0.5769174012525154,
+     "v_kq": 0.517555266579974,
+     "v_rt": 0.8155844155844156,
+     "evolve_source": "runs/rrsi/r5/A/eval.json",
+     "pooled": 0.65270985015071,
+     "build": {
+      "commit": "1f9cca8abe708c35b8f375c7fae32d1e26e8a24b",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0096 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.2504 > 0 (nu=0)",
+      "S": 0.6249898682877406,
+      "delta_S": 0.009625126646403248,
+      "delta_C": -0.16268278613159903,
+      "novelty": 0,
+      "gains": {
+       "S": 0.009625126646403248
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r5B",
+     "commit": "04ba962b8d30189eedb1bc016c4e6257b8c1697d",
+     "tree": "e30e8ee22cf316226d75c78140f5dcce89a5927c",
+     "S": 0.6197112462006079,
+     "C": 0.5754547538469383,
+     "v_kq": 0.5177719982661465,
+     "v_rt": 0.8181818181818182,
+     "evolve_source": "runs/rrsi/r5/B/eval.json",
+     "pooled": 0.6518883542161908,
+     "build": {
+      "commit": "04ba962b8d30189eedb1bc016c4e6257b8c1697d",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0043 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.1989 > 0 (nu=0)",
+      "S": 0.6197112462006079,
+      "delta_S": 0.004346504559270548,
+      "delta_C": -0.16480562008989322,
+      "novelty": 0,
+      "gains": {
+       "S": 0.004346504559270548
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r5A",
+   "S_star_after": 0.6249898682877406
+  },
+  {
+   "t": 6,
+   "incumbent": {
+    "label": "r5A",
+    "commit": "1f9cca8abe708c35b8f375c7fae32d1e26e8a24b",
+    "tree": "83e89257476ec3c2257643bab23eed801bf8c3c4",
+    "S": 0.6249898682877406,
+    "C": 0.5769174012525154,
+    "v_kq": 0.517555266579974,
+    "v_rt": 0.8155844155844156,
+    "evolve_source": "runs/rrsi/r5/A/eval.json",
+    "pooled": 0.65270985015071
+   },
+   "S_star_before": 0.6249898682877406,
+   "candidates": [
+    {
+     "label": "r6A",
+     "commit": "3814a60685f4f372eefc3b7cdd88efc1bb0344bc",
+     "tree": "83f1faa7b9ead5d39d3c5daf99422704fb11ed77",
+     "S": 0.6298429584599797,
+     "C": 0.9114985460023282,
+     "v_kq": 0.517555266579974,
+     "v_rt": 0.8181818181818182,
+     "evolve_source": "runs/rrsi/r6/A/eval.json",
+     "pooled": 0.6551933477405907,
+     "build": {
+      "commit": "3814a60685f4f372eefc3b7cdd88efc1bb0344bc",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "cost rule failed: gain +0.0049 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -0.1893 <= 0 (nu=0)",
+      "S": 0.6298429584599797,
+      "delta_S": 0.004853090172239116,
+      "delta_C": 0.5799463563127424,
+      "novelty": 0,
+      "gains": {
+       "S": 0.004853090172239116
+      }
+     },
+     "outcome": "REJECTED"
+    },
+    {
+     "label": "r6B",
+     "commit": "41a0f83466bdf76075e23b4075e257c3fedc6f9c",
+     "tree": "d5738fa94fdd42705172cf6637a677e45dbb3b4c",
+     "S": 0.6389614994934144,
+     "C": 0.66726433199068,
+     "v_kq": 0.5251408755960122,
+     "v_rt": 0.8116883116883117,
+     "evolve_source": "runs/rrsi/r6/B/eval.json",
+     "pooled": 0.6585968955925794,
+     "build": {
+      "commit": "41a0f83466bdf76075e23b4075e257c3fedc6f9c",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0140 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.4811 > 0 (nu=0)",
+      "S": 0.6389614994934144,
+      "delta_S": 0.013971631205673796,
+      "delta_C": 0.15660288724524002,
+      "novelty": 0,
+      "gains": {
+       "S": 0.013971631205673796
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r6Bc",
+     "commit": "41b497fd920b116603393f259bb2d11de64b3e48",
+     "tree": "36e5191fe8b7441035e782da1efb88b359ece92c",
+     "S": 0.6338956433637284,
+     "C": 0.6375877142261074,
+     "v_kq": 0.5253576072821846,
+     "v_rt": 0.812987012987013,
+     "evolve_source": "runs/rrsi_rule/evolve/36e5191fe8b7.json",
+     "pooled": 0.6574134212109753,
+     "build": {
+      "commit": "41b497fd920b116603393f259bb2d11de64b3e48",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0089 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.5708 > 0 (nu=0)",
+      "S": 0.6338956433637284,
+      "delta_S": 0.008905775075987776,
+      "delta_C": 0.10516291039561948,
+      "novelty": 0,
+      "gains": {
+       "S": 0.008905775075987776
+      }
+     },
+     "outcome": "LOST"
+    },
+    {
+     "label": "r6Bq",
+     "commit": "3927904a5447a98e94187fd6dab48f04225dea9a",
+     "tree": "c31d420b1e7de7c44d6340637d48188e465f8034",
+     "S": 0.6285359675785208,
+     "C": 0.6420651331794875,
+     "v_kq": 0.5173385348938014,
+     "v_rt": 0.8142857142857143,
+     "evolve_source": "runs/rrsi_rule/evolve/c31d420b1e7d.json",
+     "pooled": 0.6533867389193455,
+     "build": {
+      "commit": "3927904a5447a98e94187fd6dab48f04225dea9a",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0035 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.4834 > 0 (nu=0)",
+      "S": 0.6285359675785208,
+      "delta_S": 0.0035460992907802025,
+      "delta_C": 0.11292384626557153,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0035460992907802025
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r6B",
+   "S_star_after": 0.6389614994934144
+  },
+  {
+   "t": 7,
+   "incumbent": {
+    "label": "r6B",
+    "commit": "41a0f83466bdf76075e23b4075e257c3fedc6f9c",
+    "tree": "d5738fa94fdd42705172cf6637a677e45dbb3b4c",
+    "S": 0.6389614994934144,
+    "C": 0.66726433199068,
+    "v_kq": 0.5251408755960122,
+    "v_rt": 0.8116883116883117,
+    "evolve_source": "runs/rrsi/r6/B/eval.json",
+    "pooled": 0.6585968955925794
+   },
+   "S_star_before": 0.6389614994934144,
+   "candidates": [
+    {
+     "label": "r7A",
+     "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
+     "tree": "bf93822246723f3c8146627cc804976649a67f4b",
+     "S": 0.6389614994934144,
+     "C": 0.009132740749806252,
+     "v_kq": 0.5251408755960122,
+     "v_rt": 0.8116883116883117,
+     "evolve_source": "runs/rrsi/r7/A/eval.json",
+     "pooled": 0.6585968955925794,
+     "build": {
+      "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.9726 > 0 (nu=0)",
+      "S": 0.6389614994934144,
+      "delta_S": 0.0,
+      "delta_C": -0.9863131591005918,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r7B",
+     "commit": "519ae4dac338ef2eb5d1ac703e11e10563609d38",
+     "tree": "1f467cef1d39514ec93cf9fd14e5ec7c77ef16cc",
+     "S": 0.6389614994934144,
+     "C": 0.6197118182330978,
+     "v_kq": 0.5251408755960122,
+     "v_rt": 0.8116883116883117,
+     "evolve_source": "runs/rrsi/r7/B/eval.json",
+     "pooled": 0.6585968955925794,
+     "build": {
+      "commit": "519ae4dac338ef2eb5d1ac703e11e10563609d38",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.1425 > 0 (nu=0)",
+      "S": 0.6389614994934144,
+      "delta_S": 0.0,
+      "delta_C": -0.07126488181335365,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0
+      }
+     },
+     "outcome": "LOST"
+    }
+   ],
+   "winner": "r7A",
+   "S_star_after": 0.6389614994934144
+  }
+ ],
+ "final": {
+  "label": "r7A",
+  "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
+  "tree": "bf93822246723f3c8146627cc804976649a67f4b",
+  "S": 0.6389614994934144,
+  "C": 0.009132740749806252,
+  "v_kq": 0.5251408755960122,
+  "v_rt": 0.8116883116883117,
+  "evolve_source": "runs/rrsi/r7/A/eval.json",
+  "pooled": 0.6585968955925794
+ },
+ "S_star": 0.6389614994934144
+}

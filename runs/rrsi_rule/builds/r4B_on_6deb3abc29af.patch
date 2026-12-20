@@ -1,0 +1,141 @@
+diff --git a/brain/calc/harness/english.py b/brain/calc/harness/english.py
+index c29ee82..bb25b22 100644
+--- a/brain/calc/harness/english.py
++++ b/brain/calc/harness/english.py
+@@ -6,6 +6,18 @@ Kiwi tags every Latin-script word SL and keeps it, so in English text BM25 match
+ are language-general: the stop list is the usual closed class of English function words (articles,
+ pronouns, auxiliaries, prepositions, conjunctions, wh-words, contraction fragments), and the
+ stemmer is Porter's published algorithm. Neither depends on any data set.
++
++Two surface rules make one word one term before stemming (also data-independent):
++  - Kiwi leaves a sentence-final period glued to the last word ("home." / "wait..."), so that word
++    escaped the stop list and the stemmer and never matched its unpunctuated form. Trailing dots
++    are stripped from an otherwise alphabetic token; abbreviations with inner dots ("u.s.",
++    "e.g.") are not alphabetic and stay whole.
++  - Porter only strips regular suffixes, so irregular past forms never met their verb
++    (went/go, won/win, saw/seen/see). The standard table of common English irregular verbs maps
++    each past and past-participle form to its base before stemming. A form that is itself the base
++    of another verb in the table (e.g. "lay", past of "lie") is left alone.
++  - Contraction fragments ("don", "won", "isn" ...) are dropped only where the rest of the contraction
++    really follows (the next token is "t"); elsewhere "won" is the past of "win".
+ """
+ 
+ import functools
+@@ -42,8 +54,7 @@ STOPWORDS = frozenset((
+     "still", "again", "ever", "here", "there", "now", "not", "else", "instead", "rather",
+     "quite", "really",
+     # contraction fragments left after splitting at the apostrophe
+-    "s", "t", "d", "ll", "m", "re", "ve", "don", "didn", "doesn", "isn", "aren", "wasn",
+-    "weren", "won", "wouldn", "couldn", "shouldn", "haven", "hasn", "hadn",
++    "s", "t", "d", "ll", "m", "re", "ve",
+     # interjections and fillers
+     "oh", "ah", "um", "uh", "yeah", "yes", "ok", "okay", "hey", "hi", "wow", "lol",
+ ))
+@@ -173,13 +184,83 @@ def stem(w):
+     return w
+ 
+ 
++# "<fragment> ' t": the negative contractions Kiwi splits at the apostrophe; a fragment is dropped
++# only when "t" follows it.
++NEGATIVE_FRAGMENTS = frozenset((
++    "don", "didn", "doesn", "isn", "aren", "wasn", "weren", "won", "wouldn", "couldn",
++    "shouldn", "haven", "hasn", "hadn", "ain", "mustn", "needn", "mightn", "shan",
++))
++
++# Common English irregular verbs: base, simple past, past participle (a "/" separates variants).
++# The usual reference table of English grammars; the be / have / do forms are stop words anyway.
++_IRREGULAR = """
++arise arose arisen|awake awoke awoken|bear bore borne/born|beat beat beaten|become became become|
++begin began begun|bend bent bent|bet bet bet|bind bound bound|bite bit bitten|bleed bled bled|
++blow blew blown|break broke broken|breed bred bred|bring brought brought|build built built|
++burn burnt burnt|burst burst burst|buy bought bought|catch caught caught|choose chose chosen|
++cling clung clung|come came come|cost cost cost|creep crept crept|cut cut cut|deal dealt dealt|
++dig dug dug|draw drew drawn|dream dreamt dreamt|drink drank drunk|drive drove driven|
++eat ate eaten|fall fell fallen|feed fed fed|feel felt felt|fight fought fought|find found found|
++flee fled fled|fly flew flown|forbid forbade forbidden|forget forgot forgotten|
++forgive forgave forgiven|freeze froze frozen|get got got/gotten|give gave given|go went gone|
++grind ground ground|grow grew grown|hang hung hung|hear heard heard|hide hid hidden|hit hit hit|
++hold held held|hurt hurt hurt|keep kept kept|kneel knelt knelt|know knew known|lay laid laid|
++lead led led|lean leant leant|leap leapt leapt|learn learnt learnt|leave left left|lend lent lent|
++let let let|lie lay lain|light lit lit|lose lost lost|make made made|mean meant meant|
++meet met met|pay paid paid|prove proved proven|put put put|quit quit quit|read read read|
++ride rode ridden|ring rang rung|rise rose risen|run ran run|say said said|see saw seen|
++seek sought sought|sell sold sold|send sent sent|set set set|sew sewed sewn|shake shook shaken|
++shine shone shone|shoot shot shot|show showed shown|shrink shrank shrunk|shut shut shut|
++sing sang sung|sink sank sunk|sit sat sat|sleep slept slept|slide slid slid|speak spoke spoken|
++speed sped sped|spend spent spent|spill spilt spilt|spin spun spun|spit spat spat|
++spread spread spread|spring sprang sprung|stand stood stood|steal stole stolen|stick stuck stuck|
++sting stung stung|stink stank stunk|strike struck struck|string strung strung|strive strove striven|
++swear swore sworn|sweep swept swept|swell swelled swollen|swim swam swum|swing swung swung|
++take took taken|teach taught taught|tear tore torn|tell told told|think thought thought|
++throw threw thrown|understand understood understood|wake woke woken|wear wore worn|
++weave wove woven|weep wept wept|win won won|wind wound wound|withdraw withdrew withdrawn|
++write wrote written
++"""
++
++
++def _irregular_table(text):
++    """{past or participle form: base}, without forms that are themselves a base in the table."""
++    rows = [r.split() for r in text.replace("\n", "").split("|") if r.strip()]
++    bases = {r[0] for r in rows}
++    out = {}
++    for base, *forms in rows:
++        for f in "/".join(forms).split("/"):
++            if f != base and f not in bases:
++                out[f] = base
++    return out
++
++
++IRREGULAR = _irregular_table(_IRREGULAR)
++
++
++def surface(token):
++    """A Latin-script token without the sentence-final dots that Kiwi leaves attached."""
++    if token.endswith("."):
++        bare = token.rstrip(".")
++        if bare.isalpha():
++            return bare
++    return token
++
++
+ def normalise(tokens):
+-    """Latin-script tokens: function words dropped, the rest stemmed. Other tokens unchanged."""
++    """Latin-script tokens: trailing sentence dots stripped, function words (and negative
++    contraction fragments followed by "t") dropped, irregular verb forms mapped to their base, the
++    rest stemmed. Other tokens unchanged."""
+     out = []
+-    for t in tokens:
+-        if is_latin(t) and t.isalpha():
+-            if t in STOPWORDS:
+-                continue
+-            t = stem(t)
++    for k, t in enumerate(tokens):
++        if is_latin(t):
++            t = surface(t)
++            if t.isalpha():
++                if t in STOPWORDS:
++                    continue
++                if (t in NEGATIVE_FRAGMENTS and k + 1 < len(tokens)
++                        and surface(tokens[k + 1]) == "t"):
++                    continue
++                t = stem(IRREGULAR.get(t, t))
+         out.append(t)
+     return out
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 16b3204..06cbde4 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -43,7 +43,12 @@ from brain.calc.harness import dialogue, english, recency
+ 
+ # ---------------------------------------------------------------- [config]
+ BM25_K1 = 1.2
+-BM25_B = 0.75
++# BM25 length normalisation, half of the Robertson / Lucene default 0.75. That default assumes
++# long documents are mostly verbose (the same topic in more words). A memory is one short note or
++# one dialogue turn; a longer one says more things (Robertson's "scope" case), and full
++# normalisation lets a three-word turn that repeats one common query word outrank the turn that
++# holds the rare one.
++BM25_B = 0.5
+ Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+ ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
+ HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply

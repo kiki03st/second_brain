@@ -1,0 +1,757 @@
+{
+ "rule": "R1",
+ "delta": 0.04239951772418747,
+ "start": {
+  "label": "H_0",
+  "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+  "S": 0.47860688956433634,
+  "C": 0.6242180481274302,
+  "v_kq": 0.8983528391850889,
+  "v_rt": 0.7662337662337663,
+  "evolve_source": "runs/rrsi/h0_evolve.json",
+  "pooled": 0.7143978316610639
+ },
+ "rounds": [
+  {
+   "t": 0,
+   "incumbent": {
+    "label": "H_0",
+    "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+    "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+    "S": 0.47860688956433634,
+    "C": 0.6242180481274302,
+    "v_kq": 0.8983528391850889,
+    "v_rt": 0.7662337662337663,
+    "evolve_source": "runs/rrsi/h0_evolve.json",
+    "pooled": 0.7143978316610639
+   },
+   "S_star_before": 0.47860688956433634,
+   "candidates": [
+    {
+     "label": "r0A",
+     "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+     "tree": "50c4f838507ab10a993dbf083be93ecd478d4260",
+     "S": 0.4855369807497467,
+     "C": 0.6281544601810318,
+     "v_kq": 0.8979193758127438,
+     "v_rt": 0.8012987012987013,
+     "evolve_source": "runs/rrsi/r0/A/eval.json",
+     "pooled": 0.7282516859537306,
+     "build": {
+      "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)",
+      "S": 0.4855369807497467,
+      "delta_S": 0.006930091185410381,
+      "delta_C": 0.0063061490538607904,
+      "novelty": 0,
+      "gains": {
+       "S": 0.006930091185410381,
+       "v_kq": -0.0004334633723450665,
+       "v_rt": 0.03506493506493502
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r0B",
+     "commit": "44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf",
+     "tree": "063cb0cb6d0453af6d09399bc76c38212959a2cc",
+     "S": 0.46432624113475174,
+     "C": 0.6593835818298364,
+     "v_kq": 0.8983528391850889,
+     "v_rt": 0.7961038961038961,
+     "evolve_source": "runs/rrsi/r0/B/eval.json",
+     "pooled": 0.7195943254745789,
+     "build": {
+      "commit": "44b7db4f73aa538b2dbdafd9b9c1a4b0b19537cf",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)",
+      "S": 0.46432624113475174,
+      "delta_S": -0.014280648429584597,
+      "delta_C": 0.056335336358661864,
+      "novelty": 0,
+      "gains": {
+       "S": -0.014280648429584597,
+       "v_kq": 0.0,
+       "v_rt": 0.029870129870129825
+      }
+     },
+     "outcome": "REJECTED"
+    }
+   ],
+   "winner": "r0A",
+   "S_star_after": 0.4855369807497467
+  },
+  {
+   "t": 1,
+   "incumbent": {
+    "label": "r0A",
+    "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+    "tree": "50c4f838507ab10a993dbf083be93ecd478d4260",
+    "S": 0.4855369807497467,
+    "C": 0.6281544601810318,
+    "v_kq": 0.8979193758127438,
+    "v_rt": 0.8012987012987013,
+    "evolve_source": "runs/rrsi/r0/A/eval.json",
+    "pooled": 0.7282516859537306
+   },
+   "S_star_before": 0.4855369807497467,
+   "candidates": [
+    {
+     "label": "r1A",
+     "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+     "tree": "fdbea66e6be220260e57ec25059f007b43a3112f",
+     "S": 0.5282674772036474,
+     "C": 0.7060781804351198,
+     "v_kq": 0.8972691807542262,
+     "v_rt": 0.8545454545454545,
+     "evolve_source": "runs/rrsi/r1/A/eval.json",
+     "pooled": 0.7600273708344427,
+     "build": {
+      "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0427 > delta 0.0424; cost change +0.124 <= budget 1.005 (0.15 + 20.0 * dS)",
+      "S": 0.5282674772036474,
+      "delta_S": 0.0427304964539007,
+      "delta_C": 0.12405184583363568,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0427304964539007,
+       "v_kq": -0.0006501950585175997,
+       "v_rt": 0.05324675324675321
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r1B",
+     "commit": "6f7393abb283e09e22fa3476a30989e84e654d38",
+     "tree": "0339b95eb32c3c519044c9c21caaee71c62d9aaf",
+     "S": 0.48529381965552176,
+     "C": 0.7091336571849275,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": "runs/rrsi/r1/B/eval.json",
+     "val_error": {
+      "v_kq": "rrsi_ood_diag exit 1 (alone, --jobs 1); see runs/rrsi_rule/val/v_kq/batches.log",
+      "v_rt": "rrsi_ood_diag exit 1 (alone, --jobs 1); see runs/rrsi_rule/val/v_rt/batches.log"
+     },
+     "build": {
+      "commit": "6f7393abb283e09e22fa3476a30989e84e654d38",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "no validation measurement: ['v_kq', 'v_rt']",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "REJECTED"
+    }
+   ],
+   "winner": "r1A",
+   "S_star_after": 0.5282674772036474
+  },
+  {
+   "t": 2,
+   "incumbent": {
+    "label": "r1A",
+    "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+    "tree": "fdbea66e6be220260e57ec25059f007b43a3112f",
+    "S": 0.5282674772036474,
+    "C": 0.7060781804351198,
+    "v_kq": 0.8972691807542262,
+    "v_rt": 0.8545454545454545,
+    "evolve_source": "runs/rrsi/r1/A/eval.json",
+    "pooled": 0.7600273708344427
+   },
+   "S_star_before": 0.5282674772036474,
+   "candidates": [
+    {
+     "label": "r2A",
+     "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+     "tree": "bfed3ac04208e8d8dd95293681d65d5b8f9ed348",
+     "S": 0.5768996960486322,
+     "C": 0.6340142368438242,
+     "v_kq": 0.8970524490680537,
+     "v_rt": 0.8519480519480519,
+     "evolve_source": "runs/rrsi/r2/A/eval.json",
+     "pooled": 0.7753000656882459,
+     "build": {
+      "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0486 > delta 0.0424; cost change -0.102 <= budget 1.123 (0.15 + 20.0 * dS)",
+      "S": 0.5768996960486322,
+      "delta_S": 0.04863221884498481,
+      "delta_C": -0.10206227240570771,
+      "novelty": 0,
+      "gains": {
+       "S": 0.04863221884498481,
+       "v_kq": -0.00021673168617253324,
+       "v_rt": -0.0025974025974025983
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r2B",
+     "commit": "89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a",
+     "tree": "1496addda20489f700d9579fc3eb0e95c6a807ad",
+     "S": 0.5566008105369807,
+     "C": 0.6676310085431234,
+     "v_kq": 0.517988729952319,
+     "v_rt": 0.8168831168831169,
+     "evolve_source": "runs/rrsi/r2/B/eval.json",
+     "pooled": 0.6304908857908056,
+     "build": {
+      "commit": "89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "validation floor: v_kq 0.5180 < incumbent 0.8973 - 0.005, v_rt 0.8169 < incumbent 0.8545 - 0.005",
+      "S": 0.5566008105369807,
+      "delta_S": 0.02833333333333332,
+      "delta_C": -0.05445172072631305,
+      "novelty": 0,
+      "gains": {
+       "S": 0.02833333333333332,
+       "v_kq": -0.3792804508019072,
+       "v_rt": -0.03766233766233762
+      }
+     },
+     "outcome": "REJECTED"
+    }
+   ],
+   "winner": "r2A",
+   "S_star_after": 0.5768996960486322
+  },
+  {
+   "t": 3,
+   "incumbent": {
+    "label": "r2A",
+    "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+    "tree": "bfed3ac04208e8d8dd95293681d65d5b8f9ed348",
+    "S": 0.5768996960486322,
+    "C": 0.6340142368438242,
+    "v_kq": 0.8970524490680537,
+    "v_rt": 0.8519480519480519,
+    "evolve_source": "runs/rrsi/r2/A/eval.json",
+    "pooled": 0.7753000656882459
+   },
+   "S_star_before": 0.5768996960486322,
+   "candidates": [
+    {
+     "label": "r3A",
+     "commit": "ce7feeeccf7c7707d52895a12790224e5b8c0b34",
+     "tree": "f24c0397a018eb3a8fbb11c61c1b6373de3276bb",
+     "S": 0.6052330293819655,
+     "C": 0.6795447367498009,
+     "v_kq": 0.5177719982661465,
+     "v_rt": 0.8155844155844156,
+     "evolve_source": "runs/rrsi/r3/A/eval.json",
+     "pooled": 0.6461964810775093,
+     "build": {
+      "commit": "ce7feeeccf7c7707d52895a12790224e5b8c0b34",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "validation floor: v_kq 0.5178 < incumbent 0.8971 - 0.005, v_rt 0.8156 < incumbent 0.8519 - 0.005",
+      "S": 0.6052330293819655,
+      "delta_S": 0.02833333333333332,
+      "delta_C": 0.07181305601689848,
+      "novelty": 0,
+      "gains": {
+       "S": 0.02833333333333332,
+       "v_kq": -0.3792804508019072,
+       "v_rt": -0.036363636363636265
+      }
+     },
+     "outcome": "REJECTED"
+    },
+    {
+     "label": "r3B",
+     "commit": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+     "tree": "cc3e1bd0da11181142b56004057438220370b771",
+     "S": 0.5885511651469097,
+     "C": 0.692401242057493,
+     "v_kq": 0.8970524490680537,
+     "v_rt": 0.8519480519480519,
+     "evolve_source": "runs/rrsi/r3/B/eval.json",
+     "pooled": 0.7791838887210051,
+     "build": {
+      "commit": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0117 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.6461 > 0 (nu=1)",
+      "S": 0.5885511651469097,
+      "delta_S": 0.011651469098277523,
+      "delta_C": 0.09209100020265189,
+      "novelty": 1,
+      "gains": {
+       "S": 0.011651469098277523,
+       "v_kq": 0.0,
+       "v_rt": 0.0
+      }
+     },
+     "outcome": "ACCEPTED"
+    },
+    {
+     "label": "r3V0",
+     "commit": "899cd6f6e7eebc7df554a3893a49dcd3e0553440",
+     "tree": "7c13a5478718c0207a6819cb40cee39a7dc97f37",
+     "S": 0.5918996960486322,
+     "C": 0.6245429716130534,
+     "v_kq": 0.8916341569137408,
+     "v_rt": 0.8506493506493507,
+     "evolve_source": "runs/rrsi_hopfix/variants/V0/eval.json",
+     "pooled": 0.7780610678705746,
+     "build": {
+      "commit": "899cd6f6e7eebc7df554a3893a49dcd3e0553440",
+      "status": "recorded"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "validation floor: v_kq 0.8916 < incumbent 0.8971 - 0.005",
+      "S": 0.5918996960486322,
+      "delta_S": 0.015000000000000013,
+      "delta_C": -0.014938568695112505,
+      "novelty": 0,
+      "gains": {
+       "S": 0.015000000000000013,
+       "v_kq": -0.005418292154312887,
+       "v_rt": -0.0012987012987012436
+      }
+     },
+     "outcome": "REJECTED"
+    }
+   ],
+   "winner": "r3B",
+   "S_star_after": 0.5885511651469097
+  },
+  {
+   "t": 4,
+   "incumbent": {
+    "label": "r3B",
+    "commit": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+    "tree": "cc3e1bd0da11181142b56004057438220370b771",
+    "S": 0.5885511651469097,
+    "C": 0.692401242057493,
+    "v_kq": 0.8970524490680537,
+    "v_rt": 0.8519480519480519,
+    "evolve_source": "runs/rrsi/r3/B/eval.json",
+    "pooled": 0.7791838887210051
+   },
+   "S_star_before": 0.5885511651469097,
+   "candidates": [
+    {
+     "label": "r4A",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/dialogue.py' cleanly.",
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "6deb3abc29af:r4A"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    },
+    {
+     "label": "r4B",
+     "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+     "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+     "S": 0.5946960486322188,
+     "C": 0.6426223550885781,
+     "v_kq": 0.8992197659297789,
+     "v_rt": 0.8506493506493507,
+     "evolve_source": "runs/rrsi_rule/evolve/6970171ac6c0.json",
+     "pooled": 0.7815217217371161,
+     "build": {
+      "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "status": "rebuilt",
+      "inc": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+      "patch": "runs/rrsi_rule/builds/r4B_on_6deb3abc29af.patch",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/english.py' cleanly.",
+       "Applied patch to 'brain/calc/harness/pipeline.py' cleanly."
+      ],
+      "key": "6deb3abc29af:r4B"
+     },
+     "decision": {
+      "admissible": true,
+      "reason": "admissible: gain +0.0061 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3728 > 0 (nu=0)",
+      "S": 0.5946960486322188,
+      "delta_S": 0.006144883485309061,
+      "delta_C": -0.07189312200104561,
+      "novelty": 0,
+      "gains": {
+       "S": 0.006144883485309061,
+       "v_kq": 0.0021673168617252214,
+       "v_rt": -0.0012987012987012436
+      }
+     },
+     "outcome": "ACCEPTED"
+    }
+   ],
+   "winner": "r4B",
+   "S_star_after": 0.5946960486322188
+  },
+  {
+   "t": 5,
+   "incumbent": {
+    "label": "r4B",
+    "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+    "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+    "S": 0.5946960486322188,
+    "C": 0.6426223550885781,
+    "v_kq": 0.8992197659297789,
+    "v_rt": 0.8506493506493507,
+    "evolve_source": "runs/rrsi_rule/evolve/6970171ac6c0.json",
+    "pooled": 0.7815217217371161
+   },
+   "S_star_before": 0.5946960486322188,
+   "candidates": [
+    {
+     "label": "r5A",
+     "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+     "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+     "S": 0.5946960486322188,
+     "C": 0.6426223550885781,
+     "v_kq": 0.8992197659297789,
+     "v_rt": 0.8506493506493507,
+     "evolve_source": "runs/rrsi_rule/evolve/6970171ac6c0.json",
+     "pooled": 0.7815217217371161,
+     "build": {
+      "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "status": "no_change",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "key": "21317b7fdd48:r5A"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "cost rule failed: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.0000 <= 0 (nu=0)",
+      "S": 0.5946960486322188,
+      "delta_S": 0.0,
+      "delta_C": 0.0,
+      "novelty": 0,
+      "gains": {
+       "S": 0.0,
+       "v_kq": 0.0,
+       "v_rt": 0.0
+      }
+     },
+     "outcome": "REJECTED"
+    },
+    {
+     "label": "r5B",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r5B"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    }
+   ],
+   "winner": null,
+   "S_star_after": 0.5946960486322188
+  },
+  {
+   "t": 6,
+   "incumbent": {
+    "label": "r4B",
+    "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+    "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+    "S": 0.5946960486322188,
+    "C": 0.6426223550885781,
+    "v_kq": 0.8992197659297789,
+    "v_rt": 0.8506493506493507,
+    "evolve_source": "runs/rrsi_rule/evolve/6970171ac6c0.json",
+    "pooled": 0.7815217217371161
+   },
+   "S_star_before": 0.5946960486322188,
+   "candidates": [
+    {
+     "label": "r6A",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r6A"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    },
+    {
+     "label": "r6B",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r6B"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    },
+    {
+     "label": "r6Bc",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r6Bc"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    },
+    {
+     "label": "r6Bq",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r6Bq"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    }
+   ],
+   "winner": null,
+   "S_star_after": 0.5946960486322188
+  },
+  {
+   "t": 7,
+   "incumbent": {
+    "label": "r4B",
+    "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+    "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+    "S": 0.5946960486322188,
+    "C": 0.6426223550885781,
+    "v_kq": 0.8992197659297789,
+    "v_rt": 0.8506493506493507,
+    "evolve_source": "runs/rrsi_rule/evolve/6970171ac6c0.json",
+    "pooled": 0.7815217217371161
+   },
+   "S_star_before": 0.5946960486322188,
+   "candidates": [
+    {
+     "label": "r7A",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r7A"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    },
+    {
+     "label": "r7B",
+     "commit": null,
+     "tree": null,
+     "S": null,
+     "C": null,
+     "v_kq": null,
+     "v_rt": null,
+     "evolve_source": null,
+     "gate_failure": "does_not_apply",
+     "build": {
+      "commit": null,
+      "status": "does_not_apply",
+      "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+      "apply_log": [
+       "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+       "U brain/calc/harness/pipeline.py"
+      ],
+      "key": "21317b7fdd48:r7B"
+     },
+     "decision": {
+      "admissible": false,
+      "reason": "does_not_apply",
+      "S": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "gains": {}
+     },
+     "outcome": "does_not_apply"
+    }
+   ],
+   "winner": null,
+   "S_star_after": 0.5946960486322188
+  }
+ ],
+ "final": {
+  "label": "r4B",
+  "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "tree": "6970171ac6c00685e47b3e415357d0635a3a8e4f",
+  "S": 0.5946960486322188,
+  "C": 0.6426223550885781,
+  "v_kq": 0.8992197659297789,
+  "v_rt": 0.8506493506493507,
+  "evolve_source": "runs/rrsi_rule/evolve/6970171ac6c0.json",
+  "pooled": 0.7815217217371161
+ },
+ "S_star": 0.5946960486322188
+}

@@ -1,0 +1,23 @@
+# 2026-12-20 15:50:52 load 1.40
+# /usr/local/bin/python -m bench.rrsi_eval --set evolve --harness-root /tmp/claude-0/s/370711979819/scratchpad/rr-trees/36e5191fe8b7 --runs 3 --jobs 2 --label r6Bc --commit 41b497fd920b116603393f259bb2d11de64b3e48 --json /tmp/claude-0/s/370711979819/scratchpad/rule/runs/rrsi_rule/evolve/36e5191fe8b7.json
+set evolve  S 0.6339  C 637.59 ms/query (median of 3: 637.59, 673.38, 601.56)
+  combo2/dev     acc@1 0.7967 (239/300)  R@3 0.8824  MRR 0.8697  params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.535266891476697, 'threshold_window': 0.3986254430114776}
+      combined     0.1176 (2/17)
+      distractor   1.0000 (21/21)
+      duplicate    1.0000 (21/21)
+      exact        1.0000 (85/85)
+      morph        1.0000 (22/22)
+      multihop     0.5294 (9/17)
+      noanswer     0.7778 (35/45)
+      paraphrase   0.0000 (0/17)
+      recent       0.8095 (17/21)
+      temporal     0.8235 (14/17)
+      update       0.7647 (13/17)
+  locomo/dev     acc@1 0.4711 (465/987)  R@3 0.6401  MRR 0.5646  params {'attribution': 0.25, 'gate': 0.3, 'threshold': 0.3150648888098382, 'threshold_window': 0.3150648888098382}
+      multihop     0.2643 (37/140)
+      noanswer     0.6951 (155/223)
+      open         0.0909 (4/44)
+      single       0.4476 (188/420)
+      temporal     0.5062 (81/160)
+total 1327.5 s
+# 2026-12-20 16:12:59 load 1.44 exit 0

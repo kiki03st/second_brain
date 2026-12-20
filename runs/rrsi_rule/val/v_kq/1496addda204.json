@@ -1,0 +1,106 @@
+{
+ "label": "89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a",
+ "commit": "89aa9f7199cbdf3970b3a7d5e58ed1903dfa864a",
+ "ablation": "base",
+ "data": "v_kq",
+ "applicable": true,
+ "n": 4614,
+ "acc": 0.517988729952319,
+ "hits": 2390,
+ "r3": 0.9605548331166016,
+ "mrr": 0.7395866676383195,
+ "per_kind": {
+  "answerable": {
+   "acc": 0.517988729952319,
+   "hits": 2390,
+   "n": 4614
+  }
+ },
+ "hit1_answerable": 0.517988729952319,
+ "answered": 4613,
+ "params": {
+  "gate": 0.0,
+  "threshold": null,
+  "threshold_window": null
+ },
+ "dev_n": 2405,
+ "dev_hits": 1241,
+ "dev_acc": 0.516008316008316,
+ "plain_threshold": null,
+ "plain_dev_acc": 0.516008316008316,
+ "plain_all_acc": 0.517988729952319,
+ "grid": [
+  {
+   "attribution": null,
+   "gate": 0.0,
+   "dev_hits": 1241
+  },
+  {
+   "attribution": null,
+   "gate": 0.1,
+   "dev_hits": 1241
+  },
+  {
+   "attribution": null,
+   "gate": 0.2,
+   "dev_hits": 1241
+  },
+  {
+   "attribution": null,
+   "gate": 0.3,
+   "dev_hits": 1241
+  },
+  {
+   "attribution": null,
+   "gate": 0.4,
+   "dev_hits": 1234
+  },
+  {
+   "attribution": null,
+   "gate": 0.5,
+   "dev_hits": 1205
+  },
+  {
+   "attribution": null,
+   "gate": 0.6,
+   "dev_hits": 1144
+  },
+  {
+   "attribution": null,
+   "gate": 0.7,
+   "dev_hits": 1002
+  },
+  {
+   "attribution": null,
+   "gate": 0.8,
+   "dev_hits": 801
+  },
+  {
+   "attribution": null,
+   "gate": 0.9,
+   "dev_hits": 514
+  }
+ ],
+ "grid_best_dev_hits": 1241,
+ "hop_fired": 1960,
+ "hop_detail": {
+  "fired": 1960,
+  "by_kind": {
+   "answerable": 1960
+  },
+  "answerable": 1960,
+  "gold_is_hop": 0,
+  "gold_is_bridge": 1725,
+  "gold_lower_or_absent": 235,
+  "answered": 1960
+ },
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 4614,
+ "other_author_dev": 0,
+ "dev_coverage_mean": 0.8116678884929145,
+ "seconds": 41.15994280799998,
+ "set": "v_kq",
+ "tree": "1496addda20489f700d9579fc3eb0e95c6a807ad",
+ "patch": "identity roots (dedup_roots call replaced)"
+}

@@ -1,0 +1,278 @@
+{
+ "44eb0032e74c:r1A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "Falling back to direct application...",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r1A"
+ },
+ "44eb0032e74c:r1B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "Falling back to direct application...",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r1B"
+ },
+ "44eb0032e74c:r2A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Falling back to direct application...",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r2A"
+ },
+ "44eb0032e74c:r2B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Falling back to direct application...",
+   "Falling back to direct application...",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "error: brain/calc/harness/recency.py: does not exist in index"
+  ],
+  "key": "44eb0032e74c:r2B"
+ },
+ "44eb0032e74c:r3A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Falling back to direct application...",
+   "Falling back to direct application...",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "error: brain/calc/harness/recency.py: does not exist in index"
+  ],
+  "key": "44eb0032e74c:r3A"
+ },
+ "44eb0032e74c:r3B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "error: brain/calc/harness/dialogue.py: does not exist in index",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts."
+  ],
+  "key": "44eb0032e74c:r3B"
+ },
+ "44eb0032e74c:r3V0": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Falling back to direct application...",
+   "Falling back to direct application...",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "error: brain/calc/harness/recency.py: does not exist in index"
+  ],
+  "key": "44eb0032e74c:r3V0"
+ },
+ "6deb3abc29af:r4A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/dialogue.py' cleanly.",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "6deb3abc29af:r4A"
+ },
+ "6deb3abc29af:r4B": {
+  "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "status": "rebuilt",
+  "inc": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+  "patch": "runs/rrsi_rule/builds/r4B_on_6deb3abc29af.patch",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/english.py' cleanly.",
+   "Applied patch to 'brain/calc/harness/pipeline.py' cleanly."
+  ],
+  "key": "6deb3abc29af:r4B"
+ },
+ "44eb0032e74c:r4A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "error: brain/calc/harness/dialogue.py: does not exist in index",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts."
+  ],
+  "key": "44eb0032e74c:r4A"
+ },
+ "44eb0032e74c:r4B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "error: brain/calc/harness/english.py: does not exist in index",
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts."
+  ],
+  "key": "44eb0032e74c:r4B"
+ },
+ "21317b7fdd48:r5A": {
+  "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "status": "no_change",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "key": "21317b7fdd48:r5A"
+ },
+ "21317b7fdd48:r5B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r5B"
+ },
+ "44eb0032e74c:r5A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "error: brain/calc/harness/english.py: does not exist in index"
+  ],
+  "key": "44eb0032e74c:r5A"
+ },
+ "44eb0032e74c:r5B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r5B"
+ },
+ "21317b7fdd48:r6A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r6A"
+ },
+ "21317b7fdd48:r6B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r6B"
+ },
+ "21317b7fdd48:r6Bc": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r6Bc"
+ },
+ "21317b7fdd48:r6Bq": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r6Bq"
+ },
+ "44eb0032e74c:r6A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r6A"
+ },
+ "44eb0032e74c:r6B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r6B"
+ },
+ "44eb0032e74c:r6Bc": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r6Bc"
+ },
+ "44eb0032e74c:r6Bq": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r6Bq"
+ },
+ "21317b7fdd48:r7A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r7A"
+ },
+ "21317b7fdd48:r7B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "21317b7fdd48:r7B"
+ },
+ "44eb0032e74c:r7A": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r7A"
+ },
+ "44eb0032e74c:r7B": {
+  "commit": null,
+  "status": "does_not_apply",
+  "inc": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+  "apply_log": [
+   "Applied patch to 'brain/calc/harness/pipeline.py' with conflicts.",
+   "U brain/calc/harness/pipeline.py"
+  ],
+  "key": "44eb0032e74c:r7B"
+ }
+}
