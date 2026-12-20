@@ -1,0 +1,44 @@
+{
+ "label": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+ "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+ "ablation": "base",
+ "data": "t_kq",
+ "applicable": true,
+ "n": 10610,
+ "acc": 0.887181903864279,
+ "hits": 9413,
+ "r3": 0.9578699340245052,
+ "mrr": 0.9251985435751678,
+ "per_kind": {
+  "answerable": {
+   "acc": 0.887181903864279,
+   "hits": 9413,
+   "n": 10610
+  }
+ },
+ "hit1_answerable": 0.887181903864279,
+ "answered": 10610,
+ "params": {
+  "threshold": null
+ },
+ "dev_n": 5676,
+ "dev_hits": 5049,
+ "dev_acc": 0.8895348837209303,
+ "plain_threshold": null,
+ "plain_dev_acc": 0.8895348837209303,
+ "plain_all_acc": 0.887181903864279,
+ "grid": null,
+ "grid_best_dev_hits": null,
+ "hop_fired": null,
+ "hop_detail": null,
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 10610,
+ "other_author_dev": 0,
+ "dev_coverage_mean": null,
+ "seconds": 282.59000911400017,
+ "set": "t_kq",
+ "tree": "f7b09bfd7497de5e9fc51adcaeaf8f64ebea8761",
+ "patch": "identity roots (dedup_roots call replaced)",
+ "dump": "t_kq_f7b09bfd7497.jsonl"
+}

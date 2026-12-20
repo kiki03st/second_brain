@@ -185,3 +185,11 @@ def test_sign_test_exact_two_sided():
     b, c, p = sign([1] * 6 + [0] * 4, [0] * 6 + [0] * 4)
     assert (b, c) == (6, 0) and p == pytest.approx(2 / 64)
     assert sign([1, 0], [0, 1])[2] == 1.0
+
+
+def test_log10_p_matches_p_and_survives_underflow():
+    import math
+    from bench.rrsi_rule_test import log10_p, sign
+    _, _, p = sign([1] * 51 + [0] * 32, [0] * 51 + [1] * 32)
+    assert log10_p(51, 32) == pytest.approx(math.log10(p))
+    assert log10_p(4477, 104) < -1000 and log10_p(0, 0) == 0.0

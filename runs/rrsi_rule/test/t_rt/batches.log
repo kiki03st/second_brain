@@ -1,0 +1,10 @@
+# /usr/local/bin/python -m bench.rrsi_ood_diag --data t_rt --commits d7165341cb89aa0725b85d842f52a961442218f2,21317b7fdd4847d012136c2867d6ab806c24eb73 --ablations base --jobs 2 --dump /tmp/claude-0/s/370711979819/scratchpad/rr_dump/t_rt_bf9382224672_6970171ac6c0.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/rule/runs/rrsi_rule/test/t_rt/_batch.json --realtimeqa /tmp/claude-0/s/370711979819/scratchpad/krt_raw
+d7165341cb89aa0725b85d842f52a961442218f2 d7165341cb89aa0725b85d842f52a961442218f2: no dedup in this commit (unchanged)
+21317b7fdd4847d012136c2867d6ab806c24eb73 21317b7fdd4847d012136c2867d6ab806c24eb73: identity roots (dedup_roots call replaced)
+d7165341cb89aa0725b85d842f52a961442218f2 base        acc 0.8489 answe 0.873 noans 0.801 R@3 0.9958 MRR 0.9466 hit1 0.8983 answered 502 dev 0.8446 plain dev 0.8418 all 0.8475 hop 47 blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.8097686292384954, 'threshold_window': 0.8359728409965236} (26 s)
+21317b7fdd4847d012136c2867d6ab806c24eb73 base        acc 0.8757 answe 0.936 noans 0.754 R@3 0.9979 MRR 0.9834 hit1 0.9703 answered 511 dev 0.8814 plain dev 0.8107 all 0.8121 hop None blocked None params {'attribution': 1.0, 'gate': 0.6, 'threshold': 0.9992391099246738, 'threshold_window': 0.9999816005099125} (21 s)
+# exit 0
+# /usr/local/bin/python -m bench.rrsi_ood_diag --data t_rt --commits 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 --ablations base --jobs 2 --dump /tmp/claude-0/s/370711979819/scratchpad/rr_dump/t_rt_f7b09bfd7497.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/rule/runs/rrsi_rule/test/t_rt/_batch.json --realtimeqa /tmp/claude-0/s/370711979819/scratchpad/krt_raw
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3: identity roots (dedup_roots call replaced)
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 base        acc 0.7895 answe 0.856 noans 0.657 R@3 0.9979 MRR 0.9808 hit1 0.9661 answered 498 dev 0.7853 plain dev 0.7853 all 0.7895 hop None blocked None params {'threshold': 0.49999668281557613} (20 s)
+# exit 0

@@ -1,0 +1,270 @@
+{
+ "label": "d7165341cb89aa0725b85d842f52a961442218f2",
+ "commit": "d7165341cb89aa0725b85d842f52a961442218f2",
+ "ablation": "base",
+ "data": "full",
+ "applicable": true,
+ "n": 5841,
+ "acc": 0.3256291730868002,
+ "hits": 1902,
+ "r3": 0.8864770459081837,
+ "mrr": 0.632932746704598,
+ "per_kind": {
+  "lexical": {
+   "acc": 0.10299548625359048,
+   "hits": 251,
+   "n": 2437
+  },
+  "noanswer": {
+   "acc": 0.7299509001636661,
+   "hits": 1338,
+   "n": 1833
+  },
+  "paraphrase": {
+   "acc": 0.19923615531508593,
+   "hits": 313,
+   "n": 1571
+  }
+ },
+ "hit1_answerable": 0.36776447105788423,
+ "answered": 1791,
+ "params": {
+  "attribution": 1.0,
+  "gate": 0.6,
+  "threshold": 0.9141391133036828,
+  "threshold_window": null
+ },
+ "dev_n": 2919,
+ "dev_hits": 936,
+ "dev_acc": 0.32065775950668035,
+ "plain_threshold": 0.9141391133036828,
+ "plain_dev_acc": 0.3179170948955122,
+ "plain_all_acc": 0.32477315528162987,
+ "grid": [
+  {
+   "attribution": 1.0,
+   "gate": 0.0,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.1,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.2,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.3,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.4,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.5,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.6,
+   "dev_hits": 936
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.7,
+   "dev_hits": 934
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.8,
+   "dev_hits": 931
+  },
+  {
+   "attribution": 1.0,
+   "gate": 0.9,
+   "dev_hits": 924
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.0,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.1,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.2,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.3,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.4,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.5,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.6,
+   "dev_hits": 936
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.7,
+   "dev_hits": 934
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.8,
+   "dev_hits": 931
+  },
+  {
+   "attribution": 0.75,
+   "gate": 0.9,
+   "dev_hits": 924
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.0,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.1,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.2,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.3,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.4,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.5,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.6,
+   "dev_hits": 936
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.7,
+   "dev_hits": 934
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.8,
+   "dev_hits": 931
+  },
+  {
+   "attribution": 0.5,
+   "gate": 0.9,
+   "dev_hits": 924
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.0,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.1,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.2,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.3,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.4,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.5,
+   "dev_hits": 935
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.6,
+   "dev_hits": 936
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.7,
+   "dev_hits": 934
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.8,
+   "dev_hits": 931
+  },
+  {
+   "attribution": 0.25,
+   "gate": 0.9,
+   "dev_hits": 924
+  }
+ ],
+ "grid_best_dev_hits": 936,
+ "hop_fired": 3208,
+ "hop_detail": {
+  "fired": 3208,
+  "by_kind": {
+   "paraphrase": 879,
+   "lexical": 1306,
+   "noanswer": 1023
+  },
+  "answerable": 2185,
+  "gold_is_hop": 0,
+  "gold_is_bridge": 1726,
+  "gold_lower_or_absent": 459,
+  "answered": 932
+ },
+ "hop_blocked": null,
+ "hop_blocked_detail": null,
+ "n_queries_searched": 5841,
+ "other_author_dev": 0,
+ "dev_coverage_mean": 0.7402202080167577,
+ "seconds": 1813.3241787449997,
+ "set": "full",
+ "tree": "bf93822246723f3c8146627cc804976649a67f4b",
+ "patch": "no dedup in this commit (unchanged)",
+ "dump": "full_bf9382224672_6970171ac6c0.jsonl"
+}

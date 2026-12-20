@@ -109,6 +109,19 @@ def sign(x, y):
     return b, c, min(1.0, p)
 
 
+def log10_p(b, c):
+    """log10 of the exact two-sided sign-test p (p itself underflows to 0.0 for large n)."""
+    n, k = b + c, min(b, c)
+    if n == 0:
+        return 0.0
+    return min(0.0, math.log10(2 * sum(math.comb(n, i) for i in range(k + 1))) - n * math.log10(2))
+
+
+def _sign_rec(x, y):
+    b, c, p = sign(x, y)
+    return {"better": b, "worse": c, "p": p, "log10_p": log10_p(b, c)}
+
+
 def per_query(scratch, s, tr):
     """{query id: correct} of a final on an OOD test set, from its dump."""
     run = read(TEST / s / f"{tr[:12]}.json")
@@ -151,11 +164,10 @@ def analyse(args):
             a, b = per_query(args.scratch, s, tr), per_query(args.scratch, s, r0[2])
             assert list(a) == list(b)
             ids = list(a)
-            signs[name][s] = dict(zip(("better", "worse", "p"),
-                                      sign([a[i] for i in ids], [b[i] for i in ids])))
+            signs[name][s] = _sign_rec([a[i] for i in ids], [b[i] for i in ids])
         x, _ = id_outcomes(tr)
         y, _ = id_outcomes(r0[2])
-        signs[name]["id"] = dict(zip(("better", "worse", "p"), sign(x, y)))
+        signs[name]["id"] = _sign_rec(x, y)
     base = table[r0[0]]
     verdicts = {}
     for name in table:

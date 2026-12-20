@@ -1,0 +1,10 @@
+# /usr/local/bin/python -m bench.rrsi_ood_diag --data full --commits d7165341cb89aa0725b85d842f52a961442218f2,21317b7fdd4847d012136c2867d6ab806c24eb73 --ablations base --jobs 2 --dump /tmp/claude-0/s/370711979819/scratchpad/rr_dump/full_bf9382224672_6970171ac6c0.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/rule/runs/rrsi_rule/test/full/_batch.json
+d7165341cb89aa0725b85d842f52a961442218f2 d7165341cb89aa0725b85d842f52a961442218f2: no dedup in this commit (unchanged)
+21317b7fdd4847d012136c2867d6ab806c24eb73 21317b7fdd4847d012136c2867d6ab806c24eb73: identity roots (dedup_roots call replaced)
+d7165341cb89aa0725b85d842f52a961442218f2 base        acc 0.3256 lexic 0.103 noans 0.730 parap 0.199 R@3 0.8865 MRR 0.6329 hit1 0.3678 answered 1791 dev 0.3207 plain dev 0.3179 all 0.3248 hop 3208 blocked None params {'attribution': 1.0, 'gate': 0.6, 'threshold': 0.9141391133036828, 'threshold_window': None} (1813 s)
+21317b7fdd4847d012136c2867d6ab806c24eb73 base        acc 0.5886 lexic 0.746 noans 0.201 parap 0.797 R@3 0.9132 MRR 0.8742 hit1 0.8244 answered 4919 dev 0.5940 plain dev 0.5940 all 0.5884 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9932718601006937, 'threshold_window': 0.9953022624612594} (1398 s)
+# exit 0
+# /usr/local/bin/python -m bench.rrsi_ood_diag --data full --commits 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 --ablations base --jobs 2 --dump /tmp/claude-0/s/370711979819/scratchpad/rr_dump/full_f7b09bfd7497.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/rule/runs/rrsi_rule/test/full/_batch.json
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3: identity roots (dedup_roots call replaced)
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 base        acc 0.5934 lexic 0.754 noans 0.200 parap 0.803 R@3 0.9147 MRR 0.8764 hit1 0.8278 answered 4930 dev 0.5975 plain dev 0.5975 all 0.5934 hop None blocked None params {'threshold': 0.4967239673651339} (1429 s)
+# exit 0

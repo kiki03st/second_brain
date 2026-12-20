@@ -1,0 +1,22 @@
+# /usr/local/bin/python -m bench.rrsi_eval --set id --harness-root /tmp/claude-0/s/370711979819/scratchpad/rr-trees/f7b09bfd7497 --runs 1 --jobs 2 --label R3 --commit 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 --json /tmp/claude-0/s/370711979819/scratchpad/rule/runs/rrsi_rule/test/id_f7b09bfd7497.json
+set id  S 0.4607  C 316.58 ms/query (median of 1: 316.58)
+  combo2/test    acc@1 0.6800 (204/300)  R@3 0.7961  MRR 0.7488  params {'threshold': 0.4811940809708829}
+      combined     0.1765 (3/17)
+      distractor   1.0000 (21/21)
+      duplicate    0.9524 (20/21)
+      exact        0.9647 (82/85)
+      morph        1.0000 (22/22)
+      multihop     0.0000 (0/17)
+      noanswer     0.8222 (37/45)
+      paraphrase   0.0000 (0/17)
+      recent       0.0476 (1/21)
+      temporal     0.8235 (14/17)
+      update       0.2353 (4/17)
+  locomo/test    acc@1 0.2414 (239/990)  R@3 0.4485  MRR 0.3891  params {'threshold': 0.32754114686353925}
+      multihop     0.0426 (6/141)
+      noanswer     0.2422 (54/223)
+      open         0.1333 (6/45)
+      single       0.3040 (128/421)
+      temporal     0.2812 (45/160)
+total 443.8 s
+# exit 0
