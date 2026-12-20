@@ -156,3 +156,32 @@ def test_step_tracks_s_star_counts_and_keeps_the_state():
     assert win is None and again["incumbent"]["label"] == "A"
     assert again["trajectory"][-1] == {"winner": None, "incumbent": "A",
                                        "S_star": new["S_star"]}
+
+
+# ---------------------------------------------------------------- replay pool and sign test
+
+def test_replay_pool_is_the_criteria_pool():
+    import shutil
+    if shutil.which("git") is None:
+        pytest.skip("git")
+    from bench import rrsi_rule_replay as RP
+    try:
+        P = RP.pool()
+    except RuntimeError:
+        pytest.skip("pool commits not in this clone")
+    assert sorted(P) == list(range(8))
+    assert [c["label"] for c in P[3]] == ["r3A", "r3B", "r3V0"]
+    assert [c["label"] for c in P[6]] == ["r6A", "r6B", "r6Bc", "r6Bq"]
+    assert all(len(P[t]) == 2 for t in (0, 1, 2, 4, 5, 7))
+    # every candidate of a round was made on that round's recorded incumbent
+    assert len({c["base"] for c in P[6]}) == 1
+    assert [e["component"] for e in P[3][2]["edits"]] == ["tokenizer", "rescoring"]
+    assert len(P[6][2]["edits"]) == len(P[6][3]["edits"]) == 1
+
+
+def test_sign_test_exact_two_sided():
+    from bench.rrsi_rule_test import sign
+    assert sign([1, 1, 0], [1, 1, 0]) == (0, 0, 1.0)
+    b, c, p = sign([1] * 6 + [0] * 4, [0] * 6 + [0] * 4)
+    assert (b, c) == (6, 0) and p == pytest.approx(2 / 64)
+    assert sign([1, 0], [0, 1])[2] == 1.0

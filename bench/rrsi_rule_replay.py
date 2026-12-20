@@ -226,29 +226,52 @@ class Meter:
         p = OUT / "val" / s / f"{tr[:12]}.json"
         return read(p) if p.exists() else None
 
-    def measure_val(self, s, commits):
-        """bench.rrsi_ood_diag --data s over `commits` (jobs 2), split per tree."""
+    def measure_val(self, s, commits, jobs=2):
+        """bench.rrsi_ood_diag --data s over `commits` (jobs 2), split per tree. A failed batch is
+        retried one commit at a time with --jobs 1; a commit that fails alone gets an error
+        record (no acc), which R1-R3 read as "no validation measurement" (not admissible)."""
         tmp = OUT / "val" / s / "_batch.json"
         logf = OUT / "val" / s / "batches.log"
         tmp.parent.mkdir(parents=True, exist_ok=True)
         cmd = [sys.executable, "-m", "bench.rrsi_ood_diag", "--data", s, "--commits",
-               ",".join(commits), "--ablations", "base", "--jobs", "2", "--json", str(tmp)]
+               ",".join(commits), "--ablations", "base", "--jobs", str(jobs), "--json", str(tmp)]
         cmd += (["--korquad", self.korquad] if s.endswith("kq") else ["--realtimeqa", self.realtimeqa])
         self.log(f"{s} {','.join(c[:8] for c in commits)}")
         with open(logf, "a", encoding="utf-8") as f:
             f.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} load {_load()} {s} "
                     f"{','.join(commits)}\n")
             f.flush()
-            r = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+            r = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT,
+                               preexec_fn=_cap_memory)
             f.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} exit {r.returncode}\n")
         if r.returncode:
-            raise SystemExit(f"rrsi_ood_diag {s} failed (exit {r.returncode}); see {logf}")
+            if len(commits) > 1:  # retry one at a time (a worker may have been killed, e.g. OOM)
+                for c in commits:
+                    self.measure_val(s, [c], jobs=1)
+                return
+            tr = tree(commits[0])
+            write(OUT / "val" / s / f"{tr[:12]}.json",
+                  {"set": s, "commit": commits[0], "tree": tr,
+                   "error": f"rrsi_ood_diag exit {r.returncode} (alone, --jobs 1); see "
+                            f"{logf.relative_to(ROOT)}"})
+            return
         res = read(tmp)
         for run in res["runs"]:
             tr = tree(run["commit"])
             run.update({"set": s, "tree": tr, "patch": res["patch"].get(run["commit"])})
             write(OUT / "val" / s / f"{tr[:12]}.json", run)
         tmp.unlink()
+
+
+MEM_CAP_GB = 5  # per process (RLIMIT_DATA, inherited by the pool workers)
+
+
+def _cap_memory():
+    """A harness whose memory grows without bound (r1B's soft-match cache on a 733-paragraph
+    store reached 14 GB and took the machine down) fails alone instead."""
+    import resource
+    cap = MEM_CAP_GB * 1024 ** 3
+    resource.setrlimit(resource.RLIMIT_DATA, (cap, cap))
 
 
 def _load():
@@ -270,7 +293,9 @@ def state_of(meter, commit, label, edits):
         out["gate_failure"] = "eval_error: " + ev["error"]
     for s in RR.VAL_SETS:
         v = meter.val(s, tr)
-        out[s] = None if v is None else v["acc"]
+        out[s] = None if v is None else v.get("acc")
+        if v is not None and "error" in v:
+            out.setdefault("val_error", {})[s] = v["error"]
     return out
 
 
@@ -354,7 +379,8 @@ def replay(rules, meter, builder, rounds=8, dry=False, log=print):
             S_star = states[r]["S_star"]
             if any(x.get("S") is None and not x.get("gate_failure") for x in ms) or (
                     r != "R0" and any(x.get(s) is None for x in ms + [inc_m]
-                                      if not x.get("gate_failure") for s in RR.VAL_SETS)):
+                                      if not x.get("gate_failure") and not x.get("val_error")
+                                      for s in RR.VAL_SETS)):
                 recs[r]["incomplete_at"] = t
                 stopped.add(r)
                 continue
@@ -384,8 +410,9 @@ def _brief(x):
                                  "evolve_source")}
     if x.get("S") is not None and x.get("v_kq") is not None and x.get("v_rt") is not None:
         out["pooled"] = RR.pooled(x)
-    if x.get("gate_failure"):
-        out["gate_failure"] = x["gate_failure"]
+    for k in ("gate_failure", "val_error"):
+        if x.get(k):
+            out[k] = x[k]
     return out
 
 
