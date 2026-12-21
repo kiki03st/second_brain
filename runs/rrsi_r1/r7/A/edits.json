@@ -1,0 +1,10 @@
+[
+ {
+  "component": "graph",
+  "hypothesis": "HANDOFF 0.8 -> 1.0. In an attributed store a turn whose query evidence sits in its question sentences asks the other speaker about the topic, and the next turn by that speaker is where the asked fact is stated. At 0.8 the reply got only 80% of the question's asked evidence, so it stayed below other turns that merely share a common query word (the digest's class 2 cases are the opposite symptom: tests of removing or capping the lift, and HANDOFF 0.65/0.5, all lost 8-12 LoCoMo queries). Passing the asked evidence in full (still never above the question's own fused score) lifts answering replies to the question's level. Acts only on stores with recurring speaker headers, so Korean wiki/news stores are unchanged. Probe: LoCoMo dev 462 -> 474 alone."
+ },
+ {
+  "component": "rescoring",
+  "hypothesis": "Q_DISCOUNT 0.5 -> 0.7. A memory whose query evidence sits only in its question sentences says the writer lacks the fact (digest class 1, #20: John's own 'where do you get ideas?' answered 'where does John get his ideas from?'). At 0.5 such a turn still outranked turns that state one query term; at 0.7 the stated turn wins more often, and together with the full handoff the asked evidence moves to the reply that states it. Language-general (question = sentence ending in ?/？); combo2 unchanged. Probe: LoCoMo dev 462 -> 467 alone, 480 with the graph edit; 0.9 gives the same 480, so the smaller change is taken."
+ }
+]

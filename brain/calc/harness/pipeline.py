@@ -49,9 +49,15 @@ BM25_K1 = 1.2
 # normalisation lets a three-word turn that repeats one common query word outrank the turn that
 # holds the rare one.
 BM25_B = 0.5
-Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+# [rescoring] Share of an episode's score lost when all its evidence is asked. A question about a
+# topic says that the asker lacks the fact; at 0.5 a turn that only asks still outranked most turns
+# that state a query term once.
+Q_DISCOUNT = 0.7
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
-HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
+# [graph] Share of a question turn's asked evidence passed to its reply. The reply is where the
+# asked fact is stated, so it inherits the question's asked evidence in full (still never above
+# the question's own fused score); 0.8 left the reply below other turns that merely share a word.
+HANDOFF = 1.0
 
 
 # ---------------------------------------------------------------- 1. [tokenizer]
