@@ -1,0 +1,4 @@
+# 2026-12-21 04:41:44 -m bench.rrsi_ood_diag --data v_kq --commits 3142566615819e9c598b067522134c84797ea33b --ablations base --jobs 2 --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/val/v_kq/_2fc160e82ee9.tmp.json --korquad /tmp/claude-0/s/370711979819/scratchpad/kq_train/KorQuAD_v1.0_train.json
+3142566615819e9c598b067522134c84797ea33b 3142566615819e9c598b067522134c84797ea33b: identity roots (dedup_roots call replaced)
+3142566615819e9c598b067522134c84797ea33b base        acc 0.8992 answe 0.899 R@3 0.9688 MRR 0.9354 hit1 0.8992 answered 4613 dev 0.9110 plain dev 0.9110 all 0.8992 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (43 s)
+# 2026-12-21 04:42:27 exit 0

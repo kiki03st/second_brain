@@ -1,0 +1,34 @@
+diff --git a/brain/calc/harness/english.py b/brain/calc/harness/english.py
+index bb25b22..9b7301c 100644
+--- a/brain/calc/harness/english.py
++++ b/brain/calc/harness/english.py
+@@ -124,6 +124,11 @@ _STEP2 = (("ational", "ate"), ("tional", "tion"), ("enci", "ence"), ("anci", "an
+           ("ousli", "ous"), ("ization", "ize"), ("ation", "ate"), ("ator", "ate"),
+           ("alism", "al"), ("iveness", "ive"), ("fulness", "ful"), ("ousness", "ous"),
+           ("aliti", "al"), ("iviti", "ive"), ("biliti", "ble"))
++# Porter2 (Snowball English, Step 2): a final "li" left after the suffixes above goes when a valid
++# li-ending letter precedes it (regularly -> regular, fondly -> fond, monthly -> month); words the
++# Snowball exception list keeps whole stay as Porter leaves them.
++_LI_ENDING = frozenset("cdeghkmnrt")
++_LI_KEEP = frozenset(("early", "only", "singly", "ugly", "idly", "gently"))
+ _STEP3 = (("icate", "ic"), ("ative", ""), ("alize", "al"), ("iciti", "ic"), ("ical", "ic"),
+           ("ful", ""), ("ness", ""))
+ _STEP4 = ("al", "ance", "ence", "er", "ic", "able", "ible", "ant", "ement", "ment", "ent",
+@@ -135,6 +140,7 @@ def stem(w):
+     """Porter's stem of a lowercased English word."""
+     if len(w) <= 2 or not w.isalpha():
+         return w
++    word = w
+     # 1a
+     if w.endswith("sses"):
+         w = w[:-2]
+@@ -164,6 +170,9 @@ def stem(w):
+     if w.endswith("y") and _has_vowel(w[:-1]):
+         w = w[:-1] + "i"
+     # 2, 3
++    if (not any(w.endswith(suf) for suf, _ in _STEP2) and w.endswith("li") and len(w) > 3
++            and w[-3] in _LI_ENDING and _m(w[:-2]) > 0 and word not in _LI_KEEP):
++        w = w[:-2]
+     w = _replace(w, _STEP2, 0)
+     w = _replace(w, _STEP3, 0)
+     # 4

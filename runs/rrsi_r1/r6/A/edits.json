@@ -1,0 +1,6 @@
+[
+  {
+    "component": "tokenizer",
+    "hypothesis": "Porter (1980) strips -ly only inside -ally/-ently/-ousli-type suffixes, so adverbs never meet their adjective (regularly->regularli vs regular, fondly->fondli vs fond, smoothly, monthly, weekly). Porter2's published Step 2 li-ending rule deletes a final 'li' left after the longer Step 2 suffixes when one of c d e g h k m n r t precedes it and the stem keeps a measure > 0, with Snowball's exception words (early, only, singly, ugly, idly, gently) kept as Porter leaves them. Latin-script tokens only, index and query sides; Korean text is unchanged."
+  }
+]

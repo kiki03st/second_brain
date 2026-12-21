@@ -1,0 +1,77 @@
+{
+ "round": 6,
+ "rule": "R1",
+ "winner": "r6B",
+ "S_star": 0.5973758865248227,
+ "incumbent": {
+  "t": 7,
+  "label": "r6B",
+  "commit": "3142566615819e9c598b067522134c84797ea33b",
+  "tree": "2fc160e82ee98393f2691b89748280718a463c0b",
+  "S": 0.5973758865248227,
+  "C": 0.015997139665112573,
+  "v_kq": 0.8992197659297789,
+  "v_rt": 0.8519480519480519,
+  "eval": "runs/rrsi_r1/r6/B/eval.json",
+  "harness_digest": "0bb0023e6a8beb5c"
+ },
+ "candidates": [
+  {
+   "label": "r6A",
+   "commit": "2392a343fcbfbaaf04c596a520de360e6b35e9ee",
+   "S": 0.5957092198581561,
+   "C": 0.6031664557521343,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "gate_failure": null
+  },
+  {
+   "label": "r6B",
+   "commit": "3142566615819e9c598b067522134c84797ea33b",
+   "S": 0.5973758865248227,
+   "C": 0.015997139665112573,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8519480519480519,
+   "gate_failure": null
+  }
+ ],
+ "decisions": [
+  {
+   "rule": "R1",
+   "variant": "r6A",
+   "admissible": false,
+   "reason": "cost rule failed: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -0.0535 <= 0 (nu=0)",
+   "S": 0.5957092198581561,
+   "delta_S": 0.0,
+   "delta_C": 0.026752505996158273,
+   "novelty": 0,
+   "gains": {
+    "S": 0.0,
+    "v_kq": 0.0,
+    "v_rt": 0.0
+   },
+   "components": [
+    "tokenizer"
+   ]
+  },
+  {
+   "rule": "R1",
+   "variant": "r6B",
+   "admissible": true,
+   "reason": "admissible: gain +0.0017 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.2789 > 0 (nu=0)",
+   "S": 0.5973758865248227,
+   "delta_S": 0.0016666666666665941,
+   "delta_C": -0.9727685399556194,
+   "novelty": 0,
+   "gains": {
+    "S": 0.0016666666666665941,
+    "v_kq": 0.0,
+    "v_rt": 0.0012987012987012436
+   },
+   "components": [
+    "dedup",
+    "rescoring"
+   ]
+  }
+ ]
+}
