@@ -84,18 +84,63 @@ def lexical_tokens(text, analyser):
 def dedup_roots(texts, analyser):
     """Group root (earliest member position) of each position. Position j joins the group of the
     most recent earlier position i that nx_contrast merges with j (soft match >= 0.8, no
-    contrast veto); otherwise it starts its own group."""
+    contrast veto); otherwise it starts its own group.
+
+    The same decisions as nx_contrast.decide_tokens, reached with less work (merges_with):
+    Kiwi's CoNg lookup fails for a form it cannot resolve (unknown or ambiguous: every Latin
+    word, number and many short Hangul forms), so such a token only ever matches an equal form.
+    A pair whose soft score cannot reach MERGE even if every other matchable token matched at
+    1.0 is kept without building the score matrix, and the alignment for the contrast veto is
+    built only for pairs whose soft score passes."""
     sim = functools.lru_cache(maxsize=None)(nx_contrast.kiwi_similarity(analyser))
     toks = [nx_contrast.tokens(t, analyser) for t in texts]
+    resolvable = {}
+    for ta in toks:
+        for f, _ in ta:
+            if f not in resolvable:
+                resolvable[f] = sim(f, f) is not None
+    shape = [_dedup_shape(ta, resolvable) for ta in toks]
     root = []
     for j in range(len(texts)):
         r = j
         for i in range(j - 1, -1, -1):
-            if nx_contrast.decide_tokens(toks[i], toks[j], sim)["action"] == nx_contrast.MERGED:
+            if merges_with(toks[i], toks[j], shape[i], shape[j], sim):
                 r = root[i]
                 break
         root.append(r)
     return root
+
+
+def _dedup_shape(ta, resolvable):
+    """(form set, resolvable flag per token, any token resolvable, has a negation word)."""
+    res = [resolvable[f] for f, _ in ta]
+    return (frozenset(f for f, _ in ta), res, any(res),
+            any(f in nx_contrast.NEGATIONS for f, _ in ta))
+
+
+def _match_bound(ta, res_a, forms_b, soft_b):
+    """Upper bound on the mean best-match score of the tokens of `ta` against a list with form
+    set `forms_b` (`soft_b`: it holds a resolvable form): a token scores > 0 only on an equal
+    form, or on a different form when both are resolvable; never above 1."""
+    n = sum(1 for (f, _), r in zip(ta, res_a) if f in forms_b or (r and soft_b))
+    return n / len(ta)
+
+
+def merges_with(ta, tb, sa, sb, sim):
+    """nx_contrast.decide_tokens(ta, tb, sim)["action"] == MERGED, computed lazily."""
+    if not ta or not tb:
+        return False  # soft score 0
+    forms_a, res_a, soft_a, neg_a = sa
+    forms_b, res_b, soft_b, neg_b = sb
+    if neg_a != neg_b:
+        return False  # negation veto
+    bound = (_match_bound(ta, res_a, forms_b, soft_b) + _match_bound(tb, res_b, forms_a, soft_a)) / 2
+    if bound < nx_contrast.MERGE - 1e-9:
+        return False
+    m = nx_contrast.score_matrix(ta, tb, sim)
+    if nx_contrast.soft_score_from_matrix(m) < nx_contrast.MERGE:
+        return False
+    return nx_contrast.contrast(ta, tb, nx_contrast.align(ta, tb, m)) is None
 
 
 # ---------------------------------------------------------------- build
@@ -273,15 +318,18 @@ def handoff(scores, fused, store, nv, terms, named):
     return out, via
 
 
-def rescore(order, groups, final, best_pos, rep, store, terms, current):
-    """Recency among equal evidence. When the query asks for the current state (recency.py), the
-    newest group whose best member matches every query term the top group's best member matches
-    goes first, with the top score: those versions carry the same evidence, and BM25's length
-    and frequency terms should not outweigh recency between them. Otherwise unchanged."""
+def rescore(order, groups, final, best_pos, rep, store, terms, current, exempt=frozenset()):
+    """Recency among equal evidence. When the query asks for the current state or for a change
+    (recency.py), the newest group whose best member matches every query term the top group's
+    best member matches goes first, with the top score: those versions carry the same evidence,
+    and BM25's length and frequency terms should not outweigh recency between them. The `exempt`
+    terms (the cue words and the query's predicates, recency.version_exempt) are left out of
+    that match: versions of one fact share its topic, not the words that phrase the change.
+    Otherwise unchanged."""
     if not current or not order:
         return order, final
     toks = store["tokens"]
-    matched = lambda g: set(terms) & set(toks[best_pos[g]])  # noqa: E731
+    matched = lambda g: (set(terms) - exempt) & set(toks[best_pos[g]])  # noqa: E731
     top = groups[order[0]]
     need = matched(top)
     if not need:
@@ -322,8 +370,9 @@ def search(store, query, now):
     final = [best[g] for g in groups]
     # Exact ties go to the newest group (its newest visible member is later in ingest order).
     order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
-    order, final = rescore(order, groups, final, best_pos, rep, store, terms,
-                           recency.asks_for_current(query, analyser))
+    current = recency.asks_for_current(query, analyser)
+    order, final = rescore(order, groups, final, best_pos, rep, store, terms, current,
+                           recency.version_exempt(query, analyser) if current else frozenset())
 
     out = Ranking((final[k], members[groups[k]]) for k in order)
     out.window = any(x > 0 for x in arms[0])

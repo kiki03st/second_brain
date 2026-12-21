@@ -1,0 +1,10 @@
+[
+  {
+    "component": "dedup",
+    "hypothesis": "Dedup compared every pair of earlier memories with nx_contrast's full score matrix and a sorted alignment (O(n^2 a b log ab) per store; ~90% of build time on a dialogue store of a few hundred turns). Kiwi's CoNg lookup fails for every form it cannot resolve (all Latin words and numbers, many short Hangul forms), so such a token can only match an equal form; an upper bound on the soft score from equal forms plus resolvable-to-resolvable pairs rejects most pairs without the matrix, a negation mismatch is a veto without it, and the alignment for the contrast veto is built only when the soft score passes MERGE. The merge decisions, groups and rankings are exactly those of nx_contrast.decide_tokens (checked on Korean memos and English dialogue), so accuracy on every set is unchanged and cost per query falls (dC < 0), with no transfer risk."
+  },
+  {
+    "component": "rescoring",
+    "hypothesis": "The recency rule promotes the newest version of the top fact only when it matches every query term the top matches, and that set included the Korean cue words themselves (최근, 요즘 are NNG BM25 terms) and the query's predicates (다니다, 바뀌다, 사다), which are exactly the words versions phrase differently, so the cohort was usually the top alone (digest class 5, combo2 recent 12/21 and update 6/17 failing). Korean change words (바뀌다, 바꾸다, 변경, 새로) now also cue a request for the newest version ('담당자 바뀐 사람' was not a cue), and the Korean cue words plus the query's Korean predicates (Kiwi VV/VA/VX/VCP/VCN) are left out of the version match; every remaining (nominal) term the top matches must still be matched, so versions share the topic and a different fact is not promoted. Latin terms carry no POS (all SL), so English queries keep the full match (exempting English cue stems cost LoCoMo 3 queries in a check run). Closed-class words only; queries without a cue are unchanged."
+  }
+]
