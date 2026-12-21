@@ -1,0 +1,189 @@
+# [B] 05:38:16 python -m bench.rrsi_ood_diag --data full --commits 21317b7fdd4847d012136c2867d6ab806c24eb73 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_21317b7.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/21317b7.json 
+21317b7fdd4847d012136c2867d6ab806c24eb73 21317b7fdd4847d012136c2867d6ab806c24eb73: identity roots (dedup_roots call replaced)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 339, in run_one
+    rows, _ = E.search_store(h, store, "all", E._kiwi())
+              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_eval.py", line 188, in search_store
+    ranking = h.search(store, q["text"], q["now"])
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 312, in numbered
+    return inner_search(*a, **k)
+  File "/tmp/rrsi_ood_diag_0szhundo/21317b7fdd4847d012136c2867d6ab806c24eb73/brain/calc/harness/pipeline.py", line 306, in search
+    arms = [temporal_scores(store, nv, query, now, lex)]
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rrsi_ood_diag_0szhundo/21317b7fdd4847d012136c2867d6ab806c24eb73/brain/calc/harness/pipeline.py", line 163, in temporal_scores
+    for rank, i in enumerate(hs_temporal.temporal_arm(eps, window, by_id), 1):
+                             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/brain/calc/hs_temporal.py", line 123, in temporal_arm
+    links = build_links(episodes)
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/brain/calc/hs_temporal.py", line 92, in build_links
+    links[a["id"]].append((b["id"], w, 1.0))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 472, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 451, in main
+    for r in pool.map(run_one, tasks):
+             ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+MemoryError
+# exit 1 05:42:40
+# [B] 05:42:40 python -m bench.rrsi_ood_diag --data full --commits 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_H_0.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/H_0.json 
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3: identity roots (dedup_roots call replaced)
+# [A] 05:44:20 python -m bench.rrsi_ood_diag --data full --commits b4fa5df4c0e39ec86a4621b799c873dc26943cbb --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_R1F.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/R1F.json 
+b4fa5df4c0e39ec86a4621b799c873dc26943cbb b4fa5df4c0e39ec86a4621b799c873dc26943cbb: identity roots (dedup_roots call replaced)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 339, in run_one
+    rows, _ = E.search_store(h, store, "all", E._kiwi())
+              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_eval.py", line 188, in search_store
+    ranking = h.search(store, q["text"], q["now"])
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 312, in numbered
+    return inner_search(*a, **k)
+  File "/tmp/rrsi_ood_diag_rtg9ewgw/44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3/brain/calc/harness/pipeline.py", line 173, in search
+    arms = [temporal_scores(store, nv, query, now, lex)]
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rrsi_ood_diag_rtg9ewgw/44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3/brain/calc/harness/pipeline.py", line 139, in temporal_scores
+    for rank, i in enumerate(hs_temporal.temporal_arm(eps, window, by_id), 1):
+                             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/brain/calc/hs_temporal.py", line 123, in temporal_arm
+    links = build_links(episodes)
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/brain/calc/hs_temporal.py", line 92, in build_links
+    links[a["id"]].append((b["id"], w, 1.0))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 472, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 451, in main
+    for r in pool.map(run_one, tasks):
+             ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+MemoryError
+# exit 1 05:44:26
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 339, in run_one
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_eval.py", line 188, in search_store
+    ranking = h.search(store, q["text"], q["now"])
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 312, in numbered
+    key = tuple((e["id"], e.get("run"), tuple(e.get("caused_by") or ())) for e in episodes)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rrsi_ood_diag_svebagcy/b4fa5df4c0e39ec86a4621b799c873dc26943cbb/brain/calc/harness/pipeline.py", line 360, in search
+    arms = [temporal_scores(store, nv, query, now, lex)]
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rrsi_ood_diag_svebagcy/b4fa5df4c0e39ec86a4621b799c873dc26943cbb/brain/calc/harness/pipeline.py", line 214, in temporal_scores
+    for rank, i in enumerate(hs_temporal.temporal_arm(eps, window, by_id), 1):
+                             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/brain/calc/hs_temporal.py", line 123, in temporal_arm
+    links = build_links(episodes)
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/brain/calc/hs_temporal.py", line 92, in build_links
+    links[a["id"]].append((b["id"], w, 1.0))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 472, in <module>
+    args = ap.parse_args(argv)
+             ^^^^^^
+  File "/tmp/claude-0/s/370711979819/scratchpad/r1/bench/rrsi_ood_diag.py", line 451, in main
+    f"MRR {r['mrr']:.4f} hit1 {r['hit1_answerable']:.4f} answered {r['answered']} "
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+MemoryError
+# exit 1 05:48:54
+# [A] 05:48:54 python -m bench.rrsi_ood_diag --data full --commits d7165341cb89aa0725b85d842f52a961442218f2 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_d716534.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/d716534.json 
+d7165341cb89aa0725b85d842f52a961442218f2 d7165341cb89aa0725b85d842f52a961442218f2: no dedup in this commit (unchanged)
+# [C] 05:49:06 python -m bench.rrsi_ood_diag --data full --commits b4fa5df4c0e39ec86a4621b799c873dc26943cbb --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_R1F.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/R1F.json 
+b4fa5df4c0e39ec86a4621b799c873dc26943cbb b4fa5df4c0e39ec86a4621b799c873dc26943cbb: identity roots (dedup_roots call replaced)
+b4fa5df4c0e39ec86a4621b799c873dc26943cbb base        acc 0.5881 lexic 0.745 noans 0.201 parap 0.796 R@3 0.9127 MRR 0.8737 hit1 0.8236 answered 4919 dev 0.5937 plain dev 0.5937 all 0.5879 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9932718601006937, 'threshold_window': 0.9953022624612594} (242 s)
+# exit 0 05:53:11
+# [C] 05:53:11 python -m bench.rrsi_ood_diag --data full --commits 21317b7fdd4847d012136c2867d6ab806c24eb73 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_21317b7.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/21317b7.json 
+21317b7fdd4847d012136c2867d6ab806c24eb73 21317b7fdd4847d012136c2867d6ab806c24eb73: identity roots (dedup_roots call replaced)
+21317b7fdd4847d012136c2867d6ab806c24eb73 base        acc 0.5886 lexic 0.746 noans 0.201 parap 0.797 R@3 0.9132 MRR 0.8742 hit1 0.8244 answered 4919 dev 0.5940 plain dev 0.5940 all 0.5884 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': 0.9932718601006937, 'threshold_window': 0.9953022624612594} (252 s)
+# exit 0 05:57:25
+# [C] 05:57:25 python -m bench.rrsi_ood_diag --data full --commits 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/full_H_0.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/full/H_0.json 
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3: identity roots (dedup_roots call replaced)
+d7165341cb89aa0725b85d842f52a961442218f2 base        acc 0.3256 lexic 0.103 noans 0.730 parap 0.199 R@3 0.8865 MRR 0.6329 hit1 0.3678 answered 1791 dev 0.3207 plain dev 0.3179 all 0.3248 hop 3208 blocked None params {'attribution': 1.0, 'gate': 0.6, 'threshold': 0.9141391133036828, 'threshold_window': None} (649 s)
+# exit 0 05:59:44
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 base        acc 0.5934 lexic 0.754 noans 0.200 parap 0.803 R@3 0.9147 MRR 0.8764 hit1 0.8278 answered 4930 dev 0.5975 plain dev 0.5975 all 0.5934 hop None blocked None params {'threshold': 0.4967239673651339} (228 s)
+# exit 0 06:01:16

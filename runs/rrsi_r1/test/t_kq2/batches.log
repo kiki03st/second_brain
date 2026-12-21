@@ -1,0 +1,16 @@
+# [A] 05:16:23 python -m bench.rrsi_ood_diag --data t_kq2 --commits b4fa5df4c0e39ec86a4621b799c873dc26943cbb --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/t_kq2_R1F.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/t_kq2/R1F.json --korquad /tmp/claude-0/s/370711979819/scratchpad/kq_train
+b4fa5df4c0e39ec86a4621b799c873dc26943cbb b4fa5df4c0e39ec86a4621b799c873dc26943cbb: identity roots (dedup_roots call replaced)
+b4fa5df4c0e39ec86a4621b799c873dc26943cbb base        acc 0.8902 answe 0.890 R@3 0.9620 MRR 0.9283 hit1 0.8902 answered 12404 dev 0.8855 plain dev 0.8855 all 0.8902 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (412 s)
+# exit 0 05:23:17
+# [A] 05:23:17 python -m bench.rrsi_ood_diag --data t_kq2 --commits 21317b7fdd4847d012136c2867d6ab806c24eb73 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/t_kq2_21317b7.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/t_kq2/21317b7.json --korquad /tmp/claude-0/s/370711979819/scratchpad/kq_train
+21317b7fdd4847d012136c2867d6ab806c24eb73 21317b7fdd4847d012136c2867d6ab806c24eb73: identity roots (dedup_roots call replaced)
+21317b7fdd4847d012136c2867d6ab806c24eb73 base        acc 0.8906 answe 0.891 R@3 0.9622 MRR 0.9285 hit1 0.8906 answered 12404 dev 0.8857 plain dev 0.8857 all 0.8906 hop None blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (386 s)
+# exit 0 05:29:44
+# [A] 05:29:44 python -m bench.rrsi_ood_diag --data t_kq2 --commits d7165341cb89aa0725b85d842f52a961442218f2 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/t_kq2_d716534.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/t_kq2/d716534.json --korquad /tmp/claude-0/s/370711979819/scratchpad/kq_train
+d7165341cb89aa0725b85d842f52a961442218f2 d7165341cb89aa0725b85d842f52a961442218f2: no dedup in this commit (unchanged)
+d7165341cb89aa0725b85d842f52a961442218f2 base        acc 0.4939 answe 0.494 R@3 0.9553 MRR 0.7253 hit1 0.4939 answered 12404 dev 0.4920 plain dev 0.4920 all 0.4939 hop 5621 blocked None params {'attribution': 1.0, 'gate': 0.0, 'threshold': None, 'threshold_window': None} (482 s)
+# exit 0 05:37:47
+# [A] 05:37:47 python -m bench.rrsi_ood_diag --data t_kq2 --commits 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 --ablations base --jobs 1 --dump /tmp/claude-0/s/370711979819/scratchpad/r1_dump/t_kq2_H_0.jsonl --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/test/t_kq2/H_0.json --korquad /tmp/claude-0/s/370711979819/scratchpad/kq_train
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3: identity roots (dedup_roots call replaced)
+44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3 base        acc 0.8930 answe 0.893 R@3 0.9630 MRR 0.9299 hit1 0.8930 answered 12404 dev 0.8882 plain dev 0.8882 all 0.8930 hop None blocked None params {'threshold': None} (392 s)
+# exit 0 05:44:20

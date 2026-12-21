@@ -1,0 +1,252 @@
+{
+ "data": "t_kq2",
+ "patch": {
+  "b4fa5df4c0e39ec86a4621b799c873dc26943cbb": "identity roots (dedup_roots call replaced)"
+ },
+ "runs": [
+  {
+   "label": "b4fa5df4c0e39ec86a4621b799c873dc26943cbb",
+   "commit": "b4fa5df4c0e39ec86a4621b799c873dc26943cbb",
+   "ablation": "base",
+   "data": "t_kq2",
+   "applicable": true,
+   "n": 12405,
+   "acc": 0.8902055622732769,
+   "hits": 11043,
+   "r3": 0.9620314389359129,
+   "mrr": 0.9282691222642764,
+   "per_kind": {
+    "answerable": {
+     "acc": 0.8902055622732769,
+     "hits": 11043,
+     "n": 12405
+    }
+   },
+   "hit1_answerable": 0.8902055622732769,
+   "answered": 12404,
+   "params": {
+    "attribution": 1.0,
+    "gate": 0.0,
+    "threshold": null,
+    "threshold_window": null
+   },
+   "dev_n": 6421,
+   "dev_hits": 5686,
+   "dev_acc": 0.88553184862171,
+   "plain_threshold": null,
+   "plain_dev_acc": 0.88553184862171,
+   "plain_all_acc": 0.8902055622732769,
+   "grid": [
+    {
+     "attribution": 1.0,
+     "gate": 0.0,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.1,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.2,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.3,
+     "dev_hits": 5680
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.4,
+     "dev_hits": 5644
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.5,
+     "dev_hits": 5528
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.6,
+     "dev_hits": 5248
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.7,
+     "dev_hits": 4730
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.8,
+     "dev_hits": 3784
+    },
+    {
+     "attribution": 1.0,
+     "gate": 0.9,
+     "dev_hits": 2519
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.0,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.1,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.2,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.3,
+     "dev_hits": 5680
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.4,
+     "dev_hits": 5644
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.5,
+     "dev_hits": 5528
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.6,
+     "dev_hits": 5248
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.7,
+     "dev_hits": 4730
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.8,
+     "dev_hits": 3784
+    },
+    {
+     "attribution": 0.75,
+     "gate": 0.9,
+     "dev_hits": 2519
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.0,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.1,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.2,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.3,
+     "dev_hits": 5680
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.4,
+     "dev_hits": 5644
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.5,
+     "dev_hits": 5528
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.6,
+     "dev_hits": 5248
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.7,
+     "dev_hits": 4730
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.8,
+     "dev_hits": 3784
+    },
+    {
+     "attribution": 0.5,
+     "gate": 0.9,
+     "dev_hits": 2519
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.0,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.1,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.2,
+     "dev_hits": 5686
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.3,
+     "dev_hits": 5680
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.4,
+     "dev_hits": 5644
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.5,
+     "dev_hits": 5528
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.6,
+     "dev_hits": 5248
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.7,
+     "dev_hits": 4730
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.8,
+     "dev_hits": 3784
+    },
+    {
+     "attribution": 0.25,
+     "gate": 0.9,
+     "dev_hits": 2519
+    }
+   ],
+   "grid_best_dev_hits": 5686,
+   "hop_fired": null,
+   "hop_detail": null,
+   "hop_blocked": null,
+   "hop_blocked_detail": null,
+   "n_queries_searched": 12405,
+   "other_author_dev": 0,
+   "dev_coverage_mean": 0.8294961042979818,
+   "seconds": 412.38700914900073
+  }
+ ]
+}
