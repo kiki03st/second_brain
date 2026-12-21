@@ -300,7 +300,7 @@ def search(store, query, now):
     analyser = store["analyser"]
     nv = visible_count(store["runs"], now)
     qtok = lexical_tokens(query, analyser)
-    named = dialogue.named_authors(store["author_terms"], qtok)
+    named = dialogue.actors(query, dialogue.named_authors(store["author_terms"], qtok))
     qtok = dialogue.without_named(qtok, store["author_terms"], named)
     lex = lexical_scores(store, nv, qtok)
     arms = [temporal_scores(store, nv, query, now, lex)]

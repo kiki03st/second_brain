@@ -1,0 +1,6 @@
+[
+  {
+    "component": "rescoring",
+    "hypothesis": "When a query names two authors of an attributed store, attribution switched off (neither author's memories were down-weighted and the decision's other-author factor never applied), although the second name usually follows an addressee preposition ('what did A share with B', 'given to B', 'make for B', 'say about B') and marks the person spoken to or about, not the speaker. A named author whose every mention follows to / with / for / about is dropped from the actors while another named author remains (names joined by 'and' stay co-subjects; a query naming only addressees is unchanged), so the actor's turns are preferred and the addressee's name stays a text term that matches turns addressing them. Closed-class English syntax only; stores without author headers (all Korean validation stores) are untouched."
+  }
+]

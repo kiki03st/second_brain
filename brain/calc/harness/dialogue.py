@@ -80,6 +80,27 @@ def named_authors(author_terms, query_tokens):
     return frozenset(h for h, toks in author_terms.items() if toks <= q)
 
 
+# Prepositions that mark a name as the addressee or topic of what is asked about, not its actor:
+# "what did A give to B", "what did A share with B", "what did A make for B", "what did A say
+# about B". ("from" is left out: "what did A get from B" asks about something B said.)
+_ADDRESSEE = re.compile(r"\b(?:to|with|for|about)\s+$", re.IGNORECASE)
+
+
+def actors(query, named):
+    """The named authors that act in the query. A named author whose every mention follows an
+    addressee preposition (to / with / for / about) is the addressee, not the speaker, and is
+    dropped, but only while another named author remains; a query that names only addressees is
+    left as it is. Names joined by "and" stay co-subjects (no preposition precedes them)."""
+    if len(named) < 2:
+        return named
+    keep = set()
+    for h in named:
+        spots = [m.start() for m in re.finditer(r"\b%s\b" % re.escape(h), query, re.IGNORECASE)]
+        if not spots or any(not _ADDRESSEE.search(query[:i]) for i in spots):
+            keep.add(h)
+    return frozenset(keep) if keep else named
+
+
 def by_other_author(author, named):
     """True when the memory has a known author and the query names authors, none of them it."""
     return bool(named) and author is not None and author not in named
