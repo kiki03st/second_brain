@@ -1,0 +1,4 @@
+# 2026-12-21 03:12:54 -m bench.rrsi_ood_diag --data v_rt --commits 604a192e2e10eb0fc4ede1c9f14b8297ca5c5620 --ablations base --jobs 2 --json /tmp/claude-0/s/370711979819/scratchpad/r1/runs/rrsi_r1/val/v_rt/_40fd81551784.tmp.json --realtimeqa /tmp/claude-0/s/370711979819/scratchpad/krt_raw
+604a192e2e10eb0fc4ede1c9f14b8297ca5c5620 604a192e2e10eb0fc4ede1c9f14b8297ca5c5620: identity roots (dedup_roots call replaced)
+604a192e2e10eb0fc4ede1c9f14b8297ca5c5620 base        acc 0.8506 answe 0.864 noans 0.825 R@3 0.9942 MRR 0.9703 hit1 0.9474 answered 507 dev 0.8649 plain dev 0.7870 all 0.8026 hop None blocked None params {'attribution': 1.0, 'gate': 0.7, 'threshold': 0.9875328784362409, 'threshold_window': None} (24 s)
+# 2026-12-21 03:13:18 exit 0

@@ -1,0 +1,756 @@
+{
+ "per_kind": {
+  "combo2/dev exact": {
+   "failing": 0,
+   "n": 85
+  },
+  "combo2/dev noanswer": {
+   "failing": 14,
+   "n": 45
+  },
+  "combo2/dev distractor": {
+   "failing": 0,
+   "n": 21
+  },
+  "combo2/dev morph": {
+   "failing": 0,
+   "n": 22
+  },
+  "combo2/dev recent": {
+   "failing": 12,
+   "n": 21
+  },
+  "combo2/dev duplicate": {
+   "failing": 0,
+   "n": 21
+  },
+  "combo2/dev temporal": {
+   "failing": 3,
+   "n": 17
+  },
+  "combo2/dev paraphrase": {
+   "failing": 17,
+   "n": 17
+  },
+  "combo2/dev update": {
+   "failing": 6,
+   "n": 17
+  },
+  "combo2/dev multihop": {
+   "failing": 17,
+   "n": 17
+  },
+  "combo2/dev combined": {
+   "failing": 14,
+   "n": 17
+  },
+  "locomo/dev open": {
+   "failing": 38,
+   "n": 44
+  },
+  "locomo/dev multihop": {
+   "failing": 99,
+   "n": 140
+  },
+  "locomo/dev temporal": {
+   "failing": 76,
+   "n": 160
+  },
+  "locomo/dev single": {
+   "failing": 218,
+   "n": 420
+  },
+  "locomo/dev noanswer": {
+   "failing": 98,
+   "n": 223
+  }
+ },
+ "failing": [
+  {
+   "set": "combo2/dev",
+   "kind": "paraphrase",
+   "query": "불 감지기가 잘못 울린 날 무슨 일 있었지?",
+   "now": 86,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.223875,
+     "text": "준호가 판교에 있는 게임 회사에 붙었다고 한다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.223875,
+     "text": "영화 예매표 분실 (지갑에 있었는데).",
+     "group_size": 1
+    },
+    {
+     "score": 0.16849,
+     "text": "필라테스 첫 레슨을 받았는데 다음 날 복근이 땡겼다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "multihop",
+   "query": "동생 애인 취업 됐대?",
+   "now": 117,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.365831,
+     "text": "동생이 입양한 고양이 이름은 호두다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.365831,
+     "text": "동생 여자친구 이름은 채원이다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.365831,
+     "text": "동생 졸업식에 꽃다발을 들고 갔다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "paraphrase",
+   "query": "제천 호수 위 공중 곤돌라 이용한 날 기억나?",
+   "now": 112,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.206707,
+     "text": "제천 청풍호에서 케이블카를 탔다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.085884,
+     "text": "조카를 봐 주는 날이라 키즈카페에 데려갔다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.085884,
+     "text": "필라테스 첫 레슨을 받았는데 다음 날 복근이 땡겼다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "multihop",
+   "query": "엄마 친구분 가게에서 산 거 뭐였지?",
+   "now": 112,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.549747,
+     "text": "엄마 친구 경숙 이모는 꽃집을 한다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.256144,
+     "text": "이태원 타코 가게에서 고수 빼 달라는 말을 깜빡했다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.190863,
+     "text": "망원동 수제버거 가게에서 트러플 버거를 먹었다. 감자튀김이 눅눅해서 아쉬웠다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "update",
+   "query": "거래처 담당자 바뀐 사람 누구였지?",
+   "now": 98,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.982209,
+     "text": "거래처 담당자가 이 차장님으로 바뀌었다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.831022,
+     "text": "거래처 담당자가 박 과장님으로 정해졌다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.790624,
+     "text": "거래처 담당자가 다시 신입인 정 주임으로 변경됐다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "combo2/dev",
+   "kind": "paraphrase",
+   "query": "폰 화면 깨져서 고치는 데 얼마 들었지?",
+   "now": 90,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.355203,
+     "text": "폰 케이스 투명으로 새로 구매.",
+     "group_size": 1
+    },
+    {
+     "score": 0.214092,
+     "text": "동생 졸업식에 꽃다발을 들고 갔다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.193581,
+     "text": "휴대폰 액정이 깨져서 서비스센터에서 수리비 십팔만 원을 냈다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "What career path has Caroline decided to persue?",
+   "now": 169,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.285345,
+     "text": "Caroline: I'm still figuring out the details, but I'm thinking of working with trans people, helping them accept themselves and supporting their mental health. Last Friday, I went to an LGBTQ+ counseling workshop and it was really enlightening. They talked about different therapeutic methods and how to best work with trans people. Seeing how passionate these pros were about making a safe space for people like me was amazing.",
+     "group_size": 1
+    },
+    {
+     "score": 0.258345,
+     "text": "Caroline: Gonna continue my edu and check out career options, which is pretty exciting!",
+     "group_size": 1
+    },
+    {
+     "score": 0.254822,
+     "text": "Caroline: Finding a community where I'm accepted, loved and supported has really meant a lot to me. It's made a huge difference to have people who get what I'm going through. Stuff like this mural are really special to me!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "What does Melanie do to destress?",
+   "now": 169,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.603482,
+     "text": "Melanie: Thanks, Caroline! These are for running. Been running longer since our last chat - a great way to destress and clear my mind.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "What activities has Melanie done with her family?",
+   "now": 169,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.248017,
+     "text": "Melanie: That's great news, Caroline! Love seeing your dedication to helping others. Any specific projects or activities you're looking forward to there?",
+     "group_size": 1
+    },
+    {
+     "score": 0.212231,
+     "text": "Melanie: Wow, Caroline! That's great! I just signed up for a pottery class yesterday. It's like therapy for me, letting me express myself and get creative. Have you found any activities that make you feel the same way?",
+     "group_size": 1
+    },
+    {
+     "score": 0.151538,
+     "text": "Melanie: I'm getting there, Caroline. Creativity and family keep me at peace.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How did Melanie feel after the accident?",
+   "now": 169,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.350445,
+     "text": "Melanie: Yeah, our trip got off to a bad start. I was really scared when we got into the accident. Thankfully, my son's ok and that was a reminder that life is precious and to cherish our family.",
+     "group_size": 1
+    },
+    {
+     "score": 0.336402,
+     "text": "Melanie: Hey Caroline, that roadtrip this past weekend was insane! We were all freaked when my son got into an accident. We were so lucky he was okay. It was a real scary experience. Thankfully it's over now. What's been up since we last talked?",
+     "group_size": 1
+    },
+    {
+     "score": 0.333079,
+     "text": "Melanie: Thanks! They were scared but we reassured them and explained their brother would be OK. They're tough kids.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What plans does Jon have after receiving advice at the networking event?",
+   "now": 186,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.941557,
+     "text": "Jon: Awesome advice! Lately I've been networking and it's gotten me some good stuff. Really can't beat what connections can do. Check this pic I got from the last networking event!",
+     "group_size": 1
+    },
+    {
+     "score": 0.55328,
+     "text": "Jon: That's awesome, Gina! Yesterday I chose to go to networking events to make things happen. It's been tough but I'm staying determined and focused.",
+     "group_size": 1
+    },
+    {
+     "score": 0.529742,
+     "text": "Gina: Way to go, Jon! Attending those networking events takes guts and drive. Keep it up!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "temporal",
+   "query": "What physical transformation did Nate undergo in April 2022?",
+   "now": 296,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.253282,
+     "text": "Joanna: Yep, that movie is awesome. I first watched it around 3 years ago. I even went out and got a physical copy!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "open",
+   "query": "What Console does Nate own?",
+   "now": 296,
+   "decision": "abstained",
+   "top3": []
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What flavor of ice cream did Nate make for his friend on 25 February, 2022?",
+   "now": 296,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.931505,
+     "text": "Nate: Hey Joanna! Sorry I haven't been around. I made my friend some ice cream and they loved it!",
+     "group_size": 1
+    },
+    {
+     "score": 0.672294,
+     "text": "Nate: Yeah, turtles are like zen masters! They always remind me to slow down and appreciate the small things in life. I'm loving experimenting with flavors right now. Here are some colorful bowls of coconut milk ice cream that I made.",
+     "group_size": 1
+    },
+    {
+     "score": 0.613073,
+     "text": "Nate: Coconut milk ice cream is at the top of my list. It's so smooth and creamy with a tropical coconut twist. Plus, it's dairy-free for people who can't have lactose or who want vegan options. Here's a snap of the ice cream I made.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "In which area has John's team seen the most growth during training?",
+   "now": 238,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.839247,
+     "text": "John: We gave it our all during last week's scrimmage. It's amazing to see our team's growth. We know it won't be easy, but it'll be worth it when we see the results.",
+     "group_size": 1
+    },
+    {
+     "score": 0.801146,
+     "text": "John: Our team has seen the most growth in communication and bonding. It has really helped our performances by allowing us to understand each other's strengths and weaknesses.",
+     "group_size": 1
+    },
+    {
+     "score": 0.399782,
+     "text": "Tim: What areas have you seen the most growth in during your training?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How does Andrew feel about their search for a pet-friendly place?",
+   "now": 242,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.983808,
+     "text": "Andrew: Yeah! Finding a pet-friendly place to live has been tough too. I'm contacting landlords and checking out neighborhoods to find the perfect spot.",
+     "group_size": 1
+    },
+    {
+     "score": 0.980511,
+     "text": "Andrew: I'm still on the hunt, but it's tough finding a pet-friendly spot in the city. Been checking out some places, but no luck so far. A bit discouraged but I'm determined to find the right place and dog.",
+     "group_size": 1
+    },
+    {
+     "score": 0.683967,
+     "text": "Andrew: Thanks! I appreciate the help. I'll keep searching for that perfect place for dogs!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "open",
+   "query": "Which country did James book tickets for in July 2022?",
+   "now": 237,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.424871,
+     "text": "James: I plan to return on July 20, I’ll definitely bring you some kind of souvenir!",
+     "group_size": 1
+    },
+    {
+     "score": 0.402824,
+     "text": "James: In fact, I haven't visited many countries. Besides Italy, I was also in Turkey and Mexico. What was the last country you visited?",
+     "group_size": 1
+    },
+    {
+     "score": 0.31363,
+     "text": "James: Everything went great! In addition, I even managed to get out to another country. The city of Nuuk, if you know. I stayed there quite a bit, but at least I had one more country to add to my bucket list!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What happened to James's puppy during the recent visit to the clinic?",
+   "now": 237,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.981952,
+     "text": "James: Yesterday I took my puppy to the clinic.",
+     "group_size": 1
+    },
+    {
+     "score": 0.731454,
+     "text": "James: Don't worry. This was just a routine examination. Also, the puppy was vaccinated to prevent him from catching the seasonal canine disease.",
+     "group_size": 1
+    },
+    {
+     "score": 0.609658,
+     "text": "James: Hey John, congrats! Something cool happened to me recently. I made my first game and released it for the gaming community - it was so exciting!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "What career milestone did John achieve recently in September 2022?",
+   "now": 237,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.981721,
+     "text": "James: Way to go, John! Congrats on achieving that major career milestone. Could you tell me more about it? Why didn’t you say before that you were creating a mobile game?",
+     "group_size": 1
+    },
+    {
+     "score": 0.981721,
+     "text": "John: I just achieved a major career milestone - making my first mobile game! It's launching next month.",
+     "group_size": 1
+    },
+    {
+     "score": 0.388145,
+     "text": "James: Congrats on your achievement, John! That trophy looks awesome. Last month, I had a personal milestone. There were definitely tough times, but it reminds me of all the hard work. I feel a huge sense of accomplishment and I'm ready for the future opportunities!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "noanswer",
+   "query": "Who does James support in cricket matches?",
+   "now": 237,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.446199,
+     "text": "James: Of course, they played well! As I like to say, there is no sport better than football, no club better than Liverpool! I don't miss a single match of theirs!",
+     "group_size": 1
+    },
+    {
+     "score": 0.387254,
+     "text": "John: I'll be happy to find a place where my skills and passions are a perfect match. I'm hoping to make a positive impact there.",
+     "group_size": 1
+    },
+    {
+     "score": 0.352978,
+     "text": "John: Yeah, comms and teamwork are super important in gaming. When everyone works together, it's incredible what can be accomplished in a match. How do you usually communicate with your team?",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "How did Evan get into painting?",
+   "now": 240,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.467949,
+     "text": "Evan: Yep, painting is awesome! Get some acrylic paints, brushes, a canvas/paper, and a palette to mix colors. I can give you some recommendations if you want. Just let me know when you're ready and we can plan a painting session!",
+     "group_size": 1
+    },
+    {
+     "score": 0.44686,
+     "text": "Evan: That's a close friend of mine who helped me get this painting published in the exhibition!",
+     "group_size": 1
+    },
+    {
+     "score": 0.417392,
+     "text": "Evan: My friend got me into it and gave me some advice, and I was hooked right away!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How did Evan feel when he painted the piece with the bird flying over it?",
+   "now": 240,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.314191,
+     "text": "Sam: Such a minimalistic and stunning piece of work, I wonder what inspired the artist to create it.",
+     "group_size": 1
+    },
+    {
+     "score": 0.240234,
+     "text": "Sam: Hey Evan! It's been a rough week - I gave in and bought some unhealthy snacks. I feel kinda guilty. How's it going for you? That painting is awesome! Did you paint it?",
+     "group_size": 1
+    },
+    {
+     "score": 0.215985,
+     "text": "Evan: The painting is mine, I made it when I was a mix of emotions - sad, mad, and hopeful. Art is amazing how it can portray feelings without words.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "Which bands has Dave enjoyed listening to?",
+   "now": 241,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.546153,
+     "text": "Dave: Lately, I've been getting into classic rock. The music from that era is timeless.",
+     "group_size": 1
+    },
+    {
+     "score": 0.527944,
+     "text": "Dave: That sounds fantastic! I'm looking forward to listening to your podcast and learning more about the rap industry. Keep up the great work!",
+     "group_size": 1
+    },
+    {
+     "score": 0.508614,
+     "text": "Dave: Cool, Calvin! Music really helps me focus and be productive. When I'm doing my car stuff, I listen to vinyl to relax and stay on track.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "temporal",
+   "query": "Which hobby did Dave pick up in October 2023?",
+   "now": 241,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.234966,
+     "text": "Dave: Good pick! The customized purple glow gives it a unique look that really stands out.",
+     "group_size": 1
+    },
+    {
+     "score": 0.201179,
+     "text": "Dave: Wow, there were so many great bands! If I had to pick a favorite, it would definitely be Aerosmith. Their performance was incredible. I'll show you a pic I took when they were playing.",
+     "group_size": 1
+    },
+    {
+     "score": 0.1986,
+     "text": "Calvin: We're doing the shoot in Miami and picked an awesome beach. It's going to have some epic visuals!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How does Calvin describe his music in relation to capturing feelings?",
+   "now": 241,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.658661,
+     "text": "Calvin: Yeah, for sure! Recently, I've been really inspired by some of the struggles that people go through. It's made me dig deeper into my music to try to capture those feelings.",
+     "group_size": 1
+    },
+    {
+     "score": 0.418738,
+     "text": "Calvin: Hey Dave! The tour was amazing! I was so pumped from all the energy from the audience. This pic totally captures how I felt. Such an amazing time!",
+     "group_size": 1
+    },
+    {
+     "score": 0.298389,
+     "text": "Calvin: Hey Dave, long time no see! I just took my Ferrari for a service and it was so stressful. I'm kinda attached to it. Can you relate? What kind of hobbies give you a feeling of being restored?",
+     "group_size": 1
+    }
+   ]
+  }
+ ],
+ "passing": [
+  {
+   "set": "combo2/dev",
+   "kind": "noanswer",
+   "query": "에어컨 실외기 소음 난 날?",
+   "now": 67,
+   "decision": "abstained",
+   "top3": [
+    {
+     "score": 0.221116,
+     "text": "에어컨 필터 청소를 했는데 먼지가 엄청 나왔다.",
+     "group_size": 1
+    },
+    {
+     "score": 0.199059,
+     "text": "집 앞 공사 소음으로 7시 기상.",
+     "group_size": 1
+    },
+    {
+     "score": 0.180394,
+     "text": "집 앞 공사 소음 때문에 아침 일곱 시에 깼다.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "What is the recurring dream that Sam keeps having?",
+   "now": 240,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.945902,
+     "text": "Sam: That looks zen. Gonna go for some beach walks - thanks for the tip, Evan! I want to brag, I had that recurring dream again where I'm flying over skyscrapers!",
+     "group_size": 1
+    },
+    {
+     "score": 0.653203,
+     "text": "Evan: That does sound like an amazing dream! Maybe you should check out a dream interpretation book; it could offer some insights. Sweet dreams, Sam!",
+     "group_size": 1
+    },
+    {
+     "score": 0.319548,
+     "text": "Sam: Oh, I'll definitely be your cheerleader once I get some sleep, Evan! Funny you mention that, I had this amazing dream last night where I was soaring over skyscrapers. It felt incredible! Makes me wonder what it signifies...",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "multihop",
+   "query": "What is a stress reliever for Evan?",
+   "now": 240,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.954667,
+     "text": "Evan: It's been great! I find painting to be a great stress reliever. Here's what I did last week.",
+     "group_size": 1
+    },
+    {
+     "score": 0.710483,
+     "text": "Evan: Of course, Sam! Painting is a great way to relieve stress and be creative. It gives you the freedom to explore colors and textures and express feelings. I've been doing it for a few years now and it helps me find peace. But unfortunately it won't help you with your weight problem, besides painting I recommend exercising!",
+     "group_size": 1
+    },
+    {
+     "score": 0.407801,
+     "text": "Evan: Hey Sam, work stress can really get to you. Have you tried anything new to de-stress? Maybe picking up a hobby or something could help.",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "How did Calvin meet Frank Ocean?",
+   "now": 241,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.989753,
+     "text": "Calvin: Thanks, Dave! I had the opportunity to meet Frank Ocean at a music festival in Tokyo and we clicked. We've been speaking and sharing ideas we arranged a meeting and recorded a song in the studio at my mansion - it's been great!",
+     "group_size": 1
+    },
+    {
+     "score": 0.885931,
+     "text": "Calvin: Nope, not yet! I haven't been there before, but it's on my to-do list for after my tour with Frank Ocean ends. Can't wait to see them in person! Look at that snowy peak.",
+     "group_size": 1
+    },
+    {
+     "score": 0.87362,
+     "text": "Calvin: Thanks, Dave! The tour has been great, the energy from the crowd is awesome and jamming with Frank Ocean is a dream come true. It's been amazing!",
+     "group_size": 1
+    }
+   ]
+  },
+  {
+   "set": "locomo/dev",
+   "kind": "single",
+   "query": "Where did Dave come back from with insights on car modification on 1st September 2023?",
+   "now": 241,
+   "decision": "answered",
+   "top3": [
+    {
+     "score": 0.950497,
+     "text": "Dave: Hey Calvin! Been a while, what's up? I'm tied up with car stuff lately, yesterday I came back from San Francsico with some great insights and knowledge on car modification that I want to share with you! Changing things around, and giving an old car a new life - so satisfying!",
+     "group_size": 1
+    },
+    {
+     "score": 0.426616,
+     "text": "Dave: I've been working on this car, doing engine swaps and suspension modifications. Now I'm learning about body modifications. Giving this classic muscle car a modern twist is a challenge but so fun!",
+     "group_size": 1
+    },
+    {
+     "score": 0.172297,
+     "text": "Dave: Wow, Calvin, that car looks great! Working on cars really helps me relax, it's therapeutic to see them come back to life. I've been working on that Ford Mustang I found in a junkyard - it was in bad shape, but I knew it had potential.",
+     "group_size": 1
+    }
+   ]
+  }
+ ]
+}

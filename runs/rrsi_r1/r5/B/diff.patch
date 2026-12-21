@@ -1,0 +1,50 @@
+diff --git a/brain/calc/harness/english.py b/brain/calc/harness/english.py
+index bb25b22..e50bf5c 100644
+--- a/brain/calc/harness/english.py
++++ b/brain/calc/harness/english.py
+@@ -21,6 +21,7 @@ Two surface rules make one word one term before stemming (also data-independent)
+ """
+ 
+ import functools
++import re
+ 
+ # The closed class of English function words, one per literal.
+ STOPWORDS = frozenset((
+@@ -264,3 +265,24 @@ def normalise(tokens):
+                 t = stem(IRREGULAR.get(t, t))
+         out.append(t)
+     return out
++
++
++# A question that names the category of its answer ("what kind of music", "which types of
++# games") holds the category noun only as the frame of the question; the memory that answers it
++# names the instance ("jazz"), not the category. The noun is dropped from the query's terms when
++# it heads such an "of" phrase. Query side only: in memory text "kind" or "type" keeps its sense.
++_FRAME = re.compile(r"\b(kinds?|types?|sorts?)\s+of\b")
++
++
++def question_frame_terms(query):
++    """The normalised category nouns that frame the query ("kind of", "types of", "sort of")."""
++    return frozenset(normalise(_FRAME.findall(query.lower())))
++
++
++def without_frame(query_tokens, query):
++    """The query's lexical tokens without its question-frame nouns; whole when nothing remains."""
++    drop = question_frame_terms(query)
++    if not drop:
++        return query_tokens
++    rest = [t for t in query_tokens if t not in drop]
++    return rest or query_tokens
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index 06cbde4..21439f3 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -299,7 +299,7 @@ def search(store, query, now):
+     """Ranking of every group scoring > 0, best first."""
+     analyser = store["analyser"]
+     nv = visible_count(store["runs"], now)
+-    qtok = lexical_tokens(query, analyser)
++    qtok = english.without_frame(lexical_tokens(query, analyser), query)
+     named = dialogue.named_authors(store["author_terms"], qtok)
+     qtok = dialogue.without_named(qtok, store["author_terms"], named)
+     lex = lexical_scores(store, nv, qtok)
