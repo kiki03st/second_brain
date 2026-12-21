@@ -210,3 +210,31 @@ def test_load_train_sample_of_n_articles_and_rule_stores(tmp_path, monkeypatch):
     assert not {q["id"] for q in v["queries"]} & {q["id"] for q in t["queries"]}
     with pytest.raises(SystemExit):
         D.main(["--data", "v_kq", "--json", str(tmp_path / "x.json")])  # no --korquad
+
+
+# ---------------------------------------------------------------- R1 live rounds' fresh test set (T_KQ2)
+
+def test_t_kq2_is_the_r1_criteria_ranks():
+    assert K.T_KQ2 == (1120, 300)  # ranks 1121-1420 (docs/bench/rrsi_r1_criteria.md)
+    assert K.T_KQ[0] + K.T_KQ[1] <= K.T_KQ2[0]  # disjoint from T_kq and every earlier sample
+
+
+def test_t_kq2_store(tmp_path, monkeypatch):
+    r = train_raw()
+    order = hash_order([a["title"] for a in r["data"]])
+    b = json.dumps(r, ensure_ascii=False).encode("utf-8")
+    (tmp_path / K.TRAIN_FILE).write_bytes(b)
+    monkeypatch.setattr(K, "TRAIN_SHA256", hashlib.sha256(b).hexdigest())
+    monkeypatch.setattr(K, "T_KQ", (0, 2))
+    monkeypatch.setattr(K, "T_KQ2", (2, 3))
+    t = D.load_store("t_kq", str(tmp_path))
+    t2 = D.load_store("t_kq2", str(tmp_path))
+    docs = lambda st: {e["id"].split(":")[0] for e in st["episodes"]}  # noqa: E731
+    assert docs(t2) == {str(d) for d in order[2:5]}
+    assert not docs(t) & docs(t2)
+    assert not {q["id"] for q in t["queries"]} & {q["id"] for q in t2["queries"]}
+    # calibration on the even rank counted from the sample's start
+    dev = {str(d) for d in (order[2], order[4])}
+    assert all((q["split"] == "dev") == (q["gold"][0].split(":")[0] in dev) for q in t2["queries"])
+    with pytest.raises(SystemExit):
+        D.main(["--data", "t_kq2", "--json", str(tmp_path / "x.json")])  # no --korquad

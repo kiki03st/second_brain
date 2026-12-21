@@ -37,7 +37,8 @@ sample's start (with an even offset, the same as the even rank in the whole orde
 Selection-rule sets (`load(..., which="train", offset, n)`, docs/bench/rrsi_rule_criteria.md):
 V_KQ = 100 articles at hash ranks 561-660 (validation, read by the rules) and T_KQ = 280 articles
 at ranks 841-1120 (test), each built as the samples above (one store, dev on even rank from the
-sample's start, every question scored).
+sample's start, every question scored). T_KQ2 = 300 articles at ranks 1121-1420 (the R1 live
+rounds' fresh test set, docs/bench/rrsi_r1_criteria.md), built the same way.
 """
 
 import hashlib
@@ -59,6 +60,7 @@ SAMPLE2_OFFSET = 280  # the second train sample: hash ranks 281-560 (docs/bench/
 # the selection-rule rerun's sets (docs/bench/rrsi_rule_criteria.md): (offset, articles)
 V_KQ = (560, 100)   # validation: hash ranks 561-660
 T_KQ = (840, 280)   # test: hash ranks 841-1120
+T_KQ2 = (1120, 300)  # fresh test of the R1 live rounds: hash ranks 1121-1420 (rrsi_r1_criteria.md)
 KIND = "answerable"
 RUN = 1
 NOW = 2

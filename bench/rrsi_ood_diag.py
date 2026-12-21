@@ -1,6 +1,6 @@
 """Diagnose the RRSI harness's collapse on KLUE-MRC (out of distribution). Measurement only.
 
-    python -m bench.rrsi_ood_diag [--data sample|full|korquad|realtimeqa|v_kq|v_rt|t_kq|t_rt]
+    python -m bench.rrsi_ood_diag [--data sample|full|korquad|realtimeqa|v_kq|v_rt|t_kq|t_rt|t_kq2]
                                   [--korquad PATH]
                                   [--korquad-set dev|train] [--korquad-offset N]
                                   [--realtimeqa PATH] [--commits C1,C2,...]
@@ -24,6 +24,8 @@ sha256 of the id; docs/bench/rrsi_newdist_criteria.md).
 (docs/bench/rrsi_rule_criteria.md): v_kq the 100 KorQuAD train articles at sha256-of-title ranks
 561-660, t_kq the 280 at ranks 841-1120 (--korquad: the train file or its directory); v_rt
 Ko-RealtimeQA 2026-06..08, t_rt 2026-09..11, each built over its own months (--realtimeqa).
+--data t_kq2 is the R1 live rounds' fresh test set (docs/bench/rrsi_r1_criteria.md): the 300
+KorQuAD train articles at ranks 1121-1420, built as t_kq.
 
 --dump FILE writes one JSON line per run with each query's id, split, kind, gold rank, hit,
 answered and correct (ids and numbers only), for per-query comparisons such as sign tests.
@@ -64,10 +66,20 @@ H_0 decision) with its dev and all-query acc@1. It also counts how often the sec
 and, for a commit with the link-share check (graph.names_only, the hop fix), how often that check
 blocked a hop the unchecked rule would have made (`hop_blocked`).
 
+Temporal links (measurement only, exact): hs_temporal.temporal_arm rebuilds its link graph with
+build_links on every query that has a time window, materialising every pair of episodes whose runs
+differ by at most 2 before keeping each node's 10 best. On KLUE full (5310 paragraphs, all run 1)
+that is about 28M link tuples per such query, past the 5 GB per-process cap. run_one replaces
+hs_temporal.build_links with `lazy_build_links`: the same output (each node's links generated in
+the original order and cut with heapq.nsmallest, which equals sorted(...)[:n]; ties keep the
+original order), memoised per episode set. Every commit's harness uses the checkout's hs_temporal,
+so every arm gets the same replacement.
+
 KLUE files are read as JSON data only.
 """
 
 import argparse
+import heapq
 import json
 import math
 import multiprocessing as mp
@@ -119,18 +131,19 @@ def extract(commit, dest):
 
 # the selection-rule rerun's sets (docs/bench/rrsi_rule_criteria.md): V_* validation (read by
 # the rules), T_* test. *_kq: KorQuAD train hash-rank samples; *_rt: Ko-RealtimeQA month subsets.
-RULE_SETS = ("v_kq", "v_rt", "t_kq", "t_rt")
+RULE_SETS = ("v_kq", "v_rt", "t_kq", "t_rt", "t_kq2")
+KQ_SETS = ("v_kq", "t_kq", "t_kq2")
 
 
 def load_store(data, korquad=None, korquad_set="dev", korquad_offset=0, realtimeqa=None):
     """The store of `data` (bench.rrsi_eval shape): KLUE (`sample` or `full`), KorQuAD
     (`korquad_set` dev, or the train sample from hash rank `korquad_offset`), Ko-RealtimeQA
-    (from `realtimeqa`), or a selection-rule set (RULE_SETS: v_kq / t_kq from the KorQuAD train
+    (from `realtimeqa`), or a selection-rule set (RULE_SETS: v_kq / t_kq / t_kq2 from the KorQuAD train
     file at `korquad`, v_rt / t_rt from the Ko-RealtimeQA clone at `realtimeqa`)."""
-    if data in ("v_kq", "t_kq"):
+    if data in KQ_SETS:
         from bench import korquad as K
         from bench.rrsi_eval import _store
-        off, n = K.V_KQ if data == "v_kq" else K.T_KQ
+        off, n = {"v_kq": K.V_KQ, "t_kq": K.T_KQ, "t_kq2": K.T_KQ2}[data]
         eps, qs, _ = K.load(korquad, which="train", offset=off, n=n)
         return _store(eps, qs)
     if data in ("v_rt", "t_rt"):
@@ -288,6 +301,42 @@ def _num(x):
     return None if isinstance(x, float) and math.isinf(x) else x
 
 
+# ---------------------------------------------------------------- temporal links (exact, lazy)
+
+def lazy_build_links(episodes, _memo={}):
+    """hs_temporal.build_links(episodes), without materialising every pair: per episode its
+    links in the original append order (temporal neighbours by position, then causes), cut to
+    the LINKS_PER_NODE best by heapq.nsmallest (stable, = sorted(...)[:n]). Memoised on the
+    episodes' (id, run, caused_by)."""
+    from brain.calc import hs_temporal as T
+    key = tuple((e["id"], e.get("run"), tuple(e.get("caused_by") or ())) for e in episodes)
+    if key in _memo:
+        return _memo[key]
+    ids = {e["id"] for e in episodes}
+    timed = [e for e in episodes if e.get("run") is not None]
+    pos = {id(e): k for k, e in enumerate(timed)}
+    sort_key = lambda x: (-x[1] * x[2], x[0])  # noqa: E731
+
+    def gen(e):
+        k = pos.get(id(e))
+        if k is not None:
+            for j, b in enumerate(timed):
+                if j != k:
+                    diff = abs(e["run"] - b["run"])
+                    if diff <= T.TEMPORAL_MAX_DIFF:
+                        yield (b["id"], T.temporal_weight(diff), 1.0)
+        for cause in e.get("caused_by") or []:
+            if cause in ids:
+                yield (cause, T.CAUSAL_WEIGHT, T.CAUSAL_BOOST)
+    out = {}
+    for e in episodes:
+        out[e["id"]] = heapq.nsmallest(T.LINKS_PER_NODE, gen(e), key=sort_key)
+    if len(_memo) > 8:
+        _memo.clear()
+    _memo[key] = out
+    return out
+
+
 # ---------------------------------------------------------------- one run
 
 def run_one(task):
@@ -297,6 +346,8 @@ def run_one(task):
     t0 = time.perf_counter()
     h = E.load_harness(harness_root)
     pl = sys.modules["brain.calc.harness.pipeline"]
+    from brain.calc import hs_temporal
+    hs_temporal.build_links = lazy_build_links
     if not ablate(ablation):
         return {"label": label, "commit": commit, "ablation": ablation, "data": data,
                 "applicable": False}
@@ -419,7 +470,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=2, help="processes (at most 2 on a shared box)")
     ap.add_argument("--json", required=True)
     args = ap.parse_args(argv)
-    if args.data in ("korquad", "v_kq", "t_kq") and not args.korquad:
+    if args.data in ("korquad",) + KQ_SETS and not args.korquad:
         ap.error(f"--data {args.data} needs --korquad PATH")
     if args.data in ("realtimeqa", "v_rt", "t_rt") and not args.realtimeqa:
         ap.error(f"--data {args.data} needs --realtimeqa PATH")
