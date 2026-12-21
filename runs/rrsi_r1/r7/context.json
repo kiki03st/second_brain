@@ -1,0 +1,874 @@
+{
+ "t": 7,
+ "T": 8,
+ "b_t": 2,
+ "m": 2,
+ "delta": 0.04239951772418747,
+ "S_star": 0.5973758865248227,
+ "incumbent": {
+  "t": 7,
+  "label": "r6B",
+  "commit": "3142566615819e9c598b067522134c84797ea33b",
+  "S": 0.5973758865248227,
+  "C": 0.015997139665112573,
+  "v_kq": 0.8992197659297789,
+  "v_rt": 0.8519480519480519
+ },
+ "trajectory": [
+  {
+   "t": 0,
+   "S": 0.47860688956433634,
+   "C": 0.6242180481274302,
+   "commit": "44eb0032e74c66c2faac2ffe8e83ef2e9b3f3ef3",
+   "v_kq": 0.8983528391850889,
+   "v_rt": 0.7662337662337663,
+   "label": "H_0"
+  },
+  {
+   "t": 1,
+   "S": 0.4855369807497467,
+   "C": 0.6281544601810318,
+   "commit": "cc1b1327f7daaa9bd00ee53e2b20a7db58a8ba08",
+   "v_kq": 0.8979193758127438,
+   "v_rt": 0.8012987012987013,
+   "label": "r0A"
+  },
+  {
+   "t": 2,
+   "S": 0.5282674772036474,
+   "C": 0.7060781804351198,
+   "commit": "3cd68a13db4db38fbdf90f1c474146531a39f34a",
+   "v_kq": 0.8972691807542262,
+   "v_rt": 0.8545454545454545,
+   "label": "r1A"
+  },
+  {
+   "t": 3,
+   "S": 0.5768996960486322,
+   "C": 0.6340142368438242,
+   "commit": "62c985d93f67b57bf9a1b17d31a3f2ece227c377",
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "label": "r2A"
+  },
+  {
+   "t": 4,
+   "S": 0.5885511651469097,
+   "C": 0.692401242057493,
+   "commit": "6deb3abc29af1779cc992fd5d9ab121515e8d6b2",
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "label": "r3B"
+  },
+  {
+   "t": 5,
+   "S": 0.5946960486322188,
+   "C": 0.560594377185703,
+   "commit": "21317b7fdd4847d012136c2867d6ab806c24eb73",
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "label": "r4B"
+  },
+  {
+   "t": 6,
+   "S": 0.5957092198581561,
+   "C": 0.5874506779673652,
+   "commit": "fc3a6eb64e1453324c43d3824562ffbde2f1be79",
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "label": "r5A"
+  },
+  {
+   "t": 7,
+   "S": 0.5973758865248227,
+   "C": 0.015997139665112573,
+   "commit": "3142566615819e9c598b067522134c84797ea33b",
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8519480519480519,
+   "label": "r6B"
+  }
+ ],
+ "components": [
+  "tokenizer",
+  "lexical",
+  "graph",
+  "temporal",
+  "fusion",
+  "rescoring",
+  "decision",
+  "dedup",
+  "config",
+  "new_arm",
+  "index"
+ ],
+ "structural": [
+  "new_arm",
+  "index"
+ ],
+ "tried": [
+  "config",
+  "decision",
+  "dedup",
+  "fusion",
+  "graph",
+  "index",
+  "lexical",
+  "new_arm",
+  "rescoring",
+  "temporal",
+  "tokenizer"
+ ],
+ "untried": [],
+ "explore": {
+  "sigma": 1,
+  "untried": [],
+  "m_draft": 1,
+  "text": "Every component in K has been exercised at least once."
+ },
+ "reserved_slots": 0,
+ "prune_set": [
+  {
+   "component": "decision",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": [
+    {
+     "t": 1,
+     "edit_id": "E2",
+     "hypothesis": "After round 0 dropped the empty temporal arm from the fusion mean, plain queries score on the full logistic [0,1] while windowed queries are a mean with the temporal arm (a temporal-only match scores exactly 1/2), so the single fitted threshold (0.594) abstains on correct windowed hits; this is the likely source of combo2's +8 failures. The decision now fits one threshold per stratum (query names a time window or not), each on its own calibration queries, falling back to the pooled threshold for a stratum with fewer than 20 calibration queries. Equal thresholds reproduce the old rule. Targets digest mode 8.",
+     "delta_S": 0.04273
+    },
+    {
+     "t": 1,
+     "edit_id": "E3",
+     "hypothesis": "The logistic BM25 saturates (no-answer queries answered at 0.99), so the top score alone cannot tell a query whose key terms memory never saw from one it answers. The decision adds a gate on IDF-weighted query coverage of the top group (share of the query terms' idf mass in its best-covering member; a term absent from the visible store gets df=0 idf): answer iff coverage >= gate and top >= stratum threshold, gate chosen from a fixed 10-point grid {0,...,0.9} with ties to the smallest (gate 0 is the old rule). Unlike rejected r0B-E3 (additive margin term) this is a conjunctive gate on a feature that does not saturate. Targets digest mode 1.",
+     "delta_S": 0.04273
+    },
+    {
+     "t": 2,
+     "edit_id": "E3",
+     "hypothesis": "Coverage misses attribution because the named author also appears as an addressee. The decision now gates on effective coverage = coverage x f when the top memory is by an author other than the one the query names (else coverage), with f fitted from ATTRIBUTION_GRID {1, 0.75, 0.5, 0.25} jointly with the existing gate and per-stratum thresholds (f=1 tried first, so ties keep the old rule). Digest probe: cov x (spk ok ? 1 : 0.5) took LoCoMo 350->402 with question discount, combo2 unchanged.",
+     "delta_S": 0.048632
+    },
+    {
+     "t": 3,
+     "edit_id": "E3",
+     "hypothesis": "In a query with no parsed time window, a calendar term (a number, an ordinal like 1st/10th, or an English month/weekday name) that the visible store never holds says when something happened, which memory text rarely spells out; at df=0 it took the maximum idf and pulled coverage under the gate for answerable dated questions. Such terms are left out of the coverage mass (ranking unchanged). Queries with a window, and calendar terms the store does hold, are unchanged.",
+     "delta_S": 0.011651
+    }
+   ]
+  },
+  {
+   "component": "fusion",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": [
+    {
+     "t": 0,
+     "edit_id": "E3",
+     "hypothesis": "With no time window the temporal arm is empty yet still averaged in, capping the fused score at 0.5; leaving query-wide empty arms out of the mean puts window and no-window queries on one scale, so the single calibrated threshold separates answer from abstain better on combo2 (no ranking change within a query).",
+     "delta_S": 0.00693
+    }
+   ]
+  },
+  {
+   "component": "graph",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": [
+    {
+     "t": 3,
+     "edit_id": "E2",
+     "hypothesis": "Question then answer: in an attributed store, a turn whose query evidence sits in its question sentences asks someone about the topic, and the answer is the next turn (natural id order within a run, digit runs compared as numbers) by a different author. That reply's score becomes at least HANDOFF=0.8 x the question's fused score x its asked share, only if the query names no author or names the reply's author; the reply's coverage counts the question's terms. Never above the question's own fused score; no-op on stores without recurring speaker headers.",
+     "delta_S": 0.011651
+    }
+   ]
+  },
+  {
+   "component": "index",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": [
+    {
+     "t": 3,
+     "edit_id": "E1",
+     "hypothesis": "In an attributed store (recurring '<name>: ' headers, dialogue.attribution) the author header is metadata, not text: only each memory's body is indexed, and the header terms of the authors a query names are dropped from its lexical terms (kept when nothing else would remain). Attribution (ATTR_WEIGHT, decision factor) already carries who wrote a memory, so content-free turns like '<name>: You bet!' stop ranking on the name alone and BM25/coverage rank on content. Stores without recurring headers (Korean memos, plain notes) are indexed and queried exactly as before.",
+     "delta_S": 0.011651
+    }
+   ]
+  },
+  {
+   "component": "lexical",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": [
+    {
+     "t": 0,
+     "edit_id": "E2",
+     "hypothesis": "English inflections split one term into several (jog/jogging/jogs; 340 OOV query tokens share a prefix with a vocabulary token). Porter (1980) stemming of Latin-script tokens on both sides lets inflected forms match.",
+     "delta_S": 0.00693
+    }
+   ]
+  },
+  {
+   "component": "new_arm",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": []
+  },
+  {
+   "component": "temporal",
+   "recent_best_gain": null,
+   "accepted_edits_in_incumbent": []
+  }
+ ],
+ "history": [
+  {
+   "t": 0,
+   "variant": "r0A",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "Kiwi keeps every Latin-script word (SL), so English queries match on function words (45% of LoCoMo query tokens). Dropping the closed class of English function words and contraction fragments from both index and query makes BM25 rank on content words, and feeds mem0's logistic curve the content-token count.",
+   "S": 0.485537,
+   "delta_S": 0.00693,
+   "delta_C": 0.006306,
+   "v_kq": 0.8979193758127438,
+   "v_rt": 0.8012987012987013,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "r0A",
+   "edit_id": "E2",
+   "component": "lexical",
+   "hypothesis": "English inflections split one term into several (jog/jogging/jogs; 340 OOV query tokens share a prefix with a vocabulary token). Porter (1980) stemming of Latin-script tokens on both sides lets inflected forms match.",
+   "S": 0.485537,
+   "delta_S": 0.00693,
+   "delta_C": 0.006306,
+   "v_kq": 0.8979193758127438,
+   "v_rt": 0.8012987012987013,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "r0A",
+   "edit_id": "E3",
+   "component": "fusion",
+   "hypothesis": "With no time window the temporal arm is empty yet still averaged in, capping the fused score at 0.5; leaving query-wide empty arms out of the mean puts window and no-window queries on one scale, so the single calibrated threshold separates answer from abstain better on combo2 (no ranking change within a query).",
+   "S": 0.485537,
+   "delta_S": 0.00693,
+   "delta_C": 0.006306,
+   "v_kq": 0.8979193758127438,
+   "v_rt": 0.8012987012987013,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "r0B",
+   "edit_id": "E1",
+   "component": "temporal",
+   "hypothesis": "The temporal arm adds rank-1 credit (0.5) to episodes with no word overlap, so windowed no-answer queries get answered by unrelated in-window episodes. Using hindsight's proximity to the window only for lexically matched episodes keeps time as evidence about relevant episodes, not relevance by itself.",
+   "S": 0.464326,
+   "delta_S": -0.014281,
+   "delta_C": 0.056335,
+   "v_kq": 0.8983528391850889,
+   "v_rt": 0.7961038961038961,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "r0B",
+   "edit_id": "E2",
+   "component": "fusion",
+   "hypothesis": "Averaging an empty temporal arm caps no-window scores at 0.5 while windowed queries score >= 0.5, so one answer threshold cannot fit both. Fusing multiplicatively (logistic BM25 scaled into [0.5, 1] by window proximity; lexical alone when no window) puts every query on the same score scale and keeps in-window matches ahead of equal out-of-window ones.",
+   "S": 0.464326,
+   "delta_S": -0.014281,
+   "delta_C": 0.056335,
+   "v_kq": 0.8983528391850889,
+   "v_rt": 0.7961038961038961,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "variant": "r0B",
+   "edit_id": "E3",
+   "component": "decision",
+   "hypothesis": "The absolute top score barely separates answerable from no-answer queries. Adding the top-1/top-2 margin (evidence = top + w * margin, w fitted from a small fixed grid that includes 0, threshold fitted as before) lets the decision use how clearly the top hit stands out; w = 0 reduces to the old rule.",
+   "S": 0.464326,
+   "delta_S": -0.014281,
+   "delta_C": 0.056335,
+   "v_kq": 0.8983528391850889,
+   "v_rt": 0.7961038961038961,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  },
+  {
+   "t": 1,
+   "variant": "r1A",
+   "edit_id": "E1",
+   "component": "rescoring",
+   "hypothesis": "Memories hold several versions of a fact; when versions carry the same evidence the newest is the one a user means. Exact score ties now go to the newest group instead of the oldest id, and when the query carries a standard present/latest cue (Korean 지금/현재/요즘/요새/최근/최신/근래/이제, English now/currently/current/latest/newest/recent/recently/nowadays/these days), the newest group whose best member matches every query term the top group's best member matches is moved to the top with the top score. BM25 length/frequency differences between such versions should not outweigh recency. Targets digest mode 6 (combo2 recent/update ties, 26 failures).",
+   "S": 0.528267,
+   "delta_S": 0.04273,
+   "delta_C": 0.124052,
+   "v_kq": 0.8972691807542262,
+   "v_rt": 0.8545454545454545,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0427 > delta 0.0424; cost change +0.124 <= budget 1.005 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 1,
+   "variant": "r1A",
+   "edit_id": "E2",
+   "component": "decision",
+   "hypothesis": "After round 0 dropped the empty temporal arm from the fusion mean, plain queries score on the full logistic [0,1] while windowed queries are a mean with the temporal arm (a temporal-only match scores exactly 1/2), so the single fitted threshold (0.594) abstains on correct windowed hits; this is the likely source of combo2's +8 failures. The decision now fits one threshold per stratum (query names a time window or not), each on its own calibration queries, falling back to the pooled threshold for a stratum with fewer than 20 calibration queries. Equal thresholds reproduce the old rule. Targets digest mode 8.",
+   "S": 0.528267,
+   "delta_S": 0.04273,
+   "delta_C": 0.124052,
+   "v_kq": 0.8972691807542262,
+   "v_rt": 0.8545454545454545,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0427 > delta 0.0424; cost change +0.124 <= budget 1.005 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 1,
+   "variant": "r1A",
+   "edit_id": "E3",
+   "component": "decision",
+   "hypothesis": "The logistic BM25 saturates (no-answer queries answered at 0.99), so the top score alone cannot tell a query whose key terms memory never saw from one it answers. The decision adds a gate on IDF-weighted query coverage of the top group (share of the query terms' idf mass in its best-covering member; a term absent from the visible store gets df=0 idf): answer iff coverage >= gate and top >= stratum threshold, gate chosen from a fixed 10-point grid {0,...,0.9} with ties to the smallest (gate 0 is the old rule). Unlike rejected r0B-E3 (additive margin term) this is a conjunctive gate on a feature that does not saturate. Targets digest mode 1.",
+   "S": 0.528267,
+   "delta_S": 0.04273,
+   "delta_C": 0.124052,
+   "v_kq": 0.8972691807542262,
+   "v_rt": 0.8545454545454545,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0427 > delta 0.0424; cost change +0.124 <= budget 1.005 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 1,
+   "variant": "r1B",
+   "edit_id": "E1",
+   "component": "new_arm",
+   "hypothesis": "Exact-term BM25 cannot match a paraphrase (애인/여자친구, 통화/전화, 도어/도어락). Kiwi's CoNg morpheme similarity already links these pairs; letting each Hangul query term also match store terms with similarity >= 0.65 at weight similarity^2 (best of exact and soft per query term and document, so no double credit) lets paraphrased memories rank. Latin terms are not expanded, so English scoring is unchanged.",
+   "S": 0.485294,
+   "delta_S": -0.000243,
+   "delta_C": 0.128916,
+   "v_kq": null,
+   "v_rt": null,
+   "outcome": "REJECTED",
+   "bundle": 2,
+   "detail": "no validation measurement: ['v_kq', 'v_rt']"
+  },
+  {
+   "t": 1,
+   "variant": "r1B",
+   "edit_id": "E2",
+   "component": "rescoring",
+   "hypothesis": "Conversation turns that merely ask about a topic ('What type are they?') outrank the turns that state the fact. Discounting each episode's fused score by up to 0.5 in proportion to the share of its matched query-term evidence that occurs only in its question sentences (sentences ending in '?') demotes question echoes and leaves episodes that ask nothing unchanged.",
+   "S": 0.485294,
+   "delta_S": -0.000243,
+   "delta_C": 0.128916,
+   "v_kq": null,
+   "v_rt": null,
+   "outcome": "REJECTED",
+   "bundle": 2,
+   "detail": "no validation measurement: ['v_kq', 'v_rt']"
+  },
+  {
+   "t": 2,
+   "variant": "r2A",
+   "edit_id": "E1",
+   "component": "rescoring",
+   "hypothesis": "A memory whose evidence for the query sits only in its question sentences (ending in '?' or the full-width '?') asks about the topic rather than stating it. Each episode loses up to Q_DISCOUNT=0.5 of its fused score in proportion to the share of its BM25 evidence (exact terms) from terms that occur only in its questions; episodes that ask nothing are unchanged. Port of r1B-E2 without soft matching (digest: free on combo2, LoCoMo 319->334). Works the same for Korean and English text.",
+   "S": 0.5769,
+   "delta_S": 0.048632,
+   "delta_C": -0.102062,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0486 > delta 0.0424; cost change -0.102 <= budget 1.123 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 2,
+   "variant": "r2A",
+   "edit_id": "E2",
+   "component": "rescoring",
+   "hypothesis": "Who-said-it: a transcript-like store writes its author as a header ('<name>: text'). When at least two names each head >=2 memories and headed memories are >= half the store, the store is attributed; a query whose lexical terms contain an author's name asks what that author said or did, so memories by a different known author (which only mention or address the named one) are scaled by ATTR_WEIGHT=0.8. Stores without recurring headers (plain notes, Korean memos, one-off 'title: text' lines) are not attributed and rank exactly as before; queries naming no author are unchanged. Digest mode 2: top turn by another speaker in 211/764 answerable queries with only 8 hits.",
+   "S": 0.5769,
+   "delta_S": 0.048632,
+   "delta_C": -0.102062,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0486 > delta 0.0424; cost change -0.102 <= budget 1.123 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 2,
+   "variant": "r2A",
+   "edit_id": "E3",
+   "component": "decision",
+   "hypothesis": "Coverage misses attribution because the named author also appears as an addressee. The decision now gates on effective coverage = coverage x f when the top memory is by an author other than the one the query names (else coverage), with f fitted from ATTRIBUTION_GRID {1, 0.75, 0.5, 0.25} jointly with the existing gate and per-stratum thresholds (f=1 tried first, so ties keep the old rule). Digest probe: cov x (spk ok ? 1 : 0.5) took LoCoMo 350->402 with question discount, combo2 unchanged.",
+   "S": 0.5769,
+   "delta_S": 0.048632,
+   "delta_C": -0.102062,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0486 > delta 0.0424; cost change -0.102 <= budget 1.123 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 2,
+   "variant": "r2B",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "Kiwi tags some Korean words NNG/VA that carry no topic in a question about memory: the existential 있 (VA; its VV reading is already a light verb), the generic time nouns heading a relative clause (때, 날, 적: '...할 때', '...한 날'), and the present/latest adverbial nouns that only ask for recency (최근, 요즘, 요새, 최신, 근래, 지금, 현재, 이제, 마지막; recency.py still reads them from the raw query). As BM25 terms they rank any memory that happens to say 때 or 마지막 alongside the topical one and inflate the query length mem0's logistic curve divides by, which pushes correct top hits under the answer threshold. Dropping this closed class from index and query (korean.py) is a standard stop-word rule, like english.py's; English text is unchanged. combo2 alone: 220 -> 221 (with E3's cue word: 223).",
+   "S": 0.556601,
+   "delta_S": 0.028333,
+   "delta_C": -0.054452,
+   "v_kq": 0.517988729952319,
+   "v_rt": 0.8168831168831169,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "validation floor: v_kq 0.5180 < incumbent 0.8973 - 0.005, v_rt 0.8169 < incumbent 0.8545 - 0.005"
+  },
+  {
+   "t": 2,
+   "variant": "r2B",
+   "edit_id": "E2",
+   "component": "graph",
+   "hypothesis": "Memories often name a thing in two steps: a bridge episode says who a description refers to ('my old teacher is <name>'), a later one says what happened to <name> without the description. The query matches only the bridge; the episode it wants shares no query word (all 17 combo2 multihop misses are unranked, rank 0). When the top group's best member matches the query lexically and holds a proper noun (Kiwi NNP, >= 2 characters) the query lacks and at most 3 visible episodes hold, the group holding it with no query evidence of its own (most link idf, ties newest) goes first at the bridge's score, the bridge second (graph.py). The hop is never scored above the bridge, so the decision threshold sees the same evidence as before; no proper noun, no change (English text: Kiwi tags it SL, so LoCoMo is untouched). combo2: 223 -> 231 (multihop 0 -> 8; one false hop through a one-syllable surname fixed by the 2-character floor).",
+   "S": 0.556601,
+   "delta_S": 0.028333,
+   "delta_C": -0.054452,
+   "v_kq": 0.517988729952319,
+   "v_rt": 0.8168831168831169,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "validation floor: v_kq 0.5180 < incumbent 0.8973 - 0.005, v_rt 0.8169 < incumbent 0.8545 - 0.005"
+  },
+  {
+   "t": 2,
+   "variant": "r2B",
+   "edit_id": "E3",
+   "component": "rescoring",
+   "hypothesis": "r1A's recency rule moves the newest 'version' to the top only if it matches every query term the top group matches. The terms versions differ on are exactly the ones asking what happened (얘기, 말, 사다, 가다, 요일), so the true newest version was excluded in most combo2 recent/update misses. A version now needs at least half of the IDF mass of the query terms the top group matches (a majority of its evidence, not all of it). 마지막 ('the last time') joins the standard present/latest cues. English cue words are unchanged; the relaxed cohort applies to English queries with a cue too. combo2: 231 -> 237 (recent 10 -> 5 misses, update 7 -> 4; the re-fitted plain threshold 0.889 -> 0.812 trades 4 noanswer for 3 hits).",
+   "S": 0.556601,
+   "delta_S": 0.028333,
+   "delta_C": -0.054452,
+   "v_kq": 0.517988729952319,
+   "v_rt": 0.8168831168831169,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "validation floor: v_kq 0.5180 < incumbent 0.8973 - 0.005, v_rt 0.8169 < incumbent 0.8545 - 0.005"
+  },
+  {
+   "t": 3,
+   "variant": "r3A",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "Port of r2B-E1. Kiwi tags some Korean words NNG/VA that carry no topic in a question about memory: the existential 있, the generic time nouns heading a relative clause (때, 날, 적), and the present/latest adverbial nouns that only ask for recency (최근, 요즘, 요새, 최신, 근래, 지금, 현재, 이제, 마지막; recency.py still reads them from the raw query). Dropping this closed class from index and query (korean.py) is a standard stop-word rule; English text is unchanged, so LoCoMo is untouched.",
+   "S": 0.605233,
+   "delta_S": 0.028333,
+   "delta_C": 0.071813,
+   "v_kq": 0.5177719982661465,
+   "v_rt": 0.8155844155844156,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "validation floor: v_kq 0.5178 < incumbent 0.8971 - 0.005, v_rt 0.8156 < incumbent 0.8519 - 0.005"
+  },
+  {
+   "t": 3,
+   "variant": "r3A",
+   "edit_id": "E2",
+   "component": "graph",
+   "hypothesis": "Port of r2B-E2. A bridge episode says who a description refers to; a later one talks about that name without the description. When the top group's best member matches the query lexically and holds a proper noun (Kiwi NNP, >= 2 chars) the query lacks and at most 3 visible episodes hold, the group holding it with no query evidence of its own goes first at the bridge's score, the bridge second (graph.py). Coverage is the bridge's and hop's together; attribution (other_author) is taken from the bridge, not the hop. English names are tagged SL, so LoCoMo is untouched.",
+   "S": 0.605233,
+   "delta_S": 0.028333,
+   "delta_C": 0.071813,
+   "v_kq": 0.5177719982661465,
+   "v_rt": 0.8155844155844156,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "validation floor: v_kq 0.5178 < incumbent 0.8971 - 0.005, v_rt 0.8156 < incumbent 0.8519 - 0.005"
+  },
+  {
+   "t": 3,
+   "variant": "r3A",
+   "edit_id": "E3",
+   "component": "rescoring",
+   "hypothesis": "Port of r2B-E3, made compatible with r2A's discounts. Under a present/latest cue (마지막 added), a group is a version of the top fact if its best member matches at least half of the IDF mass of the query terms the top group matches (was: all of them). Groups whose best member is weak evidence, i.e. by an author the query does not name or with asked share >= 0.5 (ASKED_WEAK), are excluded from the cohort, so recency never re-promotes a memory the question-only discount or speaker attribution demoted; if no group qualifies, the order is unchanged.",
+   "S": 0.605233,
+   "delta_S": 0.028333,
+   "delta_C": 0.071813,
+   "v_kq": 0.5177719982661465,
+   "v_rt": 0.8155844155844156,
+   "outcome": "REJECTED",
+   "bundle": 3,
+   "detail": "validation floor: v_kq 0.5178 < incumbent 0.8971 - 0.005, v_rt 0.8156 < incumbent 0.8519 - 0.005"
+  },
+  {
+   "t": 3,
+   "variant": "r3B",
+   "edit_id": "E1",
+   "component": "index",
+   "hypothesis": "In an attributed store (recurring '<name>: ' headers, dialogue.attribution) the author header is metadata, not text: only each memory's body is indexed, and the header terms of the authors a query names are dropped from its lexical terms (kept when nothing else would remain). Attribution (ATTR_WEIGHT, decision factor) already carries who wrote a memory, so content-free turns like '<name>: You bet!' stop ranking on the name alone and BM25/coverage rank on content. Stores without recurring headers (Korean memos, plain notes) are indexed and queried exactly as before.",
+   "S": 0.588551,
+   "delta_S": 0.011651,
+   "delta_C": 0.092091,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0117 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.6461 > 0 (nu=1)"
+  },
+  {
+   "t": 3,
+   "variant": "r3B",
+   "edit_id": "E2",
+   "component": "graph",
+   "hypothesis": "Question then answer: in an attributed store, a turn whose query evidence sits in its question sentences asks someone about the topic, and the answer is the next turn (natural id order within a run, digit runs compared as numbers) by a different author. That reply's score becomes at least HANDOFF=0.8 x the question's fused score x its asked share, only if the query names no author or names the reply's author; the reply's coverage counts the question's terms. Never above the question's own fused score; no-op on stores without recurring speaker headers.",
+   "S": 0.588551,
+   "delta_S": 0.011651,
+   "delta_C": 0.092091,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0117 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.6461 > 0 (nu=1)"
+  },
+  {
+   "t": 3,
+   "variant": "r3B",
+   "edit_id": "E3",
+   "component": "decision",
+   "hypothesis": "In a query with no parsed time window, a calendar term (a number, an ordinal like 1st/10th, or an English month/weekday name) that the visible store never holds says when something happened, which memory text rarely spells out; at df=0 it took the maximum idf and pulled coverage under the gate for answerable dated questions. Such terms are left out of the coverage mass (ranking unchanged). Queries with a window, and calendar terms the store does hold, are unchanged.",
+   "S": 0.588551,
+   "delta_S": 0.011651,
+   "delta_C": 0.092091,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 3,
+   "detail": "admissible: gain +0.0117 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.6461 > 0 (nu=1)"
+  },
+  {
+   "t": 3,
+   "variant": "r3V0",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "Port of r2B-E1. Kiwi tags some Korean words NNG/VA that carry no topic in a question about memory: the existential 있, the generic time nouns heading a relative clause (때, 날, 적), and the present/latest adverbial nouns that only ask for recency (최근, 요즘, 요새, 최신, 근래, 지금, 현재, 이제, 마지막; recency.py still reads them from the raw query). Dropping this closed class from index and query (korean.py) is a standard stop-word rule; English text is unchanged, so LoCoMo is untouched.",
+   "S": 0.5919,
+   "delta_S": 0.015,
+   "delta_C": -0.014939,
+   "v_kq": 0.8916341569137408,
+   "v_rt": 0.8506493506493507,
+   "outcome": "REJECTED",
+   "bundle": 2,
+   "detail": "validation floor: v_kq 0.8916 < incumbent 0.8971 - 0.005"
+  },
+  {
+   "t": 3,
+   "variant": "r3V0",
+   "edit_id": "E2",
+   "component": "rescoring",
+   "hypothesis": "Port of r2B-E3, made compatible with r2A's discounts. Under a present/latest cue (마지막 added), a group is a version of the top fact if its best member matches at least half of the IDF mass of the query terms the top group matches (was: all of them). Groups whose best member is weak evidence, i.e. by an author the query does not name or with asked share >= 0.5 (ASKED_WEAK), are excluded from the cohort, so recency never re-promotes a memory the question-only discount or speaker attribution demoted; if no group qualifies, the order is unchanged.",
+   "S": 0.5919,
+   "delta_S": 0.015,
+   "delta_C": -0.014939,
+   "v_kq": 0.8916341569137408,
+   "v_rt": 0.8506493506493507,
+   "outcome": "REJECTED",
+   "bundle": 2,
+   "detail": "validation floor: v_kq 0.8916 < incumbent 0.8971 - 0.005"
+  },
+  {
+   "t": 4,
+   "variant": "r4A",
+   "edit_id": "E1",
+   "component": "index",
+   "hypothesis": "Port of r3B-E1 onto r3A. In an attributed store (recurring '<name>: ' headers, dialogue.attribution) the author header is metadata, not text: only each memory's body is indexed, and the header terms of the authors a query names are dropped from its lexical terms (kept when nothing else would remain). Attribution (ATTR_WEIGHT, decision factor) already carries who wrote a memory, so content-free turns like '<name>: You bet!' stop ranking on the name alone, and BM25, coverage and the recency cohort's matched mass rank on content. The named authors' header terms still count as named for the proper-noun second hop, so a bridge's addressee name is never a link. Stores without recurring headers (Korean memos, plain notes) are indexed and queried exactly as before, so the Korean stop-morphemes are unaffected.",
+   "S": null,
+   "delta_S": null,
+   "delta_C": null,
+   "v_kq": null,
+   "v_rt": null,
+   "outcome": "does_not_apply",
+   "bundle": 2,
+   "detail": "does_not_apply"
+  },
+  {
+   "t": 4,
+   "variant": "r4A",
+   "edit_id": "E2",
+   "component": "graph",
+   "hypothesis": "Port of r3B-E2 onto r3A. Question then answer: in an attributed store, a turn whose query evidence sits in its question sentences asks someone about the topic, and the answer is the next turn (natural id order within a run) by a different author. That reply's score becomes at least HANDOFF=0.8 x the question's fused score x its asked share, only if the query names no author or names the reply's author. A lifted reply is not weak evidence (it may join the recency cohort; the question stays weak), and its evidence tokens (coverage, cohort matching, chain coverage) include the question's. Never above the question's own fused score; no-op on stores without recurring speaker headers.",
+   "S": null,
+   "delta_S": null,
+   "delta_C": null,
+   "v_kq": null,
+   "v_rt": null,
+   "outcome": "does_not_apply",
+   "bundle": 2,
+   "detail": "does_not_apply"
+  },
+  {
+   "t": 4,
+   "variant": "r4B",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "One English word became several BM25 terms, so query and memory missed each other. (a) Kiwi glues a sentence-final period to the last word ('home.', 'wait...'), so about 2% of English memory tokens escaped the stop list and stemmer and never matched the bare word; trailing dots are stripped from an otherwise alphabetic token (abbreviations with inner dots stay whole). (b) Porter strips only regular suffixes, so irregular past forms never met their verb (went/go, won/win, saw/seen/see); the standard table of common English irregular verbs maps past and participle forms to the base before stemming, except a form that is itself a base in the table (lay). (c) Negative contraction fragments (don, won, isn, ...) are dropped only when 't' follows, so 'won' as the past of 'win' and names like 'Don' are kept. Korean text is unchanged.",
+   "S": 0.594696,
+   "delta_S": 0.006145,
+   "delta_C": -0.071893,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "outcome": "ACCEPTED",
+   "bundle": 2,
+   "detail": "admissible: gain +0.0061 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3728 > 0 (nu=0)"
+  },
+  {
+   "t": 4,
+   "variant": "r4B",
+   "edit_id": "E2",
+   "component": "config",
+   "hypothesis": "BM25_B 0.75 -> 0.5. The default assumes long documents are verbose (same topic, more words); a memory is one note or one dialogue turn, where extra length is extra scope, so full length normalisation lets a three-word turn repeating a common query word ('Take care!') outrank the longer turn that holds the rare term (digest mode 1, 5 traces). Halving the normalisation keeps some protection against long turns matching on common words; the thresholds and gate are refitted by calibrate as before.",
+   "S": 0.594696,
+   "delta_S": 0.006145,
+   "delta_C": -0.071893,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "outcome": "ACCEPTED",
+   "bundle": 2,
+   "detail": "admissible: gain +0.0061 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3728 > 0 (nu=0)"
+  },
+  {
+   "t": 5,
+   "variant": "r5A",
+   "edit_id": "E1",
+   "component": "rescoring",
+   "hypothesis": "When a query names two authors of an attributed store, attribution switched off (neither author's memories were down-weighted and the decision's other-author factor never applied), although the second name usually follows an addressee preposition ('what did A share with B', 'given to B', 'make for B', 'say about B') and marks the person spoken to or about, not the speaker. A named author whose every mention follows to / with / for / about is dropped from the actors while another named author remains (names joined by 'and' stay co-subjects; a query naming only addressees is unchanged), so the actor's turns are preferred and the addressee's name stays a text term that matches turns addressing them. Closed-class English syntax only; stores without author headers (all Korean validation stores) are untouched.",
+   "S": 0.595709,
+   "delta_S": 0.001013,
+   "delta_C": 0.047907,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "outcome": "ACCEPTED",
+   "bundle": 1,
+   "detail": "admissible: gain +0.0010 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.1068 > 0 (nu=0)"
+  },
+  {
+   "t": 5,
+   "variant": "r5B",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "A question that names the category of its answer ('what kind of music', 'which types of games', 'what sort of car') holds the category noun only as the frame of the question; the memory that answers it names the instance, so the noun mostly matches turns that use it in another sense or merely ask about the category (digest class 10: 'type' decides trace #19's wrong top). Query side only, an English noun kind/type/sort (singular or plural) heading an 'of' phrase is dropped from the lexical terms (and so from BM25, coverage and the recency cohort); the tokens stay whole if nothing else remains. Memory text is indexed unchanged. Korean text has no such Latin tokens, so the Korean validation sets are unaffected except for Latin-script queries with this phrase. Own evolve check (1 run): S 0.5937 (incumbent 0.5947), combo2 217/300 unchanged, LoCoMo 458/987 (incumbent 460), R@3 0.6361 (0.6348), MRR 0.5619 (0.5618).",
+   "S": 0.593683,
+   "delta_S": -0.001013,
+   "delta_C": 0.057224,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "outcome": "REJECTED",
+   "bundle": 1,
+   "detail": "cost rule failed: gain -0.0010 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -0.3171 <= 0 (nu=0)"
+  },
+  {
+   "t": 6,
+   "variant": "r6A",
+   "edit_id": "E1",
+   "component": "tokenizer",
+   "hypothesis": "Porter (1980) strips -ly only inside -ally/-ently/-ousli-type suffixes, so adverbs never meet their adjective (regularly->regularli vs regular, fondly->fondli vs fond, smoothly, monthly, weekly). Porter2's published Step 2 li-ending rule deletes a final 'li' left after the longer Step 2 suffixes when one of c d e g h k m n r t precedes it and the stem keeps a measure > 0, with Snowball's exception words (early, only, singly, ugly, idly, gently) kept as Porter leaves them. Latin-script tokens only, index and query sides; Korean text is unchanged.",
+   "S": 0.595709,
+   "delta_S": 0.0,
+   "delta_C": 0.026753,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "outcome": "REJECTED",
+   "bundle": 1,
+   "detail": "cost rule failed: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -0.0535 <= 0 (nu=0)"
+  },
+  {
+   "t": 6,
+   "variant": "r6B",
+   "edit_id": "E1",
+   "component": "dedup",
+   "hypothesis": "Dedup compared every pair of earlier memories with nx_contrast's full score matrix and a sorted alignment (O(n^2 a b log ab) per store; ~90% of build time on a dialogue store of a few hundred turns). Kiwi's CoNg lookup fails for every form it cannot resolve (all Latin words and numbers, many short Hangul forms), so such a token can only match an equal form; an upper bound on the soft score from equal forms plus resolvable-to-resolvable pairs rejects most pairs without the matrix, a negation mismatch is a veto without it, and the alignment for the contrast veto is built only when the soft score passes MERGE. The merge decisions, groups and rankings are exactly those of nx_contrast.decide_tokens (checked on Korean memos and English dialogue), so accuracy on every set is unchanged and cost per query falls (dC < 0), with no transfer risk.",
+   "S": 0.597376,
+   "delta_S": 0.001667,
+   "delta_C": -0.972769,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 2,
+   "detail": "admissible: gain +0.0017 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.2789 > 0 (nu=0)"
+  },
+  {
+   "t": 6,
+   "variant": "r6B",
+   "edit_id": "E2",
+   "component": "rescoring",
+   "hypothesis": "The recency rule promotes the newest version of the top fact only when it matches every query term the top matches, and that set included the Korean cue words themselves (최근, 요즘 are NNG BM25 terms) and the query's predicates (다니다, 바뀌다, 사다), which are exactly the words versions phrase differently, so the cohort was usually the top alone (digest class 5, combo2 recent 12/21 and update 6/17 failing). Korean change words (바뀌다, 바꾸다, 변경, 새로) now also cue a request for the newest version ('담당자 바뀐 사람' was not a cue), and the Korean cue words plus the query's Korean predicates (Kiwi VV/VA/VX/VCP/VCN) are left out of the version match; every remaining (nominal) term the top matches must still be matched, so versions share the topic and a different fact is not promoted. Latin terms carry no POS (all SL), so English queries keep the full match (exempting English cue stems cost LoCoMo 3 queries in a check run). Closed-class words only; queries without a cue are unchanged.",
+   "S": 0.597376,
+   "delta_S": 0.001667,
+   "delta_C": -0.972769,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8519480519480519,
+   "outcome": "ACCEPTED",
+   "bundle": 2,
+   "detail": "admissible: gain +0.0017 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.2789 > 0 (nu=0)"
+  }
+ ],
+ "rule": {
+  "name": "R1",
+  "text": "Selection rule R1 (brain/calc/rrsi_rules.py). A candidate is judged on evolve S exactly as before (Algorithm 2: floor S' >= S* - delta, then the cost rule: if dS > delta, the relative cost change dC <= 0.15 + 20 dS; otherwise 200 dS - 2 dC + 0.5 nu > 0). In addition it is admissible only if its acc@1 on each of two validation sets is >= the incumbent's - 0.005: V_kq (Korean encyclopedia paragraphs, one memory per paragraph, every question answerable) and V_rt (Korean news articles, one memory per article, a third of the questions have no answer in the store). Among admissible candidates the highest evolve S wins (the first listed wins a tie). Validation queries and texts are never shown; only the two acc@1 numbers per candidate are.",
+  "val_floor": 0.005
+ },
+ "S_star_note": "S* is the best evolve S accepted so far on this line",
+ "candidates": [
+  {
+   "t": 0,
+   "candidate": "r0A",
+   "S": 0.485537,
+   "v_kq": 0.8979193758127438,
+   "v_rt": 0.8012987012987013,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0069 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3734 > 0 (nu=0)"
+  },
+  {
+   "t": 0,
+   "candidate": "r0B",
+   "S": 0.464326,
+   "v_kq": 0.8983528391850889,
+   "v_rt": 0.7961038961038961,
+   "verdict": "REJECTED",
+   "reason": "cost rule failed: gain -0.0143 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -2.9688 <= 0 (nu=0)"
+  },
+  {
+   "t": 1,
+   "candidate": "r1A",
+   "S": 0.528267,
+   "v_kq": 0.8972691807542262,
+   "v_rt": 0.8545454545454545,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0427 > delta 0.0424; cost change +0.124 <= budget 1.005 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 1,
+   "candidate": "r1B",
+   "S": 0.485294,
+   "v_kq": null,
+   "v_rt": null,
+   "verdict": "REJECTED",
+   "reason": "no validation measurement: ['v_kq', 'v_rt']"
+  },
+  {
+   "t": 2,
+   "candidate": "r2A",
+   "S": 0.5769,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0486 > delta 0.0424; cost change -0.102 <= budget 1.123 (0.15 + 20.0 * dS)"
+  },
+  {
+   "t": 2,
+   "candidate": "r2B",
+   "S": 0.556601,
+   "v_kq": 0.517988729952319,
+   "v_rt": 0.8168831168831169,
+   "verdict": "REJECTED",
+   "reason": "validation floor: v_kq 0.5180 < incumbent 0.8973 - 0.005, v_rt 0.8169 < incumbent 0.8545 - 0.005"
+  },
+  {
+   "t": 3,
+   "candidate": "r3A",
+   "S": 0.605233,
+   "v_kq": 0.5177719982661465,
+   "v_rt": 0.8155844155844156,
+   "verdict": "REJECTED",
+   "reason": "validation floor: v_kq 0.5178 < incumbent 0.8971 - 0.005, v_rt 0.8156 < incumbent 0.8519 - 0.005"
+  },
+  {
+   "t": 3,
+   "candidate": "r3B",
+   "S": 0.588551,
+   "v_kq": 0.8970524490680537,
+   "v_rt": 0.8519480519480519,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0117 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.6461 > 0 (nu=1)"
+  },
+  {
+   "t": 3,
+   "candidate": "r3V0",
+   "S": 0.5919,
+   "v_kq": 0.8916341569137408,
+   "v_rt": 0.8506493506493507,
+   "verdict": "REJECTED",
+   "reason": "validation floor: v_kq 0.8916 < incumbent 0.8971 - 0.005"
+  },
+  {
+   "t": 4,
+   "candidate": "r4A",
+   "S": null,
+   "v_kq": null,
+   "v_rt": null,
+   "verdict": "does_not_apply",
+   "reason": "does_not_apply"
+  },
+  {
+   "t": 4,
+   "candidate": "r4B",
+   "S": 0.594696,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0061 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.3728 > 0 (nu=0)"
+  },
+  {
+   "t": 5,
+   "candidate": "r5A",
+   "S": 0.595709,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0010 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +0.1068 > 0 (nu=0)"
+  },
+  {
+   "t": 5,
+   "candidate": "r5B",
+   "S": 0.593683,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "verdict": "REJECTED",
+   "reason": "cost rule failed: gain -0.0010 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -0.3171 <= 0 (nu=0)"
+  },
+  {
+   "t": 6,
+   "candidate": "r6A",
+   "S": 0.595709,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "verdict": "REJECTED",
+   "reason": "cost rule failed: gain +0.0000 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = -0.0535 <= 0 (nu=0)"
+  },
+  {
+   "t": 6,
+   "candidate": "r6B",
+   "S": 0.597376,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8519480519480519,
+   "verdict": "ACCEPTED",
+   "reason": "admissible: gain +0.0017 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +2.2789 > 0 (nu=0)"
+  }
+ ]
+}
