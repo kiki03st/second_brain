@@ -1,0 +1,10 @@
+[
+ {
+  "component": "lexical",
+  "hypothesis": "Kiwi splits a Korean date or clock expression into a numeral (SN, a BM25 term) and a bound noun (NNB: 월/일/주/시/분, dropped), so a bare '4' from '4월' (April) matched '4일제' (four-day week) and '4시' alike, and a dated query ranked any memory with the same digit before another unit above the topical one (digest class 4, #5). A numeral written directly before a calendar/clock unit now keeps it ('4월', '4일'), in index and query alike; years (년) and numerals without such a unit stay bare, Latin-script text is unchanged, and is_calendar counts the unit-bound form as a calendar term so the no-window coverage rule treats it as before. Language-general in shape (number + unit), precision-only: same-unit dates still match. Evolve: combo2 218 -> 220 (combined +1, temporal +1), LoCoMo unchanged."
+ },
+ {
+  "component": "rescoring",
+  "hypothesis": "The recency rule's version cohort required a version to match every non-exempt query term the top matches, so a topic noun that only one version spells out (회사 in '회사 출근 시간이 아홉 시로 정해졌다' vs '출근 시간이 … 바뀌었다') made the top its own cohort and recency never acted (digest class 3, #6). A group now joins the cohort when its matched terms hold VERSION_SHARE = 0.6 of the IDF mass of the top's matched terms (1.0 = the old rule). Acts only on queries with a present/latest or change cue. Evolve sweep: 0.5 -> combo2 226 / LoCoMo 461; 0.6 -> 225 / 461; 0.67 -> 222 / 463; 0.75 -> no change; 0.6 chosen as the middle of the gain plateau rather than the most aggressive value."
+ }
+]

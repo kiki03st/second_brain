@@ -1,0 +1,78 @@
+{
+ "round": 7,
+ "rule": "R1",
+ "winner": "r7A",
+ "S_star": 0.6064944275582573,
+ "incumbent": {
+  "t": 8,
+  "label": "r7A",
+  "commit": "b4fa5df4c0e39ec86a4621b799c873dc26943cbb",
+  "tree": "abc0d69f2f5584b9ccd51b36be62bead8d08a1f7",
+  "S": 0.6064944275582573,
+  "C": 0.01561833322766257,
+  "v_kq": 0.8992197659297789,
+  "v_rt": 0.8506493506493507,
+  "eval": "runs/rrsi_r1/r7/A/eval.json",
+  "harness_digest": "1495fb0b3720a53f"
+ },
+ "candidates": [
+  {
+   "label": "r7A",
+   "commit": "b4fa5df4c0e39ec86a4621b799c873dc26943cbb",
+   "S": 0.6064944275582573,
+   "C": 0.01561833322766257,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "gate_failure": null
+  },
+  {
+   "label": "r7B",
+   "commit": "e6bed0d53d32de5512e1eba4753e1ece1805b65f",
+   "S": 0.6085359675785208,
+   "C": 0.014810782836830383,
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8350649350649351,
+   "gate_failure": null
+  }
+ ],
+ "decisions": [
+  {
+   "rule": "R1",
+   "variant": "r7A",
+   "admissible": true,
+   "reason": "admissible: gain +0.0091 within delta 0.0424; shaped 200.0*dS - 2.0*dC + 0.5*nu = +1.8711 > 0 (nu=0)",
+   "S": 0.6064944275582573,
+   "delta_S": 0.00911854103343468,
+   "delta_C": -0.023679635571109345,
+   "novelty": 0,
+   "gains": {
+    "S": 0.00911854103343468,
+    "v_kq": 0.0,
+    "v_rt": -0.0012987012987012436
+   },
+   "components": [
+    "graph",
+    "rescoring"
+   ]
+  },
+  {
+   "rule": "R1",
+   "variant": "r7B",
+   "admissible": false,
+   "reason": "validation floor: v_rt 0.8351 < incumbent 0.8519 - 0.005",
+   "S": 0.6085359675785208,
+   "delta_S": 0.011160081053698145,
+   "delta_C": -0.07416055951986603,
+   "novelty": 0,
+   "gains": {
+    "S": 0.011160081053698145,
+    "v_kq": 0.0,
+    "v_rt": -0.016883116883116833
+   },
+   "components": [
+    "lexical",
+    "rescoring"
+   ]
+  }
+ ]
+}

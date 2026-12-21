@@ -1,0 +1,90 @@
+diff --git a/brain/calc/harness/pipeline.py b/brain/calc/harness/pipeline.py
+index a639ee8..13d1b28 100644
+--- a/brain/calc/harness/pipeline.py
++++ b/brain/calc/harness/pipeline.py
+@@ -51,6 +51,7 @@ BM25_K1 = 1.2
+ BM25_B = 0.5
+ Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
+ ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
++VERSION_SHARE = 0.6  # [rescoring] idf share of the top's matched terms a version must hold
+ HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
+ 
+ 
+@@ -73,10 +74,35 @@ class Analyser:
+         return self._kiwi.morpheme_similarity(a, b)
+ 
+ 
++# Korean bound nouns of the calendar and the clock (Kiwi NNB): month, day, week, hour, minute.
++# The numeral before one of them names that unit, so "4월" (April) and "4일" (four days) are
++# different terms. Years (년) are left bare: a four-digit year is distinctive on its own.
++UNIT_NOUNS = frozenset({"월", "일", "주", "시", "분"})
++
++
+ def lexical_tokens(text, analyser):
+     """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers. Latin-script words
+-    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py)."""
+-    return english.normalise(bm25.tokenize(text, analyser))
++    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py).
++
++    [lexical] A numeral (SN) written directly before a calendar or clock unit (UNIT_NOUNS, which
++    BM25 drops as a bound noun) keeps its unit: a bare "4" matched "4월", "4일" and "4시" alike,
++    so a date in the query ranked any memory with the same digit before another unit. Numerals
++    with no such unit (and all Latin-script text) are unchanged."""
++    ks = analyser.tokenize(text)
++    toks = []
++    for i, t in enumerate(ks):
++        if t.tag not in bm25.CONTENT_TAGS:
++            continue
++        if t.tag == "VV" and t.form in bm25.LIGHT_VERBS:
++            continue
++        form = t.form.lower()
++        if t.tag == "SN" and i + 1 < len(ks):
++            u = ks[i + 1]
++            if u.tag == "NNB" and u.form in UNIT_NOUNS and u.start == t.start + t.len:
++                form += u.form
++        toks.append(form)
++    toks.extend(bm25.identifiers(text))
++    return english.normalise(toks)
+ 
+ 
+ # ---------------------------------------------------------------- 3. [dedup]
+@@ -255,8 +281,11 @@ CALENDAR_WORDS = frozenset(english.normalise([
+ 
+ 
+ def is_calendar(term):
+-    """A number (with an ordinal suffix or not) or a month / weekday name."""
++    """A number (with an ordinal suffix or a calendar / clock unit, or not) or a month / weekday
++    name."""
+     t = term.rstrip(".")
++    if t[:-1].isdigit() and t[-1] in UNIT_NOUNS:
++        return True
+     if t[:-2].isdigit() and t[-2:] in ("st", "nd", "rd", "th"):
+         return True
+     return t.isdigit() or t in CALENDAR_WORDS
+@@ -320,9 +349,12 @@ def handoff(scores, fused, store, nv, terms, named):
+ 
+ def rescore(order, groups, final, best_pos, rep, store, terms, current, exempt=frozenset()):
+     """Recency among equal evidence. When the query asks for the current state or for a change
+-    (recency.py), the newest group whose best member matches every query term the top group's
+-    best member matches goes first, with the top score: those versions carry the same evidence,
+-    and BM25's length and frequency terms should not outweigh recency between them. The `exempt`
++    (recency.py), the newest group whose best member matches most of the query terms the top
++    group's best member matches goes first, with the top score: those versions carry the same evidence,
++    and BM25's length and frequency terms should not outweigh recency between them. A version
++    needs VERSION_SHARE of the IDF mass of the terms the top matches, not all of them: one
++    version often names a topic word (the place, the company) that the others leave implicit,
++    and that word alone made the top its own cohort. The `exempt`
+     terms (the cue words and the query's predicates, recency.version_exempt) are left out of
+     that match: versions of one fact share its topic, not the words that phrase the change.
+     Otherwise unchanged."""
+@@ -334,7 +366,9 @@ def rescore(order, groups, final, best_pos, rep, store, terms, current, exempt=f
+     need = matched(top)
+     if not need:
+         return order, final
+-    cohort = [k for k in order if need <= matched(groups[k])]
++    mass = sum(terms[t] for t in need)
++    cohort = [k for k in order
++              if sum(terms[t] for t in need & matched(groups[k])) >= VERSION_SHARE * mass - 1e-12]
+     newest = max(cohort, key=lambda k: rep[groups[k]])
+     if newest == order[0]:
+         return order, final

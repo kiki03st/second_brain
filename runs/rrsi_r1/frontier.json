@@ -34,18 +34,18 @@
    "locomo/dev"
   ]
  },
- "S_star": 0.5973758865248227,
+ "S_star": 0.6064944275582573,
  "incumbent": {
-  "t": 7,
-  "label": "r6B",
-  "commit": "3142566615819e9c598b067522134c84797ea33b",
-  "tree": "2fc160e82ee98393f2691b89748280718a463c0b",
-  "S": 0.5973758865248227,
-  "C": 0.015997139665112573,
+  "t": 8,
+  "label": "r7A",
+  "commit": "b4fa5df4c0e39ec86a4621b799c873dc26943cbb",
+  "tree": "abc0d69f2f5584b9ccd51b36be62bead8d08a1f7",
+  "S": 0.6064944275582573,
+  "C": 0.01561833322766257,
   "v_kq": 0.8992197659297789,
-  "v_rt": 0.8519480519480519,
-  "eval": "runs/rrsi_r1/r6/B/eval.json",
-  "harness_digest": "0bb0023e6a8beb5c"
+  "v_rt": 0.8506493506493507,
+  "eval": "runs/rrsi_r1/r7/A/eval.json",
+  "harness_digest": "1495fb0b3720a53f"
  },
  "trajectory": [
   {
@@ -119,6 +119,15 @@
    "v_kq": 0.8992197659297789,
    "v_rt": 0.8519480519480519,
    "label": "r6B"
+  },
+  {
+   "t": 8,
+   "S": 0.6064944275582573,
+   "C": 0.01561833322766257,
+   "commit": "b4fa5df4c0e39ec86a4621b799c873dc26943cbb",
+   "v_kq": 0.8992197659297789,
+   "v_rt": 0.8506493506493507,
+   "label": "r7A"
   }
  ],
  "seeded_from": "runs/rrsi_rule/R1.json rounds 0-4"
