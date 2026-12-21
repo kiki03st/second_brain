@@ -411,6 +411,16 @@ def test_cli_judge_round_trip(tmp_path, capsys):
 # (docs/bench/rrsi_coord.md): the threshold reads the top score or the top memory's score before
 # the coord factor, whichever the calibration queries prefer; the top score wins ties.
 
+def _has_decision_score():
+    from brain.calc.harness import pipeline as P
+    return hasattr(P, "decision_score")
+
+
+# the coord arm is not in every harness state (rule R1's line starts from 21317b7, without it)
+needs_coord = pytest.mark.skipif(not _has_decision_score(),
+                                 reason="harness without the coord arm's decision score")
+
+
 def _ranked(top, evidence, coverage=1.0):
     from brain.calc.harness import pipeline as P
     r = P.Ranking([(top, ["m"])])
@@ -418,6 +428,7 @@ def _ranked(top, evidence, coverage=1.0):
     return r
 
 
+@needs_coord
 def test_decision_score_falls_back_to_the_top_score():
     from brain.calc.harness import pipeline as P
     assert P.decision_score([], "evidence") == -math.inf
@@ -426,6 +437,7 @@ def test_decision_score_falls_back_to_the_top_score():
     assert P.decision_score(_ranked(0.7, 0.99), "evidence") == 0.99
 
 
+@needs_coord
 def test_calibration_reads_evidence_only_where_it_separates_better():
     from brain.calc.harness import pipeline as P
     # top scores (after the coord factor) mix the two kinds; the scores before it separate them

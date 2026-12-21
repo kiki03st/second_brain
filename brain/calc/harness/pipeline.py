@@ -6,63 +6,59 @@ Stages, in order (each one a place where an edit may go; component tag in bracke
 
   build    1. tokenizer   [tokenizer]   Kiwi analyses, remembered per text
            2. ingest order               episodes sorted by (run, id)
-           3. dedup       [dedup]       none: every episode is its own memory (identity
-                                         groups); near-duplicate merging changed no answer
-           4. index       [index]       BM25 tokens per episode (an attributed memory's author
-                                         header is metadata: only its body is indexed, and the
-                                         query drops the header terms of the authors it names)
+           3. dedup       [dedup]       an episode joins the group of the most recent earlier
+                                         episode that nx_contrast merges it with
+           4. index       [index]       BM25 tokens per episode
   search   5. visible store              episodes with run <= now (a prefix of the ingest order)
            6. lexical     [lexical]     BM25 over Kiwi content morphemes
            7. temporal    [temporal]    a time window parsed from the query (Korean calendar
                                          words, then hindsight's run rules); 1 / rank in
                                          hindsight's temporal arm, nothing when no window
-           8. graph       [graph]       Question then answer: in an attributed store the
-                                         next turn by another author answers a question turn
-                                         and gets a share of its asked evidence (handoff); the
-                                         round-3 second hop was removed
+           8. graph       [graph]       none in H_0
            9. fusion      [fusion]      mean of mem0's logistic BM25 and the temporal arm over
                                          its top (an arm where the episode scores 0 adds 0)
-          10. candidates                 episodes scoring > 0 are kept
+          10. groups                     a group scores as its best member and is represented by
+                                         its newest visible member; groups scoring > 0 are kept
           11. rescoring   [rescoring]   per episode, before grouping (dialogue.py): evidence
-                                         only asked about in question sentences is discounted
-                                         (a fully asked memory is no evidence; handoff still
-                                         lifts its reply); a lexically matched memory is scaled
-                                         by its query coverage ** COORD_POWER (coord factor);
+                                         only asked about in question sentences is discounted;
                                          in an attributed store, memories by an author other
-                                         than the one the query names are down-weighted. Then
-                                         recency among equal evidence (recency.py)
-          12. order                      by score, ties to the newer episode
+                                         than the one the query names are down-weighted. After
+                                         grouping: recency among equal evidence (recency.py)
+          12. order                      by score, ties by the representative's id
   decide  13. decision    [decision]    answer iff coverage (discounted when the top memory is
                                          by another author than the named one) >= a gate and the
-                                         decision score >= its stratum's threshold, all fitted to
-                                         maximise accuracy on the calibration queries; the
-                                         decision score is the top score, or the top memory's
-                                         score before the coord factor (also fitted)
+                                         top score >= its stratum's threshold, all fitted to
+                                         maximise accuracy on the calibration queries
   [config] the constants below.
 
 Pure and deterministic: the analyser comes in with the episodes, there is no IO and no clock. The
 rankings equal brain.calc.combo's for B with the temporal_kr_week arm (tests/test_rrsi.py).
 """
 
+import functools
 import math
 
-from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, om_hybrid
-from brain.calc.harness import dialogue, english, korean, recency
+from brain.calc import bm25, hs_temporal, hs_temporal_kr_week, nx_contrast, om_hybrid
+from brain.calc.harness import dialogue, english, recency
 
 # ---------------------------------------------------------------- [config]
 BM25_K1 = 1.2
-BM25_B = 0.75
-Q_DISCOUNT = 1.0    # [rescoring] share of an episode's score lost when all its evidence is asked
-COORD_POWER = 0.5   # [rescoring] exponent of the coverage (coord) factor on lexically matched scores
+# BM25 length normalisation, half of the Robertson / Lucene default 0.75. That default assumes
+# long documents are mostly verbose (the same topic in more words). A memory is one short note or
+# one dialogue turn; a longer one says more things (Robertson's "scope" case), and full
+# normalisation lets a three-word turn that repeats one common query word outrank the turn that
+# holds the rare one.
+BM25_B = 0.5
+Q_DISCOUNT = 0.5    # [rescoring] share of an episode's score lost when all its evidence is asked
 ATTR_WEIGHT = 0.8   # [rescoring] score factor of a memory by an author the query does not name
-ASKED_WEAK = 0.5    # [rescoring] asked share from which a memory is not a version for recency
 HANDOFF = 0.8       # [graph] share of a question turn's asked evidence passed to its reply
 
 
 # ---------------------------------------------------------------- 1. [tokenizer]
 
 class Analyser:
-    """The Kiwi analyser with each text's analysis remembered (Kiwi is deterministic)."""
+    """The Kiwi analyser with each text's analysis remembered (Kiwi is deterministic). Kiwi's
+    morpheme similarity is passed through; nx_contrast reads it."""
 
     def __init__(self, kiwi):
         self._kiwi = kiwi
@@ -73,20 +69,39 @@ class Analyser:
             self._seen[text] = self._kiwi.tokenize(text)
         return self._seen[text]
 
+    def morpheme_similarity(self, a, b):
+        return self._kiwi.morpheme_similarity(a, b)
+
 
 def lexical_tokens(text, analyser):
     """BM25 tokens: Kiwi content morphemes (lowercased) plus whole identifiers. Latin-script words
-    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py);
-    Hangul function-like morphemes are dropped (korean.py)."""
-    return korean.normalise(english.normalise(bm25.tokenize(text, analyser)))
+    (Kiwi tags them all SL) lose English function words and are Porter-stemmed (english.py)."""
+    return english.normalise(bm25.tokenize(text, analyser))
+
+
+# ---------------------------------------------------------------- 3. [dedup]
+
+def dedup_roots(texts, analyser):
+    """Group root (earliest member position) of each position. Position j joins the group of the
+    most recent earlier position i that nx_contrast merges with j (soft match >= 0.8, no
+    contrast veto); otherwise it starts its own group."""
+    sim = functools.lru_cache(maxsize=None)(nx_contrast.kiwi_similarity(analyser))
+    toks = [nx_contrast.tokens(t, analyser) for t in texts]
+    root = []
+    for j in range(len(texts)):
+        r = j
+        for i in range(j - 1, -1, -1):
+            if nx_contrast.decide_tokens(toks[i], toks[j], sim)["action"] == nx_contrast.MERGED:
+                r = root[i]
+                break
+        root.append(r)
+    return root
 
 
 # ---------------------------------------------------------------- build
 
 def build(episodes, kiwi):
-    """The memory store: episodes in ingest order with their BM25 tokens. [dedup] none: each
-    episode is its own memory (near-duplicate merging cost ~99% of query time and changed no
-    answer)."""
+    """The memory store: episodes in ingest order with their group roots and BM25 tokens."""
     analyser = Analyser(kiwi)
     eps = sorted(episodes, key=lambda e: (e["run"], e["id"]))
     texts = [e["text"] for e in eps]
@@ -101,6 +116,7 @@ def build(episodes, kiwi):
         "runs": runs,
         "important": [bool(e.get("important")) for e in eps],
         "texts": texts,
+        "root": dedup_roots(texts, analyser),
         "tokens": [lexical_tokens(t, analyser) for t in indexed],
         "stated": [dialogue.stated_terms(t, analyser) for t in texts],
         "author": author,
@@ -167,19 +183,16 @@ def fuse(lex, arms, n_query_tokens):
     return [sum(p[k] for p in parts) / len(parts) for k in range(len(lex))]
 
 
-# ---------------------------------------------------------------- 10-12. candidates, [rescoring], order
+# ---------------------------------------------------------------- 10-12. groups, [rescoring], order
 
 class Ranking(list):
     """[(score, [member ids])], best first, carrying what the decision reads about the query:
-    `window` (the query names a time window), `coverage` (the share of the query's IDF mass
-    that the top memory contains) and `evidence` (the top memory's score before the coord factor;
-    when recency moves a version first it takes over the top score, so this is the score before
-    the coord factor of the memory whose score it took). A plain list to every other reader."""
+    `window` (the query names a time window) and `coverage` (the share of the query's IDF mass
+    that the top group's best-covering member contains). A plain list to every other reader."""
 
     window = False
     coverage = 1.0
     other_author = False
-    evidence = None  # the top memory's score before the coord factor (None: the top score)
 
 
 def query_terms(store, nv, qtok):
@@ -187,6 +200,28 @@ def query_terms(store, nv, qtok):
     (df = 0), so a query naming something absent from memory has low coverage."""
     index = store["bm25"][nv]
     return {t: bm25.idf(index, t) for t in dict.fromkeys(qtok)}
+
+
+# [decision] Calendar words: English month and weekday names (stemmed like every Latin token).
+CALENDAR_WORDS = frozenset(english.normalise([
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday",
+    "saturday", "sunday"]))
+
+
+def is_calendar(term):
+    """A number (with an ordinal suffix or not) or a month / weekday name."""
+    t = term.rstrip(".")
+    if t[:-2].isdigit() and t[-2:] in ("st", "nd", "rd", "th"):
+        return True
+    return t.isdigit() or t in CALENDAR_WORDS
+
+
+def undated_calendar(term, window, store, nv):
+    """True for a calendar term the visible store never holds, in a query with no time window:
+    the date says when something happened, which memory text rarely spells out, so its absence
+    is no evidence that the memory lacks the answer. Kept out of the coverage mass."""
+    return not window and is_calendar(term) and store["bm25"][nv]["df"].get(term, 0) == 0
 
 
 def coverage(terms, tokens):
@@ -201,40 +236,32 @@ def coverage(terms, tokens):
 def evidence_form(scores, store, nv, terms, named):
     """[rescoring] Per episode: a memory whose evidence sits in its questions loses up to
     Q_DISCOUNT of its score (in proportion to the asked share); a memory by an author the query
-    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged.
-    Returns (scores, weak): `weak` holds the positions that were discounted as evidence of the
-    wrong kind (mostly asked, or by another author); recency never promotes them."""
+    does not name (attributed stores only) is scaled by ATTR_WEIGHT. Others are unchanged."""
     index = store["bm25"][nv]
     out = list(scores)
-    weak = set()
     for pos, s in enumerate(scores):
         if s <= 0:
             continue
         share = dialogue.asked_share(index, terms, store["stated"][pos], pos)
         if share > 0:
             s *= 1 - Q_DISCOUNT * share
-            if share >= ASKED_WEAK:
-                weak.add(pos)
         if dialogue.by_other_author(store["author"][pos], named):
             s *= ATTR_WEIGHT
-            weak.add(pos)
         out[pos] = s
-    return out, weak
+    return out
 
 
-def handoff(scores, fused, weak, store, nv, terms, named):
+def handoff(scores, fused, store, nv, terms, named):
     """[graph] Question then answer. In an attributed store a turn whose evidence sits in its
     questions asks someone about the topic; the reply is the next turn by another author
     (dialogue.next_turns). The reply gets at least HANDOFF x the question's fused score x its
-    asked share, if the query names no author or names the reply's (so it is never weak by
-    attribution, and a lifted reply is not weak evidence: its evidence is the question's, which
-    it answers). Returns (scores, weak, {reply: question}) for the replies lifted this way. A
-    store that is not attributed is unchanged."""
+    asked share, if the query names no author or names the reply's. {reply: question} for the
+    replies lifted this way. A store that is not attributed is unchanged."""
     nxt = store["next_turn"]
     if not nxt:
-        return scores, weak, {}
+        return scores, {}
     index = store["bm25"][nv]
-    out, via, weak = list(scores), {}, set(weak)
+    out, via = list(scores), {}
     for p, q in nxt.items():
         if q >= nv or fused[p] <= 0 or (named and store["author"][q] not in named):
             continue
@@ -243,52 +270,24 @@ def handoff(scores, fused, weak, store, nv, terms, named):
         if lift > out[q]:
             out[q] = lift
             via[q] = p
-            weak.discard(q)
-    return out, weak, via
+    return out, via
 
 
-def coord(scores, lex, store, terms, via):
-    """[rescoring] Lucene's classic coord factor: a lexically matched memory's score is scaled by
-    its own IDF coverage of the query to the power COORD_POWER, so a turn holding more of what
-    the query asks about beats a shorter one that BM25's length normalisation favours. Coverage
-    counts a lifted reply's evidence (its question's terms). A memory matched only by the time
-    window (no lexical evidence) is unchanged: its evidence is when, not what."""
-    out = list(scores)
-    for p, s in enumerate(scores):
-        if s > 0 and (lex[p] > 0 or p in via):
-            out[p] = s * coverage(terms, evidence_tokens(store, p, via)) ** COORD_POWER
-    return out
-
-
-def evidence_tokens(store, pos, via):
-    """The lexical tokens that are a memory's evidence: its own, plus its question's when it is a
-    reply lifted by handoff."""
-    toks = store["tokens"][pos]
-    return list(toks) + list(store["tokens"][via[pos]]) if pos in via else toks
-
-
-def rescore(order, cands, final, store, terms, current, weak=frozenset(), via=None):
-    """Recency among versions of one fact. When the query asks for the current state
-    (recency.py), the newest memory that matches at least half of the IDF mass of the query terms
-    the top memory matches goes first, with the top score: those are versions of what the top
-    memory is about (the query terms they differ on are the ones asking what happened, which each
-    version answers differently), and BM25's length and frequency terms should not outweigh
-    recency between them. A memory that is weak evidence (mostly asks, or is by an author the
-    query does not name; `weak`) is not a version: recency must not undo those discounts.
-    `order` indexes `cands` (store positions) and `final`. Otherwise unchanged."""
+def rescore(order, groups, final, best_pos, rep, store, terms, current):
+    """Recency among equal evidence. When the query asks for the current state (recency.py), the
+    newest group whose best member matches every query term the top group's best member matches
+    goes first, with the top score: those versions carry the same evidence, and BM25's length
+    and frequency terms should not outweigh recency between them. Otherwise unchanged."""
     if not current or not order:
         return order, final
-    via = via or {}
-    matched = lambda p: set(terms) & set(evidence_tokens(store, p, via))  # noqa: E731
-    need = matched(cands[order[0]])
+    toks = store["tokens"]
+    matched = lambda g: set(terms) & set(toks[best_pos[g]])  # noqa: E731
+    top = groups[order[0]]
+    need = matched(top)
     if not need:
         return order, final
-    mass = lambda ts: sum(terms[t] for t in ts)  # noqa: E731
-    cohort = [k for k in order if cands[k] not in weak
-              and 2 * mass(need & matched(cands[k])) >= mass(need)]
-    if not cohort:
-        return order, final
-    newest = max(cohort, key=lambda k: cands[k])
+    cohort = [k for k in order if need <= matched(groups[k])]
+    newest = max(cohort, key=lambda k: rep[groups[k]])
     if newest == order[0]:
         return order, final
     final = list(final)
@@ -297,39 +296,46 @@ def rescore(order, cands, final, store, terms, current, weak=frozenset(), via=No
 
 
 def search(store, query, now):
-    """Ranking of every memory scoring > 0, best first."""
+    """Ranking of every group scoring > 0, best first."""
     analyser = store["analyser"]
     nv = visible_count(store["runs"], now)
     qtok = lexical_tokens(query, analyser)
     named = dialogue.named_authors(store["author_terms"], qtok)
-    # [index] the named authors' header terms are metadata (attribution carries them), not text
     qtok = dialogue.without_named(qtok, store["author_terms"], named)
     lex = lexical_scores(store, nv, qtok)
     arms = [temporal_scores(store, nv, query, now, lex)]
     fused = fuse(lex, arms, len(qtok))
     terms = query_terms(store, nv, qtok)
-    scores, weak = evidence_form(fused, store, nv, terms, named)
-    scores, weak, via = handoff(scores, fused, weak, store, nv, terms, named)
-    before_coord = scores
-    scores = coord(scores, lex, store, terms, via)
+    scores = evidence_form(fused, store, nv, terms, named)
+    scores, via = handoff(scores, fused, store, nv, terms, named)
 
-    # [dedup] none: every visible episode is its own memory (a store position)
-    cands = [p for p in range(nv) if scores[p] > 0]
-    final = [scores[p] for p in cands]
-    # Exact ties go to the newer memory (later in ingest order).
-    order = sorted(range(len(cands)), key=lambda k: (-final[k], -cands[k]))
-    first = cands[order[0]] if order else None  # before recency: whose score the top carries
-    order, final = rescore(order, cands, final, store, terms,
-                           recency.asks_for_current(query, analyser), weak, via)
+    root = store["root"][:nv]
+    best, best_pos, rep, members = {}, {}, {}, {}
+    for pos, s in enumerate(scores):
+        g = root[pos]
+        if s > best.get(g, -math.inf):
+            best[g] = s
+            best_pos[g] = pos
+        rep[g] = pos
+        members.setdefault(g, []).append(store["ids"][pos])
+    groups = sorted(g for g in best if best[g] > 0)
+    final = [best[g] for g in groups]
+    # Exact ties go to the newest group (its newest visible member is later in ingest order).
+    order = sorted(range(len(groups)), key=lambda k: (-final[k], -rep[groups[k]]))
+    order, final = rescore(order, groups, final, best_pos, rep, store, terms,
+                           recency.asks_for_current(query, analyser))
 
-    out = Ranking((final[k], [store["ids"][cands[k]]]) for k in order)
+    out = Ranking((final[k], members[groups[k]]) for k in order)
     out.window = any(x > 0 for x in arms[0])
     if order:
-        top = cands[order[0]]
+        g = groups[order[0]]
         # a reply lifted by its question carries the question's terms as its evidence
-        out.coverage = coverage(terms, evidence_tokens(store, top, via))
-        out.other_author = dialogue.by_other_author(store["author"][top], named)
-        out.evidence = before_coord[first]
+        cov_terms = {t: w for t, w in terms.items()
+                     if not undated_calendar(t, out.window, store, nv)}
+        out.coverage = max(coverage(cov_terms, list(store["tokens"][p]) + (
+            store["tokens"][via[p]] if p in via else []))
+                           for p in range(nv) if root[p] == g)
+        out.other_author = dialogue.by_other_author(store["author"][best_pos[g]], named)
     return out
 
 
@@ -340,13 +346,6 @@ COVERAGE_GRID = tuple(i / 10 for i in range(10))
 # Factors on the coverage of a query whose top memory is by an author it does not name (1 = no
 # discount, the old rule; tried first so it wins ties).
 ATTRIBUTION_GRID = (1.0, 0.75, 0.5, 0.25)
-# The score the threshold reads (tried in this order, so the first wins ties): "ranked", the top
-# score (after the coord factor, the old rule); "evidence", the top memory's score before the coord
-# factor (Ranking.evidence). The coord factor is a ranking device: coverage reaches the decision
-# through the gate already, and where the fused score saturates near 1 (long passages that share
-# many query terms) multiplying it by coverage ** COORD_POWER buries the part of it that tells an
-# answerable query from one without an answer (docs/bench/rrsi_coord.md).
-DECISION_SCORES = ("ranked", "evidence")
 # A stratum (window / no window) gets its own threshold only with this many calibration queries;
 # otherwise it uses the threshold fitted on all of them.
 MIN_STRATUM = 20
@@ -354,15 +353,6 @@ MIN_STRATUM = 20
 
 def top_score(ranking):
     return ranking[0][0] if ranking else -math.inf
-
-
-def decision_score(ranking, which="ranked"):
-    """The score the threshold reads: the top score ("ranked"), or the top memory's score before
-    the coord factor ("evidence"; the top score when the ranking does not carry it)."""
-    if not ranking:
-        return -math.inf
-    ev = getattr(ranking, "evidence", None)
-    return ev if which == "evidence" and ev is not None else ranking[0][0]
 
 
 def fit_threshold(tops, correct, empty):
@@ -399,14 +389,12 @@ def calibrate(rankings, correct_if_answered, no_answer):
     (names a time window or not). The windowed and plain queries' fused scores live on different
     scales (a temporal-only match scores 1/2), so one threshold cannot fit both. The attribution
     factor comes from ATTRIBUTION_GRID and the gate from COVERAGE_GRID (first on ties: no
-    discount, smallest gate), the decision score from DECISION_SCORES (first on ties: the top
-    score), each stratum's threshold from its own calibration queries (all of them when the
-    stratum is small). Factor 1 and gate 0 with equal thresholds on the top score is the old rule."""
+    discount, smallest gate), each stratum's threshold from its own calibration queries (all of
+    them when the stratum is small). Factor 1 and gate 0 with equal thresholds is the old rule."""
     best = None
-    for which, factor in ((w, f) for w in DECISION_SCORES for f in ATTRIBUTION_GRID):
-        rows = [(decision_score(r, which), effective_coverage(r, factor),
-                 bool(getattr(r, "window", False)), c, e)
-                for r, c, e in zip(rankings, correct_if_answered, no_answer)]
+    for factor in ATTRIBUTION_GRID:
+        rows = [(top_score(r), effective_coverage(r, factor), bool(getattr(r, "window", False)),
+                 c, e) for r, c, e in zip(rankings, correct_if_answered, no_answer)]
         for gate in COVERAGE_GRID:
             # a query below the gate abstains whatever its top score
             passed = [(t, w, c, e) for t, cov, w, c, e in rows if cov >= gate]
@@ -424,15 +412,15 @@ def calibrate(rankings, correct_if_answered, no_answer):
                     a = sum((c if t >= pooled else e) for t, c, e in part)
                 acc += a
             if best is None or acc > best[0]:
-                best = (acc, which, factor, gate, thr)
-    _, which, factor, gate, thr = best
+                best = (acc, factor, gate, thr)
+    _, factor, gate, thr = best
     return {"attribution": factor, "gate": gate, "threshold": thr[False],
-            "threshold_window": thr[True], "score": which}
+            "threshold_window": thr[True]}
 
 
 def decide(ranking, params):
     """True to return the top group, False to abstain."""
-    top = decision_score(ranking, params.get("score", "ranked"))
+    top = top_score(ranking)
     if top == -math.inf:
         return False
     if effective_coverage(ranking, params.get("attribution", 1.0)) < params["gate"]:
