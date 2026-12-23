@@ -204,6 +204,7 @@ def signs(f, rows, arms, j):
     two layers do not depend on the ranking and are kept on `arms`."""
     out = np.zeros((len(f.queries), len(COLUMNS)))
     known = arms.__dict__.setdefault("_signs", {})
+    path = rows.get("path", np.zeros(len(f.queries)))
     for i in range(len(f.queries)):
         d = int(rows["pos"][i])
         if d < 0:
@@ -215,6 +216,7 @@ def signs(f, rows, arms, j):
         two = rows["two"][i]
         row = {**known[j, i], **known[j, i, d], "top": rows["top"][i], "coverage": rows["cov"][i],
                "other": rows["other"][i], "window": rows["window"][i],
+               "by_series": float(path[i] == w_rules.SERIES), "by_nametag": float(path[i] == w_rules.NAMETAG),
                "margin": (two[0] - two[1]) / two[0] if len(two) > 1 and two[0] > 0 else 1.0}
         out[i] = [row[c] for c in COLUMNS]
     return out

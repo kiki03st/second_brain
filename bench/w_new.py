@@ -17,6 +17,7 @@ SIGNS = {
     "blank": ("typed", "blank", "unit"),
     "opposite": ("opposite", "opposite_near"),
     "votes": ("votes", "rival"),
+    "source": ("by_series", "by_nametag"),        # round 2: which rule put the first memory there
 }
 ECHO_BEFORE = 0.5                                # what the turn before the question adds, against the question's words
 _END = re.compile(r"(?<=[.!?\uff1f\u3002\n])\s+")

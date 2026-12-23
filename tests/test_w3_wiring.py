@@ -55,6 +55,24 @@ def test_a_name_tag_leads_on_and_covers_with_it(kiwi, tmp_path):
     assert new["cov"][0] == pytest.approx(1.0) and new["cov"][0] > a.frames[0].cov[0, 4]
 
 
+def test_the_second_versions_of_the_rules(kiwi, tmp_path, monkeypatch):
+    a = arms_of([*NOTES, (32, "지난주에 세차장 직원이 바뀌었다.")],
+                [("마지막으로 셀프 세차장에서 왁스 발랐을 때 언제야?", 0), ("어제 마지막으로 뭐 먹었지?", 7),
+                 ("고등학교 은사님 소식 바뀐 거 있어?", 4)], kiwi, tmp_path, now=33)
+    f, rows = a.frames[0], rows_of(a)
+    assert all(w_rules.wants_last(f, i) for i in range(3))
+    one, two = (w_rules.apply(rows, a, {"series": s, "nametag": t}) for s, t in ((0.3, True), ([0.3, 0.5], "after")))
+    assert w_rules.names_a_date(f, 1) and not w_rules.names_a_date(f, 0)
+    assert f.runs[one["pos"][0]] == 32 and one["path"][0] == w_rules.SERIES
+    assert two["pos"][0] == rows["pos"][0] == 0                         # the newer ones hold less than half of the topic
+    assert two["path"][1] == w_rules.RANKING and two["pos"][1] == rows["pos"][1]
+    assert one["pos"][2] == 3 and two["pos"][2] == 4 and two["path"][2] == w_rules.NAMETAG
+    for name in ("question_signs", "memory_signs"):
+        monkeypatch.setattr(w_run, name, lambda *_: dict.fromkeys(w_run.COLUMNS, 0.0))
+    s = w_run.signs_of(a, {**two, "two": np.zeros((3, 2))})
+    assert s[:, w_run.COLUMNS.index("by_nametag")].tolist() == [0, 0, 1] and not s[:, w_run.COLUMNS.index("by_series")].any()
+
+
 def test_a_window_is_a_cue_with_the_weight_of_what_it_leaves_out(kiwi, tmp_path):
     # run 32 is 2026-04-02: 어제 = run 31, and "3월" holds runs 1 to 30
     a = arms_of(NOTES, [("어제 점심에 뭐 먹었지?", 7), ("3월에 세차 언제 했지?", 0)], kiwi, tmp_path, now=32)
@@ -99,15 +117,18 @@ def test_new_arms_are_shares_and_the_signs_have_names(kiwi, tmp_path):
 
 def test_every_idea_is_measured_alone_and_on_top():
     keys = {"odds", "add", "series", "nametag", "window", "refuse"}
-    assert set(w_techniques.STAGE3) == set(w_novel.IDEAS)
+    assert set(w_techniques.STAGE3) == set(w_novel.ideas_of({}))
     for name, (slot, settings) in w_techniques.STAGE3.items():
         assert slot and 1 <= len(settings) <= 4 and all(set(c) <= keys for c in settings), name
         assert all(g in w_run.SIGNS for c in settings for g in c.get("refuse", ()))
-    c = w_novel.combos()
-    assert len(c) == 14 * 2 * 2 * 2 * 16 == len(set(c)) and c[0] == ()
+    for rounds, n in (({}, 14 * 2 * 2 * 2 * 16), ({"round": 2}, 2 * 2 * 2 * 7 * 16)):
+        c = w_novel.combos(rounds)
+        assert len(c) == n == len(set(c)) and c[0] == () and w_novel.ideas_of(rounds) in c
     s = w_novel.spec(("echo", "window", "series", "votes_gate"), {"series": 0.8, "window": "cue"})
     assert s["features"] == ["echo", "stale"] and s["window"] == "cue" and s["series"] == 0.8 and s["refuse"][-1] == "votes"
     assert "nametag" not in s and w_novel.spec((), {}) == {"ranker": "trees", "refuse": w_novel.GATE_ALL}
+    s = w_novel.spec(("committee", "nametag", "source_gate"), {"committee": 8, "nametag": "after"})
+    assert s["committee"] == 8 and s["nametag"] == "after" and s["refuse"][-1] == "source"
 
 
 def test_the_simplest_choice_counts_ideas():

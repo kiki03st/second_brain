@@ -178,9 +178,21 @@ def candidates(bench, name, cfg=None):
     return {**out, "n": base, "fixed": fixed}
 
 
-def fit_trees(cands, folds, without):
+class Committee:
+    """Several tree models that answer with their mean."""
+
+    def __init__(self, models):
+        self.models = models
+
+    def predict_proba(self, x):
+        return np.mean([m.predict_proba(x) for m in self.models], axis=0)
+
+
+def fit_trees(cands, folds, without, committee=0):
+    """One tree model, or a committee of so many: each fitted on questions drawn with replacement and shown
+    half of the features at every split (bagging, Breiman 1996)."""
     from sklearn.ensemble import HistGradientBoostingClassifier
-    x, y, w = [], [], []
+    x, y, w, q = [], [], [], []
     for n, c in cands.items():
         has = np.zeros(c["n"], dtype=bool)
         has[c["q"][c["y"]]] = True
@@ -188,10 +200,18 @@ def fit_trees(cands, folds, without):
         x.append(c["x"][use])
         y.append(c["y"][use])
         w.append(np.full(use.sum(), 1.0 / use.sum()))
-    x, y, w = np.concatenate(x), np.concatenate(y), np.concatenate(w)
-    m = HistGradientBoostingClassifier(max_leaf_nodes=31, learning_rate=0.05, max_iter=200, l2_regularization=1.0,
-                                       early_stopping=False, random_state=0)
-    return m.fit(x, y, sample_weight=w * len(w) / w.sum())
+        q.append(c["q"][use] + (q[-1].max() + 1 if q else 0))
+    x, y, w, q = np.concatenate(x), np.concatenate(y), np.concatenate(w), np.concatenate(q)
+
+    def one(w, **more):
+        m = HistGradientBoostingClassifier(max_leaf_nodes=31, learning_rate=0.05, max_iter=200, l2_regularization=1.0,
+                                           early_stopping=False, **{"random_state": 0, **more})
+        use = w > 0
+        return m.fit(x[use], y[use], sample_weight=w[use] * use.sum() / w[use].sum())
+    if not committee:
+        return one(w)
+    draws = [np.random.default_rng(r).poisson(1.0, q.max() + 1)[q] for r in range(committee)]
+    return Committee([one(w * d, max_features=0.5, random_state=r) for r, d in enumerate(draws)])
 
 
 def reorder(c, p, old):
@@ -221,14 +241,14 @@ class Trees(Ranker):
 
     def __init__(self, bench, names, cfg=None):
         self.bench, self.names, self.cfg, self.models = bench, names, cfg or {}, {}
-        self.asked = {k: v for k, v in self.cfg.items() if k not in ("features", "series", "nametag")}
+        self.asked = {k: v for k, v in self.cfg.items() if k not in ("features", "series", "nametag", "committee")}
         self.base = {n: bench.rows(n, self.asked) for n in names}
         self.folds = {n: w_decide.folds_of(self.base[n][2]) for n in names}
         self.cands = {n: candidates(bench, n, cfg) for n in names}
 
     def model(self, without):
         if without not in self.models:
-            self.models[without] = fit_trees(self.cands, self.folds, without)
+            self.models[without] = fit_trees(self.cands, self.folds, without, self.cfg.get("committee", 0))
         return self.models[without]
 
     def rows(self, without, names=None, signs=False):

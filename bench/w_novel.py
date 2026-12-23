@@ -11,6 +11,10 @@ was best on all folds alone ({"series": 0.8, "window": "cue"}); neither is tuned
 Measured: which arms the trees read (none, each alone, all, all but one: 14 ways) x window x series x nametag
 (each off or on) x any subset of the four sign groups = 14 x 2 x 2 x 2 x 16 = 1792 combinations, every one
 cross-fitted: a question is ranked and judged by trees and a refusal model fitted without its fold.
+
+Round 2 ("round": 2 in FILE) measures the second versions of series and nametag, tells the refusal model
+which rule placed the first memory (source_gate, only with a rule) and lets a committee of trees rank:
+arms none or all x window x committee x 7 ways to use the rules x 16 = 896 combinations.
 """
 
 import argparse
@@ -27,35 +31,45 @@ from bench import w_data, w_decide, w_factorial, w_ltr, w_rules, w_run, w_select
 K = w_decide.FOLDS
 ARMS = {"expect_rank": ("habit:rsj",), "blank_rank": ("blank",), "echo": ("echo", "stale"), "given_new": ("given:0.5",),
         "split": ("among:10",), "first": ("first",)}
-RULES = ("window", "series", "nametag")
+RULES = ("window", "committee", "series", "nametag")
+SOURCE = {"source_gate": "source"}
 GATES = {"expect_gate": "surprise", "blank_gate": "blank", "opposite_gate": "opposite", "votes_gate": "votes"}
-IDEAS = (*ARMS, *RULES, *GATES)
 GATE_ALL = w_factorial.REFUSE["gate_all"]["refuse"]
 
 
-def arm_sets():
-    """Which arms the trees read: none, each alone, all, all but one."""
+def ideas_of(settings):
+    """The ideas of a round, in the order in which a combination names them."""
+    return (*ARMS, "window", "committee", "series", "nametag", "source_gate", *GATES) if settings.get("round") == 2 \
+        else (*ARMS, "window", "series", "nametag", *GATES)
+
+
+def rankings(settings):
+    """[(arms, ways to rank)]: one learned ranking each. Round 1: no arm, each alone, all, all but one, with
+    and without the window. Round 2: no arm or all, with and without the window and the committee."""
     names = tuple(ARMS)
-    return [(), *((a,) for a in names), names, *(tuple(b for b in names if b != a) for a in names)]
+    if settings.get("round") == 2:
+        return [(a, w) for w in ((), ("window",), ("committee",), ("window", "committee")) for a in ((), names)]
+    arms = [(), *((a,) for a in names), names, *(tuple(b for b in names if b != a) for a in names)]
+    return [(a, w) for w in ((), ("window",)) for a in arms]
 
 
-def rankings():
-    """[(arms, window or not)]: one learned ranking each."""
-    return [(a, w) for w in (False, True) for a in arm_sets()]
+def variants(settings):
+    """[(rules, sign groups)] measured on every ranking."""
+    rules = [(), ("nametag",), ("series",), ("series", "nametag")]
+    if settings.get("round") == 2:
+        rules = [r + s for r in rules for s in ((), ("source_gate",)) if r or not s]
+    return [(r, g) for r in rules for k in range(len(GATES) + 1) for g in itertools.combinations(GATES, k)]
 
 
-VARIANTS = [(s, t, g) for s in (False, True) for t in (False, True)
-            for r in range(len(GATES) + 1) for g in itertools.combinations(GATES, r)]
-
-
-def combos():
+def combos(settings):
     """Every combination as the tuple of its ideas."""
-    return [(*arms, *(n for n, on in zip(RULES, (win, s, t)) if on), *g) for arms, win in rankings() for s, t, g in VARIANTS]
+    return [(*arms, *how, *rules, *g) for arms, how in rankings(settings) for rules, g in variants(settings)]
 
 
 def spec(ideas, settings):
     """A combination as a configuration of bench/w_test.py."""
-    out = {"ranker": "trees", "refuse": [*GATE_ALL, *(GATES[g] for g in ideas if g in GATES)]}
+    signs = {**SOURCE, **GATES}
+    out = {"ranker": "trees", "refuse": [*GATE_ALL, *(signs[g] for g in ideas if g in signs)]}
     more = [x for a in ideas if a in ARMS for x in ARMS[a]]
     if more:
         out["features"] = more
@@ -65,35 +79,34 @@ def spec(ideas, settings):
     return out
 
 
-def folder(scratch):
-    d = Path(scratch) / "w_cache" / "novel"
+def folder(scratch, settings):
+    d = Path(scratch) / "w_cache" / ("novel2" if settings.get("round") == 2 else "novel")
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
 def measure(scratch, settings, at):
-    """All VARIANTS of ranking number `at`: right or not (outer folds) and the inner means used for choosing."""
-    arms, win = rankings()[at]
+    """All variants of ranking number `at`: right or not (outer folds) and the inner means used for choosing."""
+    arms, how = rankings(settings)[at]
     names, bench = w_data.SELECTION, w_run.Bench(scratch, w_data.SELECTION)
-    cfg = {k: v for k, v in spec((*arms, *(("window",) if win else ())), settings).items() if k not in ("ranker", "refuse")}
+    cfg = {k: v for k, v in spec((*arms, *how), settings).items() if k not in ("ranker", "refuse")}
     ranker = w_ltr.Trees(bench, names, cfg)
     got = {w: ranker.rows(w) for w in w_ltr.without(3)}
     out = {}
     for n in names:
         store, no, folds = bench.of(n, cfg), ranker.base[n][1], ranker.folds[n]
         ok, inner = [], []
-        for s, t in itertools.product((False, True), repeat=2):
-            rule = {**({"series": settings["series"]} if s else {}), **({"nametag": True} if t else {})}
-            rows = {}
+        for rules, some in itertools.groupby(variants(settings), key=lambda v: v[0]):
+            rows, rule = {}, {k: v for k, v in spec(rules, settings).items() if k in ("series", "nametag")}
             for w, r in got.items():
                 rows[w] = dict(w_rules.apply(r[n], store, rule))
                 rows[w]["signs"] = w_run.signs_of(store, rows[w])
-            for _, _, g in (v for v in VARIANTS if v[:2] == (s, t)):
-                o, inn = w_ltr.judged(rows, no, folds, {"refuse": [*GATE_ALL, *(GATES[x] for x in g)]})
+            for _, g in some:
+                o, inn = w_ltr.judged(rows, no, folds, {"refuse": spec((*rules, *g), settings)["refuse"]})
                 ok.append(np.packbits(o))
                 inner.append([inn[k][folds != k].mean() for k in range(K)])
         out[n + ".outer"], out[n + ".inner"] = np.array(ok), np.array(inner)
-    np.savez(folder(scratch) / f"{at}.npz", settings=json.dumps(settings, sort_keys=True), **out)
+    np.savez(folder(scratch, settings) / f"{at}.npz", settings=json.dumps(settings, sort_keys=True), **out)
 
 
 class Table(w_factorial.Table):
@@ -101,12 +114,12 @@ class Table(w_factorial.Table):
     (`base`) and to the stage 2 winner (`won`, the combination without any idea)."""
 
     def __init__(self, scratch, settings, names=w_data.SELECTION):
-        self.combos, self.names = combos(), names
+        self.combos, self.names = combos(settings), names
         judge = w_select.Judge(scratch, names)
         self.base, self.groups = judge.base, judge.groups
         self.folds = {n: w_decide.folds_of(self.groups[n]) for n in names}
         self.no = {n: judge.rows.get(n, {})[1] for n in names}
-        parts = [np.load(folder(scratch) / f"{i}.npz", allow_pickle=False) for i in range(len(rankings()))]
+        parts = [np.load(folder(scratch, settings) / f"{i}.npz", allow_pickle=False) for i in range(len(rankings(settings)))]
         for z in parts:
             assert json.loads(str(z["settings"])) == settings
         self.ok = {n: np.concatenate([np.unpackbits(z[n + ".outer"], axis=1)[:, :len(self.no[n])] for z in parts]).astype(bool)
@@ -129,7 +142,7 @@ class Table(w_factorial.Table):
 def report(scratch, settings):
     t = Table(scratch, settings)
     at = {c: i for i, c in enumerate(t.combos)}
-    everything = tuple(IDEAS)
+    ideas = ideas_of(settings)
     m0 = np.array([t.base[n].mean() for n in t.names])
 
     def judged(ok, to):
@@ -139,11 +152,14 @@ def report(scratch, settings):
     def of(i, to):
         return judged({n: t.ok[n][i] for n in t.names}, to)
     out = {"settings": settings, "combinations": len(t.combos), "above_stage2": int((t.m5 > t.m5[0]).sum()),
-           "stage2": of(0, t.base), "one": {}, "all": of(at[everything], t.won), "all_vs_baseline": of(at[everything], t.base),
+           "stage2": of(0, t.base), "one": {}, "all": of(at[ideas], t.won), "all_vs_baseline": of(at[ideas], t.base),
            "without": {}, "nested": {}, "top": []}
-    for x in IDEAS:
-        out["one"][x] = of(at[(x,)], t.won)
-        out["without"][x] = of(at[tuple(y for y in IDEAS if y != x)], {n: t.ok[n][at[everything]] for n in t.names})
+    for x in ideas:
+        if (x,) in at:
+            out["one"][x] = of(at[(x,)], t.won)
+        rest = tuple(y for y in ideas if y != x)
+        if rest in at:
+            out["without"][x] = of(at[rest], {n: t.ok[n][at[ideas]] for n in t.names})
     low = (t.acc - m0).min(axis=1)
     for i in np.argsort(-t.m5, kind="stable")[:10]:
         out["top"].append({"ideas": t.combos[i], "vs_stage2": of(i, t.won), "vs_baseline": of(i, t.base)["sets"]["mean"]})
@@ -167,19 +183,18 @@ def main(argv=None):
     settings = json.loads(Path(a.settings).read_text(encoding="utf-8"))
     if a.part:
         part, parts = map(int, a.part.split("/"))
-        for i in range(part - 1, len(rankings()), parts):
+        for i in range(part - 1, len(rankings(settings)), parts):
             t0 = time.time()
             measure(a.scratch, settings, i)
-            print(f"{i} {rankings()[i]}: {time.time() - t0:.0f} s", flush=True)
+            print(f"{i} {rankings(settings)[i]}: {time.time() - t0:.0f} s", flush=True)
     if a.report:
         out, _ = report(a.scratch, settings)
         print(w_run.line("stage 2 winner against the baseline", out["stage2"]["sets"]))
-        for x in IDEAS:
-            r = out["one"][x]
+        for x, r in out["one"].items():
             print(w_run.line(f"{r['verdict']:9s} + {x}", r["sets"]))
         print(w_run.line(f"{out['all']['verdict']:9s} + all", out["all"]["sets"]))
-        for x in IDEAS:
-            print(w_run.line(f"  all without {x}, against all", out["without"][x]["sets"]))
+        for x, r in out["without"].items():
+            print(w_run.line(f"  all without {x}, against all", r["sets"]))
         print(out["combinations"], "combinations,", out["above_stage2"], "above the stage 2 winner")
         for i, r in enumerate(out["top"], 1):
             print(w_run.line(f"{i}. {' + '.join(r['ideas'])}", r["vs_stage2"]["sets"]))

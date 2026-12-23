@@ -156,4 +156,38 @@ M5 differences, guessed now. The gates alone include what `gate` gave in stage 1
 
 ## Deviations
 
-None so far.
+1. **A second round was added** after tests 1 and 2 (`runs/w3/stage3_alone.json`, `stage3_top.json`) and
+   before any fresh set or the combo2 test was read. Its criteria are below and were committed before it
+   was measured.
+
+## Round 2
+
+What round 1 showed, and what follows from it. The mistakes of the round 1 winner on combo2 and every move of
+the series rule on combo2 and LoCoMo were read for this.
+
+| seen | so |
+|---|---|
+| On top of the stage 2 winner the name tag answers 11 of 17 multihop questions, and the refusal model lets 8 more no-answer questions through (28 to 20 of 45). A rule brings a right memory with little coverage, and the model learns to trust little coverage. With votes_gate the loss is gone: few arms vote for what a rule brings, so the model can tell the two apart. | **source_gate**: tell the refusal model which rule, if any, put the first memory there. This is source monitoring, how a mind judges a memory by how it came. Closest known: typed memories with provenance (MEMIR). The path of a retrieval as a sign for refusing: not found. |
+| The series rule moved 18 first memories in LoCoMo and was right once. 11 of 32 questions for the latest name a date ("recently in May 2022"). Most of the others moved to a turn with less than half of the topic. | **series**, second version: not when the question names a date; members hold at least half of the topic. |
+| Two of the missed multihop questions ask about a change (바뀌다), so only the series rule looked at them and it stopped at a name tag. | **nametag**, second version: tried after the series rule too. |
+| echo and given_new are empty on the notes and still moved combo2 by -0.023 and -0.017: one set of trees serves all sets, and any new column reshuffles its splits. Differences of single ideas on top of the trees below about 0.005 say nothing. | **committee**: eight tree models, each fitted on questions drawn with replacement and shown half of the columns per split, answer with their mean. Known: bagged boosted trees for ranking (Ganjisaffar, Caruana and Lopes 2011). |
+
+Measured (`python -m bench.w_novel` with `runs/w3/round2_settings.json`): the arms of stage 3 all or none x window
+x committee x (no rule; series, nametag or both, each with and without source_gate) x any subset of the
+four sign groups = 2 x 2 x 2 x 7 x 16 = 896 combinations, chosen from and judged as in test 3. Share 0.6 and
+window `strip` stay as round 1 chose them. The floor of one half and the committee of eight have no other
+setting.
+
+| what, in M5 against the stage 2 winner | round 1 | expected in round 2 |
+|---|---|---|
+| committee alone | - | +0.003 |
+| all ideas together | +0.0206 | +0.026 |
+| the same without source_gate | - | 0.002 less than with it |
+| the same without the committee | - | 0.003 less than with it |
+| nested *best* | +0.0210 | +0.025 |
+| LoCoMo, both rules only | -0.0041 | 0.000 |
+
+Finals, in place of those named above: the stage 2 winner; *best* and *simple* of round 1; *best* of round 2;
+and series, nametag and window (round 1) alone on top of the stage 2 winner. The final harness of the search is
+the round 2 *best* if its nested M5 is at least that of round 1, otherwise the round 1 *best*; the rule for
+staying with the stage 2 winner holds as written above.

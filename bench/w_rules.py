@@ -2,15 +2,24 @@
 (brain/calc/w3/series.py, nametag.py; docs/bench/w3_criteria.md). Both act on few questions and leave the
 score of the first place as it was: the evidence that the store knows the topic does not change.
 
-    {"series": share}     a question for the latest of several memories on one topic gets the newest one
-    {"nametag": True}     a first memory that only says what somebody is called leads on to one that uses the name
+    {"series": share}            a question for the latest of several memories on one topic gets the newest one
+    {"series": [share, floor]}   round 2: only memories with at least `floor` of the topic are members, and a
+                                 question that names a date of its own is left alone
+    {"nametag": True}            a first memory that only says what somebody is called leads on to one that uses
+                                 the name; left out for a question the series rule is meant for
+    {"nametag": "after"}         round 2: also tried on what the series rule put first
+
+rows["path"] tells how a question's first memory got there: RANKING, SERIES or NAMETAG.
 """
 
 import numpy as np
 
 from bench import w_new
 from brain.calc.harness import english, pipeline as P, recency
+from brain.calc.w1 import calendar
 from brain.calc.w3 import expect, nametag, series
+
+RANKING, SERIES, NAMETAG = 0, 1, 2
 
 _CUES = recency.KOREAN_CUES | recency.KOREAN_CHANGE | {"마지막"} | set(english.normalise(
     "now nowadays currently current latest newest recent recently days last time".split()))
@@ -23,6 +32,11 @@ def forms(f, i):
 def wants_last(f, i):
     """The question asks for the newest of a series, and the memories come from more than one day."""
     return w_new.dated(f) and (i in f.exempt or series.asks_for_last(f.queries[i]["text"], forms(f, i)))
+
+
+def names_a_date(f, i):
+    """"recently, in May 2022" means then and not now."""
+    return bool(f.window[i]) or bool(f.epoch and calendar.find(f.queries[i]["text"], f.epoch, max(f.runs)))
 
 
 def topic(f, arms, j, i):
@@ -41,8 +55,9 @@ def holds(token, have):
                                                     for h in have))
 
 
-def latest(f, arms, j, i, share):
-    """Position of the memory that ends the series question `i` asks about, or None."""
+def latest(f, arms, j, i, share, floor=0.0):
+    """Position of the memory that ends the series question `i` asks about, or None. A member holds at least
+    `share` of what the best memory holds of the topic, and `floor` of the whole topic."""
     words, nv = topic(f, arms, j, i), f.nv[i]
     mass = sum(words.values())
     if mass <= 0:
@@ -51,7 +66,7 @@ def latest(f, arms, j, i, share):
     for d in np.nonzero(~f.other[i, :nv])[0]:
         have = set(f.tokens[d])
         cover[d] = sum(x for t, x in words.items() if holds(t, have)) / mass
-    return series.newest(cover, f.runs, f.lex[i], share)
+    return series.newest(np.where(cover >= floor, cover, 0.0), f.runs, f.lex[i], share)
 
 
 def follow(f, i, d):
@@ -75,12 +90,12 @@ def follow(f, i, d):
     return to, P.coverage(f.cov_terms[i], [*f.tokens[d], *f.tokens[to]])
 
 
-def put_first(f, rows, at, i, d, cov=None):
-    """Memory `d`'s group becomes the first one for question `i` (row `at`)."""
+def put_first(f, rows, at, i, d, path, cov=None):
+    """Memory `d`'s group becomes the first one for question `i` (row `at`), by the rule `path`."""
     members = [p for p in f.members.get(f.root[d], [d]) if f.vis[i, p]]
     right = max(members) in set(map(int, f.gold_reps[i]))
     rows["rank"][at] = 1 if right else 0 if rows["rank"][at] == 0 else max(int(rows["rank"][at]), 2)
-    rows["hit"][at], rows["pos"][at], rows["other"][at] = right, d, f.other[i, d]
+    rows["hit"][at], rows["pos"][at], rows["other"][at], rows["path"][at] = right, d, f.other[i, d], path
     rows["cov"][at] = max(float(f.cov[i, p]) for p in members) if cov is None else cov
 
 
@@ -89,20 +104,24 @@ def apply(rows, arms, cfg):
     if not (cfg.get("series") or cfg.get("nametag")):
         return rows
     rows = {k: v.copy() if k in ("rank", "hit", "pos", "other", "cov") else v for k, v in rows.items()}
+    rows["path"] = np.full(len(rows["pos"]), RANKING)
+    share, floor = cfg["series"] if isinstance(cfg.get("series"), (list, tuple)) else (cfg.get("series"), None)
     at = 0
     for j, f in enumerate(arms.frames):
         for i in range(len(f.queries)):
             d = int(rows["pos"][at + i])
             if d < 0:
                 continue
-            if cfg.get("series") and wants_last(f, i):
-                to = latest(f, arms, j, i, cfg["series"])
+            last = bool(share) and wants_last(f, i)
+            if last and (floor is None or not names_a_date(f, i)):
+                to = latest(f, arms, j, i, share, floor or 0.0)
                 if to is not None and to != d:
-                    put_first(f, rows, at + i, i, to)
-            elif cfg.get("nametag"):
+                    put_first(f, rows, at + i, i, to, SERIES)
+                    d = to
+            if cfg.get("nametag") and (not last or cfg["nametag"] == "after"):
                 to = follow(f, i, d)
                 if to is not None:
-                    put_first(f, rows, at + i, i, *to)
+                    put_first(f, rows, at + i, i, to[0], NAMETAG, to[1])
         at += len(f.queries)
     return rows
 
