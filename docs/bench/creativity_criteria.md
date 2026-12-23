@@ -150,6 +150,14 @@ networks spend as much time apart as together score highest. The simulation agre
 of switches. It does best when 38 to 75% of the time goes to bringing things to mind (75, 71, 56 and 38% when a judging
 costs 1, 2, 4 and 8 things) and poorly when nearly all or little of it does.
 
+**Added after the confirming part was read.** The role in the brain model has a step of its own for the value (new and
+working in one), so the process can now be cut there too: the first thing that works is said and not the best one. Nothing
+else changes. What a cut in the structure costs is measured on the choosing objects with the ideal thinker, first twenty
+ideas, by the marks of the blind raters. Guess, written before measuring: without the value the share that works falls from
+0.78 to 0.65 and the originality from +0.27 to 0. Without judge, value and switch (a cut between the medial and the lateral
+prefrontal cortex) the share that works falls to 0.45 and the originality to -0.2. The named ones fall too, from 0.50 to 0.40
+without the value and to 0.30 without all three.
+
 ## How the choice is made
 
 By the choosing part alone. With objects: each left out in turn. Differences between two configurations are judged with a

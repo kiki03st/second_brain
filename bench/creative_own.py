@@ -1,9 +1,10 @@
-"""Third round of creative thinking: three ideas of our own, on the choosing part.
+"""Third round of creative thinking: three ideas of our own, on the choosing part, and what a cut in the brain costs.
 
-    python bench/creative_own.py            all three, written to runs/creative/own.json
+    python bench/creative_own.py            all four, written to runs/creative/own.json
     python bench/creative_own.py ways       is an idea that several ways lead to a better one?
     python bench/creative_own.py obscure    do traits hardly anybody names lead to more original uses?
     python bench/creative_own.py switching  how many things should come to mind before they are judged?
+    python bench/creative_own.py cuts       what is lost when a connection of the role is missing?
 
 Needs numpy. The guesses are in docs/bench/creativity_criteria.md.
 """
@@ -147,7 +148,22 @@ def switching(pool) -> dict:
     return out
 
 
-OWN = {"ways": ways, "obscure": obscure, "switching": switching}
+# ---- cuts in the structure
+
+CUTS = {  # a connection of the role: what the calculation loses with it (tests/test_roles.py)
+    "nothing": (), "ctx-10d - ctx-10v": ("value",), "ctx-10r - ctx-10d": ("judge", "value", "switch"),
+}
+
+
+def cuts(pool) -> dict:
+    m = memory()
+    return {"ideal thinker, first twenty": {
+        name: quality({o: [i.thing for i in uses.imagine(m, m.find(o), IDEAL, enough=20, cut=cut)] for o in marks().objects})
+        for name, cut in CUTS.items()
+    }}
+
+
+OWN = {"ways": ways, "obscure": obscure, "switching": switching, "cuts": cuts}
 
 
 def main() -> int:

@@ -68,9 +68,10 @@ def think(
 ) -> list[Find]:
     """Everything that was judged, in order, in at most `time` turns.
 
-    `cut` names what is missing: "judge", "switch" (the next turn goes on the same way and nothing said is held down)
-    or a way. `held` are things somebody put in one's head: until a
-    break after `rest` turns they and what goes with them keep coming to mind, also when they are no good.
+    `cut` names what is missing: "judge" (all works), "value" (the first that works is said, not the best), "switch"
+    (the next turn goes on the same way and nothing said is held down) or a way. `held` are things somebody put in
+    one's head: until a break after `rest` turns they and what goes with them keep coming to mind, also when they are
+    no good.
     """
     left = {name: {w: s for w, s in field.items() if s > 0} for name, field in task.ways.items() if name not in cut}
     names = list(left)
@@ -102,6 +103,8 @@ def think(
                 close[w] = max((task.like(w, s) for s in said), default=0.0)
         value = {w: weighed[w] * (1.0 - hold * close[w]) for w in batch}
         last = max(batch, key=value.__getitem__)  # of equals the one that came first
+        if "value" in cut:
+            last = next((w for w in batch if value[w] >= mind.strict), last)
         for w in batch:
             keep = w == last and value[w] >= mind.strict
             if keep or (value[w] < mind.strict and w not in stuck):
