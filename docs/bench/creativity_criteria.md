@@ -345,3 +345,32 @@ What the marks so far let expect of the new lines:
 | stricter, 170 | 0.82 | +0.52 | 0.57 |
 | milder and without the pull, 183 | 0.73 | +0.73 | 0.61 |
 | gaps, 45 | 0.38, my guess above was 0.70 | -0.05, my guess was +0.3 above the others | 0.28 |
+
+**What the raters said, and the settings by the rule.** Raters against people 0.59 and 0.63, against each other 0.89 (works) and
+0.92 (originality). The engine's new lines came out as expected: 0.81 work (expected 0.78), originality +0.49 (+0.62), 0.59 work
+and are new (0.59). Of the gaps 0.58 work: more than the marks let expect, less than my guess of 0.70, and they are not
+more original than the others. Left out. After the weights were learned again the best share of ideas that work and are
+new is 0.624. Ten settings lie within 0.02 of it. Among them the ideas belong most to the object at a pull of 0.3 and a
+strictness of 0.7: 0.89 work, originality +0.40, 0.62 work and are new, the difference of H1 is 0.215.
+
+**A repair of the process, found in the rehearsal.** With the new knowledge the order effect was gone: a simulated person's
+later ideas were no more original than the first (-0.0009 per place, before the repair +0.013). Two things in the process
+did not fit what is known, and both were changed. Six variants were measured on the choosing objects, 3,000 lists each:
+
+| strength of a memory | the next turn takes another way | slope | named by people | originality |
+|---|---|---|---|---|
+| logarithm of the count | always | -0.0009 | 0.47 | -0.16 |
+| logarithm | when nothing came | -0.0003 | 0.46 | -0.15 |
+| logarithm | when less came than on average so far | 0.0008 | 0.47 | -0.13 |
+| the count | always | 0.0010 | 0.55 | -0.20 |
+| the count | when nothing came | 0.0024 | 0.56 | -0.24 |
+| **the count** | **when less came than on average so far** | **0.0064** [0.0053, 0.0076] | 0.56 | -0.17 |
+
+What was met twice as often comes to mind twice as easily (before the setting `gain`), and a way is left when it brings less than the turns did
+on average. The second is how people leave a patch in memory (marginal value theorem, Hills, Jones and Todd 2012, 10.1037/a0027373).
+Both now hold for every kind of creative thinking. Seen on the way: a person with one thing in mind at a time gets more
+original over time, one with many starts with the best. Beaty and Silvia (2012, 10.1037/a0029171) found that of intelligence.
+
+The rule for leaving also changes what the ideal thinker says. Guess, written before measuring: it stays longer where more is to be had, so the share that works
+and is new rises by 0.02, two lists have more in common (0.13 to 0.15), and the difference of H1 falls by 0.01. Then pull
+and strictness are chosen again by the same rule.
