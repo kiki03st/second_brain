@@ -310,6 +310,11 @@ written: in the raters' marks 70% of the ideas whose word is first of all an art
 stuffs, 33% of the foods. Guess: the area for what works rises from 0.863 to 0.875 on objects left out. Of the first
 twenty ideas 0.83 work and not 0.80. The originality falls by 0.05, because animals are funny.
 
+Measured: wrong. The area does not rise (0.863 to 0.862, five readings of the field between 0.860 and 0.862), because the
+other clues know it already. Left out. One thing is taken from it as a rule and not as a clue: a word that means nothing
+but a kind of person ("princess", "goalkeeper") is no thing an object can stand in for. Two of twenty such ideas worked, and
+they are 1% of what the engine says.
+
 **The fifteen new objects: which answers count.** The set mixes languages. An answer counts as English when the memory knows
 every word of it and none is a small word of another language ("de", "und", "som"). This is the rule by which the objects
 were picked, so the counts are the same: pen 572, mirror 270, barrel 192, fence 180, cardboard 179, hammer 174, umbrella 164,
