@@ -5,7 +5,8 @@
 A technique takes part when it gained at least GAIN alone, with its best setting. The same numbers as bench/w_chat.score gives
 (tests/test_w_chat.py), computed for all mixtures and all sets of readers of a question at once. `nodisc` takes part although it
 gained nothing alone: on top of `who` it does (looked up before the first sweep, docs/bench/w6.md). Shown are the ten best of all,
-of those without a reader, and of those without a reader and without anything learned here.
+of those without a reader, and of those without a reader and without anything learned here. For each group the best one is also
+chosen on two data sets and read on the third.
 """
 
 import argparse
@@ -158,6 +159,18 @@ def inside(half, ok, base, labels, some):
     return {**C.compare(half, got, base), "picks": picks}
 
 
+def carried(half, ok, base, labels, some):
+    """The combinations `some`, the best one chosen on the other two data sets and read on the third."""
+    every, got, picks = ~half.no, np.zeros(len(half.no), dtype=bool), {}
+    for s in half.half:
+        rest = [every & (half.source == o) for o in half.half if o != s]
+        mean, was = np.array([ok[:, u].mean(axis=1) for u in rest]), np.array([[base[u].mean()] for u in rest])
+        k = int(np.argmax(np.where(some & ((mean - was).min(axis=0) >= -0.01), mean.mean(axis=0), -1)))
+        picks[s] = labels[k]
+        got[half.source == s] = ok[k][half.source == s]
+    return {**C.compare(half, got, base), "picks": picks}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--scratch", required=True)
@@ -209,6 +222,9 @@ def main(argv=None):
             print(C.line(" + ".join(labels[k]), r), flush=True)
         out[name]["nested"] = inside(half, ok, base, labels, some)
         print(C.line("chosen inside the folds", out[name]["nested"]), "\n     " + "\n     ".join(" + ".join(p) for p in out[name]["nested"]["picks"]))
+        out[name]["carried"] = carried(half, ok, base, labels, some)
+        print(C.line("chosen on two data sets, read on the third", out[name]["carried"]), "\n     "
+              + "\n     ".join(f"{s}: " + " + ".join(p) for s, p in out[name]["carried"]["picks"].items()), flush=True)
     # how much a technique brings on average over all combinations of the others
     has = {n: np.array([n in l for l in labels]) for n in chosen}
     gain = {n: float(total[has[n]].mean() - total[~has[n]].mean()) for n in chosen}

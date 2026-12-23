@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from bench import w_chat as C, w_chat_decide as D, w_chat_final as F, w_chat_grid as G, w_chat_ltr as L, w_read
+from bench import w_chat as C, w_chat_combo as M, w_chat_decide as D, w_chat_final as F, w_chat_grid as G, w_chat_ltr as L, w_read
 from tests.test_w_chat import question
 
 TEXTS = ("What did I plant in the garden?", "Any tips for my garden?", "What did you recommend?", "What is my budget?")
@@ -112,3 +112,11 @@ def test_the_grid_finds_the_reader_that_knows():
     g = G.grid(h, {"who": 0.0}, ("hs", "ms"))
     assert g["the best reader"][0] == "ms" and np.max(g["alone"]["ms"]) > g["without a reader"] > np.max(g["alone"]["hs"][-1])
     assert np.shape(g["alone"]["hs"]) == (len(G.WEIGHTS), len(G.BEST)) and list(g["pairs"]) == ["ms+hs"]
+
+
+def test_what_is_chosen_for_a_data_set_never_saw_it():
+    h = half()
+    ok = np.zeros((3, len(h.no)), dtype=bool)
+    ok[1], ok[2] = h.source == "beam", h.source == "longmemeval"           # each is right on one data set only
+    r = M.carried(h, ok, ok[0], ["none", "beam", "long"], np.ones(3, dtype=bool))
+    assert r["picks"] == {"longmemeval": "beam", "beam": "long"} and r["c3"] == 0.0
