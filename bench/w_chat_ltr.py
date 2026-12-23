@@ -1,6 +1,6 @@
 """Rankers fitted on chats with an assistant (docs/bench/w6_criteria.md).
 
-    python -m bench.w_chat_ltr --scratch DIR --out runs/w6/learned.json
+    python -m bench.w_chat_ltr --scratch DIR --readers hsb ms a8m hsb+ms hsb+ms+a8m --out runs/w6/learned.json
 
 A question is ranked among the candidates of bench/w_read.py: the 20 best turns of the user and the 10 best of the assistant.
 Groups of signs, each a block of columns:
@@ -235,18 +235,21 @@ def cross_fitted(make, pool, only=None):
 NEW = ("old", "who", "turn", "text", "pair", "chat", "time", "vec", "ask", "prior")
 
 
-def rankers(readers):
-    read = tuple(f"read_{m}" for m in readers)
+def rankers(groups):
+    """The rankers to compare; `groups`: sets of readers like "hsb+ms", one ranker each."""
     out = {"trees_old": lambda: Trees(("old",)), "trees_old + who": lambda: Trees(("old", "who")), "trees_new": lambda: Trees(NEW), "linear": lambda: Linear(NEW)}
-    if read:
-        out.update({"trees_read": lambda: Trees((*NEW, *read)), "linear_read": lambda: Linear((*NEW, *read))})
+    for g in groups:
+        blocks = (*NEW, *(f"read_{m}" for m in g.split("+")))
+        out[f"trees_read {g}"] = lambda blocks=blocks: Trees(blocks)
+    if groups:
+        out[f"linear_read {groups[-1]}"] = lambda blocks=blocks: Linear(blocks)
     return out
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--scratch", required=True)
-    ap.add_argument("--readers", nargs="*", default=[])
+    ap.add_argument("--readers", nargs="*", default=[], help="sets of readers like hsb+ms, one ranker for each")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
@@ -254,12 +257,12 @@ def main(argv=None):
     half = C.Half(a.scratch)
     C.teach(half, ("fact",))
     base, who = (half.hits(half.firsts(c)[0]) for c in ({}, {"who": 0.0}))
-    pool = Pool(half, a.readers)
-    every = ~half.no
+    readers = list(dict.fromkeys(m for g in a.readers for m in g.split("+")))
+    pool = Pool(half, readers)
     print(f"{len(pool.q)} candidates in {time.time() - t0:.0f} s; a right one among them: " + " ".join(f"{s} {v:.3f}" for s, v in half.by_source(pool.has).items()))
     out = {"reach": half.by_source(pool.has)}
     print(C.line("who", C.compare(half, who, base)))
-    for m in a.readers:                              # the reader alone, and the reader with the rule for the speaker
+    for m in readers:                                # the reader alone, and the reader with the rule for the speaker
         x = pool.x[f"read_{m}"][:, 0]
         wrong = pool.x["who"][:, BLOCKS["who"].index("asked for")] == 0
         for label, p in ((f"read_{m}", x), (f"read_{m} + who", x - 1e3 * wrong)):
@@ -274,7 +277,6 @@ def main(argv=None):
         print(C.line(label, out[label]), f"| against who {out[label]['against who']['delta']:+.4f} | {time.time() - t1:.0f} s", flush=True)
     if a.out:
         C.dump(a.out, out)
-    assert every.any()
     return 0
 
 

@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from bench import w_chat as C, w_chat_decide as D, w_chat_final as F, w_chat_ltr as L, w_read
+from bench import w_chat as C, w_chat_decide as D, w_chat_final as F, w_chat_grid as G, w_chat_ltr as L, w_read
 from tests.test_w_chat import question
 
 TEXTS = ("What did I plant in the garden?", "Any tips for my garden?", "What did you recommend?", "What is my budget?")
@@ -101,3 +101,14 @@ def test_a_right_memory_on_top_is_among_the_first_five(pool):
         hit = h.hits(pos)
         assert five[hit].all() and five.sum() > hit.sum()
         assert ((0 <= second) & (second <= 1 + 1e-9)).all()
+
+
+def test_the_grid_finds_the_reader_that_knows():
+    h = half()
+    for q in h.qs:
+        q.read_at = w_read.candidates(q)
+        gold = q.z["r_gold"][q.read_at]
+        q.read = {"ms": np.where(gold, 4.0, -4.0), "hs": np.where(gold, -1.0, 1.0)}
+    g = G.grid(h, {"who": 0.0}, ("hs", "ms"))
+    assert g["the best reader"][0] == "ms" and np.max(g["alone"]["ms"]) > g["without a reader"] > np.max(g["alone"]["hs"][-1])
+    assert np.shape(g["alone"]["hs"]) == (len(G.WEIGHTS), len(G.BEST)) and list(g["pairs"]) == ["ms+hs"]
