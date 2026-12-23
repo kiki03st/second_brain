@@ -116,3 +116,41 @@ best of all. Compared with the baseline, the final harness and the **stage 2 win
 | best of all, C3 | 0.66 | 0.64 |
 | best of all, mean of `right` | 0.62 | 0.60 |
 | fitted on two sets, read on the third: share of the gain that is left | | two thirds |
+
+## Added after the first results on the choosing halves (before any of it is measured)
+
+The single techniques and the combinations without readers have been read on the choosing halves (`runs/w6/singles.json`,
+`runs/w6/combos.json`), the confirming halves have not. `who` is the largest effect by far. Its mistakes were then read on
+beam_a2, lme_01 and cm_a2, and the wording of the right memories behind requests in the choosing halves. What they show:
+
+- **A new request is not a question about the past.** "Any suggestions for Denver?" wants what the user once wished for ("I
+  love the music there", "Always give durations when I ask about wellness"), and the harness finds what the user once *asked*.
+- A question about the state of things ("What is my current ...?") wants the turn that tells of the last change.
+- A turn often leaves out what it is about, because the turn before named it.
+
+So four more ideas of our own. A question is a *request* (wants something new), about the *past* ("did I say", "have we
+discussed") or about the *state* of things (the rest), by rules (`brain/calc/w6/asks.py`).
+
+| name | in one line | closest known work | guess, C3, on top of `who` |
+|---|---|---|---|
+| wish | for a request, turns in which the user states no wish, liking, habit or standing order count 1 - w (0.3, 0.5, 0.7) | MemFlow (2605.03312) sends a query to one of seven memory operations, one of them the profile, with a language model | +0.02 |
+| askfor | the discount for words only asked about holds for requests, not for the past or the state | | +0.02, `nodisc` alone brings that |
+| change | for a question about the state, turns that tell of no change ("moved to", "now", "instead") count 1 - w (0.2, 0.35, 0.5) | the harness's rule for "now" | +0.01 |
+| carry | words of the user's turn before count w each (0.1, 0.25, 0.5) | context added when storing | +0.005 |
+
+The same go to the learned rankers as signs: guess +0.02 for trees_new.
+
+A reader takes part in the combinations as a last step: the 30 candidates are ordered by the shares of the rules' score and of
+the reader's probability, w against 1 - w (0.3, 0.5, 0.7, 0.9).
+
+`nodisc` failed alone (-0.0002) and gained on top of `who` (+0.0215 in C3, BEAM +0.0865, LongMemEval -0.0169); it was let into the
+combinations for that reason. This is a choice made after a look, on the choosing halves only.
+
+**A fourth final**: the best with a reader but with nothing fitted on these chats. It tells most about chats of another kind.
+The four finals are the best without learning and without a reader, the best learned without a reader, the best with a reader and
+nothing fitted here, the best of all. With four finals instead of three the bar for "earns its place" stays p < 0.05 for each; a
+Bonferroni bar (0.0125) is reported next to it.
+
+**Do BEAM's chats overlap?** Checked on texts and questions only: of the 90 chats of 100K, 500K and 1M no two share more than
+one turn of twelve words or more, and one question stands in two chats (500K-23 and 1M-23). No two have the same seed. The
+halves are independent.
