@@ -2,7 +2,7 @@
 
     python -m bench.w_read --scratch DIR --check                             # the example of each model card
     python -m bench.w_read --scratch DIR --models hs ms --sets lme_01 ...    # <scratch>/w_cache/read/<model>/<set>.npz
-    python -m bench.w_read --scratch DIR --models hsb --of runs/w6/direct.json direct --sets lme_01 ...    # <model>.direct/
+    python -m bench.w_read --scratch DIR --models hsb --of runs/w6/direct.json direct --sets lme_01 ...    # .../read/hsb.direct/
     python -m bench.w_read --scratch DIR --models hs ms --time beam_a2 --out runs/w6/cost.json      # seconds per question
 
   hs    hindsight-ai/hs-rerank-1                    MIT          114M weights, 15M of them read; made for agent memory, Korean too
@@ -157,11 +157,11 @@ def known(path, begin):
     return {(i, int(at[k])): x[k] for i in range(len(b) - 1) for k in range(b[i], b[i + 1])}
 
 
-def seconds(reader, name, scratch, most):
-    """Seconds one question takes when `most` of its candidates are read, question after question: median and slowest tenth."""
+def seconds(reader, name, scratch, most, questions=16):
+    """Seconds one question takes when `most` of its candidates are read, one question after another: median and slowest tenth."""
     p, _, begin = pairs(name, scratch)
     took = []
-    for a, b in zip(begin, begin[1:]):
+    for a, b in list(zip(begin, begin[1:]))[:questions]:
         t0 = time.perf_counter()
         reader.logits(p[a:b][:most])
         took.append(time.perf_counter() - t0)
@@ -203,7 +203,7 @@ def main(argv=None):
     pick, apart = candidates, ""
     if a.of:
         with open(a.of[0], encoding="utf-8") as fh:
-            pick, apart = picked_by(json.load(fh)[a.of[1]]), ".direct"
+            pick, apart = picked_by(json.load(fh)[a.of[1]]), f".{a.of[1]}"
     for name in a.sets:
         p, at, begin = pairs(name, a.scratch, pick)
         of = np.repeat(np.arange(len(begin) - 1), np.diff(begin))

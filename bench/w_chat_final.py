@@ -89,15 +89,19 @@ def ranked(final, taught, judged, pools):
     return inside, of_marks(pools[1], model.predict(pools[1], np.ones(len(pools[1].q), dtype=bool)))
 
 
-def judge(finals, taught, judged, readers):
-    """{final: {"first": right or not, "right": {way: right or not}, "pos": first memories}} on `judged`."""
+def judge(finals, taught, judged):
+    """{final: {"first": right or not, "right": {way: right or not}, "pos": first memories}} on `judged`. The readers of one final
+    need not have read the same candidates as those of another."""
     out, pools = {}, None
     learn_prior(taught, judged)
+    readers = list(dict.fromkeys(m for f in finals.values() if "blocks" in f for m in readers_of(f)))
     for name, f in finals.items():
         if "blocks" in f and pools is None:
             pools = [L.Pool(taught, readers), None if judged is taught else L.Pool(judged, readers)]
-        inside, there = ranked(f, taught, judged, pools)
         own = readers_of(f)
+        for half in (taught, judged):
+            C.reads(half, own)
+        inside, there = ranked(f, taught, judged, pools)
         if judged is taught:
             right = D.cross_fitted(taught, *inside[:3], own)
         else:
@@ -141,25 +145,21 @@ def main(argv=None):
     t0 = time.time()
     with open(a.finals, encoding="utf-8") as fh:
         finals = json.load(fh)
-    readers = list(dict.fromkeys(m for f in finals.values() for m in readers_of(f)))
     taught = C.Half(a.scratch)
     judged = taught if a.half == "choose" else C.Half(a.scratch, HALVES[a.half])
-    C.reads(taught, readers)
-    if judged is not taught:
-        C.reads(judged, readers)
     out = {"half": a.half, "questions": {s: int((judged.source == s).sum()) for s in judged.half}, "carry": a.carry}
     if a.carry:
         no = np.zeros(len(judged.no), dtype=bool)
         got = {n: {"first": no.copy(), "right": {w: no.copy() for w in D.WAYS}, "pos": np.full(len(no), -1), "five": no.copy()} for n in finals}
         for s in judged.half:
             there = judged.source == s
-            for n, x in judge(finals, part(taught, taught.source != s), part(judged, there), readers).items():
+            for n, x in judge(finals, part(taught, taught.source != s), part(judged, there)).items():
                 for w in ("first", "pos", "five"):
                     got[n][w][there] = x[w]
                 for w in D.WAYS:
                     got[n]["right"][w][there] = x["right"][w]
     else:
-        got = judge(finals, taught, judged, readers)
+        got = judge(finals, taught, judged)
     every = np.ones(len(judged.no), dtype=bool)
     old = {k: C.known(judged, w) for k, w in C.KNOWN.items()}
     print(f"{len(judged.qs)} questions, {time.time() - t0:.0f} s")

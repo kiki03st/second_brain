@@ -1,0 +1,89 @@
+{
+ "one thread": {
+  "threads": 1,
+  "hs, beam_a2, the best 10": {
+   "questions": 15,
+   "median": 0.9738903869983915,
+   "slowest tenth": 1.1659834510006477
+  },
+  "hs, beam_a2, all": {
+   "questions": 15,
+   "median": 4.142741436000506,
+   "slowest tenth": 4.810867069198866
+  },
+  "ms, beam_a2, the best 10": {
+   "questions": 15,
+   "median": 0.7717804330022773,
+   "slowest tenth": 0.9413361886006897
+  },
+  "ms, beam_a2, all": {
+   "questions": 15,
+   "median": 2.691570001999935,
+   "slowest tenth": 3.0361980390007375
+  },
+  "hs, cm_a2, the best 10": {
+   "questions": 15,
+   "median": 0.2692389629992249,
+   "slowest tenth": 0.4090834966002148
+  },
+  "hs, cm_a2, all": {
+   "questions": 15,
+   "median": 1.1408381559995178,
+   "slowest tenth": 1.3336357580010372
+  },
+  "ms, cm_a2, the best 10": {
+   "questions": 15,
+   "median": 0.16852421599833178,
+   "slowest tenth": 0.26284392300221954
+  },
+  "ms, cm_a2, all": {
+   "questions": 15,
+   "median": 0.6780330330002471,
+   "slowest tenth": 0.930822394599818
+  }
+ },
+ "four threads": {
+  "threads": 4,
+  "hs, beam_a2, the best 10": {
+   "questions": 15,
+   "median": 0.31898388899935526,
+   "slowest tenth": 0.4502522294002119
+  },
+  "hs, beam_a2, all": {
+   "questions": 15,
+   "median": 1.0611252679991594,
+   "slowest tenth": 1.3026641943994035
+  },
+  "ms, beam_a2, the best 10": {
+   "questions": 15,
+   "median": 0.20905658599804156,
+   "slowest tenth": 0.23963907219877
+  },
+  "ms, beam_a2, all": {
+   "questions": 15,
+   "median": 0.7941411389983841,
+   "slowest tenth": 0.8234608979990299
+  },
+  "hs, cm_a2, the best 10": {
+   "questions": 15,
+   "median": 0.08479626199914492,
+   "slowest tenth": 0.11976892659949953
+  },
+  "hs, cm_a2, all": {
+   "questions": 15,
+   "median": 0.37917272000049707,
+   "slowest tenth": 0.5009647018006944
+  },
+  "ms, cm_a2, the best 10": {
+   "questions": 15,
+   "median": 0.06408188500063261,
+   "slowest tenth": 0.07782002060121158
+  },
+  "ms, cm_a2, all": {
+   "questions": 15,
+   "median": 0.19705722900107503,
+   "slowest tenth": 0.2571018568021827
+  }
+ },
+ "machine": "4 virtual cores of a cloud container, no GPU"
+}
