@@ -221,3 +221,59 @@ of the same kind, get fifteen rated answers as an example of the scale, and thir
 | F2 | above 0, a third | 0.034 and 0.000 | passes, by design |
 | F3 | each its own the most | search and judge do, switch does not | fails on switch |
 | G1 | all three above 0 | 0.18, 0.26, 0.08 | passes |
+
+## Repair: ideas that belong to the object (written before the repair was measured)
+
+**The flaw.** The engine gives nearly the same ideas whatever it is asked about. C1 did not see it, because C1 was badly
+chosen: a list that never looks at the object passes it. The numbers, all from parts that had been read before:
+
+| | sixteen choosing objects | six confirming objects |
+|---|---|---|
+| of the first twenty ideas, named by people for this object | 0.48 | 0.50 |
+| the same ideas, named by people for the other objects (mean) | 0.48 | 0.42 |
+| two lists of twenty have in common | 0.45 | 0.35 |
+| one fixed list of the twenty commonest things for every object: named | 0.57 (object left out) | 0.63 |
+
+People, one half against the other: the twenty things named most for an object are named by the other half at 0.69 for
+this object and at 0.34 for another one. Two of their lists have 0.12 in common.
+
+**New data for a clean confirmation.** `rebeaty/aut-multilingual` on Hugging Face, uses of 176 things in several languages with
+people's ratings. Fifteen of the things have at least a hundred English answers and were never read here: barrel, basket,
+belt, brush, bucket, candle, cardboard, fence, football, hammer, marble, mirror, napkin, pen, umbrella. So far only their
+numbers of answers were counted. They are read once, with a committed engine. The set has no licence tag, so nothing of
+it is committed.
+
+**New knowledge.** What things served as in earnest, out of web text: sentences like "use X as a Y", "X can be used as a Y",
+"turn X into a Y", "X doubles as a Y", "make a Y out of X", "X makes a great Y". The text is a part of C4 (ODC-BY). A
+small program reads it as a stream and keeps pairs of known things only. No language model is involved. Seen when this
+was written: with 15 files read, people named 60% of the things the text gives at least twice for an object, 34% of those
+given once, and 4% of the rest.
+
+**Measures.**
+
+| | measure | pass | guess |
+|---|---|---|---|
+| H1 | belongs to the object: named by people for this object minus named for the other fourteen | half of what people reach, one half against the other | passes, 0.18 |
+| H2 | two lists of twenty have in common | 0.20 at most | passes, 0.15 |
+| H3 | named by people for this object, against the fixed list of the 21 objects read before | above it | a coin toss |
+| H4 | blind rating with the fixed list in it: share that works; originality against people's mean; share that works and is new | 0.70; not lower; above the fixed list | 0.75; +0.15; 0.42 against 0.33, passes |
+| H5 | the judge again: correlation with people's ratings of the fifteen objects | 0.40 | 0.42 |
+
+What the uses engine changes elsewhere (C1, F1, F2, F3, G1) is measured again and reported with the old number beside it.
+
+**First round, one repair at a time**, on the choosing objects, each object left out of what is learned. The guess is what
+it does to H1's measure, which is 0.00 now.
+
+| name | in one line | guess |
+|---|---|---|
+| served | the text says that this object served as the thing | +0.08 |
+| alike | the text says that things like this one did | +0.05 |
+| usual | what everything gets turned into counts less | +0.04 |
+| suits | the meanings are near, of a size, of a stuff | +0.08 |
+| trait | the strongest action that object and thing share | +0.02 |
+| hubs | how strongly a way leads to the thing is compared with how strongly it does from 400 everyday things | +0.04 |
+
+**Second round.** All 64 combinations, the ten best listed. Guess: all six together reach 0.17, the best without `trait` and
+`hubs` 0.16.
+
+**Third round.** Ideas of our own, written here with a guess first.
