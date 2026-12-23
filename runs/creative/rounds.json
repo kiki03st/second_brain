@@ -1,0 +1,415 @@
+{
+ "link": {
+  "columns": [
+   "techniques",
+   "right first",
+   "right in ten",
+   "weights and slack"
+  ],
+  "combinations": 31,
+  "one at a time": [
+   [
+    "compound",
+    0.477,
+    0.8388,
+    [
+     1.0,
+     0.3
+    ]
+   ],
+   [
+    "assoc",
+    0.2829,
+    0.4901,
+    [
+     1.0,
+     0.01
+    ]
+   ],
+   [
+    "pairs",
+    0.4342,
+    0.6283,
+    [
+     0.5,
+     0.3
+    ]
+   ],
+   [
+    "graph",
+    0.0559,
+    0.1579,
+    [
+     1.0,
+     0.01
+    ]
+   ],
+   [
+    "vector",
+    0.023,
+    0.1184,
+    [
+     0.3,
+     0.01
+    ]
+   ]
+  ],
+  "ten best": [
+   [
+    "compound + assoc + pairs",
+    0.75,
+    0.9572,
+    [
+     1.0,
+     1.0,
+     0.5,
+     0.01
+    ]
+   ],
+   [
+    "compound + assoc + pairs + vector",
+    0.7368,
+    0.9539,
+    [
+     1.0,
+     1.0,
+     0.5,
+     0.1,
+     0.1
+    ]
+   ],
+   [
+    "compound + assoc + pairs + graph",
+    0.727,
+    0.9539,
+    [
+     1.0,
+     1.0,
+     0.5,
+     0.1,
+     0.3
+    ]
+   ],
+   [
+    "compound + assoc + pairs + graph + vector",
+    0.727,
+    0.9507,
+    [
+     1.0,
+     1.0,
+     0.5,
+     0.1,
+     0.1,
+     0.1
+    ]
+   ],
+   [
+    "compound + pairs + vector",
+    0.7072,
+    0.9342,
+    [
+     1.0,
+     0.5,
+     0.3,
+     0.3
+    ]
+   ],
+   [
+    "compound + pairs",
+    0.7039,
+    0.9507,
+    [
+     1.0,
+     0.5,
+     0.3
+    ]
+   ],
+   [
+    "compound + pairs + graph",
+    0.6974,
+    0.9408,
+    [
+     1.0,
+     0.5,
+     0.1,
+     0.3
+    ]
+   ],
+   [
+    "compound + pairs + graph + vector",
+    0.6974,
+    0.9408,
+    [
+     1.0,
+     0.5,
+     0.1,
+     0.1,
+     0.3
+    ]
+   ],
+   [
+    "compound + assoc",
+    0.6053,
+    0.9408,
+    [
+     1.0,
+     1.0,
+     0.01
+    ]
+   ],
+   [
+    "compound + assoc + vector",
+    0.602,
+    0.9178,
+    [
+     1.0,
+     1.0,
+     0.1,
+     0.01
+    ]
+   ]
+  ]
+ },
+ "uses": {
+  "columns": [
+   "ways",
+   "hits",
+   "named by two",
+   "rating of the hits"
+  ],
+  "combinations": 127,
+  "one at a time": [
+   [
+    "memory",
+    0.3367,
+    0.2033,
+    1.9497
+   ],
+   [
+    "property",
+    0.28,
+    0.1733,
+    2.3943
+   ],
+   [
+    "material",
+    0.1,
+    0.0567,
+    2.2749
+   ],
+   [
+    "action",
+    0.2133,
+    0.1133,
+    1.8803
+   ],
+   [
+    "broad",
+    0.5733,
+    0.4133,
+    2.6384
+   ],
+   [
+    "case",
+    0.64,
+    0.4667,
+    2.6978
+   ],
+   [
+    "vector",
+    0.2567,
+    0.1433,
+    1.8729
+   ]
+  ],
+  "ten best": [
+   [
+    "memory + property + action + broad + case",
+    0.5233,
+    0.3667,
+    2.7907
+   ],
+   [
+    "memory + material + broad + case + vector",
+    0.5233,
+    0.36,
+    2.7741
+   ],
+   [
+    "memory + property + broad",
+    0.52,
+    0.3667,
+    2.8178
+   ],
+   [
+    "memory + action + broad",
+    0.52,
+    0.3667,
+    2.7788
+   ],
+   [
+    "memory + property + action + broad",
+    0.52,
+    0.3633,
+    2.8173
+   ],
+   [
+    "memory + material + action + broad + case",
+    0.52,
+    0.3633,
+    2.7579
+   ],
+   [
+    "memory + material + action + broad",
+    0.5167,
+    0.3633,
+    2.7583
+   ],
+   [
+    "memory + action + broad + case",
+    0.5167,
+    0.3633,
+    2.7641
+   ],
+   [
+    "memory + property + case",
+    0.5133,
+    0.3633,
+    2.8142
+   ],
+   [
+    "memory + property + material + broad",
+    0.5133,
+    0.3633,
+    2.7995
+   ]
+  ]
+ },
+ "judge": {
+  "columns": [
+   "signals",
+   "within objects",
+   "all answers together"
+  ],
+  "combinations": 8191,
+  "one at a time": [
+   [
+    "dist",
+    0.1828,
+    0.1435
+   ],
+   [
+    "known",
+    0.2789,
+    0.2262
+   ],
+   [
+    "content",
+    0.2725,
+    0.2478
+   ],
+   [
+    "conc",
+    0.0676,
+    -0.005
+   ],
+   [
+    "fits",
+    0.3,
+    0.2069
+   ],
+   [
+    "long",
+    0.2297,
+    0.2567
+   ],
+   [
+    "broad",
+    0.1443,
+    -0.0001
+   ],
+   [
+    "thing",
+    0.1805,
+    0.044
+   ],
+   [
+    "rare",
+    0.0625,
+    0.0454
+   ],
+   [
+    "rarest",
+    0.2039,
+    0.1719
+   ],
+   [
+    "names it",
+    0.0138,
+    0.1295
+   ],
+   [
+    "near",
+    0.2193,
+    0.1608
+   ],
+   [
+    "ridge",
+    0.2913,
+    0.1761
+   ]
+  ],
+  "ten best": [
+   [
+    "dist + known + content + conc + fits + thing + rare + near + ridge",
+    0.5285,
+    0.4135
+   ],
+   [
+    "dist + known + content + conc + fits + thing + rare + rarest + near + ridge",
+    0.5281,
+    0.4136
+   ],
+   [
+    "dist + known + content + conc + fits + thing + rarest + near + ridge",
+    0.5299,
+    0.4117
+   ],
+   [
+    "dist + known + content + conc + fits + thing + near + ridge",
+    0.5308,
+    0.41
+   ],
+   [
+    "known + content + conc + fits + thing + rare + near + ridge",
+    0.5283,
+    0.4122
+   ],
+   [
+    "known + content + conc + fits + thing + rare + rarest + near + ridge",
+    0.5279,
+    0.4123
+   ],
+   [
+    "dist + known + content + conc + fits + broad + thing + rare + near + ridge",
+    0.5272,
+    0.4118
+   ],
+   [
+    "dist + known + content + conc + fits + broad + thing + rare + rarest + near + ridge",
+    0.5268,
+    0.4118
+   ],
+   [
+    "known + content + conc + fits + thing + rarest + near + ridge",
+    0.5291,
+    0.4093
+   ],
+   [
+    "dist + known + content + conc + fits + broad + thing + rarest + near + ridge",
+    0.5283,
+    0.41
+   ]
+  ]
+ }
+}

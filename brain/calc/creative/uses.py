@@ -23,12 +23,13 @@ from brain.calc.creative.think import Mind, Task, soft, think
 
 WAYS = ("seen", "does", "comes", "shares")
 WIDE = 300  # things a way brings to mind at most
-WEIGHTS = {"start": 2.1, "often": 0.7, "share": 0.3, "alike": 3.0, "body": 0.15, "new": 2.0}  # `clues` says what they are
+LIKE = 8  # how much more an object counts the more it is like the one asked about
+WEIGHTS = {"start": 0.1, "told": 1.0, "alike": 3.0, "body": 0.1, "new": 2.5}  # `clues` says what they are
 
 
 @dataclass(frozen=True)
 class Idea:
-    time: int  # how many things had come to mind by then
+    time: int  # the turn, from 1
     way: str
     thing: str
     worth: float  # 0 to 1, what the judge made of it
@@ -39,26 +40,23 @@ def widest(field: Mapping[int, float]) -> dict[int, float]:
     return dict(sorted(field.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
 
 
-@lru_cache(maxsize=4096)
-def turned_into(memory: Memory, object: str) -> dict[int, tuple[float, float]]:
-    """For every thing the share of other objects people turned into it, and its mean share of their answers.
-    What people said about the object itself is left out."""
-    others = [o for o in memory.objects if o != object]
-    size = dict.fromkeys(others, 0.0)
-    for seen in memory.turned.values():
-        for o, (n, _) in seen.items():
-            if o in size:
-                size[o] += math.log1p(n)
+@lru_cache(maxsize=512)
+def turned_into(memory: Memory, object: str) -> dict[int, float]:
+    """For every thing how much people turned other objects into it. An object that is like this one counts more; what
+    people said about the object itself is left out."""
+    me = memory.find(object)
+    like = {o: math.exp(LIKE * memory.near(me, memory.find(o))) for o in memory.objects if o != object}
+    whole = sum(like.values())
     out = {}
     for thing, seen in memory.turned.items():
-        told = [o for o in seen if o in size]
+        told = sum(like[o] * math.log1p(n) for o, (n, _) in seen.items() if o in like)
         if told and thing in memory.things:
-            out[thing] = len(told) / len(others), sum(math.log1p(seen[o][0]) / size[o] for o in told) / len(others)
+            out[thing] = told / whole
     return out
 
 
 def seen(memory: Memory, object: int) -> dict[int, float]:
-    return {t: often * share**0.5 for t, (often, share) in turned_into(memory, memory.texts[object]).items() if t != object}
+    return {t: told for t, told in turned_into(memory, memory.texts[object]).items() if t != object}
 
 
 def does(memory: Memory, object: int) -> dict[int, float]:
@@ -104,15 +102,18 @@ def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
 @lru_cache(maxsize=1 << 18)
 def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
     """All that speaks for the thing as a use of the object."""
-    often, share = turned_into(memory, memory.texts[object]).get(thing, (0.0, 0.0))
     v = memory.vector(thing)
     return {
-        "often": math.log(often + 0.02),  # how many other objects people turned into it
-        "share": math.log(share + 1e-4),  # how much of their answers it was
+        "told": math.log(turned_into(memory, memory.texts[object]).get(thing, 0.0) + 0.01),  # people turned others into it
         "alike": memory.doing(object)(v, memory.things[thing]) if v else 0.0,  # one can do much the same with both
         "body": -math.dist(memory.body(object), memory.body(thing)),  # of a size and of a stuff
         "new": judge.new(memory, object, memory.texts[thing]),
     }
+
+
+def worth(memory: Memory, object: int, thing: int, weights: Mapping[str, float] = WEIGHTS) -> float:
+    """What the thing is worth as a use of the object, 0 to 1: does it work, is it new."""
+    return soft(2 * (weights["start"] + sum(weights[k] * x for k, x in clues(memory, object, thing).items())))
 
 
 def like(memory: Memory, a: int, b: int) -> float:
@@ -123,11 +124,9 @@ def like(memory: Memory, a: int, b: int) -> float:
 def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng: random.Random | None = None,
             enough: int | None = None, cut: Collection[str] = (), weights: Mapping[str, float] = WEIGHTS) -> list[Idea]:
     """Ideas in the order they are said."""
-
-    def worth(thing: int) -> float:
-        c = clues(memory, object, thing)
-        return soft(2 * (weights["start"] + sum(weights[k] * x for k, x in c.items())))
-
-    task = Task(fields(memory, object), worth, lambda a, b: like(memory, a, b), lambda t: memory.out("assoc", t))
+    task = Task(
+        fields(memory, object), lambda t: worth(memory, object, t, weights),
+        lambda a, b: like(memory, a, b), lambda t: memory.out("assoc", t),
+    )
     found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, clues(memory, object, f.word)["new"]) for f in found if f.said]

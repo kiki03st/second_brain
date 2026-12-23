@@ -173,12 +173,8 @@ def closed(m: Draft) -> None:
             m.edge("comp", *w.split(), 1.0)
 
 
-def wordnet(m: Draft, src: Path) -> None:
-    z = zipfile.ZipFile(src / "wordnet.zip")
-    count = collections.Counter()
-    for line in z.read("wordnet/index.sense").decode().splitlines():
-        key, _, _, n = line.split(" ")
-        count[key.split("%")[0], key.split("%")[1][0]] += int(n) + 0.01
+def noun_senses(z: zipfile.ZipFile) -> tuple[dict[str, list[str]], dict[str, tuple]]:
+    """For every noun its senses, the commonest first, and for every sense (names, links, gloss, kind)."""
     synsets = {}
     for line in z.read("wordnet/data.noun").decode().splitlines():
         if line.startswith("  "):
@@ -195,6 +191,16 @@ def wordnet(m: Draft, src: Path) -> None:
         if not line.startswith("  "):
             f = line.split()
             first[plain(f[0])] = f[-int(f[2]):]
+    return first, synsets
+
+
+def wordnet(m: Draft, src: Path) -> None:
+    z = zipfile.ZipFile(src / "wordnet.zip")
+    count = collections.Counter()
+    for line in z.read("wordnet/index.sense").decode().splitlines():
+        key, _, _, n = line.split(" ")
+        count[key.split("%")[0], key.split("%")[1][0]] += int(n) + 0.01
+    first, synsets = noun_senses(z)
     nouns = {w for w, p in count if p == "1"}
     for w in m.ids:
         key = w.replace(" ", "_")

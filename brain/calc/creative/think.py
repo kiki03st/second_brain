@@ -9,7 +9,8 @@ came to mind pulls what goes with it: in people's lists a word brings the very n
 chance and has no hold on the one after (4,286 people naming ten words).
 
 The four numbers of `Mind` are all that differs between two people or two moods. Where to look and what an
-idea is worth comes from the task (`uses`, `link`, `apart`, `free`).
+idea is worth comes from the task (`uses`, `link`, `apart`, `free`). Time is counted in turns, and a turn takes
+everybody equally long: a mind with more reach gets more to choose from in the same time.
 """
 
 import math
@@ -24,7 +25,7 @@ PULL = 20.0  # how much more easily something comes to mind when everyone says i
 @dataclass(frozen=True)
 class Mind:
     gain: float = 1.0  # how closely search follows the strongest links; 0 is aimless
-    patience: int = 5  # how many things come to mind before they are judged
+    reach: int = 5  # how many things come to mind in one turn
     strict: float = 0.5  # what an idea has to be worth to be said, 0 to 1
     hold: float = 0.5  # how much less something counts when it is just like what was said
 
@@ -39,7 +40,7 @@ class Task:
 
 @dataclass(frozen=True)
 class Find:
-    time: int  # how many things had come to mind by then
+    time: int  # the turn, from 1
     way: str
     word: int
     worth: float
@@ -65,43 +66,46 @@ def think(
     held: Collection[int] = (),
     rest: float = math.inf,
 ) -> list[Find]:
-    """Everything that was judged, in order. `time` counts things that come to mind.
+    """Everything that was judged, in order, in at most `time` turns.
 
-    `cut` names what is missing: "judge", "switch" or a way. `held` are things somebody put in one's head: they pull
-    at every turn, until a break at the time `rest` clears them.
+    `cut` names what is missing: "judge", "switch" (the next turn goes on the same way and nothing said is held down)
+    or a way. `held` are things somebody put in one's head: until a
+    break after `rest` turns they and what goes with them keep coming to mind, also when they are no good.
     """
     left = {name: {w: s for w, s in field.items() if s > 0} for name, field in task.ways.items() if name not in cut}
     names = list(left)
+    hold = 0.0 if "switch" in cut else mind.hold
     said: list[int] = []
     close: dict[int, float] = {}  # how like something said a thing is, kept up to date for the things judged so far
     weighed: dict[int, float] = {}
     out: list[Find] = []
     last: int | None = None
-    spent, turn = 0, 0
-    while names and spent < time and (enough is None or len(said) < enough):
+    now, turn = 0, 0
+    while names and now < time and (enough is None or len(said) < enough):
         name = names[turn % len(names)]
         field = left[name]
         if not field:
             names.remove(name)
             continue
+        stuck = held if now < rest else ()
         if rng is not None:
-            pull: dict[int, float] = {}
-            for thing in ((last,) if last else ()) + (tuple(held) if spent < rest else ()):
+            pull = dict.fromkeys(stuck, 1.0)
+            for thing in ((last,) if last else ()) + tuple(stuck):
                 for w, share in task.leads(thing).items():
                     pull[w] = pull.get(w, 0.0) + share
             field = field | {w: field[w] * (1.0 + PULL * p) for w, p in pull.items() if w in field}
-        batch = draw(field, int(min(mind.patience, time - spent)), mind.gain, rng)
-        spent += len(batch)
+        batch = draw(field, mind.reach, mind.gain, rng)
+        now += 1
         for w in batch:
             if w not in weighed:
                 weighed[w] = 1.0 if "judge" in cut else task.worth(w)
                 close[w] = max((task.like(w, s) for s in said), default=0.0)
-        value = {w: weighed[w] * (1.0 - mind.hold * close[w]) for w in batch}
+        value = {w: weighed[w] * (1.0 - hold * close[w]) for w in batch}
         last = max(batch, key=value.__getitem__)  # of equals the one that came first
         for w in batch:
             keep = w == last and value[w] >= mind.strict
-            if keep or value[w] < mind.strict:
-                out.append(Find(spent, name, w, value[w], keep))
+            if keep or (value[w] < mind.strict and w not in stuck):
+                out.append(Find(now, name, w, value[w], keep))
                 for other in left.values():
                     other.pop(w, None)
         if value[last] >= mind.strict:

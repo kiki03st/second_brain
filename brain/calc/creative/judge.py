@@ -2,7 +2,7 @@
 
 `new` is on the scale of people's ratings (0 is their average, 1 a standard deviation above). Its weights come from
 the rated answers of people for sixteen objects. `suits` is a chance, learned by telling the answers for an object from
-answers for the fifteen others (both `bench/run_creative.py choose judge`).
+answers for the fifteen others (both `bench/creative_rounds.py weights`).
 """
 
 import math

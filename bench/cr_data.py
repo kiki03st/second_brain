@@ -156,8 +156,8 @@ def problems(confirm: bool) -> list[Problem]:
         said = typed.get(number.get(frozenset(cues)), collections.Counter())
         wrong = {w: n for w, n in said.items() if w not in NO_ANSWER and w != answer and w not in cues and not (len(w) < 3 and answer.startswith(w))}
         most = max(wrong.values(), default=0)
-        if not confirm and (n := sum(said.values())):
-            solved = {0: said[answer] / n}  # no clock in that study
+        if not confirm and (n := sum(said.values()) - said[""]):
+            solved = {0: said[answer] / n}  # of those who typed something; that study had no clock
         out.append(Problem(cues, answer, solved, tuple(sorted(w for w, n in wrong.items() if n == most)) if most > 1 else ()))
     return out
 

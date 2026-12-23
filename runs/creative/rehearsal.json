@@ -1,0 +1,639 @@
+{
+ "link": {
+  "problems": 304,
+  "A1 right first": 0.7336,
+  "A1 95%": [
+   0.6842,
+   0.7829
+  ],
+  "right in ten": 0.9572,
+  "A2 ease": 0.5641,
+  "A2 95%": [
+   0.3604,
+   0.7205
+  ],
+  "A2 problems": 63,
+  "A3 wrong": 0.4444,
+  "A3 95%": [
+   0.3175,
+   0.5556
+  ],
+  "A3 problems": 63,
+  "crowd solved": {
+   "2": 0.0334,
+   "7": 0.08,
+   "15": 0.1572,
+   "30": 0.2286
+  },
+  "people solved": {
+   "0": 0.1535
+  }
+ },
+ "apart": {
+  "people": 4286,
+  "people mean and spread": [
+   78.3265,
+   6.7011
+  ],
+  "D1 mean and spread": [
+   78.5341,
+   5.8961
+  ],
+  "D1 mean 95%": [
+   77.7356,
+   78.7778
+  ],
+  "D1 words people use": 0.9343,
+  "simulated": 2000,
+  "deciles": [
+   [
+    70.9,
+    73.8,
+    75.6,
+    77.1,
+    78.6,
+    80.1,
+    81.7,
+    83.8,
+    86.3
+   ],
+   [
+    71.2,
+    73.5,
+    75.3,
+    76.8,
+    78.4,
+    80.0,
+    81.8,
+    83.6,
+    86.2
+   ]
+  ]
+ },
+ "later": {
+  "people": 293,
+  "F1 people": 0.0067,
+  "F1 people 95%": [
+   -0.0166,
+   0.0286
+  ],
+  "simulated": 1388,
+  "F1 model": 0.0114,
+  "F1 model 95%": [
+   0.0095,
+   0.0134
+  ]
+ },
+ "break": {
+  "solved": {
+   "straight": 0.2244,
+   "straight, break": 0.2244,
+   "misled": 0.1628,
+   "misled, break": 0.1956
+  },
+  "F2 gain misled": 0.0328,
+  "F2 gain misled 95%": [
+   0.0274,
+   0.0387
+  ],
+  "F2 gain straight": 0.0
+ },
+ "cut": {
+  "table": {
+   "nothing": {
+    "ideas": 3.5533,
+    "works": 0.5544,
+    "kinds in four": 3.6324
+   },
+   "search": {
+    "ideas": 1.1056,
+    "works": 0.596,
+    "kinds in four": 3.5161
+   },
+   "judge": {
+    "ideas": 19.9767,
+    "works": 0.2687,
+    "kinds in four": 3.7611
+   },
+   "switch": {
+    "ideas": 8.9844,
+    "works": 0.5082,
+    "kinds in four": 3.6113
+   }
+  },
+  "F3 lost": {
+   "search": {
+    "ideas": 0.6889,
+    "works": -0.075,
+    "kinds in four": 0.032
+   },
+   "judge": {
+    "ideas": -4.622,
+    "works": 0.5153,
+    "kinds in four": -0.0354
+   },
+   "switch": {
+    "ideas": -1.5285,
+    "works": 0.0834,
+    "kinds in four": 0.0058
+   }
+  },
+  "F3 own measure hurt most": {
+   "search": true,
+   "judge": true,
+   "switch": false
+  }
+ },
+ "life": {
+  "objects": [
+   "ball",
+   "book"
+  ],
+  "problems": 20,
+  "people": {
+   "uses and apart": [
+    0.1924,
+    167
+   ],
+   "apart and link": [
+    0.092,
+    3780
+   ],
+   "uses and link": [
+    0.0161,
+    167
+   ]
+  },
+  "G1 model": {
+   "uses and apart": 0.1917,
+   "apart and link": 0.284,
+   "uses and link": 0.0824
+  },
+  "G1 model 95%": {
+   "uses and apart": [
+    0.1349,
+    0.2461
+   ],
+   "apart and link": [
+    0.2284,
+    0.3396
+   ],
+   "uses and link": [
+    0.0169,
+    0.1452
+   ]
+  }
+ },
+ "uses": {
+  "C1 hits": 0.4967,
+  "C1 95%": [
+   0.39,
+   0.61
+  ],
+  "best list": "seen",
+  "best list hits": 0.64,
+  "objects above it": 1,
+  "objects": 15,
+  "named by two": 0.3533,
+  "a person's things that another person named": 0.7399,
+  "hits": {
+   "box": {
+    "seen": 0.95,
+    "does": 0.3,
+    "comes": 0.45,
+    "shares": 0.35,
+    "mind": 0.75
+   },
+   "pencil": {
+    "seen": 0.45,
+    "does": 0.05,
+    "comes": 0.15,
+    "shares": 0.3,
+    "mind": 0.2
+   },
+   "brick": {
+    "seen": 1.0,
+    "does": 0.45,
+    "comes": 0.65,
+    "shares": 0.7,
+    "mind": 0.85
+   },
+   "lightbulb": {
+    "seen": 0.3,
+    "does": 0.1,
+    "comes": 0.05,
+    "shares": 0.0,
+    "mind": 0.25
+   },
+   "toothbrush": {
+    "seen": 0.3,
+    "does": 0.15,
+    "comes": 0.2,
+    "shares": 0.15,
+    "mind": 0.25
+   },
+   "knife": {
+    "seen": 0.9,
+    "does": 0.25,
+    "comes": 0.55,
+    "shares": 0.4,
+    "mind": 0.65
+   },
+   "rope": {
+    "seen": 0.95,
+    "does": 0.7,
+    "comes": 0.7,
+    "shares": 0.4,
+    "mind": 0.8
+   },
+   "ball": {
+    "seen": 0.45,
+    "does": 0.3,
+    "comes": 0.25,
+    "shares": 0.2,
+    "mind": 0.2
+   },
+   "fork": {
+    "seen": 0.45,
+    "does": 0.2,
+    "comes": 0.2,
+    "shares": 0.15,
+    "mind": 0.45
+   },
+   "book": {
+    "seen": 0.8,
+    "does": 0.15,
+    "comes": 0.4,
+    "shares": 0.35,
+    "mind": 0.6
+   },
+   "tire": {
+    "seen": 0.8,
+    "does": 0.05,
+    "comes": 0.25,
+    "shares": 0.2,
+    "mind": 0.7
+   },
+   "hat": {
+    "seen": 0.5,
+    "does": 0.05,
+    "comes": 0.25,
+    "shares": 0.1,
+    "mind": 0.4
+   },
+   "sock": {
+    "seen": 0.5,
+    "does": 0.0,
+    "comes": 0.35,
+    "shares": 0.25,
+    "mind": 0.55
+   },
+   "table": {
+    "seen": 0.65,
+    "does": 0.15,
+    "comes": 0.35,
+    "shares": 0.25,
+    "mind": 0.4
+   },
+   "shoe": {
+    "seen": 0.6,
+    "does": 0.3,
+    "comes": 0.25,
+    "shares": 0.15,
+    "mind": 0.4
+   }
+  },
+  "ideas": {
+   "box": [
+    "weapon",
+    "doorstop",
+    "toy",
+    "paintbrush",
+    "paperweight",
+    "holder",
+    "wall",
+    "shelf",
+    "flowerpot",
+    "picture frame",
+    "planter",
+    "hammer",
+    "parachute",
+    "vase",
+    "hat",
+    "shield",
+    "backscratcher",
+    "hanger",
+    "pillow",
+    "slingshot"
+   ],
+   "pencil": [
+    "birdhouse",
+    "paintbrush",
+    "holder",
+    "kite",
+    "picture frame",
+    "pencil case",
+    "flower",
+    "tool",
+    "chime",
+    "bookmark",
+    "instrument",
+    "wall",
+    "toy",
+    "pencil sharpener",
+    "shelf",
+    "shield",
+    "weapon",
+    "thumbtack",
+    "box",
+    "boat"
+   ],
+   "brick": [
+    "weapon",
+    "birdhouse",
+    "toy",
+    "sled",
+    "flowerpot",
+    "ladder",
+    "holder",
+    "bowl",
+    "picture frame",
+    "wall",
+    "box",
+    "kite",
+    "mask",
+    "dollhouse",
+    "fire",
+    "flower",
+    "paperweight",
+    "decoration",
+    "shield",
+    "frame"
+   ],
+   "lightbulb": [
+    "picture frame",
+    "birdhouse",
+    "weapon",
+    "paperweight",
+    "decoration",
+    "toy",
+    "chime",
+    "paintbrush",
+    "candle",
+    "holder",
+    "snowman",
+    "airplane",
+    "window",
+    "wall",
+    "clock",
+    "musical instrument",
+    "ornament",
+    "flower",
+    "artifact",
+    "mask"
+   ],
+   "toothbrush": [
+    "weapon",
+    "holder",
+    "hat",
+    "chime",
+    "cup",
+    "toy",
+    "paintbrush",
+    "paperweight",
+    "hammer",
+    "mask",
+    "shield",
+    "picture frame",
+    "ruler",
+    "necklace",
+    "sword",
+    "flower",
+    "hanger",
+    "musical instrument",
+    "kite",
+    "pillow"
+   ],
+   "knife": [
+    "slingshot",
+    "weapon",
+    "holder",
+    "paintbrush",
+    "toy",
+    "hammer",
+    "backscratcher",
+    "necklace",
+    "doorstop",
+    "airplane",
+    "flowerpot",
+    "comb",
+    "birdhouse",
+    "shield",
+    "paperweight",
+    "boat",
+    "hat",
+    "bowl",
+    "chime",
+    "rocket"
+   ],
+   "rope": [
+    "toy",
+    "shoe",
+    "wall",
+    "paintbrush",
+    "weapon",
+    "skateboard",
+    "boat",
+    "hammer",
+    "pillow",
+    "hat",
+    "tool",
+    "holder",
+    "paperweight",
+    "flowerpot",
+    "mask",
+    "backscratcher",
+    "balloon",
+    "picture frame",
+    "birdhouse",
+    "bowl"
+   ],
+   "ball": [
+    "birdhouse",
+    "slingshot",
+    "toy",
+    "kite",
+    "weapon",
+    "hammer",
+    "holder",
+    "bracelet",
+    "flowerpot",
+    "skateboard",
+    "flower",
+    "sled",
+    "paperweight",
+    "masked ball",
+    "bowl",
+    "pot",
+    "picture frame",
+    "stool",
+    "doorstop",
+    "string"
+   ],
+   "fork": [
+    "weapon",
+    "tuning fork",
+    "tool",
+    "bracelet",
+    "chime",
+    "drumstick",
+    "utensil",
+    "hammer",
+    "toy",
+    "toothpick",
+    "table",
+    "shield",
+    "paperweight",
+    "blade",
+    "tree",
+    "pot",
+    "paintbrush",
+    "bowl",
+    "wheel",
+    "container"
+   ],
+   "book": [
+    "book bag",
+    "bookmark",
+    "doorstop",
+    "mask",
+    "birdhouse",
+    "hat",
+    "flowerpot",
+    "bed",
+    "shield",
+    "paperweight",
+    "container",
+    "pillow",
+    "holder",
+    "table",
+    "raft",
+    "weapon",
+    "pen",
+    "airplane",
+    "picture frame",
+    "marker"
+   ],
+   "tire": [
+    "weapon",
+    "backscratcher",
+    "bed",
+    "hammer",
+    "toy",
+    "sled",
+    "tool",
+    "wall",
+    "holder",
+    "paperweight",
+    "shoe",
+    "shovel",
+    "hat",
+    "bowl",
+    "sculpture",
+    "bracelet",
+    "birdhouse",
+    "wand",
+    "flowerpot",
+    "chair"
+   ],
+   "hat": [
+    "pillow",
+    "glove",
+    "shoe",
+    "mask",
+    "weapon",
+    "necklace",
+    "bag",
+    "blanket",
+    "holder",
+    "headband",
+    "shelf",
+    "bracelet",
+    "toy",
+    "mitten",
+    "mat",
+    "earring",
+    "paintbrush",
+    "bed",
+    "flowerpot",
+    "curtain"
+   ],
+   "sock": [
+    "hat",
+    "blanket",
+    "bag",
+    "flower",
+    "birdhouse",
+    "glove",
+    "shoe",
+    "necklace",
+    "toy",
+    "bra",
+    "headband",
+    "curtain",
+    "planter",
+    "mask",
+    "weapon",
+    "hammer",
+    "flowerpot",
+    "bed",
+    "holder",
+    "shield"
+   ],
+   "table": [
+    "coffee table",
+    "playhouse",
+    "toy",
+    "kite",
+    "birdhouse",
+    "wall",
+    "bowl",
+    "sled",
+    "doghouse",
+    "shelf",
+    "flower",
+    "raft",
+    "weapon",
+    "footrest",
+    "mat",
+    "paintbrush",
+    "flowerpot",
+    "step stool",
+    "utensil",
+    "hammer"
+   ],
+   "shoe": [
+    "mask",
+    "hat",
+    "glove",
+    "blanket",
+    "pillow",
+    "headband",
+    "mitten",
+    "balloon",
+    "flowerpot",
+    "bracelet",
+    "bag",
+    "airplane",
+    "paintbrush",
+    "cape",
+    "toy",
+    "shield",
+    "ski mask",
+    "eraser",
+    "weapon",
+    "puppet"
+   ]
+  }
+ }
+}

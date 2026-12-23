@@ -45,20 +45,26 @@ def known(memory: Memory, cues: Sequence[str]) -> tuple[list[dict[int, float]], 
     return [goes_with(memory, c) for c in cues], {i for c in cues if (i := memory.find(c))}
 
 
-def guess(memory: Memory, cues: Sequence[str], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
-          enough: int | None = None, cut: Collection[str] = (), held: Collection[int] = (), rest: float = math.inf) -> list[Find]:
-    """Words in the order they come to mind and are judged."""
+def chance(goes: Sequence[Mapping[int, float]], word: int) -> float:
+    """How likely the word is the answer."""
+    return soft(SURE[0] * math.log(fit(goes, word)) + SURE[1])
+
+
+@lru_cache(maxsize=512)
+def problem(memory: Memory, cues: tuple[str, ...]) -> Task:
     goes, skip = known(memory, cues)
     ways = {}
     for cue, words in zip(cues, goes):
         ease = {w: s * (0.05 + memory.reminders.get(w, 0.0)) ** EASE for w, s in words.items() if w not in skip}
         ways[cue] = dict(sorted(ease.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
+    worth = lru_cache(maxsize=None)(lambda word: chance(goes, word))
+    return Task(ways, worth, lambda a, b: 0.0, lambda w: memory.out("assoc", w))
 
-    def worth(word: int) -> float:
-        return soft(SURE[0] * math.log(fit(goes, word)) + SURE[1])
 
-    task = Task(ways, worth, lambda a, b: 0.0, lambda w: memory.out("assoc", w))
-    return think(task, mind, time, rng, enough, cut, held, rest)
+def guess(memory: Memory, cues: Sequence[str], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
+          enough: int | None = None, cut: Collection[str] = (), held: Collection[int] = (), rest: float = math.inf) -> list[Find]:
+    """Words in the order they come to mind and are judged."""
+    return think(problem(memory, tuple(cues)), mind, time, rng, enough, cut, held, rest)
 
 
 def typed(memory: Memory, found: Sequence[Find]) -> str | None:
@@ -71,6 +77,6 @@ def answers(memory: Memory, cues: Sequence[str], n: int = 10) -> list[tuple[str,
     """The words that go best with all cues, best first, with the chance that each is the answer. This is what
     somebody finds who has all the time in the world and weighs everything."""
     goes, skip = known(memory, cues)
-    worth = {w: fit(goes, w) for w in set().union(*goes) - skip}
-    best = sorted(worth, key=lambda w: (-worth[w], w))[:n]
-    return [(memory.texts[w], soft(SURE[0] * math.log(worth[w]) + SURE[1])) for w in best]
+    good = {w: fit(goes, w) for w in set().union(*goes) - skip}
+    best = sorted(good, key=lambda w: (-good[w], w))[:n]
+    return [(memory.texts[w], chance(goes, w)) for w in best]
