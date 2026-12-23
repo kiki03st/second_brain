@@ -65,7 +65,14 @@ def fit_linear(pairs, folds, without):
     return {a: float(x) for a, x in zip(("bm25", *ARMS), v / np.abs(v).sum())}
 
 
-class Linear:
+class Ranker:
+    def held_out(self, name, signs=False):
+        """(rows, no_answer) of a selection set, every question ranked by a ranker fitted without its fold."""
+        by_fold = {k: self.rows((k,), [name], signs)[name] for k in range(K)}
+        return _stitch(by_fold, self.folds[name]), self.base[name][1]
+
+
+class Linear(Ranker):
     """Rows of every set under the weights fitted without some folds; `weights` keeps them."""
 
     def __init__(self, bench, names, cfg=None):
@@ -208,7 +215,7 @@ def reorder(c, p, old):
     return rows
 
 
-class Trees:
+class Trees(Ranker):
     """Rows of every set, re-ordered by the trees fitted without some folds."""
 
     def __init__(self, bench, names, cfg=None):

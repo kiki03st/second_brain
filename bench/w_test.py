@@ -1,5 +1,7 @@
 """Run fixed configurations on test sets: decisions are fitted on the whole selection set of the same
-kind (bench/w_data.CALIBRATE_ON) and applied unchanged.
+kind (bench/w_data.CALIBRATE_ON) and applied unchanged. A configuration with a "ranker" ("linear" or
+"trees", bench/w_ltr.py) has it fitted on all selection sets, and its decision fitted on selection
+questions ranked by a ranker that had not seen their fold.
 
     python -m bench.w_test --scratch DIR --finals FILE --sets t1_kq t1_kl --out FILE
 
@@ -15,17 +17,34 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_data, w_decide, w_run
+from bench import w_data, w_decide, w_ltr, w_run
 
 
 def outcome(bench, name, cfg):
-    """(right or not per question, groups, answered) of a test set under one configuration."""
+    """(right or not per question, groups, answered, no_answer) of a test set under one configuration."""
     fit, apply = w_run.decider(cfg)
-    rows, no, _ = bench.rows(w_data.CALIBRATE_ON[name], cfg)
+    if cfg.get("ranker"):
+        learned = ranker(bench, cfg)
+        rows, no = learned.held_out(w_data.CALIBRATE_ON[name], bool(cfg.get("refuse")))
+    else:
+        rows, no, _ = bench.rows(w_data.CALIBRATE_ON[name], cfg)
     model = fit(rows, no, np.arange(len(no)))
-    rows, no, groups = bench.rows(name, cfg)
+    if cfg.get("ranker"):
+        rows = learned.rows((), [name], bool(cfg.get("refuse")))[name]
+        _, no, groups = bench.rows(name, {})
+    else:
+        rows, no, groups = bench.rows(name, cfg)
     said = apply(rows, model)
     return w_decide.correct(rows, no, said), groups, said, no
+
+
+def ranker(bench, cfg):
+    """The learned ranker of a configuration, fitted once per process."""
+    under = {k: v for k, v in cfg.items() if k not in ("ranker", "refuse")}
+    kept, key = bench.__dict__.setdefault("rankers", {}), json.dumps([cfg["ranker"], under], sort_keys=True)
+    if key not in kept:
+        kept[key] = {"linear": w_ltr.Linear, "trees": w_ltr.Trees}[cfg["ranker"]](bench, w_data.SELECTION, under)
+    return kept[key]
 
 
 def table(bench, names, finals):

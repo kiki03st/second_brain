@@ -1,0 +1,49 @@
+{
+ "best (= simple)": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ]
+ },
+ "best without a learned ranking": {
+  "lexical": "gt:em:strict",
+  "cover": "em:strict",
+  "odds": {
+   "pairs:o": 0.28571428571428575,
+   "pairs:u": 0.14285714285714288,
+   "bigram": 0.4285714285714286,
+   "centroid": 0.052631578947368425,
+   "turn:prev": 0.125,
+   "turn:next": 0.125,
+   "model1:raw": 0.25
+  },
+  "calendar": true,
+  "refuse": [
+   "base",
+   "speaker"
+  ]
+ },
+ "bigrams": {
+  "odds": {
+   "bigram": 0.4285714285714286
+  }
+ },
+ "calendar": {
+  "calendar": true
+ },
+ "neighbours": {
+  "odds": {
+   "turn:prev": 0.125,
+   "turn:next": 0.125
+  }
+ }
+}

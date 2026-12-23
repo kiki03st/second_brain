@@ -1,0 +1,1067 @@
+{
+ "combinations": 2871,
+ "baseline": {
+  "combo2": 0.7033333333333334,
+  "locomo": 0.48530901722391084,
+  "v_kq": 0.8992197659297789,
+  "v_rt": 0.8493506493506493,
+  "v_kl": 0.6537585421412301
+ },
+ "above_baseline": 2864,
+ "keep_floor_and_gain": 2144,
+ "met_expected": 356,
+ "mean_shortfall": -0.0044127301576881075,
+ "main_effects": {
+  "length": 0.001417112305545657,
+  "tf_floor": 0.0018735053141598589,
+  "near_learned": 0.0021970876289766827,
+  "word_pairs": 0.003825022152881137,
+  "bigrams": 0.0028307699520261505,
+  "centroid": 0.00010859317274374618,
+  "neighbours": 0.001700515796260483,
+  "model1": 0.0018797745928018173,
+  "calendar": 0.0010695864419268655,
+  "gate": 0.0026285190076083256,
+  "gate_spread": 0.004069540900100547,
+  "gate_tail": 0.0041162353096466445,
+  "gate_rem": 0.002114153354501025,
+  "gate_agree": 0.004250972396014623,
+  "gate_speaker": 0.0030432859782263616,
+  "gate_clash": 0.0012957078710437863,
+  "gate_near": 0.0014690343905436197,
+  "gate_sentence": 0.0030695555146601407,
+  "gate_all": 0.006627365322866765
+ },
+ "pair_effects": {
+  "word_pairs x bigrams": -0.0017780547881274993,
+  "word_pairs x centroid": 0.0004828896369169951,
+  "word_pairs x neighbours": 0.0001208897485493232,
+  "word_pairs x model1": 0.00043291592989440385,
+  "word_pairs x calendar": 0.00013700838168923137,
+  "bigrams x centroid": -0.0009196323293504807,
+  "bigrams x neighbours": -4.4156597570318725e-18,
+  "bigrams x model1": -0.0004160444521699286,
+  "bigrams x calendar": 9.462128050782583e-19,
+  "centroid x neighbours": 0.00022566086395873821,
+  "centroid x model1": 0.0006514999235670112,
+  "centroid x calendar": -0.00012204107948788294,
+  "neighbours x model1": 0.0005756654692824905,
+  "neighbours x calendar": -2.3026618771261356e-06,
+  "model1 x calendar": 0.00010822510822511099
+ },
+ "top": [
+  {
+   "label": "rank_trees + gate_all",
+   "combo": [
+    "rank_trees",
+    [],
+    "gate_all"
+   ],
+   "techniques": 13,
+   "expected": 0.010197251375819661,
+   "config": {
+    "ranker": "trees",
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7233333333333334,
+     "delta": 0.020000000000000018,
+     "up": 18,
+     "down": 12,
+     "p": 0.36159460805356514
+    },
+    "locomo": {
+     "acc": 0.49240121580547114,
+     "delta": 0.007092198581560294,
+     "up": 53,
+     "down": 46,
+     "p": 0.5467134835988131
+    },
+    "v_kq": {
+     "acc": 0.9230602514087559,
+     "delta": 0.02384048547897699,
+     "up": 125,
+     "down": 15,
+     "p": 8.894877270372546e-23
+    },
+    "v_rt": {
+     "acc": 0.8896103896103896,
+     "delta": 0.04025974025974033,
+     "up": 51,
+     "down": 20,
+     "p": 0.000303163413558493
+    },
+    "v_kl": {
+     "acc": 0.6776765375854215,
+     "delta": 0.023917995444191376,
+     "up": 61,
+     "down": 40,
+     "p": 0.046044066929342785
+    },
+    "mean": {
+     "acc": 0.7412163455486743,
+     "delta": 0.0230220839528938,
+     "lo": 0.013146058665556699,
+     "hi": 0.03307993814499154
+    }
+   }
+  },
+  {
+   "label": "rank_trees + calendar + gate_all",
+   "combo": [
+    "rank_trees",
+    [
+     "calendar"
+    ],
+    "gate_all"
+   ],
+   "techniques": 13,
+   "expected": 0.011818325337319158,
+   "config": {
+    "ranker": "trees",
+    "calendar": true,
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7166666666666667,
+     "delta": 0.013333333333333308,
+     "up": 15,
+     "down": 11,
+     "p": 0.557197093963623
+    },
+    "locomo": {
+     "acc": 0.5015197568389058,
+     "delta": 0.016210739614994973,
+     "up": 61,
+     "down": 45,
+     "p": 0.14478233933005036
+    },
+    "v_kq": {
+     "acc": 0.9237104464672735,
+     "delta": 0.02449068053749459,
+     "up": 132,
+     "down": 19,
+     "p": 5.175862923123505e-22
+    },
+    "v_rt": {
+     "acc": 0.8896103896103896,
+     "delta": 0.04025974025974033,
+     "up": 50,
+     "down": 19,
+     "p": 0.00024439701657757496
+    },
+    "v_kl": {
+     "acc": 0.6719817767653758,
+     "delta": 0.018223234624145768,
+     "up": 57,
+     "down": 41,
+     "p": 0.12929258395357315
+    },
+    "mean": {
+     "acc": 0.7406978072697223,
+     "delta": 0.022503545673941795,
+     "lo": 0.013049346472390854,
+     "hi": 0.03166044035818464
+    }
+   }
+  },
+  {
+   "label": "rank_linear + calendar + gate_tail",
+   "combo": [
+    "rank_linear",
+    [
+     "calendar"
+    ],
+    "gate_tail"
+   ],
+   "techniques": 13,
+   "expected": 0.012241838842697084,
+   "config": {
+    "ranker": "linear",
+    "calendar": true,
+    "refuse": [
+     "base",
+     "tail"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.74,
+     "delta": 0.036666666666666625,
+     "up": 17,
+     "down": 6,
+     "p": 0.03468966484069824
+    },
+    "locomo": {
+     "acc": 0.5106382978723404,
+     "delta": 0.025329280648429542,
+     "up": 79,
+     "down": 54,
+     "p": 0.03702851006414864
+    },
+    "v_kq": {
+     "acc": 0.9187256176853056,
+     "delta": 0.01950585175552666,
+     "up": 162,
+     "down": 72,
+     "p": 3.8614850280771716e-09
+    },
+    "v_rt": {
+     "acc": 0.8805194805194805,
+     "delta": 0.03116883116883118,
+     "up": 38,
+     "down": 14,
+     "p": 0.0011951203200073481
+    },
+    "v_kl": {
+     "acc": 0.6457858769931663,
+     "delta": -0.007972665148063829,
+     "up": 35,
+     "down": 42,
+     "p": 0.49438227369550003
+    },
+    "mean": {
+     "acc": 0.7391338546140587,
+     "delta": 0.020939593018278035,
+     "lo": 0.012018046235932552,
+     "hi": 0.029853671566440906
+    }
+   }
+  },
+  {
+   "label": "rank_linear + calendar + gate_agree",
+   "combo": [
+    "rank_linear",
+    [
+     "calendar"
+    ],
+    "gate_agree"
+   ],
+   "techniques": 13,
+   "expected": 0.015133643947074305,
+   "config": {
+    "ranker": "linear",
+    "calendar": true,
+    "refuse": [
+     "base",
+     "agree"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7366666666666667,
+     "delta": 0.033333333333333326,
+     "up": 14,
+     "down": 4,
+     "p": 0.0308837890625
+    },
+    "locomo": {
+     "acc": 0.5035460992907801,
+     "delta": 0.018237082066869248,
+     "up": 73,
+     "down": 55,
+     "p": 0.1326248013249822
+    },
+    "v_kq": {
+     "acc": 0.9187256176853056,
+     "delta": 0.01950585175552666,
+     "up": 162,
+     "down": 72,
+     "p": 3.8614850280771716e-09
+    },
+    "v_rt": {
+     "acc": 0.8688311688311688,
+     "delta": 0.019480519480519543,
+     "up": 34,
+     "down": 19,
+     "p": 0.053438810537711046
+    },
+    "v_kl": {
+     "acc": 0.664009111617312,
+     "delta": 0.010250569476081939,
+     "up": 47,
+     "down": 38,
+     "p": 0.3856694201192796
+    },
+    "mean": {
+     "acc": 0.7383557328182466,
+     "delta": 0.020161471222466143,
+     "lo": 0.01126283332678317,
+     "hi": 0.028552261879819917
+    }
+   }
+  },
+  {
+   "label": "near_learned + word_pairs + bigrams + centroid + neighbours + model1 + calendar + gate_speaker",
+   "combo": [
+    "near_learned",
+    [
+     "word_pairs",
+     "bigrams",
+     "centroid",
+     "neighbours",
+     "model1",
+     "calendar"
+    ],
+    "gate_speaker"
+   ],
+   "techniques": 8,
+   "expected": 0.028786058967509253,
+   "config": {
+    "lexical": "gt:em:strict",
+    "cover": "em:strict",
+    "odds": {
+     "pairs:o": 0.28571428571428575,
+     "pairs:u": 0.14285714285714288,
+     "bigram": 0.4285714285714286,
+     "centroid": 0.052631578947368425,
+     "turn:prev": 0.125,
+     "turn:next": 0.125,
+     "model1:raw": 0.25
+    },
+    "calendar": true,
+    "refuse": [
+     "base",
+     "speaker"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7233333333333334,
+     "delta": 0.020000000000000018,
+     "up": 11,
+     "down": 5,
+     "p": 0.210113525390625
+    },
+    "locomo": {
+     "acc": 0.502532928064843,
+     "delta": 0.01722391084093211,
+     "up": 48,
+     "down": 31,
+     "p": 0.07116340869529121
+    },
+    "v_kq": {
+     "acc": 0.9195925444299957,
+     "delta": 0.020372778500216793,
+     "up": 108,
+     "down": 14,
+     "p": 3.684462093849261e-19
+    },
+    "v_rt": {
+     "acc": 0.8818181818181818,
+     "delta": 0.032467532467532534,
+     "up": 38,
+     "down": 13,
+     "p": 0.0006210434562277101
+    },
+    "v_kl": {
+     "acc": 0.6617312072892938,
+     "delta": 0.007972665148063718,
+     "up": 30,
+     "down": 23,
+     "p": 0.4101027163746913
+    },
+    "mean": {
+     "acc": 0.7378016389871295,
+     "delta": 0.019607377391349035,
+     "lo": 0.01173872151089824,
+     "hi": 0.027485613990591642
+    }
+   }
+  },
+  {
+   "label": "length + word_pairs + bigrams + neighbours + model1 + calendar + gate_agree",
+   "combo": [
+    "length",
+    [
+     "word_pairs",
+     "bigrams",
+     "neighbours",
+     "model1",
+     "calendar"
+    ],
+    "gate_agree"
+   ],
+   "techniques": 7,
+   "expected": 0.025126318309921757,
+   "config": {
+    "lexical": "bm25:0.4:0.3",
+    "odds": {
+     "pairs:o": 0.28571428571428575,
+     "pairs:u": 0.14285714285714288,
+     "bigram": 0.4285714285714286,
+     "turn:prev": 0.125,
+     "turn:next": 0.125,
+     "model1:raw": 0.25
+    },
+    "calendar": true,
+    "refuse": [
+     "base",
+     "agree"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.72,
+     "delta": 0.016666666666666607,
+     "up": 7,
+     "down": 2,
+     "p": 0.1796875
+    },
+    "locomo": {
+     "acc": 0.5126646403242148,
+     "delta": 0.027355623100303927,
+     "up": 57,
+     "down": 30,
+     "p": 0.005013598900146386
+    },
+    "v_kq": {
+     "acc": 0.923493714781101,
+     "delta": 0.024273948851322058,
+     "up": 130,
+     "down": 18,
+     "p": 4.005820608928471e-22
+    },
+    "v_rt": {
+     "acc": 0.8688311688311688,
+     "delta": 0.019480519480519543,
+     "up": 39,
+     "down": 24,
+     "p": 0.07692583360960925
+    },
+    "v_kl": {
+     "acc": 0.664009111617312,
+     "delta": 0.010250569476081939,
+     "up": 25,
+     "down": 16,
+     "p": 0.21102359760880063
+    },
+    "mean": {
+     "acc": 0.7377997271107593,
+     "delta": 0.019605465514978816,
+     "lo": 0.012005934683652075,
+     "hi": 0.02707126352350797
+    }
+   }
+  },
+  {
+   "label": "near_learned + word_pairs + bigrams + neighbours + calendar + gate_all",
+   "combo": [
+    "near_learned",
+    [
+     "word_pairs",
+     "bigrams",
+     "neighbours",
+     "calendar"
+    ],
+    "gate_all"
+   ],
+   "techniques": 6,
+   "expected": 0.024693514404779637,
+   "config": {
+    "lexical": "gt:em:strict",
+    "cover": "em:strict",
+    "odds": {
+     "pairs:o": 0.28571428571428575,
+     "pairs:u": 0.14285714285714288,
+     "bigram": 0.4285714285714286,
+     "turn:prev": 0.125,
+     "turn:next": 0.125
+    },
+    "calendar": true,
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.71,
+     "delta": 0.006666666666666599,
+     "up": 14,
+     "down": 12,
+     "p": 0.8450189828872681
+    },
+    "locomo": {
+     "acc": 0.5045592705167173,
+     "delta": 0.019250253292806496,
+     "up": 60,
+     "down": 41,
+     "p": 0.07275700687752425
+    },
+    "v_kq": {
+     "acc": 0.9200260078023407,
+     "delta": 0.020806241872561748,
+     "up": 117,
+     "down": 21,
+     "p": 2.375443434563591e-17
+    },
+    "v_rt": {
+     "acc": 0.8948051948051948,
+     "delta": 0.045454545454545525,
+     "up": 51,
+     "down": 16,
+     "p": 2.168923876071706e-05
+    },
+    "v_kl": {
+     "acc": 0.6594533029612756,
+     "delta": 0.005694760820045497,
+     "up": 43,
+     "down": 38,
+     "p": 0.6569924675863577
+    },
+    "mean": {
+     "acc": 0.7377687552171057,
+     "delta": 0.019574493621325174,
+     "lo": 0.009752892008555222,
+     "hi": 0.029288048282361003
+    }
+   }
+  },
+  {
+   "label": "rank_trees + bigrams + calendar + gate_all",
+   "combo": [
+    "rank_trees",
+    [
+     "bigrams",
+     "calendar"
+    ],
+    "gate_all"
+   ],
+   "techniques": 13,
+   "expected": 0.011818325337319158,
+   "config": {
+    "ranker": "trees",
+    "odds": {
+     "bigram": 0.4285714285714286
+    },
+    "calendar": true,
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.71,
+     "delta": 0.006666666666666599,
+     "up": 17,
+     "down": 15,
+     "p": 0.860050065908581
+    },
+    "locomo": {
+     "acc": 0.5035460992907801,
+     "delta": 0.018237082066869248,
+     "up": 62,
+     "down": 44,
+     "p": 0.09824250442243807
+    },
+    "v_kq": {
+     "acc": 0.9228435197225835,
+     "delta": 0.02362375379280457,
+     "up": 134,
+     "down": 25,
+     "p": 3.1942773543776986e-19
+    },
+    "v_rt": {
+     "acc": 0.8883116883116883,
+     "delta": 0.038961038961038974,
+     "up": 52,
+     "down": 22,
+     "p": 0.0006428073490507027
+    },
+    "v_kl": {
+     "acc": 0.664009111617312,
+     "delta": 0.010250569476081939,
+     "up": 49,
+     "down": 40,
+     "p": 0.39657015814551616
+    },
+    "mean": {
+     "acc": 0.7377420837884727,
+     "delta": 0.019547822192692264,
+     "lo": 0.008877070614532809,
+     "hi": 0.02991421032687618
+    }
+   }
+  },
+  {
+   "label": "length + word_pairs + centroid + neighbours + model1 + calendar + gate_all",
+   "combo": [
+    "length",
+    [
+     "word_pairs",
+     "centroid",
+     "neighbours",
+     "model1",
+     "calendar"
+    ],
+    "gate_all"
+   ],
+   "techniques": 7,
+   "expected": 0.02255366259652988,
+   "config": {
+    "lexical": "bm25:0.4:0.3",
+    "odds": {
+     "pairs:o": 0.28571428571428575,
+     "pairs:u": 0.14285714285714288,
+     "centroid": 0.052631578947368425,
+     "turn:prev": 0.125,
+     "turn:next": 0.125,
+     "model1:raw": 0.25
+    },
+    "calendar": true,
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7166666666666667,
+     "delta": 0.013333333333333308,
+     "up": 14,
+     "down": 10,
+     "p": 0.5412561893463135
+    },
+    "locomo": {
+     "acc": 0.5075987841945289,
+     "delta": 0.02228976697061802,
+     "up": 63,
+     "down": 41,
+     "p": 0.03895793340131176
+    },
+    "v_kq": {
+     "acc": 0.9187256176853056,
+     "delta": 0.01950585175552666,
+     "up": 105,
+     "down": 15,
+     "p": 8.274509160649236e-18
+    },
+    "v_rt": {
+     "acc": 0.8896103896103896,
+     "delta": 0.04025974025974033,
+     "up": 50,
+     "down": 19,
+     "p": 0.00024439701657757496
+    },
+    "v_kl": {
+     "acc": 0.6560364464692483,
+     "delta": 0.002277904328018221,
+     "up": 46,
+     "down": 44,
+     "p": 0.9161288770112896
+    },
+    "mean": {
+     "acc": 0.7377275809252278,
+     "delta": 0.019533319329447307,
+     "lo": 0.010007593493768117,
+     "hi": 0.028863355849349653
+    }
+   }
+  },
+  {
+   "label": "near_learned + word_pairs + bigrams + centroid + neighbours + model1 + calendar + gate",
+   "combo": [
+    "near_learned",
+    [
+     "word_pairs",
+     "bigrams",
+     "centroid",
+     "neighbours",
+     "model1",
+     "calendar"
+    ],
+    "gate"
+   ],
+   "techniques": 8,
+   "expected": 0.02797552198675951,
+   "config": {
+    "lexical": "gt:em:strict",
+    "cover": "em:strict",
+    "odds": {
+     "pairs:o": 0.28571428571428575,
+     "pairs:u": 0.14285714285714288,
+     "bigram": 0.4285714285714286,
+     "centroid": 0.052631578947368425,
+     "turn:prev": 0.125,
+     "turn:next": 0.125,
+     "model1:raw": 0.25
+    },
+    "calendar": true,
+    "refuse": [
+     "base"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7233333333333334,
+     "delta": 0.020000000000000018,
+     "up": 11,
+     "down": 5,
+     "p": 0.210113525390625
+    },
+    "locomo": {
+     "acc": 0.5015197568389058,
+     "delta": 0.016210739614994973,
+     "up": 46,
+     "down": 30,
+     "p": 0.08464609267083598
+    },
+    "v_kq": {
+     "acc": 0.9195925444299957,
+     "delta": 0.020372778500216793,
+     "up": 108,
+     "down": 14,
+     "p": 3.684462093849261e-19
+    },
+    "v_rt": {
+     "acc": 0.8818181818181818,
+     "delta": 0.032467532467532534,
+     "up": 38,
+     "down": 13,
+     "p": 0.0006210434562277101
+    },
+    "v_kl": {
+     "acc": 0.6617312072892938,
+     "delta": 0.007972665148063718,
+     "up": 30,
+     "down": 23,
+     "p": 0.4101027163746913
+    },
+    "mean": {
+     "acc": 0.7375990047419421,
+     "delta": 0.019404743146161606,
+     "lo": 0.011481995732699096,
+     "hi": 0.027378952745005306
+    }
+   }
+  },
+  {
+   "label": "rank_trees + gate_all",
+   "combo": [
+    "rank_trees",
+    [],
+    "gate_all"
+   ],
+   "techniques": 13,
+   "expected": 0.010197251375819661,
+   "config": {
+    "ranker": "trees",
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7233333333333334,
+     "delta": 0.020000000000000018,
+     "up": 18,
+     "down": 12,
+     "p": 0.36159460805356514
+    },
+    "locomo": {
+     "acc": 0.49240121580547114,
+     "delta": 0.007092198581560294,
+     "up": 53,
+     "down": 46,
+     "p": 0.5467134835988131
+    },
+    "v_kq": {
+     "acc": 0.9230602514087559,
+     "delta": 0.02384048547897699,
+     "up": 125,
+     "down": 15,
+     "p": 8.894877270372546e-23
+    },
+    "v_rt": {
+     "acc": 0.8896103896103896,
+     "delta": 0.04025974025974033,
+     "up": 51,
+     "down": 20,
+     "p": 0.000303163413558493
+    },
+    "v_kl": {
+     "acc": 0.6776765375854215,
+     "delta": 0.023917995444191376,
+     "up": 61,
+     "down": 40,
+     "p": 0.046044066929342785
+    },
+    "mean": {
+     "acc": 0.7412163455486743,
+     "delta": 0.0230220839528938,
+     "lo": 0.013146058665556699,
+     "hi": 0.03307993814499154
+    }
+   }
+  },
+  {
+   "label": "rank_trees + gate_all",
+   "combo": [
+    "rank_trees",
+    [],
+    "gate_all"
+   ],
+   "techniques": 13,
+   "expected": 0.010197251375819661,
+   "config": {
+    "ranker": "trees",
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "sets": {
+    "combo2": {
+     "acc": 0.7233333333333334,
+     "delta": 0.020000000000000018,
+     "up": 18,
+     "down": 12,
+     "p": 0.36159460805356514
+    },
+    "locomo": {
+     "acc": 0.49240121580547114,
+     "delta": 0.007092198581560294,
+     "up": 53,
+     "down": 46,
+     "p": 0.5467134835988131
+    },
+    "v_kq": {
+     "acc": 0.9230602514087559,
+     "delta": 0.02384048547897699,
+     "up": 125,
+     "down": 15,
+     "p": 8.894877270372546e-23
+    },
+    "v_rt": {
+     "acc": 0.8896103896103896,
+     "delta": 0.04025974025974033,
+     "up": 51,
+     "down": 20,
+     "p": 0.000303163413558493
+    },
+    "v_kl": {
+     "acc": 0.6776765375854215,
+     "delta": 0.023917995444191376,
+     "up": 61,
+     "down": 40,
+     "p": 0.046044066929342785
+    },
+    "mean": {
+     "acc": 0.7412163455486743,
+     "delta": 0.0230220839528938,
+     "lo": 0.013146058665556699,
+     "hi": 0.03307993814499154
+    }
+   }
+  }
+ ],
+ "nested": {
+  "best": {
+   "sets": {
+    "combo2": {
+     "acc": 0.73,
+     "delta": 0.026666666666666616,
+     "up": 12,
+     "down": 4,
+     "p": 0.076812744140625
+    },
+    "locomo": {
+     "acc": 0.5045592705167173,
+     "delta": 0.019250253292806496,
+     "up": 61,
+     "down": 42,
+     "p": 0.07561910758625795
+    },
+    "v_kq": {
+     "acc": 0.9221933246640659,
+     "delta": 0.02297355873428697,
+     "up": 140,
+     "down": 34,
+     "p": 1.7731215882567742e-16
+    },
+    "v_rt": {
+     "acc": 0.8792207792207792,
+     "delta": 0.029870129870129936,
+     "up": 38,
+     "down": 15,
+     "p": 0.0021901868838920535
+    },
+    "v_kl": {
+     "acc": 0.6560364464692483,
+     "delta": 0.002277904328018221,
+     "up": 45,
+     "down": 43,
+     "p": 0.9151865048428764
+    },
+    "mean": {
+     "acc": 0.7384019641741622,
+     "delta": 0.02020770257838165,
+     "lo": 0.012137837438169713,
+     "hi": 0.028302797869795393
+    }
+   },
+   "picks": [
+    "rank_linear + calendar + gate_agree",
+    "length + word_pairs + bigrams + neighbours + model1 + calendar + gate_tail",
+    "rank_trees + calendar + gate_all",
+    "rank_linear + calendar + gate_agree",
+    "tf_floor + word_pairs + neighbours + model1 + calendar + gate_all"
+   ],
+   "expected": 0.0165576098050308,
+   "whole": "rank_trees + gate_all",
+   "config": {
+    "ranker": "trees",
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "verdict": "pass"
+  },
+  "simple": {
+   "sets": {
+    "combo2": {
+     "acc": 0.71,
+     "delta": 0.006666666666666599,
+     "up": 7,
+     "down": 5,
+     "p": 0.7744140625
+    },
+    "locomo": {
+     "acc": 0.49949341438703143,
+     "delta": 0.014184397163120588,
+     "up": 56,
+     "down": 42,
+     "p": 0.18884671980890289
+    },
+    "v_kq": {
+     "acc": 0.9189423493714781,
+     "delta": 0.019722583441699193,
+     "up": 119,
+     "down": 28,
+     "p": 1.480217725011464e-14
+    },
+    "v_rt": {
+     "acc": 0.8857142857142857,
+     "delta": 0.036363636363636376,
+     "up": 42,
+     "down": 14,
+     "p": 0.00023444586091919684
+    },
+    "v_kl": {
+     "acc": 0.6548974943052391,
+     "delta": 0.001138952164009055,
+     "up": 37,
+     "down": 36,
+     "p": 1.0
+    },
+    "mean": {
+     "acc": 0.7338095087556068,
+     "delta": 0.015615247159826363,
+     "lo": 0.007868571292523578,
+     "hi": 0.023015556137536725
+    }
+   },
+   "picks": [
+    "near_learned + word_pairs + bigrams + neighbours + model1 + calendar + gate_agree",
+    "length + word_pairs + bigrams + neighbours + model1 + gate_tail",
+    "near_learned + word_pairs + bigrams + neighbours + calendar + gate_all",
+    "rank_linear + calendar + gate_agree",
+    "word_pairs + neighbours + calendar + gate_all"
+   ],
+   "expected": 0.020756137771995135,
+   "whole": "rank_trees + gate_all",
+   "config": {
+    "ranker": "trees",
+    "refuse": [
+     "base",
+     "spread",
+     "tail",
+     "rem",
+     "agree",
+     "speaker",
+     "clash",
+     "near",
+     "rarity",
+     "sentence"
+    ]
+   },
+   "verdict": "pass"
+  }
+ }
+}
