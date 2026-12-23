@@ -158,6 +158,17 @@ ideas, by the marks of the blind raters. Guess, written before measuring: withou
 prefrontal cortex) the share that works falls to 0.45 and the originality to -0.2. The named ones fall too, from 0.50 to 0.40
 without the value and to 0.30 without all three.
 
+Measured (`bench/creative_own.py cuts`): the direction of the originality was right, its size and the rest were not.
+
+| cut | stages lost | works | originality | new and works | named by a person |
+|---|---|---|---|---|---|
+| none | | 0.78 | +0.27 | 0.40 | 0.50 |
+| medial prefrontal, ventral part (`ctx-10d` - `ctx-10v`) | value | 0.76 (guess 0.65) | +0.16 (0) | 0.30 | 0.56 (0.40) |
+| medial to lateral prefrontal (`ctx-10r` - `ctx-10d`) | judge, value, switch | 0.72 (0.45) | 0.00 (-0.2) | 0.16 | 0.64 (0.30) |
+
+What comes to mind first is mostly workable and mostly what others say too. So with fewer stages more ideas are ones a
+person named, and fewer are new. In this model the novelty comes from the choice and not from the search.
+
 ## How the choice is made
 
 By the choosing part alone. With objects: each left out in turn. Differences between two configurations are judged with a

@@ -340,5 +340,33 @@
     }
    }
   }
+ },
+ "cuts": {
+  "ideal thinker, first twenty": {
+   "nothing": {
+    "hits": 0.5033,
+    "named by two": 0.3767,
+    "works": 0.7822,
+    "original": 0.2735,
+    "both": 0.3977,
+    "marked": 0.7659
+   },
+   "ctx-10d - ctx-10v": {
+    "hits": 0.5633,
+    "named by two": 0.43,
+    "works": 0.7557,
+    "original": 0.1567,
+    "both": 0.3027,
+    "marked": 0.7358
+   },
+   "ctx-10r - ctx-10d": {
+    "hits": 0.64,
+    "named by two": 0.4667,
+    "works": 0.7177,
+    "original": -0.0022,
+    "both": 0.1605,
+    "marked": 0.6567
+   }
+  }
  }
 }
