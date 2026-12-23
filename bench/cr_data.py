@@ -176,9 +176,10 @@ def uses(confirm: bool) -> list[Use]:
 
 
 def published(name: str) -> list[tuple[float, float]]:
-    """(people, a published judge) on the five unseen objects."""
+    """(people, a published judge) on the five unseen objects. The judge's file starts with the name."""
     z = zipfile.ZipFile(SRC / "published.zip")
-    rows = csv.DictReader(io.TextIOWrapper(z.open(f"evaluation/gt_byprompt/{name}.csv"), encoding="utf-8", errors="replace"))
+    file = next(n for n in z.namelist() if n.startswith(f"evaluation/gt_byprompt/{name}"))
+    rows = csv.DictReader(io.TextIOWrapper(z.open(file), encoding="utf-8", errors="replace"))
     return [(float(r["target"]), float(r["predicted"])) for r in rows if r["predicted"]]
 
 

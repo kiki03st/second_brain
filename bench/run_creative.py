@@ -170,7 +170,7 @@ def measure_judge(pool, confirm: bool) -> dict:
         "B3 area": under_curve(valid, invalid), "B3 95%": [curve[int(len(curve) * q)] for q in (0.025, 0.975)],
         "B3 valid and invalid": [len(valid), len(invalid)],
         "area when one rater said invalid": under_curve(valid, doubted),
-        "published judges": {n: correlation(cr_data.published(n)) for n in ("SemDis_MEAN", "gpt-emb-text-embedding-ada-002", "t5-base", "gpt-ft-davinci")},
+        "published judges": {n: correlation(cr_data.published(n)) for n in ("SemDis_MEAN", "ocs-main", "t5-base", "gpt-ft-ada", "gpt-ft-babbage", "gpt-ft-curie")},
     }
 
 

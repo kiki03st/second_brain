@@ -123,8 +123,76 @@ listed, whether they make sense or not.
 
 Ideas of our own, looked up and written into this file with a guess before they are measured.
 
+The first eight were measured before a guess was written, so they say nothing about how well I guess.
+
+| idea | in one line | outcome on the choosing part |
+|---|---|---|
+| change the object first | melt it, cut it, make it larger, then look for uses | no gain, left out |
+| popular words | a word that goes with everything counts less in link | no gain, left out |
+| body | directions of meaning for size, softness, metal and glass, learned from a few words each | kept |
+| ease | how strongly other words make people think of a word is its strength before any cue | kept, A2 rises to 0.56 |
+| pull | what just came to mind brings what goes with it, for one step only | kept |
+| held | a wrong idea put in one's head keeps coming back until a break | kept, F2 rests on it |
+| similar objects | what people turned a very similar object into counts most (likeness times 8, in the exponent) | kept |
+| availability | a common word comes to mind because it is common, not because it works: its frequency counts against it | kept, share that works 0.72 to 0.78 |
+
+These three are written down with a guess first (this commit), measured afterwards.
+
+| idea | in one line | guess |
+|---|---|---|
+| two ways at once | an idea that two or more ways lead to is a better one (Koestler's bisociation) | tells what works at 0.60 (area, alone), adds 0.01 to the clues in use |
+| obscure traits | in `shares`, a trait hardly anybody names for the object counts more (McCaffrey's obscure features) | originality of what `shares` finds +0.10, hits of the whole -0.01 |
+| how often to switch | every thing that comes to mind takes time and so does every judging. Judge after each thing, or after many? People who switch between the two networks a middling number of times are the most creative (Chen 2025) | the number of ideas that are new and work is highest in the middle, at 3 to 8 things per judging, and falls by more than a quarter at both ends (1 and 40) |
+
 ## How the choice is made
 
 By the choosing part alone. With objects: each left out in turn. Differences between two configurations are judged with a
 cluster bootstrap over items or objects (2,000 draws, 95%). The confirming parts are read once, at the end, with committed
 configurations. If something has to be repaired after that, it is reported as repaired, with both numbers.
+
+## Changes before the confirming part was read
+
+Everything here was decided on the choosing part. Of the confirming parts only counts were read (answers per object, how
+many problems have rates or typed answers) and the scores of the published judges.
+
+**Data.** The two lists of frequent word pairs knew too few pairs (alone 0.05 right first). Two-word counts of Google Books
+(one million books, CC BY 3.0) took their place.
+
+**Process.** The setting `patience` is gone. `reach` took its place: how many things come to mind in one turn. Time is
+counted in turns, 8 turns are 15 seconds. The ways are taken in turn. Three rules for leaving a way were tried (always, only
+when it brought nothing, when it brought less than the average): hits 0.520, 0.487, 0.513. The first was kept.
+
+**Knowledge.** A space of 218 actions was learned from the affordance norms: for each action a direction of meaning that
+tells which things it is done with. Uses and judge both draw on it. It was tried before a guess was written.
+
+**Judge.** Kept are distance, likeness to known uses, how much is said, how concrete it is, what the object is good for anyway,
+and the ridge. `suits`, a chance that the idea was meant for this object at all, was added for B3. An answer counts as invalid when both
+raters gave 0. Answers with split marks are reported apart.
+
+**Uses.** One clue, what people turned similar objects into, replaced `broad` and `case` and is one of the four ways. The weights were
+chosen on the choosing objects, first among 800 and then among 160 weightings, by the marks of raters who did not know
+which line came from where (657 marked ideas). Chosen with each object left out, the share that works stays above the old one.
+
+**People.** The population is fitted to one thing, the scores of the choosing half in the ten-words test.
+
+**Blind rating.** In the rehearsal the raters agreed with people's own ratings at 0.70 and 0.71. For the confirming part both raters are again
+of the same kind, get fifteen rated answers as an example of the scale, and thirty answers of people per object. Rude answers are left out of the list.
+
+**What I expect now.**
+
+| | pass | choosing part | expected |
+|---|---|---|---|
+| A1 | 0.54 | 0.73 | 0.68 |
+| A2 | 0.25 | 0.56 | 0.40 |
+| A3 | 0.40 | 0.44 | 0.44 |
+| B1 | 0.40 | 0.41 with the object left out | 0.40, a coin toss |
+| B2 | 0.35 | none | 0.35 |
+| B3 | 0.70 | none | 0.70 |
+| C1 | 0.40 and above the best list | 0.50, below the best list (0.64) | 0.42, because these objects have fewer answers. Fails on the second half |
+| C2 | 0.70 and not lower | 0.78 (partly predicted) and +0.15 | 0.74 and +0.1 |
+| D1 | within 2, 2, 0.90 | 78.5 against 78.3, 5.9 against 6.7, 0.93 | passes |
+| E1 | 0.03, 0.8 | 0.027, 0.90 | a coin toss |
+| F1 | both above 0 | model 0.013, people 0.007 with 0 inside the interval | fails, because of the people |
+| F2 | above 0, a third | 0.034 and 0.000 | passes, by design |
+| F3 | each its own the most | search and judge do, switch does not | fails on switch |
+| G1 | all three above 0 | 0.18, 0.26, 0.08 | passes |
