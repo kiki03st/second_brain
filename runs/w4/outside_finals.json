@@ -1,0 +1,155 @@
+{
+ "baseline": {},
+ "baseline + series": {
+  "series": [
+   0.6,
+   0.5
+  ]
+ },
+ "baseline + nametag": {
+  "nametag": "after"
+ },
+ "stage 2 winner": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ]
+ },
+ "final harness": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "final harness without the rules": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip"
+ },
+ "final harness without the window": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "best, round 2": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "source",
+   "surprise",
+   "blank",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ }
+}

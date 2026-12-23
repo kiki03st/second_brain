@@ -21,8 +21,8 @@ import numpy as np
 from bench import w_data, w_decide, w_ltr, w_run
 
 
-def outcome(bench, name, cfg):
-    """(right or not per question, groups, answered, no_answer) of a test set under one configuration."""
+def answers(bench, name, cfg):
+    """(rows, answered, groups, no_answer) of a test set under one configuration."""
     fit, apply = w_run.decider(cfg)
     if cfg.get("ranker"):
         learned = ranker(bench, cfg)
@@ -35,7 +35,12 @@ def outcome(bench, name, cfg):
         _, no, groups = bench.rows(name, {})
     else:
         rows, no, groups = bench.rows(name, cfg)
-    said = apply(rows, model)
+    return rows, apply(rows, model), groups, no
+
+
+def outcome(bench, name, cfg):
+    """(right or not per question, groups, answered, no_answer) of a test set under one configuration."""
+    rows, said, groups, no = answers(bench, name, cfg)
     return w_decide.correct(rows, no, said), groups, said, no
 
 

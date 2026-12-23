@@ -22,10 +22,15 @@ Seen before by earlier experiments, reported at every stage and never used to ch
 
   combo2_test, locomo_test (the ID held-out set), t_rt (Ko-RealtimeQA 2026-09..11)
 
+Outside check of the finished search (docs/bench/w4_criteria.md), never used to choose:
+
+  lme_01 .. lme_20   LongMemEval_S, cleaned release: 500 questions, each with a chat history of its own
+
 Nothing downloaded is committed. `scratch` holds the raw files, each in its own directory:
 kq_train/KorQuAD_v1.0_train.json (CC BY-ND 2.0 KR), krt_raw/ (Ko-RealtimeQA, CC BY 4.0),
-dl_klue_train/klue-mrc-v1.1_train.json (CC BY-SA 4.0), rt_raw/data/ (REALTALK, Apache-2.0). Every
-file is checked against its sha256 before it is parsed; it is read as JSON data only.
+dl_klue_train/klue-mrc-v1.1_train.json (CC BY-SA 4.0), rt_raw/data/ (REALTALK, Apache-2.0),
+dl_lme/longmemeval_s_cleaned.json (MIT). Every file is checked against its sha256 before it is
+parsed; it is read as JSON data only.
 
 Conversions. KorQuAD and Ko-RealtimeQA: bench/korquad.py and bench/realtimeqa.py, unchanged.
 
@@ -34,6 +39,12 @@ paragraph that also occurs in KLUE-MRC dev (seen by earlier experiments) are lef
 rest are ordered by key and a set is a range of ranks. One store per set: every paragraph one
 memory (text = the paragraph, no title, run 1); question kinds 1 lexical, 2 paraphrase, 3 noanswer
 (no gold). Split: even rank dev, odd test.
+
+LongMemEval: one store per question, one memory per turn ("user: <text>" or "assistant: <text>"), run =
+day number from the first session. Gold = the turns the data marks with `has_answer`; for a
+knowledge-update question only those of the newest marked session, because the older ones hold what
+no longer holds. Kind = the question type, "noanswer" for ids that end in _abs. A question without
+a marked turn is left out. Questions are ordered by sha256 of their id and cut into 20 parts.
 
 REALTALK: one store per chat, one memory per message ("<speaker>: <text>"), run = day number from
 the chat's first session. A third of the sessions (smallest sha256 of "<chat>:<session>", rounded
@@ -90,6 +101,11 @@ TALK_SHA256 = {
 TALK_KIND = {1: "multihop", 2: "temporal", 3: "open"}
 TALK_RANGES = {"t2_talk": (0, 5), "t3_talk": (5, 5)}
 
+LME = "dl_lme/longmemeval_s_cleaned.json"
+LME_SOURCE = "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+LME_SHA256 = None                               # filled in from the official file list, before the file is parsed
+LME_SETS = tuple(f"lme_{k:02d}" for k in range(1, 21))
+
 SELECTION = ("combo2", "locomo", "v_kq", "v_rt", "v_kl")
 SEEN = ("combo2_test", "locomo_test", "t_rt")
 FRESH = {1: ("t1_kq", "t1_kl"), 2: ("t2_kq", "t2_kl", "t2_talk"), 3: ("t3_kq", "t3_kl", "t3_talk")}
@@ -97,7 +113,7 @@ FRESH = {1: ("t1_kq", "t1_kl"), 2: ("t2_kq", "t2_kl", "t2_talk"), 3: ("t3_kq", "
 CALIBRATE_ON = {"combo2_test": "combo2", "locomo_test": "locomo", "t_rt": "v_rt",
                 **{s: "v_kq" for s in ("t1_kq", "t2_kq", "t3_kq")},
                 **{s: "v_kl" for s in ("t1_kl", "t2_kl", "t3_kl")},
-                **{s: "locomo" for s in ("t2_talk", "t3_talk")}}
+                **{s: "locomo" for s in ("t2_talk", "t3_talk", *LME_SETS)}}
 # sets whose stores the harness deduplicates; the others use identity roots, as every earlier run
 DEDUP = {"combo2", "combo2_test", "locomo", "locomo_test"}
 
@@ -189,6 +205,46 @@ def talk_order():
     return sorted(TALK_SHA256, key=lambda n: sha(n.encode("utf-8")))
 
 
+# ---------------------------------------------------------------- LongMemEval
+
+def lme_time(text):
+    """"2023/05/20 (Sat) 02:21"."""
+    return datetime.datetime.strptime(re.sub(r"\s*\([^)]*\)", "", text).strip(), "%Y/%m/%d %H:%M")
+
+
+def lme_convert(item):
+    """(episodes, query, date of day 1) of one question and its chat history; query None without a marked turn."""
+    qid, told, episodes = item["question_id"], [], []
+    sessions = sorted(zip(map(lme_time, item["haystack_dates"]), item["haystack_sessions"]), key=lambda s: s[0])
+    first = sessions[0][0].date()
+    for k, (when, turns) in enumerate(sessions):
+        for t, turn in enumerate(turns):
+            if not turn["content"].strip():
+                continue
+            episodes.append({"id": f"{qid}:{k}:{t}", "run": (when.date() - first).days + 1, "important": False,
+                             "text": f"{turn['role']}: {turn['content']}"})
+            if turn.get("has_answer"):
+                told.append((k, episodes[-1]["id"]))
+    kind = "noanswer" if qid.endswith("_abs") else item["question_type"]
+    if kind == "knowledge-update":
+        told = [(k, e) for k, e in told if k == max(told)[0]]
+    now = max(episodes[-1]["run"], (lme_time(item["question_date"]).date() - first).days + 1)
+    query = {"id": qid, "kind": kind, "split": "test", "text": item["question"], "now": now,
+             "gold": [] if kind == "noanswer" else [e for _, e in told]}
+    return episodes, query if query["gold"] or kind == "noanswer" else None, first.isoformat()
+
+
+def lme_parts(scratch):
+    """Cut the file into one file per set, once: every process then reads only its own part."""
+    out = scratch / "w_cache" / "lme"
+    if not (out / f"{LME_SETS[-1]}.json").exists():
+        out.mkdir(parents=True, exist_ok=True)
+        items = sorted(read_checked(scratch / LME, LME_SHA256), key=lambda x: sha(x["question_id"].encode("utf-8")))
+        for k, name in enumerate(LME_SETS):
+            (out / f"{name}.json").write_text(json.dumps(items[k::len(LME_SETS)], ensure_ascii=False), encoding="utf-8")
+    return out
+
+
 # ---------------------------------------------------------------- loading
 
 def _store(episodes, queries, group, epoch=None):
@@ -257,6 +313,10 @@ def load(name, scratch):
             out.append(_store(eps, qs, lambda q, conv=conv: conv,
                               talk_day(talk_sessions(chat)[0][1][0]).isoformat()))
         return out
+    if name in LME_SETS:
+        items = json.loads((lme_parts(scratch) / f"{name}.json").read_text(encoding="utf-8"))
+        parts = [lme_convert(x) for x in items]
+        return [_store(eps, [q], lambda q: q["id"].removesuffix("_abs"), first) for eps, q, first in parts if q]
     raise ValueError(name)
 
 

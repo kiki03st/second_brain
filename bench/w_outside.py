@@ -1,0 +1,113 @@
+"""The finished harness on LongMemEval, chats this project had no part in (docs/bench/w4_criteria.md).
+Nothing is chosen on it.
+
+    python -m bench.w_outside --scratch DIR --finals FILE --measure lme_01 lme_02     # and the other sets
+    python -m bench.w_outside --scratch DIR --finals FILE --report --out FILE
+
+Two numbers per question: `first`, whether the first memory is a right one (the ranking alone, questions
+with an answer only), and `right`, whether the harness is right after deciding to answer or to refuse. The
+decision is the one fitted on LoCoMo (bench/w_data.CALIBRATE_ON), unchanged.
+"""
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from bench import w_data, w_decide, w_run, w_test
+
+COMPARED = ("baseline", "stage 2 winner")        # what every configuration is compared with
+
+
+def folder(scratch):
+    d = Path(scratch) / "w_cache" / "outside"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def measure(scratch, finals, names):
+    bench = w_run.Bench(scratch)
+    for name in names:
+        t0, out = time.time(), {}
+        for k, cfg in enumerate(finals.values()):
+            rows, said, groups, no = w_test.answers(bench, name, cfg)
+            out[f"first{k}"], out[f"right{k}"] = rows["hit"], w_decide.correct(rows, no, said)
+            out[f"path{k}"] = rows.get("path", np.zeros(len(no), dtype=int))
+            out[f"pos{k}"] = rows["pos"]
+        qs = [q for f in bench.of(name).frames for q in f.queries]
+        asks = [i in f.exempt for f in bench.of(name).frames for i in range(len(f.queries))]
+        tmp = folder(scratch) / f"{name}.{os.getpid()}.tmp.npz"
+        np.savez(tmp, finals=json.dumps(finals, sort_keys=True), groups=np.array(groups), no=no, latest=np.array(asks),
+                 ids=np.array([q["id"] for q in qs]), kinds=np.array([q["kind"] for q in qs]), **out)
+        os.replace(tmp, folder(scratch) / f"{name}.npz")
+        for kept in (bench.arms, bench.kept):               # the next set does not need this one's arrays
+            for key in [k for k in kept if k[0] == name]:
+                del kept[key]
+        print(f"{name}: {len(no)} questions, {time.time() - t0:.0f} s", flush=True)
+
+
+def load(scratch, finals, names=w_data.LME_SETS):
+    parts = [np.load(folder(scratch) / f"{n}.npz", allow_pickle=False) for n in names]
+    for z in parts:
+        assert json.loads(str(z["finals"])) == finals
+    return {k: np.concatenate([z[k] for z in parts]) for k in parts[0].files if k != "finals"}
+
+
+def report(z, finals):
+    """{kind: {n, <configuration>: {first, right, and the difference to each of COMPARED}}}; "answerable" holds all
+    questions with an answer, "all" every question."""
+    no, out, at = z["no"], {}, {label: k for k, label in enumerate(finals)}
+    kinds = {"all": np.ones(len(no), dtype=bool), "answerable": ~no, "noanswer": no,
+             "asks for the latest": z["latest"] & ~no,
+             **{str(k): z["kinds"] == k for k in np.unique(z["kinds"]) if k != "noanswer"}}
+    for kind, use in kinds.items():
+        out[kind] = {"n": int(use.sum())}
+        for label, k in at.items():
+            r = {"moved_by_series": int((z[f"path{k}"][use] == 1).sum()),
+                 "moved_by_nametag": int((z[f"path{k}"][use] == 2).sum())}
+            for what in ("first", "right"):
+                some = use & ~no if what == "first" else use
+                a = z[f"{what}{k}"][some]
+                r[what] = {"acc": float(a.mean()) if len(a) else None}
+                for to in COMPARED:
+                    if len(a) and to != label:
+                        b = z[f"{what}{at[to]}"][some]
+                        up, down, p = w_decide.sign_test(a, b)
+                        r[what]["against " + to] = {"delta": float(a.mean() - b.mean()), "up": up, "down": down, "p": p}
+            out[kind][label] = r
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--scratch", required=True)
+    ap.add_argument("--finals", required=True)
+    ap.add_argument("--measure", nargs="+")
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    finals = json.loads(Path(a.finals).read_text(encoding="utf-8"))
+    if a.measure:
+        measure(a.scratch, finals, a.measure)
+    if a.report:
+        out = report(load(a.scratch, finals), finals)
+        for kind, r in out.items():
+            print(f"{kind} ({r['n']})")
+            for label in finals:
+                x = r[label]
+                print(f"  {label:44s}", " | ".join(
+                    f"{what} {x[what]['acc']:.4f} " + " ".join(
+                        f"{d['delta']:+.4f} (+{d['up']} -{d['down']}, p {d['p']:.2g})" for t, d in x[what].items() if t != "acc")
+                    for what in ("first", "right") if x[what]["acc"] is not None),
+                    f"| moved {x['moved_by_series']} {x['moved_by_nametag']}")
+        if a.out:
+            Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
