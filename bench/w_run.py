@@ -6,6 +6,9 @@ A configuration is a plain dict; the empty dict is the baseline (the R1 final ha
     w          {arm: weight}: arms mixed in as shares (bench/w_arms.py), a convex combination
     add        {arm: weight}: arms added on top, the lexical part keeps its full weight
     linear     {arm: weight}: the weighted sum of shares alone, "bm25" among them (learned rankers)
+    odds       {arm: v}: arms mixed in with v times the weight of the lexical part, and left out for a
+               question they are empty for, as the harness leaves an empty arm out of its mean. One
+               arm with v = w / (1 - w) is the convex weight w; several never use up the lexical part
     cover      "<table>:<level>": near words count into the coverage the decision reads
     calendar   True: a date in the question becomes a window for the temporal arm
     listener   factor on the fused score of a turn that only addresses the other speaker
@@ -105,55 +108,71 @@ def facets(f, text):
     return cache[text]
 
 
+def question_signs(f, arms, j, i):
+    """The signs that read only the question and its raw BM25 list."""
+    nv, terms = f.nv[i], f.cov_terms[i]
+    lex, A = f.lex[i, :nv], arms.attainable()[j][i, 0]
+    v = w_view.view(f, i)
+    parts = v.idf[:, None] * v.tf * 2.2 / (v.tf + f.post[nv].norm()) if v.terms else np.zeros((0, nv))
+    overlap, stable = refusal.agreement(parts)
+    named, author = f.named[i], f._author
+    contrast = unseen = 0.0
+    if named:
+        own = np.isin(author[:nv], list(named))
+        told = (author[:nv] != "") & ~own & ~(f.share[i, :nv] > 0.5)
+        contrast = refusal.speaker_contrast(lex, own, told) / A
+        unseen = float(not (lex[own] > 0).any())
+    return {"terms": math.log1p(len(terms)), "nqc": decision.nqc(lex, 10, float(lex.max())),
+            "wig": decision.wig(lex, 5, float(lex.mean()), len(terms)) / A * math.sqrt(max(len(terms), 1)),
+            "log_e": max(refusal.tail_log_e(lex), -60.0), "gumbel": min(decision.gumbel_tail(lex), 30.0),
+            "robust": min(refusal.robust_z(lex / A, 0.04), 30.0),
+            "rem": refusal.rem_log_odds(v.tf > 0, v.df, nv) if v.terms else 0.0,
+            "overlap": overlap, "stable": stable, "contrast": contrast, "named": bool(named),
+            "unseen_speaker": unseen, "unseen": float((v.df == 0).mean()) if v.terms else 0.0}
+
+
+def memory_signs(f, arms, j, i, d):
+    """The signs that compare the question with one memory."""
+    terms, have = f.cov_terms[i], set(f.tokens[d])
+    mass = sum(terms.values())
+    gone = [x for t, x in terms.items() if t not in have]
+    best = max((sum(x for t, x in terms.items() if t in s) for s in sentence_sets(f, d)), default=0.0)
+    near, sim, syn = (arms.get(a)[j][i, d] for a in ("cover:spacy:loose", "maxsim", "cover:syn:loose"))
+    number, name, negation = refusal.mismatch(facets(f, f.queries[i]["text"]), facets(f, f.texts[d]))
+    return {"share": f.lex[i, d] / arms.attainable()[j][i, 0], "near": near, "maxsim": sim, "syn": syn,
+            "missing": max(gone, default=0.0) / max(terms.values(), default=1.0) if terms else 0.0,
+            "sentence": best / mass if mass > 0 else 1.0, "number": number, "name": name, "negation": negation}
+
+
 def signs(f, rows, arms, j):
-    """questions x COLUMNS, read off the first memory of every question and the raw BM25 list."""
+    """questions x COLUMNS, read off the first memory of every question and the raw BM25 list. The first
+    two layers do not depend on the ranking and are kept on `arms`."""
     out = np.zeros((len(f.queries), len(COLUMNS)))
-    near, sim, syn = (arms.get(a)[j] for a in ("cover:spacy:loose", "maxsim", "cover:syn:loose"))
-    A = arms.attainable()[j][:, 0]
-    asks = np.zeros(len(f.ids), dtype=bool)
-    asks[f.asks] = True
-    author = f._author
+    known = arms.__dict__.setdefault("_signs", {})
     for i in range(len(f.queries)):
         d = int(rows["pos"][i])
         if d < 0:
             continue
-        nv, terms = f.nv[i], f.cov_terms[i]
-        g = np.sort(rows["scores"][i])[::-1]
-        lex = f.lex[i, :nv]
-        v = w_view.view(f, i)
-        parts = v.idf[:, None] * v.tf * 2.2 / (v.tf + f.post[nv].norm()) if v.terms else np.zeros((0, nv))
-        have = set(f.tokens[d])
-        mass = sum(terms.values())
-        gone = [x for t, x in terms.items() if t not in have]
-        overlap, stable = refusal.agreement(parts)
-        named = f.named[i]
-        contrast = unseen = 0.0
-        if named:
-            own = np.isin(author[:nv], list(named))
-            told = (author[:nv] != "") & ~own & ~(f.share[i, :nv] > 0.5)
-            contrast = refusal.speaker_contrast(lex, own, told) / A[i]
-            unseen = float(not (lex[own] > 0).any())
-        best = max((sum(x for t, x in terms.items() if t in s) for s in sentence_sets(f, d)), default=0.0)
-        row = {
-            "top": rows["top"][i], "share": lex[d] / A[i], "coverage": rows["cov"][i], "other": rows["other"][i],
-            "terms": math.log1p(len(terms)), "window": rows["window"][i],
-            "margin": (g[0] - g[1]) / g[0] if len(g) > 1 and g[0] > 0 else 1.0,
-            "nqc": decision.nqc(lex, 10, float(lex.max())),
-            "wig": decision.wig(lex, 5, float(lex.mean()), len(terms)) / A[i] * math.sqrt(max(len(terms), 1)),
-            "log_e": max(refusal.tail_log_e(lex), -60.0), "gumbel": min(decision.gumbel_tail(lex), 30.0),
-            "robust": min(refusal.robust_z(lex / A[i], 0.04), 30.0),
-            "rem": refusal.rem_log_odds(v.tf > 0, v.df, nv) if v.terms else 0.0,
-            "overlap": overlap, "stable": stable,
-            "contrast": contrast, "named": bool(named), "unseen_speaker": unseen,
-            "near": near[i, d], "maxsim": sim[i, d], "syn": syn[i, d],
-            "missing": max(gone, default=0.0) / max(terms.values(), default=1.0) if terms else 0.0,
-            "unseen": float((v.df == 0).mean()) if v.terms else 0.0,
-            "sentence": best / mass if mass > 0 else 1.0,
-        }
-        row["number"], row["name"], row["negation"] = refusal.mismatch(facets(f, f.queries[i]["text"]),
-                                                                       facets(f, f.texts[d]))
+        if (j, i) not in known:
+            known[j, i] = question_signs(f, arms, j, i)
+        if (j, i, d) not in known:
+            known[j, i, d] = memory_signs(f, arms, j, i, d)
+        two = rows["two"][i] if "two" in rows else np.sort(rows["scores"][i])[::-1][:2]
+        row = {**known[j, i], **known[j, i, d], "top": rows["top"][i], "coverage": rows["cov"][i],
+               "other": rows["other"][i], "window": rows["window"][i],
+               "margin": (two[0] - two[1]) / two[0] if len(two) > 1 and two[0] > 0 else 1.0}
         out[i] = [row[c] for c in COLUMNS]
     return out
+
+
+def signs_of(arms, rows):
+    """`signs` for the rows of a whole set (all its stores in order), as a learned ranker returns them."""
+    out, a = [], 0
+    for j, f in enumerate(arms.frames):
+        b = a + len(f.queries)
+        out.append(signs(f, {k: v[a:b] for k, v in rows.items()}, arms, j))
+        a = b
+    return np.concatenate(out)
 
 
 # ---------------------------------------------------------------- one configuration
@@ -179,15 +198,18 @@ class Bench:
         base = arms.get("lexical:" + cfg["lexical"]) if cfg.get("lexical") else [f.lex for f in arms.frames]
         w = {a: x for a, x in (cfg.get("w") or {}).items() if x}
         add = {a: x for a, x in (cfg.get("add") or {}).items() if x}
-        linear = cfg.get("linear") or {}
-        if not (w or add or linear):
+        linear, odds = cfg.get("linear") or {}, {a: x for a, x in (cfg.get("odds") or {}).items() if x}
+        if not (w or add or linear or odds):
             return base
-        rest, out = linear.get("bm25", 0.0) if linear else 1.0 - sum(w.values()), []
+        out = []
         for j, (f, b) in enumerate(zip(arms.frames, base)):
-            s = rest * b
-            for a, x in (*w.items(), *add.items(), *linear.items()):
+            s = (linear.get("bm25", 0.0) if linear else 1.0 - sum(w.values())) * b
+            for a, x in (*w.items(), *add.items(), *linear.items(), *odds.items()):
                 if a != "bm25":
                     s = s + x * arms.attainable()[j] * arms.get(a)[j]
+            if odds:
+                s = s / (1.0 + sum(x * (np.where(f.vis, arms.get(a)[j], 0.0) > 0).any(axis=1, keepdims=True)
+                                   for a, x in odds.items()))
             out.append(np.where(f.vis, np.maximum(s, 0.0), 0.0))
         return out
 

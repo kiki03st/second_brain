@@ -13,6 +13,7 @@ thresholds are fitted on questions ranked by a ranker that had not seen them eit
 """
 
 import argparse
+import itertools
 import json
 import sys
 import time
@@ -33,11 +34,11 @@ FEATURES = ("score", "score / best", "1 / rank", "BM25 share", "coverage", "cove
 
 # ---------------------------------------------------------------- linear, on the lexical score
 
-def lexical_pairs(bench, name):
+def lexical_pairs(bench, name, cfg=None):
     """[(pair differences, pair weights)] per question of a set, from its DEPTH best memories by BM25;
     empty arrays when no right memory is among them. A right memory from outside the pool must not be
     added: the pool is chosen by BM25, so every such pair would teach that a low BM25 is good."""
-    arms, out = bench.of(name), []
+    arms, out = bench.of(name, (cfg or {}).get("calendar")), []
     for j, f in enumerate(arms.frames):
         A = arms.attainable()[j]
         x = np.stack([f.lex / A, *(arms.get(a)[j] for a in ARMS)], axis=2)
@@ -64,29 +65,57 @@ def fit_linear(pairs, folds, without):
     return {a: float(x) for a, x in zip(("bm25", *ARMS), v / np.abs(v).sum())}
 
 
-def linear(bench, names):
-    """({set: right or not}, the weights without each fold)."""
-    pairs = {n: lexical_pairs(bench, n) for n in names}
-    rows0 = {n: bench.rows(n, {}) for n in names}
-    folds = {n: w_decide.folds_of(rows0[n][2]) for n in names}
-    ok = {n: np.zeros(len(folds[n]), dtype=bool) for n in names}
-    got, weights = {}, []
+class Linear:
+    """Rows of every set under the weights fitted without some folds; `weights` keeps them."""
 
-    def rows(without):
-        if without not in got:
-            w = fit_linear(pairs, folds, without)
-            got[without] = w, {n: bench.rows(n, {"linear": w})[0] for n in names}
-        return got[without]
+    def __init__(self, bench, names, cfg=None):
+        self.bench, self.names, self.cfg, self.weights = bench, names, cfg or {}, {}
+        self.base = {n: bench.rows(n, self.cfg) for n in names}
+        self.folds = {n: w_decide.folds_of(self.base[n][2]) for n in names}
+        self.pairs = {n: lexical_pairs(bench, n, cfg) for n in names}
+
+    def model(self, without):
+        if without not in self.weights:
+            self.weights[without] = fit_linear(self.pairs, self.folds, without)
+        return self.weights[without]
+
+    def rows(self, without, names=None, signs=False):
+        c = {**self.cfg, "linear": self.model(without), **({"refuse": ["base"]} if signs else {})}
+        return {n: self.bench.rows(n, c)[0] for n in names or self.names}
+
+
+def without(depth):
+    """Every way to leave out 1 to `depth` folds."""
+    return [w for r in range(1, depth + 1) for w in itertools.combinations(range(K), r)]
+
+
+def cross_fitted(ranker):
+    """{set: right or not} with ranker and thresholds fitted without the question's fold; the thresholds
+    are fitted on questions whose ranker had not seen them either."""
+    got = {w: ranker.rows(w) for w in without(2)}
+    return {n: judged({w: r[n] for w, r in got.items()}, ranker.base[n][1], ranker.folds[n], {}, inner=False)[0]
+            for n in ranker.names}
+
+
+def judged(rows, no, folds, cfg, inner=True):
+    """w_select.judged for a learned ranker: `rows[without]` are the rows under the ranker fitted without
+    those folds. A decision for the folds `without` is fitted on the other folds, each ranked without
+    itself."""
+    fit, apply = w_run.decider(cfg)
+    out, inn = np.zeros(len(no), dtype=bool), np.zeros((K, len(no)), dtype=bool)
+
+    def right(without):
+        rest = [k for k in range(K) if k not in without]
+        train = _stitch({k: rows[tuple(sorted((*without, k)))] for k in rest}, folds)
+        m = fit(train, no, np.nonzero(np.isin(folds, rest))[0])
+        return w_decide.correct(rows[without], no, apply(rows[without], m))
     for k in range(K):
-        w, final = rows((k,))
-        weights.append(w)
-        inner = {j: rows(tuple(sorted((j, k))))[1] for j in range(K) if j != k}
-        for n in names:
-            train = _stitch({j: r[n] for j, r in inner.items()}, folds[n])
-            m = w_decide.calibrate(train, rows0[n][1], np.nonzero(folds[n] != k)[0])
-            at = folds[n] == k
-            ok[n][at] = w_decide.correct(final[n], rows0[n][1], w_decide.decide(final[n], m))[at]
-    return ok, weights
+        out[folds == k] = right((k,))[folds == k]
+        for j in range(k if inner else 0):
+            ok = right((j, k))
+            inn[k][folds == j] = ok[folds == j]
+            inn[j][folds == k] = ok[folds == k]
+    return out, inn
 
 
 def _stitch(by_fold, folds):
@@ -161,14 +190,16 @@ def reorder(c, p, old):
     """Rows of the re-ordered list: the group with the highest probability first. `old`: the rows of the
     list as the harness ordered it, kept where that order stands."""
     rows, fixed = {k: old[k].copy() for k in ("top", "rank", "cov", "other", "window", "pos")}, set(c["fixed"])
+    rows["two"] = np.zeros((len(rows["top"]), 2))
     q = c["q"]
     starts = np.nonzero(np.r_[True, q[1:] != q[:-1]])[0]
     for a, b in zip(starts, np.r_[starts[1:], len(q)]):
         i = int(q[a])
         if i in fixed:
-            rows["top"][i] = p[a]
+            rows["top"][i], rows["two"][i] = p[a], (p[a], max(p[a + 1:b], default=0.0))
             continue
         o = a + np.argsort(-p[a:b], kind="stable")
+        rows["two"][i] = p[o[0]], p[o[1]] if len(o) > 1 else 0.0
         rows["top"][i], rows["cov"][i] = p[o[0]], c["cov"][o[0]]
         rows["other"][i], rows["pos"][i] = c["other"][o[0]], c["pos"][o[0]]
         y = np.nonzero(c["y"][o])[0]
@@ -177,26 +208,30 @@ def reorder(c, p, old):
     return rows
 
 
-def trees(bench, names, cfg=None):
-    """({set: right or not}, None)."""
-    cands = {n: candidates(bench, n, cfg) for n in names}
-    rows0 = {n: bench.rows(n, cfg or {}) for n in names}
-    folds = {n: w_decide.folds_of(rows0[n][2]) for n in names}
-    ok, got = {n: np.zeros(len(folds[n]), dtype=bool) for n in names}, {}
+class Trees:
+    """Rows of every set, re-ordered by the trees fitted without some folds."""
 
-    def rows(without):
-        if without not in got:
-            m = fit_trees(cands, folds, without)
-            got[without] = {n: reorder(c, m.predict_proba(c["x"])[:, 1], rows0[n][0]) for n, c in cands.items()}
-        return got[without]
-    for k in range(K):
-        final, inner = rows((k,)), {j: rows(tuple(sorted((j, k)))) for j in range(K) if j != k}
-        for n in names:
-            train = _stitch({j: r[n] for j, r in inner.items()}, folds[n])
-            m = w_decide.calibrate(train, rows0[n][1], np.nonzero(folds[n] != k)[0])
-            at = folds[n] == k
-            ok[n][at] = w_decide.correct(final[n], rows0[n][1], w_decide.decide(final[n], m))[at]
-    return ok, None
+    def __init__(self, bench, names, cfg=None):
+        self.bench, self.names, self.cfg, self.models = bench, names, cfg or {}, {}
+        self.base = {n: bench.rows(n, self.cfg) for n in names}
+        self.folds = {n: w_decide.folds_of(self.base[n][2]) for n in names}
+        self.cands = {n: candidates(bench, n, cfg) for n in names}
+
+    def model(self, without):
+        if without not in self.models:
+            self.models[without] = fit_trees(self.cands, self.folds, without)
+        return self.models[without]
+
+    def rows(self, without, names=None, signs=False):
+        m, out = self.model(without), {}
+        for n in names or self.names:
+            c = self.cands[n] if n in self.cands else candidates(self.bench, n, self.cfg)
+            old = self.base[n][0] if n in self.base else self.bench.rows(n, self.cfg)[0]
+            r = reorder(c, m.predict_proba(c["x"])[:, 1], old)
+            if signs:
+                r["signs"] = w_run.signs_of(self.bench.of(n, self.cfg.get("calendar")), r)
+            out[n] = r
+        return out
 
 
 def main(argv=None):
@@ -209,7 +244,9 @@ def main(argv=None):
     bench, judge, out = w_run.Bench(a.scratch), w_select.Judge(a.scratch), {}
     for kind in a.kind or ("linear", "trees"):
         t0 = time.time()
-        ok, extra = {"linear": linear, "trees": trees}[kind](bench, names)
+        ranker = {"linear": Linear, "trees": Trees}[kind](bench, names)
+        ok = cross_fitted(ranker)
+        extra = [ranker.weights[(k,)] for k in range(K)] if kind == "linear" else None
         r = {"sets": w_run.compare(ok, judge.base, judge.groups), "weights": extra}
         r["verdict"] = w_select.verdict(r)
         out["rank_" + kind] = r
