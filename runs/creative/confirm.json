@@ -1,0 +1,472 @@
+{
+ "link": {
+  "problems": 144,
+  "A1 right first": 0.9167,
+  "A1 95%": [
+   0.875,
+   0.9583
+  ],
+  "right in ten": 0.9931,
+  "A2 ease": 0.4631,
+  "A2 95%": [
+   0.3193,
+   0.5957
+  ],
+  "A2 problems": 144,
+  "A3 wrong": 0.4138,
+  "A3 95%": [
+   0.2414,
+   0.5862
+  ],
+  "A3 problems": 29,
+  "crowd solved": {
+   "2": 0.0525,
+   "7": 0.1424,
+   "15": 0.2788,
+   "30": 0.402
+  },
+  "people solved": {
+   "2": 0.0784,
+   "7": 0.2286,
+   "15": 0.3073,
+   "30": 0.5387
+  }
+ },
+ "judge": {
+  "answers": 3390,
+  "B1 correlation": 0.5025,
+  "B1 95%": [
+   0.4675,
+   0.5346
+  ],
+  "within objects": {
+   "bottle": 0.6635,
+   "pants": 0.5464,
+   "paperclip": 0.5579,
+   "shovel": 0.5585,
+   "spoon": 0.4682
+  },
+  "bowl answers": 3379,
+  "B2 correlation": 0.4018,
+  "B2 95%": [
+   0.3774,
+   0.4246
+  ],
+  "B3 area": 0.8276,
+  "B3 95%": [
+   0.7673,
+   0.8843
+  ],
+  "B3 valid and invalid": [
+   3263,
+   29
+  ],
+  "area when one rater said invalid": 0.7147,
+  "published judges": {
+   "SemDis_MEAN": 0.1388,
+   "ocs-main": 0.2834,
+   "t5-base": 0.4725,
+   "gpt-ft-ada": 0.596,
+   "gpt-ft-babbage": 0.6297,
+   "gpt-ft-curie": 0.6309
+  }
+ },
+ "uses": {
+  "C1 hits": 0.5,
+  "C1 95%": [
+   0.4167,
+   0.6083
+  ],
+  "best list": "seen",
+  "best list hits": 0.625,
+  "objects above it": 0,
+  "objects": 6,
+  "named by two": 0.35,
+  "a person's things that another person named": 0.7115,
+  "hits": {
+   "bottle": {
+    "seen": 0.75,
+    "does": 0.15,
+    "comes": 0.45,
+    "shares": 0.3,
+    "mind": 0.55
+   },
+   "paperclip": {
+    "seen": 0.45,
+    "does": 0.3,
+    "comes": 0.25,
+    "shares": 0.25,
+    "mind": 0.4
+   },
+   "spoon": {
+    "seen": 0.55,
+    "does": 0.1,
+    "comes": 0.35,
+    "shares": 0.35,
+    "mind": 0.4
+   },
+   "pants": {
+    "seen": 0.6,
+    "does": 0.2,
+    "comes": 0.4,
+    "shares": 0.5,
+    "mind": 0.5
+   },
+   "shovel": {
+    "seen": 0.5,
+    "does": 0.15,
+    "comes": 0.4,
+    "shares": 0.15,
+    "mind": 0.4
+   },
+   "bowl": {
+    "seen": 0.9,
+    "does": 0.5,
+    "comes": 0.9,
+    "shares": 0.5,
+    "mind": 0.75
+   }
+  },
+  "ideas": {
+   "bottle": [
+    "toy",
+    "water bottle",
+    "holder",
+    "sled",
+    "flowerpot",
+    "coffee table",
+    "lampshade",
+    "necklace",
+    "birdhouse",
+    "picture frame",
+    "house",
+    "kite",
+    "paperweight",
+    "stool",
+    "decoration",
+    "shield",
+    "doorstop",
+    "shoe",
+    "musical instrument",
+    "ruler"
+   ],
+   "paperclip": [
+    "toy",
+    "holder",
+    "cup",
+    "paintbrush",
+    "flashlight",
+    "light bulb",
+    "comb",
+    "spoon",
+    "decoration",
+    "robot",
+    "musical instrument",
+    "picture frame",
+    "wand",
+    "weapon",
+    "water bottle",
+    "slingshot",
+    "chime",
+    "sculpture",
+    "hairbrush",
+    "backscratcher"
+   ],
+   "spoon": [
+    "chime",
+    "utensil",
+    "comb",
+    "musical instrument",
+    "stirrer",
+    "holder",
+    "chopstick",
+    "screwdriver",
+    "sculpture",
+    "backscratcher",
+    "slingshot",
+    "paperweight",
+    "paintbrush",
+    "toy",
+    "necklace",
+    "picture frame",
+    "hanger",
+    "doorstop",
+    "ruler",
+    "decoration"
+   ],
+   "pants": [
+    "holder",
+    "hat",
+    "mask",
+    "toy",
+    "glove",
+    "flowerpot",
+    "headband",
+    "shoe",
+    "bowl",
+    "puppet",
+    "picture frame",
+    "frisbee",
+    "pillow",
+    "planter",
+    "piggy bank",
+    "kite",
+    "basket",
+    "boat",
+    "bag",
+    "paperweight"
+   ],
+   "shovel": [
+    "holder",
+    "backscratcher",
+    "instrument",
+    "hanger",
+    "picture frame",
+    "screwdriver",
+    "tool",
+    "paintbrush",
+    "chime",
+    "wood",
+    "hat",
+    "ruler",
+    "utensil",
+    "hammer",
+    "spoon",
+    "shield",
+    "toy",
+    "shredder",
+    "sculpture",
+    "sword"
+   ],
+   "bowl": [
+    "holder",
+    "utensil",
+    "hat",
+    "sled",
+    "picture frame",
+    "coffee table",
+    "chair",
+    "balloon",
+    "musical instrument",
+    "weapon",
+    "wheel",
+    "box",
+    "toy",
+    "kite",
+    "doorstop",
+    "stool",
+    "paperweight",
+    "door",
+    "sculpture",
+    "hanger"
+   ]
+  }
+ },
+ "apart": {
+  "people": 4286,
+  "people mean and spread": [
+   78.0595,
+   6.8433
+  ],
+  "D1 mean and spread": [
+   78.5341,
+   5.8961
+  ],
+  "D1 mean 95%": [
+   77.7356,
+   78.7778
+  ],
+  "D1 words people use": 0.9408,
+  "simulated": 2000,
+  "deciles": [
+   [
+    70.1,
+    73.3,
+    75.2,
+    76.9,
+    78.4,
+    79.9,
+    81.5,
+    83.5,
+    86.3
+   ],
+   [
+    71.2,
+    73.5,
+    75.3,
+    76.8,
+    78.4,
+    80.0,
+    81.8,
+    83.6,
+    86.2
+   ]
+  ]
+ },
+ "free": {
+  "E1 mean error": 0.0314,
+  "largest error": 0.0546,
+  "E1 order": 0.9667,
+  "cells": {
+   "artists common": {
+    "gain": 1.25,
+    "people": 0.4485,
+    "model": 0.4922
+   },
+   "artists free": {
+    "gain": 0.55,
+    "people": 0.5471,
+    "model": 0.6016
+   },
+   "artists uncommon": {
+    "gain": -0.4,
+    "people": 0.659,
+    "model": 0.6795
+   },
+   "control common": {
+    "gain": 1.55,
+    "people": 0.4358,
+    "model": 0.4623
+   },
+   "control free": {
+    "gain": 1.0,
+    "people": 0.4751,
+    "model": 0.5273
+   },
+   "control uncommon": {
+    "gain": -0.15,
+    "people": 0.653,
+    "model": 0.671
+   },
+   "scientists common": {
+    "gain": 1.6,
+    "people": 0.4239,
+    "model": 0.4586
+   },
+   "scientists free": {
+    "gain": 1.3,
+    "people": 0.4589,
+    "model": 0.4863
+   },
+   "scientists uncommon": {
+    "gain": 0.05,
+    "people": 0.654,
+    "model": 0.6594
+   }
+  }
+ },
+ "later": {
+  "people": 503,
+  "F1 people": 0.0331,
+  "F1 people 95%": [
+   0.0152,
+   0.0504
+  ],
+  "simulated": 461,
+  "F1 model": 0.0132,
+  "F1 model 95%": [
+   0.0088,
+   0.0175
+  ]
+ },
+ "break": {
+  "solved": {
+   "straight": 0.4019,
+   "straight, break": 0.4019,
+   "misled": 0.3044,
+   "misled, break": 0.3578
+  },
+  "F2 gain misled": 0.0534,
+  "F2 gain misled 95%": [
+   0.0436,
+   0.0633
+  ],
+  "F2 gain straight": 0.0
+ },
+ "cut": {
+  "table": {
+   "nothing": {
+    "ideas": 2.1361,
+    "works": 0.6541,
+    "kinds in four": 3.381
+   },
+   "search": {
+    "ideas": 0.575,
+    "works": 0.5072,
+    "kinds in four": 4.0
+   },
+   "judge": {
+    "ideas": 19.9778,
+    "works": 0.3096,
+    "kinds in four": 3.6833
+   },
+   "switch": {
+    "ideas": 6.1167,
+    "works": 0.6285,
+    "kinds in four": 3.5
+   }
+  },
+  "F3 lost": {
+   "search": {
+    "ideas": 0.7308,
+    "works": 0.2245,
+    "kinds in four": -0.1831
+   },
+   "judge": {
+    "ideas": -8.3524,
+    "works": 0.5266,
+    "kinds in four": -0.0894
+   },
+   "switch": {
+    "ideas": -1.8635,
+    "works": 0.0391,
+    "kinds in four": -0.0352
+   }
+  },
+  "F3 own measure hurt most": {
+   "search": true,
+   "judge": true,
+   "switch": true
+  }
+ },
+ "life": {
+  "objects": [
+   "bottle",
+   "pants"
+  ],
+  "problems": 20,
+  "people": {
+   "uses and apart": [
+    0.0947,
+    188
+   ],
+   "apart and link": [
+    0.1097,
+    3761
+   ],
+   "uses and link": [
+    -0.1262,
+    188
+   ]
+  },
+  "G1 model": {
+   "uses and apart": 0.1547,
+   "apart and link": 0.3297,
+   "uses and link": -0.0373
+  },
+  "G1 model 95%": {
+   "uses and apart": [
+    0.094,
+    0.2158
+   ],
+   "apart and link": [
+    0.2804,
+    0.381
+   ],
+   "uses and link": [
+    -0.0977,
+    0.0177
+   ]
+  }
+ }
+}
