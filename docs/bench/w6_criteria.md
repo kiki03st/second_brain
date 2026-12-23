@@ -169,3 +169,26 @@ is 0.87. For changed facts the readers prefer the older turn, which says it all,
 | wider | for a request the 10 best turns that state a wish are candidates too | +0.01 |
 | reask | for a request the reader is asked what the user prefers or always wants about it, by a fixed sentence around the question; two wordings | +0.01 |
 | fresh | for a question in the present or perfect tense ("do I", "have I", "what is my"), the newest among those within a share (0.5, 0.7, 0.9) of the best goes first | +0.015 |
+
+## The finals (fixed before the confirming halves are read)
+
+`runs/w6/finals.json`. C3 on the choosing half, cross-fitted (`runs/w6/choosing.json`), and my guess for the confirming half:
+
+| final | what | `first`, choosing | guess, confirming | answers |
+|---|---|---|---|---|
+| rules | who 0, no discount for words asked about, wish 0.7, ack, echoed; in the list passage 0.8, bekko 0.4, shimmer 0.6, said 0.2 | 0.511 | 0.50 | always |
+| learned | trees with all signs, no reader | 0.579 | 0.565 | always |
+| rules and a reader | the same rules, then hs-rerank-1 orders the 10 best of them, weight 0.5, requests reworded | 0.573 | 0.565 | always |
+| learned with readers | trees with all signs and the marks of hs-rerank-1 (reworded), ms-marco-MiniLM-L6-v2 and the encoder a8m | 0.627 | 0.61 | model with the readers' marks |
+
+- How they were found: the sweep over all combinations of what gained alone gives the rules (`runs/w6/combos_readers.json`; all five
+  folds choose the same nine). There a reader takes part with the weight that is best on the baseline, 0.9. On good rules 0.5 is
+  better, and reading the 10 best does as well as reading all 31. Both were looked up afterwards on the choosing half, wish 0.7
+  instead of 0.5 too. The numbers above flatter by that much.
+- lupe is left out: on all choosing sets it is worse than hs-rerank-1 on the same rules and lowers the trees by 0.012 to 0.022.
+- The four ways to answer or refuse were compared by `right`. The third final stays at "always", so that nothing in it is fitted here.
+- Two more are read along and are no finals: the speaker rule alone, and five of the rules with the reader.
+- BEAM 1M, `first`, guess: baseline 0.05, stage 2 winner 0.10, rules 0.36, learned 0.40, rules and a reader 0.41, learned with readers
+  0.46.
+- Fitted on two data sets and read on the third, guess for C3 on the confirming half: learned 0.45, learned with readers 0.47. The
+  rules do not change.

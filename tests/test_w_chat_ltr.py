@@ -61,7 +61,7 @@ def test_a_ranker_never_sees_the_fold_it_is_judged_on(pool, make):
 
 def test_the_decision_never_sees_the_fold_it_is_judged_on():
     h = half()
-    pos, top, second = F.of_rules(h, {})
+    pos, top, second, _ = F.of_rules(h, {})
     test, was = h.fold == 1, D.cross_fitted(h, pos, top, second)
     for k in np.nonzero(test & ~h.no)[0]:                     # other labels in fold 1 ...
         h.qs[k].z["r_gold"] = ~h.qs[k].z["r_gold"]
@@ -74,7 +74,7 @@ def test_the_decision_never_sees_the_fold_it_is_judged_on():
 
 def test_always_answering_is_right_when_the_first_memory_is():
     h = half()
-    pos, top, second = F.of_rules(h, {"who": 0.0})
+    pos, top, second, _ = F.of_rules(h, {"who": 0.0})
     assert np.array_equal(D.cross_fitted(h, pos, top, second)["always"], np.where(pos >= 0, h.hits(pos), h.no))
 
 
@@ -83,7 +83,7 @@ def test_the_decision_reads_the_marks_of_its_own_readers_only():
     for q in h.qs:
         q.read_at = w_read.candidates(q)
         q.read = {"hs": np.arange(len(q.read_at), dtype=float)}
-    pos, top, second = F.of_rules(h, {})
+    pos, top, second, _ = F.of_rules(h, {})
     rows = D.rows_of(h, pos, top)
     without, with_ = (D.signs(h, rows, pos, second, r)[1] for r in ((), ("hs",)))
     assert with_.shape[1] == without.shape[1] + 3 and np.array_equal(with_[:, :without.shape[1]], without)
@@ -93,3 +93,11 @@ def test_a_final_names_its_readers():
     assert F.readers_of({"rules": {"read": {"hsb": 0.7}}}) == ["hsb"]
     assert F.readers_of({"ranker": "trees", "blocks": ["old", "read_ms", "read_hsb"]}) == ["ms", "hsb"]
     assert F.readers_of({"rules": {"who": 0.0}}) == []
+
+
+def test_a_right_memory_on_top_is_among_the_first_five(pool):
+    h = pool.half
+    for pos, top, second, five in (F.of_rules(h, {}), F.of_marks(pool, pool.x["old"][:, 0])):
+        hit = h.hits(pos)
+        assert five[hit].all() and five.sum() > hit.sum()
+        assert ((0 <= second) & (second <= 1 + 1e-9)).all()

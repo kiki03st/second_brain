@@ -50,8 +50,8 @@ def learn_prior(taught, judged):
 
 
 def of_rules(half, cfg):
-    """(first memories, their scores, the next best score over it)."""
-    pos, top, second = [], [], []
+    """(first memories, their scores, the next best score over it, whether a right memory is among the first five)."""
+    pos, top, second, five = [], [], [], []
     for q in half.qs:
         s = C.score(q, cfg)
         p, v = C.first(q, s, cfg)
@@ -59,22 +59,25 @@ def of_rules(half, cfg):
         pos.append(p)
         top.append(v)
         second.append(rest.max(initial=0.0) / v if v > 0 else 0.0)
-    return np.array(pos), np.array(top), np.array(second)
+        five.append(0 < C.rank(q, s, p) <= 5)
+    return np.array(pos), np.array(top), np.array(second), np.array(five)
 
 
 def of_marks(pool, p):
     """The same from a ranker's mark per candidate; a mark that can be negative is put on 0 to 1."""
     p = 1.0 / (1.0 + np.exp(-p)) if len(p) and (p.min() < 0 or p.max() > 1) else p
-    pos, top, second = pool.firsts(p), np.zeros(len(pool.begin) - 1), np.zeros(len(pool.begin) - 1)
-    for k, (a, b) in enumerate(zip(pool.begin, pool.begin[1:])):
-        if b > a:
-            v = np.sort(p[a:b])[::-1]
-            top[k], second[k] = v[0], v[1] / v[0] if len(v) > 1 and v[0] > 0 else 0.0
-    return pos, top, second
+    pos, n = pool.firsts(p), len(pool.begin) - 1
+    top, second, five = np.zeros(n), np.zeros(n), np.zeros(n, dtype=bool)
+    for k in range(n):
+        at = pool.order(p, k)
+        if len(at):
+            top[k], second[k] = p[at[0]], p[at[1]] / p[at[0]] if len(at) > 1 and p[at[0]] > 0 else 0.0
+            five[k] = pool.y[at[:5]].any()
+    return pos, top, second, five
 
 
 def ranked(final, taught, judged, pools):
-    """((first, score, second) on `taught` without the own fold, the same on `judged`)."""
+    """((first, score, second, five) on `taught` without the own fold, the same on `judged`)."""
     if "rules" in final:
         got = of_rules(taught, final["rules"])
         return got, got if judged is taught else of_rules(judged, final["rules"])
@@ -96,11 +99,11 @@ def judge(finals, taught, judged, readers):
         inside, there = ranked(f, taught, judged, pools)
         own = readers_of(f)
         if judged is taught:
-            right = D.cross_fitted(taught, *inside, own)
+            right = D.cross_fitted(taught, *inside[:3], own)
         else:
-            said = D.answered(judged, *there, D.fit(taught, *inside, np.ones(len(taught.no), dtype=bool), own), own)
+            said = D.answered(judged, *there[:3], D.fit(taught, *inside[:3], np.ones(len(taught.no), dtype=bool), own), own)
             right = {w: D.right(judged, there[0], said[w]) for w in D.WAYS}
-        out[name] = {"first": judged.hits(there[0]), "right": right, "pos": there[0]}
+        out[name] = {"first": judged.hits(there[0]), "right": right, "pos": there[0], "five": there[3]}
     return out
 
 
@@ -146,12 +149,13 @@ def main(argv=None):
         C.reads(judged, readers)
     out = {"half": a.half, "questions": {s: int((judged.source == s).sum()) for s in judged.half}, "carry": a.carry}
     if a.carry:
-        got = {n: {"first": np.zeros(len(judged.no), dtype=bool), "right": {w: np.zeros(len(judged.no), dtype=bool) for w in D.WAYS}, "pos": np.full(len(judged.no), -1)}
-               for n in finals}
+        no = np.zeros(len(judged.no), dtype=bool)
+        got = {n: {"first": no.copy(), "right": {w: no.copy() for w in D.WAYS}, "pos": np.full(len(no), -1), "five": no.copy()} for n in finals}
         for s in judged.half:
             there = judged.source == s
             for n, x in judge(finals, part(taught, taught.source != s), part(judged, there), readers).items():
-                got[n]["first"][there], got[n]["pos"][there] = x["first"], x["pos"]
+                for w in ("first", "pos", "five"):
+                    got[n][w][there] = x[w]
                 for w in D.WAYS:
                     got[n]["right"][w][there] = x["right"][w]
     else:
@@ -159,14 +163,17 @@ def main(argv=None):
     every = np.ones(len(judged.no), dtype=bool)
     old = {k: C.known(judged, w) for k, w in C.KNOWN.items()}
     print(f"{len(judged.qs)} questions, {time.time() - t0:.0f} s")
+    x = of_rules(judged, {})                         # the baseline's first five; of the other two only the first memory is kept
+    assert np.array_equal(x[0], old["baseline"]["pos"])
+    out["baseline, among the first five"] = judged.by_source(x[3])
     for k, x in old.items():
         out[k] = {"first": judged.by_source(x["first"]), "right": judged.by_source(x["right"], every), **side(judged, x)}
         print(f"{k:16s} first {judged.c3(x['first']):.4f} {out[k]['first']} right {judged.c3(x['right'], every):.4f} {out[k]['right']}")
     for n, x in got.items():
         way = finals[n].get("way", "always")
-        r = out[n] = {"way": way, "first": judged.by_source(x["first"]), "right": {w: judged.by_source(v, every) for w, v in x["right"].items()}, **side(judged, x)}
+        r = out[n] = {"way": way, "first": judged.by_source(x["first"]), "among the first five": judged.by_source(x["five"]), "right": {w: judged.by_source(v, every) for w, v in x["right"].items()}, **side(judged, x)}
         print(f"\n{n}: {json.dumps({k: v for k, v in finals[n].items()})[:400]}")
-        print(f"   first {out[n]['first']}  right " + " ".join(f"{w} {judged.c3(v, every):.4f}" for w, v in x["right"].items()))
+        print(f"   first {r['first']}  among the first five {r['among the first five']}  right " + " ".join(f"{w} {judged.c3(v, every):.4f}" for w, v in x["right"].items()))
         for k, o in old.items():
             r[f"first against {k}"] = versus(judged, x["first"], o["first"])
             r[f"right against {k}"] = versus(judged, x["right"][way], o["right"], every)

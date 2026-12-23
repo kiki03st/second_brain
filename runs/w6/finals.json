@@ -1,0 +1,96 @@
+{
+ "rules": {
+  "rules": {
+   "who": 0.0,
+   "ask": 0,
+   "wish": 0.7,
+   "ack": 1.0,
+   "echoed": 1.0,
+   "mix": {
+    "pass50": 0.8,
+    "bekko": 0.4,
+    "shimmer": 0.6,
+    "said": 0.2
+   }
+  },
+  "way": "always"
+ },
+ "learned": {
+  "ranker": "trees",
+  "blocks": [
+   "old",
+   "who",
+   "turn",
+   "text",
+   "pair",
+   "chat",
+   "time",
+   "vec",
+   "ask",
+   "prior"
+  ],
+  "way": "always"
+ },
+ "rules and a reader": {
+  "rules": {
+   "who": 0.0,
+   "ask": 0,
+   "wish": 0.7,
+   "ack": 1.0,
+   "echoed": 1.0,
+   "mix": {
+    "pass50": 0.8,
+    "bekko": 0.4,
+    "shimmer": 0.6,
+    "said": 0.2
+   },
+   "read": {
+    "hsb": 0.5
+   },
+   "best": 10
+  },
+  "way": "always"
+ },
+ "learned with readers": {
+  "ranker": "trees",
+  "blocks": [
+   "old",
+   "who",
+   "turn",
+   "text",
+   "pair",
+   "chat",
+   "time",
+   "vec",
+   "ask",
+   "prior",
+   "read_hsb",
+   "read_ms",
+   "read_a8m"
+  ],
+  "way": "more"
+ },
+ "aside: the speaker rule alone": {
+  "rules": {
+   "who": 0.0
+  },
+  "way": "always"
+ },
+ "aside: five rules and a reader": {
+  "rules": {
+   "who": 0.0,
+   "ask": 0,
+   "wish": 0.7,
+   "mix": {
+    "pass50": 0.8,
+    "bekko": 0.4,
+    "shimmer": 0.6
+   },
+   "read": {
+    "hsb": 0.5
+   },
+   "best": 10
+  },
+  "way": "always"
+ }
+}

@@ -1,0 +1,1479 @@
+{
+ "chosen": {
+  "nodisc": {
+   "ask": 0
+  },
+  "who": {
+   "who": 0.0
+  },
+  "passage": {
+   "mix": {
+    "pass50": 0.8
+   }
+  },
+  "fact": {
+   "mix": {
+    "fact": 0.3
+   }
+  },
+  "vec_bekko": {
+   "mix": {
+    "bekko": 0.4
+   }
+  },
+  "vec_shimmer": {
+   "mix": {
+    "shimmer": 0.6
+   }
+  },
+  "ack": {
+   "ack": 1.0
+  },
+  "echoed": {
+   "echoed": 1.0
+  },
+  "said": {
+   "mix": {
+    "said": 0.2
+   }
+  },
+  "wish": {
+   "wish": 0.5
+  },
+  "read_hs": {
+   "read": {
+    "hs": 0.9
+   }
+  },
+  "read_ms": {
+   "read": {
+    "ms": 0.9
+   }
+  },
+  "read_lupe": {
+   "read": {
+    "lupe": 0.9
+   }
+  },
+  "read_a8m": {
+   "read": {
+    "a8m": 0.9
+   }
+  },
+  "read_hsa": {
+   "read": {
+    "hsa": 0.9
+   }
+  },
+  "read_hsb": {
+   "read": {
+    "hsb": 0.9
+   }
+  }
+ },
+ "combinations": 32768,
+ "within the floor": 32094,
+ "no reader, nothing learned": {
+  "combinations": 512,
+  "top": [
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5086326538697729,
+    "delta": 0.20526739904971317,
+    "by": {
+     "longmemeval": 0.24472573839662448,
+     "beam": 0.3460764587525151,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.17423401065505595,
+     0.23703327487163842
+    ],
+    "up": 256,
+    "down": 21,
+    "p": 1.579842563620385e-52,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5056492966236236,
+    "delta": 0.202284041803564,
+    "by": {
+     "longmemeval": 0.22784810126582278,
+     "beam": 0.3340040241448692,
+     "convomem": 0.044999999999999984
+    },
+    "interval": [
+     0.1737421454981333,
+     0.2307541503064103
+    ],
+    "up": 250,
+    "down": 21,
+    "p": 6.285126978359999e-51,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5050188472607798,
+    "delta": 0.20165359244072026,
+    "by": {
+     "longmemeval": 0.22784810126582278,
+     "beam": 0.352112676056338,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.17325413434054718,
+     0.22979483167024858
+    ],
+    "up": 252,
+    "down": 18,
+    "p": 5.773574151995058e-54,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5044132445870724,
+    "delta": 0.20104798976701274,
+    "by": {
+     "longmemeval": 0.23206751054852315,
+     "beam": 0.3460764587525151,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.17009880960300622,
+     0.23118687891166062
+    ],
+    "up": 253,
+    "down": 21,
+    "p": 9.978106694992505e-52,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who"
+    ],
+    "c3": 0.5041980150947881,
+    "delta": 0.20083276027472852,
+    "by": {
+     "longmemeval": 0.240506329113924,
+     "beam": 0.3319919517102615,
+     "convomem": 0.030000000000000027
+    },
+    "interval": [
+     0.1730803850341246,
+     0.22831477219451898
+    ],
+    "up": 243,
+    "down": 15,
+    "p": 3.4702148335352523e-54,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5038076419133649,
+    "delta": 0.20044238709330528,
+    "by": {
+     "longmemeval": 0.23628691983122363,
+     "beam": 0.34004024144869216,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.16934495970195293,
+     0.22966925992275672
+    ],
+    "up": 251,
+    "down": 21,
+    "p": 3.4042665003772617e-51,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5037672448191257,
+    "delta": 0.2004019899990661,
+    "by": {
+     "longmemeval": 0.21518987341772156,
+     "beam": 0.33601609657947684,
+     "convomem": 0.04999999999999999
+    },
+    "interval": [
+     0.16946928234704775,
+     0.2302751150747986
+    ],
+    "up": 251,
+    "down": 23,
+    "p": 1.2690550264346336e-49,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5027465779204057,
+    "delta": 0.19938132310034606,
+    "by": {
+     "longmemeval": 0.23206751054852315,
+     "beam": 0.3460764587525151,
+     "convomem": 0.020000000000000018
+    },
+    "interval": [
+     0.1701398623231971,
+     0.22881458593604245
+    ],
+    "up": 249,
+    "down": 18,
+    "p": 3.7557229790055203e-53,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "passage",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.502621127609539,
+    "delta": 0.19925587278947945,
+    "by": {
+     "longmemeval": 0.22784810126582278,
+     "beam": 0.3199195171026157,
+     "convomem": 0.04999999999999999
+    },
+    "interval": [
+     0.16895815407926,
+     0.22864898030942338
+    ],
+    "up": 243,
+    "down": 20,
+    "p": 7.2158088587316245e-50,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.501945555187666,
+    "delta": 0.19858030036760646,
+    "by": {
+     "longmemeval": 0.20253164556962022,
+     "beam": 0.36820925553319916,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.16237606186497291,
+     0.2318332927686209
+    ],
+    "up": 261,
+    "down": 25,
+    "p": 9.980482470650679e-51,
+    "verdict": "pass"
+   }
+  ],
+  "nested": {
+   "c3": 0.5086326538697729,
+   "delta": 0.20526739904971317,
+   "by": {
+    "longmemeval": 0.24472573839662448,
+    "beam": 0.3460764587525151,
+    "convomem": 0.025000000000000022
+   },
+   "interval": [
+    0.17423401065505595,
+    0.23703327487163842
+   ],
+   "up": 256,
+   "down": 21,
+   "p": 1.579842563620385e-52,
+   "verdict": "pass",
+   "picks": [
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ]
+   ]
+  }
+ },
+ "no reader": {
+  "combinations": 1024,
+  "top": [
+   {
+    "what": [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5113805052537447,
+    "delta": 0.20801525043368507,
+    "by": {
+     "longmemeval": 0.24894514767932485,
+     "beam": 0.35010060362173034,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.1788351997413911,
+     0.23656219354506733
+    ],
+    "up": 257,
+    "down": 19,
+    "p": 1.848002455869896e-54,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.510234232398611,
+    "delta": 0.20686897757855147,
+    "by": {
+     "longmemeval": 0.240506329113924,
+     "beam": 0.35010060362173034,
+     "convomem": 0.030000000000000027
+    },
+    "interval": [
+     0.17794182265969571,
+     0.23542101809040147
+    ],
+    "up": 256,
+    "down": 19,
+    "p": 3.442624249484107e-54,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5086326538697729,
+    "delta": 0.20526739904971317,
+    "by": {
+     "longmemeval": 0.24472573839662448,
+     "beam": 0.3460764587525151,
+     "convomem": 0.025000000000000022
+    },
+    "interval": [
+     0.17423401065505595,
+     0.23703327487163842
+    ],
+    "up": 256,
+    "down": 21,
+    "p": 1.579842563620385e-52,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5070758871088697,
+    "delta": 0.20371063228881023,
+    "by": {
+     "longmemeval": 0.23206751054852315,
+     "beam": 0.3440643863179074,
+     "convomem": 0.03500000000000003
+    },
+    "interval": [
+     0.17258833947783048,
+     0.2349091895006185
+    ],
+    "up": 255,
+    "down": 22,
+    "p": 1.8468088501683577e-51,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5069008990652777,
+    "delta": 0.2035356442452181,
+    "by": {
+     "longmemeval": 0.240506329113924,
+     "beam": 0.35010060362173034,
+     "convomem": 0.020000000000000018
+    },
+    "interval": [
+     0.1732419908215131,
+     0.23264790907374996
+    ],
+    "up": 256,
+    "down": 21,
+    "p": 1.579842563620385e-52,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5067955694787573,
+    "delta": 0.20343031465869763,
+    "by": {
+     "longmemeval": 0.23628691983122363,
+     "beam": 0.3340040241448692,
+     "convomem": 0.03999999999999998
+    },
+    "interval": [
+     0.1739894191519401,
+     0.23283628593590366
+    ],
+    "up": 251,
+    "down": 21,
+    "p": 3.4042665003772617e-51,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "passage",
+     "fact",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5067754487544112,
+    "delta": 0.20341019393435156,
+    "by": {
+     "longmemeval": 0.23628691983122363,
+     "beam": 0.32394366197183094,
+     "convomem": 0.04999999999999999
+    },
+    "interval": [
+     0.17238813306555958,
+     0.2339641879755308
+    ],
+    "up": 249,
+    "down": 22,
+    "p": 7.175922875069496e-50,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5067304813409288,
+    "delta": 0.2033652265208692,
+    "by": {
+     "longmemeval": 0.23206751054852315,
+     "beam": 0.3380281690140845,
+     "convomem": 0.03999999999999998
+    },
+    "interval": [
+     0.172863184465096,
+     0.23410345662083323
+    ],
+    "up": 253,
+    "down": 22,
+    "p": 6.263041424774112e-51,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "passage",
+     "fact",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5067103606165827,
+    "delta": 0.20334510579652312,
+    "by": {
+     "longmemeval": 0.23206751054852315,
+     "beam": 0.32796780684104626,
+     "convomem": 0.04999999999999999
+    },
+    "interval": [
+     0.17381286993315737,
+     0.23282725960470793
+    ],
+    "up": 249,
+    "down": 21,
+    "p": 1.1600367712645493e-50,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "passage",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "c3": 0.5056492966236236,
+    "delta": 0.202284041803564,
+    "by": {
+     "longmemeval": 0.22784810126582278,
+     "beam": 0.3340040241448692,
+     "convomem": 0.044999999999999984
+    },
+    "interval": [
+     0.1737421454981333,
+     0.2307541503064103
+    ],
+    "up": 250,
+    "down": 21,
+    "p": 6.285126978359999e-51,
+    "verdict": "pass"
+   }
+  ],
+  "nested": {
+   "c3": 0.5086326538697729,
+   "delta": 0.20526739904971317,
+   "by": {
+    "longmemeval": 0.24472573839662448,
+    "beam": 0.3460764587525151,
+    "convomem": 0.025000000000000022
+   },
+   "interval": [
+    0.1762458032202715,
+    0.23435924041812708
+   ],
+   "up": 255,
+   "down": 20,
+   "p": 4.42649421660079e-53,
+   "verdict": "pass",
+   "picks": [
+    [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "ack",
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ]
+   ]
+  }
+ },
+ "nothing learned": {
+  "combinations": 16384,
+  "top": [
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.552517637470392,
+    "delta": 0.24915238265033235,
+    "by": {
+     "longmemeval": 0.2911392405063291,
+     "beam": 0.386317907444668,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.215809728279802,
+     0.2799537640564968
+    ],
+    "up": 297,
+    "down": 22,
+    "p": 1.0386314936790431e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    "c3": 0.5521071435646226,
+    "delta": 0.24874188874456302,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.3843058350100603,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.2151538666575927,
+     0.28262445996171126
+    ],
+    "up": 295,
+    "down": 21,
+    "p": 4.981986517707701e-63,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "vec_bekko",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5519771229345128,
+    "delta": 0.24861186811445327,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.37625754527162975,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.21675217359995613,
+     0.280999554126961
+    ],
+    "up": 294,
+    "down": 22,
+    "p": 6.706466470278298e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5519771229345128,
+    "delta": 0.24861186811445327,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.37625754527162975,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.21682085171223608,
+     0.2815437052281293
+    ],
+    "up": 294,
+    "down": 22,
+    "p": 6.706466470278298e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.5517818585210278,
+    "delta": 0.24841660370096816,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.38832997987927564,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.2162134698324323,
+     0.27932436883586814
+    ],
+    "up": 297,
+    "down": 22,
+    "p": 1.0386314936790431e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.5517818585210278,
+    "delta": 0.24841660370096816,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.38832997987927564,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.2162134698324323,
+     0.27932436883586814
+    ],
+    "up": 297,
+    "down": 22,
+    "p": 1.0386314936790431e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5516317171665719,
+    "delta": 0.24826646234651228,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.3702213279678068,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.21807811721613715,
+     0.2799755323119203
+    ],
+    "up": 292,
+    "down": 22,
+    "p": 2.3227793529909944e-61,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5516317171665719,
+    "delta": 0.24826646234651228,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.3702213279678068,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.21798350009043185,
+     0.27961988201672927
+    ],
+    "up": 292,
+    "down": 22,
+    "p": 2.3227793529909944e-61,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    "c3": 0.5514364527530867,
+    "delta": 0.24807119793302715,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.3822937625754527,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.2149951167285682,
+     0.2815482659548033
+    ],
+    "up": 294,
+    "down": 21,
+    "p": 9.304198290086364e-63,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.5511762558473202,
+    "delta": 0.24781100102726064,
+    "by": {
+     "longmemeval": 0.2911392405063291,
+     "beam": 0.3822937625754527,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.21564335578090021,
+     0.27876108458804255
+    ],
+    "up": 295,
+    "down": 22,
+    "p": 3.602332561024535e-62,
+    "verdict": "pass"
+   }
+  ],
+  "nested": {
+   "c3": 0.5413311231665662,
+   "delta": 0.2379658683465066,
+   "by": {
+    "longmemeval": 0.28270042194092826,
+    "beam": 0.3661971830985915,
+    "convomem": 0.065
+   },
+   "interval": [
+    0.2063512644366073,
+    0.2689330738061751
+   ],
+   "up": 283,
+   "down": 21,
+   "p": 8.833829006734167e-60,
+   "verdict": "pass",
+   "picks": [
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    [
+     "echoed",
+     "vec_bekko",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    [
+     "echoed",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsa"
+    ]
+   ]
+  }
+ },
+ "all": {
+  "combinations": 32768,
+  "top": [
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.552517637470392,
+    "delta": 0.24915238265033235,
+    "by": {
+     "longmemeval": 0.2911392405063291,
+     "beam": 0.386317907444668,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.215809728279802,
+     0.2799537640564968
+    ],
+    "up": 297,
+    "down": 22,
+    "p": 1.0386314936790431e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    "c3": 0.5521071435646226,
+    "delta": 0.24874188874456302,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.3843058350100603,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.2151538666575927,
+     0.28262445996171126
+    ],
+    "up": 295,
+    "down": 21,
+    "p": 4.981986517707701e-63,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "vec_bekko",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5519771229345128,
+    "delta": 0.24861186811445327,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.37625754527162975,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.21675217359995613,
+     0.280999554126961
+    ],
+    "up": 294,
+    "down": 22,
+    "p": 6.706466470278298e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5519771229345128,
+    "delta": 0.24861186811445327,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.37625754527162975,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.21682085171223608,
+     0.2815437052281293
+    ],
+    "up": 294,
+    "down": 22,
+    "p": 6.706466470278298e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5519120347966845,
+    "delta": 0.24854677997662486,
+    "by": {
+     "longmemeval": 0.2953586497890295,
+     "beam": 0.38028169014084506,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.21630739278245914,
+     0.2802232791927287
+    ],
+    "up": 295,
+    "down": 22,
+    "p": 3.602332561024535e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "fact",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.5517818585210278,
+    "delta": 0.24841660370096816,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.38832997987927564,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.2153965549495749,
+     0.27949446894229035
+    ],
+    "up": 298,
+    "down": 23,
+    "p": 3.9044592265976235e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.5517818585210278,
+    "delta": 0.24841660370096816,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.38832997987927564,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.2162134698324323,
+     0.27932436883586814
+    ],
+    "up": 297,
+    "down": 22,
+    "p": 1.0386314936790431e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    "c3": 0.5517818585210278,
+    "delta": 0.24841660370096816,
+    "by": {
+     "longmemeval": 0.28691983122362874,
+     "beam": 0.38832997987927564,
+     "convomem": 0.07
+    },
+    "interval": [
+     0.2162134698324323,
+     0.27932436883586814
+    ],
+    "up": 297,
+    "down": 22,
+    "p": 1.0386314936790431e-62,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "echoed",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5516317171665719,
+    "delta": 0.24826646234651228,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.3702213279678068,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.21807811721613715,
+     0.2799755323119203
+    ],
+    "up": 292,
+    "down": 22,
+    "p": 2.3227793529909944e-61,
+    "verdict": "pass"
+   },
+   {
+    "what": [
+     "ack",
+     "echoed",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    "c3": 0.5516317171665719,
+    "delta": 0.24826646234651228,
+    "by": {
+     "longmemeval": 0.29957805907172996,
+     "beam": 0.3702213279678068,
+     "convomem": 0.07500000000000001
+    },
+    "interval": [
+     0.21798350009043185,
+     0.27961988201672927
+    ],
+    "up": 292,
+    "down": 22,
+    "p": 2.3227793529909944e-61,
+    "verdict": "pass"
+   }
+  ],
+  "nested": {
+   "c3": 0.5413311231665662,
+   "delta": 0.2379658683465066,
+   "by": {
+    "longmemeval": 0.28270042194092826,
+    "beam": 0.3661971830985915,
+    "convomem": 0.065
+   },
+   "interval": [
+    0.2063512644366073,
+    0.2689330738061751
+   ],
+   "up": 283,
+   "down": 21,
+   "p": 8.833829006734167e-60,
+   "verdict": "pass",
+   "picks": [
+    [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ],
+    [
+     "echoed",
+     "vec_bekko",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsb"
+    ],
+    [
+     "echoed",
+     "said",
+     "nodisc",
+     "who",
+     "wish",
+     "read_hsa"
+    ]
+   ]
+  }
+ },
+ "mean_gain": {
+  "nodisc": 0.007208501410557122,
+  "who": 0.07669618392092065,
+  "passage": -0.0009452029985075328,
+  "fact": 0.0012684481617061816,
+  "vec_bekko": 0.001164650754219787,
+  "vec_shimmer": 0.00033502722987338585,
+  "ack": 0.0006398495959660799,
+  "echoed": 0.001132107852923614,
+  "said": 0.000779754181210901,
+  "wish": 0.002760967025811023,
+  "read_hs": 0.00843310986931095,
+  "read_ms": 0.00714333659511901,
+  "read_lupe": 0.007886979384092385,
+  "read_a8m": -0.00686334767018959,
+  "read_hsa": 0.013140412646910404,
+  "read_hsb": 0.013782004083606358
+ },
+ "mean_gain_with_who": {
+  "nodisc": 0.004067365056416139,
+  "passage": 0.0007232296367815083,
+  "fact": -0.00012049696111460229,
+  "vec_bekko": 0.0012055215282663623,
+  "vec_shimmer": 0.00023747247627392554,
+  "ack": 0.00028143832226834586,
+  "echoed": 0.0005278930486155575,
+  "said": 0.00028033868868970746,
+  "wish": 0.0021270493989008488,
+  "read_hs": 0.008933783652122274,
+  "read_ms": 0.0033690819262887084,
+  "read_lupe": 0.004995636625495181,
+  "read_a8m": -0.008163270329939354,
+  "read_hsa": 0.01136768657261944,
+  "read_hsb": 0.012595679475093768
+ }
+}
