@@ -276,4 +276,17 @@ it does to H1's measure, which is 0.00 now.
 **Second round.** All 64 combinations, the ten best listed. Guess: all six together reach 0.17, the best without `trait` and
 `hubs` 0.16.
 
-**Third round.** Ideas of our own, written here with a guess first.
+**Third round.** Ideas of our own, written here with a guess first. Seen when this was written: the clues `served`, `alike`,
+`usual` and what the raters' marks make of them, on 300 to 415 of the 1,024 files. Not seen: anything of the three below.
+
+| name | in one line | guess |
+|---|---|---|
+| same job | Two things are alike when they served as the same things, whatever they mean: brick and book both held doors open. What one served as is passed on to the other. | tells which object a thing was named for at 0.66 (`alike` 0.69); with `alike` +0.01; the first twenty more original by 0.1 |
+| taken apart | The object is asked about as its stuff and its parts: not "tire" but rubber, tread, wheel, and what these served as. | tells which object at 0.60; adds nothing to the value; as a way of its own it makes the first twenty more original by 0.1 and costs 0.03 of what works |
+| gaps | A table of low rank is laid through what served as what. Where it expects a pair that no text has, there is a use nobody wrote down. | of such ideas 0.70 work (0.83 of the others), and they are more original by 0.3 |
+
+**A lean in the measure, found on the way.** On the choosing objects the list for an object is made without what people said
+about it, but with what they said about the others. So what was named for the other object is helped and what was named for
+this one is not, and the difference of H1 comes out too small. The fair way is to leave out both objects of every pair, and
+the second and third round use it. The old engine is measured again that way, so that all numbers of the table can be
+compared. The fifteen new objects are not in the memory, so there is no lean there.
