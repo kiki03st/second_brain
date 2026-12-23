@@ -1,5 +1,5 @@
-"""The techniques of stage 1, each with the few settings fixed before the first measurement
-(docs/bench/w1_criteria.md). A setting is a configuration of bench/w_run.py; the first one listed is
+"""The techniques of stage 1 and stage 3, each with the few settings fixed before the first measurement
+(docs/bench/w1_criteria.md, w3_criteria.md). A setting is a configuration of bench/w_run.py; the first one listed is
 the mildest and wins ties. `slot`: techniques of one slot replace each other in a combination."""
 
 
@@ -45,6 +45,24 @@ STAGE1 = {
        for g in ("spread", "tail", "rem", "agree", "speaker", "clash", "near", "rarity", "sentence")},
     "gate_all": ("refuse", [{"refuse": ["base", "spread", "tail", "rem", "agree", "speaker", "clash", "near",
                                         "rarity", "sentence"]}]),
+}
+
+# Stage 3: ideas of our own (docs/bench/w3_criteria.md), each alone on the baseline. The weight of an arm is
+# given as odds against the lexical score, so that a question the arm is empty for keeps its score.
+STAGE3 = {
+    "expect_rank": ("words", [{"odds": {"habit:rsj": 0.5}}, {"odds": {"habit:rsj": 1.0}}, {"odds": {"habit:times": 1.0}}]),
+    "expect_gate": ("refuse", [{"refuse": ["base", "surprise"]}]),
+    "blank_rank": ("blank", [{"odds": {"blank": x}} for x in (0.1, 0.25, 0.5)]),
+    "blank_gate": ("refuse", [{"refuse": ["base", "blank"]}]),
+    "opposite_gate": ("refuse", [{"refuse": ["base", "opposite"]}]),
+    "echo": ("thread", [{"odds": {"echo": 0.3}}, {"odds": {"echo": 0.6}}, {"odds": {"echo": 0.6}, "add": {"stale": -0.3}}]),
+    "given_new": ("thread", [{"odds": {"given:0.5": x}} for x in (0.2, 0.4)]),
+    "series": ("rule", [{"series": x} for x in (1.0, 0.8, 0.6)]),
+    "nametag": ("rule", [{"nametag": True}]),
+    "window": ("window", [{"window": x} for x in ("strip", "sense", "cue")]),
+    "split": ("words", [{"odds": {f"among:{k}": x}} for k in (10, 30) for x in (0.25, 0.5)]),
+    "votes_gate": ("refuse", [{"refuse": ["base", "votes"]}]),
+    "first": ("words", [{"odds": {"first": x}} for x in (0.1, 0.2, 0.4)]),
 }
 
 

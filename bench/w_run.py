@@ -11,7 +11,10 @@ A configuration is a plain dict; the empty dict is the baseline (the R1 final ha
                arm with v = w / (1 - w) is the convex weight w; several never use up the lexical part
     cover      "<table>:<level>": near words count into the coverage the decision reads
     calendar   True: a date in the question becomes a window for the temporal arm
+    window     "strip", "sense" or "cue": a parsed time window as a cue of its own (with_window)
     listener   factor on the fused score of a turn that only addresses the other speaker
+    series     share: a question for the latest of a series gets its newest memory (bench/w_rules.py)
+    nametag    True: a first memory that only gives a name leads on to one that uses it (bench/w_rules.py)
     refuse     groups of signs (SIGNS) for the logistic refusal model, in place of the thresholds
 
 Every number is out of sample: a question is judged with thresholds (or a refusal model) fitted on the
@@ -29,9 +32,11 @@ import sys
 
 import numpy as np
 
-from bench import w_arms, w_data, w_decide, w_frames, w_view
-from brain.calc import hs_temporal
+from bench import w_arms, w_data, w_decide, w_frames, w_new, w_rules, w_view
+from brain.calc import hs_temporal, hs_temporal_kr_week
+from brain.calc.harness import pipeline as P
 from brain.calc.w1 import calendar, decision, refusal
+from brain.calc.w3 import window
 
 SELECTION = w_data.SELECTION
 
@@ -47,11 +52,64 @@ SIGNS = {
     "near": ("near", "maxsim", "syn"),
     "rarity": ("missing", "unseen"),
     "sentence": ("sentence",),
+    **w_new.SIGNS,
 }
 COLUMNS = tuple(c for g in SIGNS.values() for c in g)
 
 
-# ---------------------------------------------------------------- questions with a calendar date
+# ---------------------------------------------------------------- questions that name a time
+
+def without_spans(f, i, spans):
+    """The lexical tokens of question `i` without those of the characters in `spans`; all of them when nothing
+    else is left."""
+    inside, outside = [], []
+    text = f.queries[i]["text"]
+    for m in f.morph[text]:
+        (inside if any(x <= m[2] < y for x, y in spans) else outside).append(m)
+    drop = {t for t, _ in w_view.surface_tokens(inside, text)} - {t for t, _ in w_view.surface_tokens(outside, text)}
+    return [t for t in f.qtok[i] if t not in drop] or f.qtok[i]
+
+
+WINDOW = "\0window"                              # the window's place among the terms of a question
+
+
+def with_window(f, kind, sense):
+    """A fork of the frame in which the window the harness parsed is a cue like any other. A window that holds
+    every memory says nothing and is dropped. Otherwise its words leave the lexical query ("strip");
+    inside it the memories are ranked by BM25's share plus their closeness in meaning ("sense"; `sense`:
+    questions x memories); and it counts like a matched word whose idf is that of the memories it
+    holds, in the score and in the coverage ("cue")."""
+    g, runs = f.fork(), np.array(f.runs)
+    for i, q in enumerate(f.queries):
+        if not f.window[i]:
+            continue
+        nv = f.nv[i]
+        a, b = hs_temporal_kr_week.parse_window(q["text"], q["now"])
+        inside = (runs[:nv] >= a) & (runs[:nv] <= b)
+        if inside.all():
+            g.ask(i, f.qtok[i], f.named[i], lambda lex: [0.0] * len(lex))
+            continue
+        if not inside.any():
+            continue
+        toks = without_spans(f, i, window.spans(q["text"]))
+
+        def temporal(lex, i=i, q=q, nv=nv, inside=inside, toks=toks):
+            if kind == "strip":
+                return P.temporal_scores(f.store, nv, q["text"], q["now"], lex)
+            top = sum(P.query_terms(f.store, nv, toks).values()) * (P.BM25_K1 + 1) or 1.0
+            score = np.array(lex) / top + sense[i, :nv]
+            out = [0.0] * nv
+            for rank, k in enumerate(sorted(np.nonzero(inside)[0], key=lambda k: (-score[k], -k))[:hs_temporal.ENTRY_POINTS], 1):
+                out[k] = 1.0 / rank
+            return out
+        g.ask(i, toks, f.named[i], temporal)
+        if kind == "cue":
+            x, mass = window.power(nv, int(inside.sum())), sum(g.cov_terms[i].values())
+            g.lex[i, :nv] += x * inside
+            g.cov[i, :nv] = ((g.cov[i, :nv] * mass if mass > 0 else 0.0) + x * inside) / (mass + x)
+            g.terms[i] = {**g.terms[i], WINDOW: x}
+    return g
+
 
 def with_calendar(f):
     """A fork of the frame in which every question naming a date asks through the window: the date's own
@@ -65,11 +123,6 @@ def with_calendar(f):
         if hit is None or f.window[i]:
             continue
         a, b, spans = hit
-        inside, outside = [], []
-        for m in f.morph[q["text"]]:
-            (inside if any(x <= m[2] < y for x, y in spans) else outside).append(m)
-        drop = {t for t, _ in w_view.surface_tokens(inside, q["text"])}
-        drop -= {t for t, _ in w_view.surface_tokens(outside, q["text"])}
         nv = f.nv[i]
 
         def temporal(lex, nv=nv, a=a, b=b):
@@ -79,7 +132,7 @@ def with_calendar(f):
             for rank, k in enumerate(order[:hs_temporal.ENTRY_POINTS], 1):
                 out[k] = 1.0 / rank
             return out
-        g.ask(i, [t for t in f.qtok[i] if t not in drop] or f.qtok[i], f.named[i], temporal)
+        g.ask(i, without_spans(f, i, spans), f.named[i], temporal)
     return g
 
 
@@ -128,7 +181,8 @@ def question_signs(f, arms, j, i):
             "robust": min(refusal.robust_z(lex / A, 0.04), 30.0),
             "rem": refusal.rem_log_odds(v.tf > 0, v.df, nv) if v.terms else 0.0,
             "overlap": overlap, "stable": stable, "contrast": contrast, "named": bool(named),
-            "unseen_speaker": unseen, "unseen": float((v.df == 0).mean()) if v.terms else 0.0}
+            "unseen_speaker": unseen, "unseen": float((v.df == 0).mean()) if v.terms else 0.0,
+            **w_new.question_signs(f, i)}
 
 
 def memory_signs(f, arms, j, i, d):
@@ -141,7 +195,8 @@ def memory_signs(f, arms, j, i, d):
     number, name, negation = refusal.mismatch(facets(f, f.queries[i]["text"]), facets(f, f.texts[d]))
     return {"share": f.lex[i, d] / arms.attainable()[j][i, 0], "near": near, "maxsim": sim, "syn": syn,
             "missing": max(gone, default=0.0) / max(terms.values(), default=1.0) if terms else 0.0,
-            "sentence": best / mass if mass > 0 else 1.0, "number": number, "name": name, "negation": negation}
+            "sentence": best / mass if mass > 0 else 1.0, "number": number, "name": name, "negation": negation,
+            **w_new.memory_signs(f, arms, j, i, d)}
 
 
 def signs(f, rows, arms, j):
@@ -157,7 +212,7 @@ def signs(f, rows, arms, j):
             known[j, i] = question_signs(f, arms, j, i)
         if (j, i, d) not in known:
             known[j, i, d] = memory_signs(f, arms, j, i, d)
-        two = rows["two"][i] if "two" in rows else np.sort(rows["scores"][i])[::-1][:2]
+        two = rows["two"][i]
         row = {**known[j, i], **known[j, i, d], "top": rows["top"][i], "coverage": rows["cov"][i],
                "other": rows["other"][i], "window": rows["window"][i],
                "margin": (two[0] - two[1]) / two[0] if len(two) > 1 and two[0] > 0 else 1.0}
@@ -184,12 +239,20 @@ class Bench:
         self.scratch, self.names = scratch, names
         self.arms, self.kept = {}, {}
 
-    def of(self, name, cal=False):
-        key = (name, bool(cal))
+    def of(self, name, cfg=None):
+        """The arms of a set asked as a configuration asks its questions."""
+        cal, win = bool((cfg or {}).get("calendar")), (cfg or {}).get("window")
+        key = (name, cal, win)
         if key not in self.arms:
-            a = w_arms.Arms(name, self.scratch)
-            if cal and any(f.epoch for f in a.frames):
-                a = a.over([with_calendar(f) for f in a.frames], name + "+calendar")
+            if win:
+                a = self.of(name, {"calendar": cal})
+                if any(f.window.any() for f in a.frames):
+                    sense = a.get("centroid") if win != "strip" else [None] * len(a.frames)
+                    a = a.over([with_window(f, win, x) for f, x in zip(a.frames, sense)], f"{a.dir.name}+{win}")
+            else:
+                a = w_arms.Arms(name, self.scratch)
+                if cal and any(f.epoch for f in a.frames):
+                    a = a.over([with_calendar(f) for f in a.frames], name + "+calendar")
             self.arms[key] = a
         return self.arms[key]
 
@@ -219,7 +282,7 @@ class Bench:
         rank = json.dumps({k: v for k, v in cfg.items() if k != "refuse"}, sort_keys=True)
         key = (name, rank, bool(cfg.get("refuse")))
         if key not in self.kept:
-            arms = self.of(name, cfg.get("calendar"))
+            arms = self.of(name, cfg)
             parts = []
             for j, (f, lex) in enumerate(zip(arms.frames, self.lexical(arms, cfg))):
                 if cfg.get("cover"):
@@ -229,11 +292,13 @@ class Bench:
                 if cfg.get("listener") is not None:
                     fused = np.where(arms.get("listener")[j] > 0, fused * cfg["listener"], fused)
                 r = f.finish(fused)
-                if cfg.get("refuse"):
-                    r["signs"] = signs(f, r, arms, j)
+                r["two"] = np.sort(r["scores"], axis=1)[:, ::-1][:, :2]
                 parts.append(r)
+            rows = w_rules.apply(w_frames.concat(parts), arms, cfg)
+            if cfg.get("refuse"):
+                rows["signs"] = signs_of(arms, rows)
             no = np.concatenate([f.no_answer for f in arms.frames])
-            self.kept[key] = w_frames.concat(parts), no, sum((f.groups for f in arms.frames), [])
+            self.kept[key] = rows, no, sum((f.groups for f in arms.frames), [])
         return self.kept[key]
 
     def score(self, name, cfg):

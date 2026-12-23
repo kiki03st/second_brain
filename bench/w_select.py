@@ -31,7 +31,7 @@ def key(cfg):
 def rank_part(cfg):
     """The part of a configuration that fixes the ranking (and, with "signs", asks for the signs)."""
     out = {k: v for k, v in cfg.items() if k != "refuse"}
-    return {**out, "signs": True} if cfg.get("refuse") else out
+    return {**out, "signs": len(w_run.COLUMNS)} if cfg.get("refuse") else out
 
 
 class Rows:

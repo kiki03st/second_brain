@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_data, w_decide, w_run, w_select
+from bench import w_data, w_decide, w_rules, w_run, w_select
 from brain.calc.w1 import ltr
 
 K = w_decide.FOLDS
@@ -38,7 +38,7 @@ def lexical_pairs(bench, name, cfg=None):
     """[(pair differences, pair weights)] per question of a set, from its DEPTH best memories by BM25;
     empty arrays when no right memory is among them. A right memory from outside the pool must not be
     added: the pool is chosen by BM25, so every such pair would teach that a low BM25 is good."""
-    arms, out = bench.of(name, (cfg or {}).get("calendar")), []
+    arms, out = bench.of(name, cfg), []
     for j, f in enumerate(arms.frames):
         A = arms.attainable()[j]
         x = np.stack([f.lex / A, *(arms.get(a)[j] for a in ARMS)], axis=2)
@@ -138,15 +138,16 @@ def _stitch(by_fold, folds):
 # ---------------------------------------------------------------- trees, on the harness's final list
 
 def candidates(bench, name, cfg=None):
-    """The TOP best groups of every question of a set: arrays x (features), y (holds a gold memory), q
-    (question number), and what the decision reads of each group (cov, other)."""
+    """The TOP best groups of every question of a set: arrays x (FEATURES, then the arms `cfg["features"]` with
+    each over its best), y (holds a gold memory), q (question number), and what the decision reads of
+    each group (cov, other)."""
     cfg = cfg or {}
-    arms = bench.of(name, cfg.get("calendar"))
+    arms, more = bench.of(name, cfg), tuple(cfg.get("features") or ())
     out, base, fixed = {"x": [], "y": [], "q": [], "cov": [], "other": [], "pos": []}, 0, []
     for j, (f, lex) in enumerate(zip(arms.frames, bench.lexical(arms, cfg))):
         r = f.finish(f.fuse(lex))
         A, near = arms.attainable()[j][:, 0], arms.get("cover:syn:loose")[j]
-        share = np.stack([arms.get(a)[j] for a in ARMS], axis=2)
+        share = np.stack([arms.get(a)[j] for a in (*ARMS, *more)], axis=2)
         for i in range(len(f.queries)):
             g = r["scores"][i]
             top = np.lexsort((-np.arange(len(g)), -g))[:TOP]
@@ -220,7 +221,8 @@ class Trees(Ranker):
 
     def __init__(self, bench, names, cfg=None):
         self.bench, self.names, self.cfg, self.models = bench, names, cfg or {}, {}
-        self.base = {n: bench.rows(n, self.cfg) for n in names}
+        self.asked = {k: v for k, v in self.cfg.items() if k not in ("features", "series", "nametag")}
+        self.base = {n: bench.rows(n, self.asked) for n in names}
         self.folds = {n: w_decide.folds_of(self.base[n][2]) for n in names}
         self.cands = {n: candidates(bench, n, cfg) for n in names}
 
@@ -233,10 +235,12 @@ class Trees(Ranker):
         m, out = self.model(without), {}
         for n in names or self.names:
             c = self.cands[n] if n in self.cands else candidates(self.bench, n, self.cfg)
-            old = self.base[n][0] if n in self.base else self.bench.rows(n, self.cfg)[0]
+            old = self.base[n][0] if n in self.base else self.bench.rows(n, self.asked)[0]
             r = reorder(c, m.predict_proba(c["x"])[:, 1], old)
+            arms = self.bench.of(n, self.cfg)
+            r = w_rules.apply(r, arms, self.cfg)
             if signs:
-                r["signs"] = w_run.signs_of(self.bench.of(n, self.cfg.get("calendar")), r)
+                r["signs"] = w_run.signs_of(arms, r)
             out[n] = r
         return out
 

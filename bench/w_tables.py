@@ -23,12 +23,16 @@ import scipy.sparse as sp
 
 from bench import w_data, w_model1, w_vectors, w_view
 from brain.calc.harness import english
+from brain.calc.w3 import opposite
 
 NUMBERBATCH = ("dl_numberbatch/ko.txt", "9ac7ea36f6f17d229f12ac6fb612be508dae0fd016b4d97b97b3986ef98a3b5a")
 NUMBERBATCH_URL = "https://conceptnet.s3.amazonaws.com/downloads/2019/numberbatch/numberbatch-19.08.txt.gz"
 COUNTERFIT = ("dl_counterfit/cf.zip", "6f67f40c9b2e757695b3af2209bcd4393377962ca440dd4fad542937d01e7d56")
 COUNTERFIT_URL = ("https://raw.githubusercontent.com/nmrksic/counter-fitting/master/word_vectors/"
                   "counter-fitted-vectors.txt.zip")
+ANTONYMS = (("dl_antonyms/wordnet_antonyms.txt", "3cfa6341d8de0f3bd06c84d0a283888fe307cbc6ebda6ec0b1bcbfe6b463c2c1"),
+            ("dl_antonyms/ppdb_antonyms.txt", "da985c7cd92237a9a906cde1dc8f13e928d159c62d0b8059dfa04e2b45e6485a"))
+ANTONYMS_URL = "https://raw.githubusercontent.com/nmrksic/counter-fitting/master/linguistic_constraints/"
 NIKL_PAIRS = "w_notes_src/meaning/scripts/nikl_pairs.tsv"
 NIKL_URL = "https://github.com/spellcheck-ko/korean-dict-nikl"
 LEVELS = {("spacy", "strict"): (0.68, 0.69), ("spacy", "loose"): (0.60, 0.60),      # (Korean, English)
@@ -100,6 +104,20 @@ def dictionary(scratch):
                 into.setdefault(a, set()).add(b)
                 into.setdefault(b, set()).add(a)
     return same, opposite
+
+
+def opposites(scratch):
+    """{word: opposite words}: Korean words in their dictionary form from the NIKL learner's dictionary and the
+    everyday pairs of brain/calc/w3/opposite.py, English ones as the harness's tokens from the antonym
+    lists of Mrksic et al., NAACL 2016 (WordNet and PPDB)."""
+    out = opposite.widened(dictionary(scratch)[1])
+    for spec in ANTONYMS:
+        for line in _checked(scratch, spec).read_text(encoding="utf-8").splitlines():
+            a, b = (english.normalise([w.lower()]) for w in line.split())
+            if a and b and a != b:
+                out.setdefault(a[0], set()).add(b[0])
+                out.setdefault(b[0], set()).add(a[0])
+    return out
 
 
 class Vectors:
