@@ -1,0 +1,130 @@
+# Creative thinking: criteria (fixed before anything is measured)
+
+## What is built
+
+A model of human creative thinking inside the brain model. No language model, nothing paid, no network at run time.
+An idea counts as creative when it is new and it works. That is the usual definition, and the tests below score both.
+
+One process, taken from what is known about the brain (`docs/brain-roles.md` gets the sources):
+
+| stage | what it computes | where the evidence puts it |
+|---|---|---|
+| search | activation spreads from the cue through a network of concepts and uses; a gain decides how closely it follows the strongest links | default mode network, hippocampus |
+| combine | something found is joined with the cue: a shared property, a shared action, a part or material | default mode network with the control network |
+| judge | does it work, is it new, what is it worth | control network, default mode network, reward system |
+| switch | a field that no longer pays is left, what was just said is held down | salience network |
+
+The same memory and the same four settings (gain, hold-down, strictness, patience) serve every test. A test that needs
+its own trick does not count as creative thinking.
+
+## Data
+
+Nothing of the data is committed. `S` is the source, all read as data only.
+
+| test | S | what | choose on | confirm on, read once at the end |
+|---|---|---|---|---|
+| link: three cues, one answer that goes with all | 466 compound remote associates (repo `Compound-Remote-Associates-Task`); 144 of Bowden and Jung-Beeman with solving rates of people at 2, 7, 15 and 30 s (repo `cra_network_analysis`) | 304 items that are not in the 144 and share at most one cue with any of them | the 144 |
+| judge: how original is this use | ocsai1 (MIT), 20 thousand uses rated by people | 16 objects, 16,731 answers | the published split of five unseen objects (paperclip, bottle, pants, spoon, shovel; 3,390 answers); uses of a bowl from another laboratory (Cambridge AUT, CC BY-NC-ND, 3,380 answers) |
+| uses: new uses for a thing | the same answers, as a list of what people come up with | 16 objects, each left out in turn | the five objects and the bowl |
+| apart: ten words as far apart as possible | 8,572 people (repo `DAT_GPT`), scored with GloVe 840B as published | every other person in sha256 order | the other people |
+| free: first word that comes to mind, asked for a common, any or an uncommon one | 98 people: artists, scientists, comparison (repo `big-c-semantic-fluency`) | 12 of the 24 cue words | the other 12 |
+
+Knowledge the model may use: ConceptNet 5.7 (CC BY-SA 4.0), WordNet 3.0, feature norms of 4,436 concepts (Buchanan 2019,
+GPL-3), affordance norms of 2,825 things (Maxwell 2024), free association norms (USF, Edinburgh), concreteness, age of
+acquisition and word frequency norms, two lists of frequent word pairs (Apache-2.0, MIT), GloVe 840B (PDDL), the Korean basic
+dictionary with its English equivalents (CC BY-SA 2.0 KR). Not used although at hand: the compound database that comes with
+the 466 items, because it was made to write such items, and SWOW-EN, because its licence forbids derived works.
+
+What I have read of the confirming parts: the numbers of answers per object, the solving rates of people averaged over the
+144, and the scores of the published judges on the five objects (below). Not their single answers.
+
+## People and published systems
+
+| | |
+|---|---|
+| link, 144 items, share solved by people | 0.08 in 2 s, 0.23 in 7 s, 0.31 in 15 s, 0.54 in 30 s |
+| judge, correlation with people on the five unseen objects | semantic distance 0.14; an embedding model 0.28; T5 base trained on ratings 0.47; GPT-3 trained on ratings 0.60 to 0.63 |
+| apart, all people | mean 78.2, standard deviation 6.8 |
+
+## Measured, pass marks and guesses
+
+| | measure | pass | guess |
+|---|---|---|---|
+| A1 | link: right answer first, 144 items | 0.54, people in 30 s | 0.60 |
+| A2 | link: rank correlation of the model's ease with the share of people who solved the item in 15 s | 0.25 | 0.35 |
+| A3 | link: wrong answers. Share of items where the commonest wrong answer people typed is among the model's first ten guesses (30 items of the 144 with typed answers) | 0.40 | 0.45 |
+| B1 | judge: correlation with people on the five unseen objects | 0.40 | 0.45 |
+| B2 | judge: correlation with people on the bowl | 0.35 | 0.40 |
+| B3 | judge: tells valid from invalid answers, bowl, area under the curve | 0.70 | 0.72 |
+| C1 | uses: of the first 20 things the model turns the object into, the share that a person also named; mean of six unseen objects | 0.40, and above the best single list on five of six | 0.45 |
+| C2 | uses: blind rating, mixed with answers of people: share that works; originality against the mean of people's answers | 0.70; not lower | 0.65; +0.1 |
+| D1 | apart: mean and spread as people, words people also use | mean within 2, spread within 2, 0.90 of the words | passes |
+| E1 | free: one gain per condition and group, fitted on 12 cues, gives the mean distance of people's answers on the other 12 | mean error at most 0.03, the order of the nine cells kept (rank correlation 0.8) | passes |
+| F1 | later ideas are more original, in people and in the model | both slopes above 0, interval without 0 | passes |
+| F2 | a break helps after a misleading start and does not help without one (people: Vul and Pashler 2007) | gain with misleading start above 0, without it no more than a third of that | passes |
+| F3 | cutting a stage hurts what it should hurt: search, number of ideas; judge, share that works; switch, number of different fields | each its own the most | passes |
+| G1 | simulated people who differ only in the four settings: the three correlations between uses, apart and link are above 0, as in people | all three above 0 | two of three |
+
+**The blind rating.** Two fresh raters (language models that do not know the project) get one mixed list: ideas of the model,
+answers of people whose human rating is known, ideas of a simple baseline. The rating is void when a rater's scores of the
+people's answers correlate below 0.60 with the human ratings. This is a measuring tool only, no part of the model.
+
+**A hit in C1** is strict. From an answer of a person the thing named as a role is taken ("door stop", "use it as a weapon",
+"make a boat out of it"), in singular; the model's thing must be the same word. A verb phrase ("hold down a tarp") gives no
+thing, so the measure cannot see it. The same count for a person's own answers against all other people is reported as the
+ceiling.
+
+## First round: one at a time
+
+Link, evidence that a word goes with a cue:
+
+| name | in one line | guess, right first on the choosing items |
+|---|---|---|
+| pairs | how often the two words stand next to each other (comRAT-C, Olteteanu and Falomir 2015) | 0.40 |
+| compound | the two form an entry in WordNet or ConceptNet, as one word or two | 0.45 |
+| assoc | one makes people say the other | 0.15 |
+| graph | any other relation in ConceptNet | 0.12 |
+| vector | the two are near in GloVe | 0.05 |
+
+Link, how guesses arise, judged by A2 and A3: `all` cues at once, or `one` cue at a time (Smith, Huber and Vul 2013). Guess:
+`one` is nearer to people.
+
+Judge, features:
+
+| name | in one line | guess, correlation, each object left out |
+|---|---|---|
+| dist | distance between object and answer (the usual automatic score) | 0.15 |
+| known | likeness to what the object is known to be for | 0.20 |
+| broad | how often people name the same thing for other objects | 0.15 |
+| long | how much is said | 0.25 |
+| rare | how rare the words are | 0.25 |
+| near | ratings of the most similar rated answers | 0.35 |
+| ridge | weights on the meaning vector of the answer | 0.42 |
+
+Uses, ways to find a thing the object could stand in for (memory, property, disassembly and broad use are the strategies people
+report, Gilhooly 2007):
+
+| name | in one line | guess, hits in 20 on the choosing objects |
+|---|---|---|
+| memory | what people say goes with the object | 0.15 |
+| property | shares telling properties with the object | 0.15 |
+| action | what one does with that thing can also be done with the object, though it is not what the object is for | 0.15 |
+| material | is made of the same stuff or has the same part | 0.10 |
+| broad | what people turn other things into | 0.35 |
+| case | what people turned similar things into | 0.40 |
+| vector | near in GloVe | 0.15 |
+
+## Second round
+
+Every combination of the ways above, for each of the three tests, chosen on the choosing part only. The ten best of each are
+listed, whether they make sense or not.
+
+## Third round
+
+Ideas of our own, looked up and written into this file with a guess before they are measured.
+
+## How the choice is made
+
+By the choosing part alone. With objects: each left out in turn. Differences between two configurations are judged with a
+cluster bootstrap over items or objects (2,000 draws, 95%). The confirming parts are read once, at the end, with committed
+configurations. If something has to be repaired after that, it is reported as repaired, with both numbers.
