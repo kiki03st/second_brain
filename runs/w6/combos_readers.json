@@ -413,6 +413,53 @@
      "wish"
     ]
    ]
+  },
+  "carried": {
+   "c3": 0.4496316718878673,
+   "delta": 0.1462664170678077,
+   "by": {
+    "longmemeval": 0.20253164556962022,
+    "beam": 0.21126760563380284,
+    "convomem": 0.025000000000000022
+   },
+   "interval": [
+    0.11738245322422537,
+    0.17689780492400248
+   ],
+   "up": 179,
+   "down": 21,
+   "p": 1.9469657355817759e-32,
+   "verdict": "pass",
+   "picks": {
+    "longmemeval": [
+     "ack",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "beam": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "who"
+    ],
+    "convomem": [
+     "ack",
+     "echoed",
+     "passage",
+     "vec_bekko",
+     "vec_shimmer",
+     "said",
+     "nodisc",
+     "who",
+     "wish"
+    ]
+   }
   }
  },
  "no reader": {
@@ -753,6 +800,49 @@
      "wish"
     ]
    ]
+  },
+  "carried": {
+   "c3": 0.43822992809175726,
+   "delta": 0.13486467327169768,
+   "by": {
+    "longmemeval": 0.20253164556962022,
+    "beam": 0.17706237424547283,
+    "convomem": 0.025000000000000022
+   },
+   "interval": [
+    0.10593631281740316,
+    0.16495415840577496
+   ],
+   "up": 166,
+   "down": 25,
+   "p": 9.907939068250734e-27,
+   "verdict": "pass",
+   "picks": {
+    "longmemeval": [
+     "ack",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ],
+    "beam": [
+     "echoed",
+     "fact",
+     "vec_bekko",
+     "said",
+     "who"
+    ],
+    "convomem": [
+     "passage",
+     "fact",
+     "vec_bekko",
+     "vec_shimmer",
+     "nodisc",
+     "who",
+     "wish"
+    ]
+   }
   }
  },
  "nothing learned": {
@@ -1093,6 +1183,51 @@
      "read_hsa"
     ]
    ]
+  },
+  "carried": {
+   "c3": 0.5363559698557024,
+   "delta": 0.23299071503564286,
+   "by": {
+    "longmemeval": 0.28691983122362874,
+    "beam": 0.34205231388329976,
+    "convomem": 0.07
+   },
+   "interval": [
+    0.20163346006401156,
+    0.2639834331432222
+   ],
+   "up": 273,
+   "down": 21,
+   "p": 4.3848758415013527e-57,
+   "verdict": "pass",
+   "picks": {
+    "longmemeval": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    "beam": [
+     "echoed",
+     "said",
+     "who",
+     "read_hsb"
+    ],
+    "convomem": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ]
+   }
   }
  },
  "all": {
@@ -1439,6 +1574,52 @@
      "read_hsa"
     ]
    ]
+  },
+  "carried": {
+   "c3": 0.5349495000948022,
+   "delta": 0.23158424527474267,
+   "by": {
+    "longmemeval": 0.28270042194092826,
+    "beam": 0.34205231388329976,
+    "convomem": 0.07
+   },
+   "interval": [
+    0.20004976899021523,
+    0.26293716754243673
+   ],
+   "up": 272,
+   "down": 21,
+   "p": 8.145794383136604e-57,
+   "verdict": "pass",
+   "picks": {
+    "longmemeval": [
+     "ack",
+     "echoed",
+     "passage",
+     "fact",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsa"
+    ],
+    "beam": [
+     "echoed",
+     "said",
+     "who",
+     "read_hsb"
+    ],
+    "convomem": [
+     "ack",
+     "echoed",
+     "vec_bekko",
+     "nodisc",
+     "who",
+     "wish",
+     "read_lupe",
+     "read_hsb"
+    ]
+   }
   }
  },
  "mean_gain": {
