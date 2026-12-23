@@ -157,3 +157,19 @@ def test_concat_drops_the_per_store_maps():
     r = {"top": np.zeros(2), "scores": np.zeros((2, 3)), "member": {}, "via": {}}
     assert list(w_frames.concat([r, r])) == ["top"]
     assert w_decide.folds_of(["a", "b", "a"])[0] == w_decide.folds_of(["a", "b", "a"])[2]
+
+
+def test_a_committee_answers_with_the_mean_of_its_members():
+    rng = np.random.default_rng(0)
+    q = np.repeat(np.arange(200), 5)
+    x = rng.random((1000, 4))
+    y = x[:, 0] == np.repeat(x[:, 0].reshape(200, 5).max(axis=1), 5)
+    cands, folds = {"s": {"x": x, "y": y, "q": q, "n": 200}}, {"s": np.arange(200) % 5}
+    three = w_ltr.fit_trees(cands, folds, (0,), committee=3)
+    p = three.predict_proba(x)
+    assert len(three.models) == 3 and np.allclose(p, np.mean([m.predict_proba(x) for m in three.models], axis=0))
+    assert not np.allclose(three.models[0].predict_proba(x), three.models[1].predict_proba(x))
+    assert np.array_equal(p, w_ltr.fit_trees(cands, folds, (0,), committee=3).predict_proba(x))
+    held = np.isin(q, np.arange(0, 200, 5))
+    top = (p[:, 1].reshape(200, 5).argmax(axis=1) == x[:, 0].reshape(200, 5).argmax(axis=1))[::5]
+    assert held.sum() == 200 and top.mean() > 0.5                        # by chance 0.2

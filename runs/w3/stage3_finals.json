@@ -1,0 +1,212 @@
+{
+ "stage 2 winner": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ]
+ },
+ "best, round 1": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "blank",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "first"
+  ],
+  "window": "strip",
+  "series": 0.6,
+  "nametag": true
+ },
+ "simple, round 1": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "first"
+  ],
+  "window": "strip",
+  "series": 0.6,
+  "nametag": true
+ },
+ "best, round 2": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "source",
+   "surprise",
+   "blank",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "simple, round 2": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "stage 2 winner + series + nametag + source_gate, round 2": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "source"
+  ],
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "stage 2 winner + series": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ],
+  "series": 0.6
+ },
+ "stage 2 winner + nametag": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ],
+  "nametag": true
+ },
+ "stage 2 winner + window": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ],
+  "window": "strip"
+ }
+}

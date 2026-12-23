@@ -159,6 +159,13 @@ M5 differences, guessed now. The gates alone include what `gate` gave in stage 1
 1. **A second round was added** after tests 1 and 2 (`runs/w3/stage3_alone.json`, `stage3_top.json`) and
    before any fresh set or the combo2 test was read. Its criteria are below and were committed before it
    was measured.
+2. **Which choice of round 2 becomes the candidate**, decided after round 2 was measured and before a
+   fresh set or the combo2 test was read. *best* has the higher nested M5 (0.7683 against 0.7622 in round 1)
+   but loses 0.0052 on the news, 4 questions of 770, and the floor is 0.005. The rules did not say what then.
+   The floor stands. The candidate is the choice with the highest nested M5 among those that pass: *simple* of
+   round 2 (0.7651, +0.0239 [+0.0134, +0.0349]). It joins the finals, and so does the smallest set that
+   explains most of the gain on the notes, series + nametag + source_gate (second versions). *best* of round 2 is
+   run and reported all the same.
 
 ## Round 2
 
