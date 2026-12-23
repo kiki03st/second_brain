@@ -6,6 +6,7 @@
   hs    hindsight-ai/hs-rerank-1                    MIT          114M weights, 15M of them read; made for agent memory, Korean too
   ms    cross-encoder/ms-marco-MiniLM-L6-v2         Apache-2.0   23M weights, English
   lupe  syntriq/lupe-multilingual-reranker-small    Apache-2.0   141M weights, Korean too
+  a8m   hotchpotch/bekko-embedding-v1-a8m           MIT          reads question and turn apart (bench/w_embed.py): their cosine
 
 Official files, checked against the sha256 of the official file list, read by the `tokenizers` and `onnxruntime` libraries.
 No code of a model repository is run. A question is read with its candidates: the USERS best turns of the user and the
@@ -22,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_arms, w_chat, w_chat_table
+from bench import w_arms, w_chat, w_chat_table, w_embed
 from brain.calc.harness import dialogue
 from brain.calc.w6 import tells
 
@@ -78,6 +79,18 @@ class Reader:
         return out
 
 
+class Apart:
+    """The encoder "a8m" in the place of a reader: one cosine per (question, text)."""
+
+    def __init__(self, scratch):
+        self.net = w_embed.model("a8m", scratch)
+
+    def logits(self, pairs):
+        texts = list(dict.fromkeys(x for p in pairs for x in p))
+        v, row = self.net.encode(texts), {x: k for k, x in enumerate(texts)}
+        return np.array([float(v[row[a]] @ v[row[b]]) for a, b in pairs])
+
+
 def candidates(q):
     """Positions of the turns worth reading, in store order."""
     s = q.row("lex") / float(q.ask("A")) + q.row("arm")[:, w_chat.ARM["vec:blink:near"]]
@@ -129,7 +142,7 @@ def main(argv=None):
     ap.add_argument("--models", nargs="*", default=list(FILES))
     ap.add_argument("--sets", nargs="*", default=[])
     a = ap.parse_args(argv)
-    models = {m: Reader(m, a.scratch) for m in a.models}
+    models = {m: Apart(a.scratch) if m == "a8m" else Reader(m, a.scratch) for m in a.models}
     if a.check:
         for m, (q, texts, told) in CARDS.items():
             if m in models:

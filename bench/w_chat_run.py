@@ -21,8 +21,11 @@ SINGLES = {
     "newest": [{"newest": 1}], "when": [{"mix": {"when": w}} for w in (0.1, 0.2, 0.3)], "fact": [{"mix": {"fact": w}} for w in (0.1, 0.3, 0.5)],
     **{"vec_" + m: [{"mix": {m: w}} for w in (0.2, 0.4, 0.6)] for m in C.SHORT},
     "back": [{"back": k} for k in (0.5, 0.8, 1.0)], "ack": [{"ack": w} for w in (0.5, 1.0)], "echoed": [{"echoed": d} for d in (0.5, 1.0)],
-    "said": [{"mix": {"said": w}} for w in (0.1, 0.2, 0.4)], "twin": [{"twin": f} for f in (0.7, 0.9)]}
-OURS = ("back", "ack", "echoed", "said", "twin")
+    "said": [{"mix": {"said": w}} for w in (0.1, 0.2, 0.4)], "twin": [{"twin": f} for f in (0.7, 0.9)],
+    "wish": [{"wish": w} for w in (0.3, 0.5, 0.7)], "askfor": [{"askfor": 1}], "change": [{"change": w} for w in (0.2, 0.35, 0.5)],
+    "carry": [{"carry": w} for w in (0.1, 0.25, 0.5)]}
+READERS = {f"read_{m}": [{"read": {m: w}} for w in (0.3, 0.5, 0.7, 0.9)] for m in ("hs", "ms", "lupe", "a8m")}
+OURS = ("back", "ack", "echoed", "said", "twin", "wish", "askfor", "change", "carry")
 
 
 def aside(half, cfg, pos):
@@ -54,11 +57,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--scratch", required=True)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--readers", nargs="*", default=[], help="hs ms lupe a8m: those whose readings are there")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     t0 = time.time()
     half = C.Half(a.scratch)
     C.teach(half, C.LEARNED)
+    C.reads(half, a.readers)
     pos, _ = half.firsts({})
     base = half.hits(pos)
     out = {"baseline": {"c3": half.c3(base), "by": half.by_source(base), **aside(half, {}, pos)}}
@@ -67,7 +72,7 @@ def main(argv=None):
         f = C.known(half, k)["first"]
         out[label] = {**C.compare(half, f, base), "now": half.by_source(f)}
         print(C.line(label, out[label]))
-    for name, cfgs in SINGLES.items():
+    for name, cfgs in {**SINGLES, **{f"read_{m}": READERS[f"read_{m}"] for m in a.readers}}.items():
         if a.only and name not in a.only:
             continue
         got = {str(c): half.firsts(c)[0] for c in cfgs}

@@ -7,7 +7,8 @@ Groups of signs, each a block of columns:
 
     old      what the trees of stage 2 read (bench/w_ltr.FEATURES)
     who      who speaks, who is asked for, whether that is the same
-    turn     the turn alone: length, digits, names, questions, first person, how much of it tells, place in the session
+    turn     the turn alone: length, digits, names, questions, first person, how much of it tells, place in the session, whether
+             it states a wish or a change
     text     best passage, best telling sentence, other length normalisations, the words outside the frame
     pair     what the turn before and the reply add: echo, hand-back, acknowledgement, borrowed words
     chat     the conversation: its best turn, its sum, the turn's place in it
@@ -30,21 +31,21 @@ import numpy as np
 
 from bench import w_chat as C, w_chat_table as T, w_decide, w_read
 from brain.calc.w1 import ltr
-from brain.calc.w6 import ago, turns, whose
+from brain.calc.w6 import ago, asks, turns, whose
 
 OLD = tuple(T.OLD[:-1])                              # the twelve arms; the last of T.OLD is the coverage with near words
 BLOCKS = {
     "old": ("score", "score / best", "1 / rank", "BM25", "coverage", "near coverage", "other speaker", "question turn", "size", "terms",
             *OLD, *(a + " / best" for a in OLD)),
     "who": ("assistant", "user asked for", "assistant asked for", "both asked for", "asked for"),
-    "turn": (*T.LOOK,),
+    "turn": (*T.LOOK, "wish", "change"),
     "text": ("passage 50", "passage 100", "passage 50 / best", "telling sentence", "telling / best", "BM25 b 1", "BM25 b 0.3", "BM25 without frame",
              "words held", "words missing", "heaviest word held", "told BM25"),
     "pair": ("repeats", "handed back", "echoed BM25", "acknowledged BM25", "borrowed BM25", "pair BM25", "turn before", "turn after"),
     "chat": ("session best", "of session best", "session sum", "rank in session", "session of best", "turns that match"),
     "time": ("days ago", "newer candidates", "outdone", "newest with its words", "named days"),
     "vec": (*C.SHORT, *(m + " / best" for m in C.SHORT)),
-    "ask": ("how many", "when", "who where which", "yes or no", "wants advice", "order", "words asked"),
+    "ask": ("how many", "when", "who where which", "yes or no", "wants advice", "order", "words asked", "request", "past", "state"),
     "prior": ("tells something", "tells / best"),
     **{f"read_{m}": (f"{m} logit", f"{m} logit - best", f"{m} 1 / rank") for m in w_read.FILES}}
 _ASK = [re.compile(p, re.I) for p in (
@@ -79,7 +80,7 @@ def signs(q, at, readings=()):
     r, w = q.reply, q.whose
     out["who"] = np.column_stack([r[at], *(np.full(n, w == k) for k in (whose.USER, whose.ASSISTANT, whose.BOTH)),
                                   np.ones(n) if w == whose.BOTH else (r == (w == whose.ASSISTANT))[at]])
-    out["turn"] = q.row("look")[at]
+    out["turn"] = np.column_stack([q.row("look")[at], q.row("wish")[at], q.row("change")[at]])
     size, idf = q.row("size"), q.idf
     full = lambda cfg: (lambda s: s[0] / s[1])(C.lexical(q, cfg))  # noqa: E731
     got = idf @ held if q.t else np.zeros(q.n)
@@ -110,7 +111,8 @@ def signs(q, at, readings=()):
     v = arm[:, [C.ARM[a] for a in C.SHORT.values()]]
     out["vec"] = np.column_stack([v[at], v[at] / np.where(v.max(axis=0) > 0, v.max(axis=0), 1.0)])
     text = str(q.ask("text"))
-    out["ask"] = np.tile([*(float(bool(p.search(text))) for p in _ASK), len(text.split())], (n, 1))
+    out["ask"] = np.tile([*(float(bool(p.search(text))) for p in _ASK), len(text.split()), *(q.kind == k for k in (asks.REQUEST, asks.PAST, asks.STATE))],
+                         (n, 1))
     f = q.more["fact"]
     out["prior"] = np.column_stack([f[at], f[at] / f[at].max(initial=1e-9)])
     for m, x in readings.items() if readings else ():

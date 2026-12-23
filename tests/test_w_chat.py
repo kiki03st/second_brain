@@ -25,10 +25,12 @@ def question(seed, text="What did I plant in the garden?", n=24, t=4):
          "r_share": np.where((lex > 0) & (role == 0), rng.choice([0, 0.5, 1.0], n), 0.0), "r_cov": rng.random(n), "r_other": np.zeros(n, bool),
          "r_answers": np.where(turn < 5, at + 1, -1), "r_prev": np.where(turn > 0, at - 1, -1), "r_next": np.where(turn < 5, at + 1, -1),
          "r_gold": at == 6, "r_look": rng.random((n, len(T.LOOK))), "r_opening_size": size / 3, "r_told_size": size / 2, "r_arm": rng.random((n, len(T.ARMS))) * 0.5,
-         "r_said": rng.random(n), "r_pass50": rng.random(n) * 0.8, "r_pass100": rng.random(n) * 0.8, "r_holds": np.zeros(n, bool),
+         "r_said": rng.random(n), "r_pass50": rng.random(n) * 0.8, "r_pass100": rng.random(n) * 0.8, "r_holds": np.zeros(n, bool), "r_wish": rng.random(n) < 0.2, "r_change": rng.random(n) < 0.3,
          "w_tf": tf.ravel(), "w_opening": (tf // 2).ravel(), "w_told": (tf // 2).ravel()}
     q = C.Q({k: np.array(v) for k, v in z.items()}, 0, 0, 0, 0)
     q.more = {"words": idf * 0.5, "fact": rng.random(n)}
+    q.read_at = np.sort(rng.choice(n, 10, replace=False))
+    q.read = {"hs": rng.normal(0, 3, 10), "a8m": rng.random(10)}
     return q
 
 
@@ -62,19 +64,47 @@ def test_rank_counts_from_the_first_memory():
     assert C.rank(q, np.zeros(q.n), -1) == 0
 
 
+def test_a_reader_orders_only_its_candidates():
+    q = question(6)
+    s = C.score(q, {"read": {"hs": 0.9}})
+    assert not s[np.setdiff1d(np.arange(q.n), q.read_at)].any() and np.argmax(s) in q.read_at
+    s = C.score(q, {"who": 0.0, "read": {"hs": 0.9}})
+    assert not s[q.reply].any()
+
+
+def test_a_request_wants_a_wish_and_a_state_wants_a_change():
+    for text, sign, other in (("Any tips for my garden?", "wish", "change"), ("What is my budget?", "change", "wish")):
+        q = question(7, text)
+        s, w = C.score(q, {}), C.score(q, {sign: 0.5})
+        assert np.allclose(w, np.where(q.row(sign), s, s / 2)) and np.array_equal(C.score(q, {other: 0.5}), s)
+
+
+def test_the_turn_before_is_the_users_last_turn_in_the_session():
+    q = question(8)
+    assert q.before[:8].tolist() == [-1, 0, 0, 2, 2, 4, -1, 6]
+
+
 CHOSEN = {"len": {"b": 1.0}, "lend": {"lend": 0.5}, "ack": {"ack": 1.0}, "echoed": {"echoed": 1.0}, "passage": {"mix": {"pass50": 0.8}},
           "fact": {"mix": {"fact": 0.3}}, "vec_blink": {"mix": {"blink": 0.4}}, "said": {"mix": {"said": 0.2}}, "nodisc": {"ask": 0},
-          "back": {"back": 0.8}, "role": {"role": 0.75}, "who": {"who": 0.25}, "twin": {"twin": 0.7}}
+          "back": {"back": 0.8}, "role": {"role": 0.75}, "who": {"who": 0.25}, "twin": {"twin": 0.7},
+          "read_hs": {"read": {"hs": 0.7}}, "read_a8m": {"read": {"a8m": 0.3}}, "wish": {"wish": 0.5}, "change": {"change": 0.35},
+          "askfor": {"askfor": 1}, "carry": {"carry": 0.25}}
 
 
 @pytest.mark.parametrize("seed", range(4))
-@pytest.mark.parametrize("text", ["What did I plant?", "What did you recommend?", "Can you give me a summary?"])
+@pytest.mark.parametrize("text", ["What did I plant?", "What did you recommend?", "Can you give me a summary?", "Any tips for my garden?", "What is my budget?"])
 def test_all_combinations_at_once_give_what_one_by_one_gives(seed, text):
-    q = question(seed, text)
+    q, rng = question(seed, text), np.random.default_rng([seed, len(text)])
+    chosen = {n: CHOSEN[n] for n in CHOSEN if n in rng.choice(list(CHOSEN), 9, replace=False)}
+    parts = M.plan(chosen)
+    got = M.tops(q, chosen, parts)
+    for _ in range(80):
+        i, j, k, r = (int(rng.integers(len(p))) for p in (parts[0], parts[2], parts[1], parts[3]))
+        cfg = M.merged([chosen[n] for n in (*parts[0][i], *parts[1][k], *parts[2][j], *parts[3][r])])
+        assert got[i, j, k, r] == C.first(q, C.score(q, cfg), cfg)[0], cfg
+
+
+def test_the_names_of_the_combinations_stand_in_the_order_of_the_results():
     parts = M.plan(CHOSEN)
-    got = M.tops(q, CHOSEN, parts)
-    rng = np.random.default_rng(seed)
-    for _ in range(120):
-        i, j, k = (int(rng.integers(len(p))) for p in (parts[0], parts[2], parts[1]))
-        cfg = M.merged([CHOSEN[n] for n in (*parts[0][i], *parts[1][k], *parts[2][j])])
-        assert got[i, j, k] == C.first(q, C.score(q, cfg), cfg)[0], cfg
+    names = np.array([" ".join(l) for l in M.labels_of(parts)]).reshape([len(p) for p in (parts[0], parts[2], parts[1], parts[3])])
+    assert set(names[3, 5, 6, 2].split()) == {*parts[0][3], *parts[2][5], *parts[1][6], *parts[3][2]}

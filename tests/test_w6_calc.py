@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from brain.calc.w6 import ago, talk, tells, turns
+from brain.calc.w6 import ago, asks, talk, tells, turns, wishes
 from brain.calc.w6.whose import ASSISTANT, BOTH, USER, whose
 
 
@@ -86,3 +86,25 @@ def test_days_counted_back(text, days):
 
 def test_nearness_fades():
     assert ago.nearness([1, 8, 10, 12, 14, 20], (10, 12)) == [0.0, 0.5, 1.0, 1.0, 0.5, 0.0]
+
+
+@pytest.mark.parametrize("text,kind", [
+    ("Any suggestions for a weekend trip?", asks.REQUEST), ("How should I organize my notes?", asks.REQUEST),
+    ("When did I last see the dentist?", asks.PAST), ("Can you remind me what you suggested?", asks.PAST),
+    ("Can you give me a summary of my garden project?", asks.PAST), ("What is my current budget?", asks.STATE),
+    ("주말에 볼 영화 추천해 줘", asks.REQUEST), ("내가 지난번에 산 책 뭐였지?", asks.PAST), ("지금 내 예산은 얼마야?", asks.STATE)])
+def test_kinds_of_questions(text, kind):
+    assert asks.kind(text) == kind
+
+
+@pytest.mark.parametrize("text,yes", [
+    ("I prefer trains over planes, any ideas for May?", True), ("Always give me prices when I ask about hotels.", True), ("I can't stand crowds.", True),
+    ("My go-to snack is almonds.", True), ("Which train leaves first?", False), ("I booked a train for Friday.", False), ("나는 매운 음식을 싫어해", True)])
+def test_wishes(text, yes):
+    assert wishes.wishes(text) is yes
+
+
+@pytest.mark.parametrize("text,yes", [
+    ("They moved the call to 10 AM instead.", True), ("I just got a new bike.", True), ("My bike is red.", False), ("회의가 수요일로 바뀌었어", True)])
+def test_changes(text, yes):
+    assert wishes.changes(text) is yes

@@ -11,7 +11,8 @@ and `t` words; a words x turns matrix is kept flat, one question after the other
                  shape (brain/calc/w3/expect.py)
   per row        run session turn role (0 user, 1 assistant) size (words of the index) lex temporal share cov other
                  answers (the harness's reply, -1) prev next (in the session, -1) gold said pass50 pass100 look (signs of
-                 the turn alone, LOOK) arm (ARMS) holds (LongMemEval: all words of the answer)
+                 the turn alone, LOOK) wish change (brain/calc/w6/wishes.py) arm (ARMS) holds (LongMemEval: all words of
+                 the answer)
   words x turns  tf   opening (in the first two sentences)   told (in sentences that tell)
 """
 
@@ -31,7 +32,7 @@ from brain.calc.harness import dialogue, english
 from brain.calc.harness import pipeline as P
 from brain.calc.w1 import prior
 from brain.calc.w3 import expect
-from brain.calc.w6 import talk, tells
+from brain.calc.w6 import talk, tells, wishes
 
 K1 = P.BM25_K1
 OLD = (*w_ltr.ARMS, "cover:syn:loose")
@@ -143,6 +144,33 @@ def look(f, sessions, c):
     return out
 
 
+def states(f):
+    """Per memory whether it states a wish and whether it tells of a change (brain/calc/w6/wishes.py)."""
+    body = [dialogue.body(t) for t in f.texts]
+    return np.array([wishes.wishes(b) for b in body]), np.array([wishes.changes(b) for b in body])
+
+
+def add_states(name, scratch):
+    """Writes the rows of `states` into a table that was made before there were any."""
+    path = folder(scratch) / f"{name}.npz"
+    with np.load(path, allow_pickle=False) as z:
+        x = {k: z[k] for k in z.files}
+    wish, change, k = [], [], 0
+    for f in w_arms.frames(name, scratch):
+        w, c = states(f)
+        for i in range(len(f.queries)):
+            n = int(x["q_n"][k])
+            wish.append(w[:n])
+            change.append(c[:n])
+            k += 1
+    x["r_wish"], x["r_change"] = np.concatenate(wish), np.concatenate(change)
+    assert len(x["r_wish"]) == len(x["r_run"])
+    tmp = path.with_suffix(f".{os.getpid()}.tmp.npz")
+    np.savez(tmp, **x)
+    os.replace(tmp, path)
+    return x
+
+
 def answer_words(name, scratch):
     """{question: the words of its answer} of a LongMemEval set, for short answers."""
     if name not in w_data.LME_SETS:
@@ -177,7 +205,7 @@ def build(name, scratch):
         answers_ = np.full(n, -1)
         answers_[f.pairs[:, 0]] = f.pairs[:, 1]
         role = np.array([a == "assistant" for a in f.author], dtype=np.int8)
-        signs = look(f, session, c)
+        signs, stated = look(f, session, c), states(f)
         sizes = np.array([len(t) for t in f.tokens], dtype=np.float64)
         body = [{} for _ in range(n)]
         for d, toks in enumerate(f.tokens):
@@ -201,6 +229,7 @@ def build(name, scratch):
                 row["said"] = np.maximum.reduceat(s, c.starts[:-1])[:nv]
             else:
                 row["said"] = np.zeros(nv)
+            row["wish"], row["change"] = (x[:nv] for x in stated)
             for most in PASSAGES:
                 count, size, begin = c.passages(most)
                 upto = begin[nv]
@@ -238,10 +267,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--scratch", required=True)
     ap.add_argument("--sets", nargs="+", required=True)
+    ap.add_argument("--add", action="store_true", help="only add what a table of an earlier version lacks")
     a = ap.parse_args(argv)
     for name in a.sets:
         t0 = time.time()
-        x = build(name, a.scratch)
+        x = (add_states if a.add else build)(name, a.scratch)
         print(f"{name}: {len(x['q_id'])} questions, {len(x['r_run'])} rows, {len(x['t_term'])} words, {time.time() - t0:.0f} s", flush=True)
     return 0
 

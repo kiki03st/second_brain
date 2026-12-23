@@ -19,8 +19,14 @@ is the one with the largest, the newest among equals. An empty `cfg` is the harn
     newest: 1          the newest memory with the words of the first one goes first, for every question
     back: k            the echo hands its score back (brain/calc/w6/turns.py)
     ack: w             the reply's first two sentences count w each for the user's turn before it
+    carry: w           words of the user's turn before it in the session count w each for a turn
     echoed: d          words of the user's turn that the reply takes up count 1 + d
+    wish: w            for a request turns that state no wish count 1 - w (brain/calc/w6/asks.py, wishes.py)
+    change: w          for a question about the state of things turns that tell of no change count 1 - w
+    askfor: 1          the discount for words only asked about holds for requests only
     twin: f            a turn outdone by a later one of the same speaker counts f
+    read: {model: w}   the 30 candidates of bench/w_read.py are ordered anew by the shares of the score and of the readers, w
+                       against 1 - w each (`reads` hands the readings to the questions first)
 """
 
 import functools
@@ -31,7 +37,7 @@ import numpy as np
 
 from bench import w_chat_table as T, w_chats, w_decide
 from brain.calc.harness import pipeline as P
-from brain.calc.w6 import ago, turns, whose
+from brain.calc.w6 import ago, asks, turns, whose
 
 K1, B = P.BM25_K1, P.BM25_B
 SOURCES = tuple(w_chats.CHOOSE)
@@ -77,6 +83,10 @@ class Q:
     def whose(self):
         return whose.whose(str(self.ask("text")))
 
+    @functools.cached_property
+    def kind(self):
+        return asks.kind(str(self.ask("text")))
+
     def shifted(self, x, where):
         """Columns (or entries) of `x` taken from the position `where`, 0 where that is -1."""
         pad = np.concatenate([x, np.zeros((*x.shape[:-1], 1))], axis=-1)
@@ -97,6 +107,18 @@ class Q:
         ok = (prev >= 0) & self.reply
         ok[ok] = ~self.reply[prev[ok]]
         return np.where(ok, prev, -1)
+
+
+    @functools.cached_property
+    def before(self):
+        """Per turn the position of the user's turn before it in the session, else -1."""
+        out, last, sess = np.full(self.n, -1), -1, self.row("session")
+        for d in range(self.n):
+            if d and sess[d] != sess[d - 1]:
+                last = -1
+            out[d] = last
+            last = last if self.reply[d] else d
+        return out
 
 
 class Set:
@@ -120,7 +142,7 @@ def bm25(q, tf, size, weight, b=B, mean=None):
 
 def lexical(q, cfg):
     """The lexical score of every memory, on BM25's scale, and the most it can reach."""
-    keys = [k for k in ("frame", "words", "own", "pair", "lend", "ack", "echoed", "b") if cfg.get(k)]
+    keys = [k for k in ("frame", "words", "own", "pair", "lend", "ack", "echoed", "carry", "b") if cfg.get(k)]
     if not keys:
         return q.row("lex").astype(np.float64), float(q.ask("A"))
     tf, size, weight, b = q.tf, q.row("size"), q.idf, cfg.get("b", B)
@@ -130,6 +152,8 @@ def lexical(q, cfg):
         tf, size = tf + cfg["lend"] * q.shifted(q.tf, q.answer), size + cfg["lend"] * q.shifted(size, q.answer)
     if cfg.get("ack"):
         tf, size = tf + cfg["ack"] * q.shifted(q.count("opening"), q.answer), size + cfg["ack"] * q.shifted(q.row("opening_size"), q.answer)
+    if cfg.get("carry"):
+        tf, size = tf + cfg["carry"] * q.shifted(q.tf, q.before), size + cfg["carry"] * q.shifted(q.row("size"), q.before)
     if cfg.get("words"):
         weight = q.more["words"]
     if cfg.get("frame"):
@@ -170,8 +194,6 @@ def share(q, name, lex, top):
         return np.where(lex > 0, ago.nearness(q.row("run"), w), 0.0) * lex.max() / top if w else np.zeros(q.n)
     if name == "fact":
         return np.where(lex > 0, q.more["fact"] * lex.max() / top, 0.0)
-    if name.startswith("read_") or name in q.more:
-        return q.more[name]
     return q.row("arm")[:, ARM[SHORT.get(name, name)]].astype(np.float64)
 
 
@@ -180,6 +202,20 @@ def share(q, name, lex, top):
 def curve(q, lex):
     s, m = float(q.ask("s")), float(q.ask("m"))
     return np.where(lex > 0, 1.0 / (1.0 + np.exp(-s * (lex - m))), 0.0)
+
+
+def discount(q, cfg):
+    return P.Q_DISCOUNT if cfg.get("ask", 1) and not (cfg.get("askfor") and q.kind != asks.REQUEST) else 0.0
+
+
+def wanted(q, cfg):
+    """What every turn counts by the kind of the question."""
+    out = np.ones(q.n)
+    if cfg.get("wish") and q.kind == asks.REQUEST:
+        out = np.where(q.row("wish"), out, 1 - cfg["wish"])
+    if cfg.get("change") and q.kind == asks.STATE:
+        out = np.where(q.row("change"), out, 1 - cfg["change"])
+    return out
 
 
 def score(q, cfg):
@@ -192,7 +228,7 @@ def score(q, cfg):
     if arm.max() > 0:
         fused = (fused + np.where(arm > 0, arm / arm.max(), 0.0)) / 2
     asked = q.row("share")
-    s = np.where(asked > 0, fused * (1 - (P.Q_DISCOUNT if cfg.get("ask", 1) else 0.0) * asked), fused)
+    s = np.where(asked > 0, fused * (1 - discount(q, cfg) * asked), fused)
     s = np.where(q.row("other") & (s > 0), s * P.ATTR_WEIGHT, s)
     if cfg.get("hand", 1):
         to = q.row("answers")
@@ -206,13 +242,54 @@ def score(q, cfg):
     if cfg.get("back"):
         rep = turns.repeated(q.tf > 0, q.idf, q.prompt)
         s = turns.hand_back(s, rep, q.prompt, q.reply, cfg["back"])
+    if cfg.get("wish") or cfg.get("change"):
+        s = s * wanted(q, cfg)
     if cfg.get("role") is not None:
         s = np.where(q.reply, s * cfg["role"], s)
-    if cfg.get("who") is not None and q.whose != whose.BOTH:
-        s = np.where(q.reply != (q.whose == whose.ASSISTANT), s * cfg["who"], s)
+    if cfg.get("who") is not None:
+        s = np.where(wrong(q), s * cfg["who"], s)
     if cfg.get("twin") is not None:
         s = np.where(turns.outdone(q.tf > 0, q.reply), s * cfg["twin"], s)
-    return s
+    return reread(q, s, cfg) if cfg.get("read") else s
+
+
+def wrong(q):
+    """Turns of the one who is not asked for."""
+    return q.reply != (q.whose == whose.ASSISTANT) if q.whose != whose.BOTH else np.zeros(q.n, dtype=bool)
+
+
+def reading(q, model, who=None):
+    """Per candidate what the reader `model` makes of it, the best one 1; turns of the one not asked for count `who`."""
+    x = q.read[model]
+    p = (x - x.min(initial=0.0)) / max(np.ptp(x), 1e-9) if model == "a8m" and len(x) else 1.0 / (1.0 + np.exp(-x))
+    if who is not None:
+        p = np.where(wrong(q)[q.read_at], p * who, p)
+    return p / p.max() if p.max(initial=0.0) > 0 else p
+
+
+def reread(q, s, cfg):
+    out, c, odds = np.zeros(q.n), s[q.read_at], {m: w / (1 - w) for m, w in cfg["read"].items()}
+    c = c / c.max() if c.max(initial=0.0) > 0 else c
+    out[q.read_at] = (c + sum(o * reading(q, m, cfg.get("who")) for m, o in odds.items())) / (1 + sum(odds.values()))
+    return out
+
+
+def reads(half, models):
+    """Hands every question of `half` its candidates and what the readers `models` make of them (bench/w_read.py)."""
+    at = {}
+    for k, q in enumerate(half.qs):
+        q.read, i = {}, at.get(half.sets[k], -1) + 1
+        at[half.sets[k]] = i
+        for m in models:
+            z = readings(half.scratch, m, half.sets[k])
+            a, b = z["begin"][i], z["begin"][i + 1]
+            q.read_at, q.read[m] = z["at"][a:b], z["logit"][a:b]
+
+
+@functools.lru_cache(maxsize=None)
+def readings(scratch, model, name):
+    with np.load(Path(scratch) / "w_cache" / "read" / model / f"{name}.npz") as z:
+        return {k: z[k] for k in z.files}
 
 
 def first(q, s, cfg):

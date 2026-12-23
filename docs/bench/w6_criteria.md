@@ -154,3 +154,18 @@ Bonferroni bar (0.0125) is reported next to it.
 **Do BEAM's chats overlap?** Checked on texts and questions only: of the 90 chats of 100K, 500K and 1M no two share more than
 one turn of twelve words or more, and one question stands in two chats (500K-23 and 1M-23). No two have the same seed. The
 halves are independent.
+
+**Measured so far (choosing halves).** On top of `who`: wish +0.014 (pass), askfor +0.020 (LongMemEval -0.017: fail), change and
+carry nothing. trees_new with the new signs 0.579 instead of 0.565.
+
+## Added after a look at the readers on the choosing halves (before any of it is measured)
+
+hs and ms had been read on all choosing sets but beam_a1. The kinds they leave worst are requests and facts that changed. For
+requests the right memory is often not among the 30 candidates (reach in BEAM 0.61); with the 10 best turns that state a wish it
+is 0.87. For changed facts the readers prefer the older turn, which says it all, to the newer one, which says only what changed.
+
+| name | in one line | guess, C3, on top of the rules with hs |
+|---|---|---|
+| wider | for a request the 10 best turns that state a wish are candidates too | +0.01 |
+| reask | for a request the reader is asked what the user prefers or always wants about it, by a fixed sentence around the question; two wordings | +0.01 |
+| fresh | for a question in the present or perfect tense ("do I", "have I", "what is my"), the newest among those within a share (0.5, 0.7, 0.9) of the best goes first | +0.015 |
