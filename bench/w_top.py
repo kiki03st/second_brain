@@ -1,6 +1,6 @@
 """Sentence vectors on top of the finished harness (docs/bench/w5_criteria.md).
 
-    python -m bench.w_top --scratch DIR --part 1/3           # a third of the learned rankings
+    python -m bench.w_top --scratch DIR --rankings 0 1 2     # some of the learned rankings; none named: all missing ones
     python -m bench.w_top --scratch DIR --report --out FILE
 
 The base is FINAL, the final harness of stage 3. The models of bench/w_embed.py join it alone or together (GROUPS) and
@@ -15,7 +15,6 @@ like those of bench/w_novel.py: a question is ranked and judged by trees and a r
 """
 
 import argparse
-import itertools
 import json
 import sys
 import time
@@ -165,13 +164,12 @@ def report(scratch):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--scratch", required=True)
-    ap.add_argument("--part")
+    ap.add_argument("--rankings", type=int, nargs="*")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    if a.part:
-        part, parts = map(int, a.part.split("/"))
-        for i in itertools.islice(range(len(rankings())), part - 1, None, parts):
+    if a.rankings is not None:
+        for i in a.rankings or [i for i in range(len(rankings())) if not (folder(a.scratch) / f"{i}.npz").exists()]:
             t0 = time.time()
             measure(a.scratch, i)
             print(f"{i} {rankings()[i]}: {time.time() - t0:.0f} s", flush=True)
