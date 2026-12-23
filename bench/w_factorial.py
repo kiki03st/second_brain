@@ -128,7 +128,7 @@ def measure_learned(scratch, name):
         w_run.Bench(scratch, names), names, merge(*(PARTS[p] for p in parts)))
     got, out = {}, {}
     for w in w_ltr.without(3):
-        got[w] = ranker.rows(w, signs=True)
+        got[w] = ranker.rows(w, signs=("base",))
     for n in names:
         rows, no, folds = {w: r[n] for w, r in got.items()}, ranker.base[n][1], ranker.folds[n]
         res = [w_ltr.judged(rows, no, folds, c) for c in REFUSE.values()]

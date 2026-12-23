@@ -17,6 +17,7 @@ choices are committed):
   stage 1  t1_kq (KorQuAD ranks 661-720), t1_kl (KLUE train ranks 601-1600)
   stage 2  t2_kq (721-780), t2_kl (1601-2600), t2_talk (REALTALK, 5 chats)
   stage 3  t3_kq (781-840), t3_kl (2601-3600), t3_talk (REALTALK, the other 5 chats)
+  vectors  t5_kq (841-900), t5_kl (3601-4600)
 
 Seen before by earlier experiments, reported at every stage and never used to choose:
 
@@ -70,8 +71,9 @@ KLUE_TRAIN = ("dl_klue_train/klue-mrc-v1.1_train.json",
 KLUE_SOURCE = ("https://raw.githubusercontent.com/KLUE-benchmark/KLUE/main/klue_benchmark/"
                "klue-mrc-v1.1/klue-mrc-v1.1_train.json")
 KLUE_DEV = ROOT / "bench" / "data" / "klue" / "klue-mrc-v1.1_dev.json"
-KLUE_RANGES = {"v_kl": (0, 600), "t1_kl": (600, 1000), "t2_kl": (1600, 1000), "t3_kl": (2600, 1000)}
-KQ_RANGES = {"v_kq": (560, 100), "t1_kq": (660, 60), "t2_kq": (720, 60), "t3_kq": (780, 60)}
+KLUE_RANGES = {"v_kl": (0, 600), "t1_kl": (600, 1000), "t2_kl": (1600, 1000), "t3_kl": (2600, 1000),
+               "t5_kl": (3600, 1000)}
+KQ_RANGES = {"v_kq": (560, 100), "t1_kq": (660, 60), "t2_kq": (720, 60), "t3_kq": (780, 60), "t5_kq": (840, 60)}
 TYPE_KIND = {1: "lexical", 2: "paraphrase", 3: "noanswer"}
 
 TALK_DIR = "rt_raw/data"
@@ -108,11 +110,12 @@ LME_SETS = tuple(f"lme_{k:02d}" for k in range(1, 21))
 
 SELECTION = ("combo2", "locomo", "v_kq", "v_rt", "v_kl")
 SEEN = ("combo2_test", "locomo_test", "t_rt")
-FRESH = {1: ("t1_kq", "t1_kl"), 2: ("t2_kq", "t2_kl", "t2_talk"), 3: ("t3_kq", "t3_kl", "t3_talk")}
+FRESH = {1: ("t1_kq", "t1_kl"), 2: ("t2_kq", "t2_kl", "t2_talk"), 3: ("t3_kq", "t3_kl", "t3_talk"),
+         5: ("t5_kq", "t5_kl")}
 # the selection set whose questions calibrate the answer decision of each test set
 CALIBRATE_ON = {"combo2_test": "combo2", "locomo_test": "locomo", "t_rt": "v_rt",
-                **{s: "v_kq" for s in ("t1_kq", "t2_kq", "t3_kq")},
-                **{s: "v_kl" for s in ("t1_kl", "t2_kl", "t3_kl")},
+                **{s: "v_kq" for s in ("t1_kq", "t2_kq", "t3_kq", "t5_kq")},
+                **{s: "v_kl" for s in ("t1_kl", "t2_kl", "t3_kl", "t5_kl")},
                 **{s: "locomo" for s in ("t2_talk", "t3_talk", *LME_SETS)}}
 # sets whose stores the harness deduplicates; the others use identity roots, as every earlier run
 DEDUP = {"combo2", "combo2_test", "locomo", "locomo_test"}

@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_data, w_decide, w_run
+from bench import w_data, w_decide, w_dense, w_run
 
 K = w_decide.FOLDS
 
@@ -30,8 +30,8 @@ def key(cfg):
 
 def rank_part(cfg):
     """The part of a configuration that fixes the ranking (and, with "signs", asks for the signs)."""
-    out = {k: v for k, v in cfg.items() if k != "refuse"}
-    return {**out, "signs": len(w_run.COLUMNS)} if cfg.get("refuse") else out
+    out, models = {k: v for k, v in cfg.items() if k != "refuse"}, w_dense.asked_for(cfg.get("refuse"))
+    return {**out, "signs": [len(w_run.COLUMNS), *models]} if cfg.get("refuse") else out
 
 
 class Rows:

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_data, w_frames, w_model1, w_new, w_tables, w_vectors, w_view
+from bench import w_data, w_dense, w_frames, w_model1, w_new, w_tables, w_vectors, w_view
 from brain.calc.harness import pipeline as P
 from brain.calc.harness import dialogue
 from brain.calc.w1 import chars, context, feedback, hub, lexical, prior, proximity, static, translate
@@ -90,7 +90,7 @@ def part_weight(f, text):
     return out
 
 
-class Arms(w_new.NewArms):
+class Arms(w_new.NewArms, w_dense.DenseArms):
     def __init__(self, name, scratch):
         self.name, self.scratch = name, Path(scratch)
         self.frames = frames(name, scratch)

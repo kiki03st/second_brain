@@ -66,8 +66,9 @@ def fit_linear(pairs, folds, without):
 
 
 class Ranker:
-    def held_out(self, name, signs=False):
-        """(rows, no_answer) of a selection set, every question ranked by a ranker fitted without its fold."""
+    def held_out(self, name, signs=()):
+        """(rows, no_answer) of a selection set, every question ranked by a ranker fitted without its fold. `signs`: the
+        groups of signs the refusal model reads."""
         by_fold = {k: self.rows((k,), [name], signs)[name] for k in range(K)}
         return _stitch(by_fold, self.folds[name]), self.base[name][1]
 
@@ -86,8 +87,8 @@ class Linear(Ranker):
             self.weights[without] = fit_linear(self.pairs, self.folds, without)
         return self.weights[without]
 
-    def rows(self, without, names=None, signs=False):
-        c = {**self.cfg, "linear": self.model(without), **({"refuse": ["base"]} if signs else {})}
+    def rows(self, without, names=None, signs=()):
+        c = {**self.cfg, "linear": self.model(without), **({"refuse": list(signs)} if signs else {})}
         return {n: self.bench.rows(n, c)[0] for n in names or self.names}
 
 
@@ -251,7 +252,7 @@ class Trees(Ranker):
             self.models[without] = fit_trees(self.cands, self.folds, without, self.cfg.get("committee", 0))
         return self.models[without]
 
-    def rows(self, without, names=None, signs=False):
+    def rows(self, without, names=None, signs=()):
         m, out = self.model(without), {}
         for n in names or self.names:
             c = self.cands[n] if n in self.cands else candidates(self.bench, n, self.cfg)
@@ -260,7 +261,7 @@ class Trees(Ranker):
             arms = self.bench.of(n, self.cfg)
             r = w_rules.apply(r, arms, self.cfg)
             if signs:
-                r["signs"] = w_run.signs_of(arms, r)
+                r["signs"] = w_run.signs_of(arms, r, signs)
             out[n] = r
         return out
 

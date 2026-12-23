@@ -65,6 +65,24 @@ STAGE3 = {
     "first": ("words", [{"odds": {"first": x}} for x in (0.1, 0.2, 0.4)]),
 }
 
+# The supplement: sentence vectors whose files could not be fetched during stage 1 (docs/bench/w5_criteria.md).
+def _vector(m):
+    return [{"w": {f"vec:{m}:{part}": x}} for part in ("whole", "near") for x in (0.2, 0.4, 0.6)]
+
+
+STAGE5 = {
+    # ---- found techniques, each model mixed into the lexical score
+    **{f"vec_{m}": ("vector", _vector(m)) for m in ("bekko", "blink", "amgix")},
+    "vec_shimmer": ("vector", [{"w": {"vec:shimmer": x}} for x in (0.2, 0.4, 0.6, 1.0)]),
+    **{f"vec_{m}": ("vector", _vector(m)) for m in ("a8m", "a25m")},
+    "talk": ("vector", [{"w": {f"talk:{m}": x}} for m in ("bekko", "a25m") for x in (0.2, 0.4)]),
+    # ---- each model as signs of the refusal model
+    **{f"gate_{m}": ("refuse", [{"refuse": ["base", f"vec_{m}"]}]) for m in ("bekko", "blink", "amgix", "shimmer", "a8m", "a25m")},
+    # ---- ideas of our own
+    "rest": ("vector", [{"odds": {f"rest:{m}": x}} for m in ("bekko", "blink") for x in (0.25, 0.67)]),
+    "apart": ("vector", [{"w": {f"apart:{m}": x}} for m in ("bekko", "a25m") for x in (0.1, 0.25)]),
+}
+
 
 def merge(*cfgs):
     """One configuration from several; arms of `w` and `add` are joined, any other key may appear once."""

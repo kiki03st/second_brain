@@ -32,7 +32,7 @@ import sys
 
 import numpy as np
 
-from bench import w_arms, w_data, w_decide, w_frames, w_new, w_rules, w_view
+from bench import w_arms, w_data, w_decide, w_dense, w_frames, w_new, w_rules, w_view
 from brain.calc import hs_temporal, hs_temporal_kr_week
 from brain.calc.harness import pipeline as P
 from brain.calc.w1 import calendar, decision, refusal
@@ -53,6 +53,7 @@ SIGNS = {
     "rarity": ("missing", "unseen"),
     "sentence": ("sentence",),
     **w_new.SIGNS,
+    **w_dense.SIGNS,                             # filled only when a configuration names the group
 }
 COLUMNS = tuple(c for g in SIGNS.values() for c in g)
 
@@ -199,10 +200,11 @@ def memory_signs(f, arms, j, i, d):
             **w_new.memory_signs(f, arms, j, i, d)}
 
 
-def signs(f, rows, arms, j):
+def signs(f, rows, arms, j, groups=()):
     """questions x COLUMNS, read off the first memory of every question and the raw BM25 list. The first
-    two layers do not depend on the ranking and are kept on `arms`."""
-    out = np.zeros((len(f.queries), len(COLUMNS)))
+    two layers do not depend on the ranking and are kept on `arms`. `groups`: the groups of signs asked for; those of
+    sentence vectors are 0 unless named."""
+    out, models = np.zeros((len(f.queries), len(COLUMNS))), w_dense.asked_for(groups)
     known = arms.__dict__.setdefault("_signs", {})
     path = rows.get("path", np.zeros(len(f.queries)))
     for i in range(len(f.queries)):
@@ -218,16 +220,20 @@ def signs(f, rows, arms, j):
                "other": rows["other"][i], "window": rows["window"][i],
                "by_series": float(path[i] == w_rules.SERIES), "by_nametag": float(path[i] == w_rules.NAMETAG),
                "margin": (two[0] - two[1]) / two[0] if len(two) > 1 and two[0] > 0 else 1.0}
-        out[i] = [row[c] for c in COLUMNS]
+        for m in models:
+            if (j, i, d, m) not in known:
+                known[j, i, d, m] = w_dense.signs(arms, j, i, d, (m,))
+            row.update(known[j, i, d, m])
+        out[i] = [row.get(c, 0.0) for c in COLUMNS]
     return out
 
 
-def signs_of(arms, rows):
+def signs_of(arms, rows, groups=()):
     """`signs` for the rows of a whole set (all its stores in order), as a learned ranker returns them."""
     out, a = [], 0
     for j, f in enumerate(arms.frames):
         b = a + len(f.queries)
-        out.append(signs(f, {k: v[a:b] for k, v in rows.items()}, arms, j))
+        out.append(signs(f, {k: v[a:b] for k, v in rows.items()}, arms, j, groups))
         a = b
     return np.concatenate(out)
 
@@ -282,7 +288,7 @@ class Bench:
         """(rows, no_answer, groups) of a set under a configuration's ranking; rows["signs"] is filled when
         the configuration refuses by signs."""
         rank = json.dumps({k: v for k, v in cfg.items() if k != "refuse"}, sort_keys=True)
-        key = (name, rank, bool(cfg.get("refuse")))
+        key = (name, rank, bool(cfg.get("refuse")), w_dense.asked_for(cfg.get("refuse")))
         if key not in self.kept:
             arms = self.of(name, cfg)
             parts = []
@@ -298,7 +304,7 @@ class Bench:
                 parts.append(r)
             rows = w_rules.apply(w_frames.concat(parts), arms, cfg)
             if cfg.get("refuse"):
-                rows["signs"] = signs_of(arms, rows)
+                rows["signs"] = signs_of(arms, rows, cfg["refuse"])
             no = np.concatenate([f.no_answer for f in arms.frames])
             self.kept[key] = rows, no, sum((f.groups for f in arms.frames), [])
         return self.kept[key]
