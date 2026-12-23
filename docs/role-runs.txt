@@ -622,3 +622,46 @@ $ python -m brain relay human_text x --sleep --role arousal
   생략 4  복외측 시각앞핵이 오렉신 뉴런을 억제한다는 문장이 교과서에 없음(본문이 억제 대상으로 적는 각성 영역은 청반, 솔기핵, 결절유두핵, 외측 등쪽 피개, 다리뇌다리 피개)
 결과  완료  PPTg
 
+$ python -m brain relay human_text 벽돌로 뭘 하지 --question 벽돌의 새 쓰임새 --role creative_thinking
+입력  human_text
+경로
+  외부 → MG  포트 human_text  출처=design
+  MG → ctx-A1  연결 pathway_textbook  출처=openstax_ap2e
+조절  MG=open
+도착  ctx-A1  A1
+내용  벽돌로 뭘 하지
+역할  creative_thinking  창의 사고  근거=확립(떠올리기), 모형(평가와 전환), 일부 논쟁
+  입장  기본 모드 네트워크가 보태는 것이 생각의 수(Shofty 2022)인지 독창성(Bartoli 2024)인지는 고르지 않음. 1단계가 끊기면 떠오르는 것이 없어 둘이 함께 사라짐
+  조건  question_given  출처=design
+  단계 1  해마가 기억에서 재료를 떠올림  ctx-H
+  단계 1  각회가 함께 떠올림
+    ctx-H → ctx-TF  연결 tractography_human  출처=rosen2021
+    ctx-TF → ctx-TE1p  연결 tractography_human  출처=rosen2021
+    ctx-TE1p → ctx-PGi  연결 tractography_human  출처=rosen2021
+  단계 1  후대상피질이 함께 떠올림
+    ctx-H → ctx-EC  연결 tractography_human  출처=rosen2021
+    ctx-EC → ctx-RSC  연결 tractography_human  출처=rosen2021
+    ctx-RSC → ctx-v23ab  연결 tractography_human  출처=rosen2021
+  단계 1  내측 전전두피질이 함께 떠올림
+    ctx-v23ab → ctx-33pr  연결 tractography_human  출처=rosen2021
+    ctx-33pr → ctx-a24  연결 tractography_human  출처=rosen2021
+    ctx-a24 → ctx-10r  연결 tractography_human  출처=rosen2021
+  단계 2  섬엽과 먼저 결합
+    ctx-10r → ctx-10v  연결 tractography_human  출처=rosen2021
+    ctx-10v → ctx-pOFC  연결 tractography_human  출처=rosen2021
+    ctx-pOFC → ctx-AAIC  연결 tractography_human  출처=rosen2021
+  단계 3  외측 전전두피질이 쓸모를 따짐
+    ctx-10r → ctx-10d  연결 tractography_human  출처=rosen2021
+    ctx-10d → ctx-9a  연결 tractography_human  출처=rosen2021
+    ctx-9a → ctx-a9-46v  연결 tractography_human  출처=rosen2021
+  단계 4  복내측 전전두피질이 새로움과 쓸모를 하나의 가치로 합침
+    ctx-a9-46v → ctx-9a  연결 tractography_human  출처=rosen2021
+    ctx-9a → ctx-10d  연결 tractography_human  출처=rosen2021
+    ctx-10d → ctx-10v  연결 tractography_human  출처=rosen2021
+  단계 4  선조체가 가치를 함께 나타냄
+    Cx → Str  연결 pathway_textbook  출처=openstax_ap2e
+  단계 5  기본 모드 네트워크로 돌아가 다른 방향을 찾음
+    ctx-a9-46v → ctx-9a  연결 tractography_human  출처=rosen2021
+  생략 2  섬엽과의 결합이 무엇을 계산하는지 문서에 없어 계산과 잇지 않음
+  생략 4  교과서에서 피질의 입력은 선조체 전체로만 적혀 있어 복측 선조체(측좌핵)까지 잇지 않음
+결과  완료  ctx-9a

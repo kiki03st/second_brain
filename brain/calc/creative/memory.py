@@ -18,19 +18,23 @@ create table word (id integer primary key, text text unique, noun real, cat inte
 create table edge (kind text, a integer, b integer, w real, primary key (kind, a, b)) without rowid;
 create table use (word integer, text text, source text);
 create table ko (text text, pos text, level integer, sense integer, en text, gloss_en text, gloss_ko text, english text);
-create table thing (word integer primary key, size real);
-create table turned (thing integer, object text, n integer, rating real);
+create table name (word integer primary key, ko text);
+create table thing (word integer primary key, size real, usual integer, rare real, jobs real);
+create table served (source text, thing integer, use integer, n integer, primary key (source, thing, use)) without rowid;
+create table takes (use integer primary key, start real, vec blob);
 create table skill (action text primary key, vec blob, spread real);
 create table about (key text primary key, value text);
 """
 INDEX = """
 create index edge_b on edge (kind, b);
 create index use_word on use (word);
+create index served_use on served (source, use, thing, n);
 create index ko_text on ko (text);
 create index ko_en on ko (en);
 """
 
 Vector = list[float]
+FEW = 5.0  # added to the length of a row, so that two things with one use in common are not the same
 
 
 def blob(v: Iterable[float]) -> bytes:
@@ -61,11 +65,12 @@ class Memory:
         for i, text, *known in self.db.execute("select id, text, noun, cat, freq, conc from word"):
             self.ids[text], self.texts[i] = i, text
             self.noun[i], self.cat[i], self.freq[i], self.conc[i] = known
-        self.things: dict[int, float] = dict(self.db.execute("select word, size from thing"))
-        self.turned: dict[int, dict[str, tuple[int, float]]] = {}
-        for thing, object, n, rating in self.db.execute("select thing, object, n, rating from turned"):
-            self.turned.setdefault(thing, {})[object] = n, rating
-        self.objects = sorted({o for seen in self.turned.values() for o in seen})
+        self.things: dict[int, float] = {}  # what an object could stand in for, with the size of what one can do with it
+        self.usual: dict[int, int] = {}  # texts in which anything at all served as it
+        self.rare: dict[int, float] = {}  # the fewer things served as it the more it tells
+        self.length: dict[int, float] = {}  # of the row of what it served as itself
+        for i, *known in self.db.execute("select word, size, usual, rare, jobs from thing"):
+            self.things[i], self.usual[i], self.rare[i], self.length[i] = known
         self.skills: dict[str, Vector] = {}
         self.spread: dict[str, float] = {}
         for action, v, spread in self.db.execute("select action, vec, spread from skill order by action"):
@@ -75,6 +80,9 @@ class Memory:
         self.into = lru_cache(maxsize=65536)(self._into)
         self.vector = lru_cache(maxsize=65536)(self._vector)
         self.uses = lru_cache(maxsize=8192)(self._uses)
+        self.served = lru_cache(maxsize=65536)(self._served)
+        self.jobs = lru_cache(maxsize=256)(self._jobs)
+        self.takes = lru_cache(maxsize=65536)(self._takes)
         self.doing = lru_cache(maxsize=256)(self._doing)
         self.body = lru_cache(maxsize=65536)(self._body)
 
@@ -121,6 +129,15 @@ class Memory:
         shifted = [a - b for a, b in zip(v, self.about["middle"])]
         return [math.sumprod(w, shifted) for w in self.skills.values()]
 
+    def _takes(self, use: int) -> tuple[float, Vector] | None:
+        got = self.db.execute("select start, vec from takes where use = ?", (use,)).fetchone()
+        return None if got is None else (got[0], numbers(got[1]))
+
+    def able(self, i: int, use: int) -> float:
+        """How much the thing has what it takes to serve as the other: 0 is an average thing, 1 one spread above."""
+        takes, v = self.takes(use), self.vector(i)
+        return 0.0 if takes is None or v is None else takes[0] + math.sumprod(takes[1], v)
+
     def _doing(self, i: int) -> Callable[[Vector, float], float]:
         """A function (meaning, size of its profile) that says how much it allows the same actions, -1 to 1."""
         v = self.vector(i)
@@ -136,6 +153,34 @@ class Memory:
         """How large, worn, metal and glass the thing is, 0 for the average thing."""
         v = self.vector(i)
         return [math.sumprod(axis, v) - middle if v else 0.0 for axis, middle in self.about["body"].values()]
+
+    @cached_property
+    def korean(self) -> dict[int, str]:
+        return dict(self.db.execute("select word, ko from name"))
+
+    @cached_property
+    def served_by(self) -> dict[str, tuple[int, ...]]:
+        """The things each source knows a use of: "people" turned them into something, "text" says what they served as."""
+        out: dict[str, tuple[int, ...]] = {}
+        for source in ("people", "text"):
+            rows = self.db.execute("select distinct thing from served where source = ? order by thing", (source,))
+            out[source] = tuple(i for i, in rows if self.vector(i))
+        return out
+
+    def _served(self, source: str, thing: int) -> dict[int, int]:
+        """What the thing served as, with the number of people or of texts that say so."""
+        return dict(self.db.execute("select use, n from served where source = ? and thing = ?", (source, thing)))
+
+    def _jobs(self, thing: int) -> dict[int, float]:
+        """How far others did the same jobs, 0 to 1: brick and book both held doors open. What nearly everything
+        served as tells little, and what few texts speak of is alike to nothing."""
+        out: dict[int, float] = {}
+        for use, n in self.served("text", thing).items():
+            weight = math.log1p(n) * self.rare[use] ** 2
+            for other, k in self.db.execute("select thing, n from served where source = 'text' and use = ?", (use,)):
+                out[other] = out.get(other, 0.0) + weight * math.log1p(k)
+        mine = FEW + self.length.get(thing, 0.0)
+        return {other: s / mine / (FEW + self.length[other]) for other, s in out.items()}
 
     @cached_property
     def reminders(self) -> dict[int, float]:

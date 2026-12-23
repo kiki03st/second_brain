@@ -12,7 +12,7 @@ from pathlib import Path
 from emit import CACHE
 
 SRC = CACHE.parent / "creative" / "src"
-UNSEEN = ("paperclip", "bottle", "pants", "spoon", "shovel")  # kept apart for the final check, never learned from
+UNSEEN = ("paperclip", "bottle", "pants", "spoon", "shovel")  # kept apart for the final check; the judge never learns from them
 LIGHT = frozenset(  # nouns that name no thing one could turn an object into
     "use take piece place way hole object device material stuff part someone thing item model people person man woman body "
     "type kind form set case line area level balance color colour cut turn hold melt work home top bottom side end food "

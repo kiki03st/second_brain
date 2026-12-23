@@ -5,7 +5,7 @@
     python bench/creative_settings.py new        weights of originality, from people's ratings
     python bench/creative_settings.py suits      does an idea belong to the object, own answers against others'
     python bench/creative_settings.py sure       from fit to the chance that a word is the answer
-    python bench/creative_settings.py uses       what speaks for a use, from the blind raters' marks
+    python bench/creative_settings.py uses       what works and what is worth saying, from the blind raters' marks
 
 Needs numpy, which the brain itself does not.
 """
@@ -29,11 +29,11 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import cr_data
 from build_creative import taste_sums
 from creative_answers import ratings
-from run_creative import IDEAL, OUT, memory, named
+from run_creative import IDEAL, OUT, memory, named, under_curve
 
 import ridge
 from brain.calc.creative import apart, judge, link, people, uses
-from brain.calc.creative.think import Mind
+from brain.calc.creative.think import Mind, soft
 from brain.calc.creative.words import tokens
 
 
@@ -157,36 +157,57 @@ def learn_sure(pool) -> None:
 
 # ---- uses
 
+SMALL = 10.0  # keeps the weights small, in marks
+TIE = 0.4  # how much more than the marks say it counts that an idea belongs to the object (bench/creative_repair.py)
+TIED = {"alike": 0.5, "able": 0.5, "usual": -1.0}  # the clues that show it
+
 
 def traits(object: str, thing: str) -> list[float]:
+    """What the engine knows of an idea, and three things it does not use."""
     m = memory()
     i, t = m.find(object), m.ids[thing]
-    return [*uses.clues(m, i, t).values(), m.conc[t], *m.body(t)]
+    return [*uses.clues(m, i, t).values(), m.near(i, t), m.doing(i)(m.vector(t), m.things[t]), -math.dist(m.body(i), m.body(t))]
 
 
 class Marks:
-    """What two blind raters said of 657 ideas for the choosing objects: does it work (0 to 1), how original is it
-    (0 is the mean of the object's marked ideas). An idea they never saw gets what a regression on the marks of the other
-    objects expects."""
+    """What blind raters said of ideas for the choosing objects: does it work (0 to 1), how original is it (0 is the mean of
+    people's answers, 1 their spread). An idea they never saw gets what the marks of the other objects let expect."""
 
     def __init__(self):
         rows = json.loads((OUT / "marks.json").read_text(encoding="utf-8"))
-        middle = {o: statistics.fmean(r[3] for r in rows if r[0] == o) for o in {r[0] for r in rows}}
-        self.known = {(o, t): (works, new - middle[o]) for o, t, works, new in rows}
-        self.objects = sorted(middle)
-        x = np.array([traits(o, t) for o, t in self.known])
-        self.middle, self.wide = x.mean(0), x.std(0)
-        x, y = (x - self.middle) / self.wide, np.array(list(self.known.values()))
-        owner = np.array([o for o, _ in self.known])
-        self.works = {o: logistic(x[owner != o], (y[owner != o, 0] >= 0.75).astype(float), 3.0) for o in self.objects}
-        self.new = {o: np.linalg.solve(x[owner != o].T @ x[owner != o] + 3 * np.eye(x.shape[1]), x[owner != o].T @ y[owner != o, 1]) for o in self.objects}
+        self.known = {(o, t): (works, new) for o, t, works, new in rows if memory().ids.get(t) in memory().things}
+        self.objects = sorted({o for o, _ in self.known})
+        self.owner = np.array([o for o, _ in self.known])
+        self.x = np.array([traits(o, t) for o, t in self.known])
+        self.middle, self.wide = self.x.mean(0), self.x.std(0)
+        works, new = np.array(list(self.known.values())).T
+        self.works, self.new, self.both = (works >= 0.75).astype(float), new, ((works >= 0.75) & (new > 0)).astype(float)
+        z = (self.x - self.middle) / self.wide
+        self.rules = {}
+        for o in self.objects:
+            rest = self.owner != o
+            line = np.linalg.solve(z[rest].T @ z[rest] + SMALL * np.eye(z.shape[1]), z[rest].T @ (new[rest] - new[rest].mean()))
+            self.rules[o] = logistic(z[rest], self.works[rest], SMALL), np.append(line, new[rest].mean()), logistic(z[rest], self.both[rest], SMALL)
 
-    def expected(self, object: str, thing: str) -> tuple[float, float]:
-        x = (np.array(traits(object, thing)) - self.middle) / self.wide
-        return float(1 / (1 + math.exp(-(x @ self.works[object][:-1] + self.works[object][-1])))), float(x @ self.new[object])
+    def of(self, object: str, thing: str) -> tuple[float, float, float]:
+        """Works, originality, and works while more original than people's mean."""
+        if got := self.known.get((object, thing)):
+            return *got, float(got[0] == 1 and got[1] > 0)
+        z = np.append((np.array(traits(object, thing)) - self.middle) / self.wide, 1.0)
+        works, new, both = (float(z @ b) for b in self.rules[object])
+        return soft(works), new, soft(both)
 
-    def of(self, object: str, thing: str) -> tuple[float, float]:
-        return self.known.get((object, thing)) or self.expected(object, thing)
+    def learn(self, goal: np.ndarray, left: str | None = None) -> dict[str, float]:
+        """Weights of the engine's clues per unit of each clue, without the marks of one object."""
+        names = list(uses.WORKS)[1:]
+        x, use = self.x[:, : len(names)], self.owner != left
+        z = (x - x.mean(0)) / x.std(0)
+        *b, start = logistic(z[use], goal[use], SMALL)
+        if goal is self.both:
+            for name, share in TIED.items():
+                b[names.index(name)] += TIE * share
+        b = np.array(b) / x.std(0)
+        return {"start": float(start - b @ x.mean(0))} | dict(zip(names, map(float, b)))
 
 
 @lru_cache(maxsize=1)
@@ -199,25 +220,17 @@ def people_said() -> dict:
     return named(False)
 
 
-def first_twenty(weights: dict[str, float]) -> dict[str, list[str]]:
-    m = memory()
-    return {o: [i.thing for i in uses.imagine(m, m.find(o), IDEAL, enough=20, weights=weights)] for o in marks().objects}
-
-
 def quality(ideas: dict[str, list[str]]) -> dict[str, float]:
     """Of the first twenty ideas for every object: how many a person named, two people named, work, are new, are both."""
     m, told = memory(), people_said()
     who = [[len(told[o].get(m.ids[t], ())) for t in things] for o, things in ideas.items()]
     got = [marks().of(o, t) for o, things in ideas.items() for t in things]
+    works, new, both = (statistics.fmean(c) for c in zip(*got))
     return {
         "hits": statistics.fmean(sum(n > 0 for n in w) / 20 for w in who), "named by two": statistics.fmean(sum(n > 1 for n in w) / 20 for w in who),
-        "works": statistics.fmean(w for w, _ in got), "original": statistics.fmean(n for _, n in got),
-        "both": statistics.fmean(w * (n > 0.3) for w, n in got), "marked": statistics.fmean((o, t) in marks().known for o, things in ideas.items() for t in things),
+        "works": works, "original": new, "both": both,
+        "marked": statistics.fmean((o, t) in marks().known for o, things in ideas.items() for t in things),
     }
-
-
-def weighed(weights: dict[str, float]) -> dict[str, float]:
-    return quality(first_twenty(weights))
 
 
 def show(q: dict[str, float]) -> str:
@@ -225,21 +238,18 @@ def show(q: dict[str, float]) -> str:
 
 
 def learn_uses(pool) -> None:
-    told = [(marks().expected(o, t)[0], works) for (o, t), (works, _) in marks().known.items()]
-    fifth = lambda a: [w for p, w in told if a <= p < a + 0.2]
-    print("chance expected and share that works:", " ".join(f"{a + 0.1:.1f}:{statistics.fmean(fifth(a)):.2f}" for a in (0, 0.2, 0.4, 0.6, 0.8)))
-    grid = [
-        {"start": 0.3 + 3 * common, "told": 1.0, "alike": alike, "body": body, "larger": -larger, "common": -common, "new": new}
-        for alike, body, larger, common, new in itertools.product((1.0, 1.5, 2.0, 3.0), (0.05, 0.1), (0.2, 0.4), (0.0, 0.1, 0.2, 0.3), (1.0, 1.25, 1.5, 2.0, 2.5))
-    ]
-    before = {"start": 0.1, "told": 1.0, "alike": 3.0, "body": 0.1, "larger": 0.0, "common": 0.0, "new": 2.5}
-    rows = list(zip(pool.map(weighed, [before, uses.WEIGHTS, *grid], chunksize=2), [before, uses.WEIGHTS, *grid]))
-    print("before the marks:", before, show(rows[0][0]))
-    print("uses in the code:", uses.WEIGHTS, show(rows[1][0]))
-    print("   what works most, with as many hits and as original as before:")
-    good = [r for r in rows[2:] if r[0]["hits"] >= rows[0][0]["hits"] and r[0]["original"] >= rows[0][0]["original"] - 0.05]
-    for q, weights in sorted(good, key=lambda r: -r[0]["works"])[:5]:
-        print("  ", weights, show(q))
+    got = marks()
+    for name, goal, now in (("works", got.works, uses.WORKS), ("worth", got.both, uses.WORTH)):
+        areas = []
+        for o in got.objects:
+            b, here = got.learn(goal, o), got.owner == o
+            score = got.x[here][:, : len(b) - 1] @ np.array(list(b.values())[1:])
+            if 0 < goal[here].sum() < here.sum():
+                areas.append(under_curve(list(score[goal[here] == 1]), list(score[goal[here] == 0])))
+        print(f"{name} in the code:", {k: round(v, 2) for k, v in now.items()})
+        print("   learned:", {k: round(v, 2) for k, v in got.learn(goal).items()}, f"area on objects left out {statistics.fmean(areas):.3f}")
+    m = memory()
+    print("   first twenty:", show(quality({o: [i.thing for i in uses.imagine(m, m.find(o), IDEAL, enough=20)] for o in got.objects})))
 
 
 LEARN = {"people": learn_people, "new": learn_new, "suits": learn_suits, "sure": learn_sure, "uses": learn_uses}

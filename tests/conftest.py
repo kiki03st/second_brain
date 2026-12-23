@@ -1,9 +1,14 @@
+import json
+import math
 import shutil
+import sqlite3
+import statistics
 
 import pytest
 
 from brain import DATA_DIR
 from brain.__main__ import main
+from brain.calc.creative.memory import INDEX, SCHEMA, blob, unit
 
 
 @pytest.fixture
@@ -25,3 +30,65 @@ def cli(capsys):
         return code, captured.out, captured.err
 
     return run
+
+
+# ---- creative thinking
+
+# text: meaning as (building, food, cloth, tool, animal)
+WORDS = {
+    "cottage": (9, 1, 0, 0, 0), "swiss": (3, 5, 0, 1, 1), "cake": (0, 9, 0, 0, 0), "cheese": (1, 8, 0, 0, 2), "house": (9, 0, 0, 1, 0),
+    "chocolate": (0, 9, 1, 0, 0), "army": (1, 0, 1, 3, 0), "brick": (7, 0, 0, 3, 0), "stone": (6, 0, 0, 4, 1), "doorstop": (4, 0, 0, 5, 0),
+    "paperweight": (2, 0, 0, 7, 0), "hat": (0, 0, 9, 1, 0), "cap": (0, 0, 9, 1.2, 0), "wall": (9, 0, 0, 2, 0), "dog": (1, 1, 0, 0, 9),
+    "bread": (0, 8, 0, 1, 0), "hammer": (1, 0, 0, 9, 0), "stop": (1, 0, 0, 2, 1), "hold": (0, 0, 2, 4, 0), "build": (8, 0, 0, 4, 0),
+}
+EDGES = [  # kind, from, to, strength
+    ("comp", "cottage", "cheese", 1), ("comp", "swiss", "cheese", 1), ("comp", "cheese", "cake", 1), ("comp", "swiss", "army", 1),
+    ("comp", "chocolate", "cake", 1), ("comp", "swiss", "chocolate", 1), ("assoc", "cottage", "house", 0.5), ("assoc", "cake", "chocolate", 0.3),
+    ("assoc", "house", "cottage", 0.2), ("assoc", "bread", "cheese", 0.2), ("assoc", "brick", "wall", 0.6), ("assoc", "hat", "cap", 0.4),
+    ("assoc", "brick", "house", 0.2), ("act", "brick", "build", 0.7), ("act", "brick", "stop", 0.1), ("made", "brick", "stone", 1), ("made", "wall", "stone", 1),
+]
+SERVED = [  # who says so, what served, as what, how many say so
+    ("people", "stone", "doorstop", 9), ("people", "hat", "doorstop", 1), ("people", "stone", "paperweight", 5), ("people", "brick", "paperweight", 30),
+    ("people", "cake", "hat", 1), ("people", "cake", "cap", 1), ("people", "stone", "wall", 3),
+    ("text", "brick", "doorstop", 7), ("text", "brick", "house", 4), ("text", "stone", "doorstop", 5), ("text", "stone", "hammer", 4),
+    ("text", "bread", "doorstop", 3), ("text", "bread", "dog", 2), ("text", "hat", "cap", 9),
+]
+THINGS = ("brick", "stone", "doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "dog", "bread")
+KOREAN = {"brick": "벽돌", "stone": "돌", "hat": "모자", "wall": "벽", "house": "집", "cheese": "치즈", "bread": "빵"}
+SENSES = [("벽돌", "brick", "집을 짓는 네모난 돌."), ("돌", "stone", "바위의 조각."), ("모자", "hat", "머리에 쓰는 것."), ("모자", "cap", "챙이 있는 것.")]
+COMPOUNDS = [("김치", "찌개"), ("된장", "찌개"), ("부대", "찌개"), ("배추", "김치")]
+
+
+@pytest.fixture
+def memory_file(tmp_path):
+    """A memory for creative thinking that is small enough to check by hand."""
+    path = tmp_path / "memory.sqlite"
+    db = sqlite3.connect(path)
+    db.executescript(SCHEMA + INDEX)
+    ids = {w: n for n, w in enumerate(WORDS, 1)}
+    vectors = {w: unit(list(map(float, v))) for w, v in WORDS.items()}
+    db.executemany("insert into word values (?, ?, 1, 6, 3, 4.5, ?)", [(ids[w], w, blob(v)) for w, v in vectors.items()])
+    db.executemany("insert into edge values (?, ?, ?, ?)", [(k, ids[a], ids[b], w) for k, a, b, w in EDGES])
+    db.executemany("insert into use values (?, ?, 'test')", [(ids["brick"], "build a wall")])
+    middle = [statistics.fmean(c) for c in zip(*vectors.values())]
+    skills = {"build": [1.0, 0, 0, 0.5, 0], "hold": [0, 0, 1.0, 1.0, 0], "eat": [0, 1.0, 0, 0, 0]}
+    profile = lambda v: [math.sumprod(s, [a - b for a, b in zip(v, middle)]) for s in skills.values()]
+    db.executemany("insert into skill values (?, ?, 1.0)", [(a, blob(v)) for a, v in skills.items()])
+    db.executemany("insert into served values (?, ?, ?, ?)", [(who, ids[a], ids[b], n) for who, a, b, n in SERVED])
+    told = [(a, b, n) for who, a, b, n in SERVED if who == "text"]
+    usual, rare = (lambda t: sum(n for _, b, n in told if b == t)), (lambda t: math.log(40 / (1 + sum(b == t for _, b, _ in told))))  # as if forty things had served as something
+    db.executemany("insert into thing values (?, ?, ?, ?, ?)", [
+        (ids[t], math.hypot(*profile(vectors[t])), usual(t), rare(t), math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == t))) for t in THINGS
+    ])
+    about = {"middle": middle, "taste": [0.0] * 5, "body": {"large": [[1.0, 0, 0, 0, 0], 0.4]}}
+    db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in about.items()])
+    takes = {"doorstop": (-0.5, unit([1.0, 0, 0, 2.0, 0])), "cap": (-0.5, unit([0, 0, 1.0, 0, 0]))}
+    db.executemany("insert into takes values (?, ?, ?)", [(ids[use], start, blob(v)) for use, (start, v) in takes.items()])
+    db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in KOREAN.items()])
+    db.executemany("insert into ko values (?, '명사', 1, 0, ?, '', ?, ?)", [(ko, en, gloss, en) for ko, en, gloss in SENSES])
+    nouns = {ko: n for n, ko in enumerate(("김치", "된장", "배추", "부대", "찌개"), len(ids) + 1)}
+    db.executemany("insert into word values (?, ?, 0, 0, 0, 0, null)", [(n, ko) for ko, n in nouns.items()])
+    db.executemany("insert into edge values ('comp', ?, ?, 1)", [(nouns[a], nouns[b]) for a, b in COMPOUNDS])
+    db.commit()
+    db.close()
+    return path

@@ -14,8 +14,11 @@ python -m brain show <region>                  # one region: 상위 chain, 하�
 python -m brain validate                       # counts and OK, or every error and exit 1
 python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus WORD] [--role ID ...]
                        [--urgent] [--goal TEXT] [--idle] [--body] [--conflict] [--surprise]
-                       [--sleep] [--memory PATH]
+                       [--sleep] [--memory PATH] [--question TEXT]
                                                # pass an outside input through its thalamic relay
+python -m brain create [--cut A:B ...] [--person SEED] [--memory PATH]
+                       uses OBJECT [-n N] | link CUE CUE ... | apart | free WORD
+                                               # think of something new, in Korean or English
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
 ```
@@ -51,6 +54,18 @@ done so far and `결과  실패  <reason>`. The exit code still follows the rela
 exits 2 and lists the roles. `show` lists each circuit role step a region is on, and `validate`
 counts the circuit roles.
 
+`create` walks the creative thinking role through the structure and then does its calculation
+(`brain/calc/creative/`), as far as the structure still allows it. `uses` finds new uses for an
+object, `link` one word that goes with all the cues, `apart` ten words as different from each other
+as possible, `free` the first words that come to mind. It prints the question (`물음`, with the sense
+it took and the others), one line per segment of the role, which of the four stages of the
+calculation are on (`계산`), and the ideas (`생각`) with the chance that they work, how original people
+would find them and what brought them to mind. `--cut ctx-10d:ctx-10v` leaves a connection out for
+this run, and the stage that needs it is off. `--person 3` thinks like one simulated person instead
+of the ideal thinker. No language model is involved and nothing is sent anywhere. It needs a memory
+file, which the repository does not hold (see "The memory of creative thinking"); without it, or for
+a word the memory does not know, it exits 2 with the reason.
+
 `--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
 or failed relay, a failed attention route, another role's failure) is paired, and a learned cue that
@@ -73,6 +88,8 @@ brain/data/
   roles/sensory_relay.toml       sensory relay: input kind, relay nucleus, target area, default gate
   roles/attention.toml           attention: routes (attention region ... sensory area), match rule
   roles/<role>.toml              every other file: one circuit role (sensory_processing.toml first)
+  creative/served.tsv            generated: what served as what in web text, out of C4 (ODC-BY 1.0)
+  creative/ko.toml               Korean names chosen by hand for the words of creative thinking
 ```
 
 The loader (`brain/load.py`) reads every `*.toml` in `regions/`, `connections/` and `networks/`,
@@ -153,6 +170,9 @@ parts:
    A segment with `if_reached = true` runs only when an earlier result points at its last region.
    A segment with `after_step = N` runs only when step N ran without a break.
    A segment with `needs = "..."` runs only when the role's module says that condition holds.
+   A `[[stage]]` row (`step`, `does`, `source`, `note`) says what a step computes for the
+   calculation behind the role. The stage is there only when that step ran without a break
+   (`brain/circuit.py: able`). `creative_thinking` is the example.
    earlier segment reaches. The loader does not check connections, so a lesioned brain validates.
 2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, state, outcome)` that
    returns `run_role(brain, "<role id>", reached(outcome))`. It names no region. A role that starts
@@ -191,3 +211,18 @@ python tools/import_tractography.py    # also prints the weight distribution beh
 
 Each importer is deterministic: the same raw files give byte-identical output, and a test checks
 that the committed files match.
+
+## The memory of creative thinking
+
+```
+python tools/fetch_creative.py         # 1.3 GB of word norms, vectors and dictionaries into .cache/creative/src/
+python tools/build_creative.py         # .cache/creative/memory.sqlite, 4 minutes, 230 MB
+python tools/fetch_creative.py --tests # the data of people that bench/run_creative.py checks against
+python tools/count_served.py           # makes served.tsv again: reads 1,024 files of C4 as a stream, hours
+```
+
+The memory is built from public data, some of it under licences that forbid passing it on, so it
+stays out of the repository. `served.tsv` holds counts of word pairs only. It contains information
+from [C4](https://huggingface.co/datasets/allenai/c4), which is made available under the
+[ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). How well the calculation
+does against people is in `docs/bench/creativity.md`.

@@ -4,6 +4,7 @@ import os
 import sys
 from pathlib import Path
 
+from brain import create
 from brain.circuit import NotStarted, RoleFailed, RoleResult
 from brain.load import DATA_DIR, ValidationError, load
 from brain.model import GATES, Brain, Port
@@ -325,6 +326,7 @@ def main(argv: list[str] | None = None) -> int:
     relay_parser.add_argument(
         "--memory", type=Path, metavar="PATH", help="threat memory file, read and updated (state for threat learning)"
     )
+    create.add_parser(commands)
     args = parser.parse_args(argv)
 
     try:
@@ -334,7 +336,7 @@ def main(argv: list[str] | None = None) -> int:
             print(error, file=sys.stderr)
         print(f"오류 {len(e.errors)}개", file=sys.stderr)
         return 1
-    return {"tree": tree, "show": show, "validate": validate, "relay": relay_cmd}[args.command](brain, args)
+    return {"tree": tree, "show": show, "validate": validate, "relay": relay_cmd, "create": create.create}[args.command](brain, args)
 
 
 if __name__ == "__main__":

@@ -69,6 +69,12 @@ TESTS = (  # the same columns; read by bench/cr_data.py, never by the build
     ("bowl.xlsx", RAW + "ghydsgaaa/Cambridge-AUT-dataset/12af050547d3775e6e05c3a3906e11914b04a130/data/bowl AUT dataset.xlsx", "f8caa57cdebe1d8f19257c88e56c5346415f5289897efaa10f4150508341ac2d", "rated uses of a bowl, Sun 2023, CC BY-NC-ND 4.0"),
     ("published.zip", RAW + "massivetexts/llm_aut_study/bb952606c4167c4352c8240b7d02b88af3e6d669/results/evaluation.zip", "fa4bf60b069c67a3ab9a39bb7d67880e2d12f4b169a3b237fe42e97937b41184", "rated uses in the order they were given, scores of published judges, Organisciak 2023, MIT"),
 )
+MANY = "https://huggingface.co/datasets/rebeaty/aut-multilingual/resolve/60034d703d4f08810b3fabffa70743f474bc6163/"
+TESTS += tuple((f"many_{part}.jsonl", f"{MANY}{part}.jsonl", sha, "rated uses of 176 things in several languages, no licence stated") for part, sha in (
+    ("train", "dfa4b4b78a9d3b5425285b2b1ff1e81e8dbccf78769484ed4730ba10a7112750"),
+    ("validation", "429522554cb94108ce0e69d32a2f019ee93e221ebeb4289447962fdcaba3bfa5"),
+    ("test", "43123a1bd08f030f25109da82efcc6a413557fc2c441a37dd63870dec4bf2cee"),
+))
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)

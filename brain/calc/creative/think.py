@@ -1,8 +1,11 @@
-"""One process for every kind of creative thinking: search, judge, say, switch, over and over.
+"""One process for every kind of creative thinking: search, judge, value, switch, over and over.
 
     search   some things come to mind along one way, the stronger their link the likelier
-    judge    each is weighed; what does not work is dropped for good, the best of the rest is said
-    switch   the next turn takes another way
+    judge    each is weighed; what does not work is dropped for good
+    value    the best of the rest is said
+    switch   a turn that brought less than the turns before it did on average was the last one along its way
+
+The rule for switching is how people leave a patch of their memory (marginal value theorem; Hills, Jones and Todd 2012).
 
 Two things carry over from one turn to the next. What is like something already said counts less, and what just
 came to mind pulls what goes with it: in people's lists a word brings the very next one eight times as often as
@@ -26,16 +29,17 @@ PULL = 20.0  # how much more easily something comes to mind when everyone says i
 class Mind:
     gain: float = 1.0  # how closely search follows the strongest links; 0 is aimless
     reach: int = 5  # how many things come to mind in one turn
-    strict: float = 0.5  # what an idea has to be worth to be said, 0 to 1
+    strict: float = 0.5  # how well an idea has to work to be said, 0 to 1
     hold: float = 0.5  # how much less something counts when it is just like what was said
 
 
 @dataclass(frozen=True)
 class Task:
     ways: Mapping[str, Field]  # where to look
-    worth: Callable[[int], float]  # how well a thing does, 0 to 1
+    worth: Callable[[int], float]  # what a thing is worth, 0 to 1
     like: Callable[[int, int], float]  # how much two things are one idea, 0 to 1
     leads: Callable[[int], Field] = lambda thing: {}  # what a thing makes people think of, shares of people
+    works: Callable[[int], float] | None = None  # how well a thing works, 0 to 1, where that is not all it is worth
 
 
 @dataclass(frozen=True)
@@ -68,7 +72,7 @@ def think(
 ) -> list[Find]:
     """Everything that was judged, in order, in at most `time` turns.
 
-    `cut` names what is missing: "judge" (all works), "value" (the first that works is said, not the best), "switch"
+    `cut` names what is missing: "judge" (all works, all is worth the same), "value" (the first that works is said, not the best), "switch"
     (the next turn goes on the same way and nothing said is held down) or a way. `held` are things somebody put in
     one's head: until a break after `rest` turns they and what goes with them keep coming to mind, also when they are
     no good.
@@ -76,12 +80,14 @@ def think(
     left = {name: {w: s for w, s in field.items() if s > 0} for name, field in task.ways.items() if name not in cut}
     names = list(left)
     hold = 0.0 if "switch" in cut else mind.hold
+    works = task.works or task.worth
     said: list[int] = []
     close: dict[int, float] = {}  # how like something said a thing is, kept up to date for the things judged so far
-    weighed: dict[int, float] = {}
+    weighed: dict[int, tuple[float, float]] = {}  # how well it works, what it is worth
     out: list[Find] = []
     last: int | None = None
     now, turn = 0, 0
+    paid = 0.0  # what all turns brought together
     while names and now < time and (enough is None or len(said) < enough):
         name = names[turn % len(names)]
         field = left[name]
@@ -99,24 +105,26 @@ def think(
         now += 1
         for w in batch:
             if w not in weighed:
-                weighed[w] = 1.0 if "judge" in cut else task.worth(w)
+                weighed[w] = (1.0, 1.0) if "judge" in cut else (works(w), task.worth(w))
                 close[w] = max((task.like(w, s) for s in said), default=0.0)
-        value = {w: weighed[w] * (1.0 - hold * close[w]) for w in batch}
-        last = max(batch, key=value.__getitem__)  # of equals the one that came first
-        if "value" in cut:
-            last = next((w for w in batch if value[w] >= mind.strict), last)
+        fresh = {w: 1.0 - hold * close[w] for w in batch}
+        value = {w: weighed[w][1] * fresh[w] for w in batch}
+        good = [w for w in batch if weighed[w][0] * fresh[w] >= mind.strict]
+        last = good[0] if good and "value" in cut else max(good or batch, key=value.__getitem__)  # of equals the first
         for w in batch:
-            keep = w == last and value[w] >= mind.strict
-            if keep or (value[w] < mind.strict and w not in stuck):
+            keep = w == last and last in good
+            if keep or (w not in good and w not in stuck):
                 out.append(Find(now, name, w, value[w], keep))
                 for other in left.values():
                     other.pop(w, None)
-        if value[last] >= mind.strict:
+        if last in good:
             said.append(last)
             for w in close:
                 close[w] = max(close[w], task.like(w, last))
-        if "switch" not in cut:
+        got = value[last] if last in good else 0.0
+        if "switch" not in cut and got <= paid / max(1, now - 1):
             turn += 1
+        paid += got
     return out
 
 

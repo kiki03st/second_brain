@@ -3,6 +3,7 @@
     python bench/run_creative.py                     all of them on the choosing part, a rehearsal
     python bench/run_creative.py link judge          some of them
     python bench/run_creative.py --confirm           on the confirming part, written to runs/creative/confirm.json
+    python bench/run_creative.py --again uses        the confirming part once more after a repair, to confirm_again.json
 
 On the choosing part the numbers are too good wherever the model learned from that part. The confirming part is meant to
 be read once: the run refuses to replace a result that is already there.
@@ -33,9 +34,9 @@ from emit import CACHE
 from brain.calc.creative import apart, free, judge, link, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import person
-from brain.calc.creative.think import Mind
+from brain.create import IDEAL as THINKERS
 
-IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)  # all the time in the world, everything weighed
+IDEAL = THINKERS["uses"]
 SECOND = 8 / 15  # turns in a second, set on the choosing part
 CROWD = 300  # simulated people per question
 DRAWS = 2000
@@ -180,12 +181,16 @@ def measure_judge(pool, confirm: bool) -> dict:
 def named(confirm: bool) -> dict[str, dict[int, set[str]]]:
     """For every object the things people turned it into, with who said so. Where nobody is named every answer counts
     as another person's."""
-    m = memory()
     if confirm:
         answers = [(u.object, u.person, u.answer) for u in cr_data.uses(True)]
         answers += [("bowl", str(i), a) for i, (a, _) in enumerate(cr_data.bowl())]
     else:
         answers = [(o, str(i), a) for i, (o, a, _) in enumerate(ratings())]
+    return things_in(answers)
+
+
+def things_in(answers) -> dict[str, dict[int, set[str]]]:
+    m = memory()
     out: dict[str, dict[int, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
     for object, who, answer in answers:
         got = thing(answer, m.ids)
@@ -216,6 +221,68 @@ def measure_uses(pool, confirm: bool) -> dict:
         "objects": len(hits), "named by two": statistics.fmean(share(o, ideas[o]["mind"], 2) for o in told),
         "a person's things that another person named": statistics.fmean(own),
         "hits": hits, "ideas": {o: i["mind"] for o, i in ideas.items()},
+    }
+
+
+# ---- do the ideas belong to the object: H1, H2, H3, H5 (H4 is bench/blind_rating.py)
+
+
+@lru_cache(maxsize=1)
+def commonest() -> list[int]:
+    """The fixed list: the twenty things people named most for the twenty-one objects that were read first."""
+    count: collections.Counter = collections.Counter()
+    for told in (named(False), named(True)):
+        for things in told.values():
+            for t, who in things.items():
+                count[t] += math.log1p(len(who))
+    m = memory()
+    return [t for t, _ in sorted(count.items(), key=lambda x: (-x[1], x[0])) if t in m.things][:20]
+
+
+def own_and_other(lists: dict[str, list[int]], told: dict[str, dict[int, set[str]]]) -> list[tuple[float, float]]:
+    """Per object the share of its list that people named for it, and for the other objects."""
+    share = lambda things, o: sum(t in told[o] for t in things) / len(things)
+    return [(share(things, o), statistics.fmean(share(things, p) for p in lists if p != o)) for o, things in lists.items()]
+
+
+def half_and_half(told: dict[str, dict[int, set[str]]], seed: int) -> tuple[float, float]:
+    """The same of people: the twenty things one half of them named most, looked up in what the other half named for this
+    object and in what everybody named for the others."""
+    rng, rows = random.Random(seed), []
+    for o, things in told.items():
+        who = sorted({w for s in things.values() for w in s})
+        half = set(rng.sample(who, len(who) // 2))
+        count = {t: len(s & half) for t, s in things.items()}
+        top = sorted((t for t in count if count[t]), key=lambda t: (-count[t], rng.random()))[:20]
+        rest = {t for t, s in things.items() if s - half}
+        rows.append((sum(t in rest for t in top) / len(top), statistics.fmean(sum(t in told[p] for t in top) / len(top) for p in told if p != o)))
+    return tuple(statistics.fmean(c) for c in zip(*rows))
+
+
+def measure_belongs(pool, confirm: bool) -> dict:
+    """On the fifteen things nobody read before, or on the choosing objects. There the measure leans against the engine,
+    which knows what people said about the other objects; bench/creative_repair.py does without."""
+    m = memory()
+    said = cr_data.fifteen(m.find) if confirm else [cr_data.Use(o, str(i), None, a, s) for i, (o, a, s) in enumerate(ratings()) if o != "backpack"]
+    told = things_in((u.object, u.person, u.answer) for u in said)
+    objects = sorted(told)
+    ideas = {o: [m.ids[t] for t in i["mind"]] for o, i in zip(objects, pool.map(first_ideas, objects))}
+    rows = own_and_other(ideas, told)
+    people = [half_and_half(told, seed) for seed in range(20)]
+    difference = lambda r: statistics.fmean(a - b for a, b in r)
+    shared = [len(set(ideas[a]) & set(ideas[b])) / 20 for a in objects for b in objects if a < b]
+    fixed = own_and_other({o: commonest() for o in objects}, told)
+    marks = list(pool.map(rate, [(u.object, u.answer) for u in said], chunksize=50))
+    pairs = [(new, u.score) for u, (new, _) in zip(said, marks)]
+    return {
+        "answers": len(said), "objects": len(objects),
+        "H1 belongs": difference(rows), "H1 95%": spread(rows, difference), "own and other": [statistics.fmean(c) for c in zip(*rows)],
+        "people belong": difference(people), "people, own and other": [statistics.fmean(c) for c in zip(*people)],
+        "H2 in common": statistics.fmean(shared),
+        "H3 fixed list named": statistics.fmean(a for a, _ in fixed), "objects above it": sum(r[0] > f[0] for r, f in zip(rows, fixed)),
+        "H5 correlation": correlation(pairs), "H5 95%": spread(pairs, correlation),
+        "within objects": {o: correlation([p for p, u in zip(pairs, said) if u.object == o]) for o in objects},
+        "by object": {o: [*r, f[0]] for o, r, f in zip(objects, rows, fixed)}, "ideas": {o: [m.texts[t] for t in things] for o, things in ideas.items()},
     }
 
 
@@ -350,7 +417,7 @@ def measure_break(pool, confirm: bool) -> dict:
 
 # ---- cutting a stage: F3
 
-CUTS = {"nothing": (), "search": ("seen", "does", "shares"), "judge": ("judge",), "switch": ("switch",)}
+CUTS = {"nothing": (), "search": uses.WAYS[:-1], "judge": ("judge",), "switch": ("switch",)}  # one way is left, or there is nothing to count
 
 
 @lru_cache(maxsize=1)
@@ -433,7 +500,7 @@ def measure_life(pool, confirm: bool) -> dict:
 
 
 MEASURES = {
-    "link": measure_link, "judge": measure_judge, "uses": measure_uses, "apart": measure_apart, "free": measure_free,
+    "link": measure_link, "judge": measure_judge, "uses": measure_uses, "belongs": measure_belongs, "apart": measure_apart, "free": measure_free,
     "later": measure_later, "break": measure_break, "cut": measure_cut, "life": measure_life,
 }
 
@@ -441,20 +508,23 @@ MEASURES = {
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("measures", nargs="*", choices=[*MEASURES, []], help="all when none is named")
-    parser.add_argument("--confirm", action="store_true", help="read the confirming part")
+    read = parser.add_mutually_exclusive_group()
+    read.add_argument("--confirm", action="store_true", help="read the confirming part")
+    read.add_argument("--again", action="store_true", help="read the confirming part again, after a repair")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
-    path = OUT / ("confirm.json" if args.confirm else "rehearsal.json")
+    path = OUT / ("confirm.json" if args.confirm else "confirm_again.json" if args.again else "rehearsal.json")
+    confirm = args.confirm or args.again
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     wanted = args.measures or list(MEASURES)
-    if args.confirm and (done := [w for w in wanted if w in out]):
+    if confirm and (done := [w for w in wanted if w in out]):
         print(f"already read once: {', '.join(done)}", file=sys.stderr)
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(args.jobs) as pool:
         for name in wanted:
             start = time.time()
-            out[name] = rounded(MEASURES[name](pool, args.confirm))
+            out[name] = rounded(MEASURES[name](pool, confirm))
             if detail := out[name].pop("detail", None):  # names test problems, which may not go into the repository
                 (cr_data.SRC / f"{name}_{path.name}").write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
             path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

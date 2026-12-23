@@ -1,8 +1,9 @@
 """Creative thinking, first and second round on the choosing part: every technique alone, then every combination.
 
-    python bench/creative_rounds.py link uses judge
+    python bench/creative_rounds.py link judge
 
-Needs numpy, which the brain itself does not. Writes runs/creative/rounds.json.
+Needs numpy, which the brain itself does not. Writes runs/creative/rounds.json. The rounds of the uses in that file are of
+the first engine and were made at commit 8992aac; those of the engine in use are in bench/creative_repair.py.
 """
 
 import collections
@@ -20,10 +21,9 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
 from creative_answers import ratings, thing
-from run_creative import IDEAL, OUT, memory, rounded
+from run_creative import OUT, memory, rounded
 
-from brain.calc.creative import judge, link, uses
-from brain.calc.creative.think import Task, think
+from brain.calc.creative import judge, link
 from brain.calc.creative.words import GRAMMAR, tokens
 
 
@@ -79,60 +79,6 @@ def link_rounds() -> dict:
         best = max(itertools.product(*(tries[k] for k in combo), SLACKS), key=lambda w: (right[combo, w, "first"], right[combo, w, "ten"]))
         rows.append([" + ".join(combo), right[combo, best, "first"] / len(problems), right[combo, best, "ten"] / len(problems), list(best)])
     return {"columns": ["techniques", "right first", "right in ten", "weights and slack"], "rows": rows}
-
-
-def uses_rounds() -> dict:
-    """Of the first 20 things: share a person also named, share two named, mean rating of those hits. Seven ways to search,
-    each alone in the order of its own strength, then every combination with the judge of the final model."""
-    m = memory()
-    told = collections.defaultdict(lambda: collections.defaultdict(list))
-    for object, answer, score in ratings():
-        if (t := thing(answer, m.ids)) and t != object and object != "backpack":
-            told[object][m.ids[t]].append(score)
-
-    def shared(object: int, kinds) -> dict[int, float]:
-        out: dict[int, float] = {}
-        for kind in kinds:
-            for trait, w in m.out(kind, object).items():
-                alike = m.into(kind, trait)
-                for t, x in alike.items():
-                    if t in m.things and t != object:
-                        out[t] = out.get(t, 0.0) + w * x / math.log(2 + len(alike))
-        return out
-
-    def broad(object: int) -> dict[int, float]:
-        others = {o for o in m.objects if o != m.texts[object]}
-        return {t: n for t, seen in m.turned.items() if t in m.things and t != object if (n := sum(o in others for o in seen))}
-
-    ways = {
-        "memory": lambda o: uses.comes(m, o), "property": lambda o: shared(o, ("prop",)), "material": lambda o: shared(o, ("made", "part")),
-        "action": lambda o: uses.does(m, o), "broad": broad, "case": lambda o: uses.seen(m, o),
-        "vector": lambda o: {t: max(m.near(o, t), 1e-3) ** 4 for t in m.things if t != o},
-    }
-    fields = {o: {k: uses.widest({t: s for t, s in f(m.find(o)).items() if not uses.itself(m, m.find(o), t)}) for k, f in ways.items()} for o in told}
-
-    def worth(object: int, t: int) -> float:
-        return uses.worth(m, object, t)
-
-    def marks(picked) -> list[float]:
-        hits, two, mean = [], [], []
-        for o, things in picked.items():
-            hit = [told[o][t] for t in things if t in told[o]]
-            hits.append(len(hit) / 20)
-            two.append(sum(len(h) > 1 for h in hit) / 20)
-            mean += [statistics.fmean(h) for h in hit]
-        return [statistics.fmean(hits), statistics.fmean(two), statistics.fmean(mean) if mean else 0.0]
-
-    alone = [[k, *marks({o: list(fields[o][k])[:20] for o in told})] for k in ways]
-    rows = []
-    for combo in combinations(ways):
-        picked = {}
-        for o in told:
-            i = m.find(o)
-            task = Task({k: fields[o][k] for k in combo}, lambda t, i=i: worth(i, t), lambda a, b: uses.like(m, a, b))
-            picked[o] = [f.word for f in think(task, IDEAL, enough=20) if f.said]
-        rows.append([" + ".join(combo), *marks(picked)])
-    return {"columns": ["ways", "hits", "named by two", "rating of the hits"], "alone": alone, "rows": rows}
 
 
 def judge_rounds() -> dict:
@@ -197,7 +143,7 @@ def judge_rounds() -> dict:
     return {"columns": ["signals", "within objects", "all answers together"], "rows": rows}
 
 
-ROUNDS = {"link": (link_rounds, lambda r: r[1]), "uses": (uses_rounds, lambda r: r[1]), "judge": (judge_rounds, lambda r: r[1] + r[2])}
+ROUNDS = {"link": (link_rounds, lambda r: r[1]), "judge": (judge_rounds, lambda r: r[1] + r[2])}
 
 
 def main() -> int:

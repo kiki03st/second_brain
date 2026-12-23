@@ -7,22 +7,32 @@ import csv
 import gzip
 import hashlib
 import io
+import json
 import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 from creative_answers import UNSEEN
 from emit import CACHE
 
+from brain.calc.creative.words import GRAMMAR
+
 SRC = CACHE.parent / "creative" / "test"
 NO_ANSWER = {"", "na", "none", "idk", "i dont know", "dont know"}
+FIFTEEN = tuple("barrel basket belt brush bucket candle cardboard fence football hammer marble mirror napkin pen umbrella".split())
+ASKED = re.compile(r"alternative use for the object (.+?) is: (.*)\. Only respond with a whole number 10 to 50\.$", re.S)
+FOREIGN = frozenset(  # small words of the other languages in the same files, those that English has too left out below
+    "der die das und ein eine als zum zur fur von mit den dem auf im ist zu para de el la los las un una como con por del en il di per da "
+    "che come le les des du pour une avec dans sur et au op het een van voor om te als bij met aan na do sie się jako w z i oder um".split()
+) - GRAMMAR
 
 
 @dataclass(frozen=True)
@@ -190,6 +200,20 @@ def bowl() -> list[tuple[str, tuple[float, ...]]]:
         (r["Responses"], tuple(float(r[k]) for k in ("rater1", "rater2", "rater3") if r[k]))
         for r in sheet(SRC / "bowl.xlsx") if r["Responses"].strip()
     ]
+
+
+def fifteen(known: Callable[[str], object]) -> list[Use]:
+    """Rated uses of fifteen things nothing was learned from, to confirm on only. English answers: every word is one the
+    memory knows and none a small word of another language."""
+    out = []
+    for part in ("train", "test", "validation"):
+        lines = [json.loads(line) for line in (SRC / f"many_{part}.jsonl").read_text(encoding="utf-8").splitlines()]
+        for asked, rated in zip(lines[::2], lines[1::2]):
+            object, answer = ASKED.search(asked["content"]).groups()
+            words = re.findall(r"[a-z']+", answer.lower()) if answer.isascii() else []
+            if object.lower() in FIFTEEN and words and not FOREIGN & set(words) and all(w in GRAMMAR or known(w) for w in words):
+                out.append(Use(object.lower(), str(len(out)), None, answer, float(rated["content"]) / 10))
+    return out
 
 
 def ten_words(confirm: bool) -> list[tuple[float, list[str]]]:

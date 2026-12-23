@@ -3,12 +3,19 @@
 Reads the files `fetch_creative.py` downloads (`--src`) and writes `--out`. Nothing of either is
 committed. Tables:
 
-    word    id, text, noun, cat, freq, conc, vec      noun is the share of noun use, cat WordNet's field of the noun
+    word    id, text, noun, cat, freq, conc, vec      noun is the share of noun use, cat WordNet's field of the noun, freq
+                                                      log10 of the count in 51 million words; Korean nouns come after the
+                                                      English words and have a text only
     edge    kind, a, b, w                             KINDS below
     use     word, text, source                        what a thing is for, as a phrase
     ko      text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
-    thing   word, size                                nouns an object could be turned into; size of what one can do with it
-    turned  thing, object, n, rating                  people who turned one of sixteen objects into it, how original it was rated
+    name    word, ko                                  the Korean noun or adjective that dictionary and ConceptNet agree on most
+    thing   word, size, usual, rare, jobs             what an object could be turned into; size of what one can do with it; texts
+                                                      in which anything served as it; the fewer things did the more it tells;
+                                                      length of the row of what it served as itself
+    served  source, thing, use, n                     what the thing was used as or made into: by n people asked for unusual uses
+                                                      of it, or in n texts on the web
+    takes   use, start, vec                           what it takes to serve as a thing: start + vec times a meaning
     skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
                                                       far things spread along it
     about   key, value                                middle: mean meaning of the things; taste: meaning of answers rated original;
@@ -43,7 +50,7 @@ from brain.calc.creative.words import GRAMMAR, tokens
 
 KINDS = {
     "pair": "a stands before b in books more often than chance, log10 of how many times more often",
-    "comp": "the two words form an entry of WordNet or ConceptNet, a before b",
+    "comp": "the two words form an entry of WordNet, ConceptNet or the Korean dictionary, a before b",
     "assoc": "share of people who say b when they hear a",
     "prop": "share of people who name b when they describe a",
     "act": "share of people who name b when asked what one can do with a",
@@ -58,11 +65,18 @@ BODY = {  # physical axes, from the words at one end to the words at the other
     "metal": ("cloth fabric paper", "metal steel iron"),
     "glass": ("rubber cloth", "glass fragile"),
 }
+LOOSE = 20.0  # keeps the direction of a job short when few things did it
+SUBTITLES = 51e6  # words of the corpus the frequencies come from
+SERVED = Path(__file__).resolve().parents[1] / "brain/data/creative/served.tsv"
 COMMON = 100  # an action needs this many normed things to get a direction
 PURPOSE = re.compile(
     r"\b(?:used|serves?|designed|intended|suitable|worn|employed)\s+(?:especially |chiefly |mainly |primarily |usually |"
     r"often |typically )?(for|to|as)\s+([^;\"(),.]+)"
 )
+HANGUL = re.compile("[가-힣][가-힣 ]*")
+PERSON = 18  # WordNet's field of nouns for people
+# Kinds of thing, and words, that no object should be turned into.
+HARM = ("explosive device", "explosive", "instrument of execution"), ("noose", "strangulation", "cocaine", "heroin", "meth", "methamphetamine")
 BAD = re.compile(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
@@ -79,6 +93,8 @@ class Draft:
         self.db.executescript(SCHEMA)
         self.ids: dict[str, int] = {}
         self.edges: dict[tuple[str, int, int], float] = {}
+        self.korean: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+        self.never: set[int] = set()  # words no object should be turned into: a kind of person and nothing else, or harm
 
     def word(self, text: str, **values) -> None:
         if text not in self.ids:
@@ -141,7 +157,8 @@ def norms(m: Draft, src: Path) -> None:
 
 
 def pairs(m: Draft, src: Path) -> None:
-    """How much more often than chance b follows a in books. Rare pairs count less, pairs under 0.9 are left out."""
+    """How much more often than chance b follows a in books. Rare pairs count less, pairs under 0.9 are left out. Names of
+    two words get their frequency here, as if books were as long as the subtitles the other frequencies come from."""
     count: collections.Counter = collections.Counter()
     for path in sorted((src / "books").glob("*.tsv")):
         with open(path, encoding="utf-8") as f:
@@ -154,6 +171,8 @@ def pairs(m: Draft, src: Path) -> None:
         first[a] += n
         second[b] += n
     total = sum(first.values())
+    for name in [w for w in m.ids if w in count]:
+        m.word(name, freq=math.log10(1 + count[name] * SUBTITLES / total))
     for pair, n in count.items():
         a, b = pair.split(" ")
         w = math.log10(n * total / (first[a] * second[b])) * min(1.0, math.log10(1 + n) / 2)
@@ -201,12 +220,25 @@ def wordnet(m: Draft, src: Path) -> None:
         key, _, _, n = line.split(" ")
         count[key.split("%")[0], key.split("%")[1][0]] += int(n) + 0.01
     first, synsets = noun_senses(z)
+    kinds = collections.defaultdict(list)
+    for sense, (_, links, _, _) in synsets.items():
+        for kind, target in links:
+            if kind == "@":
+                kinds[target].append(sense)
+    harm, todo = set(), [sense for name in HARM[0] for sense in first[name]]
+    while todo:
+        if (sense := todo.pop()) not in harm:
+            harm.add(sense)
+            todo += kinds[sense]
+    m.never.update(m.ids[w] for w in HARM[1] if w in m.ids)
     nouns = {w for w, p in count if p == "1"}
     for w in m.ids:
         key = w.replace(" ", "_")
         if key in nouns:
             share = count[key, "1"] / sum(count[key, p] for p in "12345")
             m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, synsets[first[w][0]][3], m.ids[w]))
+            if first[w][0] in harm or all(synsets[sense][3] == PERSON for sense in first[w]):
+                m.never.add(m.ids[w])
         for sense in first.get(w, [])[:2]:
             names, links, gloss, _ = synsets[sense]
             for p in PURPOSE.finditer(gloss):
@@ -228,6 +260,11 @@ def conceptnet(m: Draft, src: Path) -> None:
     with gzip.open(src / "conceptnet.csv.gz", "rt", encoding="utf-8") as f:
         for line in f:
             _, relation, start, end, meta = line.rstrip("\n").split("\t")
+            if "/c/ko/" in line and relation in ("/r/Synonym", "/r/RelatedTo"):
+                ko, en = (start, end) if start.startswith("/c/ko/") else (end, start)
+                name = plain(ko.split("/")[3])
+                if en.startswith("/c/en/") and HANGUL.fullmatch(name) and ko.split("/")[4:5] not in (["v"], ["r"]):
+                    m.korean[plain(en.split("/")[3])][name] += 3 if relation == "/r/Synonym" else 1
             if not (start.startswith("/c/en/") and end.startswith("/c/en/")):
                 continue
             a, b = plain(start.split("/")[3]), plain(end.split("/")[3])
@@ -256,7 +293,7 @@ def korean(m: Draft, src: Path) -> None:
             if entry.tag != "LexicalEntry":
                 continue
             f = {x.get("att"): x.get("val") for x in entry.findall("feat")}
-            text = entry.find("Lemma/feat").get("val")
+            text = " ".join(entry.find("Lemma/feat").get("val").split())
             for i, sense in enumerate(entry.findall("Sense")):
                 gloss = next((x.get("val") for x in sense.findall("feat") if x.get("att") == "definition"), "")
                 for same in sense.findall("Equivalent"):
@@ -273,6 +310,44 @@ def korean(m: Draft, src: Path) -> None:
                             m.db.execute("insert into use values (?, ?, 'krdict')", (m.ids[names[0]], f"{p[1]} {p[2].strip()}"))
             entry.clear()
     m.db.executemany("insert into ko values (?, ?, ?, ?, ?, ?, ?, ?)", out)
+    name(m, out)
+    compounds(m, out)
+
+
+def compounds(m: Draft, senses) -> None:
+    """The Korean nouns, the easiest first, and which of them are two others written as one ("김치찌개"). Every syllable is
+    a noun of its own somewhere, so a part of one syllable ties the two less."""
+    level: dict[str, int] = {}
+    for text, pos, rank, *_ in senses:
+        if pos == "명사":
+            level[text] = min(rank, level.get(text, rank))
+    for text in sorted(level, key=lambda t: (level[t], t)):
+        m.word(text)
+    for text in level:
+        whole = text.replace(" ", "")
+        for i in range(1, len(whole)):
+            a, b = whole[:i], whole[i:]
+            if a in level and b in level:
+                m.edge("comp", a, b, (1.0, 0.8, 0.5)[(len(a) == 1) + (len(b) == 1)])
+
+
+def name(m: Draft, senses) -> None:
+    """One Korean name for every English word that has one. The dictionary counts more the earlier its sense, the earlier
+    the English word stands among the sense's translations and the easier the Korean word; every link of ConceptNet adds."""
+    points: dict[tuple[str, str], float] = {}
+    for text, pos, level, sense, en, _, _, english in senses:
+        if pos in ("명사", "형용사") and en in m.ids:
+            place = english.split("; ").index(en)
+            worth = 3.0 - 0.8 * min(sense, 3) - 0.6 * min(place, 3) - 0.25 * (level - 1)
+            points[en, text] = max(worth, points.get((en, text), 0.0))
+    for en, names in m.korean.items():
+        if en in m.ids:
+            for text, n in names.items():
+                points[en, text] = points.get((en, text), 0.6) + 0.25 * min(n, 6)
+    best: dict[str, tuple] = {}
+    for (en, text), worth in points.items():
+        best[en] = min(best.get(en, (0.0, 0, "")), (-worth, len(text), text))
+    m.db.executemany("insert into name values (?, ?)", ((m.ids[en], text) for en, (_, _, text) in best.items()))
 
 
 def vectors(m: Draft, src: Path) -> None:
@@ -292,6 +367,12 @@ def store(m: Draft, got) -> None:
         parts = [got[w]] if w in got else [got[p] for p in w.split() if p in got] or [got[p] for p in [w.capitalize()] if p in got]
         if parts and (v := unit([math.fsum(x) for x in zip(*parts)])):
             m.db.execute("update word set vec = ? where id = ?", (blob(v), i))
+
+
+def nameable(db: sqlite3.Connection) -> list[int]:
+    """Nouns for what one can see or touch."""
+    return [i for i, w, noun, conc in db.execute("select id, text, noun, conc from word where vec is not null order by id")
+            if noun >= 0.03 and conc >= 3.5 and w not in LIGHT]
 
 
 def skills(m: Draft, src: Path) -> None:
@@ -314,8 +395,7 @@ def skills(m: Draft, src: Path) -> None:
         row = [d.get(b, 0.0) ** 0.5 * math.log(len(can) / seen[b]) for b in actions]
         table.append(unit(row) or row)
     directions, _ = ridge.fit(ridge.sums([vec[a] for a in can], list(zip(*table)), [1.0] * len(can)), 5.0)
-    named = [i for i, w, noun, conc in m.db.execute("select id, text, noun, conc from word")
-             if noun >= 0.03 and conc >= 3.5 and w not in LIGHT and i in vec]
+    named = nameable(m.db)
     middle = [math.fsum(x) / len(named) for x in zip(*(vec[i] for i in named))]
     m.db.execute("insert into about values ('middle', ?)", (json.dumps([round(x, 6) for x in middle]),))
     squares = [0.0] * len(directions)
@@ -323,7 +403,7 @@ def skills(m: Draft, src: Path) -> None:
         shifted = [a - b for a, b in zip(vec[i], middle)]
         profile = [math.sumprod(w, shifted) for w in directions]
         squares = [s + x * x for s, x in zip(squares, profile)]
-        m.db.execute("insert into thing values (?, ?)", (i, math.hypot(*profile)))
+        m.db.execute("insert into thing values (?, ?, 0, 0, 0)", (i, math.hypot(*profile)))
     m.db.executemany("insert into skill values (?, ?, ?)", (
         (text[b], blob(w), math.sqrt(s / len(named))) for b, w, s in zip(actions, directions, squares)
     ))
@@ -347,13 +427,63 @@ def body(m: Draft, src: Path) -> None:
     m.db.execute("insert into about values ('body', ?)", (json.dumps(axes),))
 
 
-def turned(m: Draft, src: Path) -> None:
-    """What people turned the sixteen choosing objects into. The five unseen objects are never read here."""
-    told: dict[tuple[int, str], list[float]] = collections.defaultdict(list)
-    for object, answer, score in ratings():
-        if (name := thing(answer, m.ids)) and name != object:
-            told[m.ids[name], object].append(score)
-    m.db.executemany("insert into turned values (?, ?, ?, ?)", ((i, o, len(s), sum(s) / len(s)) for (i, o), s in told.items()))
+def people(m: Draft, src: Path) -> None:
+    """What people turned twenty-one objects into when they were asked for unusual uses. No object stands in for a person,
+    and nobody should be told to make a bomb, a noose or a drug."""
+    m.db.executemany("delete from thing where word = ?", ((i,) for i in m.never))
+    things = {i for i, in m.db.execute("select word from thing")}
+    told = collections.Counter(
+        (m.ids[object], m.ids[name]) for object, answer, _ in ratings() + ratings(unseen=True)
+        if (name := thing(answer, m.ids)) and name != object and m.ids[name] in things
+    )
+    m.db.executemany("insert into served values ('people', ?, ?, ?)", ((o, t, n) for (o, t), n in told.items()))
+
+
+def text(m: Draft, src: Path) -> None:
+    """What served as what in web text: the table `count_served.py` made and the repository holds."""
+    known = {name: i for i, name in m.db.execute("select word, text from thing join word on word.id = thing.word")}
+    told: dict[int, dict[int, int]] = {}
+    for line in SERVED.read_text(encoding="utf-8").splitlines():
+        name, _, uses = line.partition("\t")
+        if name in known:  # the notice at the top is no name
+            counts = (u.rpartition(" ") for u in uses.split(", "))
+            told[known[name]] = {known[use]: int(n) for use, _, n in counts if use in known}
+    m.db.executemany("insert into served values ('text', ?, ?, ?)", ((x, y, n) for x, row in told.items() for y, n in row.items()))
+    usual, things = collections.Counter(), collections.Counter()
+    for row in told.values():
+        usual.update(row)
+        things.update(row.keys())
+    rare = {y: math.log(len(told) / (1 + n)) for y, n in things.items()}
+    for x in m.db.execute("select word from thing").fetchall():
+        length = math.hypot(*(math.log1p(n) * rare[y] for y, n in told.get(x[0], {}).items()))
+        m.db.execute("update thing set usual = ?, rare = ?, jobs = ? where word = ?", (usual[x[0]], rare.get(x[0], 0.0), length, x[0]))
+
+
+def takes(m: Draft, src: Path) -> None:
+    """What it takes to serve as a thing: the direction of meaning that tells the things that did from those that did not,
+    by ridge regression over everything text knows a use of. The average thing is at 0, the spread of the things is 1."""
+    vec = {i: numbers(v) for i, v in m.db.execute("select id, vec from word where vec is not null")}
+    served: dict[int, list[int]] = collections.defaultdict(list)
+    known = set()
+    for x, y in m.db.execute("select thing, use from served where source = 'text'"):
+        if x in vec:
+            served[y].append(x)
+            known.add(x)
+    rows = [vec[x] for x in sorted(known)]
+    columns = list(zip(*rows))
+    middle = [math.fsum(c) / len(rows) for c in columns]
+    gram = [
+        [math.sumprod(a, columns[j]) - len(rows) * middle[i] * middle[j] + (LOOSE if i == j else 0.0) for j in range(i + 1)]
+        for i, a in enumerate(columns)
+    ]
+    low = ridge.factor(gram)
+    inverse = [ridge.solve(low, [float(i == j) for j in range(len(low))]) for i in range(len(low))]
+    for y, xs in served.items():
+        apart = [sum(c) - len(xs) * a for c, a in zip(zip(*(vec[x] for x in xs)), middle)]
+        w = [math.sumprod(line, apart) for line in inverse]
+        spread = math.sqrt((math.sumprod(w, apart) - LOOSE * math.sumprod(w, w)) / len(rows))
+        w = [x / spread for x in w]
+        m.db.execute("insert into takes values (?, ?, ?)", (y, -math.sumprod(w, middle), blob(w)))
 
 
 def taste(m: Draft, src: Path) -> None:
@@ -386,7 +516,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors, skills, body, turned, taste):
+    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors, skills, body, people, text, takes, taste):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

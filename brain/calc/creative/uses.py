@@ -1,14 +1,16 @@
 """New uses for an object: what could it stand in for?
 
-Four ways to come up with one, after the strategies people report (Gilhooly 2007):
+Three ways to come up with one:
 
-    seen    what people turned other objects into
-    does    things one can do much the same with
-    comes   what the object makes people think of
-    shares  things of the same stuff, with the same parts or the same properties
+    text    what the object, and things like it, served as in earnest: web text says so
+    people  what people turned things like it into when they were asked for unusual uses
+    traits  things of the same stuff, with the same parts or the same properties
 
-Every way gives things with a strength. What is said has to work: many other objects served as it, one can do
-much the same with the object, and it is new.
+Two things are alike when they mean much the same or did the same jobs. What one served as, the other may serve as too:
+the more alike they are, the more this counts, and what an object served as itself counts most.
+
+The judge asks whether the object would work as the thing. Of what works, the idea that is worth most is said: it is new,
+and it belongs to this object more than to any other.
 """
 
 import math
@@ -21,12 +23,12 @@ from brain.calc.creative import judge
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.think import Mind, Task, soft, think
 
-WAYS = ("seen", "does", "comes", "shares")
+WAYS = ("text", "people", "traits")
 WIDE = 300  # things a way brings to mind at most
-LIKE = 8  # how much more an object counts the more it is like the one asked about
-WEIGHTS = {  # `clues` says what they are
-    "start": 0.9, "told": 1.0, "alike": 1.0, "body": 0.1, "larger": -0.2, "common": -0.2, "new": 1.25,
-}
+LIKE = 8  # how much more another object counts the more it is like the one asked about
+NEAREST = 400  # other objects that count at most
+WORKS = {"start": 5.02, "told": 0.32, "served": 0.44, "alike": 0.44, "able": 0.4, "usual": 0.0, "common": -0.88, "solid": -0.48, "larger": -0.14, "new": 0.16}
+WORTH = {"start": 0.5, "told": 0.19, "served": -0.09, "alike": 0.45, "able": 0.2, "usual": -0.27, "common": -0.37, "solid": 0.52, "larger": -0.25, "new": 1.23}
 
 
 @dataclass(frozen=True)
@@ -34,90 +36,122 @@ class Idea:
     time: int  # the turn, from 1
     way: str
     thing: str
-    worth: float  # 0 to 1, what the judge made of it
+    worth: float  # 0 to 1
     new: float  # judge's scale, 0 is an average answer of people
 
 
-def widest(field: Mapping[int, float]) -> dict[int, float]:
-    return dict(sorted(field.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
+@dataclass(frozen=True)
+class Reason:
+    """What brings the idea to mind."""
+
+    kind: str  # "text": the object served so, "like": the other thing did, "people": it was turned into that, or "made", "part", "prop": both have the other
+    other: int | None = None
+    n: int = 0  # texts or people that say so
 
 
 @lru_cache(maxsize=512)
-def turned_into(memory: Memory, object: str) -> dict[int, float]:
-    """For every thing how much people turned other objects into it. An object that is like this one counts more; what
-    people said about the object itself is left out."""
-    me = memory.find(object)
-    like = {o: math.exp(LIKE * memory.near(me, memory.find(o))) for o in memory.objects if o != object}
-    whole = sum(like.values())
-    out = {}
-    for thing, seen in memory.turned.items():
-        told = sum(like[o] * math.log1p(n) for o, (n, _) in seen.items() if o in like)
-        if told and thing in memory.things:
-            out[thing] = told / whole
-    return out
+def likest(memory: Memory, object: int, source: str) -> dict[int, float]:
+    """The other objects the source knows a use of that are most like this one, with what each counts, all together 1."""
+    jobs = memory.jobs(object)
+    alike = {x: memory.near(object, x) + jobs.get(x, 0.0) for x in memory.served_by[source] if x != object}
+    top = sorted(alike, key=lambda x: (-alike[x], x))[:NEAREST]
+    weight = {x: math.exp(LIKE * alike[x]) for x in top}
+    whole = sum(weight.values())
+    return {x: w / whole for x, w in weight.items()}
 
 
-def seen(memory: Memory, object: int) -> dict[int, float]:
-    return {t: told for t, told in turned_into(memory, memory.texts[object]).items() if t != object}
-
-
-def does(memory: Memory, object: int) -> dict[int, float]:
-    doing = memory.doing(object)
-    return {t: math.exp(5 * (doing(memory.vector(t), size) - 1)) for t, size in memory.things.items() if t != object}
-
-
-def comes(memory: Memory, object: int) -> dict[int, float]:
+@lru_cache(maxsize=512)
+def carried(memory: Memory, object: int, source: str) -> dict[int, float]:
+    """How much objects like this one served as each thing. What is known of the object itself is left out."""
     out: dict[int, float] = {}
-    for kind, weight in (("assoc", 5.0), ("comp", 0.3), ("rel", 0.1)):
-        for links in (memory.out(kind, object), memory.into(kind, object)):
-            for t, w in links.items():
-                if t in memory.things and t != object:
-                    out[t] = out.get(t, 0.0) + weight * w
+    for x, weight in likest(memory, object, source).items():
+        for thing, n in memory.served(source, x).items():
+            out[thing] = out.get(thing, 0.0) + weight * math.log1p(n)
     return out
 
 
-def shares(memory: Memory, object: int) -> dict[int, float]:
+def text(memory: Memory, object: int) -> dict[int, float]:
+    """As a count and not as its logarithm: what was met twice as often comes to mind twice as easily."""
+    mine, lent = memory.served("text", object), carried(memory, object, "text")
+    return {t: math.expm1(lent.get(t, 0.0) + math.log1p(mine.get(t, 0))) for t in lent.keys() | mine.keys()}
+
+
+def people(memory: Memory, object: int) -> dict[int, float]:
+    return {t: math.expm1(s) for t, s in carried(memory, object, "people").items()}
+
+
+def traits(memory: Memory, object: int) -> dict[int, float]:
     out: dict[int, float] = {}
     for kind in ("made", "part", "prop"):
         for trait, w in memory.out(kind, object).items():
             alike = memory.into(kind, trait)
-            for t, x in alike.items():
-                if t in memory.things and t != object:
-                    out[t] = out.get(t, 0.0) + w * x / math.log(2 + len(alike))
+            for thing, x in alike.items():
+                out[thing] = out.get(thing, 0.0) + w * x / math.log(2 + len(alike))
     return out
 
 
-FINDERS = {"seen": seen, "does": does, "comes": comes, "shares": shares}
+FINDERS = {"text": text, "people": people, "traits": traits}
 
 
 def itself(memory: Memory, object: int, thing: int) -> bool:
-    """The object under another name ("bulb" for "lightbulb"): no new use."""
+    """The object, under this name or another ("bulb" for "lightbulb"), or a kind of it ("cowboy hat", "sandbox")."""
     name, other = (memory.texts[i].replace(" ", "") for i in (object, thing))
-    return name.endswith(other) or other == name + "s"
+    if name.endswith(other) or other == name + "s":
+        return True
+    first = other.removesuffix(name)
+    return first != other and (" " in memory.texts[thing] or len(first) > 2 and first in memory.ids)
 
 
 @lru_cache(maxsize=512)
 def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
-    return {way: widest({t: s for t, s in find(memory, object).items() if not itself(memory, object, t)}) for way, find in FINDERS.items()}
+    """Per way the things that come to mind most easily."""
+    out = {}
+    for way, find in FINDERS.items():
+        field = {t: s for t, s in find(memory, object).items() if t in memory.things and not itself(memory, object, t)}
+        out[way] = dict(sorted(field.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
+    return out
 
 
 @lru_cache(maxsize=1 << 18)
 def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
     """All that speaks for and against the thing as a use of the object."""
-    v, mine, its = memory.vector(thing), memory.body(object), memory.body(thing)
     return {
-        "told": math.log(turned_into(memory, memory.texts[object]).get(thing, 0.0) + 0.01),  # people turned others into it
-        "alike": memory.doing(object)(v, memory.things[thing]) if v else 0.0,  # one can do much the same with both
-        "body": -math.dist(mine, its),  # of a size and of a stuff
-        "larger": max(0.0, its[0] - mine[0]),  # than the object
+        "told": math.log(0.01 + carried(memory, object, "people").get(thing, 0.0)),  # people turned things like it into that
+        "served": math.log1p(memory.served("text", object).get(thing, 0)),  # texts say that it served as that
+        "alike": math.log(0.001 + carried(memory, object, "text").get(thing, 0.0)),  # and that things like it did
+        "able": memory.able(object, thing),  # it has what it takes, judged by everything that did
+        "usual": math.log1p(memory.usual[thing]),  # texts in which anything at all served as that
         "common": memory.freq[thing],  # a common word comes to mind because it is common, not because it would work
+        "solid": memory.conc[thing],  # one can see and touch it
+        "larger": max(0.0, memory.body(thing)[0] - memory.body(object)[0]),  # than the object
         "new": judge.new(memory, object, memory.texts[thing]),
     }
 
 
-def worth(memory: Memory, object: int, thing: int, weights: Mapping[str, float] = WEIGHTS) -> float:
-    """What the thing is worth as a use of the object, 0 to 1: does it work, is it new."""
-    return soft(2 * (weights["start"] + sum(weights[k] * x for k, x in clues(memory, object, thing).items())))
+def works(memory: Memory, object: int, thing: int) -> float:
+    """Chance that the object would do as the thing."""
+    return soft(WORKS["start"] + sum(WORKS[k] * x for k, x in clues(memory, object, thing).items()))
+
+
+def worth(memory: Memory, object: int, thing: int) -> float:
+    """What the thing is worth as a use of the object, 0 to 1: it works, it is new, and it is this object's."""
+    return soft(WORTH["start"] + sum(WORTH[k] * x for k, x in clues(memory, object, thing).items()))
+
+
+def why(memory: Memory, object: int, thing: int) -> list[Reason]:
+    """Everything that speaks for the idea, what weighs most first within its kind."""
+    out = [Reason("text", None, n)] if (n := memory.served("text", object).get(thing)) else []
+    for kind, source in (("like", "text"), ("people", "people")):
+        gave = {x: w * math.log1p(k) for x, w in likest(memory, object, source).items() if (k := memory.served(source, x).get(thing))}
+        if gave:
+            best = max(gave, key=lambda x: (gave[x], -x))
+            out.append(Reason(kind, best, memory.served(source, best)[thing]))
+    for kind in ("made", "part", "prop"):
+        theirs = memory.out(kind, thing)
+        both = {t: w * theirs[t] / math.log(2 + len(memory.into(kind, t))) for t, w in memory.out(kind, object).items() if t in theirs}
+        if both:
+            out.append(Reason(kind, max(both, key=lambda t: (both[t], -t))))
+    return out
 
 
 def like(memory: Memory, a: int, b: int) -> float:
@@ -126,11 +160,11 @@ def like(memory: Memory, a: int, b: int) -> float:
 
 
 def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng: random.Random | None = None,
-            enough: int | None = None, cut: Collection[str] = (), weights: Mapping[str, float] = WEIGHTS) -> list[Idea]:
+            enough: int | None = None, cut: Collection[str] = ()) -> list[Idea]:
     """Ideas in the order they are said."""
     task = Task(
-        fields(memory, object), lambda t: worth(memory, object, t, weights),
-        lambda a, b: like(memory, a, b), lambda t: memory.out("assoc", t),
+        fields(memory, object), lambda t: worth(memory, object, t), lambda a, b: like(memory, a, b),
+        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t),
     )
     found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, clues(memory, object, f.word)["new"]) for f in found if f.said]

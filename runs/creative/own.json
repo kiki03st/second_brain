@@ -121,222 +121,222 @@
  },
  "switching": {
   "judging costs 1": {
-   "best": 3,
-   "lost at 1": 0.1625,
-   "lost at 40": 0.8446,
+   "best": 1,
+   "lost at 1": 0.0,
+   "lost at 40": 0.9088,
    "by things per judging": {
     "1": {
      "switches": 120,
-     "ideas": 3.5167,
-     "work": 2.8497,
-     "new and work": 0.9999
+     "ideas": 38.625,
+     "work": 31.558,
+     "new and work": 12.768
     },
     "2": {
      "switches": 80,
-     "ideas": 4.0483,
-     "work": 3.3425,
-     "new and work": 1.1872
+     "ideas": 32.7333,
+     "work": 26.7711,
+     "new and work": 11.9648
     },
     "3": {
      "switches": 60,
-     "ideas": 4.27,
-     "work": 3.5115,
-     "new and work": 1.1938
+     "ideas": 26.8483,
+     "work": 22.0557,
+     "new and work": 10.4202
     },
     "5": {
      "switches": 40,
-     "ideas": 3.895,
-     "work": 3.2217,
-     "new and work": 1.0998
+     "ideas": 19.2,
+     "work": 15.949,
+     "new and work": 8.1474
     },
     "8": {
      "switches": 26,
-     "ideas": 3.8183,
-     "work": 3.2746,
-     "new and work": 1.0956
+     "ideas": 12.8267,
+     "work": 10.8588,
+     "new and work": 6.0821
     },
     "12": {
      "switches": 18,
-     "ideas": 3.3033,
-     "work": 2.8907,
-     "new and work": 0.7988
+     "ideas": 8.97,
+     "work": 7.7359,
+     "new and work": 4.4443
     },
     "20": {
      "switches": 10,
-     "ideas": 2.46,
-     "work": 2.2437,
-     "new and work": 0.5152
+     "ideas": 4.995,
+     "work": 4.4656,
+     "new and work": 2.6528
     },
     "40": {
      "switches": 4,
-     "ideas": 1.185,
-     "work": 1.1105,
-     "new and work": 0.1855
+     "ideas": 2.0,
+     "work": 1.8962,
+     "new and work": 1.164
     }
    }
   },
   "judging costs 2": {
-   "best": 5,
-   "lost at 1": 0.3845,
-   "lost at 40": 0.8231,
+   "best": 2,
+   "lost at 1": 0.0422,
+   "lost at 40": 0.869,
    "by things per judging": {
     "1": {
      "switches": 80,
-     "ideas": 2.4083,
-     "work": 1.9503,
-     "new and work": 0.6455
+     "ideas": 26.8467,
+     "work": 22.1416,
+     "new and work": 8.5137
     },
     "2": {
      "switches": 60,
-     "ideas": 3.2533,
-     "work": 2.7012,
-     "new and work": 0.9553
+     "ideas": 24.9117,
+     "work": 20.5568,
+     "new and work": 8.8886
     },
     "3": {
      "switches": 48,
-     "ideas": 3.3183,
-     "work": 2.7369,
-     "new and work": 0.8975
+     "ideas": 21.63,
+     "work": 17.9067,
+     "new and work": 8.3288
     },
     "5": {
      "switches": 34,
-     "ideas": 3.6867,
-     "work": 3.0594,
-     "new and work": 1.0488
+     "ideas": 16.3883,
+     "work": 13.7039,
+     "new and work": 6.9031
     },
     "8": {
      "switches": 24,
-     "ideas": 3.1083,
-     "work": 2.662,
-     "new and work": 0.8338
+     "ideas": 11.8433,
+     "work": 10.0651,
+     "new and work": 5.6077
     },
     "12": {
      "switches": 16,
-     "ideas": 2.4783,
-     "work": 2.1719,
-     "new and work": 0.5414
+     "ideas": 7.9767,
+     "work": 6.9412,
+     "new and work": 3.9411
     },
     "20": {
      "switches": 10,
-     "ideas": 2.46,
-     "work": 2.2437,
-     "new and work": 0.5152
+     "ideas": 4.995,
+     "work": 4.4656,
+     "new and work": 2.6528
     },
     "40": {
      "switches": 4,
-     "ideas": 1.185,
-     "work": 1.1105,
-     "new and work": 0.1855
+     "ideas": 2.0,
+     "work": 1.8962,
+     "new and work": 1.164
     }
    }
   },
   "judging costs 4": {
-   "best": 5,
-   "lost at 1": 0.5625,
-   "lost at 40": 0.7791,
+   "best": 2,
+   "lost at 1": 0.1453,
+   "lost at 40": 0.8019,
    "by things per judging": {
     "1": {
      "switches": 48,
-     "ideas": 1.4133,
-     "work": 1.147,
-     "new and work": 0.3674
+     "ideas": 16.7483,
+     "work": 13.9713,
+     "new and work": 5.0231
     },
     "2": {
      "switches": 40,
-     "ideas": 2.065,
-     "work": 1.7243,
-     "new and work": 0.5975
+     "ideas": 16.96,
+     "work": 14.1406,
+     "new and work": 5.877
     },
     "3": {
      "switches": 34,
-     "ideas": 2.7017,
-     "work": 2.2464,
-     "new and work": 0.72
+     "ideas": 15.5283,
+     "work": 13.0001,
+     "new and work": 5.8292
     },
     "5": {
      "switches": 26,
-     "ideas": 2.9867,
-     "work": 2.5039,
-     "new and work": 0.8399
+     "ideas": 12.5733,
+     "work": 10.6088,
+     "new and work": 5.2397
     },
     "8": {
      "switches": 20,
-     "ideas": 2.8633,
-     "work": 2.4698,
-     "new and work": 0.7846
+     "ideas": 9.8833,
+     "work": 8.4564,
+     "new and work": 4.6496
     },
     "12": {
      "switches": 14,
-     "ideas": 2.2983,
-     "work": 2.0132,
-     "new and work": 0.5075
+     "ideas": 6.9783,
+     "work": 6.1077,
+     "new and work": 3.4244
     },
     "20": {
      "switches": 10,
-     "ideas": 2.46,
-     "work": 2.2437,
-     "new and work": 0.5152
+     "ideas": 4.995,
+     "work": 4.4656,
+     "new and work": 2.6528
     },
     "40": {
      "switches": 4,
-     "ideas": 1.185,
-     "work": 1.1105,
-     "new and work": 0.1855
+     "ideas": 2.0,
+     "work": 1.8962,
+     "new and work": 1.164
     }
    }
   },
   "judging costs 8": {
    "best": 5,
-   "lost at 1": 0.634,
-   "lost at 40": 0.7105,
+   "lost at 1": 0.2636,
+   "lost at 40": 0.6754,
    "by things per judging": {
     "1": {
      "switches": 26,
-     "ideas": 0.885,
-     "work": 0.7276,
-     "new and work": 0.2345
+     "ideas": 9.5733,
+     "work": 8.0419,
+     "new and work": 2.6409
     },
     "2": {
      "switches": 24,
-     "ideas": 1.2633,
-     "work": 1.0543,
-     "new and work": 0.3512
+     "ideas": 10.4017,
+     "work": 8.8348,
+     "new and work": 3.4306
     },
     "3": {
      "switches": 20,
-     "ideas": 1.5933,
-     "work": 1.3298,
-     "new and work": 0.4131
+     "ideas": 9.3017,
+     "work": 7.9155,
+     "new and work": 3.3045
     },
     "5": {
      "switches": 18,
-     "ideas": 2.2583,
-     "work": 1.915,
-     "new and work": 0.6407
+     "ideas": 8.76,
+     "work": 7.5043,
+     "new and work": 3.586
     },
     "8": {
      "switches": 14,
-     "ideas": 1.9817,
-     "work": 1.7135,
-     "new and work": 0.5211
+     "ideas": 6.9217,
+     "work": 6.0346,
+     "new and work": 3.2065
     },
     "12": {
      "switches": 12,
-     "ideas": 2.1467,
-     "work": 1.8945,
-     "new and work": 0.4942
+     "ideas": 5.9867,
+     "work": 5.2662,
+     "new and work": 2.9121
     },
     "20": {
      "switches": 8,
-     "ideas": 1.5867,
-     "work": 1.4371,
-     "new and work": 0.273
+     "ideas": 3.995,
+     "work": 3.6161,
+     "new and work": 2.0875
     },
     "40": {
      "switches": 4,
-     "ideas": 1.185,
-     "work": 1.1105,
-     "new and work": 0.1855
+     "ideas": 2.0,
+     "work": 1.8962,
+     "new and work": 1.164
     }
    }
   }
@@ -344,28 +344,36 @@
  "cuts": {
   "ideal thinker, first twenty": {
    "nothing": {
-    "hits": 0.5033,
-    "named by two": 0.3767,
-    "works": 0.7822,
-    "original": 0.2735,
-    "both": 0.3977,
-    "marked": 0.7659
+    "hits": 0.3933,
+    "named by two": 0.2733,
+    "works": 0.8956,
+    "original": 0.3681,
+    "both": 0.6123,
+    "marked": 0.9033
    },
    "ctx-10d - ctx-10v": {
-    "hits": 0.5633,
-    "named by two": 0.43,
-    "works": 0.7557,
-    "original": 0.1567,
-    "both": 0.3027,
-    "marked": 0.7358
+    "hits": 0.6,
+    "named by two": 0.4367,
+    "works": 0.8935,
+    "original": -0.2999,
+    "both": 0.29,
+    "marked": 0.7467
    },
    "ctx-10r - ctx-10d": {
-    "hits": 0.64,
-    "named by two": 0.4667,
-    "works": 0.7177,
-    "original": -0.0022,
-    "both": 0.1605,
-    "marked": 0.6567
+    "hits": 0.54,
+    "named by two": 0.3833,
+    "works": 0.8751,
+    "original": -0.483,
+    "both": 0.2478,
+    "marked": 0.6667
+   },
+   "no single connection": {
+    "hits": 0.42,
+    "named by two": 0.29,
+    "works": 0.9104,
+    "original": 0.2275,
+    "both": 0.5539,
+    "marked": 0.7467
    }
   }
  }
