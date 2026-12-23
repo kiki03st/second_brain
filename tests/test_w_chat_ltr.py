@@ -76,3 +76,20 @@ def test_always_answering_is_right_when_the_first_memory_is():
     h = half()
     pos, top, second = F.of_rules(h, {"who": 0.0})
     assert np.array_equal(D.cross_fitted(h, pos, top, second)["always"], np.where(pos >= 0, h.hits(pos), h.no))
+
+
+def test_the_decision_reads_the_marks_of_its_own_readers_only():
+    h = half()
+    for q in h.qs:
+        q.read_at = w_read.candidates(q)
+        q.read = {"hs": np.arange(len(q.read_at), dtype=float)}
+    pos, top, second = F.of_rules(h, {})
+    rows = D.rows_of(h, pos, top)
+    without, with_ = (D.signs(h, rows, pos, second, r)[1] for r in ((), ("hs",)))
+    assert with_.shape[1] == without.shape[1] + 3 and np.array_equal(with_[:, :without.shape[1]], without)
+
+
+def test_a_final_names_its_readers():
+    assert F.readers_of({"rules": {"read": {"hsb": 0.7}}}) == ["hsb"]
+    assert F.readers_of({"ranker": "trees", "blocks": ["old", "read_ms", "read_hsb"]}) == ["ms", "hsb"]
+    assert F.readers_of({"rules": {"who": 0.0}}) == []

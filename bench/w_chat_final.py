@@ -12,6 +12,7 @@ fold it is judged on; on the other halves it is fitted on all of the choosing ha
 
 import argparse
 import copy
+import itertools
 import json
 import sys
 import time
@@ -24,12 +25,9 @@ HALVES = {"choose": w_chats.CHOOSE, "confirm": w_chats.CONFIRM, "longer": w_chat
 RANKERS = {"trees": L.Trees, "linear": L.Linear}
 
 
-def readers_of(finals):
-    """The readers any of the finals needs."""
-    out = []
-    for f in finals.values():
-        out += [*f.get("rules", {}).get("read", {}), *(b[5:] for b in f.get("blocks", ()) if b.startswith("read_"))]
-    return list(dict.fromkeys(out))
+def readers_of(final):
+    """The readers a final needs."""
+    return [*final.get("rules", {}).get("read", {}), *(b[5:] for b in final.get("blocks", ()) if b.startswith("read_"))]
 
 
 def part(half, keep):
@@ -96,22 +94,26 @@ def judge(finals, taught, judged, readers):
         if "blocks" in f and pools is None:
             pools = [L.Pool(taught, readers), None if judged is taught else L.Pool(judged, readers)]
         inside, there = ranked(f, taught, judged, pools)
+        own = readers_of(f)
         if judged is taught:
-            right = D.cross_fitted(taught, *inside)
+            right = D.cross_fitted(taught, *inside, own)
         else:
-            said = D.answered(judged, *there, D.fit(taught, *inside, np.ones(len(taught.no), dtype=bool)))
+            said = D.answered(judged, *there, D.fit(taught, *inside, np.ones(len(taught.no), dtype=bool), own), own)
             right = {w: D.right(judged, there[0], said[w]) for w in D.WAYS}
         out[name] = {"first": judged.hits(there[0]), "right": right, "pos": there[0]}
     return out
 
 
 def side(half, got):
-    """What is watched on the side: who says the first memory, and in LongMemEval whether it holds the words of the answer."""
+    """What is watched on the side: who says the first memory, and in LongMemEval, for the questions some memory holds the words of
+    the answer of, whether the first memory holds them, whoever says it, and whether it does or is right by the labels."""
     says = np.array([p >= 0 and bool(q.reply[p]) for q, p in zip(half.qs, got["pos"])])
     out = {"assistant first": half.by_source(says)}
     if "longmemeval" in half.half:
-        can = np.array([bool(q.ask("answer_known")) for q in half.qs]) & ~half.no
-        out["holds the answer"] = float(np.mean([p >= 0 and bool(q.row("holds")[p]) for q, p, c in zip(half.qs, got["pos"], can) if c]))
+        can = np.array([bool(q.ask("answer_known")) and bool(q.row("holds").any()) for q in half.qs]) & ~half.no & (half.source == "longmemeval")
+        holds = np.array([p >= 0 and bool(q.row("holds")[p]) for q, p in zip(half.qs, got["pos"])])
+        out.update({"holds the answer": float(holds[can].mean()), "right or holds the answer": float((holds | half.hits(got["pos"]))[can].mean()),
+                    "of": int(can.sum())})
     return out
 
 
@@ -136,7 +138,7 @@ def main(argv=None):
     t0 = time.time()
     with open(a.finals, encoding="utf-8") as fh:
         finals = json.load(fh)
-    readers = readers_of(finals)
+    readers = list(dict.fromkeys(m for f in finals.values() for m in readers_of(f)))
     taught = C.Half(a.scratch)
     judged = taught if a.half == "choose" else C.Half(a.scratch, HALVES[a.half])
     C.reads(taught, readers)
@@ -173,6 +175,12 @@ def main(argv=None):
         r["kinds"] = {f"{s}: {k}": [int(u.sum()), *(float(v[u].mean()) for v in (old["baseline"]["first"], old["stage 2 winner"]["first"], x["first"]))]
                       for s in judged.half for k in sorted(set(judged.kind[judged.source == s]))
                       for u in [(judged.source == s) & (judged.kind == k) & ~judged.no] if u.any()}
+    out["one another"] = {}
+    for x, y in itertools.combinations(got, 2):
+        for what in ("first", "right"):
+            u, v = (g[what] if what == "first" else g[what][finals[n].get("way", "always")] for n, g in ((y, got[y]), (x, got[x])))
+            r = out["one another"][f"{what}: {y} against {x}"] = versus(judged, u, v, None if what == "first" else every)
+            print(show(f"{what}: {y} against {x}", r))
     if a.out:
         C.dump(a.out, out)
     print(f"{time.time() - t0:.0f} s")

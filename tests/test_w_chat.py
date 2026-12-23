@@ -69,6 +69,15 @@ def test_one_reader_is_asked_in_one_way_at_a_time():
     assert sorted(reads) == [(), ("read_hs",), ("read_hs", "read_ms"), ("read_hsa",), ("read_ms",), ("read_ms", "read_hsa")]
 
 
+def test_a_reader_may_read_the_best_few_only():
+    q = question(6)
+    cfg = {"who": 0.0, "read": {"hs": 0.7}}
+    s, few = C.score(q, {"who": 0.0}), C.score(q, {**cfg, "best": 2})
+    best = q.read_at[np.argsort(-s[q.read_at], kind="stable")[:2]]
+    assert set(np.nonzero(few)[0]) <= set(best.tolist()) and few.max() > 0
+    assert np.array_equal(C.score(q, {**cfg, "best": 99}), C.score(q, cfg))
+
+
 def test_a_reader_orders_only_its_candidates():
     q = question(6)
     s = C.score(q, {"read": {"hs": 0.9}})

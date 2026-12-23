@@ -273,10 +273,25 @@ def reading(q, model, who=None):
 
 
 def reread(q, s, cfg):
+    """The candidates by the shares of the score `s` and of what the readers make of them; with "best" only the best so many by
+    `s` are read, the readers' marks are then shares of the best mark among these."""
+    if cfg.get("best"):
+        some = np.sort(np.argsort(-s[q.read_at], kind="stable")[:cfg["best"]])
+        q = Few(q, some)
     out, c, odds = np.zeros(q.n), s[q.read_at], {m: w / (1 - w) for m, w in cfg["read"].items()}
     c = c / c.max() if c.max(initial=0.0) > 0 else c
     out[q.read_at] = (c + sum(o * reading(q, m, cfg.get("who")) for m, o in odds.items())) / (1 + sum(odds.values()))
     return out
+
+
+class Few:
+    """A question with some of its candidates only."""
+
+    def __init__(self, q, some):
+        self.q, self.read_at, self.read = q, q.read_at[some], {m: x[some] for m, x in q.read.items()}
+
+    def __getattr__(self, name):
+        return getattr(self.q, name)
 
 
 def reads(half, models):

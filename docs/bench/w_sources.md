@@ -1,7 +1,7 @@
-# Web sources of stages 1 to 5
+# Web sources of stages 1 to 6
 
 What was read or found by search while looking for techniques and for prior art. A link here means that it was read, or that a search
-summary of it was used, not that its method was taken over. What was taken over is said in `w1_criteria.md` to `w5_criteria.md`.
+summary of it was used, not that its method was taken over. What was taken over is said in `w1_criteria.md` to `w6_criteria.md`.
 Where the title is not known for certain, the label is the number of the paper.
 
 ## Found techniques (stages 1 and 2)
@@ -194,3 +194,58 @@ Where the title is not known for certain, the label is the number of the paper.
 - [NSF 10559542](https://par.nsf.gov/servlets/purl/10559542)
 - [ColBERT, arXiv 2004.12832](https://arxiv.org/pdf/2004.12832)
 - [TU Delft repository](https://repository.tudelft.nl/record/uuid:e937f104-ed7e-47d7-aa4e-5ff30889890a)
+
+## Chats with an assistant (stage 6)
+
+Data:
+
+- [ConvoMem, data](https://huggingface.co/datasets/Salesforce/ConvoMem)
+- [ConvoMem, arXiv 2511.10523](https://arxiv.org/abs/2511.10523v1)
+- [BEAM, data](https://huggingface.co/datasets/Mohammadta/BEAM)
+- [BEAM, arXiv 2510.27246](https://arxiv.org/abs/2510.27246)
+- [LongMemEval, arXiv 2410.10813](https://arxiv.org/pdf/2410.10813)
+- [KEEM, arXiv 2601.05548](https://arxiv.org/html/2601.05548v1)
+- [CareCall-Memory, arXiv 2210.08750](https://ar5iv.labs.arxiv.org/html/2210.08750)
+- [LMEB, arXiv 2603.12572](https://arxiv.org/abs/2603.12572)
+- [PERMA, arXiv 2603.23231](https://arxiv.org/html/2603.23231v1)
+
+Methods and prior art:
+
+- [D-ACR, arXiv 2612.01976](https://arxiv.org/pdf/2612.01976)
+- [AdaMem, arXiv 2603.16496](https://arxiv.org/pdf/2603.16496)
+- [Chain on Demand, arXiv 2611.02480](https://arxiv.org/pdf/2611.02480)
+- [Same Ranking, Different Winner, arXiv 2605.24060](https://arxiv.org/pdf/2605.24060)
+- [Memory Echo, arXiv 2610.17763](https://arxiv.org/pdf/2610.17763)
+- [MemRouter, arXiv 2605.00356](https://arxiv.org/pdf/2605.00356)
+- [SpeakerMem-R1, arXiv 2609.26780](https://arxiv.org/pdf/2609.26780)
+- [ConvMemory, arXiv 2605.28062](https://arxiv.org/abs/2605.28062)
+- [Raw-history comparison, arXiv 2610.24671](https://arxiv.org/pdf/2610.24671)
+- [Response expansion, arXiv 2301.05508](https://arxiv.org/pdf/2301.05508)
+- [Personal facts classifier, arXiv 2605.10339](https://arxiv.org/pdf/2605.10339)
+- [SGMem, arXiv 2509.21212](https://arxiv.org/html/2509.21212v1)
+- [DyadMem, arXiv 2610.03020](https://arxiv.org/pdf/2610.03020)
+- [RoutePrism, arXiv 2609.34160](https://arxiv.org/pdf/2609.34160)
+- [MemFlow, arXiv 2605.03312](https://arxiv.org/pdf/2605.03312)
+- [Memory store routing, arXiv 2603.15658](https://arxiv.org/html/2603.15658)
+- [AMA, arXiv 2601.20352](https://arxiv.org/pdf/2601.20352)
+- [AdaMemPIP, EMNLP Findings 2026](https://aclanthology.org/2026.findings-emnlp.1118.pdf)
+- [Eywa, arXiv 2605.30771](https://arxiv.org/pdf/2605.30771)
+- [Context as an Environment, arXiv 2608.21690](https://arxiv.org/pdf/2608.21690)
+- [mem0 on BEAM](https://mem0.ai/library/agent-memory/what-is-beam-memory-benchmark)
+- [Mastra on BEAM](https://mastra.ai/research/observational-memory-beam)
+
+Small readers:
+
+- [hs-rerank-1](https://huggingface.co/hindsight-ai/hs-rerank-1)
+- [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2)
+- [lupe-multilingual-reranker-small](https://huggingface.co/syntriq/lupe-multilingual-reranker-small)
+- [multilingual-reranker-small, Horizon-Labs](https://huggingface.co/Horizon-Labs/multilingual-reranker-small)
+- [Vetti-Rerank-1.5B](https://huggingface.co/SpaceshipCreative/Vetti-Rerank-1.5B)
+- [hindsight-arm64-reranker](https://github.com/l10kai/hindsight-arm64-reranker)
+- [Hindsight, reranking](https://docs.hindsight.vectorize.io/inference/reranking/)
+- [Hindsight 1.2.0](https://hindsight.vectorize.io/blog/2026/11/03/version-1-2-0)
+- [Hindsight, reranker benchmarks](https://benchmarks.hindsight.vectorize.io/models/reranker)
+- [Hindsight, models](https://hindsight.ai/models)
+- [MemReranker, arXiv 2605.06132](https://arxiv.org/pdf/2605.06132)
+- [Lychee-Reranker, arXiv 2606.22807](https://arxiv.org/pdf/2606.22807)
+- [almend-desktop, issue 726](https://github.com/mimshavandi/almend-desktop/issues/726)
