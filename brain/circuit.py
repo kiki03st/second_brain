@@ -114,6 +114,16 @@ def run_circuit(
     return Ran(circuit.id, trail[-1].segment.path[-1], trail)
 
 
+def able(circuit: Circuit, result: RoleResult) -> frozenset[str]:
+    """What the role can compute after this run: a stage is there only if its step ran and none of
+    its segments broke."""
+    if isinstance(result, NotStarted):
+        return frozenset()
+    ran = {step.segment.step for step in result.trail}
+    broken = {step.segment.step for step in result.trail if step.failed}
+    return frozenset(stage.does for stage in circuit.stages if stage.step in ran - broken)
+
+
 def containing(brain: Brain, regions) -> frozenset[str]:
     """The regions plus every region that contains one of them. A signal that is in an area is in
     the larger region around it; the reverse is not assumed."""

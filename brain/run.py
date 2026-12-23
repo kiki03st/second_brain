@@ -9,6 +9,7 @@ from brain.roles.action_selection import action_selection
 from brain.roles.arousal import arousal
 from brain.roles.attention import attend
 from brain.roles.conflict_monitoring import conflict_monitoring
+from brain.roles.creative_thinking import creative_thinking
 from brain.roles.declarative_memory import declarative_memory
 from brain.roles.evidence_accumulation import evidence_accumulation
 from brain.roles.habit import habit
@@ -38,6 +39,7 @@ ROLES: dict[str, Callable[[Brain, State, Outcome], RoleResult]] = {
     "motor_control": motor_control,
     "working_memory": working_memory,
     "self_generated_thought": self_generated_thought,
+    "creative_thinking": creative_thinking,
     "interoception": interoception,
     "conflict_monitoring": conflict_monitoring,
     "reward_prediction_error": reward_prediction_error,

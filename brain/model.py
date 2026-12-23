@@ -141,8 +141,8 @@ SEGMENT_NEEDS = ("asleep", "awake", "extinguished", "learned", "same_context")
 """Conditions a role's module decides from state outside the structure (the threat memory, the sleep mark)."""
 
 TRIGGER_RULES = (
-    "body_signal", "conflict", "goal_given", "idle", "memory_given", "outcome_differs", "sleep_mark", "urgent",
-    "urgent_and_not_enhanced",
+    "body_signal", "conflict", "goal_given", "idle", "memory_given", "outcome_differs", "question_given", "sleep_mark",
+    "urgent", "urgent_and_not_enhanced",
 )
 """Conditions, beyond a reached entry region, under which a circuit role starts. The role's module
 implements its rule; the data row records that the rule is this project's own choice."""
@@ -151,6 +151,19 @@ implements its rule; the data row records that the rule is this project's own ch
 @dataclass(frozen=True)
 class Trigger:
     rule: str
+    source: str
+    locator: str | None = None
+    note: str | None = None
+
+
+STAGES = ("judge", "search", "switch", "value")
+"""What a step of a role computes in `brain/calc`, for a role that has a calculation."""
+
+
+@dataclass(frozen=True)
+class Stage:
+    step: int
+    does: str
     source: str
     locator: str | None = None
     note: str | None = None
@@ -168,6 +181,7 @@ class Circuit:
     segments: tuple[Segment, ...] = ()
     omitted: tuple[Omitted, ...] = ()
     triggers: tuple[Trigger, ...] = ()
+    stages: tuple[Stage, ...] = ()
 
 
 @dataclass(frozen=True)

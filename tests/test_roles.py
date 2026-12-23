@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from brain import Connection, load
-from brain.circuit import NotStarted, Ran, RoleFailed
+from brain.circuit import NotStarted, Ran, RoleFailed, able
 from brain.pathway import passable
 from brain.roles.sensory_relay import Signal, default_gates
 from brain.run import ROLES, State, process, reached
@@ -27,6 +27,9 @@ EXAMPLES = {
         "relay", "attachment", "회의록.pdf", "--role", "sensory_processing", "--role", "declarative_memory",
     ],
     "self_generated_thought": ["relay", "human_text", "x", "--idle", "--role", "self_generated_thought"],
+    "creative_thinking": [
+        "relay", "human_text", "벽돌로 뭘 하지", "--question", "벽돌의 새 쓰임새", "--role", "creative_thinking",
+    ],
     "action_selection": ["relay", "tool_result", "빌드 실패", "--role", "action_selection"],
     "conflict_monitoring": ["relay", "human_text", "x", "--conflict", "--role", "conflict_monitoring"],
     "evidence_accumulation": [
@@ -133,7 +136,7 @@ def survey_status(text: str) -> dict[str, str]:
 def test_the_survey_parses():
     text = SURVEY.read_text(encoding="utf-8")
     assert survey_steps(text)["감각 처리"] == {1, 2, 3, 4}
-    assert len(survey_status(text)) == 18
+    assert len(survey_status(text)) == 19
 
 
 @pytest.mark.parametrize("role", CIRCUITS)
@@ -457,6 +460,16 @@ def test_trigger_rows_are_design_or_cite_the_survey():
                 assert heading == circuit.locator and number.isdigit() and int(number) in steps[heading], trigger
 
 
+def test_stage_rows_are_design_or_cite_the_survey():
+    steps = survey_steps(SURVEY.read_text(encoding="utf-8"))
+    for circuit in load().circuits.values():
+        for stage in circuit.stages:
+            assert stage.source in ("brain_roles", "design"), stage
+            assert (stage.note or "").strip(), stage
+            if stage.source == "brain_roles":
+                assert stage.locator == f"{circuit.locator} {stage.step}" and stage.step in steps[circuit.locator], stage
+
+
 def test_a_debated_role_states_the_side_it_follows():
     for circuit in load().circuits.values():
         if "논쟁" in circuit.status:
@@ -774,3 +787,54 @@ def test_arousal_raphe_rows_are_one_per_raphe_region():
     }
     reticular = {s.path[0] for s in brain.circuits["arousal"].segments if s.path[1:] == ("TH", "Cx")}
     assert reticular == {"MBRF", "PRF", "MeRF"}
+
+
+def creative(brain, question="벽돌의 새 쓰임새"):
+    """The creative role's result, and what it can compute after it."""
+    state = State(default_gates(brain), None, frozenset({"creative_thinking"}), question=question)
+    [(_, result)] = process(brain, state, Signal("human_text", "x")).roles
+    return result, able(brain.circuits["creative_thinking"], result)
+
+
+def test_creative_thinking_can_do_all_its_stages_on_the_whole_structure():
+    result, stages = creative(load())
+    assert isinstance(result, Ran)
+    assert stages == {"search", "judge", "value", "switch"}
+
+
+@pytest.mark.parametrize(
+    "a, b, left",
+    [
+        ("ctx-TF", "ctx-TE1p", set()),
+        ("ctx-EC", "ctx-RSC", set()),
+        ("ctx-33pr", "ctx-a24", set()),
+        ("ctx-10r", "ctx-10v", {"search", "judge", "value", "switch"}),
+        ("ctx-10r", "ctx-10d", {"search"}),
+        ("ctx-9a", "ctx-a9-46v", {"search"}),
+        ("ctx-10d", "ctx-10v", {"search", "judge", "switch"}),
+        ("Cx", "Str", {"search", "judge", "switch"}),
+    ],
+)
+def test_a_cut_takes_away_the_stages_that_work_on_it(data, a, b, left):
+    cut(data, a, b)
+    result, stages = creative(load(data))
+    assert isinstance(result, RoleFailed)
+    assert stages == left
+
+
+def test_without_a_question_creative_thinking_does_not_start(cli):
+    result, stages = creative(load(), question=None)
+    assert isinstance(result, NotStarted) and stages == frozenset()
+    _, out, _ = cli("relay", "human_text", "x", "--role", "creative_thinking")
+    assert out.splitlines()[-1] == "결과  시작 안 함  새 생각을 찾을 물음이 없습니다"
+
+
+def test_cli_question_alone_changes_nothing_and_an_empty_question_exits_2(cli):
+    assert cli("relay", "human_text", "x", "--question", "q")[1] == cli("relay", "human_text", "x")[1]
+    assert cli("relay", "human_text", "x", "--question", " ")[0] == 2
+
+
+def test_creative_thinking_starts_from_its_question_whatever_arrived(cli):
+    for kind in ("human_text", "attachment", "tool_result"):
+        _, out, _ = cli("relay", kind, "x", "--question", "q", "--role", "creative_thinking")
+        assert out.splitlines()[-1] == "결과  완료  ctx-9a"

@@ -310,6 +310,27 @@ def test_circuit_has_at_most_one_trigger(data):
     assert any("at most one [[trigger]]" in e for e in errors_of(data))
 
 
+def test_circuit_stages_load(data):
+    write(data, PROBE, PROBE_TEXT + '\n[[stage]]\nstep = 2\ndoes = "judge"\nsource = "design"\n')
+    [stage] = load(data).circuits["probe"].stages
+    assert (stage.step, stage.does) == (2, "judge")
+
+
+@pytest.mark.parametrize(
+    "rows, expected",
+    [
+        ([(2, "dream")], "does 'dream' is not one of judge, search, switch, value"),
+        ([(3, "judge")], "step 3 is not the step of a segment"),
+        ([(1, "judge"), (2, "judge")], "more than one [[stage]] does 'judge'"),
+    ],
+)
+def test_bad_circuit_stage_fails(data, rows, expected):
+    stages = "".join(f'\n[[stage]]\nstep = {step}\ndoes = "{does}"\nsource = "design"\n' for step, does in rows)
+    write(data, PROBE, PROBE_TEXT + stages)
+    [error] = errors_of(data)
+    assert expected in error and PROBE in error
+
+
 def test_an_entry_segment_may_start_anywhere(data):
     assert set(load(data).circuits["working_memory"].segments[1].path) == {"ctx-45"}
     path = data / "roles" / "working_memory.toml"

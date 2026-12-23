@@ -12,6 +12,7 @@ from brain.model import (
     MATCH_RULES,
     PORT_DIRECTIONS,
     SEGMENT_NEEDS,
+    STAGES,
     AttentionRoute,
     Brain,
     Circuit,
@@ -24,6 +25,7 @@ from brain.model import (
     Region,
     Relay,
     Segment,
+    Stage,
     TRIGGER_RULES,
     Trigger,
     Source,
@@ -42,7 +44,7 @@ LAYOUT = {
 }
 """Every other roles/*.toml is a circuit role: one [role] table plus CIRCUIT_TABLES."""
 
-CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted, "trigger": Trigger}
+CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted, "trigger": Trigger, "stage": Stage}
 
 _BAD = object()
 
@@ -86,6 +88,7 @@ def _read_circuit(path, rel, errors) -> Circuit | None:
         "segments": tuple(r for _, r in rows.get("segment", [])),
         "omitted": tuple(r for _, r in rows.get("omitted", [])),
         "triggers": tuple(r for _, r in rows.get("trigger", [])),
+        "stages": tuple(r for _, r in rows.get("stage", [])),
     }
     circuit = _parse(Circuit, head, f"{rel} [role]", errors, given)
     return None if len(errors) > before else circuit
@@ -276,12 +279,20 @@ def _check(rows, circuits, errors) -> Brain:
         segments = [(f"{rel} [[segment]] #{i}", s) for i, s in enumerate(c.segments, 1)]
         omitted = [(f"{rel} [[omitted]] #{i}", o) for i, o in enumerate(c.omitted, 1)]
         triggers = [(f"{rel} [[trigger]] #{i}", t) for i, t in enumerate(c.triggers, 1)]
+        stages = [(f"{rel} [[stage]] #{i}", t) for i, t in enumerate(c.stages, 1)]
         if len(triggers) > 1:
             errors.append(f"{rel}: a circuit role has at most one [[trigger]]")
         for where, t in triggers:
             if t.rule not in TRIGGER_RULES:
                 errors.append(f"{where}: rule {t.rule!r} is not one of {', '.join(TRIGGER_RULES)}")
-        for where, row in [(f"{rel} [role]", c), *segments, *omitted, *triggers]:
+        for where, t in stages:
+            if t.does not in STAGES:
+                errors.append(f"{where}: does {t.does!r} is not one of {', '.join(STAGES)}")
+            if not any(s.step == t.step for s in c.segments):
+                errors.append(f"{where}: step {t.step} is not the step of a segment")
+        for does in sorted({t.does for t in c.stages if sum(o.does == t.does for o in c.stages) > 1}):
+            errors.append(f"{rel}: more than one [[stage]] does {does!r}")
+        for where, row in [(f"{rel} [role]", c), *segments, *omitted, *triggers, *stages]:
             if row.source not in CIRCUIT_SOURCES:
                 errors.append(f"{where}: source {row.source!r} is not one of {', '.join(CIRCUIT_SOURCES)}")
             elif row.source not in sources:

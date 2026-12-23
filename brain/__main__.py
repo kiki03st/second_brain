@@ -143,6 +143,9 @@ def relay_cmd(brain: Brain, args) -> int:
     if args.goal is not None and not args.goal.strip():
         print("--goal: 빈 목표는 쓸 수 없습니다", file=sys.stderr)
         return 2
+    if args.question is not None and not args.question.strip():
+        print("--question: 빈 물음은 쓸 수 없습니다", file=sys.stderr)
+        return 2
     gates = default_gates(brain)
     for item in args.gate:
         region, _, value = item.partition("=")
@@ -166,7 +169,7 @@ def relay_cmd(brain: Brain, args) -> int:
             return 2
     state = State(
         gates, args.focus, frozenset(args.role), args.urgent, args.goal, args.idle, args.body, args.conflict,
-        args.surprise, args.sleep, memory,
+        args.surprise, args.sleep, memory, args.question,
     )
     outcome = process(brain, state, Signal(args.kind, args.content))
     result = outcome.relay
@@ -308,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     relay_parser.add_argument(
         "--idle", action="store_true", help="not tied to an outside task (state for self-generated thought)"
     )
+    relay_parser.add_argument("--question", metavar="TEXT", help="open question to find ideas for (state for creative thinking)")
     relay_parser.add_argument(
         "--body", action="store_true", help="a body-state signal is present (state for interoception)"
     )

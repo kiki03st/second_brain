@@ -34,6 +34,7 @@ class State:
     sleep: bool = False
     memory: tuple[Trace, ...] | None = None
     """What the threat learning role learned in earlier runs, or None when no memory is given."""
+    question: str | None = None
 
 
 @dataclass(frozen=True)
