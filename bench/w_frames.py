@@ -17,6 +17,7 @@ Every array is float64 and every sum runs in the harness's order, so equal evide
 floats and ties resolve the same way (the newest group first).
 """
 
+import copy
 import math
 
 import numpy as np
@@ -78,6 +79,51 @@ class Postings:
 class Frame:
     """See the module docstring. Attributes ending in an underscore-free plural are lists over
     memories (`tokens`, `texts`, `author`) or questions (`queries`, `terms`, `qtok`)."""
+
+    def ask(self, i, qtok, named, temporal):
+        """Stages 5-8 of the harness for question `i` asked with the lexical tokens `qtok` and the named
+        authors `named`; `temporal(lex)` gives the temporal arm's scores for the BM25 list."""
+        store, nv = self.store, self.nv[i]
+        post = self.post[nv]
+        self.qtok[i], self.named[i] = qtok, named
+        self.mem0[i] = om_hybrid.mem0_params(len(qtok))
+        self.lex[i, :nv] = post.bm25(list(dict.fromkeys(qtok)))
+        t = temporal(self.lex[i, :nv].tolist())
+        self.temporal[i, :nv] = t
+        self.window[i] = any(x > 0 for x in t)
+        terms = P.query_terms(store, nv, qtok)
+        self.terms[i] = terms
+        ct = {t_: w for t_, w in terms.items()
+              if not P.undated_calendar(t_, bool(self.window[i]), store, nv)}
+        self.cov_terms[i] = ct
+        total = sum(ct.values())
+        if total <= 0:
+            self.cov[i, :nv] = 1.0
+        else:
+            c = np.zeros(nv)
+            for t_, w in ct.items():
+                p = post.post.get(t_)
+                if p is not None:
+                    c[p[0]] += w
+            self.cov[i, :nv] = c / total
+        self.share[i] = 0.0
+        for p in self.asks:
+            if p < nv and self.lex[i, p] > 0:
+                self.share[i, p] = dialogue.asked_share(store["bm25"][nv], terms, store["stated"][p], p)
+        self.other[i], self.allow[i] = False, True
+        if named:
+            self.other[i, :nv] = [(a != "" and a not in named) for a in self._author[:nv]]
+            if len(self.pairs):
+                self.allow[i] = [self.author[b] in named for b in self.pairs[:, 1]]
+
+    def fork(self):
+        """A copy whose question rows can be asked again without touching this frame."""
+        g = copy.copy(self)
+        for k in ("lex", "temporal", "share", "cov", "other", "mem0", "allow", "window"):
+            setattr(g, k, getattr(self, k).copy())
+        for k in ("qtok", "terms", "cov_terms", "named"):
+            setattr(g, k, list(getattr(self, k)))
+        return g
 
     def fuse(self, lex, arms=()):
         """pipeline.fuse for every question: the mean of BM25 through mem0's logistic and each arm
@@ -228,9 +274,8 @@ def build(st, dedup, kiwi):
     analyser = store["analyser"]
     f.analyser = analyser
     f.post = {}
-    author = np.array([a if a is not None else "" for a in f.author], dtype=object)
-    asks = [p for p, x in enumerate(store["stated"]) if x is not None]
-    f.asks = asks
+    f.asks = [p for p, x in enumerate(store["stated"]) if x is not None]
+    f._author = np.array([a if a is not None else "" for a in f.author], dtype=object)
     for i, q in enumerate(f.queries):
         nv = P.visible_count(f.runs, q["now"])
         f.nv.append(nv)
@@ -238,40 +283,12 @@ def build(st, dedup, kiwi):
         if nv not in f.post:
             f.post[nv] = Postings(f.tokens[:nv])
             store["bm25"][nv] = bm25.bm25_index(f.tokens[:nv], P.BM25_K1, P.BM25_B)
-        post = f.post[nv]
         qtok = P.lexical_tokens(q["text"], analyser)
         named = dialogue.actors(q["text"], dialogue.named_authors(store["author_terms"], qtok))
-        qtok = dialogue.without_named(qtok, store["author_terms"], named)
-        f.qtok.append(qtok)
-        f.named.append(named)
-        f.mem0[i] = om_hybrid.mem0_params(len(qtok))
-        f.lex[i, :nv] = post.bm25(list(dict.fromkeys(qtok)))
-        t = P.temporal_scores(store, nv, q["text"], q["now"], f.lex[i, :nv].tolist())
-        f.temporal[i, :nv] = t
-        f.window[i] = any(x > 0 for x in t)
-        terms = P.query_terms(store, nv, qtok)
-        f.terms.append(terms)
-        ct = {t_: w for t_, w in terms.items()
-              if not P.undated_calendar(t_, bool(f.window[i]), store, nv)}
-        f.cov_terms.append(ct)
-        total = sum(ct.values())
-        if total <= 0:
-            f.cov[i, :nv] = 1.0
-        else:
-            c = np.zeros(nv)
-            for t_, w in ct.items():
-                p = post.post.get(t_)
-                if p is not None:
-                    c[p[0]] += w
-            f.cov[i, :nv] = c / total
-        index = store["bm25"][nv]
-        for p in asks:
-            if p < nv and f.lex[i, p] > 0:
-                f.share[i, p] = dialogue.asked_share(index, terms, store["stated"][p], p)
-        if named:
-            f.other[i, :nv] = [(a != "" and a not in named) for a in author[:nv]]
-            if len(f.pairs):
-                f.allow[i] = [author[b] in named for b in f.pairs[:, 1]]
+        for lst in (f.qtok, f.terms, f.cov_terms, f.named):
+            lst.append(None)
+        f.ask(i, dialogue.without_named(qtok, store["author_terms"], named), named,
+              lambda lex, q=q, nv=nv: P.temporal_scores(store, nv, q["text"], q["now"], lex))
         if recency.asks_for_current(q["text"], analyser):
             f.current.append(i)
             f.exempt[i] = recency.version_exempt(q["text"], analyser)
