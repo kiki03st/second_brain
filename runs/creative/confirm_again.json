@@ -1,0 +1,301 @@
+{
+ "uses": {
+  "C1 hits": 0.5333,
+  "C1 95%": [
+   0.35,
+   0.7167
+  ],
+  "best list": "text",
+  "best list hits": 0.675,
+  "objects above it": 1,
+  "objects": 6,
+  "named by two": 0.3417,
+  "a person's things that another person named": 0.7115,
+  "hits": {
+   "bottle": {
+    "text": 0.75,
+    "people": 0.6,
+    "traits": 0.3,
+    "mind": 0.45
+   },
+   "paperclip": {
+    "text": 0.7,
+    "people": 0.65,
+    "traits": 0.25,
+    "mind": 0.85
+   },
+   "spoon": {
+    "text": 0.45,
+    "people": 0.5,
+    "traits": 0.35,
+    "mind": 0.35
+   },
+   "pants": {
+    "text": 0.6,
+    "people": 0.65,
+    "traits": 0.5,
+    "mind": 0.45
+   },
+   "shovel": {
+    "text": 0.65,
+    "people": 0.55,
+    "traits": 0.15,
+    "mind": 0.25
+   },
+   "bowl": {
+    "text": 0.9,
+    "people": 0.7,
+    "traits": 0.5,
+    "mind": 0.85
+   }
+  },
+  "ideas": {
+   "bottle": [
+    "rolling pin",
+    "terrarium",
+    "birdhouse",
+    "lampshade",
+    "flowerpot",
+    "turtle",
+    "chime",
+    "shoebox",
+    "lantern",
+    "penguin",
+    "stepper",
+    "chandelier",
+    "piggy bank",
+    "footstool",
+    "sled",
+    "pencil case",
+    "microphone",
+    "ashtray",
+    "planter",
+    "earring"
+   ],
+   "paperclip": [
+    "fishhook",
+    "paintbrush",
+    "slingshot",
+    "screwdriver",
+    "breadboard",
+    "stirrer",
+    "hanger",
+    "needle",
+    "utensil",
+    "necklace",
+    "paperweight",
+    "bookmark",
+    "ornament",
+    "spinner",
+    "scraper",
+    "holder",
+    "divider",
+    "decoration",
+    "organizer",
+    "tool"
+   ],
+   "spoon": [
+    "chime",
+    "drumstick",
+    "flowerpot",
+    "paintbrush",
+    "stencil",
+    "backscratcher",
+    "hairbrush",
+    "wand",
+    "musical instrument",
+    "microphone",
+    "spatula",
+    "planter",
+    "trowel",
+    "screwdriver",
+    "teacup",
+    "vase",
+    "bracelet",
+    "utensil",
+    "paperweight",
+    "hanger"
+   ],
+   "pants": [
+    "tank top",
+    "parachute",
+    "pencil case",
+    "headband",
+    "nightwear",
+    "grocery bag",
+    "windsock",
+    "swimsuit",
+    "boa constrictor",
+    "planter",
+    "camisole",
+    "tourniquet",
+    "pillow",
+    "washcloth",
+    "bloomers",
+    "blindfold",
+    "stocking",
+    "smock",
+    "catcher",
+    "cape"
+   ],
+   "shovel": [
+    "ice pick",
+    "bottle opener",
+    "drumstick",
+    "tomahawk",
+    "pogo stick",
+    "backscratcher",
+    "chime",
+    "spatula",
+    "oar",
+    "paintbrush",
+    "chisel",
+    "sculpture",
+    "paperweight",
+    "crowbar",
+    "screwdriver",
+    "stirrer",
+    "sled",
+    "cane",
+    "utensil",
+    "fork"
+   ],
+   "bowl": [
+    "flowerpot",
+    "terrarium",
+    "chime",
+    "lampshade",
+    "helmet",
+    "birdbath",
+    "lantern",
+    "birdhouse",
+    "drum",
+    "fire pit",
+    "noisemaker",
+    "globe",
+    "planter",
+    "wreath",
+    "saucer",
+    "measuring cup",
+    "feeder",
+    "ashtray",
+    "cookie cutter",
+    "rolling pin"
+   ]
+  }
+ },
+ "later": {
+  "people": 503,
+  "F1 people": 0.0331,
+  "F1 people 95%": [
+   0.0152,
+   0.0504
+  ],
+  "simulated": 600,
+  "F1 model": 0.0007,
+  "F1 model 95%": [
+   -0.002,
+   0.0034
+  ]
+ },
+ "break": {
+  "solved": {
+   "straight": 0.4019,
+   "straight, break": 0.4019,
+   "misled": 0.3044,
+   "misled, break": 0.3578
+  },
+  "F2 gain misled": 0.0534,
+  "F2 gain misled 95%": [
+   0.0436,
+   0.0633
+  ],
+  "F2 gain straight": 0.0
+ },
+ "cut": {
+  "table": {
+   "nothing": {
+    "ideas": 15.6667,
+    "works": 0.6092,
+    "kinds in four": 3.5421
+   },
+   "search": {
+    "ideas": 10.5417,
+    "works": 0.4754,
+    "kinds in four": 2.7803
+   },
+   "judge": {
+    "ideas": 19.9944,
+    "works": 0.4372,
+    "kinds in four": 3.6333
+   },
+   "switch": {
+    "ideas": 18.0778,
+    "works": 0.6332,
+    "kinds in four": 3.5111
+   }
+  },
+  "F3 lost": {
+   "search": {
+    "ideas": 0.3271,
+    "works": 0.2197,
+    "kinds in four": 0.2151
+   },
+   "judge": {
+    "ideas": -0.2762,
+    "works": 0.2824,
+    "kinds in four": -0.0257
+   },
+   "switch": {
+    "ideas": -0.1539,
+    "works": -0.0394,
+    "kinds in four": 0.0088
+   }
+  },
+  "F3 own measure hurt most": {
+   "search": true,
+   "judge": true,
+   "switch": false
+  }
+ },
+ "life": {
+  "objects": [
+   "bottle",
+   "pants"
+  ],
+  "problems": 20,
+  "people": {
+   "uses and apart": [
+    0.0947,
+    188
+   ],
+   "apart and link": [
+    0.1097,
+    3761
+   ],
+   "uses and link": [
+    -0.1262,
+    188
+   ]
+  },
+  "G1 model": {
+   "uses and apart": 0.5632,
+   "apart and link": 0.3572,
+   "uses and link": 0.6459
+  },
+  "G1 model 95%": {
+   "uses and apart": [
+    0.522,
+    0.6027
+   ],
+   "apart and link": [
+    0.3075,
+    0.4072
+   ],
+   "uses and link": [
+    0.6089,
+    0.6825
+   ]
+  }
+ }
+}

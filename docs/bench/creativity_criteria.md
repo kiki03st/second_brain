@@ -404,3 +404,15 @@ were read long ago and taught the engine nothing, but I looked at what the final
 
 H3 will fail and says little: the list of what people say most for anything is, of course, what people say most. What the engine
 adds must show in H1 and H4.
+
+**After the reading: the order effect once more.** F1 failed on the six objects. The slope of the model is 0.0007
+[-0.002, 0.003] there, where 0.010 was expected. The interval counts simulated people and not objects, and by object the
+slope runs from -0.010 to +0.030, so six objects say little either way. The model's side of F1 needs no answers of people and
+can be measured on any object. Taken are all words that the memory knows about as well as the objects in use: the first meaning
+is something made (WordNet), one word, concreteness 4.7 or more, frequency 2 or more, no larger than a football pitch, used as at least
+60 different things in the text, and none of the 36 objects used so far. These are 306. They are cut in two by the hash of
+their names. The first half is measured now, the second is kept in case something has to be repaired. Forty simulated
+people for each object, twelve ideas each, the interval over the objects.
+
+Guess: the slope is 0.004, its interval does not hold 0, and 60% of the objects have one above 0. Whatever comes out, F1 on the
+six objects stays failed.
