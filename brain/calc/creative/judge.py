@@ -1,6 +1,8 @@
-"""How new an idea for an object is, on the scale of people's ratings (0 is their average, 1 a standard deviation above).
+"""What an idea for an object is worth: is it new, and has it to do with the object at all?
 
-Six signals. The weights come from the answers of people for sixteen objects (`bench/run_creative.py choose judge`).
+`new` is on the scale of people's ratings (0 is their average, 1 a standard deviation above). Its weights come from
+the rated answers of people for sixteen objects. `suits` is a chance, learned by telling the answers for an object from
+answers for the fifteen others (both `bench/run_creative.py choose judge`).
 """
 
 import math
@@ -8,6 +10,7 @@ from collections.abc import Sequence
 from functools import lru_cache
 
 from brain.calc.creative.memory import Memory, Vector
+from brain.calc.creative.think import soft
 from brain.calc.creative.words import GRAMMAR, tokens
 
 WEIGHTS = {  # signal: weight
@@ -19,6 +22,13 @@ WEIGHTS = {  # signal: weight
     "taste": 0.47,  # meaning of the kind that people rate as original
 }
 START = -2.22
+SUITS = {  # signal: weight
+    "near": 3.33,  # the meanings are near
+    "body": 0.14,  # of a size and of a stuff
+    "act": 1.73,  # root of the share of people who name the idea's words when asked what one can do with the object
+    "assoc": 2.51,  # root of the share of people who think of one when they hear the other
+}
+SUITS_START = -0.80
 
 
 @lru_cache(maxsize=256)
@@ -50,3 +60,21 @@ def new(memory: Memory, object: int, idea: str) -> float:
     """How original people would find this use of the object."""
     s = signals(memory, object, tokens(idea))
     return START + sum(WEIGHTS[k] * x for k, x in s.items())
+
+
+def suits(memory: Memory, object: int, idea: str) -> float:
+    """Chance that the idea was meant for this object and not for another one."""
+    name = memory.texts[object]
+    words = [i for w in tokens(idea) if w not in GRAMMAR and w != name and (i := memory.find(w))]
+    v = memory.phrase(tokens(idea), {name})
+    if not v:
+        return 0.0
+    body = [math.sumprod(axis, v) - middle for axis, middle in memory.about["body"].values()]
+    does, ahead, back = memory.out("act", object), memory.out("assoc", object), memory.into("assoc", object)
+    s = {
+        "near": math.sumprod(v, memory.vector(object) or [0.0] * len(v)),
+        "body": -math.dist(memory.body(object), body),
+        "act": max((does.get(i, 0.0) for i in words), default=0.0) ** 0.5,
+        "assoc": max((ahead.get(i, 0.0) + back.get(i, 0.0) for i in words), default=0.0) ** 0.5,
+    }
+    return soft(SUITS_START + sum(SUITS[k] * x for k, x in s.items()))

@@ -1,4 +1,5 @@
-"""Download the public word sources of creative thinking into .cache/creative/src/.
+"""Download the public word sources of creative thinking into .cache/creative/src/, with --tests also the data of
+people it is checked against into .cache/creative/test/.
 
 Small files are checked by sha256 and skipped when present, so the tool is safe to rerun. Two sources
 are huge and read as streams, only the part we use is kept: GloVe 840B (2 GB) and the word pairs of
@@ -58,6 +59,16 @@ FILES = (  # name, address, sha256, what it is and its licence
     ("ratings.zip", "https://codeload.github.com/massivetexts/ocsai/zip/90e559bfe686a7b77f7a4f71e7405e3a84ab35fd", "b4eea1fa635579c6c0b2db798b2dee8d2ed5076aac9febdf66a3aa96c5483981", "rated alternative uses, Organisciak 2023, MIT"),
     *((f"krdict_{i:03}.xml", KRDICT + f"{i:03}.xml", sha, "Korean basic dictionary, CC BY-SA 2.0 KR") for i, sha in enumerate(KRDICT_SHA, 1)),
 )
+PROBLEMS = RAW + "kmather3/Compound-Remote-Associates-Task/ffb3a9887fb95817e375e8afddbc980ae1715975/data/"
+TESTS = (  # the same columns; read by bench/cr_data.py, never by the build
+    ("problems.rdata", PROBLEMS + "CRAitemContent.rdata", "52a96a03e16e6d3c1e3d382daa5d863cbb686d9488859c3d7ef6e40044d0493d", "466 remote associates, no licence stated"),
+    ("problems_typed.csv", PROBLEMS + "study2/study2data.csv", "175552ef6ea4c320116d8124a9e502c2a1b61e69621a21d23ceb432d71f0e4f1", "answers people typed to them"),
+    ("problems_144.csv", GRAPH + "144_cleaned.csv", "926540ddd943edaa8423e78607723fa791e91a97cef5e17dc6fd14b00038dfe2", "144 remote associates with solving rates, Bowden and Jung-Beeman 2003"),
+    ("ten_words.tsv", RAW + "AntoineBellemare/DAT_GPT/f16aca5f79950100792a92c1b119dfef253d1988/human_data_dat/study2.tsv", "e54f80182775fd82c36cfa928958cc90fc8a7e74cb3e33fb449cb2930ec28b97", "ten words of 8,572 people, Olson 2021, GPL-3"),
+    ("first_words.csv", RAW + "hannah-merseal/big-c-semantic-fluency/03b869174685ba830177f0460731a48cd6c4400b/association/bigC_WA_ALL.csv", "8c8d15ce3e6cf08c5ce27d1ee162459b5b889fed52a5ac5d8ea4b81e6a58d368", "free association of artists, scientists and others, no licence stated"),
+    ("bowl.xlsx", RAW + "ghydsgaaa/Cambridge-AUT-dataset/12af050547d3775e6e05c3a3906e11914b04a130/data/bowl AUT dataset.xlsx", "f8caa57cdebe1d8f19257c88e56c5346415f5289897efaa10f4150508341ac2d", "rated uses of a bowl, Sun 2023, CC BY-NC-ND 4.0"),
+    ("published.zip", RAW + "massivetexts/llm_aut_study/bb952606c4167c4352c8240b7d02b88af3e6d669/results/evaluation.zip", "fa4bf60b069c67a3ab9a39bb7d67880e2d12f4b169a3b237fe42e97937b41184", "rated uses in the order they were given, scores of published judges, Organisciak 2023, MIT"),
+)
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)
@@ -81,9 +92,9 @@ def put(path: Path, chunks) -> None:
     os.replace(part, path)
 
 
-def small(src: Path) -> int:
+def small(src: Path, files) -> int:
     failed = 0
-    for name, url, want, _ in FILES:
+    for name, url, want, _ in files:
         path = src / name
         if path.exists() and sha256(path) == want:
             print(f"ok        {name}")
@@ -178,10 +189,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--src", type=Path, default=CACHE.parent / "creative" / "src")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    parser.add_argument("--tests", action="store_true", help="also fetch the data the model is checked against")
     args = parser.parse_args()
     args.src.mkdir(parents=True, exist_ok=True)
-    if small(args.src):
+    if small(args.src, FILES):
         return 1
+    if args.tests:
+        (tests := args.src.parent / "test").mkdir(exist_ok=True)
+        if small(tests, TESTS):
+            return 1
     glove(args.src)
     books(args.src, args.jobs)
     return 0

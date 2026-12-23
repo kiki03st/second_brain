@@ -9,8 +9,10 @@ committed. Tables:
     ko      text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
     thing   word, size                                nouns an object could be turned into; size of what one can do with it
     turned  thing, object, n, rating                  people who turned one of sixteen objects into it, how original it was rated
-    skill   action, vec                               the direction of meaning in which a thing allows the action
-    about   key, value                                middle: mean meaning of the things; taste: meaning of answers rated original
+    skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
+                                                      far things spread along it
+    about   key, value                                middle: mean meaning of the things; taste: meaning of answers rated original;
+                                                      body: directions of meaning for size and stuff, each with the average thing's place
 """
 
 import argparse
@@ -49,6 +51,12 @@ KINDS = {
     "part": "a has b as a part",
     "isa": "a is a kind of b",
     "rel": "any relation of ConceptNet, its weight",
+}
+BODY = {  # physical axes, from the words at one end to the words at the other
+    "large": ("small little tiny miniature", "large big huge enormous"),
+    "worn": ("tool object", "wear clothing worn"),
+    "metal": ("cloth fabric paper", "metal steel iron"),
+    "glass": ("rubber cloth", "glass fragile"),
 }
 COMMON = 100  # an action needs this many normed things to get a direction
 PURPOSE = re.compile(
@@ -300,14 +308,37 @@ def skills(m: Draft, src: Path) -> None:
         row = [d.get(b, 0.0) ** 0.5 * math.log(len(can) / seen[b]) for b in actions]
         table.append(unit(row) or row)
     directions, _ = ridge.fit(ridge.sums([vec[a] for a in can], list(zip(*table)), [1.0] * len(can)), 5.0)
-    m.db.executemany("insert into skill values (?, ?)", ((text[b], blob(w)) for b, w in zip(actions, directions)))
     named = [i for i, w, noun, conc in m.db.execute("select id, text, noun, conc from word")
              if noun >= 0.03 and conc >= 3.5 and w not in LIGHT and i in vec]
     middle = [math.fsum(x) / len(named) for x in zip(*(vec[i] for i in named))]
     m.db.execute("insert into about values ('middle', ?)", (json.dumps([round(x, 6) for x in middle]),))
+    squares = [0.0] * len(directions)
     for i in named:
         shifted = [a - b for a, b in zip(vec[i], middle)]
-        m.db.execute("insert into thing values (?, ?)", (i, math.hypot(*(math.sumprod(w, shifted) for w in directions))))
+        profile = [math.sumprod(w, shifted) for w in directions]
+        squares = [s + x * x for s, x in zip(squares, profile)]
+        m.db.execute("insert into thing values (?, ?)", (i, math.hypot(*profile)))
+    m.db.executemany("insert into skill values (?, ?, ?)", (
+        (text[b], blob(w), math.sqrt(s / len(named))) for b, w, s in zip(actions, directions, squares)
+    ))
+
+
+def body(m: Draft, src: Path) -> None:
+    """How large, worn, metal or glass a thing is, read off its meaning (semantic projection, Grand et al. 2022).
+    Scaled so that the average thing is at 0 and the spread of the things is 1."""
+    vec = {w: numbers(v) for w, v in m.db.execute("select text, vec from word where vec is not null")}
+    things = [vec[w] for w, in m.db.execute("select text from thing join word on word.id = thing.word")]
+
+    def middle(names: str) -> list[float]:
+        return [math.fsum(x) / len(x) for x in zip(*(vec[w] for w in names.split()))]
+
+    axes = {}
+    for name, (low, high) in BODY.items():
+        axis = [b - a for a, b in zip(middle(low), middle(high))]
+        places = [math.sumprod(axis, v) for v in things]
+        spread = statistics.pstdev(places)
+        axes[name] = [round(x / spread, 6) for x in axis], round(statistics.fmean(places) / spread, 6)
+    m.db.execute("insert into about values ('body', ?)", (json.dumps(axes),))
 
 
 def turned(m: Draft, src: Path) -> None:
@@ -349,7 +380,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors, skills, turned, taste):
+    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors, skills, body, turned, taste):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

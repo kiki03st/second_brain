@@ -8,7 +8,7 @@ import json
 import math
 import sqlite3
 from collections.abc import Callable, Iterable
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 from brain.calc.creative.words import GRAMMAR, singulars
@@ -20,7 +20,7 @@ create table use (word integer, text text, source text);
 create table ko (text text, pos text, level integer, sense integer, en text, gloss_en text, gloss_ko text, english text);
 create table thing (word integer primary key, size real);
 create table turned (thing integer, object text, n integer, rating real);
-create table skill (action text primary key, vec blob);
+create table skill (action text primary key, vec blob, spread real);
 create table about (key text primary key, value text);
 """
 INDEX = """
@@ -66,13 +66,17 @@ class Memory:
         for thing, object, n, rating in self.db.execute("select thing, object, n, rating from turned"):
             self.turned.setdefault(thing, {})[object] = n, rating
         self.objects = sorted({o for seen in self.turned.values() for o in seen})
-        self.skills = {a: numbers(v) for a, v in self.db.execute("select action, vec from skill order by action")}
+        self.skills: dict[str, Vector] = {}
+        self.spread: dict[str, float] = {}
+        for action, v, spread in self.db.execute("select action, vec, spread from skill order by action"):
+            self.skills[action], self.spread[action] = numbers(v), spread
         self.about = {k: json.loads(v) for k, v in self.db.execute("select key, value from about")}
         self.out = lru_cache(maxsize=65536)(self._out)
         self.into = lru_cache(maxsize=65536)(self._into)
         self.vector = lru_cache(maxsize=65536)(self._vector)
         self.uses = lru_cache(maxsize=8192)(self._uses)
         self.doing = lru_cache(maxsize=256)(self._doing)
+        self.body = lru_cache(maxsize=65536)(self._body)
 
     def find(self, text: str) -> int | None:
         """The word's id. "paper clip" and "paperclip" find each other, "forks" finds "fork"."""
@@ -127,6 +131,17 @@ class Memory:
         pull = [math.sumprod(mine, column) / length for column in zip(*self.skills.values())]
         rest = math.sumprod(pull, self.about["middle"])
         return lambda other, size: (math.sumprod(pull, other) - rest) / size if size else 0.0
+
+    def _body(self, i: int) -> Vector:
+        """How large, worn, metal and glass the thing is, 0 for the average thing."""
+        v = self.vector(i)
+        return [math.sumprod(axis, v) - middle if v else 0.0 for axis, middle in self.about["body"].values()]
+
+    @cached_property
+    def reminders(self) -> dict[int, float]:
+        """How strongly other words make people think of each word, summed up. In the lists of people it tells better
+        than its frequency how easily a word comes to mind on its own."""
+        return dict(self.db.execute("select b, sum(w) from edge where kind = 'assoc' group by b"))
 
     def alike(self, i: int, v: Vector) -> float:
         """How much a thing of meaning `v` allows the same actions as word `i`, -1 to 1."""

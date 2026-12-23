@@ -19,11 +19,11 @@ from functools import lru_cache
 
 from brain.calc.creative import judge
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.think import Mind, soft, think
+from brain.calc.creative.think import Mind, Task, soft, think
 
 WAYS = ("seen", "does", "comes", "shares")
 WIDE = 300  # things a way brings to mind at most
-WEIGHTS = {"start": 3.3, "often": 1.0, "share": 0.5, "alike": 3.0, "plain": 0.0, "new": 0.5}  # `clues` says what they are
+WEIGHTS = {"start": 2.1, "often": 0.7, "share": 0.3, "alike": 3.0, "body": 0.15, "new": 2.0}  # `clues` says what they are
 
 
 @dataclass(frozen=True)
@@ -110,7 +110,7 @@ def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
         "often": math.log(often + 0.02),  # how many other objects people turned into it
         "share": math.log(share + 1e-4),  # how much of their answers it was
         "alike": memory.doing(object)(v, memory.things[thing]) if v else 0.0,  # one can do much the same with both
-        "plain": memory.freq[thing],  # how common its name is; "tool" says less than "crowbar"
+        "body": -math.dist(memory.body(object), memory.body(thing)),  # of a size and of a stuff
         "new": judge.new(memory, object, memory.texts[thing]),
     }
 
@@ -122,14 +122,12 @@ def like(memory: Memory, a: int, b: int) -> float:
 
 def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng: random.Random | None = None,
             enough: int | None = None, cut: Collection[str] = (), weights: Mapping[str, float] = WEIGHTS) -> list[Idea]:
-    """Ideas in the order they are said. `cut` names stages that are missing: "judge", "switch" or a way."""
-    ways = {way: field for way, field in fields(memory, object).items() if way not in cut}
+    """Ideas in the order they are said."""
 
     def worth(thing: int) -> float:
-        if "judge" in cut:
-            return 1.0
         c = clues(memory, object, thing)
         return soft(2 * (weights["start"] + sum(weights[k] * x for k, x in c.items())))
 
-    found = think(ways, worth, lambda a, b: like(memory, a, b), mind, time, rng, enough, "switch" not in cut)
+    task = Task(fields(memory, object), worth, lambda a, b: like(memory, a, b), lambda t: memory.out("assoc", t))
+    found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, clues(memory, object, f.word)["new"]) for f in found if f.said]
