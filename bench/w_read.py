@@ -2,6 +2,8 @@
 
     python -m bench.w_read --scratch DIR --check                             # the example of each model card
     python -m bench.w_read --scratch DIR --models hs ms --sets lme_01 ...    # <scratch>/w_cache/read/<model>/<set>.npz
+    python -m bench.w_read --scratch DIR --models hsb --of runs/w6/direct.json direct --sets lme_01 ...    # <model>.direct/
+    python -m bench.w_read --scratch DIR --models hs ms --time beam_a2 --out runs/w6/cost.json      # seconds per question
 
   hs    hindsight-ai/hs-rerank-1                    MIT          114M weights, 15M of them read; made for agent memory, Korean too
   ms    cross-encoder/ms-marco-MiniLM-L6-v2         Apache-2.0   23M weights, English
@@ -13,10 +15,12 @@ No code of a model repository is run. A question is read with its candidates: th
 ASSISTANTS best of the assistant by the sum of the shares of BM25 and of the static vectors "blink", for a request also the
 WISHES best turns in which the user states a wish; of a longer turn the WORDS words with the most weight of the question.
 "hsa" and "hsb" are hs with a request worded as a question for a preference. What a file holds already is not read again.
+With `--of FILE FINAL` the candidates are what the rules of that final put first, its "best" turns, and nothing else.
 """
 
 import argparse
 import hashlib
+import json
 import os
 import sys
 import time
@@ -116,7 +120,18 @@ def best_words(f, d, weight, most=WORDS):
     return " ".join(text[where[best[0]][0]:where[best[1] - 1][1]].split()[:most])
 
 
-def pairs(name, scratch):
+def picked_by(final):
+    """The function that names the "best" turns by the rules of `final`, in store order."""
+    rules = {k: v for k, v in final["rules"].items() if k not in ("read", "best")}
+
+    def pick(q):
+        s = w_chat.score(q, rules)
+        top = np.argsort(-s, kind="stable")[:final["rules"]["best"]]
+        return np.sort(top[s[top] > 0]).astype(np.int64)
+    return pick
+
+
+def pairs(name, scratch, pick=candidates):
     """([(question, text)], positions, where the candidates of each question begin) of a set."""
     s = w_chat.Set(name, scratch)
     out, at, begin, k = [], [], [0], 0
@@ -125,7 +140,7 @@ def pairs(name, scratch):
             row = s.qs[k]
             assert str(row.ask("id")) == q["id"]
             k += 1
-            some = candidates(row)
+            some = pick(row)
             out += [(q["text"], best_words(f, int(d), f.terms[i])) for d in some]
             at += some.tolist()
             begin.append(len(at))
@@ -142,6 +157,18 @@ def known(path, begin):
     return {(i, int(at[k])): x[k] for i in range(len(b) - 1) for k in range(b[i], b[i + 1])}
 
 
+def seconds(reader, name, scratch, most):
+    """Seconds one question takes when `most` of its candidates are read, question after question: median and slowest tenth."""
+    p, _, begin = pairs(name, scratch)
+    took = []
+    for a, b in zip(begin, begin[1:]):
+        t0 = time.perf_counter()
+        reader.logits(p[a:b][:most])
+        took.append(time.perf_counter() - t0)
+    took = took[1:]                                  # the first one also warms the model up
+    return {"questions": len(took), "median": float(np.median(took)), "slowest tenth": float(np.quantile(took, 0.9))}
+
+
 def folder(scratch, model):
     d = Path(scratch) / "w_cache" / "read" / model
     d.mkdir(parents=True, exist_ok=True)
@@ -154,6 +181,9 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--models", nargs="*", default=list(FILES))
     ap.add_argument("--sets", nargs="*", default=[])
+    ap.add_argument("--of", nargs=2, metavar=("FILE", "FINAL"), help="read what the rules of this final put first")
+    ap.add_argument("--time", nargs="*", default=[], help="sets to time the models on, on an idle machine")
+    ap.add_argument("--out", help="where the times go")
     a = ap.parse_args(argv)
     models = {m: Apart(a.scratch) if m == "a8m" else Reader(REASKED.get(m, (m,))[0], a.scratch) for m in a.models}
     if a.check:
@@ -161,16 +191,32 @@ def main(argv=None):
             if m in models:
                 x = models[m].logits([(q, t) for t in texts])
                 print(m, "card", told, "here", [round(float(v), 4) for v in (1 / (1 + np.exp(-x)) if m == "hs" else x)])
+    if a.time:
+        took = {"threads": int(os.environ.get("OMP_NUM_THREADS", "0")) or os.cpu_count()}
+        for name in a.time:
+            for m, r in models.items():
+                for most in (10, 40):
+                    took[f"{m}, {name}, {'the best 10' if most == 10 else 'all'}"] = x = seconds(r, name, a.scratch, most)
+                    print(took["threads"], "threads", m, name, most, x, flush=True)
+        if a.out:
+            w_chat.dump(a.out, took)
+    pick, apart = candidates, ""
+    if a.of:
+        with open(a.of[0], encoding="utf-8") as fh:
+            pick, apart = picked_by(json.load(fh)[a.of[1]]), ".direct"
     for name in a.sets:
-        p, at, begin = pairs(name, a.scratch)
+        p, at, begin = pairs(name, a.scratch, pick)
         of = np.repeat(np.arange(len(begin) - 1), np.diff(begin))
         for m, r in models.items():
-            t0, path = time.time(), folder(a.scratch, m) / f"{name}.npz"
+            t0, path = time.time(), folder(a.scratch, m + apart) / f"{name}.npz"
             have, ask = known(path, begin), [x[0] for x in p]
-            if m in REASKED:                         # only a request is worded anew, the rest is read already
-                base, way = REASKED[m]
-                have.update({k: v for k, v in known(folder(a.scratch, base) / f"{name}.npz", begin).items() if asks.kind(ask[begin[k[0]]]) != asks.REQUEST})
-                ask = [asks.reworded(x, way) if asks.kind(x) == asks.REQUEST else x for x in ask]
+            if a.of:                                 # some of these turns were read as candidates before
+                have.update(known(folder(a.scratch, m) / f"{name}.npz", begin))
+            elif m in REASKED:                       # only a request is worded anew, the rest is read already
+                have.update({k: v for k, v in known(folder(a.scratch, REASKED[m][0]) / f"{name}.npz", begin).items()
+                             if asks.kind(ask[begin[k[0]]]) != asks.REQUEST})
+            if m in REASKED:
+                ask = [asks.reworded(x, REASKED[m][1]) if asks.kind(x) == asks.REQUEST else x for x in ask]
             todo = [k for k in range(len(p)) if (int(of[k]), int(at[k])) not in have]
             unique = list(dict.fromkeys((ask[k], p[k][1]) for k in todo))
             new = dict(zip(unique, r.logits(unique))) if unique else {}

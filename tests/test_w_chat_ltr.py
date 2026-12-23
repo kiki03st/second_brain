@@ -120,3 +120,12 @@ def test_what_is_chosen_for_a_data_set_never_saw_it():
     ok[1], ok[2] = h.source == "beam", h.source == "longmemeval"           # each is right on one data set only
     r = M.carried(h, ok, ok[0], ["none", "beam", "long"], np.ones(3, dtype=bool))
     assert r["picks"] == {"longmemeval": "beam", "beam": "long"} and r["c3"] == 0.0
+
+
+def test_a_reader_may_be_given_what_the_rules_put_first():
+    final = {"rules": {"who": 0.0, "read": {"hsb.direct": 0.5}, "best": 3}}
+    pick = w_read.picked_by(final)
+    for q in half(8).qs:
+        s, at = C.score(q, {"who": 0.0}), pick(q)
+        assert len(at) <= 3 and (np.diff(at) > 0).all() and (s[at] > 0).all()
+        assert s[at].min(initial=np.inf) >= np.delete(s, at).max(initial=0.0) or not len(at)

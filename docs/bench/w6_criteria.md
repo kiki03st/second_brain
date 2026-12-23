@@ -192,3 +192,13 @@ is 0.87. For changed facts the readers prefer the older turn, which says it all,
   0.46.
 - Fitted on two data sets and read on the third, guess for C3 on the confirming half: learned 0.45, learned with readers 0.47. The
   rules do not change.
+
+## Added after the confirming halves were read, before BEAM 1M is
+
+The finals with a reader read the best of at most 40 candidates, 20 turns of the user, 10 of the assistant and for a request 10 with a wish,
+found by BM25 and one table of vectors (blink). Of the ten best turns by the rules themselves only 0.73 to 0.88 are among these. Whoever uses
+the rules would simply let the reader read their ten best. So that is measured too, `runs/w6/direct.json`: five rules, no blink, the ten
+best of all turns read, weight 0.5. On the choosing half C3 is 0.563 against 0.567 with the candidates (+2 -5 questions, p 0.45).
+
+- It is no final. On the confirming halves it is a second look.
+- BEAM 1M has not been read by any configuration. Guess there: 0.005 below "five rules and a reader".

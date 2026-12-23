@@ -1,0 +1,19 @@
+{
+ "direct": {
+  "rules": {
+   "who": 0.0,
+   "ask": 0,
+   "wish": 0.7,
+   "mix": {
+    "pass50": 0.8,
+    "bekko": 0.4,
+    "shimmer": 0.6
+   },
+   "best": 10,
+   "read": {
+    "hsb.direct": 0.5
+   }
+  },
+  "way": "always"
+ }
+}
