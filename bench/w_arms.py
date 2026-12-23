@@ -41,9 +41,8 @@ def frames(name, scratch):
     kiwi, out = rrsi_eval._kiwi(), []
     for st in w_data.load(name, scratch):
         f = w_frames.build(st, name in w_data.DEDUP, kiwi)
-        seen = f.analyser._seen
-        want = set(f.texts) | {q["text"] for q in f.queries}
-        f.morph = {t: [(m.form, m.tag, m.start, m.len) for m in seen[t]] for t in want}
+        want = set(f.texts) | {q["text"] for q in f.queries}        # remembered, unless only the headless text was read
+        f.morph = {t: [(m.form, m.tag, m.start, m.len) for m in f.analyser.tokenize(t)] for t in want}
         f.analyser, f.store = None, {**f.store, "analyser": None}
         out.append(f)
     path.parent.mkdir(exist_ok=True)
