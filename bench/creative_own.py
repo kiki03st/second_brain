@@ -3,6 +3,7 @@
     python bench/creative_own.py            both, written to runs/creative/own.json
     python bench/creative_own.py switching  how many things should come to mind before they are judged?
     python bench/creative_own.py cuts       what is lost when a connection of the role is missing?
+    python bench/creative_own.py order      are later ideas more original, on objects nobody has used so far?
 
 Needs numpy. The guesses are in docs/bench/creativity_criteria.md. The results `ways` and `obscure` in that file are of the
 first engine and were made at commit e7a719b; the ideas for the engine in use are in bench/creative_repair.py.
@@ -19,8 +20,9 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+from cr_data import FIFTEEN, halves
 from creative_settings import marks, quality, show
-from run_creative import IDEAL, OUT, memory, rounded
+from run_creative import IDEAL, OUT, centred, memory, rounded, slope, spread, stream
 
 from brain.calc.creative import uses
 from brain.calc.creative.think import Mind
@@ -76,7 +78,37 @@ def cuts(pool) -> dict:
     }}
 
 
-OWN = {"switching": switching, "cuts": cuts}
+# ---- later ideas on many objects
+
+USED = {*"backpack ball book bottle bowl box brick fork hat knife lightbulb pants paperclip pencil rope shoe shovel sock spoon table tire toothbrush".split(), *FIFTEEN}
+MADE = 6  # WordNet's field of nouns for things that are made
+PEOPLE = 40
+
+
+def everyday() -> list[str]:
+    """Made things the memory knows about as well as the objects in use, and none of these."""
+    m = memory()
+    made = {i for i, in m.db.execute("select id from word where cat = ? and noun >= 0.5", (MADE,))}
+    return [
+        m.texts[t] for t in m.things.keys() & made if " " not in m.texts[t] and m.texts[t] not in USED
+        and m.freq[t] >= 2 and m.conc[t] >= 4.7 and m.body(t)[0] <= 1.4 and len(m.served("text", t)) >= 60
+    ]
+
+
+def order(pool, half: int = 0) -> dict:
+    objects = halves(everyday())[half]
+    made = list(pool.map(stream, [(o, s) for o in objects for s in range(PEOPLE)], chunksize=20))
+    rows = [[centred(r) for r in made[n:n + PEOPLE] if len(r) > 1] for n in range(0, len(made), PEOPLE)]
+    flat = lambda c: slope([p for people in c for r in people for p in r])
+    alone = sorted((flat([r]), o) for r, o in zip(rows, objects))
+    place = [[x for r in made for n, x in r if n == k] for k in range(1, 13)]
+    return {f"half {half + 1}": {
+        "objects": len(objects), "slope": flat(rows), "95% over objects": spread(rows, flat), "objects above 0": sum(s > 0 for s, _ in alone) / len(alone),
+        "originality by place": [statistics.fmean(x) for x in place], "lowest": alone[:5], "highest": alone[-5:],
+    }}
+
+
+OWN = {"switching": switching, "cuts": cuts, "order": order}
 
 
 def main() -> int:

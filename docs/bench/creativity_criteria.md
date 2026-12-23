@@ -312,7 +312,7 @@ twenty ideas 0.83 work and not 0.80. The originality falls by 0.05, because anim
 
 Measured: wrong. The area does not rise (0.863 to 0.862, five readings of the field between 0.860 and 0.862), because the
 other clues know it already. Left out. One thing is taken from it as a rule and not as a clue: a word that means nothing
-but a kind of person ("princess", "goalkeeper") is no thing an object can stand in for. Two of twenty such ideas worked, and
+but a kind of person ("princess", "clown") is no thing an object can stand in for. Two of twenty such ideas worked, and
 they are 1% of what the engine says.
 
 **The fifteen new objects: which answers count.** The set mixes languages. An answer counts as English when the memory knows
@@ -408,11 +408,16 @@ adds must show in H1 and H4.
 **After the reading: the order effect once more.** F1 failed on the six objects. The slope of the model is 0.0007
 [-0.002, 0.003] there, where 0.010 was expected. The interval counts simulated people and not objects, and by object the
 slope runs from -0.010 to +0.030, so six objects say little either way. The model's side of F1 needs no answers of people and
-can be measured on any object. Taken are all words that the memory knows about as well as the objects in use: the first meaning
-is something made (WordNet), one word, concreteness 4.7 or more, frequency 2 or more, no larger than a football pitch, used as at least
-60 different things in the text, and none of the 36 objects used so far. These are 306. They are cut in two by the hash of
-their names. The first half is measured now, the second is kept in case something has to be repaired. Forty simulated
-people for each object, twelve ideas each, the interval over the objects.
+can be measured on any object. Taken are all words that the memory knows about as well as the objects in use: the
+first meaning is something made (WordNet), one word, concreteness 4.7 or more, frequency 2 or more, no larger than the
+largest of the objects in use by the memory's own sense of size, used as at least 60 different things in the text, and none of
+the 36 objects used so far. These are 306. They are cut in two by the hash of their names. The first half is measured now, the
+second is kept in case something has to be repaired. Forty simulated people for each object, twelve ideas each, the
+interval over the objects.
 
 Guess: the slope is 0.004, its interval does not hold 0, and 60% of the objects have one above 0. Whatever comes out, F1 on the
 six objects stays failed.
+
+Measured (`bench/creative_own.py order`): 0.0119 [0.0099, 0.0140] on 153 objects, 81% of them above 0. More than I guessed. The
+effect is there and small: from one object to the next it differs as much as it is large. Nothing is repaired, and the second half stays
+unmeasured.

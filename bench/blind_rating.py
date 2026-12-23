@@ -137,10 +137,15 @@ def read(part: str) -> dict:
             against.setdefault(k["object"], {}).setdefault(s, []).append((works[i], n, float(works[i] == 1 and n > 0)))
     ahead = [[a - b for a, b in zip(*(map(statistics.fmean, zip(*x[s])) for s in ("mind", "list")))] for x in against.values()]
     pairs = lambda n: [(a[n], b[n]) for a, b in zip(*raters)]
+    m, by_texts = memory(), collections.defaultdict(list)  # how many texts say that the object itself served so
+    for i in source("mind"):
+        n = m.served("text", m.find(key[i]["object"])).get(m.ids[key[i]["thing"]], 0)
+        by_texts["none" if not n else "one" if n == 1 else "2 to 9" if n < 10 else "10 or more"].append(i)
     return {
         "agreement with people": agree, "agreement of the mean": correlation([(new[i], key[i]["people"]) for i in checked]),
         "people's answers checked": len(checked), "between raters": {"works": correlation(pairs(0)), "original": correlation(pairs(1))},
         "void": min(agree) < 0.60, "model": row(source("mind")), "people": row(told), "simple list": row(source("list")),
+        "model by texts that say it of the object": {k: {a: v for a, v in row(which).items() if a != "by object"} for k, which in sorted(by_texts.items())},
         "model minus simple list": {
             k: [statistics.fmean(a[n] for a in ahead), *spread(ahead, lambda c, n=n: statistics.fmean(a[n] for a in c))]
             for n, k in enumerate(("works", "original", "works and more original than people's mean"))
