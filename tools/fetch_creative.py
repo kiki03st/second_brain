@@ -1,0 +1,192 @@
+"""Download the public word sources of creative thinking into .cache/creative/src/.
+
+Small files are checked by sha256 and skipped when present, so the tool is safe to rerun. Two sources
+are huge and read as streams, only the part we use is kept: GloVe 840B (2 GB) and the word pairs of
+Google Books English One Million (a hundred files, 13 GB, resumed file by file). Nothing is committed.
+"""
+
+import argparse
+import array
+import collections
+import csv
+import hashlib
+import json
+import os
+import re
+import struct
+import sys
+import urllib.parse
+import urllib.request
+import zipfile
+import zlib
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from emit import CACHE
+
+RAW = "https://raw.githubusercontent.com/"
+NORMS = RAW + "npm27/Affordance_Norms_2/44c735408d9b08c71323d2bc256d75bfc1033ed9/1 Common Affordances/Datasets/2 Norm Sets/"
+GRAPH = RAW + "danlurie/cra_network_analysis/420ed671c09a89c8fdbc4ee011d6a8bca83c2ef7/"
+KRDICT = RAW + "spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/"
+KRDICT_SHA = (
+    "6afb7140dba366f26cd0ea9939e988b9cd7e92ad791cdf48882d9a970461542b",
+    "767c025e635ff564f069f9883a9c7f90f11a90027539dc3f91ef86145d9d6a59",
+    "4f4e9cc63335552f0328823ea5ce71ded3235638036bfa9ba55f8f55c092bba8",
+    "8f81f9746d1f36002a3b70f2b709e3fa4d0aab97f2d8a2e0f6db4e75fe1c4970",
+    "d4335b24fb3cc6de4b738dd1ebd91b866f201b0949ebb76ee3eb78022e988dbb",
+    "91f6624556499121907c7aba5e04542b2b4493e95a11ebc46a80ffe8f53d55fa",
+    "eb13f91d3560d2a5542eeb67e99d2382df18b4e4811c460d97e816b54ca41254",
+    "e2ecaa74595a74b4bea7b8e1f84a61c095772a6f7153290c7af9c9f633ed69e3",
+    "66508a3725cbd572777bfc9130304f90e2cadd6d2372a8cbdd2e73572160b23b",
+    "c79c3835fc50f16fbec8a465631d16d382823789edc7b0f0ba287424d9d1f36b",
+    "5129db19f52b58970a8eea7614824ef7a1fe1ab0edced7aa8f72f2c7912aa7d6",
+)
+FILES = (  # name, address, sha256, what it is and its licence
+    ("affordances.csv", RAW + "npm27/Affordance_Norms_OSF/c9bf929dbfba5347972f727a0884327be067d9aa/1 Norm Set/Affordance Norms Final.csv", "9e13d33fc78b4b25ab5c96c39ae44651ff8aeb153a5fc9a1256deff25e81c35d", "affordance norms, Maxwell 2024, no licence stated"),
+    ("concreteness.csv", NORMS + "Concreteness.csv", "0b36d23f99f602e20938084b815885df88b3be999794cce62ca12b328c480cd3", "concreteness norms, Brysbaert 2014"),
+    ("subtlex.csv", NORMS + "SUBTLEX-US.csv", "84988d19c43d89d7743526fc7c386de096b9aff808557d8d576d24bc51fe4085", "word frequency, Brysbaert and New 2009"),
+    ("features.csv", RAW + "doomlab/Word-Norms-2/ad7a771d00b5b1030c168958a28d74fc51d3e9e5/5 paper/final words 2017.csv", "8f23b753657a371b2dcc4ca449cd94ec1fe84ef1c39d636072dbc5f96fd5d96c", "feature norms, Buchanan 2019, GPL-3"),
+    ("usf_edges.csv", GRAPH + "freeassoc_edges_probs.csv", "74873c068fc8f426a9dc530e28c4f653fd092a64e3b8c6c63cbab6dbc3f25e47", "free association norms, Nelson 1998, no licence stated"),
+    ("usf_labels.csv", GRAPH + "nelson_fa_norms_node_labels.csv", "aeb1886700da7815a8767b8b8fc140a8440f5c74df67466ce59409636bc4f0e3", "the words of the same norms"),
+    ("eat.json", RAW + "dariusk/ea-thesaurus/36c4bb066ba270a2b207c1938b24be3b7348722b/ea-thesaurus.json", "ad1d948d0547724a7a3687c1d1fa6e681d903110dc5f8cccfb2825258f78653e", "Edinburgh associative thesaurus, Kiss 1973"),
+    ("wordnet.zip", RAW + "nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip", "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59", "WordNet 3.0, WordNet licence"),
+    ("conceptnet.csv.gz", "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz", "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e", "ConceptNet 5.7, CC BY-SA 4.0"),
+    ("ratings.zip", "https://codeload.github.com/massivetexts/ocsai/zip/90e559bfe686a7b77f7a4f71e7405e3a84ab35fd", "b4eea1fa635579c6c0b2db798b2dee8d2ed5076aac9febdf66a3aa96c5483981", "rated alternative uses, Organisciak 2023, MIT"),
+    *((f"krdict_{i:03}.xml", KRDICT + f"{i:03}.xml", sha, "Korean basic dictionary, CC BY-SA 2.0 KR") for i, sha in enumerate(KRDICT_SHA, 1)),
+)
+GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
+BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
+GRAMMAR = frozenset(
+    "a an the of to in on at by for with and or but not is are was were be been am it its this that these those as from "
+    "you your i my me we our us he his him she her they their them who whom whose which what can will would could should "
+    "may might shall must do does did have has had if than then so there here when where how why s t d ll ve re m".split()
+)
+RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)
+
+
+def get(url: str):
+    quoted = urllib.parse.quote(url, safe=":/?=&%")
+    return urllib.request.urlopen(urllib.request.Request(quoted, headers={"User-Agent": "python"}), timeout=300)
+
+
+def sha256(path: Path) -> str:
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def put(path: Path, chunks) -> None:
+    part = path.with_name(path.name + ".part")
+    with open(part, "wb") as f:
+        for chunk in chunks:
+            f.write(chunk)
+    os.replace(part, path)
+
+
+def small(src: Path) -> int:
+    failed = 0
+    for name, url, want, _ in FILES:
+        path = src / name
+        if path.exists() and sha256(path) == want:
+            print(f"ok        {name}")
+            continue
+        with get(url) as r:
+            put(path, iter(lambda: r.read(1 << 20), b""))
+        got = sha256(path)
+        if got != want:
+            print(f"MISMATCH  {name}: expected {want}, got {got}", file=sys.stderr)
+            failed += 1
+        else:
+            print(f"fetched   {name}", flush=True)
+    return failed
+
+
+def vocabulary(src: Path) -> set[str]:
+    """Every single word the norms name. The memory is built over these."""
+    seen = set()
+    for name, field in (("concreteness.csv", "Word"), ("affordances.csv", "cue"), ("affordances.csv", "response"), ("usf_labels.csv", "Label")):
+        with open(src / name, encoding="utf-8-sig", errors="replace", newline="") as f:
+            seen |= {w for r in csv.DictReader(f) for w in re.split(r"[ _]", r[field].lower())}
+    for a, answers in json.loads((src / "eat.json").read_text(encoding="utf-8")).items():
+        seen |= {a.lower()} | {b.lower() for answer in answers for b in answer}
+    return {w for w in seen if re.fullmatch(r"[a-z]{2,}", w)}
+
+
+def inflate(response):
+    """The bytes of the first member of a zip read as a stream, cut at line ends."""
+    head = response.read(30)
+    name, extra = struct.unpack("<HH", head[26:30])
+    response.read(name + extra)
+    d, rest = zlib.decompressobj(-15), b""
+    while not d.eof and (block := response.read(1 << 22)):
+        text = rest + d.decompress(block)
+        cut = text.rfind(b"\n") + 1
+        rest = text[cut:]
+        yield text[:cut]
+    yield rest
+
+
+def book(job: tuple[int, Path, frozenset]) -> int:
+    """One of the hundred files: counts since 1980 of the pairs whose two words we know."""
+    i, folder, words = job
+    path = folder / f"{i}.tsv"
+    if path.exists():
+        return i
+    counts: collections.Counter = collections.Counter()
+    known: dict[bytes, str | None] = {}
+    with get(BOOKS.format(i)) as response:
+        for text in inflate(response):
+            for pair, n in RECENT.findall(text):
+                if pair not in known:
+                    a, b = pair.decode().lower().split(" ")
+                    known[pair] = f"{a} {b}" if a in words and b in words else None
+                if key := known[pair]:
+                    counts[key] += int(n)
+            known.clear()
+    put(path, (f"{k}\t{n}\n".encode() for k, n in counts.items()))
+    return i
+
+
+def books(src: Path, jobs: int) -> None:
+    folder = src / "books"
+    folder.mkdir(exist_ok=True)
+    words = frozenset(vocabulary(src) - GRAMMAR)
+    with ProcessPoolExecutor(jobs) as pool:
+        for i in pool.map(book, ((i, folder, words) for i in range(100))):
+            print(f"books     {i + 1}/100", flush=True)
+
+
+def glove(src: Path) -> None:
+    if (src / "glove.f32").exists():
+        print("ok        glove.f32")
+        return
+    known = vocabulary(src)
+    want = known | {w.capitalize() for w in known}
+    names, numbers = [], array.array("f")
+    with get(GLOVE) as response:
+        for text in inflate(response):
+            for line in text.splitlines():
+                word, _, values = line.partition(b" ")
+                word = word.decode("utf-8", "replace")
+                if word in want and values.count(b" ") == 299:
+                    names.append(word)
+                    numbers.extend(map(float, values.split(b" ")))
+    put(src / "glove.words", ["\n".join(names).encode()])
+    put(src / "glove.f32", [numbers.tobytes()])
+    print(f"fetched   glove.f32, {len(names)} words")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--src", type=Path, default=CACHE.parent / "creative" / "src")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    args = parser.parse_args()
+    args.src.mkdir(parents=True, exist_ok=True)
+    if small(args.src):
+        return 1
+    glove(args.src)
+    books(args.src, args.jobs)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
