@@ -17,7 +17,7 @@ GOES = {"comp": (1.0, 1.0), "assoc": (5.0, 3.0), "pair": (0.5, 0.5)}  # kind of 
 SLACK = 0.3  # what a cue still counts when nothing ties it to the word
 WIDE = 300  # words a cue brings to mind at most
 EASE = 0.25  # how much the words that come to mind easily on their own are ahead
-SURE = (7.8, -3.25)  # from the logarithm of the fit to the chance that the word is right, learned on 304 problems
+SURE = (8.14, -3.32)  # from the logarithm of the fit to the chance that the word is right, learned on 304 problems
 
 
 @lru_cache(maxsize=4096)

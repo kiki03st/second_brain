@@ -1,7 +1,7 @@
 """People: many minds that differ in nothing but the four settings.
 
 How far apart they are is fitted to one thing only, the scores of 4,286 people who named ten words as different as
-possible (`bench/creative_rounds.py people`). Everything else such a population shows follows from that.
+possible (`bench/creative_settings.py people`). Everything else such a population shows follows from that.
 """
 
 import math

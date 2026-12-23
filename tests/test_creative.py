@@ -166,6 +166,20 @@ def test_likelier_things_are_what_similar_objects_were_turned_into(memory):
     assert told[memory.find("doorstop")] > told[memory.find("hat")]
 
 
+def test_a_thing_with_a_common_word_needs_more_to_speak_for_it(memory):
+    brick, doorstop = memory.find("brick"), memory.find("doorstop")
+    rare = uses.worth(memory, brick, doorstop)
+    memory.freq[doorstop] = 6.0
+    uses.clues.cache_clear()
+    assert uses.worth(memory, brick, doorstop) < rare
+
+
+def test_only_a_thing_larger_than_the_object_has_its_size_held_against_it(memory):
+    hat, wall = memory.find("hat"), memory.find("wall")
+    assert uses.clues(memory, hat, wall)["larger"] > 0
+    assert uses.clues(memory, wall, hat)["larger"] == 0
+
+
 def test_the_judge_finds_the_usual_use_less_original(memory):
     brick = memory.find("brick")
     assert judge.new(memory, brick, "build a wall") < judge.new(memory, brick, "a dog hat")

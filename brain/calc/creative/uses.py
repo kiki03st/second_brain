@@ -24,7 +24,9 @@ from brain.calc.creative.think import Mind, Task, soft, think
 WAYS = ("seen", "does", "comes", "shares")
 WIDE = 300  # things a way brings to mind at most
 LIKE = 8  # how much more an object counts the more it is like the one asked about
-WEIGHTS = {"start": 0.1, "told": 1.0, "alike": 3.0, "body": 0.1, "new": 2.5}  # `clues` says what they are
+WEIGHTS = {  # `clues` says what they are
+    "start": 0.9, "told": 1.0, "alike": 1.0, "body": 0.1, "larger": -0.2, "common": -0.2, "new": 1.25,
+}
 
 
 @dataclass(frozen=True)
@@ -101,12 +103,14 @@ def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
 
 @lru_cache(maxsize=1 << 18)
 def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
-    """All that speaks for the thing as a use of the object."""
-    v = memory.vector(thing)
+    """All that speaks for and against the thing as a use of the object."""
+    v, mine, its = memory.vector(thing), memory.body(object), memory.body(thing)
     return {
         "told": math.log(turned_into(memory, memory.texts[object]).get(thing, 0.0) + 0.01),  # people turned others into it
         "alike": memory.doing(object)(v, memory.things[thing]) if v else 0.0,  # one can do much the same with both
-        "body": -math.dist(memory.body(object), memory.body(thing)),  # of a size and of a stuff
+        "body": -math.dist(mine, its),  # of a size and of a stuff
+        "larger": max(0.0, its[0] - mine[0]),  # than the object
+        "common": memory.freq[thing],  # a common word comes to mind because it is common, not because it would work
         "new": judge.new(memory, object, memory.texts[thing]),
     }
 

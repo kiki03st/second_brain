@@ -2,7 +2,7 @@
 
 `new` is on the scale of people's ratings (0 is their average, 1 a standard deviation above). Its weights come from
 the rated answers of people for sixteen objects. `suits` is a chance, learned by telling the answers for an object from
-answers for the fifteen others (both `bench/creative_rounds.py weights`).
+answers for the fifteen others (`bench/creative_settings.py` learns both again).
 """
 
 import math
@@ -23,12 +23,12 @@ WEIGHTS = {  # signal: weight
 }
 START = -2.22
 SUITS = {  # signal: weight
-    "near": 3.33,  # the meanings are near
+    "near": 3.70,  # the meanings are near
     "body": 0.14,  # of a size and of a stuff
-    "act": 1.73,  # root of the share of people who name the idea's words when asked what one can do with the object
-    "assoc": 2.51,  # root of the share of people who think of one when they hear the other
+    "act": 1.72,  # root of the share of people who name the idea's words when asked what one can do with the object
+    "assoc": 2.41,  # root of the share of people who think of one when they hear the other
 }
-SUITS_START = -0.80
+SUITS_START = -0.93
 
 
 @lru_cache(maxsize=256)
@@ -62,19 +62,24 @@ def new(memory: Memory, object: int, idea: str) -> float:
     return START + sum(WEIGHTS[k] * x for k, x in s.items())
 
 
-def suits(memory: Memory, object: int, idea: str) -> float:
-    """Chance that the idea was meant for this object and not for another one."""
+def belongs(memory: Memory, object: int, idea: str) -> dict[str, float]:
+    """The signals of `suits`, none when the idea has no word with a meaning."""
     name = memory.texts[object]
     words = [i for w in tokens(idea) if w not in GRAMMAR and w != name and (i := memory.find(w))]
     v = memory.phrase(tokens(idea), {name})
     if not v:
-        return 0.0
+        return {}
     body = [math.sumprod(axis, v) - middle for axis, middle in memory.about["body"].values()]
     does, ahead, back = memory.out("act", object), memory.out("assoc", object), memory.into("assoc", object)
-    s = {
+    return {
         "near": math.sumprod(v, memory.vector(object) or [0.0] * len(v)),
         "body": -math.dist(memory.body(object), body),
         "act": max((does.get(i, 0.0) for i in words), default=0.0) ** 0.5,
         "assoc": max((ahead.get(i, 0.0) + back.get(i, 0.0) for i in words), default=0.0) ** 0.5,
     }
-    return soft(SUITS_START + sum(SUITS[k] * x for k, x in s.items()))
+
+
+def suits(memory: Memory, object: int, idea: str) -> float:
+    """Chance that the idea was meant for this object and not for another one."""
+    s = belongs(memory, object, idea)
+    return soft(SUITS_START + sum(SUITS[k] * x for k, x in s.items())) if s else 0.0

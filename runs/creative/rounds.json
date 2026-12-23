@@ -224,64 +224,64 @@
   ],
   "ten best": [
    [
+    "memory + property + broad + case + vector",
+    0.53,
+    0.3867,
+    2.7373
+   ],
+   [
+    "memory + material + broad",
+    0.5267,
+    0.3867,
+    2.6946
+   ],
+   [
+    "memory + property + broad + case",
+    0.5267,
+    0.39,
+    2.7319
+   ],
+   [
+    "memory + broad + case + vector",
+    0.5267,
+    0.3833,
+    2.7197
+   ],
+   [
+    "memory + property + material + broad + case",
+    0.5267,
+    0.3867,
+    2.7217
+   ],
+   [
     "memory + property + action + broad + case",
-    0.5233,
-    0.3667,
-    2.7907
+    0.5267,
+    0.3833,
+    2.7388
    ],
    [
     "memory + material + broad + case + vector",
     0.5233,
-    0.36,
-    2.7741
+    0.3833,
+    2.6992
    ],
    [
-    "memory + property + broad",
-    0.52,
-    0.3667,
-    2.8178
+    "memory + action + broad + case + vector",
+    0.5233,
+    0.3867,
+    2.7125
    ],
    [
-    "memory + action + broad",
-    0.52,
-    0.3667,
-    2.7788
+    "property + material + broad + case + vector",
+    0.5233,
+    0.38,
+    2.7477
    ],
    [
-    "memory + property + action + broad",
-    0.52,
-    0.3633,
-    2.8173
-   ],
-   [
-    "memory + material + action + broad + case",
-    0.52,
-    0.3633,
-    2.7579
-   ],
-   [
-    "memory + material + action + broad",
-    0.5167,
-    0.3633,
-    2.7583
-   ],
-   [
-    "memory + action + broad + case",
-    0.5167,
-    0.3633,
-    2.7641
-   ],
-   [
-    "memory + property + case",
-    0.5133,
-    0.3633,
-    2.8142
-   ],
-   [
-    "memory + property + material + broad",
-    0.5133,
-    0.3633,
-    2.7995
+    "memory + property + material + action + broad + case",
+    0.5233,
+    0.38,
+    2.726
    ]
   ]
  },
