@@ -304,6 +304,12 @@ compared from here on is measured after this fix.
 | what it takes | For every thing a direction of meaning is learned from everything that served as it. It tells how much an object has what it takes to be a doorstop, also when no text says so. | kept: tells which object a thing was named for at 0.717 alone and 0.728 with `same job`; the difference of H1 0.145 to 0.161 |
 | contrast | Every clue is compared with the same clue for 400 everyday things: does this work better here than elsewhere? | left out: the difference of H1 rises to 0.179, but fewer ideas are new and work (0.635 to 0.599), the same exchange as any stronger pull towards the object |
 
+**One more idea, with a guess.** `artifact`: things that people make serve better than what grows, lives or flows. A brick can
+be a bookend, it can hardly be a hedgehog. WordNet says of every noun to what field it belongs. Seen when this was
+written: in the raters' marks 70% of the ideas whose word is first of all an artifact work, 37% of the animals, 39% of the
+stuffs, 33% of the foods. Guess: the area for what works rises from 0.863 to 0.875 on objects left out. Of the first
+twenty ideas 0.83 work and not 0.80. The originality falls by 0.05, because animals are funny.
+
 **The fifteen new objects: which answers count.** The set mixes languages. An answer counts as English when the memory knows
 every word of it and none is a small word of another language ("de", "und", "som"). This is the rule by which the objects
 were picked, so the counts are the same: pen 572, mirror 270, barrel 192, fence 180, cardboard 179, hammer 174, umbrella 164,
