@@ -1,0 +1,82 @@
+{
+ "stage 2 winner": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ]
+ },
+ "final harness": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "final harness without given": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ }
+}

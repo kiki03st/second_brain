@@ -1,10 +1,11 @@
 """Reading LongMemEval and reporting on it, on two made-up questions in the format its README describes."""
 
 import json
+from types import SimpleNamespace
 
 import numpy as np
 
-from bench import w_data, w_outside
+from bench import w_data, w_ltr, w_outside
 
 
 def item(qid, kind="knowledge-update"):
@@ -66,3 +67,19 @@ def test_the_report_counts_the_first_memory_only_where_there_is_an_answer():
     d = r["all"]["stage 2 winner"]["first"]["against baseline"]
     assert (d["up"], d["down"]) == (1, 0) and r["noanswer"]["stage 2 winner"]["first"]["acc"] is None
     assert r["asks for the latest"]["n"] == 1 and r["all"]["stage 2 winner"]["moved_by_series"] == 2
+
+
+def test_the_place_of_a_memory_among_the_right_ones():
+    f = SimpleNamespace(ids=["q:0:0", "q:0:1", "q:0:2", "q:1:0", "q:10:0"], gold_reps=[[0]],
+                        texts=["user: a", "assistant: b", "user: c", "user: d", "assistant: e"])
+    assert [w_outside.place(f, 0, p) for p in range(5)] == ["right", "reply", "session", "elsewhere", "elsewhere"]
+    assert [w_outside.assistant(f, p) for p in range(5)] == [False, True, False, False, True]
+
+
+def test_the_columns_of_some_arms():
+    more, first, n = ("x", "y", "z"), len(w_ltr.FEATURES) - 2 * len(w_ltr.ARMS), len(w_ltr.ARMS)
+    assert w_outside.subsets(more) == [(), ("x",), ("y",), ("z",), ("y", "z"), ("x", "z"), ("x", "y"), more]
+    assert w_outside.columns(more, more) == list(range(first + 2 * (n + 3)))
+    assert w_outside.columns(more, ()) == [*range(first + n), *range(first + n + 3, first + 2 * n + 3)]
+    got = w_outside.columns(more, ("y",))
+    assert got[first + n] == first + n + 1 and got[-1] == first + 2 * n + 3 + 1

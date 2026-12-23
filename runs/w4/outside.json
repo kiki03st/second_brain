@@ -1,0 +1,2428 @@
+{
+ "all": {
+  "n": 500,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.41914893617021276,
+    "against stage 2 winner": {
+     "delta": -0.07659574468085106,
+     "up": 6,
+     "down": 42,
+     "p": 1.0087482138487759e-07
+    }
+   },
+   "right": {
+    "acc": 0.394,
+    "against stage 2 winner": {
+     "delta": -0.07200000000000001,
+     "up": 8,
+     "down": 44,
+     "p": 4.0393217393130953e-07
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 25,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4297872340425532,
+    "against baseline": {
+     "delta": 0.010638297872340441,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": -0.06595744680851062,
+     "up": 11,
+     "down": 42,
+     "p": 2.2475594023241285e-05
+    }
+   },
+   "right": {
+    "acc": 0.404,
+    "against baseline": {
+     "delta": 0.010000000000000009,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": -0.062,
+     "up": 13,
+     "down": 44,
+     "p": 4.7104376093953786e-05
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.41914893617021276,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07659574468085106,
+     "up": 6,
+     "down": 42,
+     "p": 1.0087482138487759e-07
+    }
+   },
+   "right": {
+    "acc": 0.394,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07200000000000001,
+     "up": 8,
+     "down": 44,
+     "p": 4.0393217393130953e-07
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4957446808510638,
+    "against baseline": {
+     "delta": 0.07659574468085106,
+     "up": 42,
+     "down": 6,
+     "p": 1.0087482138487759e-07
+    }
+   },
+   "right": {
+    "acc": 0.466,
+    "against baseline": {
+     "delta": 0.07200000000000001,
+     "up": 44,
+     "down": 8,
+     "p": 4.0393217393130953e-07
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 25,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44893617021276594,
+    "against baseline": {
+     "delta": 0.02978723404255318,
+     "up": 25,
+     "down": 11,
+     "p": 0.028816719655878845
+    },
+    "against stage 2 winner": {
+     "delta": -0.046808510638297884,
+     "up": 11,
+     "down": 33,
+     "p": 0.0012600338162656044
+    }
+   },
+   "right": {
+    "acc": 0.414,
+    "against baseline": {
+     "delta": 0.019999999999999962,
+     "up": 25,
+     "down": 15,
+     "p": 0.1538599441628321
+    },
+    "against stage 2 winner": {
+     "delta": -0.052000000000000046,
+     "up": 14,
+     "down": 40,
+     "p": 0.0005354355028570622
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.43829787234042555,
+    "against baseline": {
+     "delta": 0.019148936170212794,
+     "up": 20,
+     "down": 11,
+     "p": 0.14961278438568115
+    },
+    "against stage 2 winner": {
+     "delta": -0.05744680851063827,
+     "up": 6,
+     "down": 33,
+     "p": 1.429926123819314e-05
+    }
+   },
+   "right": {
+    "acc": 0.404,
+    "against baseline": {
+     "delta": 0.010000000000000009,
+     "up": 21,
+     "down": 16,
+     "p": 0.5113757815852296
+    },
+    "against stage 2 winner": {
+     "delta": -0.062,
+     "up": 10,
+     "down": 41,
+     "p": 1.4737715885004832e-05
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 25,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.43829787234042555,
+    "against baseline": {
+     "delta": 0.019148936170212794,
+     "up": 23,
+     "down": 14,
+     "p": 0.18774155899882317
+    },
+    "against stage 2 winner": {
+     "delta": -0.05744680851063827,
+     "up": 10,
+     "down": 37,
+     "p": 9.848878492846323e-05
+    }
+   },
+   "right": {
+    "acc": 0.408,
+    "against baseline": {
+     "delta": 0.013999999999999957,
+     "up": 22,
+     "down": 15,
+     "p": 0.3240086000878364
+    },
+    "against stage 2 winner": {
+     "delta": -0.05800000000000005,
+     "up": 11,
+     "down": 40,
+     "p": 5.703811637403078e-05
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 25,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44893617021276594,
+    "against baseline": {
+     "delta": 0.02978723404255318,
+     "up": 25,
+     "down": 11,
+     "p": 0.028816719655878845
+    },
+    "against stage 2 winner": {
+     "delta": -0.046808510638297884,
+     "up": 11,
+     "down": 33,
+     "p": 0.0012600338162656044
+    }
+   },
+   "right": {
+    "acc": 0.4,
+    "against baseline": {
+     "delta": 0.006000000000000005,
+     "up": 22,
+     "down": 19,
+     "p": 0.755228657504631
+    },
+    "against stage 2 winner": {
+     "delta": -0.066,
+     "up": 10,
+     "down": 43,
+     "p": 5.550520889130439e-06
+    }
+   }
+  }
+ },
+ "answerable": {
+  "n": 470,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.41914893617021276,
+    "against stage 2 winner": {
+     "delta": -0.07659574468085106,
+     "up": 6,
+     "down": 42,
+     "p": 1.0087482138487759e-07
+    }
+   },
+   "right": {
+    "acc": 0.4148936170212766,
+    "against stage 2 winner": {
+     "delta": -0.08085106382978724,
+     "up": 6,
+     "down": 44,
+     "p": 3.243740565039843e-08
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4297872340425532,
+    "against baseline": {
+     "delta": 0.010638297872340441,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": -0.06595744680851062,
+     "up": 11,
+     "down": 42,
+     "p": 2.2475594023241285e-05
+    }
+   },
+   "right": {
+    "acc": 0.425531914893617,
+    "against baseline": {
+     "delta": 0.010638297872340441,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": -0.0702127659574468,
+     "up": 11,
+     "down": 44,
+     "p": 8.699371704778969e-06
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.41914893617021276,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07659574468085106,
+     "up": 6,
+     "down": 42,
+     "p": 1.0087482138487759e-07
+    }
+   },
+   "right": {
+    "acc": 0.4148936170212766,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.08085106382978724,
+     "up": 6,
+     "down": 44,
+     "p": 3.243740565039843e-08
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4957446808510638,
+    "against baseline": {
+     "delta": 0.07659574468085106,
+     "up": 42,
+     "down": 6,
+     "p": 1.0087482138487759e-07
+    }
+   },
+   "right": {
+    "acc": 0.4957446808510638,
+    "against baseline": {
+     "delta": 0.08085106382978724,
+     "up": 44,
+     "down": 6,
+     "p": 3.243740565039843e-08
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44893617021276594,
+    "against baseline": {
+     "delta": 0.02978723404255318,
+     "up": 25,
+     "down": 11,
+     "p": 0.028816719655878845
+    },
+    "against stage 2 winner": {
+     "delta": -0.046808510638297884,
+     "up": 11,
+     "down": 33,
+     "p": 0.0012600338162656044
+    }
+   },
+   "right": {
+    "acc": 0.4276595744680851,
+    "against baseline": {
+     "delta": 0.012765957446808529,
+     "up": 19,
+     "down": 13,
+     "p": 0.37708558747544885
+    },
+    "against stage 2 winner": {
+     "delta": -0.06808510638297871,
+     "up": 8,
+     "down": 40,
+     "p": 3.3052667092192682e-06
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.43829787234042555,
+    "against baseline": {
+     "delta": 0.019148936170212794,
+     "up": 20,
+     "down": 11,
+     "p": 0.14961278438568115
+    },
+    "against stage 2 winner": {
+     "delta": -0.05744680851063827,
+     "up": 6,
+     "down": 33,
+     "p": 1.429926123819314e-05
+    }
+   },
+   "right": {
+    "acc": 0.41702127659574467,
+    "against baseline": {
+     "delta": 0.002127659574468088,
+     "up": 15,
+     "down": 14,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07872340425531915,
+     "up": 4,
+     "down": 41,
+     "p": 9.334883088740753e-09
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.43829787234042555,
+    "against baseline": {
+     "delta": 0.019148936170212794,
+     "up": 23,
+     "down": 14,
+     "p": 0.18774155899882317
+    },
+    "against stage 2 winner": {
+     "delta": -0.05744680851063827,
+     "up": 10,
+     "down": 37,
+     "p": 9.848878492846323e-05
+    }
+   },
+   "right": {
+    "acc": 0.4276595744680851,
+    "against baseline": {
+     "delta": 0.012765957446808529,
+     "up": 19,
+     "down": 13,
+     "p": 0.37708558747544885
+    },
+    "against stage 2 winner": {
+     "delta": -0.06808510638297871,
+     "up": 8,
+     "down": 40,
+     "p": 3.3052667092192682e-06
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44893617021276594,
+    "against baseline": {
+     "delta": 0.02978723404255318,
+     "up": 25,
+     "down": 11,
+     "p": 0.028816719655878845
+    },
+    "against stage 2 winner": {
+     "delta": -0.046808510638297884,
+     "up": 11,
+     "down": 33,
+     "p": 0.0012600338162656044
+    }
+   },
+   "right": {
+    "acc": 0.4148936170212766,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 17,
+     "down": 17,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.08085106382978724,
+     "up": 5,
+     "down": 43,
+     "p": 1.3680484300948594e-08
+    }
+   }
+  }
+ },
+ "noanswer": {
+  "n": 30,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.06666666666666667,
+    "against stage 2 winner": {
+     "delta": 0.06666666666666667,
+     "up": 2,
+     "down": 0,
+     "p": 0.5
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.06666666666666667,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.06666666666666667,
+     "up": 2,
+     "down": 0,
+     "p": 0.5
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.06666666666666667,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.06666666666666667,
+     "up": 2,
+     "down": 0,
+     "p": 0.5
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.0,
+    "against baseline": {
+     "delta": -0.06666666666666667,
+     "up": 0,
+     "down": 2,
+     "p": 0.5
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.2,
+    "against baseline": {
+     "delta": 0.13333333333333336,
+     "up": 6,
+     "down": 2,
+     "p": 0.2890625
+    },
+    "against stage 2 winner": {
+     "delta": 0.2,
+     "up": 6,
+     "down": 0,
+     "p": 0.03125
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.2,
+    "against baseline": {
+     "delta": 0.13333333333333336,
+     "up": 6,
+     "down": 2,
+     "p": 0.2890625
+    },
+    "against stage 2 winner": {
+     "delta": 0.2,
+     "up": 6,
+     "down": 0,
+     "p": 0.03125
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.1,
+    "against baseline": {
+     "delta": 0.03333333333333334,
+     "up": 3,
+     "down": 2,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.1,
+     "up": 3,
+     "down": 0,
+     "p": 0.25
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": null
+   },
+   "right": {
+    "acc": 0.16666666666666666,
+    "against baseline": {
+     "delta": 0.09999999999999999,
+     "up": 5,
+     "down": 2,
+     "p": 0.453125
+    },
+    "against stage 2 winner": {
+     "delta": 0.16666666666666666,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   }
+  }
+ },
+ "asks for the latest": {
+  "n": 43,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.20930232558139536,
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.20930232558139536,
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 24,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.32558139534883723,
+    "against baseline": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.11627906976744187,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.20930232558139536,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 1,
+     "down": 1,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 1,
+     "down": 1,
+     "p": 1.0
+    }
+   }
+  }
+ },
+ "knowledge-update": {
+  "n": 72,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.2638888888888889,
+    "against stage 2 winner": {
+     "delta": -0.06944444444444442,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.2638888888888889,
+    "against stage 2 winner": {
+     "delta": -0.06944444444444442,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 12,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3194444444444444,
+    "against baseline": {
+     "delta": 0.055555555555555525,
+     "up": 4,
+     "down": 0,
+     "p": 0.125
+    },
+    "against stage 2 winner": {
+     "delta": -0.013888888888888895,
+     "up": 4,
+     "down": 5,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.3194444444444444,
+    "against baseline": {
+     "delta": 0.055555555555555525,
+     "up": 4,
+     "down": 0,
+     "p": 0.125
+    },
+    "against stage 2 winner": {
+     "delta": -0.013888888888888895,
+     "up": 4,
+     "down": 5,
+     "p": 1.0
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.2638888888888889,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.06944444444444442,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.2638888888888889,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.06944444444444442,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 12,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.2777777777777778,
+    "against baseline": {
+     "delta": 0.013888888888888895,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.055555555555555525,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.2777777777777778,
+    "against baseline": {
+     "delta": 0.013888888888888895,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.055555555555555525,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 12,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 12,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3333333333333333,
+    "against baseline": {
+     "delta": 0.06944444444444442,
+     "up": 5,
+     "down": 0,
+     "p": 0.0625
+    },
+    "against stage 2 winner": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.2777777777777778,
+    "against baseline": {
+     "delta": 0.013888888888888895,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.055555555555555525,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   }
+  }
+ },
+ "multi-session": {
+  "n": 121,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.36363636363636365,
+    "against stage 2 winner": {
+     "delta": -0.09090909090909088,
+     "up": 3,
+     "down": 14,
+     "p": 0.012725830078125
+    }
+   },
+   "right": {
+    "acc": 0.35537190082644626,
+    "against stage 2 winner": {
+     "delta": -0.09917355371900827,
+     "up": 3,
+     "down": 15,
+     "p": 0.007537841796875
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 5,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.371900826446281,
+    "against baseline": {
+     "delta": 0.008264462809917328,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.08264462809917356,
+     "up": 4,
+     "down": 14,
+     "p": 0.0308837890625
+    }
+   },
+   "right": {
+    "acc": 0.36363636363636365,
+    "against baseline": {
+     "delta": 0.008264462809917383,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09090909090909088,
+     "up": 4,
+     "down": 15,
+     "p": 0.0192108154296875
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.36363636363636365,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09090909090909088,
+     "up": 3,
+     "down": 14,
+     "p": 0.012725830078125
+    }
+   },
+   "right": {
+    "acc": 0.35537190082644626,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09917355371900827,
+     "up": 3,
+     "down": 15,
+     "p": 0.007537841796875
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.45454545454545453,
+    "against baseline": {
+     "delta": 0.09090909090909088,
+     "up": 14,
+     "down": 3,
+     "p": 0.012725830078125
+    }
+   },
+   "right": {
+    "acc": 0.45454545454545453,
+    "against baseline": {
+     "delta": 0.09917355371900827,
+     "up": 15,
+     "down": 3,
+     "p": 0.007537841796875
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 5,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.39669421487603307,
+    "against baseline": {
+     "delta": 0.03305785123966942,
+     "up": 8,
+     "down": 4,
+     "p": 0.3876953125
+    },
+    "against stage 2 winner": {
+     "delta": -0.05785123966942146,
+     "up": 4,
+     "down": 11,
+     "p": 0.11846923828124999
+    }
+   },
+   "right": {
+    "acc": 0.35537190082644626,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09917355371900827,
+     "up": 2,
+     "down": 14,
+     "p": 0.004180908203125
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3884297520661157,
+    "against baseline": {
+     "delta": 0.02479338842975204,
+     "up": 7,
+     "down": 4,
+     "p": 0.548828125
+    },
+    "against stage 2 winner": {
+     "delta": -0.06611570247933884,
+     "up": 3,
+     "down": 11,
+     "p": 0.057373046875
+    }
+   },
+   "right": {
+    "acc": 0.35537190082644626,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 4,
+     "down": 4,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09917355371900827,
+     "up": 2,
+     "down": 14,
+     "p": 0.004180908203125
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 5,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.3884297520661157,
+    "against baseline": {
+     "delta": 0.02479338842975204,
+     "up": 9,
+     "down": 6,
+     "p": 0.6072387695312499
+    },
+    "against stage 2 winner": {
+     "delta": -0.06611570247933884,
+     "up": 3,
+     "down": 11,
+     "p": 0.057373046875
+    }
+   },
+   "right": {
+    "acc": 0.371900826446281,
+    "against baseline": {
+     "delta": 0.01652892561983471,
+     "up": 8,
+     "down": 6,
+     "p": 0.79052734375
+    },
+    "against stage 2 winner": {
+     "delta": -0.08264462809917356,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 5,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.39669421487603307,
+    "against baseline": {
+     "delta": 0.03305785123966942,
+     "up": 8,
+     "down": 4,
+     "p": 0.3876953125
+    },
+    "against stage 2 winner": {
+     "delta": -0.05785123966942146,
+     "up": 4,
+     "down": 11,
+     "p": 0.11846923828124999
+    }
+   },
+   "right": {
+    "acc": 0.36363636363636365,
+    "against baseline": {
+     "delta": 0.008264462809917383,
+     "up": 7,
+     "down": 6,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09090909090909088,
+     "up": 3,
+     "down": 14,
+     "p": 0.012725830078125
+    }
+   }
+  }
+ },
+ "single-session-assistant": {
+  "n": 56,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7857142857142857,
+    "against stage 2 winner": {
+     "delta": -0.017857142857142905,
+     "up": 0,
+     "down": 1,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.7857142857142857,
+    "against stage 2 winner": {
+     "delta": -0.017857142857142905,
+     "up": 0,
+     "down": 1,
+     "p": 1.0
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7857142857142857,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.017857142857142905,
+     "up": 0,
+     "down": 1,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.7857142857142857,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.017857142857142905,
+     "up": 0,
+     "down": 1,
+     "p": 1.0
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7857142857142857,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.017857142857142905,
+     "up": 0,
+     "down": 1,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.7857142857142857,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.017857142857142905,
+     "up": 0,
+     "down": 1,
+     "p": 1.0
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.8035714285714286,
+    "against baseline": {
+     "delta": 0.017857142857142905,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    }
+   },
+   "right": {
+    "acc": 0.8035714285714286,
+    "against baseline": {
+     "delta": 0.017857142857142905,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7678571428571429,
+    "against baseline": {
+     "delta": -0.017857142857142794,
+     "up": 1,
+     "down": 2,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.0357142857142857,
+     "up": 0,
+     "down": 2,
+     "p": 0.5
+    }
+   },
+   "right": {
+    "acc": 0.75,
+    "against baseline": {
+     "delta": -0.0357142857142857,
+     "up": 1,
+     "down": 3,
+     "p": 0.625
+    },
+    "against stage 2 winner": {
+     "delta": -0.0535714285714286,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7678571428571429,
+    "against baseline": {
+     "delta": -0.017857142857142794,
+     "up": 1,
+     "down": 2,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.0357142857142857,
+     "up": 0,
+     "down": 2,
+     "p": 0.5
+    }
+   },
+   "right": {
+    "acc": 0.7321428571428571,
+    "against baseline": {
+     "delta": -0.0535714285714286,
+     "up": 1,
+     "down": 4,
+     "p": 0.375
+    },
+    "against stage 2 winner": {
+     "delta": -0.07142857142857151,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7678571428571429,
+    "against baseline": {
+     "delta": -0.017857142857142794,
+     "up": 1,
+     "down": 2,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.0357142857142857,
+     "up": 0,
+     "down": 2,
+     "p": 0.5
+    }
+   },
+   "right": {
+    "acc": 0.75,
+    "against baseline": {
+     "delta": -0.0357142857142857,
+     "up": 0,
+     "down": 2,
+     "p": 0.5
+    },
+    "against stage 2 winner": {
+     "delta": -0.0535714285714286,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.7678571428571429,
+    "against baseline": {
+     "delta": -0.017857142857142794,
+     "up": 1,
+     "down": 2,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.0357142857142857,
+     "up": 0,
+     "down": 2,
+     "p": 0.5
+    }
+   },
+   "right": {
+    "acc": 0.7142857142857143,
+    "against baseline": {
+     "delta": -0.0714285714285714,
+     "up": 1,
+     "down": 5,
+     "p": 0.21875
+    },
+    "against stage 2 winner": {
+     "delta": -0.0892857142857143,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   }
+  }
+ },
+ "single-session-preference": {
+  "n": 30,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.0,
+    "against stage 2 winner": {
+     "delta": -0.13333333333333333,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.0,
+    "against stage 2 winner": {
+     "delta": -0.13333333333333333,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 2,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.0,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.13333333333333333,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.0,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.13333333333333333,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.0,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.13333333333333333,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.0,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.13333333333333333,
+     "up": 0,
+     "down": 4,
+     "p": 0.125
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.13333333333333333,
+    "against baseline": {
+     "delta": 0.13333333333333333,
+     "up": 4,
+     "down": 0,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.13333333333333333,
+    "against baseline": {
+     "delta": 0.13333333333333333,
+     "up": 4,
+     "down": 0,
+     "p": 0.125
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 2,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   },
+   "right": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   },
+   "right": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 2,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   },
+   "right": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 2,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   },
+   "right": {
+    "acc": 0.03333333333333333,
+    "against baseline": {
+     "delta": 0.03333333333333333,
+     "up": 1,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.1,
+     "up": 0,
+     "down": 3,
+     "p": 0.25
+    }
+   }
+  }
+ },
+ "single-session-user": {
+  "n": 64,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 1,
+     "down": 6,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.5,
+    "against stage 2 winner": {
+     "delta": -0.09375,
+     "up": 1,
+     "down": 7,
+     "p": 0.0703125
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 1,
+     "down": 6,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.5,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09375,
+     "up": 1,
+     "down": 7,
+     "p": 0.0703125
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 1,
+     "down": 6,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.5,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.09375,
+     "up": 1,
+     "down": 7,
+     "p": 0.0703125
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.59375,
+    "against baseline": {
+     "delta": 0.078125,
+     "up": 6,
+     "down": 1,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.59375,
+    "against baseline": {
+     "delta": 0.09375,
+     "up": 7,
+     "down": 1,
+     "p": 0.0703125
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 3,
+     "down": 3,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.484375,
+    "against baseline": {
+     "delta": -0.015625,
+     "up": 3,
+     "down": 4,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.109375,
+     "up": 0,
+     "down": 7,
+     "p": 0.015625
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 3,
+     "down": 3,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.484375,
+    "against baseline": {
+     "delta": -0.015625,
+     "up": 3,
+     "down": 4,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.109375,
+     "up": 0,
+     "down": 7,
+     "p": 0.015625
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 3,
+     "down": 3,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 1,
+     "down": 6,
+     "p": 0.125
+    }
+   },
+   "right": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.015625,
+     "up": 3,
+     "down": 2,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 1,
+     "down": 6,
+     "p": 0.125
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 1,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.515625,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 3,
+     "down": 3,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.078125,
+     "up": 0,
+     "down": 5,
+     "p": 0.0625
+    }
+   },
+   "right": {
+    "acc": 0.484375,
+    "against baseline": {
+     "delta": -0.015625,
+     "up": 3,
+     "down": 4,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.109375,
+     "up": 0,
+     "down": 7,
+     "p": 0.015625
+    }
+   }
+  }
+ },
+ "temporal-reasoning": {
+  "n": 127,
+  "baseline": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44881889763779526,
+    "against stage 2 winner": {
+     "delta": -0.07874015748031493,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   },
+   "right": {
+    "acc": 0.44881889763779526,
+    "against stage 2 winner": {
+     "delta": -0.07874015748031493,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   }
+  },
+  "baseline + series": {
+   "moved_by_series": 4,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44881889763779526,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07874015748031493,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   },
+   "right": {
+    "acc": 0.44881889763779526,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07874015748031493,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   }
+  },
+  "baseline + nametag": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.44881889763779526,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07874015748031493,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   },
+   "right": {
+    "acc": 0.44881889763779526,
+    "against baseline": {
+     "delta": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.07874015748031493,
+     "up": 2,
+     "down": 12,
+     "p": 0.012939453125
+    }
+   }
+  },
+  "stage 2 winner": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.5275590551181102,
+    "against baseline": {
+     "delta": 0.07874015748031493,
+     "up": 12,
+     "down": 2,
+     "p": 0.012939453125
+    }
+   },
+   "right": {
+    "acc": 0.5275590551181102,
+    "against baseline": {
+     "delta": 0.07874015748031493,
+     "up": 12,
+     "down": 2,
+     "p": 0.012939453125
+    }
+   }
+  },
+  "final harness": {
+   "moved_by_series": 4,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4881889763779528,
+    "against baseline": {
+     "delta": 0.03937007874015752,
+     "up": 7,
+     "down": 2,
+     "p": 0.1796875
+    },
+    "against stage 2 winner": {
+     "delta": -0.03937007874015741,
+     "up": 3,
+     "down": 8,
+     "p": 0.2265625
+    }
+   },
+   "right": {
+    "acc": 0.47244094488188976,
+    "against baseline": {
+     "delta": 0.023622047244094502,
+     "up": 5,
+     "down": 2,
+     "p": 0.453125
+    },
+    "against stage 2 winner": {
+     "delta": -0.05511811023622043,
+     "up": 2,
+     "down": 9,
+     "p": 0.0654296875
+    }
+   }
+  },
+  "final harness without the rules": {
+   "moved_by_series": 0,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4881889763779528,
+    "against baseline": {
+     "delta": 0.03937007874015752,
+     "up": 7,
+     "down": 2,
+     "p": 0.1796875
+    },
+    "against stage 2 winner": {
+     "delta": -0.03937007874015741,
+     "up": 3,
+     "down": 8,
+     "p": 0.2265625
+    }
+   },
+   "right": {
+    "acc": 0.47244094488188976,
+    "against baseline": {
+     "delta": 0.023622047244094502,
+     "up": 5,
+     "down": 2,
+     "p": 0.453125
+    },
+    "against stage 2 winner": {
+     "delta": -0.05511811023622043,
+     "up": 2,
+     "down": 9,
+     "p": 0.0654296875
+    }
+   }
+  },
+  "final harness without the window": {
+   "moved_by_series": 4,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4566929133858268,
+    "against baseline": {
+     "delta": 0.007874015748031538,
+     "up": 4,
+     "down": 3,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.0708661417322834,
+     "up": 2,
+     "down": 11,
+     "p": 0.0224609375
+    }
+   },
+   "right": {
+    "acc": 0.4409448818897638,
+    "against baseline": {
+     "delta": -0.007874015748031482,
+     "up": 2,
+     "down": 3,
+     "p": 1.0
+    },
+    "against stage 2 winner": {
+     "delta": -0.08661417322834641,
+     "up": 1,
+     "down": 12,
+     "p": 0.00341796875
+    }
+   }
+  },
+  "best, round 2": {
+   "moved_by_series": 4,
+   "moved_by_nametag": 0,
+   "first": {
+    "acc": 0.4881889763779528,
+    "against baseline": {
+     "delta": 0.03937007874015752,
+     "up": 7,
+     "down": 2,
+     "p": 0.1796875
+    },
+    "against stage 2 winner": {
+     "delta": -0.03937007874015741,
+     "up": 3,
+     "down": 8,
+     "p": 0.2265625
+    }
+   },
+   "right": {
+    "acc": 0.4645669291338583,
+    "against baseline": {
+     "delta": 0.01574803149606302,
+     "up": 4,
+     "down": 2,
+     "p": 0.6875
+    },
+    "against stage 2 winner": {
+     "delta": -0.06299212598425191,
+     "up": 2,
+     "down": 10,
+     "p": 0.03857421875
+    }
+   }
+  }
+ }
+}
