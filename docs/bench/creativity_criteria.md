@@ -327,3 +327,21 @@ people's mean is void. The comparison with the fixed list stands, since both sid
 
 **What the ideal thinker is.** For uses it has `strict` 0.6, since `strict` is now the least chance to work and no longer the
 least worth. The people keep theirs (0.5, spread 0.1).
+
+**The last settings: how they are chosen.** Written after all 1,024 files of the text were counted and before the raters of the
+next list were read. So far 58% of what the engine says for the choosing objects was never seen by a rater and is only
+predicted. Two new raters get 448 lines: what nobody has marked of the engine's first twenty ideas at three settings (as it
+is; a stricter judge, 0.7; no extra pull to the object and a milder judge, 0.5), three ideas per object out of the
+gaps, thirty lines that were marked before, and 89 answers of people. The marks go on one scale through the thirty lines.
+Then the weights are learned once more, and pull (0 to 0.5) and strictness (0.5, 0.6, 0.7) are chosen by this rule: among the
+settings whose share of ideas that work and are new is at most 0.02 below the best, the one whose ideas belong most to the
+object.
+
+What the marks so far let expect of the new lines:
+
+| unmarked lines | works | originality | works and is new |
+|---|---|---|---|
+| the engine as it is, 174 | 0.78 | +0.62 | 0.59 |
+| stricter, 170 | 0.82 | +0.52 | 0.57 |
+| milder and without the pull, 183 | 0.73 | +0.73 | 0.61 |
+| gaps, 45 | 0.38, my guess above was 0.70 | -0.05, my guess was +0.3 above the others | 0.28 |
