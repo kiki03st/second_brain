@@ -1,0 +1,70 @@
+{
+ "placed": {
+  "configurations": {
+   "baseline": {
+    "session": 0.8085106382978723,
+    "assistant": 0.5255319148936171
+   },
+   "baseline + series": {
+    "session": 0.8085106382978723,
+    "assistant": 0.5276595744680851
+   },
+   "baseline + nametag": {
+    "session": 0.8085106382978723,
+    "assistant": 0.5255319148936171
+   },
+   "stage 2 winner": {
+    "session": 0.8191489361702128,
+    "assistant": 0.39574468085106385
+   },
+   "final harness": {
+    "session": 0.8148936170212766,
+    "assistant": 0.48723404255319147
+   },
+   "final harness without the rules": {
+    "session": 0.8148936170212766,
+    "assistant": 0.4851063829787234
+   },
+   "final harness without the window": {
+    "session": 0.8170212765957446,
+    "assistant": 0.48936170212765956
+   },
+   "best, round 2": {
+    "session": 0.8148936170212766,
+    "assistant": 0.48723404255319147
+   },
+   "baseline + bekko": {
+    "session": 0.8085106382978723,
+    "assistant": 0.5191489361702127
+   },
+   "baseline + blink": {
+    "session": 0.8404255319148937,
+    "assistant": 0.46382978723404256
+   },
+   "baseline + amgix": {
+    "session": 0.8191489361702128,
+    "assistant": 0.5276595744680851
+   },
+   "baseline + shimmer": {
+    "session": 0.8085106382978723,
+    "assistant": 0.5063829787234042
+   },
+   "final harness + static models": {
+    "session": 0.8106382978723404,
+    "assistant": 0.5191489361702127
+   }
+  },
+  "lost": {
+   "questions": 33,
+   "by place": {
+    "assistant, session": 18,
+    "assistant, reply": 10,
+    "user, session": 3,
+    "assistant, elsewhere": 1,
+    "user, elsewhere": 1
+   },
+   "words of the right one": 27.0,
+   "words of the other": 184.0
+  }
+ }
+}

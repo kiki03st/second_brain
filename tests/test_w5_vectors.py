@@ -9,7 +9,7 @@ import pytest
 from kiwipiepy import Kiwi
 from scipy.sparse import csr_matrix
 
-from bench import w_dense, w_embed, w_run, w_techniques, w_top
+from bench import w_dense, w_embed, w_outside, w_run, w_techniques, w_top
 from brain.calc.w5 import vectors
 from tests.test_w3_wiring import NOTES, TALK, arms_of
 
@@ -180,3 +180,28 @@ def test_the_combinations_on_top_of_the_final_harness():
 def test_every_model_is_measured_alone():
     for m in w_dense.MODELS:
         assert f"vec_{m}" in w_techniques.STAGE5 and w_techniques.STAGE5[f"gate_{m}"][1] == [{"refuse": ["base", f"vec_{m}"]}]
+
+
+# ---------------------------------------------------------------- two measurements of the outside data as one
+
+def outside(tmp_path, kept, finals, hits, ids=("a", "b")):
+    n = len(ids)
+    each = {f"{what}{k}": np.array(h) for k, h in enumerate(hits) for what in ("first", "right", "path", "pos")}
+    np.savez(w_outside.folder(tmp_path, kept) / "lme_01.npz", finals=json.dumps(finals, sort_keys=True), ids=np.array(ids),
+             no=np.zeros(n, dtype=bool), kinds=np.array(["k"] * n), latest=np.zeros(n, dtype=bool), groups=np.array(ids), **each)
+
+
+def test_two_measurements_are_reported_as_one(tmp_path):
+    old, new = {"baseline": {}, "stage 2 winner": {"ranker": "trees"}}, {"baseline": {}, "baseline + bekko": {"w": {"x": 0.2}}}
+    outside(tmp_path, "one", old, [[1, 0], [1, 1]])
+    outside(tmp_path, "two", new, [[1, 0], [0, 1]])
+    z, finals = w_outside.joined(tmp_path, [(old, "one"), (new, "two")], ("lme_01",))
+    assert list(finals) == ["baseline", "stage 2 winner", "baseline + bekko"]
+    assert [z[f"first{k}"].tolist() for k in range(3)] == [[1, 0], [1, 1], [0, 1]]
+
+
+def test_measurements_of_other_questions_are_not_joined(tmp_path):
+    outside(tmp_path, "one", {"baseline": {}}, [[1, 0]])
+    outside(tmp_path, "two", {"other": {}}, [[1, 0]], ids=("a", "c"))
+    with pytest.raises(SystemExit):
+        w_outside.joined(tmp_path, [({"baseline": {}}, "one"), ({"other": {}}, "two")], ("lme_01",))

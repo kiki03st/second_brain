@@ -1,0 +1,66 @@
+{
+ "baseline + bekko": {
+  "w": {
+   "vec:bekko:near": 0.2
+  }
+ },
+ "baseline + blink": {
+  "w": {
+   "vec:blink:near": 0.4
+  }
+ },
+ "baseline + amgix": {
+  "w": {
+   "vec:amgix:near": 0.2
+  }
+ },
+ "baseline + shimmer": {
+  "w": {
+   "vec:shimmer": 0.2
+  }
+ },
+ "final harness + static models": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes",
+   "vec_bekko",
+   "vec_blink",
+   "vec_amgix",
+   "vec_shimmer"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first",
+   "vec:bekko:whole",
+   "vec:bekko:near",
+   "vec:blink:whole",
+   "vec:blink:near",
+   "vec:amgix:whole",
+   "vec:amgix:near",
+   "vec:shimmer"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ }
+}

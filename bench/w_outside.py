@@ -3,7 +3,10 @@ Nothing is chosen on it.
 
     python -m bench.w_outside --scratch DIR --finals FILE --measure lme_01 lme_02     # and the other sets
     python -m bench.w_outside --scratch DIR --finals FILE --report --out FILE
+    python -m bench.w_outside --scratch DIR --finals FILE --placed --out FILE         # after the fact: `placed`
     python -m bench.w_outside --scratch DIR --finals FILE --why --out FILE            # after the fact: `placed`, `arms`
+
+With `--kept NAME` a measurement lies in a folder of its own; `--beside FILE NAME` takes an earlier one along with it.
 
 Two numbers per question: `first`, whether the first memory is a right one (the ranking alone, questions
 with an answer only), and `right`, whether the harness is right after deciding to answer or to refuse. The
@@ -59,6 +62,21 @@ def load(scratch, finals, names=w_data.LME_SETS, kept="outside"):
     return {k: np.concatenate([z[k] for z in parts]) for k in parts[0].files if k != "finals"}
 
 
+def joined(scratch, pairs, names=w_data.LME_SETS):
+    """Several measurements of the same questions as one; `pairs`: [(configurations, the folder they are kept in)]."""
+    out, finals = {}, {}
+    for some, kept in pairs:
+        z = load(scratch, some, names, kept)
+        if out and not all(np.array_equal(out[k], z[k]) for k in ("ids", "no", "kinds", "latest")):
+            raise SystemExit(f"{kept} holds other questions")
+        out.update({k: z[k] for k in ("ids", "no", "kinds", "latest", "groups")})
+        for k, (label, cfg) in enumerate(some.items()):
+            if label not in finals:
+                out.update({f"{what}{len(finals)}": z[f"{what}{k}"] for what in ("first", "right", "path", "pos")})
+                finals[label] = cfg
+    return out, finals
+
+
 def report(z, finals):
     """{kind: {n, <configuration>: {first, right, and the difference to each of COMPARED}}}; "answerable" holds all
     questions with an answer, "all" every question."""
@@ -111,14 +129,15 @@ def assistant(f, p):
     return f.texts[p].startswith("assistant:")
 
 
-def placed(scratch, finals, one="stage 2 winner", other="final harness"):
-    """What stands first under every configuration, from the saved positions: the share in a session with a right memory and
-    the share said by the assistant. `lost`: where `one` is right first and `other` is not, the place, the speaker
-    and the median length in words of what stands there instead."""
-    labels, first = list(finals), []                    # first: per question and configuration (place, assistant, words)
+def placed(scratch, pairs, one="stage 2 winner", other="final harness"):
+    """What stands first under every configuration of `pairs` (as in `joined`), from the saved positions: the share in a
+    session with a right memory and the share said by the assistant. `lost`: where `one` is right first and `other` is
+    not, the place, the speaker and the median length in words of what stands there instead."""
+    labels, first = list(dict.fromkeys(label for some, _ in pairs for label in some)), []
     a, b = labels.index(one), labels.index(other)
     for name in w_data.LME_SETS:                        # one set at a time: all of them do not fit into the memory
-        z, at = load(scratch, finals, (name,)), [(f, i) for f in w_arms.frames(name, scratch) for i in range(len(f.queries))]
+        z, at = joined(scratch, pairs, (name,))[0], [(f, i) for f in w_arms.frames(name, scratch) for i in range(len(f.queries))]
+        # first: per question and configuration (place, assistant, words)
         for q in np.nonzero(~z["no"])[0]:
             f, i = at[q]
             first.append([(place(f, i, p), assistant(f, p), len(f.tokens[p])) for p in (int(z[f"pos{k}"][q]) for k in range(len(labels)))])
@@ -177,22 +196,28 @@ def main(argv=None):
     ap.add_argument("--finals", required=True)
     ap.add_argument("--measure", nargs="+")
     ap.add_argument("--kept", default="outside", help="the folder under w_cache for what is measured")
+    ap.add_argument("--beside", nargs=2, action="append", default=[], metavar=("FILE", "NAME"))
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--placed", action="store_true")
     ap.add_argument("--why", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     finals = json.loads(Path(a.finals).read_text(encoding="utf-8"))
+    pairs = [*((json.loads(Path(f).read_text(encoding="utf-8")), kept) for f, kept in a.beside), (finals, a.kept)]
     if a.measure:
         measure(a.scratch, finals, a.measure, a.kept)
-    if a.why:
-        out = {"placed": placed(a.scratch, finals), "arms": told(arms(a.scratch, finals["final harness"]))}
+    if a.placed or a.why:
+        out = {"placed": placed(a.scratch, pairs)}
         print(json.dumps(out["placed"], indent=1))
+    if a.why:
+        out["arms"] = told(arms(a.scratch, finals["final harness"]))
         for r in out["arms"]:
             print(f"first {r['first']:.4f} session {r['session']:.4f} assistant {r['assistant']:.4f}", *(
                 f"| against {k[8:]} +{x['up']} -{x['down']} p {x['p']:.2g}" for k, x in r.items() if k.startswith("against")),
                 "|", " ".join(r["arms"]) or "none")
     if a.report:
-        out = report(load(a.scratch, finals, kept=a.kept), finals)
+        z, finals = joined(a.scratch, pairs)
+        out = report(z, finals)
         for kind, r in out.items():
             print(f"{kind} ({r['n']})")
             for label in finals:
@@ -202,7 +227,7 @@ def main(argv=None):
                         f"{d['delta']:+.4f} (+{d['up']} -{d['down']}, p {d['p']:.2g})" for t, d in x[what].items() if t != "acc")
                     for what in ("first", "right") if x[what]["acc"] is not None),
                     f"| moved {x['moved_by_series']} {x['moved_by_nametag']}")
-    if a.out and (a.why or a.report):
+    if a.out and (a.placed or a.why or a.report):
         Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 
