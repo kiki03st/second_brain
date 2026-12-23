@@ -3,10 +3,14 @@
 Reads the files `fetch_creative.py` downloads (`--src`) and writes `--out`. Nothing of either is
 committed. Tables:
 
-    word  id, text, noun, cat, freq, conc, vec        noun is the share of noun use, cat WordNet's field of the noun
-    edge  kind, a, b, w                               KINDS below
-    use   word, text, source                          what a thing is for, as a phrase
-    ko    text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
+    word    id, text, noun, cat, freq, conc, vec      noun is the share of noun use, cat WordNet's field of the noun
+    edge    kind, a, b, w                             KINDS below
+    use     word, text, source                        what a thing is for, as a phrase
+    ko      text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
+    thing   word, size                                nouns an object could be turned into; size of what one can do with it
+    turned  thing, object, n, rating                  people who turned one of sixteen objects into it, how original it was rated
+    skill   action, vec                               the direction of meaning in which a thing allows the action
+    about   key, value                                middle: mean meaning of the things; taste: meaning of answers rated original
 """
 
 import argparse
@@ -20,13 +24,20 @@ import math
 import os
 import re
 import sqlite3
+import statistics
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import ridge
+from creative_answers import LIGHT, ratings, thing
 from emit import CACHE
-from fetch_creative import GRAMMAR
+
+from brain.calc.creative.memory import INDEX, SCHEMA, Memory, blob, numbers, unit
+from brain.calc.creative.words import GRAMMAR, tokens
 
 KINDS = {
     "pair": "a stands before b in books more often than chance, log10 of how many times more often",
@@ -39,6 +50,7 @@ KINDS = {
     "isa": "a is a kind of b",
     "rel": "any relation of ConceptNet, its weight",
 }
+COMMON = 100  # an action needs this many normed things to get a direction
 PURPOSE = re.compile(
     r"\b(?:used|serves?|designed|intended|suitable|worn|employed)\s+(?:especially |chiefly |mainly |primarily |usually |"
     r"often |typically )?(for|to|as)\s+([^;\"(),.]+)"
@@ -51,19 +63,12 @@ def rows(path: Path, **kw):
         yield from csv.DictReader(f, **kw)
 
 
-class Memory:
+class Draft:
     def __init__(self, path: Path):
         path.unlink(missing_ok=True)
+        self.path = path
         self.db = sqlite3.connect(path)
-        self.db.executescript(
-            """
-            create table word (id integer primary key, text text unique, noun real, cat integer, freq real, conc real, vec blob);
-            create table edge (kind text, a integer, b integer, w real, primary key (kind, a, b)) without rowid;
-            create table use (word integer, text text, source text);
-            create table ko (text text, pos text, level integer, sense integer, en text, gloss_en text, gloss_ko text, english text);
-            create table about (key text primary key, value text);
-            """
-        )
+        self.db.executescript(SCHEMA)
         self.ids: dict[str, int] = {}
         self.edges: dict[tuple[str, int, int], float] = {}
 
@@ -82,8 +87,7 @@ class Memory:
 
     def close(self) -> None:
         self.db.executemany("insert into edge values (?, ?, ?, ?)", ((*k, w) for k, w in self.edges.items()))
-        self.db.executescript("create index edge_b on edge (kind, b); create index use_word on use (word);"
-                              "create index ko_text on ko (text); create index ko_en on ko (en);")
+        self.db.executescript(INDEX)
         self.db.commit()
         self.db.execute("vacuum")
         self.db.close()
@@ -93,7 +97,7 @@ def plain(text: str) -> str:
     return text.replace("_", " ").strip().lower()
 
 
-def words(m: Memory, src: Path) -> None:
+def words(m: Draft, src: Path) -> None:
     """Words most people know, then the words of the association norms that people use."""
     freq = {r["Word"].lower(): float(r["Lg10WF"]) for r in rows(src / "subtlex.csv")}
     for r in rows(src / "concreteness.csv"):
@@ -106,7 +110,7 @@ def words(m: Memory, src: Path) -> None:
             m.word(text, freq=freq.get(text, 0.0))
 
 
-def norms(m: Memory, src: Path) -> None:
+def norms(m: Draft, src: Path) -> None:
     for r in rows(src / "affordances.csv"):
         m.edge("act", plain(r["cue"]), plain(r["response"]), float(r["AFP"]))
     for r in rows(src / "features.csv"):
@@ -128,7 +132,7 @@ def norms(m: Memory, src: Path) -> None:
         m.edge("assoc", a, b, sum(shares) / (2 if a in both else 1))
 
 
-def pairs(m: Memory, src: Path) -> None:
+def pairs(m: Draft, src: Path) -> None:
     """How much more often than chance b follows a in books. Rare pairs count less, pairs under 0.9 are left out."""
     count: collections.Counter = collections.Counter()
     for path in sorted((src / "books").glob("*.tsv")):
@@ -149,7 +153,7 @@ def pairs(m: Memory, src: Path) -> None:
             m.edge("pair", a, b, round(w, 3))
 
 
-def closed(m: Memory) -> None:
+def closed(m: Draft) -> None:
     """Words that are two known words written as one (cheesecake)."""
     single = {w for w in m.ids if " " not in w and len(w) >= 2}
     for w in single:
@@ -161,7 +165,7 @@ def closed(m: Memory) -> None:
             m.edge("comp", *w.split(), 1.0)
 
 
-def wordnet(m: Memory, src: Path) -> None:
+def wordnet(m: Draft, src: Path) -> None:
     z = zipfile.ZipFile(src / "wordnet.zip")
     count = collections.Counter()
     for line in z.read("wordnet/index.sense").decode().splitlines():
@@ -204,7 +208,7 @@ def wordnet(m: Memory, src: Path) -> None:
                 m.edge("comp", *w.split(), 1.0)
 
 
-def conceptnet(m: Memory, src: Path) -> None:
+def conceptnet(m: Draft, src: Path) -> None:
     kind = {"UsedFor": "use", "MadeOf": "made", "HasA": "part", "IsA": "isa", "HasProperty": "prop"}
     skip = {"FormOf", "EtymologicallyRelatedTo", "EtymologicallyDerivedFrom", "ExternalURL", "HasContext", "DerivedFrom"}
     with gzip.open(src / "conceptnet.csv.gz", "rt", encoding="utf-8") as f:
@@ -230,7 +234,7 @@ def conceptnet(m: Memory, src: Path) -> None:
             m.edge("rel", a, b, w)
 
 
-def korean(m: Memory, src: Path) -> None:
+def korean(m: Draft, src: Path) -> None:
     level = {"초급": 1, "중급": 2, "고급": 3}
     out = []
     for path in sorted(src.glob("krdict_*.xml")):
@@ -257,7 +261,7 @@ def korean(m: Memory, src: Path) -> None:
     m.db.executemany("insert into ko values (?, ?, ?, ?, ?, ?, ?, ?)", out)
 
 
-def vectors(m: Memory, src: Path) -> None:
+def vectors(m: Draft, src: Path) -> None:
     """Unit vectors of the words, from the part of GloVe 840B the fetch tool kept."""
     want = {p for w in m.ids for p in (w, *w.split())} | {w.capitalize() for w in m.ids}
     got: dict[str, array.array] = {}
@@ -269,14 +273,72 @@ def vectors(m: Memory, src: Path) -> None:
     store(m, got)
 
 
-def store(m: Memory, got) -> None:
+def store(m: Draft, got) -> None:
     for w, i in m.ids.items():
         parts = [got[w]] if w in got else [got[p] for p in w.split() if p in got] or [got[p] for p in [w.capitalize()] if p in got]
-        if not parts:
-            continue
-        v = [math.fsum(x) for x in zip(*parts)]
-        size = math.sqrt(math.sumprod(v, v))
-        m.db.execute("update word set vec = ? where id = ?", (array.array("f", [x / size for x in v]).tobytes(), i))
+        if parts and (v := unit([math.fsum(x) for x in zip(*parts)])):
+            m.db.execute("update word set vec = ? where id = ?", (blob(v), i))
+
+
+def skills(m: Draft, src: Path) -> None:
+    """What one can do with a thing, carried from the 2,800 things of the norms to every noun.
+
+    Each action gets a direction of meaning by ridge regression from the vectors of the normed things to the
+    (square root of the) share of people who named the action, telling actions weighted up.
+    """
+    vec = {i: numbers(v) for i, v in m.db.execute("select id, vec from word where vec is not null")}
+    can: dict[int, dict[int, float]] = collections.defaultdict(dict)
+    for (kind, a, b), w in m.edges.items():
+        if kind == "act":
+            can[a][b] = w
+    can = {a: d for a, d in can.items() if a in vec and len(d) >= 3}
+    seen = collections.Counter(b for d in can.values() for b in d)
+    text = {i: t for t, i in m.ids.items()}
+    actions = sorted((b for b, n in seen.items() if n >= COMMON), key=text.get)
+    table = []
+    for d in can.values():
+        row = [d.get(b, 0.0) ** 0.5 * math.log(len(can) / seen[b]) for b in actions]
+        table.append(unit(row) or row)
+    directions, _ = ridge.fit(ridge.sums([vec[a] for a in can], list(zip(*table)), [1.0] * len(can)), 5.0)
+    m.db.executemany("insert into skill values (?, ?)", ((text[b], blob(w)) for b, w in zip(actions, directions)))
+    named = [i for i, w, noun, conc in m.db.execute("select id, text, noun, conc from word")
+             if noun >= 0.03 and conc >= 3.5 and w not in LIGHT and i in vec]
+    middle = [math.fsum(x) / len(named) for x in zip(*(vec[i] for i in named))]
+    m.db.execute("insert into about values ('middle', ?)", (json.dumps([round(x, 6) for x in middle]),))
+    for i in named:
+        shifted = [a - b for a, b in zip(vec[i], middle)]
+        m.db.execute("insert into thing values (?, ?)", (i, math.hypot(*(math.sumprod(w, shifted) for w in directions))))
+
+
+def turned(m: Draft, src: Path) -> None:
+    """What people turned the sixteen choosing objects into. The five unseen objects are never read here."""
+    told: dict[tuple[int, str], list[float]] = collections.defaultdict(list)
+    for object, answer, score in ratings():
+        if (name := thing(answer, m.ids)) and name != object:
+            told[m.ids[name], object].append(score)
+    m.db.executemany("insert into turned values (?, ?, ?, ?)", ((i, o, len(s), sum(s) / len(s)) for (i, o), s in told.items()))
+
+
+def taste(m: Draft, src: Path) -> None:
+    """The direction of meaning of answers that people rate as original, learned within each choosing object."""
+    m.db.commit()
+    weights, _ = ridge.fit(ridge.total(taste_sums(Memory(m.path)).values()), 10.0)
+    m.db.execute("insert into about values ('taste', ?)", (json.dumps([round(x, 6) for x in weights[0]]),))
+
+
+def taste_sums(memory: Memory) -> dict[str, tuple]:
+    """Per choosing object the sums `ridge.fit` needs, so that one object can be left out."""
+    told = collections.defaultdict(list)
+    for object, answer, score in ratings():
+        if v := memory.phrase(tokens(answer), {object}):
+            told[object].append((v, score))
+    out = {}
+    for object, answers in told.items():
+        scores = [s for _, s in answers]
+        mean, spread = statistics.fmean(scores), statistics.pstdev(scores)
+        goal = [(s - mean) / spread for s in scores]
+        out[object] = ridge.sums([v for v, _ in answers], [goal], [len(goal) ** -0.5 * 30] * len(goal))
+    return out
 
 
 def main() -> int:
@@ -286,8 +348,8 @@ def main() -> int:
     args = parser.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
-    m = Memory(partial)
-    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors):
+    m = Draft(partial)
+    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors, skills, turned, taste):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

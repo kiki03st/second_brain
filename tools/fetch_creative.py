@@ -22,7 +22,11 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from emit import CACHE
+
+from brain.calc.creative.words import GRAMMAR
 
 RAW = "https://raw.githubusercontent.com/"
 NORMS = RAW + "npm27/Affordance_Norms_2/44c735408d9b08c71323d2bc256d75bfc1033ed9/1 Common Affordances/Datasets/2 Norm Sets/"
@@ -56,11 +60,6 @@ FILES = (  # name, address, sha256, what it is and its licence
 )
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
-GRAMMAR = frozenset(
-    "a an the of to in on at by for with and or but not is are was were be been am it its this that these those as from "
-    "you your i my me we our us he his him she her they their them who whom whose which what can will would could should "
-    "may might shall must do does did have has had if than then so there here when where how why s t d ll ve re m".split()
-)
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)
 
 

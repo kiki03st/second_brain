@@ -1,0 +1,52 @@
+"""How new an idea for an object is, on the scale of people's ratings (0 is their average, 1 a standard deviation above).
+
+Six signals. The weights come from the answers of people for sixteen objects (`bench/run_creative.py choose judge`).
+"""
+
+import math
+from collections.abc import Sequence
+from functools import lru_cache
+
+from brain.calc.creative.memory import Memory, Vector
+from brain.calc.creative.words import GRAMMAR, tokens
+
+WEIGHTS = {  # signal: weight
+    "far": 0.84,  # distance of meaning between object and idea
+    "known": -0.52,  # likeness to what the object is known to be for
+    "much": 0.61,  # how much is said, log of the words with a meaning of their own
+    "solid": 0.20,  # how concrete the words are
+    "fits": -0.81,  # how much the idea asks of the object what it is good for anyway
+    "taste": 0.47,  # meaning of the kind that people rate as original
+}
+START = -2.22
+
+
+@lru_cache(maxsize=256)
+def known(memory: Memory, object: int) -> tuple[Vector, ...]:
+    """What the object is known to be for: its uses in the word sources and the actions people name first."""
+    name = memory.texts[object]
+    out = [memory.phrase(tokens(use), {name}) for use in memory.uses(object)]
+    actions = sorted(memory.out("act", object).items(), key=lambda x: (-x[1], x[0]))[:8]
+    return tuple(v for v in out + [memory.vector(a) for a, _ in actions] if v)
+
+
+def signals(memory: Memory, object: int, words: Sequence[str], taste: Sequence[float] | None = None) -> dict[str, float]:
+    """`taste` replaces the learned direction, for checks that leave an object out."""
+    own = [w for w in words if w not in GRAMMAR]
+    solid = [c for w in own if (i := memory.find(w)) and (c := memory.conc[i]) > 0]
+    v = memory.phrase(words, {memory.texts[object]})
+    out = {"far": 1.0, "known": 0.0, "much": math.log1p(len(own)), "solid": sum(solid) / len(solid) if solid else 3.0, "fits": 0.0, "taste": 0.0}
+    if v:
+        mine = memory.vector(object)
+        out["far"] = 1.0 - (math.sumprod(v, mine) if mine else 0.0)
+        out["known"] = max((math.sumprod(v, k) for k in known(memory, object)), default=0.0)
+        out["fits"] = memory.alike(object, v)
+        out["taste"] = math.sumprod(v, taste or memory.about["taste"])
+    return out
+
+
+@lru_cache(maxsize=1 << 18)
+def new(memory: Memory, object: int, idea: str) -> float:
+    """How original people would find this use of the object."""
+    s = signals(memory, object, tokens(idea))
+    return START + sum(WEIGHTS[k] * x for k, x in s.items())
