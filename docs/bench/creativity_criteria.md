@@ -325,8 +325,8 @@ and twenty answers of people, all mixed. No random things this time, because the
 last time. If a rater's marks of people's answers correlate with people's own ratings below 0.60, the comparison with
 people's mean is void. The comparison with the fixed list stands, since both sides are marked by the same rater in one list.
 
-**What the ideal thinker is.** For uses it has `strict` 0.6, since `strict` is now the least chance to work and no longer the
-least worth. The people keep theirs (0.5, spread 0.1).
+**What the ideal thinker is.** For uses it has `strict` 0.6 (0.7 in the end, see below), since `strict` is now the least chance
+to work and no longer the least worth. The people keep theirs (0.5, spread 0.1).
 
 **The last settings: how they are chosen.** Written after all 1,024 files of the text were counted and before the raters of the
 next list were read. So far 58% of what the engine says for the choosing objects was never seen by a rater and is only
@@ -371,6 +371,36 @@ on average. The second is how people leave a patch in memory (marginal value the
 Both now hold for every kind of creative thinking. Seen on the way: a person with one thing in mind at a time gets more
 original over time, one with many starts with the best. Beaty and Silvia (2012, 10.1037/a0029171) found that of intelligence.
 
-The rule for leaving also changes what the ideal thinker says. Guess, written before measuring: it stays longer where more is to be had, so the share that works
-and is new rises by 0.02, two lists have more in common (0.13 to 0.15), and the difference of H1 falls by 0.01. Then pull
-and strictness are chosen again by the same rule.
+The rule for leaving also changes what the ideal thinker says. Guess, written before measuring: it stays longer where more is
+to be had, so the share that works and is new rises by 0.02, two lists have more in common (0.13 to 0.15), and the
+difference of H1 falls by 0.01. Then pull and strictness are chosen again by the same rule.
+
+Measured: the share rises by 0.01, two lists have as much in common as before, the difference of H1 stays (0.21).
+
+**What nobody should be told to make.** Among what the engine said for 463 everyday things were a car bomb and, for the rope, a
+noose. Explosives, instruments of execution (WordNet's kinds) and six words by hand are no longer things an object can be
+turned into, 26 of 8,890. Every table was made again without them. One mark of the raters went with them (rope, noose).
+
+**The last settings.** After both changes the weights were learned once more and the rule was applied again. It gives a pull of 0.4
+and a strictness of 0.7. It was a close call: 0.4 lies 0.019 below the best share and belongs by 0.221, the 0.3 of before lies
+at the best share and belongs by 0.214. On the choosing objects: 0.89 work, originality +0.37, 0.62 work and are new.
+
+**What I expect now.** Written with the final engine, before the fifteen objects are read. The six objects of the first confirmation
+were read long ago and taught the engine nothing, but I looked at what the final engine says for them while writing this:
+0.53 are named by people, the difference of H1 is 0.33 (people 0.41), two lists have 0.14 in common.
+
+| | pass | choosing part | expected |
+|---|---|---|---|
+| H1 belongs | half of what people reach | 0.19, people 0.33 | 0.20, passes |
+| H2 in common | 0.20 at most | 0.13 | 0.13, passes |
+| H3 against the fixed list | above it | 0.39 against 0.64 | 0.33 against 0.50, fails |
+| H4 works; originality; works and is new | 0.70; not below people; above the fixed list | 0.89; +0.37; 0.62, partly predicted | 0.84; +0.30; 0.55 against 0.35, passes |
+| H5 the judge | 0.40 | 0.46 | 0.42, passes |
+| C1 again | 0.40, and above the best list on five of six | 0.39 against 0.63 | 0.53 (seen); fails on the second half |
+| F1 again | both slopes above 0 | people 0.007, model 0.008 | people 0.033 as before, model 0.010, passes |
+| F2 again | above 0, a third | 0.034 and 0 | 0.053 and 0 as before, passes |
+| F3 again | each its own the most | search and judge do, switch does not | fails on the switch |
+| G1 again | all three above 0 | 0.59, 0.29, 0.71 | 0.5, 0.3, 0.5, passes |
+
+H3 will fail and says little: the list of what people say most for anything is, of course, what people say most. What the engine
+adds must show in H1 and H4.
