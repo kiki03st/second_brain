@@ -121,3 +121,12 @@ published numbers and the loss table of the survey.
 - The fresh sets' questions are not read before their stage, and nothing is chosen on them after.
 - Outside tables exclude every paragraph of every set used here (`bench/w_model1.py`).
 - A final rerun from an empty row cache must give the same numbers.
+
+## Deviations
+
+1. **rank_linear was run twice.** The first run added right memories from outside the 30 best by BM25
+   to the training pool. The pool is chosen by BM25, so every such pair taught that a low BM25 is
+   good, and BM25 got a negative weight. That run gave M5 0.6886 (-0.0296,
+   `runs/w1/stage1_linear_first.json`). The pool now holds the 30 best only, as in the published
+   method, and the second run gave 0.7252 (+0.0070). All other stage 1 results had been seen by
+   then. The verdict is fail both times, so no choice depended on it.

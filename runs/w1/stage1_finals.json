@@ -1,0 +1,25 @@
+{
+ "bigrams": {
+  "w": {
+   "bigram": 0.3
+  }
+ },
+ "calendar": {
+  "calendar": true
+ },
+ "centroid": {
+  "w": {
+   "centroid": 0.05
+  }
+ },
+ "near_learned": {
+  "lexical": "gt:em:strict",
+  "cover": "em:strict"
+ },
+ "neighbours": {
+  "w": {
+   "turn:prev": 0.1,
+   "turn:next": 0.1
+  }
+ }
+}

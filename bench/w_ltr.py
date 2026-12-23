@@ -34,7 +34,9 @@ FEATURES = ("score", "score / best", "1 / rank", "BM25 share", "coverage", "cove
 # ---------------------------------------------------------------- linear, on the lexical score
 
 def lexical_pairs(bench, name):
-    """[(pair differences, pair weights)] per question of a set, empty arrays without a right memory."""
+    """[(pair differences, pair weights)] per question of a set, from its DEPTH best memories by BM25;
+    empty arrays when no right memory is among them. A right memory from outside the pool must not be
+    added: the pool is chosen by BM25, so every such pair would teach that a low BM25 is good."""
     arms, out = bench.of(name), []
     for j, f in enumerate(arms.frames):
         A = arms.attainable()[j]
@@ -45,8 +47,7 @@ def lexical_pairs(bench, name):
             gold = np.zeros(f.lex.shape[1], dtype=bool)
             for r in f.gold_reps[i]:
                 gold[[p for p in f.members.get(f.root[r], [r]) if f.vis[i, p]]] = True
-            c = np.union1d(top, np.nonzero(gold)[0]).astype(np.int64)
-            out.append(ltr.pairs(x[i, c], gold[c]))
+            out.append(ltr.pairs(x[i, top], gold[top]))
     return out
 
 
