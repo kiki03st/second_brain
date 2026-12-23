@@ -103,7 +103,7 @@ TALK_RANGES = {"t2_talk": (0, 5), "t3_talk": (5, 5)}
 
 LME = "dl_lme/longmemeval_s_cleaned.json"
 LME_SOURCE = "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
-LME_SHA256 = None                               # filled in from the official file list, before the file is parsed
+LME_SHA256 = "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"     # from the official file list
 LME_SETS = tuple(f"lme_{k:02d}" for k in range(1, 21))
 
 SELECTION = ("combo2", "locomo", "v_kq", "v_rt", "v_kl")
