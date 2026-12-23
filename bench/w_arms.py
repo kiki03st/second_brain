@@ -38,11 +38,18 @@ def frames(name, scratch):
     from bench import rrsi_eval, rrsi_ood_diag
     from brain.calc import hs_temporal
     hs_temporal.build_links = rrsi_ood_diag.lazy_build_links
-    kiwi, out = rrsi_eval._kiwi(), []
+    kiwi, out, known = rrsi_eval._kiwi(), [], {}
+    if name.startswith("cm_"):                                      # its stores share most of their chats
+        kiwi = P.Analyser(kiwi)
+
+    def morph(f, t):
+        if t not in known:
+            known[t] = [(m.form, m.tag, m.start, m.len) for m in f.analyser.tokenize(t)]
+        return known[t]
     for st in w_data.load(name, scratch):
         f = w_frames.build(st, name in w_data.DEDUP, kiwi)
         want = set(f.texts) | {q["text"] for q in f.queries}        # remembered, unless only the headless text was read
-        f.morph = {t: [(m.form, m.tag, m.start, m.len) for m in f.analyser.tokenize(t)] for t in want}
+        f.morph = {t: morph(f, t) for t in want}
         f.analyser, f.store = None, {**f.store, "analyser": None}
         out.append(f)
     path.parent.mkdir(exist_ok=True)
@@ -382,7 +389,7 @@ class Arms(w_new.NewArms, w_dense.DenseArms):
             gold = {g for q in f.queries for g in q["gold"]}
             return np.array(x), np.array([i in gold for i in f.ids])
         own = [table(f) if attributed(f) else None for f in self.frames]
-        source = w_data.CALIBRATE_ON.get(self.name)
+        source = w_data.calibrate_on(self.name)
         train = [table(f) for f in frames(source, self.scratch) if attributed(f)] if source else own
         out = []
         for j, (f, A) in enumerate(zip(self.frames, self.attainable())):

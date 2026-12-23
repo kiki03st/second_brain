@@ -198,7 +198,7 @@ class NewArms:
         if "_rates" not in self.mem:
             from bench import w_arms
             own = [table(f) for f in self.frames]
-            source = w_data.CALIBRATE_ON.get(self.name)
+            source = w_data.calibrate_on(self.name)
             if source:
                 known = learn([r for f in w_arms.frames(source, self.scratch) for r in table(f)])
                 self.mem["_rates"] = [[apply(known, r) for r in rows] for rows in own]

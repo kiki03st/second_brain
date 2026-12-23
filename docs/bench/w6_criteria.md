@@ -1,0 +1,118 @@
+# Chats with an AI assistant: criteria (fixed before anything is measured on them)
+
+## Why
+
+`docs/bench/w4.md` and `w5.md` read all of LongMemEval with configurations chosen elsewhere. The final harness was not the
+best one there: the stage 2 winner was, and sentence vectors, which did not help on the other sets, helped. In such chats the
+harness mostly fails in one way: it finds the right conversation (0.82) and then puts the assistant's long reply before the
+short sentence in which the user said it. So chats with an AI assistant get a choice of their own.
+
+## Data
+
+| | what | questions | right memories said by |
+|---|---|---|---|
+| LongMemEval_S (MIT) | about 48 sessions per question | 500 | user; for 56 questions mostly the assistant |
+| BEAM 100K and 500K (CC BY-SA 4.0, arXiv 2510.27246) | 55 long chats, 270 to 1,420 turns | 1,090 | user; summaries and some facts: both or assistant |
+| ConvoMem (CC BY-NC 4.0, arXiv 2511.10523) | 16 users, 20 chats per question | 480 | user, one kind in six: assistant |
+| BEAM 1M | 35 longer chats | at most 700 | read at the end only |
+
+`bench/w_chats.py` holds sources, sha256 checks and conversion. Nothing of the data is committed. No Korean set of chats with
+an assistant that marks the right turns was found: whatever comes out of this is **not tested in Korean**.
+
+**Halves.** One half to choose on, one to confirm on, read once at the end with committed configurations (`CHOOSE`,
+`CONFIRM`). LongMemEval: sets with odd and with even numbers. BEAM: chats in sha256 order, by turns. ConvoMem: users in
+sha256 order, by turns. Choosing 1,043 questions, confirming 1,027. The 1M chats of BEAM are a second confirmation.
+
+**Not all of it is unseen.** Thirteen configurations have been read on all of LongMemEval, both halves, so its confirming half
+is only fresh for what is new here. BEAM and ConvoMem are new: of their confirming halves only the numbers of questions per
+kind have been read. In the choosing halves I read the wording of the questions, who said the right memory, how many days
+lie between question and memory (LongMemEval), and the mistakes of the stage 2 winner on one set of LongMemEval.
+
+## Measured
+
+- `first`: a right memory stands first; questions with an answer. Rankings are chosen by it. **C3** is its mean over the three
+  data sets, each counting the same.
+- `right`: right after deciding to answer or to refuse; all questions. The decision is chosen by it.
+- On the side: a right memory among the first five; the first memory said by the assistant; for LongMemEval, whether the
+  first memory holds the words of the answer, whoever says it. The labels count an assistant's reply that repeats the user as
+  wrong; the last number tells how much of a gain is only that.
+
+Five folds by whole groups (question, chat, user). Whatever is fitted is fitted without the fold it is judged on. The choice
+between configurations is made strictly inside the folds. Intervals: 95% cluster bootstrap over groups.
+
+## Techniques
+
+Alone, on the baseline (R1 final harness, no learning):
+
+| name | in one line | from | guess, C3 |
+|---|---|---|---|
+| nohand | no score from a question to the reply after it. Among people the reply holds the fact, here it does not | | +0.03 |
+| nodisc | no discount for words that are only asked about | | -0.005 |
+| who | the question tells whose words are wanted ("you recommended", "our last chat": the assistant; else the user); turns of the other one count 0 to 0.75 | AdaMem routes by names, 2603.16496; MemRouter boosts a named speaker, 2605.00356 | +0.07 |
+| role | control: the assistant's turns count less, whatever is asked | | +0.05 |
+| frame | words about the talk itself ("remind me", "walk me through the order in which I brought up") leave the query | | +0.03 |
+| words | each word weighs as much as such words are found in right memories, learned here | term necessity, Zhao and Callan 2010 | +0.03 |
+| len | BM25's b 0.3, 0.75, 1 | | +0.02 |
+| own | average length and idf counted per role | | -0.01 |
+| pair | a user's turn and its reply are one text | D-ACR, 2612.01976 | -0.02 |
+| lend | the reply's words count for the user's turn, 0.1 to 0.5 each | BM25F with the reply as a field | +0.01 |
+| passage | the best 50 or 100 words of a turn | MaxP, Dai and Callan 2019 | +0.03 |
+| segment | the best run of turns in a session (tau 0.6, theta 1) lifts its turns | D-ACR | +0.01 |
+| session | BM25 of the whole session | EdgeMem, stage 1 | +0.01 |
+| newest | among equal evidence the newest, for every question, not only for "now" | | +0.01 |
+| when | "two weeks ago", "last Friday" as days | rules; LongMemEval does it with a language model | +0.005 |
+| fact | how likely a turn is to answer anything, learned here | 2606.20954 | +0.03 |
+| vec_blink, vec_bekko, vec_amgix, vec_shimmer | static vectors in the list | w5 | +0.02 each |
+| read_hs, read_ms, read_lupe | a small free model reads question and turn together and orders 30 candidates | hs-rerank-1 (MIT, made for agent memory), ms-marco-MiniLM-L6-v2, lupe-multilingual-reranker-small (Apache-2.0) | +0.12, +0.05, +0.08 |
+| read_a8m | the same with an encoder that reads them apart | w5 | +0.05 |
+
+Ideas of our own, looked up before measuring:
+
+| name | in one line | closest known work | guess, C3 |
+|---|---|---|---|
+| back | a reply that matches because it repeats the user hands its score back to the user's turn before it | Memory Echo (2610.17763) keeps one record per source, from links written when storing; here the source is read off the words | +0.05 |
+| ack | an assistant opens by acknowledging what it was told ("Congratulations on finishing the 5K"). These first two sentences become an index entry of the user's turn | not found | +0.02 |
+| echoed | words of the user that the reply takes up again count double: the listener shows what the turn was about | not found | +0.005 |
+| said | how much of the question one first-person sentence of the user holds, questions and requests left out | fact extraction does it with a language model | +0.04 |
+| twin | a turn loses when a later turn of the same speaker holds the same words of the question | the harness's rule for "now", made into a sign | +0.01 |
+
+Learned rankers, fitted on the choosing halves:
+
+| name | what | guess, C3 |
+|---|---|---|
+| trees_old | the trees of stage 2 with their own signs, fitted here | +0.12 |
+| trees_new | with the signs above, no neural model | +0.17 |
+| trees_read | with the reader's score too | +0.22 |
+| linear | one weight per sign | +0.10 |
+
+Candidates for readers and learned rankers: the 20 best turns of the user and the 10 best of the assistant by the sum of the
+shares of BM25 and blink. A reader sees the best 150 words of a turn.
+
+Then **all combinations** of the techniques that gained at least 0.005 (best setting of each), the ten best shown; and the
+decision to answer (always; the harness's thresholds; the logistic model with the signs of the harness; with signs of roles
+and reader).
+
+## Finals and verdicts
+
+Committed before the confirming halves are read: the best without learning, the best learned without a neural model, the
+best of all. Compared with the baseline, the final harness and the **stage 2 winner, the best known so far for such chats**.
+
+- Alone: *pass* if the 95% interval of the difference in C3 lies above 0 and no data set loses more than 0.01; *candidate* from
+  +0.005 with the same floor; else *fail*.
+- **A final earns its place** if on the confirming halves it beats the stage 2 winner in `first` with p < 0.05 (sign test over all
+  three sets), its interval lies above 0 and no data set loses more than 0.01. The same for `right`.
+- **Does it carry over?** The learned rankers are also fitted on two data sets and read on the third. A gain that holds only
+  where the ranker has seen the same kind of data is reported as such: LongMemEval and ConvoMem are written by language
+  models and have a style of their own.
+
+## Expected
+
+| | choosing | confirming |
+|---|---|---|
+| baseline, `first`: LongMemEval, BEAM, ConvoMem | 0.42, 0.45, 0.40 | same |
+| stage 2 winner, C3 | 0.48 | 0.48 |
+| best without learning, C3 | 0.55 | 0.54 |
+| best learned without a neural model, C3 | 0.61 | 0.59 |
+| best of all, C3 | 0.66 | 0.64 |
+| best of all, mean of `right` | 0.62 | 0.60 |
+| fitted on two sets, read on the third: share of the gain that is left | | two thirds |

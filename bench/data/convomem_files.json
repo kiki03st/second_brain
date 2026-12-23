@@ -1,0 +1,146 @@
+{
+ "ac9249cf-db75-47a8-9ada-ec883528d07f_Content_Marketing_Specialist.json": {
+  "user_evidence": "72ced7e766e46698c7d99bfb5f3a958b0f31140c9ef7867cd0d1cc106f742438",
+  "assistant_facts_evidence": "f5658525ed87d862616f3c1559be85442fcbd4ce601af298b5ee4743582c5c2d",
+  "changing_evidence": "b240fdeed3d8db605b934175a2c4b8efd8c093e329502475149ce2b7517e7802",
+  "abstention_evidence": "1a41f3412ec9d2b69def52ecfbfd9b50e0ee8282808a9ff1a78fec04393d1954",
+  "preference_evidence": "75920bd3817b866321d9350545cad68abcda0bfcedd2ecd63d7b52297b4f720b",
+  "implicit_connection_evidence": "4345d00189c5fd53fb23b646acabbb641cd9ac9e986b807dff3cd763451b1335",
+  "filler": "66dbb8fb31f8de3fff096aeb56bec5c03a62b7b5b72cf54faad398e8096ec00e"
+ },
+ "278c493a-a393-42ad-97bf-d048bb6e4456_Solutions_Engineer__Presales_Consultant.json": {
+  "user_evidence": "e0b6de6b6485cc952abf47146a17bdd532df1ea14de0dc06dbc3279fca7a9a69",
+  "assistant_facts_evidence": "9da7034d1a7b458fcb63ad3d071a37a4bfd412fcebc30d4832c1243cc0e1112b",
+  "changing_evidence": "279618143b9e3bdc2abb8b9a0ffc40713f44ba200eb1b71e7d66dd487ccb67cb",
+  "abstention_evidence": "c2a8adbe16088f411440262250882773fda3f53aa7a8a8a37c03bb0312515208",
+  "preference_evidence": "848d11662a124c4927e462107c114108e5a14f6e5a9973b4f4b72166373942a9",
+  "implicit_connection_evidence": "202d46d0fd47d8efc05ab5c225e6af7992f876741326afb2d20b49f2de1a2087",
+  "filler": "ace5a10fe6ed22b5f545c22bca0b3b145a4cb9fd62c26f0858b451f543f0dca4"
+ },
+ "0050e213-5032-42a0-8041-b5eef2f8ab91_Telemarketer.json": {
+  "user_evidence": "3149c825c62e510b25e3acf966886808e1e99aa534882170a7bdc54b46c58ae1",
+  "assistant_facts_evidence": "1807c8d15377131efc03961890e2876e829d356fd0e003da1fc7369b26b9522b",
+  "changing_evidence": "d477c45ab67365e2eb5c810be4ed4b6822a25c06449b75ef6f2dd920c1208f6b",
+  "abstention_evidence": "c411644287287c749c5dda0cb675e9d2b360af430e19d2c54d625515594d7377",
+  "preference_evidence": "d1cc1965065d69ea85dac687f6595e0d62d37e96eb2fbdfaed96f7067dc7fe62",
+  "implicit_connection_evidence": "2efe52f431bb1b8c71b0235d1d4370268aa512c75989f42218b814720f0e7c48",
+  "filler": "ef1e70cb94565eeec39a2b249d7fbf3c5918bde2f3987af64f7714951c36be32"
+ },
+ "639b1360-a1f6-4877-81eb-5d5179ac8eb2_University_Admissions_Officer.json": {
+  "user_evidence": "d5204a5b1f9a0b7073ae63e4075539a6056bf7b93b1d6c59528102d3a98bf7be",
+  "assistant_facts_evidence": "34b90e38455267e91eda2df23f636ece4f97b5994e990125734a9d26d1f6aaf0",
+  "changing_evidence": "07c546e43390618aa511e71c359a4ad1cf1179b2a2b339e2690452bbdbeb3102",
+  "abstention_evidence": "f9d034966c7b14fceea959f3015a31d5a8d616ca6acd154bf4f2324f71553891",
+  "preference_evidence": "6c16c626134f53d0d953b3400bfcc2e8e20a983a664543778b8289711108cbfc",
+  "implicit_connection_evidence": "bed19561b0fc0189a14a03d7177e174ee242350a4b2af1f5731f2c18fdb59ce5",
+  "filler": "4e569b8b71883675b2549c9c7753f0a75df4dd3c9c36c23e1430ece0d807b6f7"
+ },
+ "55031d4d-fdf6-4587-b77f-b40fc4e4d097_Renewals_Manager.json": {
+  "user_evidence": "69a0e76fbac1b82a0e2bd4bee9a5cfa585820c4b3df90ecbd7d072e0b178c694",
+  "assistant_facts_evidence": "b05f5425bdddd57bd558883076a006269eb6f8d04fb48a5f066f0a3bace4f9c8",
+  "changing_evidence": "7d34d440e3d062537d38a984894a6c2edd4fd15ee7c4b064db854b075eb399fe",
+  "abstention_evidence": "119e9df7d59a88ac832aa7ace278cad5c6ed3cfa64fcdebcae0ced7ee196f1a2",
+  "preference_evidence": "4b3cab139096cbed5681d8598ce65371663bda96aadb815f68aff2c0a4d53ede",
+  "implicit_connection_evidence": "4157a6708235fd3ed5ae83f1fc767529c046248ef774a17ea063f6d57eb9b80e",
+  "filler": "ce18affa0b5a621d9bc6339d04dd89f7fda11024c5442f6d217c0e6feb5bd540"
+ },
+ "7fac8a2b-7a81-42a0-a890-c7dc26d6a2ee_Marketing_Operations_Analyst.json": {
+  "user_evidence": "0c3474d7662b0d7fb1e2e83c8fd5a9467358bdc84b4e45065232cd28f5b7a999",
+  "assistant_facts_evidence": "9252b1e3b9c99709c592a86ef04508e8fcd9160885c40b5bd45acfae2fbe3ba7",
+  "changing_evidence": "7e08460f3273e8a695d16d68ce67a528420d38f7288fc4f72f5c8059c98807ef",
+  "abstention_evidence": "951dc3a53672aadb12c92865b96b5e15b2ad3629c8f602f1621c91cae3aa1491",
+  "preference_evidence": "2e0eee197ddc7e7c1a433d71bf8d7d108e6544442a2cc24ec662e72c68df14ed",
+  "implicit_connection_evidence": "6d198725be306399ad08ad058244fdc4ea5342deb8a34238b21fbbbe41cda7bb",
+  "filler": "dd22ec3370b89ab77a8aec01d71c3e505b8fa784b6a41ab0bfa4ed6e51de085f"
+ },
+ "c0069684-23da-42ed-9ed2-82ef3670e318_Marketing_Manager.json": {
+  "user_evidence": "51445de90824763f27ef0b01b82c67b40ec4b469b5d64074526cfda729529c94",
+  "assistant_facts_evidence": "9e5b307c3124186ccb8e7e7820d814ef44affde1b4be0e92a23ab74b38a0573d",
+  "changing_evidence": "729b464b0d83a01a2c46aeb797b8c5e0199da60ac789d8cf0413d15fd42a5fba",
+  "abstention_evidence": "085d15e2ce5ee1a6fd9afac28f189d8f40957c4788b9f61385946a4521c42ebb",
+  "preference_evidence": "4201710c8804832185b49f8c8fc61d12a1fa3db85278a71d9a0884d1d8322582",
+  "implicit_connection_evidence": "62a5a6a322b05b823626d3f5097d388c28896f37727dfef8ee6f2172251d76ac",
+  "filler": "0584ad29f527c74f16238c8ad9afc165f065f387574212312fb2df050948a537"
+ },
+ "c12db717-07a1-4c9e-b8cc-63e2b2226dfc_Email_Marketing_Coordinator.json": {
+  "user_evidence": "314eff1b26ee75d2c7d26f2384e23262a449ccadac63a60a06217c84b5d24f15",
+  "assistant_facts_evidence": "d87616d2b5337c4ad04fdec0526dc541947b0b054111694de450024ec6889fda",
+  "changing_evidence": "816e9c216c4e63eb7f13a76c862e1d4205ce40d85e5740fe5784e7f1c1ee3844",
+  "abstention_evidence": "3d7cdcdf9184c317cf28f9fb04dd1b6620015ae0e4e0d4b2533b04d94f6705e6",
+  "preference_evidence": "f7531f6f5aaea40402a9d1c477519f3bf1608d2e026ccf9184447d79442f80c7",
+  "implicit_connection_evidence": "33cdddf00a736c54d12457a52ddfdf61d5875ec5b579ce489d654886db13705c",
+  "filler": "3023d95062639e66d255ffceb765259653e20be0820694ea3a19f98e6405818e"
+ },
+ "6778a296-5b31-4ed2-a576-eaa706712df9_Account_Executive_AE.json": {
+  "user_evidence": "6e8a9c813cfdb15264ebf69d7608cbfaebb2b821049f9ec290a7f45aff227e01",
+  "assistant_facts_evidence": "871cd441495aa0381cfd97fb65995ca1fb940a519a2d3f58eacf2208f5ca8012",
+  "changing_evidence": "1647a60e1abd7796f2b131c4b12fb481987283f24072cb3476b9eb45ccd4672f",
+  "abstention_evidence": "163db90bf16dde5764156e041904a1e1a57a14bf26b71e122d179f545acc7071",
+  "preference_evidence": "a905ba47025477129bffc5af399f972eff21326f421009b1aeac41516de4f3b5",
+  "implicit_connection_evidence": "8b1e1d589efc5614c6eac94132dab204ab25b2f68c43147a0c2a5bb4ca96a64f",
+  "filler": "e5d7aee7d4e7dead2ce9ab5d00f79bf4ae19541c65099c6089214b3929d588b5"
+ },
+ "ebeea231-5e4a-4cae-a96d-d1090ea97513_Product_Marketing_Manager.json": {
+  "user_evidence": "010a5792272cbd84f377799f850bf78274f9d76e0a1bf1e69539a394273df789",
+  "assistant_facts_evidence": "b900458ca10284e5f3a17e75e5a7451d203a45ce7951b78a7dd25479b445b46d",
+  "changing_evidence": "e98f0c806ffe2e1364fa4a1cb25194059379ccef1079081e7c43b5bad0c02fc7",
+  "abstention_evidence": "1fde5cdad888e3088112ffb4e256210f14cf8734d39b3e5efe3b5f21991ccb51",
+  "preference_evidence": "70661b6bcb744841b08fe256275092a6886c424710a7f54f4b541e2076d590ac",
+  "implicit_connection_evidence": "0b7a7fae63caa18232d8b69472b9859ce4d05b9b82e50e282d7839677084cd12",
+  "filler": "293d992ceae21399b92143838a1272be1c4861402c9bc9a90a576fdc03eb9d21"
+ },
+ "334374ad-67b7-40e1-b60b-3990b18d1612_Account_Manager_Existing_Business.json": {
+  "user_evidence": "d40ff2035716a7baeac84d4481c6340266de7461c522ef763751821e94dff05b",
+  "assistant_facts_evidence": "83a438b71a702f533402f4149cd93b6ae9f00f8dbd072ab74d198f27f5bcc187",
+  "changing_evidence": "c30647d2663d87afa2f97258e33373f08df50c7cf54f680e8f4f004a736c5f3f",
+  "abstention_evidence": "db86e61960f00bde73848c5bed7649923b11e0279a5cbc9a9cfd7dc6ef038cbb",
+  "preference_evidence": "a3e70e4664cccf6623ded3ad8f8cf7905f48bb8084da1e2b25f5f2308ccfd12e",
+  "implicit_connection_evidence": "8595a20a88c154cb7689bb5cff702f3ef7ae7b721ee68952e76b70e7e13ea123",
+  "filler": "7d765194a16ef1b2ea8ee41ae208c2d3d568260ff9d55e0e6331a5e01bb63cac"
+ },
+ "443a4f82-82c4-4d72-8d82-63137b353a26_Sales_Manager.json": {
+  "user_evidence": "d64f47a65e70312a748164b1bd8ddb968aca66e7a66a6109a90a52e75c880ad2",
+  "assistant_facts_evidence": "5026b37e7b9b283319b11753fa282d6e4d8bc52d0adbfa2c4300be7f0c8c39de",
+  "changing_evidence": "9ca8b428787e82ff6a95c00051cf6c583733b5ffd289fb96c76cebca4f18c553",
+  "abstention_evidence": "1b04f88a1b7e70a4a0dbee61ae3a52378988f249366343d3b195703dc0cfb54f",
+  "preference_evidence": "2112eb36fa9e4176a4213becc8a3808125d9f8ebac78fac68cc86d1203bd8c1c",
+  "implicit_connection_evidence": "5191f701005f2be57c8e28528d44ea1ae21f1bfbe22ca94814c1e3f0f8193a5f",
+  "filler": "041b943805f156ca5ee34b00c668874637e75fcdcd4fd1c5a04dc5bc67cdaf14"
+ },
+ "13f89975-b741-47b1-885c-f6e811ff91c5_Regional_Sales_Director.json": {
+  "user_evidence": "ca55f0d485838aeafe3148453e7caeca545daba9eb19f4a9f2c98b8c83f9e0d8",
+  "assistant_facts_evidence": "c6d40779a4b0d50b987143fa93f947b9eb73e47e6dce7b4db6fb7791e618dd9b",
+  "changing_evidence": "c841cffa1e50f73c9488fcd68fe2a09acc41bbea79523c70c912fff90b3e3eaa",
+  "abstention_evidence": "6c570847eb56cd2d271f6e9d15dd7582ceb7c6e7236931959f935f4b04147d4c",
+  "preference_evidence": "723c5293afb65b187d2cb1e90053bdb302461941ba944a5ce5839ef49436db9d",
+  "implicit_connection_evidence": "dfa8986bcbecb893a9f7c382ba3843d24b0fa3e9ec5fafe55024692cd2ebf514",
+  "filler": "a103722c621fc8090e1ff650cd395c49851e161aeae71e0ac13a55632fd7c6d0"
+ },
+ "2421a17c-5d96-467e-b68b-2b175771bb38_Customer_Support_Operations_Analyst.json": {
+  "user_evidence": "d67327536ce553a0e63ff9d2990e5dfefeb125029f7b3da97814b59aa34ed4c1",
+  "assistant_facts_evidence": "590e5caf3461b442c4e78f1e150604303861bf729c40f8c13dfcf130db356cf6",
+  "changing_evidence": "b8dd5cb0793dfa844b4fe49709540fa86937608cac341b2f79fd15baff9a4c13",
+  "abstention_evidence": "85be9e77c4a0cec00d1d08796a8686d3a6b9b4140dae6909ddafca2d5dae1615",
+  "preference_evidence": "8e8c9830e9fadc2bc345c44878b38af99ac52aca98784c63b2989a3271dbff3f",
+  "implicit_connection_evidence": "5469b0e02bfd615b02c37b7f2ee40fe222dea34c93561ce6780f8ff6dea78568",
+  "filler": "56cd243c194b6db0e30b047445f2404eb1a16c116a23048ad7b04fe6e1280eed"
+ },
+ "e4672e2e-3497-49ec-acb8-e7e33a2d97b9_Demand_Generation_Manager.json": {
+  "user_evidence": "a90ec2ba9ae4a4fe5b6d1c362a8f5e2bdd9c02c7c44f12ef3dfd1fb1e991e76c",
+  "assistant_facts_evidence": "271372004bd0da851389943c412154c2fe35c6ed46011ee087f2a6f6c6e84429",
+  "changing_evidence": "cbdc790a525edb8f5acf4bb648759b451f178cdf042d0b83f4f9f05c45a37114",
+  "abstention_evidence": "bf4e29ffc554be665954b8d79a83c447112136349a6e3fa4eee5ea57e90aa15b",
+  "preference_evidence": "959745b986f6c7a6a0657428917a8a8ab9c11228ce4f10be94b397d116110a2c",
+  "implicit_connection_evidence": "705c5a095aeab76951873b62f43f0d64b4a2f2793dcbf79d9dd0969a20dc5ca8",
+  "filler": "e75f0e9756aad6734b488cd8ddb5da13adb2baf1bad0cb3e9be52c7f116f4347"
+ },
+ "29eb193c-9192-4741-bd11-47f2a2ac0ae1_Salesforce_Administrator.json": {
+  "user_evidence": "ff78d5aac853b18bd6823eb6147dd653fc3039f1af6955ee86fec45a3c2f7c0e",
+  "assistant_facts_evidence": "dbc466faedef32329733aa10edcef83613a884c0b091943f78e7aa07dc5b03f4",
+  "changing_evidence": "8e0e75ffcef7c6189746ed031bed62033b92440a3f7d0029db6c96de96ef2588",
+  "abstention_evidence": "dda4d6eeb3493966d1749f7753ac0422d150e37bbe0b04d56d830ae95d2426f3",
+  "preference_evidence": "78af3d7b5e758b0ada051032a713fd3214973bc321f8b4c5019eb2afb387feca",
+  "implicit_connection_evidence": "0d2babbef85bbd006c2647d19c87eca8ba0712b84486843dd6f03d98ae0ec091",
+  "filler": "1b265a1493df124ebe9ac55977a53b47e53d53c341ef6b8387619e219b963abf"
+ }
+}

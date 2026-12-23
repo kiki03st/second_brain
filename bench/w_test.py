@@ -26,9 +26,9 @@ def answers(bench, name, cfg):
     fit, apply = w_run.decider(cfg)
     if cfg.get("ranker"):
         learned = ranker(bench, cfg)
-        rows, no = learned.held_out(w_data.CALIBRATE_ON[name], cfg.get("refuse") or ())
+        rows, no = learned.held_out(w_data.calibrate_on(name), cfg.get("refuse") or ())
     else:
-        rows, no, _ = bench.rows(w_data.CALIBRATE_ON[name], cfg)
+        rows, no, _ = bench.rows(w_data.calibrate_on(name), cfg)
     model = fit(rows, no, np.arange(len(no)))
     if cfg.get("ranker"):
         rows = learned.rows((), [name], cfg.get("refuse") or ())[name]

@@ -117,6 +117,14 @@ CALIBRATE_ON = {"combo2_test": "combo2", "locomo_test": "locomo", "t_rt": "v_rt"
                 **{s: "v_kq" for s in ("t1_kq", "t2_kq", "t3_kq", "t5_kq")},
                 **{s: "v_kl" for s in ("t1_kl", "t2_kl", "t3_kl", "t5_kl")},
                 **{s: "locomo" for s in ("t2_talk", "t3_talk", *LME_SETS)}}
+CHATS = ("beam_", "cm_")                            # the names of the sets of bench/w_chats.py begin so
+
+
+def calibrate_on(name):
+    """The selection set whose questions calibrate `name`; None for a selection set, which is cross-fitted."""
+    return "locomo" if name.startswith(CHATS) else CALIBRATE_ON.get(name)
+
+
 # sets whose stores the harness deduplicates; the others use identity roots, as every earlier run
 DEDUP = {"combo2", "combo2_test", "locomo", "locomo_test"}
 
@@ -316,6 +324,10 @@ def load(name, scratch):
             out.append(_store(eps, qs, lambda q, conv=conv: conv,
                               talk_day(talk_sessions(chat)[0][1][0]).isoformat()))
         return out
+    if name.startswith(CHATS):
+        sys.path.insert(0, str(ROOT))
+        from bench import w_chats
+        return [_store(eps, qs, lambda q, group=group: group, first) for group, eps, qs, first in w_chats.load(name, scratch)]
     if name in LME_SETS:
         items = json.loads((lme_parts(scratch) / f"{name}.json").read_text(encoding="utf-8"))
         parts = [lme_convert(x) for x in items]
