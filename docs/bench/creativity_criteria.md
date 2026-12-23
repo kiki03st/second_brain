@@ -142,7 +142,13 @@ These three were written down with a guess first (commit 7110a68) and measured a
 |---|---|---|---|
 | two ways at once | an idea that two or more ways lead to is a better one (Koestler's bisociation) | tells what works at 0.60 (area, alone), adds 0.01 to the clues in use | 0.67 alone, adds nothing (0.838 to 0.836). Counting it raises the hits (0.50 to 0.56) and lowers the originality: what many ways lead to is obvious. Left out |
 | obscure traits | in `shares`, a trait hardly anybody names for the object counts more (McCaffrey's obscure features) | originality of what `shares` finds +0.10, hits of the whole -0.01 | +0.06 at best, hits of the whole unchanged. Left out |
-| how often to switch | every thing that comes to mind takes time and so does every judging. Judge after each thing, or after many? People who switch between the two networks a middling number of times are the most creative (Chen 2025) | the number of ideas that are new and work is highest in the middle, at 3 to 8 things per judging, and falls by more than a quarter at both ends (1 and 40) | highest at 3 to 5 whatever a judging costs (1, 2, 4 or 8 things). At 40 it falls by 71 to 84%, at 1 by 16, 38, 56 and 63%. Holds but for the cheapest judging |
+| how often to switch | every thing that comes to mind takes time and so does every judging. Judge after each thing, or after many? People who switch between the two networks a middling number of times are the most creative (Chen 2025; misread, see below) | the number of ideas that are new and work is highest in the middle, at 3 to 8 things per judging, and falls by more than a quarter at both ends (1 and 40) | highest at 3 to 5 whatever a judging costs (1, 2, 4 or 8 things). At 40 it falls by 71 to 84%, at 1 by 16, 38, 56 and 63%. Holds but for the cheapest judging |
+
+Correction (after measuring): Chen 2025 does not say that a middling number of switches is best. In their 2,433 people
+more switches go with more creativity (a small, rising relation). The inverted U is over the balance: people whose two
+networks spend as much time apart as together score highest. The simulation agrees with the balance, not with the number
+of switches. It does best when 38 to 75% of the time goes to bringing things to mind (75, 71, 56 and 38% when a judging
+costs 1, 2, 4 and 8 things) and poorly when nearly all or little of it does.
 
 ## How the choice is made
 

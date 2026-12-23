@@ -392,7 +392,8 @@ def measure_cut(pool, confirm: bool) -> dict:
         }
     lost = {c: {k: 1 - table[c][k] / table["nothing"][k] for k in table["nothing"]} for c in CUTS if c != "nothing"}
     own = {"search": "ideas", "judge": "works", "switch": "kinds in four"}
-    return {"table": table, "F3 lost": lost, "F3 own measure hurt most": {c: max(lost, key=lambda d: lost[d][k]) == c for c, k in own.items()}}
+    hurt = {c: lost[c][k] > 0 and max(lost, key=lambda d: lost[d][k]) == c for c, k in own.items()}
+    return {"table": table, "F3 lost": lost, "F3 own measure hurt most": hurt}
 
 
 # ---- one mind for everything: G1

@@ -426,7 +426,7 @@
   "F3 own measure hurt most": {
    "search": true,
    "judge": true,
-   "switch": true
+   "switch": false
   }
  },
  "life": {
