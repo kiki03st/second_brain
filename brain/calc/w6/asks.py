@@ -22,6 +22,23 @@ _KO_PAST = re.compile(r"했(?:지|었|더라|나|니|어|던|는지)|였(?:지|�
 _KO_REQUEST = re.compile(r"추천|제안|조언|팁|아이디어|어떻게\s*(?:하|해|할)|(?:해|써|만들어|알려|골라|짜|도와)\s*(?:줘|줄래|주세요|주실)|좋을까|할까|방법")
 
 
+_LASTING = re.compile(r"\b(?:do|does|don['\u2019]t|is|are|am|have|has|currently|current|now|these\s+days|still)\b|\b(?:what|who|where|how)['\u2019]s\b", _I)
+_OVER = re.compile(r"\b(?:did|was|were|had|before|previous(?:ly)?|used\s+to|first|initial(?:ly)?|original(?:ly)?|when|ago|last|order|you)\b", _I)
+_KO_LASTING = re.compile(r"지금|현재|요즘|이제|아직")
+
+
+def lasting(question):
+    """Asks for something that holds now, so that of two answers the later one counts: "How many bikes do I own?", "How many
+    birds have I seen?", not "When did I ...", "What did you ..."."""
+    return kind(question) != REQUEST and (bool(_LASTING.search(question)) and not _OVER.search(question) or bool(_KO_LASTING.search(question)))
+
+
+def reworded(question, way=0):
+    """A request as the question what the one who asks prefers, for a reader that looks for answers."""
+    return (f"What do I prefer, avoid or always want when it comes to this? {question}",
+            f"I prefer something particular, or always want it a certain way, when I ask: {question}")[way]
+
+
 def kind(question):
     if _PAST.search(question) or _KO_PAST.search(question):
         return PAST

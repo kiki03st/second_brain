@@ -23,7 +23,7 @@ from brain.calc.w6 import turns
 
 GAIN = 0.005
 LEX = ("len", "lend", "ack", "echoed", "carry", "frame", "words", "own")
-POST = ("nodisc", "askfor", "nohand", "back", "wish", "change", "role", "who", "twin", "newest")
+POST = ("nodisc", "askfor", "nohand", "back", "wish", "change", "role", "who", "twin", "newest", "fresh")
 
 
 def merged(cfgs):
@@ -116,7 +116,10 @@ def newest(q, s, cfg, at=None):
     if not s.shape[1]:
         return np.full(len(s), -1)
     p = s.shape[1] - 1 - np.argmax(s[:, ::-1], axis=1)
-    some = s[np.arange(len(s)), p] > 0
+    best = s[np.arange(len(s)), p]
+    some = best > 0
+    if cfg.get("fresh") and q.lasting:
+        p = s.shape[1] - 1 - np.argmax((s >= cfg["fresh"] * best[:, None])[:, ::-1], axis=1)
     if q.ask("current") or cfg.get("newest"):
         full = np.zeros(q.n)
         for k in np.nonzero(some)[0]:

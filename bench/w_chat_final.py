@@ -1,0 +1,183 @@
+"""The finals for chats with an assistant (docs/bench/w6_criteria.md).
+
+    python -m bench.w_chat_final --scratch DIR --finals runs/w6/finals.json --half choose  --out runs/w6/choosing.json
+    python -m bench.w_chat_final --scratch DIR --finals runs/w6/finals.json --half confirm --out runs/w6/confirming.json
+    python -m bench.w_chat_final --scratch DIR --finals runs/w6/finals.json --half longer  --out runs/w6/longer.json
+
+A final is a configuration of bench/w_chat.score ("rules") or a ranker of bench/w_chat_ltr.py ("ranker", "blocks"), and one of
+the four ways of bench/w_chat_decide.py to answer or refuse. On the choosing halves everything that is fitted is fitted without the
+fold it is judged on; on the other halves it is fitted on all of the choosing halves and never sees what it is judged on.
+`--carry` fits on two data sets of the choosing halves and reads the third.
+"""
+
+import argparse
+import copy
+import json
+import sys
+import time
+
+import numpy as np
+
+from bench import w_chat as C, w_chat_decide as D, w_chat_ltr as L, w_chats, w_decide
+
+HALVES = {"choose": w_chats.CHOOSE, "confirm": w_chats.CONFIRM, "longer": w_chats.LONGER}
+RANKERS = {"trees": L.Trees, "linear": L.Linear}
+
+
+def readers_of(finals):
+    """The readers any of the finals needs."""
+    out = []
+    for f in finals.values():
+        out += [*f.get("rules", {}).get("read", {}), *(b[5:] for b in f.get("blocks", ()) if b.startswith("read_"))]
+    return list(dict.fromkeys(out))
+
+
+def part(half, keep):
+    """The questions `keep` of a half, as a half."""
+    out, at = copy.copy(half), np.nonzero(keep)[0]
+    out.half = {s: v for s, v in half.half.items() if (half.source[at] == s).any()}
+    out.qs = [half.qs[k] for k in at]
+    for a in ("source", "sets", "no", "kind", "group", "fold"):
+        setattr(out, a, getattr(half, a)[at])
+    return out
+
+
+def learn_prior(taught, judged):
+    """The learned sign of a turn alone: for a question of `taught` without its fold, for one of `judged` from all of `taught`."""
+    C.teach(taught, ("fact",))
+    if judged is not taught:
+        model = C.telling_model(taught, ())
+        for q in judged.qs:
+            q.more["fact"] = C.telling_of(model, q)
+
+
+def of_rules(half, cfg):
+    """(first memories, their scores, the next best score over it)."""
+    pos, top, second = [], [], []
+    for q in half.qs:
+        s = C.score(q, cfg)
+        p, v = C.first(q, s, cfg)
+        rest = np.delete(s, p) if p >= 0 else s
+        pos.append(p)
+        top.append(v)
+        second.append(rest.max(initial=0.0) / v if v > 0 else 0.0)
+    return np.array(pos), np.array(top), np.array(second)
+
+
+def of_marks(pool, p):
+    """The same from a ranker's mark per candidate; a mark that can be negative is put on 0 to 1."""
+    p = 1.0 / (1.0 + np.exp(-p)) if len(p) and (p.min() < 0 or p.max() > 1) else p
+    pos, top, second = pool.firsts(p), np.zeros(len(pool.begin) - 1), np.zeros(len(pool.begin) - 1)
+    for k, (a, b) in enumerate(zip(pool.begin, pool.begin[1:])):
+        if b > a:
+            v = np.sort(p[a:b])[::-1]
+            top[k], second[k] = v[0], v[1] / v[0] if len(v) > 1 and v[0] > 0 else 0.0
+    return pos, top, second
+
+
+def ranked(final, taught, judged, pools):
+    """((first, score, second) on `taught` without the own fold, the same on `judged`)."""
+    if "rules" in final:
+        got = of_rules(taught, final["rules"])
+        return got, got if judged is taught else of_rules(judged, final["rules"])
+    make = lambda: RANKERS[final["ranker"]](tuple(final["blocks"]))  # noqa: E731
+    inside = of_marks(pools[0], L.cross_fitted(make, pools[0]))
+    if judged is taught:
+        return inside, inside
+    model = make().fit(pools[0], np.ones(len(pools[0].q), dtype=bool))
+    return inside, of_marks(pools[1], model.predict(pools[1], np.ones(len(pools[1].q), dtype=bool)))
+
+
+def judge(finals, taught, judged, readers):
+    """{final: {"first": right or not, "right": {way: right or not}, "pos": first memories}} on `judged`."""
+    out, pools = {}, None
+    learn_prior(taught, judged)
+    for name, f in finals.items():
+        if "blocks" in f and pools is None:
+            pools = [L.Pool(taught, readers), None if judged is taught else L.Pool(judged, readers)]
+        inside, there = ranked(f, taught, judged, pools)
+        if judged is taught:
+            right = D.cross_fitted(taught, *inside)
+        else:
+            said = D.answered(judged, *there, D.fit(taught, *inside, np.ones(len(taught.no), dtype=bool)))
+            right = {w: D.right(judged, there[0], said[w]) for w in D.WAYS}
+        out[name] = {"first": judged.hits(there[0]), "right": right, "pos": there[0]}
+    return out
+
+
+def side(half, got):
+    """What is watched on the side: who says the first memory, and in LongMemEval whether it holds the words of the answer."""
+    says = np.array([p >= 0 and bool(q.reply[p]) for q, p in zip(half.qs, got["pos"])])
+    out = {"assistant first": half.by_source(says)}
+    if "longmemeval" in half.half:
+        can = np.array([bool(q.ask("answer_known")) for q in half.qs]) & ~half.no
+        out["holds the answer"] = float(np.mean([p >= 0 and bool(q.row("holds")[p]) for q, p, c in zip(half.qs, got["pos"], can) if c]))
+    return out
+
+
+def versus(half, a, b, use=None):
+    r = C.compare(half, a, b, use)
+    return {k: r[k] for k in ("c3", "delta", "by", "interval", "up", "down", "p")}
+
+
+def show(label, r):
+    return (f"{label:46s} {r['c3']:.4f} {r['delta']:+.4f} [{r['interval'][0]:+.4f} {r['interval'][1]:+.4f}] +{r['up']} -{r['down']} p {r['p']:.1e} | "
+            + " ".join(f"{s[:4]} {d:+.4f}" for s, d in r["by"].items()))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--scratch", required=True)
+    ap.add_argument("--finals", required=True)
+    ap.add_argument("--half", choices=HALVES, required=True)
+    ap.add_argument("--carry", action="store_true")
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    with open(a.finals, encoding="utf-8") as fh:
+        finals = json.load(fh)
+    readers = readers_of(finals)
+    taught = C.Half(a.scratch)
+    judged = taught if a.half == "choose" else C.Half(a.scratch, HALVES[a.half])
+    C.reads(taught, readers)
+    if judged is not taught:
+        C.reads(judged, readers)
+    out = {"half": a.half, "questions": {s: int((judged.source == s).sum()) for s in judged.half}, "carry": a.carry}
+    if a.carry:
+        got = {n: {"first": np.zeros(len(judged.no), dtype=bool), "right": {w: np.zeros(len(judged.no), dtype=bool) for w in D.WAYS}, "pos": np.full(len(judged.no), -1)}
+               for n in finals}
+        for s in judged.half:
+            there = judged.source == s
+            for n, x in judge(finals, part(taught, taught.source != s), part(judged, there), readers).items():
+                got[n]["first"][there], got[n]["pos"][there] = x["first"], x["pos"]
+                for w in D.WAYS:
+                    got[n]["right"][w][there] = x["right"][w]
+    else:
+        got = judge(finals, taught, judged, readers)
+    every = np.ones(len(judged.no), dtype=bool)
+    old = {k: C.known(judged, w) for k, w in C.KNOWN.items()}
+    print(f"{len(judged.qs)} questions, {time.time() - t0:.0f} s")
+    for k, x in old.items():
+        out[k] = {"first": judged.by_source(x["first"]), "right": judged.by_source(x["right"], every), **side(judged, x)}
+        print(f"{k:16s} first {judged.c3(x['first']):.4f} {out[k]['first']} right {judged.c3(x['right'], every):.4f} {out[k]['right']}")
+    for n, x in got.items():
+        way = finals[n].get("way", "always")
+        r = out[n] = {"way": way, "first": judged.by_source(x["first"]), "right": {w: judged.by_source(v, every) for w, v in x["right"].items()}, **side(judged, x)}
+        print(f"\n{n}: {json.dumps({k: v for k, v in finals[n].items()})[:400]}")
+        print(f"   first {out[n]['first']}  right " + " ".join(f"{w} {judged.c3(v, every):.4f}" for w, v in x["right"].items()))
+        for k, o in old.items():
+            r[f"first against {k}"] = versus(judged, x["first"], o["first"])
+            r[f"right against {k}"] = versus(judged, x["right"][way], o["right"], every)
+            print(show(f"   first against {k}", r[f"first against {k}"]))
+            print(show(f"   right ({way}) against {k}", r[f"right against {k}"]), flush=True)
+        r["kinds"] = {f"{s}: {k}": [int(u.sum()), *(float(v[u].mean()) for v in (old["baseline"]["first"], old["stage 2 winner"]["first"], x["first"]))]
+                      for s in judged.half for k in sorted(set(judged.kind[judged.source == s]))
+                      for u in [(judged.source == s) & (judged.kind == k) & ~judged.no] if u.any()}
+    if a.out:
+        C.dump(a.out, out)
+    print(f"{time.time() - t0:.0f} s")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

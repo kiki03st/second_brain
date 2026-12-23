@@ -10,8 +10,9 @@
 
 Official files, checked against the sha256 of the official file list, read by the `tokenizers` and `onnxruntime` libraries.
 No code of a model repository is run. A question is read with its candidates: the USERS best turns of the user and the
-ASSISTANTS best of the assistant by the sum of the shares of BM25 and of the static vectors "blink"; of a longer turn the
-WORDS words with the most weight of the question.
+ASSISTANTS best of the assistant by the sum of the shares of BM25 and of the static vectors "blink", for a request also the
+WISHES best turns in which the user states a wish; of a longer turn the WORDS words with the most weight of the question.
+"hsa" and "hsb" are hs with a request worded as a question for a preference. What a file holds already is not read again.
 """
 
 import argparse
@@ -25,7 +26,7 @@ import numpy as np
 
 from bench import w_arms, w_chat, w_chat_table, w_embed
 from brain.calc.harness import dialogue
-from brain.calc.w6 import tells
+from brain.calc.w6 import asks, tells
 
 FILES = {
     "hs": ("dl_rerank/hs-rerank-1", {"onnx/model.onnx": "c866580692c6bf274b11ca622db4329f4cbfd6f08f96af964badc31d748ef243",
@@ -35,7 +36,8 @@ FILES = {
     "lupe": ("dl_rerank/lupe-multilingual-reranker-small",
              {"onnx/model_qint8_avx512_vnni.onnx": "06bbffb1f59cb8f9be28774b55cdfba4907cf41bc2bbd0c538aa792d4f012f16",
               "tokenizer.json": "17f7d8b9518c403d7429ad9eeeabb6eed49c8d3311de8ef4ed5ad811381a2ced"})}
-USERS, ASSISTANTS, WORDS, MOST = 20, 10, 150, 400
+USERS, ASSISTANTS, WISHES, WORDS, MOST = 20, 10, 10, 150, 400
+REASKED = {"hsa": ("hs", 0), "hsb": ("hs", 1)}       # the reader, and the wording of a request (brain/calc/w6/asks.py)
 CARDS = {"hs": ("¿Qué app de presupuesto estoy creando?", ["El usuario quiere tooltips en su app de presupuesto.",
                                                            "El usuario corre los domingos por la mañana."], [0.9647, 0.0003]),
          "ms": ("How many people live in Berlin?", ["Berlin had a population of 3,520,031 registered inhabitants in an area of 891.82 square kilometers.",
@@ -92,12 +94,13 @@ class Apart:
 
 
 def candidates(q):
-    """Positions of the turns worth reading, in store order."""
+    """Positions of the turns worth reading, in store order: the best of the user, of the assistant and, for a request, of
+    the user's turns that state a wish."""
     s = q.row("lex") / float(q.ask("A")) + q.row("arm")[:, w_chat.ARM["vec:blink:near"]]
-    out = []
-    for r, most in ((False, USERS), (True, ASSISTANTS)):
-        at = np.nonzero(q.reply == r)[0]
-        out += at[np.argsort(-s[at], kind="stable")[:most]].tolist()
+    out = set()
+    for use, most in ((~q.reply, USERS), (q.reply, ASSISTANTS), (~q.reply & q.row("wish"), WISHES if q.kind == asks.REQUEST else 0)):
+        at = np.nonzero(use)[0]
+        out |= set(at[np.argsort(-s[at], kind="stable")[:most]].tolist())
     return np.array(sorted(out), dtype=np.int64)
 
 
@@ -129,6 +132,16 @@ def pairs(name, scratch):
     return out, np.array(at), np.array(begin)
 
 
+def known(path, begin):
+    """{(question, position): logit} of a file made with other candidates."""
+    if not path.exists():
+        return {}
+    with np.load(path) as z:
+        b, at, x = z["begin"], z["at"], z["logit"]
+    assert len(b) == len(begin)
+    return {(i, int(at[k])): x[k] for i in range(len(b) - 1) for k in range(b[i], b[i + 1])}
+
+
 def folder(scratch, model):
     d = Path(scratch) / "w_cache" / "read" / model
     d.mkdir(parents=True, exist_ok=True)
@@ -142,7 +155,7 @@ def main(argv=None):
     ap.add_argument("--models", nargs="*", default=list(FILES))
     ap.add_argument("--sets", nargs="*", default=[])
     a = ap.parse_args(argv)
-    models = {m: Apart(a.scratch) if m == "a8m" else Reader(m, a.scratch) for m in a.models}
+    models = {m: Apart(a.scratch) if m == "a8m" else Reader(REASKED.get(m, (m,))[0], a.scratch) for m in a.models}
     if a.check:
         for m, (q, texts, told) in CARDS.items():
             if m in models:
@@ -150,17 +163,22 @@ def main(argv=None):
                 print(m, "card", told, "here", [round(float(v), 4) for v in (1 / (1 + np.exp(-x)) if m == "hs" else x)])
     for name in a.sets:
         p, at, begin = pairs(name, a.scratch)
+        of = np.repeat(np.arange(len(begin) - 1), np.diff(begin))
         for m, r in models.items():
-            path = folder(a.scratch, m) / f"{name}.npz"
-            if path.exists():
-                continue
-            t0, known = time.time(), {}
-            unique = list(dict.fromkeys(p))
-            known = dict(zip(unique, r.logits(unique)))
+            t0, path = time.time(), folder(a.scratch, m) / f"{name}.npz"
+            have, ask = known(path, begin), [x[0] for x in p]
+            if m in REASKED:                         # only a request is worded anew, the rest is read already
+                base, way = REASKED[m]
+                have.update({k: v for k, v in known(folder(a.scratch, base) / f"{name}.npz", begin).items() if asks.kind(ask[begin[k[0]]]) != asks.REQUEST})
+                ask = [asks.reworded(x, way) if asks.kind(x) == asks.REQUEST else x for x in ask]
+            todo = [k for k in range(len(p)) if (int(of[k]), int(at[k])) not in have]
+            unique = list(dict.fromkeys((ask[k], p[k][1]) for k in todo))
+            new = dict(zip(unique, r.logits(unique))) if unique else {}
+            have.update({(int(of[k]), int(at[k])): new[ask[k], p[k][1]] for k in todo})
             tmp = path.with_suffix(f".{os.getpid()}.tmp.npz")
-            np.savez(tmp, at=at, begin=begin, logit=np.array([known[x] for x in p]))
+            np.savez(tmp, at=at, begin=begin, logit=np.array([have[int(i), int(d)] for i, d in zip(of, at)]))
             os.replace(tmp, path)
-            print(f"{name} {m}: {len(p)} pairs, {time.time() - t0:.0f} s", flush=True)
+            print(f"{name} {m}: {len(p)} pairs, {len(todo)} read, {time.time() - t0:.0f} s", flush=True)
     return 0
 
 

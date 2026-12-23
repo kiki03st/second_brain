@@ -16,7 +16,8 @@ Groups of signs, each a block of columns:
     vec      static vectors
     ask      what kind of question it is
     prior    how likely such a turn is to answer anything (fitted without the question's fold)
-    read_x   the small model x that reads question and turn together
+    read_x   the small model x that reads question and turn together; "best later" is its best mark for a later turn of the
+             same speaker
 
 `Trees` are scikit-learn's HistGradientBoostingClassifier as in stage 2 (31 leaves, rate 0.05, 200 trees), `Linear` the pairwise
 logistic ranker of brain/calc/w1/ltr.py. Every data set counts the same, every question of a set too.
@@ -47,7 +48,7 @@ BLOCKS = {
     "vec": (*C.SHORT, *(m + " / best" for m in C.SHORT)),
     "ask": ("how many", "when", "who where which", "yes or no", "wants advice", "order", "words asked", "request", "past", "state"),
     "prior": ("tells something", "tells / best"),
-    **{f"read_{m}": (f"{m} logit", f"{m} logit - best", f"{m} 1 / rank") for m in w_read.FILES}}
+    **{f"read_{m}": (f"{m} logit", f"{m} logit - best", f"{m} 1 / rank", f"{m} logit - best later") for m in (*w_read.FILES, "a8m", *w_read.REASKED)}}
 _ASK = [re.compile(p, re.I) for p in (
     r"\bhow\s+(?:many|much|long|often|old|far)\b|\btotal\b|몇|얼마", r"\bwhen\b|\bwhat\s+(?:time|date|day|month|year)\b|언제|며칠", r"\b(?:who|whose|where|which)\b|누구|어디|어느",
     r"^\W*(?:have|has|did|do|does|is|are|was|were|am)\b", r"\b(?:should|suggest|recommend|advice|tips?|ideas?|how\s+(?:can|do|should|would)\s+i|can\s+you\s+help|best\s+way)\b|추천|어떻게",
@@ -116,7 +117,8 @@ def signs(q, at, readings=()):
     f = q.more["fact"]
     out["prior"] = np.column_stack([f[at], f[at] / f[at].max(initial=1e-9)])
     for m, x in readings.items() if readings else ():
-        out[f"read_{m}"] = np.column_stack([x, x - x.max(), one_over_rank(x)])
+        later = np.array([max((x[k] for k in range(j + 1, n) if r[at[k]] == r[at[j]]), default=x[j] - 10.0) for j in range(n)])
+        out[f"read_{m}"] = np.column_stack([x, x - x.max(), one_over_rank(x), x - later])
     return {k: np.asarray(x, dtype=np.float64).reshape(n, len(BLOCKS[k])) for k, x in out.items()}
 
 

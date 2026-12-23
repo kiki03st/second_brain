@@ -25,6 +25,7 @@ is the one with the largest, the newest among equals. An empty `cfg` is the harn
     change: w          for a question about the state of things turns that tell of no change count 1 - w
     askfor: 1          the discount for words only asked about holds for requests only
     twin: f            a turn outdone by a later one of the same speaker counts f
+    fresh: t           for a question about something that holds now the newest within the share t of the best goes first
     read: {model: w}   the 30 candidates of bench/w_read.py are ordered anew by the shares of the score and of the readers, w
                        against 1 - w each (`reads` hands the readings to the questions first)
 """
@@ -86,6 +87,10 @@ class Q:
     @functools.cached_property
     def kind(self):
         return asks.kind(str(self.ask("text")))
+
+    @functools.cached_property
+    def lasting(self):
+        return asks.lasting(str(self.ask("text")))
 
     def shifted(self, x, where):
         """Columns (or entries) of `x` taken from the position `where`, 0 where that is -1."""
@@ -283,6 +288,7 @@ def reads(half, models):
         for m in models:
             z = readings(half.scratch, m, half.sets[k])
             a, b = z["begin"][i], z["begin"][i + 1]
+            assert not q.read or np.array_equal(q.read_at, z["at"][a:b]), f"{half.sets[k]}: {m} read other candidates"
             q.read_at, q.read[m] = z["at"][a:b], z["logit"][a:b]
 
 
@@ -297,6 +303,8 @@ def first(q, s, cfg):
     if not q.n or s.max() <= 0:
         return -1, 0.0
     p = q.n - 1 - int(np.argmax(s[::-1]))
+    if cfg.get("fresh") and q.lasting:
+        p = int(np.nonzero(s >= cfg["fresh"] * s[p])[0][-1])
     if q.ask("current") or cfg.get("newest"):
         need = (q.tf[:, p] > 0) & ~q.word("exempt")
         if need.any():

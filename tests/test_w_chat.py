@@ -79,6 +79,14 @@ def test_a_request_wants_a_wish_and_a_state_wants_a_change():
         assert np.allclose(w, np.where(q.row(sign), s, s / 2)) and np.array_equal(C.score(q, {other: 0.5}), s)
 
 
+def test_the_newest_of_the_good_ones_goes_first_for_what_holds_now():
+    s = np.zeros(24)
+    s[[4, 10, 16]] = 0.9, 0.8, 0.3
+    q = question(9, "Which bike do I ride?")
+    assert C.first(q, s, {})[0] == 4 and C.first(q, s, {"fresh": 0.7})[0] == 10
+    assert C.first(question(9, "Which bike did I ride?"), s, {"fresh": 0.7})[0] == 4
+
+
 def test_the_turn_before_is_the_users_last_turn_in_the_session():
     q = question(8)
     assert q.before[:8].tolist() == [-1, 0, 0, 2, 2, 4, -1, 6]
@@ -88,7 +96,7 @@ CHOSEN = {"len": {"b": 1.0}, "lend": {"lend": 0.5}, "ack": {"ack": 1.0}, "echoed
           "fact": {"mix": {"fact": 0.3}}, "vec_blink": {"mix": {"blink": 0.4}}, "said": {"mix": {"said": 0.2}}, "nodisc": {"ask": 0},
           "back": {"back": 0.8}, "role": {"role": 0.75}, "who": {"who": 0.25}, "twin": {"twin": 0.7},
           "read_hs": {"read": {"hs": 0.7}}, "read_a8m": {"read": {"a8m": 0.3}}, "wish": {"wish": 0.5}, "change": {"change": 0.35},
-          "askfor": {"askfor": 1}, "carry": {"carry": 0.25}}
+          "askfor": {"askfor": 1}, "carry": {"carry": 0.25}, "fresh": {"fresh": 0.7}}
 
 
 @pytest.mark.parametrize("seed", range(4))

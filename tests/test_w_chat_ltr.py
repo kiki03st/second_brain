@@ -1,0 +1,78 @@
+"""The learned rankers and the decision for chats with an assistant on made-up questions (bench/w_chat_ltr.py, w_chat_decide.py)."""
+
+import numpy as np
+import pytest
+
+from bench import w_chat as C, w_chat_decide as D, w_chat_final as F, w_chat_ltr as L, w_read
+from tests.test_w_chat import question
+
+TEXTS = ("What did I plant in the garden?", "Any tips for my garden?", "What did you recommend?", "What is my budget?")
+
+
+def half(n=40):
+    h = object.__new__(C.Half)
+    h.scratch, h.half = "", {"longmemeval": ("a",), "beam": ("b",)}
+    h.qs = [question(k, TEXTS[k % 4]) for k in range(n)]
+    for k, q in enumerate(h.qs):
+        gold = np.zeros(q.n, dtype=bool)
+        gold[[2, 6, 8][k % 3]] = k % 5 > 0
+        q.z["r_gold"], q.z["q_no"] = gold, np.array([k % 5 == 0])
+        q.read = {}
+    h.source = np.array(["longmemeval" if k < n // 4 else "beam" for k in range(n)])
+    h.sets = np.where(h.source == "beam", "b", "a")
+    h.no, h.kind, h.group = np.array([bool(q.ask("no")) for q in h.qs]), np.array(["k"] * n), np.array([f"g{k}" for k in range(n)])
+    h.fold = C.w_decide.folds_of(h.group)
+    C.teach(h, ("fact",))
+    return h
+
+
+@pytest.fixture(scope="module")
+def pool():
+    return L.Pool(half())
+
+
+def test_every_sign_has_a_name(pool):
+    q = pool.half.qs[1]
+    at = w_read.candidates(q)
+    x = L.signs(q, at, {"hs": np.arange(len(at), dtype=float)})
+    assert {b: v.shape for b, v in x.items()} == {b: (len(at), len(L.BLOCKS[b])) for b in x}
+    assert all(np.isfinite(v).all() for v in x.values())
+
+
+def test_every_data_set_weighs_the_same(pool):
+    w = pool.weights(np.ones(len(pool.q), dtype=bool))
+    assert np.allclose([w[pool.half.source[pool.q] == s].sum() for s in pool.half.half], 1.0)
+
+
+def test_equal_marks_go_to_the_later_turn(pool):
+    assert np.array_equal(pool.firsts(np.zeros(len(pool.q))), pool.at[pool.begin[1:] - 1])
+
+
+@pytest.mark.parametrize("make", [lambda: L.Trees(("old", "who"), max_iter=20), lambda: L.Linear(("old", "who"))])
+def test_a_ranker_never_sees_the_fold_it_is_judged_on(pool, make):
+    p = L.cross_fitted(make, pool)
+    y, test = pool.y.copy(), pool.half.fold[pool.q] == 2
+    pool.y = np.where(test, ~pool.y, pool.y)                  # other labels in fold 2 change nothing for fold 2
+    try:
+        assert np.array_equal(L.cross_fitted(make, pool)[test], p[test])
+    finally:
+        pool.y = y
+
+
+def test_the_decision_never_sees_the_fold_it_is_judged_on():
+    h = half()
+    pos, top, second = F.of_rules(h, {})
+    test, was = h.fold == 1, D.cross_fitted(h, pos, top, second)
+    for k in np.nonzero(test & ~h.no)[0]:                     # other labels in fold 1 ...
+        h.qs[k].z["r_gold"] = ~h.qs[k].z["r_gold"]
+    hit, now = h.hits(pos), D.cross_fitted(h, pos, top, second)
+    for w in D.WAYS:
+        assert np.array_equal(now[w][test & h.no], was[w][test & h.no])                   # ... leave its refusals as they were
+        both = test & ~h.no
+        assert not (was[w] & now[w])[both].any() and (hit[both] | ~now[w][both]).all()     # a right answer is right by the new labels
+
+
+def test_always_answering_is_right_when_the_first_memory_is():
+    h = half()
+    pos, top, second = F.of_rules(h, {"who": 0.0})
+    assert np.array_equal(D.cross_fitted(h, pos, top, second)["always"], np.where(pos >= 0, h.hits(pos), h.no))

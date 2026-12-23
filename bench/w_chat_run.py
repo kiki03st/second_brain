@@ -23,9 +23,9 @@ SINGLES = {
     "back": [{"back": k} for k in (0.5, 0.8, 1.0)], "ack": [{"ack": w} for w in (0.5, 1.0)], "echoed": [{"echoed": d} for d in (0.5, 1.0)],
     "said": [{"mix": {"said": w}} for w in (0.1, 0.2, 0.4)], "twin": [{"twin": f} for f in (0.7, 0.9)],
     "wish": [{"wish": w} for w in (0.3, 0.5, 0.7)], "askfor": [{"askfor": 1}], "change": [{"change": w} for w in (0.2, 0.35, 0.5)],
-    "carry": [{"carry": w} for w in (0.1, 0.25, 0.5)]}
-READERS = {f"read_{m}": [{"read": {m: w}} for w in (0.3, 0.5, 0.7, 0.9)] for m in ("hs", "ms", "lupe", "a8m")}
-OURS = ("back", "ack", "echoed", "said", "twin", "wish", "askfor", "change", "carry")
+    "carry": [{"carry": w} for w in (0.1, 0.25, 0.5)], "fresh": [{"fresh": t} for t in (0.5, 0.7, 0.9)]}
+READERS = {f"read_{m}": [{"read": {m: w}} for w in (0.3, 0.5, 0.7, 0.9)] for m in ("hs", "ms", "lupe", "a8m", "hsa", "hsb")}
+OURS = ("back", "ack", "echoed", "said", "twin", "wish", "askfor", "change", "carry", "fresh")
 
 
 def aside(half, cfg, pos):
