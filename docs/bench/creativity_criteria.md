@@ -136,13 +136,13 @@ The first eight were measured before a guess was written, so they say nothing ab
 | similar objects | what people turned a very similar object into counts most (likeness times 8, in the exponent) | kept |
 | availability | a common word comes to mind because it is common, not because it works: its frequency counts against it | kept, share that works 0.72 to 0.78 |
 
-These three are written down with a guess first (this commit), measured afterwards.
+These three were written down with a guess first (commit 7110a68) and measured afterwards (`bench/creative_own.py`).
 
-| idea | in one line | guess |
-|---|---|---|
-| two ways at once | an idea that two or more ways lead to is a better one (Koestler's bisociation) | tells what works at 0.60 (area, alone), adds 0.01 to the clues in use |
-| obscure traits | in `shares`, a trait hardly anybody names for the object counts more (McCaffrey's obscure features) | originality of what `shares` finds +0.10, hits of the whole -0.01 |
-| how often to switch | every thing that comes to mind takes time and so does every judging. Judge after each thing, or after many? People who switch between the two networks a middling number of times are the most creative (Chen 2025) | the number of ideas that are new and work is highest in the middle, at 3 to 8 things per judging, and falls by more than a quarter at both ends (1 and 40) |
+| idea | in one line | guess | measured |
+|---|---|---|---|
+| two ways at once | an idea that two or more ways lead to is a better one (Koestler's bisociation) | tells what works at 0.60 (area, alone), adds 0.01 to the clues in use | 0.67 alone, adds nothing (0.838 to 0.836). Counting it raises the hits (0.50 to 0.56) and lowers the originality: what many ways lead to is obvious. Left out |
+| obscure traits | in `shares`, a trait hardly anybody names for the object counts more (McCaffrey's obscure features) | originality of what `shares` finds +0.10, hits of the whole -0.01 | +0.06 at best, hits of the whole unchanged. Left out |
+| how often to switch | every thing that comes to mind takes time and so does every judging. Judge after each thing, or after many? People who switch between the two networks a middling number of times are the most creative (Chen 2025) | the number of ideas that are new and work is highest in the middle, at 3 to 8 things per judging, and falls by more than a quarter at both ends (1 and 40) | highest at 3 to 5 whatever a judging costs (1, 2, 4 or 8 things). At 40 it falls by 71 to 84%, at 1 by 16, 38, 56 and 63%. Holds but for the cheapest judging |
 
 ## How the choice is made
 
@@ -170,7 +170,7 @@ and the ridge. `suits`, a chance that the idea was meant for this object at all,
 raters gave 0. Answers with split marks are reported apart.
 
 **Uses.** One clue, what people turned similar objects into, replaced `broad` and `case` and is one of the four ways. The weights were
-chosen on the choosing objects, first among 800 and then among 160 weightings, by the marks of raters who did not know
+chosen on the choosing objects, first among 800 and then among 320 weightings, by the marks of raters who did not know
 which line came from where (657 marked ideas). Chosen with each object left out, the share that works stays above the old one.
 
 **People.** The population is fitted to one thing, the scores of the choosing half in the ten-words test.

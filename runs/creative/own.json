@@ -1,0 +1,344 @@
+{
+ "ways": {
+  "area alone": 0.6723,
+  "area of the clues in use": 0.8381,
+  "area with it": 0.8356,
+  "share that works by number of ways": {
+   "0.0": 0.0784,
+   "1.0": 0.6463,
+   "2.0": 0.6291,
+   "3.0": 0.6935,
+   "4.0": 0.7647
+  },
+  "lists": {
+   "weight 0.0": {
+    "hits": 0.5033,
+    "named by two": 0.3767,
+    "works": 0.7822,
+    "original": 0.2735,
+    "both": 0.3977,
+    "marked": 0.7659
+   },
+   "weight 0.15": {
+    "hits": 0.5433,
+    "named by two": 0.4,
+    "works": 0.7707,
+    "original": 0.2073,
+    "both": 0.3431,
+    "marked": 0.82
+   },
+   "weight 0.3": {
+    "hits": 0.5567,
+    "named by two": 0.4233,
+    "works": 0.7585,
+    "original": 0.1476,
+    "both": 0.3042,
+    "marked": 0.8133
+   },
+   "weight 0.6": {
+    "hits": 0.56,
+    "named by two": 0.4233,
+    "works": 0.7087,
+    "original": 0.044,
+    "both": 0.2236,
+    "marked": 0.7433
+   }
+  }
+ },
+ "obscure": {
+  "power 1.0": {
+   "shares alone": {
+    "hits": 0.2633,
+    "named by two": 0.1633,
+    "works": 0.2811,
+    "original": -0.4648,
+    "both": 0.0044,
+    "marked": 0.1036
+   },
+   "the whole": {
+    "hits": 0.5033,
+    "named by two": 0.3767,
+    "works": 0.7822,
+    "original": 0.2735,
+    "both": 0.3977,
+    "marked": 0.7659
+   }
+  },
+  "power 0.0": {
+   "shares alone": {
+    "hits": 0.3067,
+    "named by two": 0.1933,
+    "works": 0.3214,
+    "original": -0.4304,
+    "both": 0.013,
+    "marked": 0.125
+   },
+   "the whole": {
+    "hits": 0.5067,
+    "named by two": 0.3833,
+    "works": 0.7741,
+    "original": 0.2703,
+    "both": 0.3902,
+    "marked": 0.7559
+   }
+  },
+  "power -0.5": {
+   "shares alone": {
+    "hits": 0.2933,
+    "named by two": 0.1733,
+    "works": 0.2979,
+    "original": -0.4086,
+    "both": 0.0222,
+    "marked": 0.125
+   },
+   "the whole": {
+    "hits": 0.5033,
+    "named by two": 0.38,
+    "works": 0.7735,
+    "original": 0.2694,
+    "both": 0.3881,
+    "marked": 0.7525
+   }
+  },
+  "power -1.0": {
+   "shares alone": {
+    "hits": 0.2267,
+    "named by two": 0.1333,
+    "works": 0.2525,
+    "original": -0.4245,
+    "both": 0.0186,
+    "marked": 0.1071
+   },
+   "the whole": {
+    "hits": 0.5067,
+    "named by two": 0.38,
+    "works": 0.777,
+    "original": 0.268,
+    "both": 0.3914,
+    "marked": 0.7425
+   }
+  }
+ },
+ "switching": {
+  "judging costs 1": {
+   "best": 3,
+   "lost at 1": 0.1625,
+   "lost at 40": 0.8446,
+   "by things per judging": {
+    "1": {
+     "switches": 120,
+     "ideas": 3.5167,
+     "work": 2.8497,
+     "new and work": 0.9999
+    },
+    "2": {
+     "switches": 80,
+     "ideas": 4.0483,
+     "work": 3.3425,
+     "new and work": 1.1872
+    },
+    "3": {
+     "switches": 60,
+     "ideas": 4.27,
+     "work": 3.5115,
+     "new and work": 1.1938
+    },
+    "5": {
+     "switches": 40,
+     "ideas": 3.895,
+     "work": 3.2217,
+     "new and work": 1.0998
+    },
+    "8": {
+     "switches": 26,
+     "ideas": 3.8183,
+     "work": 3.2746,
+     "new and work": 1.0956
+    },
+    "12": {
+     "switches": 18,
+     "ideas": 3.3033,
+     "work": 2.8907,
+     "new and work": 0.7988
+    },
+    "20": {
+     "switches": 10,
+     "ideas": 2.46,
+     "work": 2.2437,
+     "new and work": 0.5152
+    },
+    "40": {
+     "switches": 4,
+     "ideas": 1.185,
+     "work": 1.1105,
+     "new and work": 0.1855
+    }
+   }
+  },
+  "judging costs 2": {
+   "best": 5,
+   "lost at 1": 0.3845,
+   "lost at 40": 0.8231,
+   "by things per judging": {
+    "1": {
+     "switches": 80,
+     "ideas": 2.4083,
+     "work": 1.9503,
+     "new and work": 0.6455
+    },
+    "2": {
+     "switches": 60,
+     "ideas": 3.2533,
+     "work": 2.7012,
+     "new and work": 0.9553
+    },
+    "3": {
+     "switches": 48,
+     "ideas": 3.3183,
+     "work": 2.7369,
+     "new and work": 0.8975
+    },
+    "5": {
+     "switches": 34,
+     "ideas": 3.6867,
+     "work": 3.0594,
+     "new and work": 1.0488
+    },
+    "8": {
+     "switches": 24,
+     "ideas": 3.1083,
+     "work": 2.662,
+     "new and work": 0.8338
+    },
+    "12": {
+     "switches": 16,
+     "ideas": 2.4783,
+     "work": 2.1719,
+     "new and work": 0.5414
+    },
+    "20": {
+     "switches": 10,
+     "ideas": 2.46,
+     "work": 2.2437,
+     "new and work": 0.5152
+    },
+    "40": {
+     "switches": 4,
+     "ideas": 1.185,
+     "work": 1.1105,
+     "new and work": 0.1855
+    }
+   }
+  },
+  "judging costs 4": {
+   "best": 5,
+   "lost at 1": 0.5625,
+   "lost at 40": 0.7791,
+   "by things per judging": {
+    "1": {
+     "switches": 48,
+     "ideas": 1.4133,
+     "work": 1.147,
+     "new and work": 0.3674
+    },
+    "2": {
+     "switches": 40,
+     "ideas": 2.065,
+     "work": 1.7243,
+     "new and work": 0.5975
+    },
+    "3": {
+     "switches": 34,
+     "ideas": 2.7017,
+     "work": 2.2464,
+     "new and work": 0.72
+    },
+    "5": {
+     "switches": 26,
+     "ideas": 2.9867,
+     "work": 2.5039,
+     "new and work": 0.8399
+    },
+    "8": {
+     "switches": 20,
+     "ideas": 2.8633,
+     "work": 2.4698,
+     "new and work": 0.7846
+    },
+    "12": {
+     "switches": 14,
+     "ideas": 2.2983,
+     "work": 2.0132,
+     "new and work": 0.5075
+    },
+    "20": {
+     "switches": 10,
+     "ideas": 2.46,
+     "work": 2.2437,
+     "new and work": 0.5152
+    },
+    "40": {
+     "switches": 4,
+     "ideas": 1.185,
+     "work": 1.1105,
+     "new and work": 0.1855
+    }
+   }
+  },
+  "judging costs 8": {
+   "best": 5,
+   "lost at 1": 0.634,
+   "lost at 40": 0.7105,
+   "by things per judging": {
+    "1": {
+     "switches": 26,
+     "ideas": 0.885,
+     "work": 0.7276,
+     "new and work": 0.2345
+    },
+    "2": {
+     "switches": 24,
+     "ideas": 1.2633,
+     "work": 1.0543,
+     "new and work": 0.3512
+    },
+    "3": {
+     "switches": 20,
+     "ideas": 1.5933,
+     "work": 1.3298,
+     "new and work": 0.4131
+    },
+    "5": {
+     "switches": 18,
+     "ideas": 2.2583,
+     "work": 1.915,
+     "new and work": 0.6407
+    },
+    "8": {
+     "switches": 14,
+     "ideas": 1.9817,
+     "work": 1.7135,
+     "new and work": 0.5211
+    },
+    "12": {
+     "switches": 12,
+     "ideas": 2.1467,
+     "work": 1.8945,
+     "new and work": 0.4942
+    },
+    "20": {
+     "switches": 8,
+     "ideas": 1.5867,
+     "work": 1.4371,
+     "new and work": 0.273
+    },
+    "40": {
+     "switches": 4,
+     "ideas": 1.185,
+     "work": 1.1105,
+     "new and work": 0.1855
+    }
+   }
+  }
+ }
+}
