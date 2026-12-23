@@ -290,3 +290,29 @@ about it, but with what they said about the others. So what was named for the ot
 this one is not, and the difference of H1 comes out too small. The fair way is to leave out both objects of every pair, and
 the second and third round use it. The old engine is measured again that way, so that all numbers of the table can be
 compared. The fifteen new objects are not in the memory, so there is no lean there.
+
+**A bug of mine, found on the way.** The frequency table holds single words only. A name of two words ("picture frame",
+"musical instrument") had the frequency 0 and so counted as the rarest of all, and the clue `common` pushed it into nearly
+every list: 35% of the first twenty were such names, and the share that works was expected at 0.73 and measured at 0.64. Now
+a name of two words gets its count in books, on the scale of the other table. Everything of the third round that is
+compared from here on is measured after this fix.
+
+**Two more ideas of our own, tried before a guess was written.** They say nothing about how well I guess.
+
+| name | in one line | on the choosing objects |
+|---|---|---|
+| what it takes | For every thing a direction of meaning is learned from everything that served as it. It tells how much an object has what it takes to be a doorstop, also when no text says so. | kept: tells which object a thing was named for at 0.717 alone and 0.728 with `same job`; the difference of H1 0.145 to 0.161 |
+| contrast | Every clue is compared with the same clue for 400 everyday things: does this work better here than elsewhere? | left out: the difference of H1 rises to 0.179, but fewer ideas are new and work (0.635 to 0.599), the same exchange as any stronger pull towards the object |
+
+**The fifteen new objects: which answers count.** The set mixes languages. An answer counts as English when the memory knows
+every word of it and none is a small word of another language ("de", "und", "som"). This is the rule by which the objects
+were picked, so the counts are the same: pen 572, mirror 270, barrel 192, fence 180, cardboard 179, hammer 174, umbrella 164,
+basket 157, brush 147, football 141, belt 139, bucket 136, napkin 107, candle 106, marble 103.
+
+**The blind list for H4.** For each of the fifteen objects the first twenty ideas of the model, ten drawn from the fixed list
+and twenty answers of people, all mixed. No random things this time, because the raters told them apart without effort the
+last time. If a rater's marks of people's answers correlate with people's own ratings below 0.60, the comparison with
+people's mean is void. The comparison with the fixed list stands, since both sides are marked by the same rater in one list.
+
+**What the ideal thinker is.** For uses it has `strict` 0.6, since `strict` is now the least chance to work and no longer the
+least worth. The people keep theirs (0.5, spread 0.1).
