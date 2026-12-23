@@ -108,3 +108,11 @@ def test_every_idea_is_measured_alone_and_on_top():
     s = w_novel.spec(("echo", "window", "series", "votes_gate"), {"series": 0.8, "window": "cue"})
     assert s["features"] == ["echo", "stale"] and s["window"] == "cue" and s["series"] == 0.8 and s["refuse"][-1] == "votes"
     assert "nametag" not in s and w_novel.spec((), {}) == {"ranker": "trees", "refuse": w_novel.GATE_ALL}
+
+
+def test_the_simplest_choice_counts_ideas():
+    t = object.__new__(w_novel.Table)
+    t.combos = [(), ("echo", "window", "series"), ("series",), ("echo", "series")]
+    assert t.simple(np.array([0.70, 0.75, 0.7485, 0.7495]), np.zeros(4)) == 2
+    assert t.simple(np.array([0.70, 0.75, 0.7475, 0.7485]), np.zeros(4)) == 3
+    assert t.simple(np.array([0.70, 0.75, 0.7490, 0.7485]), np.array([0, 0, -0.01, 0])) == 3
