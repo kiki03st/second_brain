@@ -64,6 +64,11 @@ def test_rank_counts_from_the_first_memory():
     assert C.rank(q, np.zeros(q.n), -1) == 0
 
 
+def test_one_reader_is_asked_in_one_way_at_a_time():
+    reads = M.plan({f"read_{m}": {"read": {m: 0.5}} for m in ("hs", "ms", "hsa")})[3]
+    assert sorted(reads) == [(), ("read_hs",), ("read_hs", "read_ms"), ("read_hsa",), ("read_ms",), ("read_ms", "read_hsa")]
+
+
 def test_a_reader_orders_only_its_candidates():
     q = question(6)
     s = C.score(q, {"read": {"hs": 0.9}})

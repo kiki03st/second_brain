@@ -26,6 +26,9 @@ LEX = ("len", "lend", "ack", "echoed", "carry", "frame", "words", "own")
 POST = ("nodisc", "askfor", "nohand", "back", "wish", "change", "role", "who", "twin", "newest", "fresh")
 
 
+FORMS = {"read_hs", "read_hsa", "read_hsb"}          # one model, asked in three ways: at most one of them
+
+
 def merged(cfgs):
     """One configuration out of several."""
     out = {}
@@ -44,7 +47,7 @@ def plan(chosen):
     lex, post, read = [n for n in chosen if n in LEX], [n for n in chosen if n in POST], [n for n in chosen if n.startswith("read_")]
     mix = [n for n in chosen if n not in LEX and n not in POST and n not in read]
     assert all(set(chosen[n]) == {"mix"} and len(chosen[n]["mix"]) == 1 for n in mix)
-    return subsets(lex), subsets(mix), subsets(post), subsets(read)
+    return subsets(lex), subsets(mix), subsets(post), [s for s in subsets(read) if len(FORMS & set(s)) < 2]
 
 
 def labels_of(parts):
