@@ -41,8 +41,11 @@ def signs(arms, j, i, d, models):
 
 class DenseArms:
     def vectors(self, m):
-        """The vectors of this set's texts under a model."""
-        return w_embed.Vectors(self.name, m, self.frames, self.scratch)
+        """The vectors of this set's texts under a model; the last model's stay in memory."""
+        last = self.__dict__.get("_vectors")
+        if last is None or last[0] != m:
+            last = self._vectors = m, w_embed.Vectors(self.name, m, self.frames, self.scratch)
+        return last[1]
 
     def shares(self, cosines):
         """questions x memories of cosines as shares, every question among the memories it may see."""

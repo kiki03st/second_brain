@@ -25,13 +25,13 @@ from bench import w_arms, w_data, w_decide, w_ltr, w_run, w_test
 COMPARED = ("baseline", "stage 2 winner")        # what every configuration is compared with
 
 
-def folder(scratch):
-    d = Path(scratch) / "w_cache" / "outside"
+def folder(scratch, kept="outside"):
+    d = Path(scratch) / "w_cache" / kept
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
-def measure(scratch, finals, names):
+def measure(scratch, finals, names, kept="outside"):
     bench = w_run.Bench(scratch)
     for name in names:
         t0, out = time.time(), {}
@@ -42,18 +42,18 @@ def measure(scratch, finals, names):
             out[f"pos{k}"] = rows["pos"]
         qs = [q for f in bench.of(name).frames for q in f.queries]
         asks = [i in f.exempt for f in bench.of(name).frames for i in range(len(f.queries))]
-        tmp = folder(scratch) / f"{name}.{os.getpid()}.tmp.npz"
+        tmp = folder(scratch, kept) / f"{name}.{os.getpid()}.tmp.npz"
         np.savez(tmp, finals=json.dumps(finals, sort_keys=True), groups=np.array(groups), no=no, latest=np.array(asks),
                  ids=np.array([q["id"] for q in qs]), kinds=np.array([q["kind"] for q in qs]), **out)
-        os.replace(tmp, folder(scratch) / f"{name}.npz")
-        for kept in (bench.arms, bench.kept):               # the next set does not need this one's arrays
-            for key in [k for k in kept if k[0] == name]:
-                del kept[key]
+        os.replace(tmp, folder(scratch, kept) / f"{name}.npz")
+        for held in (bench.arms, bench.kept):               # the next set does not need this one's arrays
+            for key in [k for k in held if k[0] == name]:
+                del held[key]
         print(f"{name}: {len(no)} questions, {time.time() - t0:.0f} s", flush=True)
 
 
-def load(scratch, finals, names=w_data.LME_SETS):
-    parts = [np.load(folder(scratch) / f"{n}.npz", allow_pickle=False) for n in names]
+def load(scratch, finals, names=w_data.LME_SETS, kept="outside"):
+    parts = [np.load(folder(scratch, kept) / f"{n}.npz", allow_pickle=False) for n in names]
     for z in parts:
         assert json.loads(str(z["finals"])) == finals
     return {k: np.concatenate([z[k] for z in parts]) for k in parts[0].files if k != "finals"}
@@ -176,13 +176,14 @@ def main(argv=None):
     ap.add_argument("--scratch", required=True)
     ap.add_argument("--finals", required=True)
     ap.add_argument("--measure", nargs="+")
+    ap.add_argument("--kept", default="outside", help="the folder under w_cache for what is measured")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--why", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     finals = json.loads(Path(a.finals).read_text(encoding="utf-8"))
     if a.measure:
-        measure(a.scratch, finals, a.measure)
+        measure(a.scratch, finals, a.measure, a.kept)
     if a.why:
         out = {"placed": placed(a.scratch, finals), "arms": told(arms(a.scratch, finals["final harness"]))}
         print(json.dumps(out["placed"], indent=1))
@@ -191,7 +192,7 @@ def main(argv=None):
                 f"| against {k[8:]} +{x['up']} -{x['down']} p {x['p']:.2g}" for k, x in r.items() if k.startswith("against")),
                 "|", " ".join(r["arms"]) or "none")
     if a.report:
-        out = report(load(a.scratch, finals), finals)
+        out = report(load(a.scratch, finals, kept=a.kept), finals)
         for kind, r in out.items():
             print(f"{kind} ({r['n']})")
             for label in finals:

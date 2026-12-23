@@ -1,0 +1,225 @@
+{
+ "final harness": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "vectors, best": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes",
+   "vec_a8m",
+   "vec_a25m"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after",
+  "w": {
+   "vec:a8m:near": 0.2,
+   "vec:a25m:near": 0.2
+  }
+ },
+ "vectors, simple": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes",
+   "vec_a8m"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after",
+  "w": {
+   "vec:a8m:near": 0.4
+  }
+ },
+ "static models: static: trees + gate": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes",
+   "vec_bekko",
+   "vec_blink",
+   "vec_amgix",
+   "vec_shimmer"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first",
+   "vec:bekko:whole",
+   "vec:bekko:near",
+   "vec:blink:whole",
+   "vec:blink:near",
+   "vec:amgix:whole",
+   "vec:amgix:near",
+   "vec:shimmer"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after"
+ },
+ "with our own ideas: neural: list + trees + own + gate": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence",
+   "surprise",
+   "opposite",
+   "votes",
+   "vec_a8m",
+   "vec_a25m"
+  ],
+  "features": [
+   "habit:rsj",
+   "blank",
+   "echo",
+   "stale",
+   "given:0.5",
+   "among:10",
+   "first",
+   "vec:a8m:whole",
+   "vec:a8m:near",
+   "vec:a25m:whole",
+   "vec:a25m:near",
+   "rest:bekko",
+   "apart:a25m",
+   "talk:a25m"
+  ],
+  "window": "strip",
+  "series": [
+   0.6,
+   0.5
+  ],
+  "nametag": "after",
+  "w": {
+   "vec:a8m:near": 0.2,
+   "vec:a25m:near": 0.2
+  }
+ },
+ "a25m: list + gate, on the baseline": {
+  "w": {
+   "vec:a25m:near": 0.6
+  },
+  "refuse": [
+   "base",
+   "vec_a25m"
+  ]
+ },
+ "stage 2 winner": {
+  "ranker": "trees",
+  "refuse": [
+   "base",
+   "spread",
+   "tail",
+   "rem",
+   "agree",
+   "speaker",
+   "clash",
+   "near",
+   "rarity",
+   "sentence"
+  ]
+ }
+}

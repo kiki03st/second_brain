@@ -83,6 +83,11 @@ STAGE5 = {
     "apart": ("vector", [{"w": {f"apart:{m}": x}} for m in ("bekko", "a25m") for x in (0.1, 0.25)]),
 }
 
+# Looked at after STAGE5, so no technique of the criteria: a vector in the list and among the signs at once.
+STAGE6 = {f"both_{m}": ("vector", [{"w": {f"vec:{m}" + ("" if m == "shimmer" else ":near"): x}, "refuse": ["base", f"vec_{m}"]}
+                                   for x in (0.2, 0.4, 0.6)])
+          for m in ("bekko", "blink", "amgix", "shimmer", "a8m", "a25m")}
+
 
 def merge(*cfgs):
     """One configuration from several; arms of `w` and `add` are joined, any other key may appear once."""

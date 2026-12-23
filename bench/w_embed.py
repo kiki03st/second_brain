@@ -31,7 +31,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_new
+from bench import w_data, w_new
 from brain.calc.w5 import vectors
 
 FILES = {
@@ -200,10 +200,14 @@ def strings(frames):
 
 
 class Vectors:
-    """{text: unit vector} of one set under one model, computed once and kept in <scratch>/w_cache/vec."""
+    """{text: unit vector} of one set under one model, computed once and kept in <scratch>/w_cache/vec; those of
+    LongMemEval only in memory, their sentences would take some 12 GB."""
 
     def __init__(self, name, model_name, frames, scratch):
         self.row = strings(frames)
+        if name in w_data.LME_SETS:
+            self.x = model(model_name, scratch).encode(list(self.row))
+            return
         key = hashlib.sha256("\0".join(self.row).encode("utf-8")).hexdigest()
         path = Path(scratch) / "w_cache" / "vec" / model_name / f"{name}.npz"
         if not path.exists():
