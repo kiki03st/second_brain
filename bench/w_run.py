@@ -3,7 +3,10 @@
 A configuration is a plain dict; the empty dict is the baseline (the R1 final harness):
 
     lexical    another lexical scorer in place of BM25 ("bm25plus", "dph", ...)
-    w          {arm: weight}: arms mixed in as shares (bench/w_arms.py)
+    w          {arm: weight}: arms mixed in as shares (bench/w_arms.py), a convex combination
+    add        {arm: weight}: arms added on top, the lexical part keeps its full weight
+    linear     {arm: weight}: the weighted sum of shares alone, "bm25" among them (learned rankers)
+    cover      "<table>:<level>": near words count into the coverage the decision reads
     calendar   True: a date in the question becomes a window for the temporal arm
     listener   factor on the fused score of a turn that only addresses the other speaker
     refuse     groups of signs (SIGNS) for the logistic refusal model, in place of the thresholds
@@ -15,6 +18,7 @@ other folds of its own set, and a fold holds whole conversations, articles or do
 """
 
 import argparse
+import copy
 import json
 import math
 import re
@@ -37,7 +41,7 @@ SIGNS = {
     "agree": ("overlap", "stable"),
     "speaker": ("contrast", "named", "unseen_speaker"),
     "clash": ("number", "name", "negation"),
-    "near": ("near", "maxsim"),
+    "near": ("near", "maxsim", "syn"),
     "rarity": ("missing", "unseen"),
     "sentence": ("sentence",),
 }
@@ -104,7 +108,7 @@ def facets(f, text):
 def signs(f, rows, arms, j):
     """questions x COLUMNS, read off the first memory of every question and the raw BM25 list."""
     out = np.zeros((len(f.queries), len(COLUMNS)))
-    near, sim = arms.get("near:0.6")[j], arms.get("maxsim")[j]
+    near, sim, syn = (arms.get(a)[j] for a in ("cover:spacy:loose", "maxsim", "cover:syn:loose"))
     A = arms.attainable()[j][:, 0]
     asks = np.zeros(len(f.ids), dtype=bool)
     asks[f.asks] = True
@@ -141,7 +145,7 @@ def signs(f, rows, arms, j):
             "rem": refusal.rem_log_odds(v.tf > 0, v.df, nv) if v.terms else 0.0,
             "overlap": overlap, "stable": stable,
             "contrast": contrast, "named": bool(named), "unseen_speaker": unseen,
-            "near": near[i, d], "maxsim": sim[i, d],
+            "near": near[i, d], "maxsim": sim[i, d], "syn": syn[i, d],
             "missing": max(gone, default=0.0) / max(terms.values(), default=1.0) if terms else 0.0,
             "unseen": float((v.df == 0).mean()) if v.terms else 0.0,
             "sentence": best / mass if mass > 0 else 1.0,
@@ -174,14 +178,17 @@ class Bench:
         """The BM25-sized score matrices of a configuration, one per frame."""
         base = arms.get("lexical:" + cfg["lexical"]) if cfg.get("lexical") else [f.lex for f in arms.frames]
         w = {a: x for a, x in (cfg.get("w") or {}).items() if x}
-        if not w:
+        add = {a: x for a, x in (cfg.get("add") or {}).items() if x}
+        linear = cfg.get("linear") or {}
+        if not (w or add or linear):
             return base
-        rest, out = 1.0 - sum(w.values()), []
+        rest, out = linear.get("bm25", 0.0) if linear else 1.0 - sum(w.values()), []
         for j, (f, b) in enumerate(zip(arms.frames, base)):
             s = rest * b
-            for a, x in w.items():
-                s = s + x * arms.attainable()[j] * arms.get(a)[j]
-            out.append(np.where(f.vis, s, 0.0))
+            for a, x in (*w.items(), *add.items(), *linear.items()):
+                if a != "bm25":
+                    s = s + x * arms.attainable()[j] * arms.get(a)[j]
+            out.append(np.where(f.vis, np.maximum(s, 0.0), 0.0))
         return out
 
     def rows(self, name, cfg):
@@ -193,6 +200,9 @@ class Bench:
             arms = self.of(name, cfg.get("calendar"))
             parts = []
             for j, (f, lex) in enumerate(zip(arms.frames, self.lexical(arms, cfg))):
+                if cfg.get("cover"):
+                    f = copy.copy(f)
+                    f.cov = arms.get("cover:" + cfg["cover"])[j]
                 fused = f.fuse(lex)
                 if cfg.get("listener") is not None:
                     fused = np.where(arms.get("listener")[j] > 0, fused * cfg["listener"], fused)

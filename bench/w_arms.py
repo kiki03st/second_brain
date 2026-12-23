@@ -21,10 +21,10 @@ from pathlib import Path
 
 import numpy as np
 
-from bench import w_data, w_frames, w_vectors, w_view
+from bench import w_data, w_frames, w_model1, w_tables, w_vectors, w_view
 from brain.calc.harness import pipeline as P
 from brain.calc.harness import dialogue
-from brain.calc.w1 import chars, context, feedback, lexical, prior, proximity, static
+from brain.calc.w1 import chars, context, feedback, hub, lexical, prior, proximity, static, translate
 
 K1 = P.BM25_K1
 
@@ -97,7 +97,7 @@ class Arms:
         self.frames = frames(name, scratch)
         self.dir = self.scratch / "w_cache" / "arms" / name
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.mem, self._words, self._pos = {}, None, None
+        self.mem, self._words, self._pos, self._near = {}, None, None, {}
 
     def over(self, new_frames, name):
         """The same set asked through other frames (forks of these), with a cache of its own."""
@@ -105,7 +105,7 @@ class Arms:
         b.name, b.scratch, b.frames = self.name, self.scratch, new_frames
         b.dir = self.dir.parent / name
         b.dir.mkdir(exist_ok=True)
-        b.mem, b._words, b._pos = {}, None, None
+        b.mem, b._words, b._pos, b._near = {}, None, None, {}
         return b
 
     # ------------------------------------------------ helpers
@@ -115,6 +115,14 @@ class Arms:
             ko, en = w_vectors.Korean(self.scratch), w_vectors.English(self.scratch)
             self._words = [w_view.Words(f, ko, en) for f in self.frames]
         return self._words
+
+    def near(self, table, level):
+        """The translated counts of every frame under a word table (bench/w_tables.py)."""
+        if (table, level) not in self._near:
+            t = w_tables.table(table, self.scratch)
+            keep = w_tables.LEVELS[table, level]
+            self._near[table, level] = [w_tables.Near(f, t, keep) for f in self.frames]
+        return self._near[table, level]
 
     def positions(self):
         """Per frame {token: {memory: array of its positions}}."""
@@ -190,16 +198,56 @@ class Arms:
             return static.maxsim(w[j].term_matrix(f, i), v.idf) if v.terms else 0.0
         return self.per_question(one)
 
-    def arm_near(self, floor):
-        """The part of the soft lexical score that near words add for missing terms (weight 1)."""
-        w, floor = self.words(), float(floor)
+    def arm_bridge(self, table, level):
+        """MGMem's vocabulary bridge without its neural encoder: only question terms a memory lacks may be
+        stood in for by a near word, and when the question names a speaker only that speaker's turns
+        may use it. The share of the question's weight that is bridged."""
+        near = self.near(table, level)
 
         def one(j, f, i):
             v = w_view.view(f, i)
             if not v.terms:
                 return 0.0
-            near = np.clip((w[j].term_matrix(f, i) - floor) / (1 - floor), 0, 1)
-            return (np.where(v.tf > 0, 0.0, near) * v.idf[:, None]).sum(axis=0) / v.idf.sum()
+            s = (np.where(v.tf > 0, 0.0, np.minimum(near[j].tf(i, v.terms, v.n), 1.0)) * v.idf[:, None]).sum(axis=0)
+            return np.where(f.other[i, :v.n], 0.0, s) / v.idf.sum()
+        return self.per_question(one)
+
+    def arm_cover(self, table, level):
+        """The harness's coverage with a missing term counted by its translated count, at most 1."""
+        near = self.near(table, level)
+
+        def one(j, f, i):
+            ct = f.cov_terms[i]
+            total = sum(ct.values())
+            if total <= 0:
+                return 1.0
+            nv, terms = f.nv[i], list(ct)
+            have = np.zeros((len(terms), nv))
+            for k, t in enumerate(terms):
+                p = f.post[nv].post.get(t)
+                if p is not None:
+                    have[k, p[0]] = 1.0
+            soft = np.maximum(have, np.minimum(near[j].tf(i, terms, nv), 1.0))
+            return np.maximum((soft * np.array(list(ct.values()))[:, None]).sum(axis=0) / total, f.cov[i, :nv])
+        return self.per_question(one)
+
+    def arm_model1(self, which="sig", lam=0.3):
+        """Boytsov and Kolter's IBM Model 1 score over the most a memory could score. The background
+        P(term | store) counts an unseen term half a time (the toolkit's 1e-9 suits a corpus of
+        millions, not a store of hundreds)."""
+        want = {t for f in self.frames for q in f.qtok for t in q}
+        table = {}
+        for lang in ("ko", "en"):
+            table.update(w_model1.load(self.scratch, lang, want, which == "sig"))
+
+        def one(j, f, i):
+            v = w_view.view(f, i)
+            if not v.terms:
+                return 0.0
+            post = f.post[f.nv[i]].post
+            parts = np.array([translate.explain(table.get(t, {}), t, w_tables.OWN, post, v.dl) for t in v.terms])
+            s, top = translate.score(parts, np.maximum(v.cf, 0.5) / v.tokens_total, float(lam))
+            return s / top
         return self.per_question(one)
 
     def arm_centroid(self):
@@ -290,11 +338,12 @@ class Arms:
 
     # ------------------------------------------------ lexical replacements (rescaled to BM25's top)
 
-    def arm_session(self):
+    def arm_session(self, which="own"):
         """BM25 of the whole session (every turn of the memory's day as one text) over the best session's
-        score, for memories that match the question themselves; dialogue stores only. The formula is
-        agent-memory's s = B / max B + w * S / max S (k1 1.2, b 0.75), so the arm is scaled by the
-        question's best turn score; the convex weight v gives w = v / (1 - v)."""
+        score, scaled by the question's best turn score; dialogue stores only. `own`: only memories
+        that match the question themselves (agent-memory's s = B / max B + w * S / max S, k1 1.2, b
+        0.75; the convex weight v gives w = v / (1 - v)). `any`: every turn of the session (EdgeMem's
+        rho = lam * B / max B + (1 - lam) * S / max S, v = 1 - lam)."""
         out = []
         for f, A in zip(self.frames, self.attainable()):
             a = np.zeros(f.lex.shape)
@@ -312,7 +361,7 @@ class Arms:
                     s = posts[nv].bm25(list(dict.fromkeys(f.qtok[i])), k1=1.2, b=0.75)
                     if s.max() > 0:
                         a[i, :nv] = (s / s.max())[at[:nv]] * f.lex[i].max() / A[i, 0]
-            out.append(np.where(f.lex > 0, a, 0.0))
+            out.append(np.where(f.lex > 0, a, 0.0) if which == "own" else a)
         return out
 
     def arm_fact(self):
@@ -345,6 +394,26 @@ class Arms:
             model = prior.fit(np.concatenate([t[0] for t in rest]), np.concatenate([t[1] for t in rest]))
             p = prior.probability(model, own[j][0])
             out.append(np.where(f.lex > 0, p * f.lex.max(axis=1, keepdims=True) / A, 0.0))
+        return out
+
+    def arm_hub(self):
+        """How well a memory matches in general: the mean of its 10 best BM25 shares when every other
+        visible memory is the question. Meant to be subtracted (a negative weight under `add`)."""
+        out = []
+        for f in self.frames:
+            a, known = np.zeros(f.lex.shape), {}
+            for i in range(len(f.queries)):
+                nv = f.nv[i]
+                if nv not in known:
+                    post, s = f.post[nv], np.zeros((nv, nv))
+                    for e in range(nv):
+                        terms = list(dict.fromkeys(f.tokens[e]))
+                        top = sum(post.idf(t) for t in terms) * (K1 + 1)
+                        if top > 0:
+                            s[e] = post.bm25(terms) / top
+                    known[nv] = hub.radius(s)
+                a[i, :nv] = known[nv]
+            out.append(a)
         return out
 
     def arm_listener(self):
@@ -385,6 +454,22 @@ class Arms:
                 a *= np.divide(f.lex.max(axis=1, keepdims=True), top, out=np.zeros_like(top), where=top > 0)
                 out.append(a)
             return out
+
+        if kind in ("gt", "et"):
+            # extended translation (Rekabsaz et al. 2016): near words count into tf; `et` also into df.
+            # Already on BM25's scale: a memory without near words keeps its BM25 score.
+            near = self.near(*args)
+
+            def soft(j, f, i):
+                v = w_view.view(f, i)
+                if not v.terms:
+                    return 0.0
+                tf, idf = v.tf + near[j].tf(i, v.terms, v.n), v.idf
+                if kind == "et":
+                    df = (tf > 0).sum(axis=1)
+                    idf = np.log((v.n - df + 0.5) / (df + 0.5) + 1.0)
+                return lexical.bm25_part(tf, idf, v.dl, v.avgdl, P.BM25_K1, P.BM25_B).sum(axis=0)
+            return self.per_question(soft)
 
         def raw(j, f, i):
             v = w_view.view(f, i)

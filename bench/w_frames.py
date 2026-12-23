@@ -198,19 +198,24 @@ class Frame:
         for i in np.nonzero(found)[0]:
             i = int(i)
             r = int(top_pos[i])
-            members = [p for p in self.members.get(self.root[r], [r]) if self.vis[i, p]]
-            cov[i] = max(self._coverage(i, p, via.get((i, p))) for p in members)
+            cov[i] = self.group_coverage(i, r, via)
             bp = member.get((i, r), r)
             best_pos[i] = bp
             other[i] = bool(self.other[i, bp])
         return {"top": np.where(found, top, -np.inf), "rank": rank, "hit": rank == 1, "cov": cov,
-                "other": other, "window": self.window, "pos": best_pos, "scores": g}
+                "other": other, "window": self.window, "pos": best_pos, "scores": g, "member": member,
+                "via": via}
+
+    def group_coverage(self, i, rep, via):
+        """The best coverage of question `i` by a member of the group whose newest visible member is `rep`."""
+        members = [p for p in self.members.get(self.root[rep], [rep]) if self.vis[i, p]]
+        return max(self._coverage(i, p, via.get((i, p))) for p in members)
 
     def _coverage(self, i, p, via):
         if via is None:
             return self.cov[i, p]
         toks = list(self.tokens[p]) + self.tokens[via]
-        return P.coverage(self.cov_terms[i], toks)
+        return max(P.coverage(self.cov_terms[i], toks), self.cov[i, p])
 
     def _recency(self, i, row, member, top, top_pos, rank):
         """pipeline.rescore for a question that asks for the current state."""
@@ -303,6 +308,6 @@ def build(st, dedup, kiwi):
 
 
 def concat(parts):
-    """The rows of several stores as one."""
-    keys = [k for k in parts[0] if k != "scores"]
+    """The rows of several stores as one (without the per-store score matrices and maps)."""
+    keys = [k for k in parts[0] if k not in ("scores", "member", "via")]
     return {k: np.concatenate([p[k] for p in parts]) for k in keys}
