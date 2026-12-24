@@ -36,7 +36,7 @@ from brain.create import IDEAL
 MINUTE = 32  # turns
 SHORT = 6  # words up to which an answer says little besides the thing
 TOP = 10  # ideas of the thinker
-CUTS = {"nothing": (), "search": ("said", "known", "books"), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
+CUTS = {"nothing": (), "search": ("topic",), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
 Start = tuple[str, str]  # a quality and what has it, or nothing
 Answer = tuple[int | None, str, float]  # the thing it names, the answer, its mark
 mean = statistics.fmean

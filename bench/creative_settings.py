@@ -7,7 +7,7 @@
     python bench/creative_settings.py suits      does an idea belong to the object, own answers against others'
     python bench/creative_settings.py sure       from fit to the chance that a word is the answer
     python bench/creative_settings.py uses       what works and what is worth saying, from the blind raters' marks
-    python bench/creative_settings.py like       does a thing go with a quality, people's metaphors against those with other qualities
+    python bench/creative_settings.py like       does it make sense that a thing has a quality, from the blind raters' marks
 
 Needs numpy, which the brain itself does not.
 """
@@ -31,8 +31,6 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import cr_data
 from build_creative import taste_sums
 from creative_answers import ratings
-from creative_like import metaphors
-from creative_like import named as compared
 from run_creative import IDEAL, OUT, life, memory, named, questions, three, under_curve
 
 import ridge
@@ -180,6 +178,7 @@ def learn_sure(pool) -> None:
 SMALL = 10.0  # keeps the weights small, in marks
 TIE = 0.4  # how much more than the marks say it counts that an idea belongs to the object (bench/creative_repair.py)
 TIED = {"alike": 0.5, "able": 0.5, "usual": -1.0}  # the clues that show it
+NEWER = 2.0  # how many times more than the marks say it counts that an idea is new: of the first twenty ideas .63 instead of .62 are good and new
 
 
 def traits(object: str, thing: str) -> list[float]:
@@ -231,6 +230,7 @@ class Marks:
         if goal is self.both:
             for name, share in TIED.items():
                 b[names.index(name)] += TIE * share
+            b[names.index("new")] *= NEWER
         b = np.array(b) / x.std(0)
         return {"start": float(start - b @ x.mean(0))} | dict(zip(names, map(float, b)))
 
@@ -279,31 +279,28 @@ def learn_uses(pool) -> None:
 
 # ---- like
 
+LITTLE = 2.0  # keeps the weights small, in marks
+
 
 def learn_like(pool) -> None:
-    """A thing people said of one beginning against the things they said only of others. Both sides count the same."""
-    m, told = memory(), compared(False)
-    can = set(liken.nameable(m))
-    starts = metaphors(False)
-    every = sorted(set().union(*(told[s] for s in starts)) & can)
-    owner, y = np.repeat(np.arange(len(starts)), len(every)), np.array([float(t in told[s]) for s in starts for t in every])
-    x = np.array([list(liken.clues(m, m.find(s[0]), t).values()) for s in starts for t in every])
+    """Does it make sense that the thing has the quality? The marks are of blind raters, who were given things the engine had
+    come up with for the choosing beginnings."""
+    m, rows = memory(), json.loads((OUT / "marks_likes.json").read_text(encoding="utf-8"))
+    names = list(liken.WORKS)[1:]
+    x = np.array([[liken.clues(m, m.find(quality), m.ids[thing])[k] for k in names] for quality, _, thing, _ in rows])
+    owner, y = np.array([" ".join(r[:2]) for r in rows]), np.array([r[3] for r in rows])
     middle, wide = x.mean(0), x.std(0)
     z = (x - middle) / wide
-
-    def fit(use: np.ndarray) -> np.ndarray:
-        own = y[use]
-        return logistic(z[use], own, 2.0, np.where(own == 1, 1.0, own.sum() / (own == 0).sum()))
-
-    areas = []
-    for k in range(len(starts)):
-        score, own = z[owner == k] @ fit(owner != k)[:-1], y[owner == k]
-        areas.append(under_curve(list(score[own == 1]), list(score[own == 0])))
-    *b, start = fit(np.full(len(y), True))
+    chance = np.zeros(len(y))
+    for one in set(owner):
+        *b, start = logistic(z[owner != one], y[owner != one], LITTLE)
+        chance[owner == one] = 1 / (1 + np.exp(-(z[owner == one] @ np.array(b) + start)))
+    *b, start = logistic(z, y, LITTLE)
     b = np.array(b) / wide
     print("like in the code:", liken.WORKS)
-    print("   learned:", {"start": round(float(start - b @ middle), 2)} | {k: round(float(v), 2) for k, v in zip(list(liken.WORKS)[1:], b)},
-          f"area on beginnings left out {statistics.fmean(areas):.3f}")
+    print("   learned:", {"start": round(float(start - b @ middle), 2)} | {k: round(float(v), 2) for k, v in zip(names, b)},
+          f"area on beginnings left out {under_curve(list(chance[y > 0.5]), list(chance[y <= 0.5])):.3f}")
+    print("   makes sense, of those it finds so sure:", {c: (round(float(y[chance >= c].mean()), 2), int((chance >= c).sum())) for c in (0.5, 0.6, 0.7, 0.8)})
 
 
 LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "suits": learn_suits, "sure": learn_sure, "uses": learn_uses, "like": learn_like}

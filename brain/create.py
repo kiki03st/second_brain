@@ -17,11 +17,11 @@ from dataclasses import replace
 from pathlib import Path
 
 from brain.calc.creative import apart, free, liken, link, uses
-from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, people, senses, somebody, with_particle
+from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, senses, somebody, with_particle
 from brain.calc.creative.memory import MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, person
-from brain.calc.creative.think import Mind
-from brain.calc.creative.words import UNSAID, singulars
+from brain.calc.creative.think import Mind, filled
+from brain.calc.creative.words import PEOPLES, PERSONS, UNSAID, UNSAID_KO, singulars
 from brain.circuit import NotStarted, RoleResult, able, helpless, run_role
 from brain.model import STAGES, Brain, Circuit, Reading
 
@@ -31,7 +31,7 @@ IDEAL = {  # all the time in the world and everything weighed; how sure one must
     "uses": Mind(reach=10**9, strict=0.7, hold=0.5),
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
-    "like": Mind(reach=10**9, strict=0.7, hold=0.5),
+    "like": Mind(reach=10**9, strict=0.5, hold=0.5),
 }
 TURNS = 60  # what a simulated person gets: 8 turns are 15 seconds, so about two minutes
 STAGE_NAMES = {"search": "떠올리기", "judge": "쓸모 평가", "value": "가치 매기기", "switch": "방향 바꾸기"}
@@ -39,8 +39,14 @@ FREE = (("흔한 쪽", 2.0), ("보통", 1.0), ("드문 쪽", 0.2))  # how closel
 REMEDY = "  tools/fetch_creative.py와 tools/build_creative.py를 차례로 실행하면 만들어집니다"
 Asked = tuple[int, str | None]  # a word of the memory and the Korean name it was asked by
 SPARE = 10  # ideas on top of those asked for, because some go by a name that was already said and some are not to be said
-ANYTHING = frozenset("것 것들 거 물건 thing things something anything".split())  # "red things": a quality and no topic
+ANYTHING = frozenset("것 것들 거 물건 물건들 사물 thing things something anything".split())  # "red things": a quality and no topic
+VERY = frozenset("아주 매우 몹시 무척 너무 정말 진짜 참 꽤 더 가장 제일 굉장히 대단히 엄청 엄청나게 훨씬 조금 약간 상당히 very really so too quite extremely".split())
 MISSING = {"uses": "기억에 없는 물건입니다", "free": "연상 자료에 없는 말입니다", "quality": "어떤 성질인지 기억에 없는 말입니다", "topic": "기억에 없는 말입니다"}
+WHOM = {  # what is not asked of persons and peoples
+    "uses": "사람은 물건이 아니라서 새 쓰임을 묻지 않습니다", "topic": "사람을 무엇에 빗대면 깎아내리는 말이 되기 쉬워서 묻지 않습니다",
+    "quality": "사람을 가리키는 말입니다. 그런 것이 무엇인지 물으면 깎아내리는 말이 되기 쉬워서 묻지 않습니다",
+    "free": "사람들을 묶어 부르는 말입니다. 오래된 연상 자료가 이런 말에 모욕을 이어 놓아서 묻지 않습니다",
+}
 
 
 def some(text: str) -> int:
@@ -74,7 +80,7 @@ def without(brain: Brain, cuts: list[str]) -> Brain:
     gone = set()
     for cut in cuts:
         ends = frozenset(cut.split(":"))
-        if len(ends) != 2 or not any(ends == {c.a, c.b} for c in brain.connections):
+        if not any(ends == {c.a, c.b} for c in brain.connections):
             raise ValueError(f"--cut {cut}: 구조에 없는 연결입니다. A:B 꼴로 적습니다")
         gone.add(ends)
     return replace(brain, connections=tuple(c for c in brain.connections if frozenset((c.a, c.b)) not in gone)) if gone else brain
@@ -88,13 +94,16 @@ def named(memory: Memory, word: int, name: str | None = None) -> str:
 
 def subject(memory: Memory, kind: str) -> Known:
     """What a question can be about, with how much there is to tell of it: an object is something to see or touch and no
-    person, a first word needs something it leads to, a quality has things that are so, a topic is any noun."""
+    person, a first word needs something it leads to, a quality has things that are so, a topic is any noun. A first word
+    is the better known the more often it is used and the more other words remind of it, a topic the more often it is
+    used as a noun."""
     if kind == "free":
-        return lambda i: sum(free.told(memory, i).values()) or None
+        easy = lambda i: memory.freq[i] + math.log10(0.1 + memory.reminders.get(i, 0.0))
+        return lambda i: easy(i) if len(memory.texts[i]) > 1 and free.told(memory, i) else None
     if kind == "quality":
         return lambda i: sum(map(len, liken.told(memory, i).values())) or None
     if kind == "topic":
-        return lambda i: memory.freq[i] if memory.vector(i) and memory.noun[i] >= 0.3 else None
+        return lambda i: memory.freq[i] + math.log10(max(memory.noun[i], 0.01)) if memory.vector(i) and (memory.cat[i] or i in memory.things) else None
     solid = lambda i: memory.vector(i) and memory.cat[i] != PERSON and (memory.conc[i] >= SOLID or not memory.conc[i] and memory.cat[i] == MADE)
     return lambda i: len(memory.served("text", i)) if i in memory.things or solid(i) else None
 
@@ -110,11 +119,29 @@ def spelled(memory: Memory, text: str, known: Known) -> int | None:
 
 
 def candidates(memory: Memory, text: str, kind: str) -> list[Sense]:
-    """The words of the memory that the question can be about, the likeliest first."""
+    """The words of the memory that the question can be about, the likeliest first. A Korean plural goes by its singular, and
+    a name that leads to nothing but a word that is not to be said leads nowhere."""
     known = subject(memory, kind)
     if not HANGUL.search(text):
         return [] if (i := spelled(memory, text, known)) is None else [Sense(i, "")]
-    return described(memory, text, known) if kind == "quality" else senses(memory, text, known, nouns=kind != "free")
+    find = lambda name: described(memory, name, known) if kind == "quality" else senses(memory, name, known, nouns=kind != "free")
+    found = find(text) or (find(text[:-1]) if len(text) > 2 and text.endswith("들") else [])
+    return found if any(memory.texts[s.word] not in UNSAID or memory.texts[s.word] in PEOPLES for s in found) else []
+
+
+def allowed(memory: Memory, words: list[Sense], kind: str) -> list[Sense]:
+    """The senses that may be asked about. The first one decides whether somebody is meant. Then those that name nobody are
+    left, and what is never said on its own account comes last."""
+    first, noun = memory.texts[words[0].word], memory.noun[words[0].word]
+    if kind in ("free", "quality"):
+        whom = first in PEOPLES or kind == "quality" and first in PERSONS and noun >= 0.5
+    elif not (whom := somebody(memory, words[0], unsure=kind == "topic")):
+        words = [s for s in words if memory.texts[s.word] not in PERSONS and not somebody(memory, s, unsure=kind == "topic")]
+    if whom:
+        raise ValueError(WHOM[kind])
+    if not words:
+        raise ValueError(f"기억에는 {first}라는 낱말 하나로 들어 있어서 사람을 가리키는 뜻과 갈리지 않습니다. 그래서 묻지 않습니다")
+    return sorted(words, key=lambda s: memory.texts[s.word] in UNSAID)
 
 
 def meant(memory: Memory, text: str, kind: str) -> tuple[Asked, list[str]]:
@@ -122,20 +149,31 @@ def meant(memory: Memory, text: str, kind: str) -> tuple[Asked, list[str]]:
     name = text if HANGUL.search(text) else None
     if not (words := candidates(memory, text, kind)):
         raise ValueError(f"'{text}': {MISSING[kind]}" + (". 영어로 적으면 찾을 수도 있습니다" if name else ""))
-    first, *rest = words
-    if kind == "uses" and somebody(memory, first.word, name):
-        raise ValueError(f"'{text}': 사람은 물건이 아니라서 새 쓰임을 묻지 않습니다")
-    if kind == "topic" and people(memory, first.word, name):
-        raise ValueError(f"'{text}': 사람을 무엇에 빗대면 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
+    try:
+        first, *rest = allowed(memory, words, kind)
+    except ValueError as e:
+        raise ValueError(f"'{text}': {e}") from None
     lines = [f"  뜻  {memory.texts[first.word]}" + (f"  {first.gloss}" if first.gloss else "")] if name else []
-    if others := [t for s in rest if (t := memory.texts[s.word]) not in UNSAID][:5]:
+    if others := [t for t in dict.fromkeys(memory.texts[s.word] for s in rest if s.word != first.word) if t not in UNSAID][:5]:
         lines.append(f"  다른 뜻  {', '.join(others)}  (영어로 적으면 그 뜻으로 묻습니다)")
     return (first.word, name), lines + ([] if kind == "quality" else mixed(memory, first.word, name or korean(memory, first.word)))
 
 
+def parted(memory: Memory, text: str) -> list[str]:
+    """A quality and a thing written as one word, "느린기차", as two."""
+    cuts = range(len(text) - 1, 0, -1) if HANGUL.search(text) and not candidates(memory, text, "quality") else ()
+    return next(([text[:n], text[n:]] for n in cuts if candidates(memory, text[:n], "quality") and candidates(memory, text[n:], "topic")), [text])
+
+
 def likened(memory: Memory, words: list[str]) -> tuple[list[Asked], list[str]]:
     """A quality and the thing that has it. The quality is as many words as make one, but leaves one for the thing."""
+    if not memory.db.execute("select 1 from edge where kind = 'as' limit 1").fetchone():
+        raise ValueError(f"이 기억 파일은 비유를 넣기 전에 만든 것이라서 비유를 지을 자료가 없습니다\n{REMEDY}")
     words = [w for w in " ".join(words).split() if w.lower() not in ("a", "an", "the")]
+    while len(words) > 1 and words[0].lower() in VERY:
+        words = words[1:]
+    if len(words) == 1:
+        words = parted(memory, words[0])
     cuts = [*range(len(words) - 1, 0, -1), len(words)]
     cut = next((n for n in cuts if candidates(memory, " ".join(words[:n]), "quality")), 1)
     quality, about = meant(memory, " ".join(words[:cut]), "quality")
@@ -151,9 +189,9 @@ def mixed(memory: Memory, word: int, name: str | None) -> list[str]:
     The memory was made of English texts, where it is one word."""
     rows = memory.db.execute("select text from ko where en = ? and pos = '명사' and sense = 0 and level < 3 group by text "
                              "order by min(level), min(rowid)", (memory.texts[word],))
-    called = [n for n in (korean(memory, word), *(text for text, in rows)) if n]
+    called = [n for n in (korean(memory, word), *(text for text, in rows)) if n and n not in UNSAID_KO]
     others = [n for n in dict.fromkeys(called) if not name or name not in n and n not in name]
-    return [f"  같이 묶인 말  {', '.join(others[:4])}  (영어로는 모두 {with_particle(memory.texts[word], '이라서', '라서')} 기억이 가르지 못합니다)"] if others else []
+    return [f"  같이 묶인 말  {', '.join(others[:4])}  (영어로는 {memory.texts[word]} 한 낱말이라서 기억이 가르지 못합니다)"] if others else []
 
 
 def cues(memory: Memory, words: list[str]) -> list[int]:
@@ -196,17 +234,19 @@ def print_role(circuit: Circuit, result: RoleResult) -> frozenset[str]:
     return left
 
 
-def lost(reading: Reading, weak: Collection[str]) -> tuple[frozenset[str], float]:
-    """What the calculation loses with these parts: what to cut from it, and the share of its turns that bring nothing."""
-    return frozenset({"new"} if set(reading.plainer) & set(weak) else ()), reading.share if set(reading.fewer) & set(weak) else 0.0
+def lost(reading: Reading, weak: Collection[str], cut: Collection[str]) -> tuple[bool, float]:
+    """What the calculation loses with these parts: whether newness no longer counts, and the share of its turns that bring
+    nothing. Newness is noticed when an idea is judged, so where nothing is judged it is lost already."""
+    plainer = "judge" not in cut and not set(reading.plainer).isdisjoint(weak)
+    return plainer, reading.share if set(reading.fewer) & set(weak) else 0.0
 
 
-def sides(circuit: Circuit, weak: Collection[str], chosen: str | None) -> dict[tuple[frozenset[str], float], list[Reading]]:
+def sides(circuit: Circuit, weak: Collection[str], cut: Collection[str], chosen: str | None) -> dict[tuple[bool, float], list[Reading]]:
     """The readings to follow, all or the chosen one, by what is lost."""
-    out: dict[tuple[frozenset[str], float], list[Reading]] = {}
+    out: dict[tuple[bool, float], list[Reading]] = {}
     for r in circuit.readings:
         if chosen in (None, r.id):
-            out.setdefault(lost(r, weak), []).append(r)
+            out.setdefault(lost(r, weak, cut), []).append(r)
     return out
 
 
@@ -232,11 +272,11 @@ def create(brain: Brain, args) -> int:
         else:
             one, about = meant(memory, " ".join(args.words), args.kind)
             asked = [one]
-        if args.reading and args.reading not in (known := [r.id for r in brain.circuits[ROLE].readings]):
-            raise ValueError(f"--reading {args.reading}: {', '.join(known)} 가운데 하나를 적습니다")
         result = run_role(brain, ROLE, frozenset(), held=True)
         if isinstance(result, NotStarted):
             raise ValueError(result.reason)
+        if args.reading is not None and args.reading not in (known := [r.id for r in brain.circuits[ROLE].readings]):
+            raise ValueError(f"--reading {args.reading!r}: {', '.join(known)} 가운데 하나를 적습니다")
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
@@ -252,14 +292,16 @@ def create(brain: Brain, args) -> int:
     cut, weak = frozenset(STAGES) - print_role(circuit, result), helpless(circuit, result)
     if args.kind != "uses":
         if weak:
-            print("읽기  없음  떠올리기가 약해지면 무엇이 줄어드는지 본 연구는 새 쓰임만 물었으므로, 이 물음은 약해지지 않은 것으로 계산합니다")
+            print("읽기  없음  맞선 두 연구는 이런 물음을 묻지 않았고, 이 부분이 빠져 그것이 나빠졌다는 연구도 찾지 못해 약해지지 않은 것으로 계산합니다")
         KINDS[args.kind](memory, args, asked, cut)
     elif not weak:
         print_uses(memory, args, asked, cut)
     else:
-        for (gone, blank), readings in sides(circuit, weak, args.reading).items():
+        for (plainer, blank), readings in sides(circuit, weak, cut, args.reading).items():
             print("읽기  " + "  ".join(f"{r.id}={r.label}" for r in readings))
-            print_uses(memory, args, asked, cut | gone, blank)
+            if not plainer and not blank:
+                print("  새로움은 쓸모를 평가할 때 알아봅니다. 평가가 꺼져 있어서 더 잃는 것이 없습니다")
+            print_uses(memory, args, asked, cut | ({"new"} if plainer else set()), blank)
     return 0
 
 
@@ -282,18 +324,22 @@ def distinct(memory: Memory, ideas: list, names: Collection[str | None]) -> list
     return out
 
 
+def many(ideas: list) -> str:
+    return f"생각  {len(ideas)}개" + ("" if ideas else "  말이 된다고 볼 만큼 확실한 것이 떠오르지 않았습니다")
+
+
 def print_uses(memory: Memory, args, asked: list[Asked], cut: Collection[str], blank: float = 0.0) -> None:
     (object, name), = asked
 
-    def said(time: float, blank: float) -> list[uses.Idea]:
+    def said(time: float) -> list[uses.Idea]:
         mind, most, rng = thinker(args)
-        found = uses.imagine(memory, object, mind, min(time, most), rng, args.n + SPARE, cut, blank)
+        found = uses.imagine(memory, object, mind, min(time, most), rng, args.n + SPARE, cut)
         return distinct(memory, found, (name, korean(memory, object)))[: args.n]
 
-    ideas = said(math.inf, 0.0)
+    ideas = said(math.inf)
     if blank and ideas:  # a weak search gets as long as the whole one took for as many
-        ideas = said(ideas[-1].time, blank)
-    print(f"생각  {len(ideas)}개")
+        ideas = said(filled(ideas[-1].time, blank, None if args.person is None else random.Random(f"empty turns {args.person}")))
+    print(many(ideas))
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
         print(f"  {n}  {named(memory, thing)}  될 확률 {uses.works(memory, object, thing):.2f}  독창성 {idea.new:+.1f}  {because(memory, object, name, idea)}")
@@ -304,9 +350,9 @@ def print_like(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
     topic, topic_name = rest[0] if rest else (None, None)
     mind, time, rng = thinker(args)
     ideas = distinct(memory, liken.imagine(memory, quality, topic, mind, time, rng, args.n + SPARE, cut), (topic_name, topic and korean(memory, topic)))[: args.n]
-    print(f"생각  {len(ideas)}개")
+    print(many(ideas))
     say = {"books": "책이 그렇게 견준 횟수 {:.0f}", "known": "그렇다고 설명한 사람 {:.0%}", "recalls": "듣고 그 성질을 떠올린 사람 {:.0%}",
-           "makes": "그 성질에서 이것을 떠올린 사람 {:.0%}", "near": "뜻이 가까움 {:.2f}"}
+           "makes": "그 성질에서 이것을 떠올린 사람 {:.0%}", "said": "책에서 앞뒤로 붙여 쓰는 정도 {:.1f}", "near": "뜻이 가까움 {:.2f}"}
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
         far = f"  거리 {liken.far(memory, topic, thing):.2f}" if topic else ""

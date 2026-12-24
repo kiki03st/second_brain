@@ -18,11 +18,13 @@ everybody equally long: a mind with more reach gets more to choose from in the s
 
 import math
 import random
-from collections.abc import Callable, Collection, Mapping
+from collections.abc import Callable, Collection, Iterable, Mapping
 from dataclasses import dataclass
 
 Field = Mapping[int, float]  # things and how strongly they come to mind
 PULL = 20.0  # how much more easily something comes to mind when everyone says it after the thing before
+ROOT = 0.2  # how a count grows into strength
+NEAR = 5.0  # how much more easily something comes to mind that is neither the same nor unrelated
 
 
 @dataclass(frozen=True)
@@ -51,6 +53,12 @@ class Find:
     said: bool
 
 
+def strength(counts: Iterable[float], near: float) -> float:
+    """How strongly something comes to mind. Every cue multiplies what the others say (Hills, Jones and Todd 2012). A count
+    does so less and less the larger it is, and nearness of meaning the most half way between unrelated and the same."""
+    return math.prod(counts) ** ROOT * math.exp(NEAR * near * (1.0 - near))
+
+
 def draw(field: Field, n: int, gain: float, rng: random.Random | None) -> list[int]:
     """Up to `n` different things of the field, each by its strength to the power of gain. Without `rng` the strongest."""
     if rng is None:
@@ -69,15 +77,13 @@ def think(
     cut: Collection[str] = (),
     held: Collection[int] = (),
     rest: float = math.inf,
-    blank: float = 0.0,
 ) -> list[Find]:
     """Everything that was judged, in order, in at most `time` turns.
 
     `cut` names what is missing: "judge" (all works, all is worth the same), "value" (the first that works is said, not the best), "switch"
     (the next turn goes on the same way and nothing said is held down) or a way. `held` are things somebody put in
     one's head: until a break after `rest` turns they and what goes with them keep coming to mind, also when they are
-    no good. `blank` is the share of turns in which nothing comes to mind, evenly spread without `rng`; they take time
-    and tell nothing about the way.
+    no good.
     """
     left = {name: {w: s for w, s in field.items() if s > 0} for name, field in task.ways.items() if name not in cut}
     names = list(left)
@@ -88,16 +94,13 @@ def think(
     weighed: dict[int, tuple[float, float]] = {}  # how well it works, what it is worth
     out: list[Find] = []
     last: int | None = None
-    now, turn, empty = 0, 0, 0
+    now, turn = 0, 0
     paid = 0.0  # what all turns brought together
     while names and now < time and (enough is None or len(said) < enough):
         name = names[turn % len(names)]
         field = left[name]
         if not field:
             names.remove(name)
-            continue
-        if blank and (rng.random() < blank if rng else int((now + 1) * blank + 0.5) > int(now * blank + 0.5)):
-            now, empty = now + 1, empty + 1
             continue
         stuck = held if now < rest else ()
         if rng is not None:
@@ -127,10 +130,16 @@ def think(
             for w in close:
                 close[w] = max(close[w], task.like(w, last))
         got = value[last] if last in good else 0.0
-        if "switch" not in cut and got <= paid / max(1, now - empty - 1):
+        if "switch" not in cut and got <= paid / max(1, now - 1):
             turn += 1
         paid += got
     return out
+
+
+def filled(time: int, blank: float, rng: random.Random | None) -> int:
+    """How many of `time` turns bring anything when the share `blank` of them, by chance or evenly, brings nothing. An empty
+    turn takes time and tells nothing, so a weak search is the whole one with less time."""
+    return sum(rng.random() >= blank for _ in range(time)) if rng else time - int(time * blank + 0.5)
 
 
 def soft(x: float) -> float:

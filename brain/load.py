@@ -296,15 +296,28 @@ def _check(rows, circuits, errors) -> Brain:
         for does in sorted({t.does for t in c.stages if sum(o.does == t.does for o in c.stages) > 1}):
             errors.append(f"{rel}: more than one [[stage]] does {does!r}")
         helping = sorted(s.label for s in c.segments if s.helps)
+        searches = {t.step for t in c.stages if t.does == "search"}
+        for where, s in segments:
+            if s.helps and (s.step not in searches or all(o.helps for o in c.segments if o.step == s.step)):
+                errors.append(f"{where}: helps belongs to the step that searches, next to a segment that does not only help")
+            if s.helps and sum(o.label == s.label for o in c.segments) > 1:
+                errors.append(f"{where}: [[reading]] rows go by the label, but another segment is called {s.label!r}, too")
         for where, r in readings:
+            for field in ("id", "label"):
+                if not getattr(r, field).strip():
+                    errors.append(f"{where}: empty {field}")
             if sorted(r.fewer + r.plainer) != helping:
                 errors.append(f"{where}: fewer and plainer together must name every segment that helps once: {', '.join(helping) or 'none'}")
             if not (0 < r.share < 1 if r.fewer else r.share == 0):
                 errors.append(f"{where}: share must lie between 0 and 1 with fewer and be left out without it, got {r.share}")
         if helping and not readings:
             errors.append(f"{rel}: a segment helps, but no [[reading]] says what is lost without it")
-        for id in sorted({r.id for r in c.readings if sum(o.id == r.id for o in c.readings) > 1}):
-            errors.append(f"{rel}: more than one [[reading]] is called {id!r}")
+        if readings and not helping:
+            errors.append(f"{rel}: a [[reading]] says what is lost without a segment that helps, but none does")
+        for field in ("id", "label"):
+            names = [getattr(r, field) for r in c.readings]
+            for name in sorted({n for n in names if names.count(n) > 1}):
+                errors.append(f"{rel}: more than one [[reading]] has the {field} {name!r}")
         for where, row in [(f"{rel} [role]", c), *segments, *omitted, *triggers, *stages, *readings]:
             if row.source not in CIRCUIT_SOURCES:
                 errors.append(f"{where}: source {row.source!r} is not one of {', '.join(CIRCUIT_SOURCES)}")

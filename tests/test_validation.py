@@ -331,7 +331,8 @@ def test_bad_circuit_stage_fails(data, rows, expected):
     assert expected in error and PROBE in error
 
 
-HELPED = PROBE_TEXT.replace('label = "second"', 'label = "second"\nhelps = true')
+SEARCH = '\n[[stage]]\nstep = 1\ndoes = "search"\nsource = "design"\n'
+HELPED = PROBE_TEXT.replace('step = 2\nlabel = "second"', 'step = 1\nlabel = "second"\nhelps = true') + SEARCH
 READING = '\n[[reading]]\nid = "less"\nlabel = "less"\nfewer = ["second"]\nshare = 0.5\nsource = "design"\n'
 
 
@@ -348,11 +349,17 @@ def test_circuit_readings_load(data):
         (HELPED, "a segment helps, but no [[reading]] says what is lost without it"),
         (HELPED + READING.replace('"second"', '"first"'), "must name every segment that helps once: second"),
         (HELPED + READING.replace("source", 'plainer = ["second"]\nsource'), "must name every segment that helps once: second"),
-        (PROBE_TEXT + READING, "must name every segment that helps once: none"),
+        (PROBE_TEXT + READING.replace('fewer = ["second"]\nshare = 0.5\n', ""), "says what is lost without a segment that helps, but none does"),
         (HELPED + READING.replace("share = 0.5\n", ""), "share must lie between 0 and 1 with fewer"),
         (HELPED + READING.replace("0.5", "1.0"), "share must lie between 0 and 1 with fewer"),
         (HELPED + READING.replace("fewer", "plainer"), "be left out without it, got 0.5"),
-        (HELPED + READING + READING, "more than one [[reading]] is called 'less'"),
+        (HELPED + READING + READING.replace('label = "less"', 'label = "other"'), "more than one [[reading]] has the id 'less'"),
+        (HELPED + READING + READING.replace('id = "less"', 'id = "other"'), "more than one [[reading]] has the label 'less'"),
+        (HELPED + READING.replace('id = "less"', 'id = " "'), "empty id"),
+        (HELPED + READING.replace('label = "less"', 'label = ""'), "empty label"),
+        (HELPED.replace('label = "first"', 'label = "second"') + READING, "another segment is called 'second', too"),
+        (HELPED.replace(SEARCH, "") + READING, "helps belongs to the step that searches"),
+        (HELPED.replace(SEARCH, SEARCH.replace("search", "judge")) + READING, "helps belongs to the step that searches"),
         (HELPED + READING.replace('"design"', '"brain_roles"'), "source 'brain_roles' needs a locator"),
     ],
 )
@@ -360,6 +367,12 @@ def test_bad_circuit_reading_fails(data, text, expected):
     write(data, PROBE, text)
     [error] = errors_of(data)
     assert expected in error and PROBE in error
+
+
+def test_a_step_needs_a_segment_that_does_more_than_help(data):
+    write(data, PROBE, HELPED.replace('label = "first"', 'label = "first"\nhelps = true') + READING.replace('["second"]', '["first", "second"]'))
+    errors = errors_of(data)
+    assert len(errors) == 2 and all("next to a segment that does not only help" in e for e in errors)
 
 
 def test_an_entry_segment_may_start_anywhere(data):

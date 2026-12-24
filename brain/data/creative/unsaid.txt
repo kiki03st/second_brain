@@ -1,75 +1,6 @@
 # Words that are never said on their own account, whatever comes to mind (source: design). The memory learned them from web
-# texts and from association norms of the 1970s to 1990s. Somebody may still ask about them. Read by brain/calc/creative/words.py.
-#
-# Names that insult, and names of peoples that the old association norms tie to insults.
-arab
-asshole
-bastard
-bimbo
-bitch
-bitches
-cocksucker
-cretin
-cripple
-dickhead
-dipshit
-dominatrix
-douche
-dumbass
-dyke
-fag
-faggot
-fagot
-floozy
-gigolo
-gook
-gypsy
-halfwit
-harlot
-hillbilly
-honky
-hooker
-hookers
-hussy
-imbecile
-jackass
-jailbait
-jew
-jewish
-lunatic
-midget
-midgets
-moron
-motherfucker
-negro
-nigger
-nymphomaniac
-pervert
-pimp
-playboy
-pornstar
-prostitute
-queer
-redneck
-redskin
-retard
-retarded
-savage
-shemale
-shithead
-skanky
-slut
-slutty
-spastic
-spic
-squaw
-streetwalker
-swinger
-transvestite
-wanker
-wench
-wetback
-whore
+# texts and from association norms of the 1970s to 1990s. Somebody may still ask about them. What people are called by what
+# they are and names that insult are not said either; they are in peoples.txt. Read by brain/calc/creative/words.py.
 #
 # Sex, and what people keep covered.
 anal
@@ -108,8 +39,6 @@ copulation
 crotch
 cum
 cunnilingus
-cunt
-dick
 dildo
 ejaculate
 ejaculation
@@ -126,6 +55,7 @@ fondle
 fondling
 foreplay
 foreskin
+fornicate
 fornication
 foursome
 gangbang
@@ -143,6 +73,7 @@ incestuous
 insemination
 intercourse
 jerk off
+kink
 kinky
 labia
 lovemaking
@@ -171,7 +102,6 @@ porn
 porno
 pornographer
 pornography
-prick
 pricks
 pubic
 pubic hair
@@ -191,6 +121,7 @@ sexy
 smut
 sodomize
 sodomy
+spank
 spanking
 sperm
 squirting

@@ -1,7 +1,8 @@
 """Free association: the first word that comes to mind.
 
 Asked for a common, any or an uncommon word, people look through the same links. Only how closely they follow the
-strongest ones differs, and that is the gain. A flat gain is what Mednick (1962) took to be the creative mind.
+strongest ones differs, and that is the gain. A flat gain is what Mednick (1962) took to be the creative mind. Benedek
+and Neubauer (2013, 10.1002/jocb.35) found no such difference between more and less creative people.
 """
 
 import math

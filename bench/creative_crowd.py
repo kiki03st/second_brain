@@ -33,6 +33,7 @@ import cr_data
 from brain import load
 from brain.calc.creative import free, uses
 from brain.calc.creative.people import person
+from brain.calc.creative.think import filled
 from brain.create import ROLE
 
 TOP = 20  # things in a list
@@ -286,8 +287,8 @@ def minute(job: tuple[str, float, tuple[str, ...]]) -> list[list[tuple[float, fl
     object, blank, cut = job
     m, out = memory(), []
     for n in range(60):
-        rng = random.Random(f"minute {object} {n}")
-        found = uses.imagine(m, i := m.find(object), person(rng), MINUTE, rng, cut=cut, blank=blank)
+        rng, luck = random.Random(f"minute {object} {n}"), random.Random(f"empty turns {object} {n}")
+        found = uses.imagine(m, i := m.find(object), person(rng), filled(MINUTE, blank, luck), rng, cut=cut)
         out.append([(1 - m.near(i, m.ids[x.thing]), x.new) for x in found])
     return out
 

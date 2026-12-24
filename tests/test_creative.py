@@ -9,8 +9,8 @@ import pytest
 from brain.calc.creative import apart, free, judge, liken, link, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import MOST, SHARED, nature, person
-from brain.calc.creative.think import Mind, Task, think
-from brain.calc.creative.words import GRAMMAR, UNSAID
+from brain.calc.creative.think import Mind, Task, filled, strength, think
+from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, participles
 
 IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)
 
@@ -91,6 +91,12 @@ def test_what_is_like_something_already_said_waits():
     assert said(think(ways, Mind(reach=9, strict=0.1, hold=0.0))) == [1, 2, 3]
 
 
+def test_what_is_so_like_what_was_said_that_it_no_longer_does_is_never_said():
+    alike = lambda a, b: float({a, b} == {1, 2})
+    ways = task({"a": {1: 1, 2: 1, 3: 1}}, {1: 0.9, 2: 0.8, 3: 0.7}.get, alike)
+    assert said(think(ways, Mind(reach=9, strict=0.6, hold=0.5))) == [1, 3]
+
+
 def test_time_is_counted_in_turns_and_more_reach_finds_the_best_sooner():
     worth = lambda w: 1.0 if w == 50 else 0.0
     ways = task({"a": {w: 1.0 for w in range(1, 101)}}, worth)
@@ -99,13 +105,20 @@ def test_time_is_counted_in_turns_and_more_reach_finds_the_best_sooner():
     assert solved(10) == pytest.approx(0.5, abs=0.1)
 
 
-def test_a_weak_search_has_turns_that_bring_nothing_and_no_other_ideas():
-    ways = task({"a": {n: 1 for n in range(1, 40)}, "b": {n: 1 for n in range(40, 80)}}, lambda w: 1 / w)
-    whole, weak = (think(ways, Mind(reach=10**9, strict=0), 20, blank=blank) for blank in (0.0, 0.25))
-    assert (len(whole), len(weak)) == (20, 15)
-    assert said(weak) == said(whole)[:15] and weak[-1].time > whole[14].time
-    crowd = [len(think(ways, Mind(strict=0), 20, random.Random(n), blank=0.25)) for n in range(400)]
-    assert statistics.fmean(crowd) == pytest.approx(15, abs=0.3)
+def test_a_weak_search_loses_the_share_of_its_turns_that_bring_nothing():
+    assert [filled(time, 0.25, None) for time in (0, 1, 2, 4, 20, 21)] == [0, 1, 1, 3, 15, 16]
+    assert filled(20, 0.0, None) == filled(20, 0.0, random.Random(1)) == 20
+    crowd = [filled(20, 0.26, random.Random(n)) for n in range(2000)]
+    assert statistics.fmean(crowd) == pytest.approx(20 * 0.74, abs=0.15)
+    assert statistics.stdev(crowd) == pytest.approx(math.sqrt(20 * 0.26 * 0.74), abs=0.15)
+
+
+def test_every_cue_multiplies_the_others_and_each_count_adds_less_than_the_one_before():
+    one, two, three = (strength([n, 1.0], 0.0) for n in (1, 2, 3))
+    assert 0 < three - two < two - one
+    assert strength([2, 3], 0.4) == pytest.approx(strength([2, 1], 0.4) * strength([1, 3], 0.4) / strength([1, 1], 0.4))
+    half, same, none = (strength([1.0], near) for near in (0.5, 1.0, 0.0))
+    assert half > same == pytest.approx(none)
 
 
 def test_what_just_came_to_mind_pulls_what_goes_with_it():
@@ -131,6 +144,13 @@ def test_the_word_that_goes_with_all_cues_comes_first(memory):
 
 def test_a_cue_is_never_its_own_answer(memory):
     assert not {"cottage", "swiss", "cake"} & {w for w, _ in link.answers(memory, ("cottage", "swiss", "cake"), 50)}
+
+
+def test_a_cue_may_be_called_like_a_stage(memory_file, alter):
+    add = "insert into edge select 'comp', (select id from word where text = 'judge'), id, 1 from word where text in ('cheese', 'house')"
+    memory = Memory(alter(memory_file, "insert into word select max(id) + 1, 'judge', 1, 18, 3, 4.5, null from word", add))
+    found = link.guess(memory, ("judge", "swiss", "cake"), IDEAL, cut=["judge"])
+    assert {f.way for f in found if f.said} >= {"with judge"}
 
 
 def test_a_person_who_runs_out_of_time_types_the_best_so_far(memory):
@@ -175,19 +195,27 @@ def test_what_text_says_of_the_object_itself_counts_most(memory):
     assert field[memory.find("house")] > field[memory.find("hammer")] > 0  # four texts say it of the stone too
 
 
-def test_a_count_grows_into_strength_less_and_less_and_one_way_helps_the_other(memory):
+def test_what_texts_and_people_say_counts_along_every_way(memory):
     brick = memory.find("brick")
     ways, field = {way: find(memory, brick) for way, find in uses.FINDERS.items()}, uses.fields(memory, brick)
-    for way, other in (("text", "people"), ("people", "text")):
-        strong = lambda t: ways[way][t] ** uses.OFTEN * (ways[other].get(t, 0.0) + uses.NEVER[other]) ** uses.OTHER / (1 + memory.usual[t]) ** uses.FAN
-        assert field[way] and field[way] == {t: pytest.approx(strong(t)) for t in field[way]}
-    assert set(field["traits"].items()) <= set(ways["traits"].items())
+    said = lambda way, t: ways[way].get(t, 0.0) + uses.NEVER[way]
+    for way in field:
+        own = lambda t: [] if way in uses.NEVER else [ways[way][t]]
+        assert field[way] and field[way] == {t: pytest.approx(strength([said("text", t), said("people", t), *own(t)], memory.near(brick, t))) for t in field[way]}
+
+
+def test_a_way_brings_only_so_many_things_to_mind(memory, monkeypatch):
+    brick = memory.find("brick")
+    whole = uses.text(memory, brick)
+    monkeypatch.setattr(uses, "WIDE", 3)
+    field = uses.fields(memory, brick)["text"]
+    assert len(field) == 3 and min(whole[t] for t in field) >= max(n for t, n in whole.items() if t not in field)
 
 
 def test_what_people_turn_anything_into_may_do_for_this_object_too(memory):
     hat, stone, anvil = (memory.find(w) for w in ("hat", "stone", "anvil"))
     assert memory.turned[anvil] == memory.served("people", stone)[anvil] == 90
-    assert uses.broad(memory, hat)[anvil] == 90 and uses.fields(memory, hat)["broad"][anvil] == pytest.approx(90**uses.ANY)
+    assert uses.broad(memory, hat)[anvil] == 90 and anvil in uses.fields(memory, hat)["broad"]
     assert anvil not in uses.broad(memory, stone)  # only the stone was ever turned into one, and its own answers are not told
     assert [(r.kind, r.n) for r in uses.why(memory, hat, anvil, "broad")][:1] == [("broad", 90)]
     assert "broad" not in {r.kind for r in uses.why(memory, hat, anvil, "people")}
@@ -272,23 +300,89 @@ def memory_of_trains(likeness_file):
     return Memory(likeness_file)
 
 
+SENSE = Mind(reach=10**9, strict=0.5, hold=0.5)
+
+
 def compare(memory, quality, topic=None, **more):
-    return [x.thing for x in liken.imagine(memory, memory.find(quality), memory.find(topic) if topic else None, IDEAL, **more)]
+    return [x.thing for x in liken.imagine(memory, memory.find(quality), memory.find(topic) if topic else None, SENSE, **more)]
 
 
-def test_of_what_goes_with_the_quality_the_farthest_from_the_topic_is_said_first(memory_of_trains):
-    assert compare(memory_of_trains, "slow", enough=2) == ["tram", "snail"]
-    assert compare(memory_of_trains, "slow", "train", enough=2) == ["snail", "tram"]
-    assert compare(memory_of_trains, "slow", "train", enough=2, cut=["value"]) == ["tram", "snail"]  # the strongest link
+def come(memory, quality, topic=None):
+    """What comes to mind along any way."""
+    fields = liken.fields(memory, memory.find(quality), memory.find(topic) if topic else None)
+    return {memory.texts[t] for field in fields.values() for t in field}
+
+
+def test_of_what_makes_sense_the_farthest_from_the_topic_is_said_first(memory_of_trains):
+    assert compare(memory_of_trains, "slow") == ["tram", "snail"]  # the surest
+    assert compare(memory_of_trains, "slow", "train") == ["snail", "tram"]
+    assert compare(memory_of_trains, "slow", "train", cut=["value"]) == ["tram", "snail"]  # what comes to mind first
+
+
+def test_what_makes_no_sense_is_not_said_however_far_it_is(memory_of_trains):
+    slow, train, cake, tram = (memory_of_trains.find(w) for w in ("slow", "train", "cake", "tram"))
+    assert liken.far(memory_of_trains, train, cake) > liken.far(memory_of_trains, train, tram)
+    assert liken.works(memory_of_trains, slow, cake) < SENSE.strict < liken.works(memory_of_trains, slow, tram)
+    assert "cake" in come(memory_of_trains, "slow", "train") and "cake" not in compare(memory_of_trains, "slow", "train")
+    assert "cake" in compare(memory_of_trains, "slow", "train", cut=["judge"])
 
 
 def test_what_is_a_kind_of_the_topic_or_not_to_be_said_is_no_likeness(memory_of_trains):
-    slow, train = memory_of_trains.find("slow"), memory_of_trains.find("train")
-    comes = lambda topic: {memory_of_trains.texts[t] for field in liken.fields(memory_of_trains, slow, topic).values() for t in field}
     # all of them are tied to slowness as strongly as can be: an attribute, a person by age and kin, and a word that is a noun in the dictionary alone
-    assert not {"speed", "granny", "wetter"} & comes(None) and "night train" in comes(None)
-    assert not {"train", "night train"} & comes(train)
+    assert not {"speed", "granny", "wetter"} & come(memory_of_trains, "slow") and "night train" in come(memory_of_trains, "slow")
+    assert not {"train", "night train"} & come(memory_of_trains, "slow", "train")
     assert min(UNSAID) not in GRAMMAR and UNSAID.isdisjoint(memory_of_trains.texts[t] for t in liken.nameable(memory_of_trains))
+
+
+def test_the_topic_in_one_word_with_another_is_a_kind_of_it(likeness_file, alter):
+    row = "insert into word select max(id) + 1, ?, 1, 6, 3, 4.5, (select vec from word where text = 'cake') from word"
+    memory = Memory(alter(likeness_file, (row, ("night",)), (row, ("nighttrain",)), "insert into thing select id, 1, 0, 0, 0 from word where text = 'nighttrain'"))
+    assert "nighttrain" in come(memory, "slow") and "nighttrain" not in come(memory, "slow", "train")
+
+
+def test_the_quality_itself_is_no_answer(memory_of_trains):
+    assert "snail" in come(memory_of_trains, "slow") and not {"snail", "snail mail"} & come(memory_of_trains, "snail")
+
+
+def test_only_nouns_that_may_be_said_are_named(likeness_file, alter, monkeypatch):
+    monkeypatch.setattr(liken, "UNSAID", frozenset({"cake"}))
+    memory = Memory(alter(likeness_file, "update word set noun = 0.1 where text = 'snail'"))
+    assert not {"snail", "cake"} & come(memory, "slow") and "bread" in come(memory, "slow")
+
+
+def test_a_way_to_a_likeness_brings_only_so_many_things_to_mind(memory_of_trains, monkeypatch):
+    monkeypatch.setattr(liken, "WIDE", 3)
+    ways = liken.fields(memory_of_trains, memory_of_trains.find("slow"), memory_of_trains.find("train"))
+    assert [len(field) for field in ways.values()] == [3, 3]
+
+
+@pytest.mark.parametrize("kind, ahead, w", [("assoc", True, 0.4), ("assoc", False, 0.4), ("prop", False, 0.4), ("as", True, 40)])
+def test_whatever_ties_a_thing_to_the_quality_brings_it_to_mind(likeness_file, alter, kind, ahead, w):
+    tie = "insert or replace into edge select ?, a.id, b.id, ? from word a, word b where a.text = ? and b.text = ?"
+    ends = ("slow", "hat") if ahead else ("hat", "slow")
+    same = [(tie, (kind, w, "stone", "cap"))] if kind == "assoc" and ahead else []  # as many are reminded of a cap, but by something else
+    memory = Memory(alter(likeness_file, "update word set vec = (select vec from word where text = 'cap') where text = 'hat'", "delete from edge where kind = 'assoc'", (tie, (kind, w, *ends)), *same))
+    for field in liken.fields(memory, memory.find("slow"), memory.find("train")).values():
+        assert field[memory.find("hat")] > 1.2 * field[memory.find("cap")]  # they mean the same
+
+
+def test_what_is_a_little_near_or_often_reminded_of_comes_to_mind_the_sooner(memory_of_trains):
+    ways = liken.fields(memory_of_trains, memory_of_trains.find("slow"), memory_of_trains.find("train"))
+    quality, topic = ({memory_of_trains.texts[t]: x for t, x in ways[way].items()} for way in ("quality", "topic"))
+    assert quality["snail mail"] > 2 * quality["cake"] and topic["snail mail"] == topic["cake"]  # the one is a little near to "slow", neither to "train"
+    assert topic["brick"] > 2 * topic["paperweight"]  # means nearly the same as "train"
+    assert quality["cap"] > quality["hat"] and topic["cap"] > topic["hat"]  # more words remind of a cap
+
+
+def test_without_a_topic_the_surest_is_said_first_and_not_what_comes_to_mind_first(likeness_file, alter):
+    memory = Memory(alter(likeness_file, "insert into edge select 'assoc', a.id, b.id, 9 from word a, word b where a.text = 'stone' and b.text = 'snail'"))
+    assert compare(memory, "slow") == ["tram", "snail"] == compare(memory, "slow", cut=["value"])[::-1]
+
+
+def test_people_start_to_look_from_the_quality_or_from_the_topic(memory_of_trains):
+    slow, train = memory_of_trains.find("slow"), memory_of_trains.find("train")
+    first = {liken.imagine(memory_of_trains, slow, train, Mind(strict=0.0), 1, random.Random(n))[0].way for n in range(20)}
+    assert first == {"quality", "topic"}
 
 
 def test_what_stands_for_everything_says_little_of_one_quality(memory_of_trains):
@@ -299,17 +393,26 @@ def test_what_stands_for_everything_says_little_of_one_quality(memory_of_trains)
     assert liken.works(memory_of_trains, hard, stone) > liken.works(memory_of_trains, hard, devil)
 
 
-def test_a_name_of_two_words_does_not_come_to_mind_by_meaning_alone(memory_of_trains):
-    slow, snail, mail = (memory_of_trains.find(w) for w in ("slow", "snail", "snail mail"))
-    assert memory_of_trains.near(slow, snail) == memory_of_trains.near(slow, mail)
-    ways = liken.fields(memory_of_trains, slow)
-    assert snail in ways["near"] and mail not in ways["near"]
-    assert memory_of_trains.find("night train") in ways["said"]  # it does when people say so
+def test_what_merely_goes_with_the_quality_does_not_have_it(likeness_file, alter):
+    before = Memory(likeness_file)
+    slow, snail = before.find("slow"), before.find("snail")
+    sure, close = liken.works(before, slow, snail), liken.clues(before, slow, snail)["close"]
+    memory = Memory(alter(likeness_file, "update word set vec = (select vec from word where text = 'slow') where text = 'snail'"))  # as near as an opposite is
+    assert close == 0 < liken.clues(memory, slow, snail)["close"] and liken.works(memory, slow, snail) < sure / 5
+
+
+def test_a_thing_that_books_put_after_the_quality_has_it_the_sooner(likeness_file, alter):
+    before = Memory(likeness_file)
+    slow, cake = before.find("slow"), before.find("cake")
+    sure, reasons = liken.works(before, slow, cake), liken.why(before, slow, cake)
+    memory = Memory(alter(likeness_file, ("insert into edge values ('pair', ?, ?, 2.5)", (slow, cake))))
+    assert liken.works(memory, slow, cake) > 2 * sure
+    assert "said" not in reasons and liken.why(memory, slow, cake)["said"] == 2.5
 
 
 def test_a_likeness_has_reasons_and_what_nobody_ties_to_the_quality_has_none(memory_of_trains):
     why = lambda thing: liken.why(memory_of_trains, memory_of_trains.find("slow"), memory_of_trains.find(thing))
-    assert {k: v for k, v in why("snail").items() if k != "near"} == {"books": 80, "makes": 0.05}
+    assert why("snail") == {"books": 80, "makes": 0.05, "near": pytest.approx(0.298, abs=0.001)}
     assert why("tram") == {"books": 80, "known": 0.6, "recalls": 0.5, "makes": 0.3}  # its meaning is farther from slow than most
     assert why("cake") == {}
 
@@ -347,6 +450,20 @@ def test_a_word_nobody_was_asked_about_brings_to_mind_what_means_nearly_the_same
     assert free.links(memory, memory.find("brick")) == free.told(memory, memory.find("brick"))
 
 
+def test_a_link_counts_less_when_it_runs_the_other_way(memory):
+    bread, cheese = memory.find("bread"), memory.find("cheese")  # bread makes people think of cheese, and nobody was asked about cheese
+    assert free.told(memory, bread)[cheese] == pytest.approx(0.2) and free.told(memory, cheese)[bread] == pytest.approx(0.1)
+
+
+def test_only_the_nearest_words_come_to_mind_by_meaning(memory, monkeypatch):
+    stone = memory.find("stone")
+    whole = free.by_meaning(memory, stone)
+    free.by_meaning.cache_clear()
+    monkeypatch.setattr(free, "FEW", 2)
+    assert list(free.by_meaning(memory, stone)) == sorted(whole, key=whole.get, reverse=True)[:2]
+    free.by_meaning.cache_clear()
+
+
 def test_somebody_met_twice_is_a_little_like_before():
     rng, pairs = random.Random(0), []
     for _ in range(4000):
@@ -370,6 +487,23 @@ def test_people_stay_within_reason_and_a_seed_is_a_person():
 def test_words_are_found_in_their_other_spellings(memory):
     assert memory.texts[memory.find("Door Stop")] == memory.texts[memory.find("doorstops")] == "doorstop"
     assert memory.find("nothing") is None
+
+
+def test_the_lists_made_by_hand_hold_words_and_no_remarks():
+    for words in (UNSAID, PERSONS, PEOPLES):
+        assert words and all(w == w.lower().strip() and not set(w) - set("abcdefghijklmnopqrstuvwxyz -'") for w in words)
+    for words in (UNSAID_KO, PERSONS_KO):
+        assert words and all("가" <= letter <= "힣" for w in words for letter in w)
+    assert PEOPLES <= UNSAID and PEOPLES <= PERSONS and {"crew", "crowd"} <= PERSONS - UNSAID and "사람" in PERSONS_KO
+
+
+@pytest.mark.parametrize("verb, going_on, over", [
+    ("burn", "burning", "burned"), ("dance", "dancing", "danced"), ("break", "breaking", "broken"), ("stop", "stopping", "stopped"),
+    ("cry", "crying", "cried"), ("fly", "flying", "flown"), ("sink", "sinking", "sunk"),
+])
+def test_how_a_verb_is_written_before_a_noun(verb, going_on, over):
+    assert going_on in participles(verb, True) and over in participles(verb, False)
+    assert "breaked" not in participles("break", False)
 
 
 def test_a_missing_memory_is_said_so(tmp_path):

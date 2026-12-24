@@ -56,7 +56,7 @@ def problem(memory: Memory, cues: tuple[str, ...]) -> Task:
     ways = {}
     for cue, words in zip(cues, goes):
         ease = {w: s * (0.05 + memory.reminders.get(w, 0.0)) ** EASE for w, s in words.items() if w not in skip}
-        ways[cue] = dict(sorted(ease.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
+        ways[f"with {cue}"] = dict(sorted(ease.items(), key=lambda x: (-x[1], x[0]))[:WIDE])  # "judge" may be a cue, too, and is no stage
     worth = lru_cache(maxsize=None)(lambda word: chance(goes, word))
     return Task(ways, worth, lambda a, b: 0.0, lambda w: memory.out("assoc", w))
 

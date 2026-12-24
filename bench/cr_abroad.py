@@ -30,7 +30,7 @@ from emit import CACHE
 from brain.calc.creative.memory import Memory
 
 CODES = {"chinese": "zh", "dutch": "nl", "french": "fr", "german": "de", "hebrew": "he", "italian": "it", "polish": "pl", "russian": "ru", "spanish": "es"}
-READ = frozenset((*FIFTEEN, *"ball bottle bowl box brick fork hat knife lightbulb pants paperclip pencil rope shoe shovel sock spoon table tire toothbrush".split()))
+READ = frozenset((*FIFTEEN, *"ball book bottle bowl box brick fork hat knife lightbulb pants paperclip pencil rope shoe shovel sock spoon table tire toothbrush".split()))
 OBJECTS = {  # what the objects are called in the answers, and the memory's word; a blank is written _
     "german": "messer=knife Seil=rope Büroklammer=paperclip Tisch=table Schaufel=shovel konservendose=can haarfoehn=hair_dryer Mülltüte=plastic_bag Zange=pliers "
     "Schrank=wardrobe Stuhl=chair Trommel=drum Axt=axe Flöte=flute Säge=saw Geige=violin Trompete=trumpet Paprika=bell_pepper Tomate=tomato Erbse=pea Gurke=cucumber Bett=bed",

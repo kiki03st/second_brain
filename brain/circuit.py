@@ -122,9 +122,9 @@ def able(circuit: Circuit, result: RoleResult) -> frozenset[str]:
     its segments broke, apart from those that only help."""
     if isinstance(result, NotStarted):
         return frozenset()
-    ran = {step.segment.step for step in result.trail if not step.failed}
-    broken = {step.segment.step for step in result.trail if step.failed and not step.segment.helps}
-    return frozenset(stage.does for stage in circuit.stages if stage.step in ran - broken)
+    main = [step for step in result.trail if not step.segment.helps]
+    broken = {step.segment.step for step in main if step.failed}
+    return frozenset(stage.does for stage in circuit.stages if stage.step in {step.segment.step for step in main} - broken)
 
 
 def helpless(circuit: Circuit, result: RoleResult) -> frozenset[str]:

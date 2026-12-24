@@ -65,19 +65,34 @@ SENSES = [  # Korean, how hard a word (1 to 3), which sense of the entry, Englis
 ]
 COMPOUNDS = [("김치", "찌개"), ("된장", "찌개"), ("부대", "찌개"), ("배추", "김치")]
 MORE = {  # what "a slow train" needs on top. text: share as a noun, WordNet's field, meaning as above
-    "slow": (0, 0, (-1, 0, 0, -2, 2)), "hard": (0, 0, (1, 0, -1, 0, 0)), "train": (1, 6, (1, 0, 0, 9, 0)), "tram": (1, 6, (3, 0, 0, 6, 6)),
-    "snail": (1, 5, (0, 1, 0, 0, 9)), "snail mail": (1, 10, (0, 1, 0, 0, 9)), "night train": (1, 6, (5, 0, 0, 5, 0)), "devil": (1, 18, (0, 0, 5, 0, 5)),
+    "slow": (0, 0, (-1, 0, 0, -2, 2)), "hard": (0, 0, (0, 0, -1, 0, 0)), "hardened": (0, 0, (0, 0, -1, 0, 0)), "train": (1, 6, (1, 0, 0, 9, 0)), "tram": (1, 6, (3, 0, 0, 6, 6)),
+    "snail": (1, 5, (0, 8, 0, 0, 4)), "snail mail": (1, 10, (0, 8, 0, 0, 4)), "night train": (1, 6, (5, 0, 0, 5, 0)), "devil": (1, 18, (0, 0, 3, 0, 6)),
     "speed": (1, 7, (0, 0, 0, 9, 9)), "granny": (1, 18, (0, 0, 9, 0, 1)), "wetter": (1, 27, (0, 9, 0, 9, 0)),
 }
 LIKE = [  # kind, from, to, strength
     ("assoc", "slow", "tram", 0.3), ("assoc", "tram", "slow", 0.5), ("prop", "tram", "slow", 0.6), ("as", "slow", "tram", 80), ("assoc", "slow", "snail", 0.05),
-    ("as", "slow", "snail", 80), ("as", "slow", "devil", 900), ("as", "hard", "stone", 80), ("as", "hard", "devil", 80),
+    ("as", "slow", "snail", 80), ("as", "slow", "devil", 900), ("as", "hard", "stone", 80), ("as", "hard", "devil", 80), ("as", "hardened", "anvil", 60),
     *((kind, *(pair if kind == "assoc" else pair[::-1]), 0.9) for kind in ("assoc", "prop") for pair in (("slow", w) for w in ("speed", "granny", "wetter", "night train"))),
 ]
 QUALITIES = [  # Korean, part of speech, which sense of the entry, English, what it means
-    ("느리다", "형용사", 0, "slow", "움직임이 빠르지 않다."), ("굳다", "동사", 0, "hard", "단단하게 되다."), ("기차", "명사", 0, "train", "선로 위를 달리는 차."),
+    ("느리다", "형용사", 0, "slow", "움직임이 빠르지 않다."), ("굳다", "동사", 0, "harden", "단단하게 되다."), ("기차", "명사", 0, "train", "선로 위를 달리는 차."),
     ("날", "명사", 0, "tram", "하루."), ("날다", "동사", 0, "tram", "공중에 뜨다."),
 ]
+
+
+@pytest.fixture
+def alter():
+    """Change a small memory before it is read. An order goes with its values or alone."""
+
+    def run(file, *orders):
+        db = sqlite3.connect(file)
+        for order in orders:
+            db.execute(*([order] if isinstance(order, str) else order))
+        db.commit()
+        db.close()
+        return file
+
+    return run
 
 
 @pytest.fixture

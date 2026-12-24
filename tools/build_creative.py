@@ -205,7 +205,8 @@ def closed(m: Draft) -> None:
 
 
 def noun_senses(z: zipfile.ZipFile) -> tuple[dict[str, list[str]], dict[str, tuple]]:
-    """For every noun its senses, the commonest first, and for every sense (names, links, gloss, kind)."""
+    """For every noun its senses, the commonest first, and for every sense (names, links, gloss, kind, the names that are written
+    with a capital)."""
     synsets = {}
     for line in z.read("wordnet/data.noun").decode().splitlines():
         if line.startswith("  "):
@@ -213,10 +214,10 @@ def noun_senses(z: zipfile.ZipFile) -> tuple[dict[str, list[str]], dict[str, tup
         head, gloss = line.split(" | ", 1)
         f = head.split(" ")
         n = int(f[3], 16)
-        names = [plain(f[4 + 2 * i]) for i in range(n)]
+        names = [f[4 + 2 * i] for i in range(n)]
         k = 4 + 2 * n
         links = [(f[k + 1 + 4 * i], f[k + 2 + 4 * i]) for i in range(int(f[k])) if f[k + 3 + 4 * i] == "n"]
-        synsets[f[0]] = (names, links, gloss, int(f[1]))
+        synsets[f[0]] = ([plain(name) for name in names], links, gloss, int(f[1]), {plain(name) for name in names if name[0].isupper()})
     first = {}
     for line in z.read("wordnet/index.noun").decode().splitlines():
         if not line.startswith("  "):
@@ -233,7 +234,7 @@ def wordnet(m: Draft, src: Path) -> None:
         count[key.split("%")[0], key.split("%")[1][0]] += int(n) + 0.01
     first, synsets = noun_senses(z)
     kinds = collections.defaultdict(list)
-    for sense, (_, links, _, _) in synsets.items():
+    for sense, (_, links, *_) in synsets.items():
         for kind, target in links:
             if kind == "@":
                 kinds[target].append(sense)
@@ -248,11 +249,12 @@ def wordnet(m: Draft, src: Path) -> None:
         key = w.replace(" ", "_")
         if key in nouns:
             share = count[key, "1"] / sum(count[key, p] for p in "12345")
-            m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, synsets[first[w][0]][3], m.ids[w]))
+            sense = next((s for s in first[w] if w not in synsets[s][4]), first[w][0])  # a crane is no Stephen Crane
+            m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, synsets[sense][3], m.ids[w]))
             if first[w][0] in harm or all(synsets[sense][3] == PERSON for sense in first[w]):
                 m.never.add(m.ids[w])
         for sense in first.get(w, [])[:2]:
-            names, links, gloss, _ = synsets[sense]
+            names, links, gloss, *_ = synsets[sense]
             for p in PURPOSE.finditer(gloss):
                 m.db.execute("insert into use values (?, ?, 'wordnet')", (m.ids[w], f"{p[1]} {p[2].strip()}"))
             for kind, target in links:
@@ -260,7 +262,7 @@ def wordnet(m: Draft, src: Path) -> None:
                 if name:
                     for b in synsets[target][0]:
                         m.edge(name, w, b, 1.0)
-    for names, _, _, _ in synsets.values():
+    for names, *_ in synsets.values():
         for w in names:
             if w.count(" ") == 1:
                 m.edge("comp", *w.split(), 1.0)

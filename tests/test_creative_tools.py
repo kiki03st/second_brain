@@ -16,9 +16,10 @@ sys.path.insert(0, str(REPO / "tools"))
 import build_creative
 import count_served
 import count_similes
+import creative_answers
 
 from brain.calc.creative.memory import Memory, blob, unit
-from brain.calc.creative.words import UNSAID
+from brain.calc.creative.words import GRAMMAR, UNSAID
 
 THINGS = {n: w for n, w in enumerate(("tire", "planter", "brick", "doorstop", "pallet", "coffee table", "table", "jar", "vase", "scarf", "belt"), 1)}
 AFTER = " and then we all went home to eat something warm because it was late"
@@ -69,9 +70,18 @@ def test_books_compare_when_they_say_as_a_thing_and_not_when_they_only_join():
     counts = {
         "as slow as a snail": 5, "as slow as the snail": 2, "as black as coal .": 7, "as long as a river": 4,
         "as long as the war": 50, "as well as men ,": 60, "as good as it gets": 9, "as slow as snails are": 3, f"as slow as a {min(UNSAID)}": 8,
+        "as good as mine .": 40, "as large as the others": 30, "as soon as possible .": 90, "as strong as ever .": 20, "as the as a snail": 10,
+        **{f"as {word} as the snow": 70 for word in count_similes.JOINS},
     }
     lines = [f"{words}\t{year}\t{n}\t1\n" for words, n in counts.items() for year in (1949, 1950)]
     assert count_similes.pairs(lines) == {("slow", "snail"): 7, ("black", "coal"): 7, ("long", "river"): 4}
+
+
+def test_the_comparisons_in_the_repository_follow_the_rules_of_the_tool():
+    notice, *lines = count_similes.TABLE.read_text(encoding="utf-8").splitlines()
+    table = {quality: dict(pair.rsplit(" ", 1) for pair in things.split(", ")) for quality, things in (line.split("\t") for line in lines)}
+    assert "Creative Commons Attribution 3.0" in notice and int(table["slow"]["snail"]) > 100 and int(table["white"]["snow"]) > 1000
+    assert not (GRAMMAR | UNSAID) & table.keys() and not (count_similes.NOTHING | UNSAID) & {thing for things in table.values() for thing in things}
 
 
 @pytest.fixture
@@ -102,34 +112,51 @@ def test_what_books_compare_is_read_by_its_singular_and_never_with_itself(draft,
     assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 7}
 
 
-def test_what_kills_or_blows_up_and_kinds_of_person_are_no_things_to_make(tmp_path):
-    nouns = {  # id: field, names, kinds, gloss
-        "01": (6, "explosive_device", "", "bursts"), "02": (6, "explosive", "", "blows up"), "03": (6, "instrument_of_execution", "", "kills"),
-        "04": (6, "bomb", "01", "a device"), "05": (6, "car_bomb", "04", "a bomb in a car"), "06": (4, "mine", "", "a hole in the ground"),
-        "07": (6, "mine land_mine", "01", "a device in the ground"), "08": (18, "teacher", "", "who teaches"), "09": (6, "cup", "", "for drinking"),
+@pytest.fixture
+def wordnet(tmp_path):
+    """A small WordNet of nouns read into a draft with these words. A noun is given by its field, its names, its kind and what it means."""
+    harm = {"91": (6, "explosive_device", "", "bursts"), "92": (6, "explosive", "", "blows up"), "93": (6, "instrument_of_execution", "", "kills")}
+
+    def read(nouns, *words):
+        nouns = harm | nouns
+        data = [f"{i} {field:02} n {len(names.split()):02x} {' '.join(n + ' 0' for n in names.split())} "
+                + (f"001 @ {kind} n 0000" if kind else "000") + f" | {gloss}" for i, (field, names, kind, gloss) in nouns.items()]
+        lemmas = {}
+        for i, (_, names, _, _) in nouns.items():
+            for n in names.lower().split():
+                lemmas.setdefault(n, []).append(i)
+        with zipfile.ZipFile(tmp_path / "wordnet.zip", "w") as z:
+            z.writestr("wordnet/data.noun", "\n".join(data) + "\n")
+            z.writestr("wordnet/index.noun", "".join(f"{n} n {len(ids)} 0 {len(ids)} 0 {' '.join(ids)}  \n" for n, ids in lemmas.items()))
+            z.writestr("wordnet/index.sense", "".join(f"{n}%1:06:00:: {i} 1 1\n" for n, ids in lemmas.items() for i in ids))
+        m = build_creative.Draft(tmp_path / "wordnet.sqlite")
+        for word in words:
+            m.word(word)
+        build_creative.wordnet(m, tmp_path)
+        return m
+
+    return read
+
+
+def test_what_kills_or_blows_up_and_kinds_of_person_are_no_things_to_make(wordnet):
+    m = wordnet({
+        "04": (6, "bomb", "91", "a device"), "05": (6, "car_bomb", "04", "a bomb in a car"), "06": (4, "mine", "", "a hole in the ground"),
+        "07": (6, "mine land_mine", "91", "a device in the ground"), "08": (18, "teacher", "", "who teaches"), "09": (6, "cup", "", "for drinking"),
         "10": (18, "cook", "", "who cooks"), "11": (13, "cook", "", "as if it were food"),
-    }
-    data = [f"{i} {field:02} n {len(names.split()):02x} {' '.join(n + ' 0' for n in names.split())} "
-            + (f"001 @ {kind} n 0000" if kind else "000") + f" | {gloss}" for i, (field, names, kind, gloss) in nouns.items()]
-    lemmas = {}
-    for i, (_, names, _, _) in nouns.items():
-        for n in names.split():
-            lemmas.setdefault(n, []).append(i)
-    with zipfile.ZipFile(tmp_path / "wordnet.zip", "w") as z:
-        z.writestr("wordnet/data.noun", "\n".join(data) + "\n")
-        z.writestr("wordnet/index.noun", "".join(f"{n} n {len(ids)} 0 {len(ids)} 0 {' '.join(ids)}  \n" for n, ids in lemmas.items()))
-        z.writestr("wordnet/index.sense", "".join(f"{n}%1:06:00:: {i} 1 1\n" for n, ids in lemmas.items() for i in ids))
-    m = build_creative.Draft(tmp_path / "wordnet.sqlite")
-    for word in ("bomb", "car bomb", "land mine", "mine", "teacher", "cook", "cup", "noose"):
-        m.word(word)
-    build_creative.wordnet(m, tmp_path)
+    }, "bomb", "car bomb", "land mine", "mine", "teacher", "cook", "cup", "noose")
     assert m.never == {m.ids[w] for w in ("bomb", "car bomb", "land mine", "teacher", "noose")}  # a mine is a hole first
+
+
+def test_a_word_is_what_it_means_first_without_a_capital(wordnet):
+    m = wordnet({"01": (18, "Crane Stephen_Crane", "", "a writer"), "02": (6, "crane", "", "it lifts"), "03": (5, "crane", "", "a bird"), "04": (18, "Bach", "", "a composer")}, "crane", "bach")
+    assert dict(m.db.execute("select text, cat from word")) == {"crane": 6, "bach": 18}
 
 
 def test_nothing_stands_in_for_what_is_no_thing_to_make(draft, tmp_path, monkeypatch):
     ids = draft.ids
     draft.never.add(ids["cup"])  # as if a cup were a kind of person
     monkeypatch.setattr(build_creative, "ratings", lambda unseen=False: [] if unseen else [("brick", "a cup", 3.0), ("brick", "a vase", 3.0)])
+    monkeypatch.setattr(creative_answers, "lexicon", lambda: ({("cup", "1"): 9, ("vase", "1"): 9}, {}))
     table = tmp_path / "served.tsv"
     table.write_text("brick\tcup 4, vase 2\ncup\tvase 5\n", encoding="utf-8")
     monkeypatch.setattr(build_creative, "SERVED", table)

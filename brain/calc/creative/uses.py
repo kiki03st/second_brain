@@ -23,17 +23,15 @@ from functools import lru_cache
 
 from brain.calc.creative import judge
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.think import Mind, Task, soft, think
+from brain.calc.creative.think import Mind, Task, soft, strength, think
 
-WAYS = ("text", "people", "traits", "broad")
-SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "part", "prop"), "broad": ("broad",)}  # the kinds of reason each way goes by
+SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "part", "prop")}  # the kinds of reason a way goes by
 WIDE = 300  # things a way brings to mind at most
 LIKE = 8  # how much more another object counts the more it is like the one asked about
 NEAREST = 400  # other objects that count at most
-OFTEN, OTHER, FAN, ANY = 0.35, 0.2, 0.15, 0.5  # how a count grows into strength: of the way itself, of the other way, of all texts (these weaken), of all people
-NEVER = {"text": 0.05, "people": 0.02}  # what counts as the other way's strength for a thing it does not know
+NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of people, so that a thing only one of them knows comes to mind, too
 WORKS = {"start": 5.02, "told": 0.32, "served": 0.44, "alike": 0.44, "able": 0.4, "usual": 0.0, "common": -0.88, "solid": -0.48, "larger": -0.14, "new": 0.16}
-WORTH = {"start": 0.5, "told": 0.19, "served": -0.09, "alike": 0.45, "able": 0.2, "usual": -0.27, "common": -0.37, "solid": 0.52, "larger": -0.25, "new": 1.23}
+WORTH = {"start": 0.52, "told": 0.19, "served": -0.09, "alike": 0.45, "able": 0.2, "usual": -0.27, "common": -0.37, "solid": 0.52, "larger": -0.25, "new": 2.46}
 
 
 @dataclass(frozen=True)
@@ -116,18 +114,17 @@ def itself(memory: Memory, object: int, thing: int) -> bool:
 
 @lru_cache(maxsize=512)
 def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
-    """Per way the things that come to mind, and how strongly. A count grows into strength less and less, and what texts
-    say of everything comes to mind less for this object (how the exponents were chosen: docs/bench/creativity_criteria.md)."""
+    """Per way the things it knows the most of, and how strongly they come to mind. What texts and people say counts
+    whatever the way, and the way's own count, too."""
     counts = {way: find(memory, object) for way, find in FINDERS.items()}
     out = {}
     for way, count in counts.items():
         known = {t: s for t, s in count.items() if t in memory.things and not itself(memory, object, t)}
-        out[way] = dict(sorted(known.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
-    for way, other in (("text", "people"), ("people", "text")):
         out[way] = {
-            t: s**OFTEN * (counts[other].get(t, 0.0) + NEVER[other]) ** OTHER / (1 + memory.usual[t]) ** FAN for t, s in out[way].items()
+            t: strength([counts[k].get(t, 0.0) + never for k, never in NEVER.items()] + [known[t]] * (way not in NEVER), memory.near(object, t))
+            for t in sorted(known, key=lambda t: (-known[t], t))[:WIDE]
         }
-    return out | {"broad": {t: s**ANY for t, s in out["broad"].items()}}
+    return out
 
 
 @lru_cache(maxsize=1 << 18)
@@ -183,11 +180,11 @@ def like(memory: Memory, a: int, b: int) -> float:
 
 
 def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng: random.Random | None = None,
-            enough: int | None = None, cut: Collection[str] = (), blank: float = 0.0) -> list[Idea]:
+            enough: int | None = None, cut: Collection[str] = ()) -> list[Idea]:
     """Ideas in the order they are said. Besides what `think` knows, "new" can be cut: that an idea is new counts for nothing."""
     task = Task(
         fields(memory, object), lambda t: worth(memory, object, t, "new" not in cut), lambda a, b: like(memory, a, b),
         lambda t: memory.out("assoc", t), lambda t: works(memory, object, t),
     )
-    found = think(task, mind, time, rng, enough, cut, blank=blank)
+    found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, clues(memory, object, f.word)["new"]) for f in found if f.said]

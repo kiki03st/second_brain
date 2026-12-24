@@ -16,8 +16,8 @@ python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus 
                        [--urgent] [--goal TEXT] [--idle] [--body] [--conflict] [--surprise]
                        [--sleep] [--memory PATH] [--question TEXT]
                                                # pass an outside input through its thalamic relay
-python -m brain create [--cut A:B ...] [--person SEED] [--memory PATH]
-                       uses OBJECT [-n N] | link CUE CUE ... | apart | free WORD
+python -m brain create [--cut A:B ...] [--reading number|originality|place] [--person SEED] [--memory PATH]
+                       uses OBJECT [-n N] | like QUALITY [THING] [-n N] | link CUE CUE ... | apart | free WORD
                                                # think of something new, in Korean or English
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
@@ -98,8 +98,9 @@ brain/data/
   creative/served.tsv            generated: what served as what in web text, out of C4 (ODC-BY 1.0)
   creative/similes.tsv           generated: what books compare with what, out of Google Books Ngram (CC BY 3.0)
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
-  creative/unsaid.txt            words that are never said, chosen by hand
-  creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand
+  creative/unsaid.txt            words that are never said, chosen by hand (unsaid_ko.txt: Korean names that are not given)
+  creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand (persons_ko.txt: Korean)
+  creative/peoples.txt           words for peoples and faiths, about whom nothing is asked or said, by hand
 ```
 
 The loader (`brain/load.py`) reads every `*.toml` in `regions/`, `connections/` and `networks/`,
