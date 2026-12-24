@@ -118,12 +118,13 @@ def meant(memory: Memory, text: str, kind: str) -> tuple[int, str | None, list[s
 
 
 def mixed(memory: Memory, word: int, name: str | None) -> list[str]:
-    """What else the English word is called in everyday Korean. The memory was made of English texts, where it is one word."""
+    """What else the English word is called in everyday Korean, by the same sense (숟가락, 스푼) or another (자, 나라님).
+    The memory was made of English texts, where it is one word."""
     rows = memory.db.execute("select text from ko where en = ? and pos = '명사' and sense = 0 and level < 3 group by text "
                              "order by min(level), min(rowid)", (memory.texts[word],))
     called = [n for n in (korean(memory, word), *(text for text, in rows)) if n]
     others = [n for n in dict.fromkeys(called) if not name or name not in n and n not in name]
-    return [f"  섞인 뜻  {', '.join(others[:4])}  (영어로는 모두 {with_particle(memory.texts[word], '이라서', '라서')} 기억이 가르지 못합니다)"] if others else []
+    return [f"  같이 묶인 말  {', '.join(others[:4])}  (영어로는 모두 {with_particle(memory.texts[word], '이라서', '라서')} 기억이 가르지 못합니다)"] if others else []
 
 
 def cues(memory: Memory, words: list[str]) -> list[int]:

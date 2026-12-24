@@ -15,7 +15,7 @@ and it belongs to this object more than to any other.
 
 import math
 import random
-from collections.abc import Collection, Mapping
+from collections.abc import Collection
 from dataclasses import dataclass
 from functools import lru_cache
 

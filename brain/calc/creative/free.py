@@ -4,7 +4,6 @@ Asked for a common, any or an uncommon word, people look through the same links.
 strongest ones differs, and that is the gain. A flat gain is what Mednick (1962) took to be the creative mind.
 """
 
-import math
 import random
 
 from brain.calc.creative.memory import Memory

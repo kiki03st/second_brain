@@ -67,7 +67,7 @@ def test_an_idea_that_goes_by_the_name_of_the_object_or_of_an_earlier_one_is_not
 
 def test_the_question_keeps_the_name_it_was_asked_by(create):
     out = create("uses", "전돌")[1]
-    assert out.startswith("물음  전돌(brick)의 새 쓰임\n  뜻  brick  바닥에 까는 벽돌.\n  섞인 뜻  벽돌  (영어로는 모두 brick이라서 기억이 가르지 못합니다)\n역할  ")
+    assert out.startswith("물음  전돌(brick)의 새 쓰임\n  뜻  brick  바닥에 까는 벽돌.\n  같이 묶인 말  벽돌  (영어로는 모두 brick이라서 기억이 가르지 못합니다)\n역할  ")
     assert "전돌(brick)이 그렇게 쓰였다는 글 7편" in out and "벽돌(brick)" not in out
     assert ideas(out) == ideas(create("uses", "벽돌")[1])
 

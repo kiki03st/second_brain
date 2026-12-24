@@ -20,8 +20,8 @@ gave as blind raters.
 
 - **It has ideas that work and are new.** On fifteen objects that nobody had read before, 80% of its ideas work and 53%
   work and are more original than the average answer of people. Of people's own answers these are 93% and 45%, of the
-  better half of them 90% and 65%, of a fixed list of popular ideas 68% and 27%. So it is about where people's average
-  answer is or a little above, and below their good ones.
+  better half of them 90% and 65%, of a fixed list of popular ideas 68% and 27%. So it is a little above people's
+  average answer, which is certain in one of three blind lists, and below their good ones.
 - **Its ideas belong to the object.** Asked of another object, the share of them that works falls from 79% to 46%. With
   people's ideas it falls from 97% to 58%. The first engine failed at this (70% to 61%) and was repaired.
 - **It does more than repeat.** 37% of these ideas no text it read says of the object. They are the most original, and
@@ -282,10 +282,11 @@ the memory takes the word for something else: of its ideas for a football, which
 
 **Whose ideas these are.** The engine's twenty are the best that a thinker without limits finds: it weighs everything
 its memory brings up and has all the time it wants. The answers of people are an even sample of what they said. So the
-engine stands at or a little above the average answer of people (works and is new: 0.08 more [-0.01, 0.19]) and below
-the better half of them. Simulated people, with the limits of people, are below the average answer. A quarter of their
-ideas stood in the blind list, for the others the number is what the marks of the other objects let expect. By the same
-expectation alone the two are 0.39 and 0.55.
+engine stands a little above the average answer of people and below the better half of them. Of its ideas more work and
+are new by 0.11 [0.05, 0.17] on the six objects, 0.08 [-0.01, 0.19] on the fifteen and 0.04 [-0.07, 0.15] in the third
+list, which is certain once in three times. Simulated people, with the limits of people, are below the average answer. A
+quarter of their ideas stood in the blind list, for the others the number is what the marks of the other objects let
+expect. By the same expectation alone the two are 0.39 and 0.55.
 
 **Does it only repeat what it read?** Looked at after the rating was known, so this is a description and no test. Of the
 300 ideas 110 are said of the object by none of the 1,024 files of text. The engine carried them over from other things.

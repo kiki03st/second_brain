@@ -18,7 +18,6 @@ import struct
 import sys
 import urllib.parse
 import urllib.request
-import zipfile
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path

@@ -23,7 +23,7 @@ import cr_data
 from creative_answers import ratings, thing
 from run_creative import OUT, memory, rounded
 
-from brain.calc.creative import judge, link
+from brain.calc.creative import judge
 from brain.calc.creative.words import GRAMMAR, tokens
 
 

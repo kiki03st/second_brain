@@ -26,7 +26,7 @@ import numpy as np
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 from creative_settings import SMALL, TIE, TIED, logistic, marks, show
-from run_creative import IDEAL, OUT, memory, named, ranks, rounded
+from run_creative import IDEAL, OUT, memory, named, rounded
 
 from brain.calc.creative import judge, uses
 
