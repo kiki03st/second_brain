@@ -56,18 +56,22 @@ counts the circuit roles.
 
 `create` walks the creative thinking role through the structure and then does its calculation
 (`brain/calc/creative/`), as far as the structure still allows it. `uses` finds new uses for an
-object, `link` one word that goes with all the cues, `apart` ten words as different from each other
-as possible, `free` the first words that come to mind. It prints the question (`물음`), the sense it
+object, `like` what a thing with a quality is like ("느린 기차", or "빨간 것" for whatever is red),
+`link` one word that goes with all the cues, `apart` ten words as different from each other as
+possible, `free` the first words that come to mind. It prints the question (`물음`), the sense it
 took a Korean word in (`뜻`) and the others (`다른 뜻`), and the other Korean words that are the same
 word in English, which the memory cannot tell apart (`같이 묶인 말`). Then come one line per segment of
 the role, which of the four stages of the calculation are on (`계산`), and the ideas (`생각`) with the
 chance that they work, how original people would find them and what brought them to mind. `link`
 prints a chance for three English cues only, because it was measured on nothing else. `uses -n N`
 sets how many ideas are wanted. `--cut ctx-10d:ctx-10v` leaves a connection out for this run, and
-the stage that needs it is off. `--person 3` thinks like one simulated person instead of the ideal
-thinker. No language model runs and nothing is sent anywhere. It needs a memory file, which the
-repository does not hold (see "The memory of creative thinking"). Without it, for a word the memory
-does not know, and for a person asked about as an object, it exits 2 with the reason.
+the stage that needs it is off. A part that only helps the search is different: what is lost without
+it is disputed, so `uses` gives the ideas under every reading of the studies (`읽기`), or under one
+with `--reading number|originality|place`. `--person 3` thinks like one simulated person instead of
+the ideal thinker. No language model runs and nothing is sent anywhere. It needs a memory file,
+which the repository does not hold (see "The memory of creative thinking"). Without it, for a word
+the memory does not know, and for a person asked about as an object or likened to something, it
+exits 2 with the reason.
 
 `--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
@@ -92,7 +96,10 @@ brain/data/
   roles/attention.toml           attention: routes (attention region ... sensory area), match rule
   roles/<role>.toml              every other file: one circuit role (sensory_processing.toml first)
   creative/served.tsv            generated: what served as what in web text, out of C4 (ODC-BY 1.0)
+  creative/similes.tsv           generated: what books compare with what, out of Google Books Ngram (CC BY 3.0)
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
+  creative/unsaid.txt            words that are never said, chosen by hand
+  creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand
 ```
 
 The loader (`brain/load.py`) reads every `*.toml` in `regions/`, `connections/` and `networks/`,
@@ -175,7 +182,9 @@ parts:
    A segment with `needs = "..."` runs only when the role's module says that condition holds.
    A `[[stage]]` row (`step`, `does`, `source`, `note`) says what a step computes for the
    calculation behind the role. The stage is there only when that step ran without a break
-   (`brain/circuit.py: able`). `creative_thinking` is the example.
+   (`brain/circuit.py: able`). A segment with `helps = true` does not stop its stage when it breaks,
+   and the `[[reading]]` rows say what is lost then, one row for every side of a dispute.
+   `creative_thinking` is the example.
    earlier segment reaches. The loader does not check connections, so a lesioned brain validates.
 2. One thin module, `brain/roles/<role id>.py`, with a function `(brain, state, outcome)` that
    returns `run_role(brain, "<role id>", reached(outcome))`. It names no region. A role that starts
@@ -219,13 +228,16 @@ that the committed files match.
 
 ```
 python tools/fetch_creative.py         # reads 15 GB, keeps 1.3 GB of word norms, vectors and dictionaries in .cache/creative/src/
-python tools/build_creative.py         # .cache/creative/memory.sqlite, 3 minutes, 236 MB
+python tools/build_creative.py         # .cache/creative/memory.sqlite, 3 minutes, 238 MB
 python tools/fetch_creative.py --tests # the data of people that bench/run_creative.py checks against
 python tools/count_served.py           # makes served.tsv again: reads 1,024 files of C4 as a stream, hours
+python tools/count_similes.py          # makes similes.tsv again: reads the five-word sequences with "as ... as"
 ```
 
 The memory is built from public data, some of it under licences that forbid passing it on, so it
 stays out of the repository. `served.tsv` holds counts of word pairs only. It contains information
 from [C4](https://huggingface.co/datasets/allenai/c4), which is made available under the
-[ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). How well the calculation
-does against people is in `docs/bench/creativity.md`.
+[ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). `similes.tsv` holds counts
+out of the [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html)
+collection, which is licensed under CC BY 3.0. How well the calculation does against people is in
+`docs/bench/creativity.md`.

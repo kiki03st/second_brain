@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
+import creative_like
 import creative_own
 import creative_repair
 import creative_rounds
@@ -217,6 +218,30 @@ def sample(pool) -> dict:
     return out
 
 
+def kept(pool) -> dict:
+    """The search was changed after the fifteen objects had been rated blind. How many of the first twenty ideas for each are
+    still among those that were marked, and what are their marks?"""
+    m, (key, raters) = memory(), marked("fifteen")
+    works, new = on_scale(key, raters, [i for i, k in enumerate(key) if "people" in k])
+    line = {(k["object"], k["thing"]): i for i, k in enumerate(key) if any(source == "mind" for source, _ in k.get("from", ()))}
+    ideas = [(o, idea.thing) for o in sorted({o for o, _ in line}) for idea in uses.imagine(m, m.find(o), IDEAL, enough=20)]
+    had = [line[x] for x in ideas if x in line]
+    return {
+        "ideas": len(ideas), "marked then": len(had), "works": mean(works[i] for i in had), "original": mean(new[i] for i in had),
+        "works and is new": mean(works[i] == 1 and new[i] > 0 for i in had),
+    }
+
+
+def likenesses(pool) -> dict:
+    """The confirming half of the likenesses once more. After it had been read, ten more names of persons by sex, kin, people
+    or faith were taken out of what can be said."""
+    agree, stages = creative_like.measure_agree(pool, True), creative_like.measure_stages(pool, True)
+    return {
+        "L1": agree["L1"], "L2": creative_like.measure_judge(pool, True)["L2"], "L3": creative_like.measure_marks(pool, True)["L3 far from the topic"],
+        "L4 lost": agree["L4 lost"], "L4 95%": agree["L4 95%"], **{k: v for k, v in stages.items() if k.startswith("had lost")},
+    }
+
+
 def carried(pool) -> dict:
     """The ideas for the fifteen that no text says of the object against the others, with intervals over the objects."""
     m, (key, raters) = memory(), marked("fifteen")
@@ -390,8 +415,8 @@ def balance(pool) -> dict:
 
 
 CHECKS = {
-    "belongs": belongs, "flaw": flaw, "unseen": unseen, "quality": quality, "sample": sample, "carried": carried, "form": form, "signals": signals, "words": words, "wrong": wrong,
-    "clock": clock, "baselines": baselines, "later": later, "traits": traits, "balance": balance,
+    "belongs": belongs, "flaw": flaw, "unseen": unseen, "quality": quality, "sample": sample, "kept": kept, "carried": carried, "form": form, "signals": signals, "words": words, "wrong": wrong,
+    "clock": clock, "baselines": baselines, "later": later, "traits": traits, "balance": balance, "likenesses": likenesses,
 }
 
 

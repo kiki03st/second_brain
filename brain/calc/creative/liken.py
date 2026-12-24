@@ -27,10 +27,10 @@ WIDE = 300  # things that come to mind by meaning alone
 CLOSE = 8.0  # how much more easily, the nearer their meaning is
 ANYWAY = 20  # comparisons every thing is taken to stand in, so that a rare thing with a single one does not win
 UNFIT = frozenset(  # "as strong as a man" says what is thought of men, not what a thing is like; the last ones are nouns in the dictionary alone
-    "man men male guy fellow chap woman women female girl lady boy mother father mamma ma dad parent granny nanny wife husband couple family kin kinsfolk "
-    "folk folks population race tribe caucasian creole apache clergy priest minister pastor bishop nun rabbi servant orphan bum police ghetto "
-    "dug eats maimed meshed sat shook spat tore wetter".split()
-)
+    "man men male guy gent fellow chap hunk woman women female girl lady maiden hag starlet boy mother father mamma ma dad parent offspring twin granny nanny wife "
+    "husband couple family kin kinsfolk folk folks population race tribe caucasian creole apache eskimo clergy priest minister pastor reverend bishop nun rabbi "
+    "servant orphan bum police ghetto dug eats maimed meshed sat shook spat tore wetter".split()
+) | {"roman catholic"}
 WORKS = {"start": 7.47, "makes": 0.59, "recalls": 0.56, "known": 0.34, "books": 0.22, "near": 4.76}  # learned by bench/creative_settings.py
 
 
