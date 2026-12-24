@@ -57,14 +57,17 @@ counts the circuit roles.
 `create` walks the creative thinking role through the structure and then does its calculation
 (`brain/calc/creative/`), as far as the structure still allows it. `uses` finds new uses for an
 object, `link` one word that goes with all the cues, `apart` ten words as different from each other
-as possible, `free` the first words that come to mind. It prints the question (`물음`, with the sense
-it took and the others), one line per segment of the role, which of the four stages of the
-calculation are on (`계산`), and the ideas (`생각`) with the chance that they work, how original people
-would find them and what brought them to mind. `--cut ctx-10d:ctx-10v` leaves a connection out for
-this run, and the stage that needs it is off. `--person 3` thinks like one simulated person instead
-of the ideal thinker. No language model is involved and nothing is sent anywhere. It needs a memory
-file, which the repository does not hold (see "The memory of creative thinking"); without it, or for
-a word the memory does not know, it exits 2 with the reason.
+as possible, `free` the first words that come to mind. It prints the question (`물음`), the sense it
+took a Korean word in (`뜻`) and the others (`다른 뜻`), and what else the English word means that the
+memory cannot tell apart (`섞인 뜻`). Then come one line per segment of the role, which of the four
+stages of the calculation are on (`계산`), and the ideas (`생각`) with the chance that they work, how
+original people would find them and what brought them to mind. `link` prints a chance for three
+English cues only, because it was measured on nothing else. `uses -n N` sets how many ideas are
+wanted. `--cut ctx-10d:ctx-10v` leaves a connection out for this run, and the stage that needs it is
+off. `--person 3` thinks like one simulated person instead of the ideal thinker. No language model
+runs and nothing is sent anywhere. It needs a memory file, which the repository does not hold (see
+"The memory of creative thinking"). Without it, for a word the memory does not know, and for a person
+asked about as an object, it exits 2 with the reason.
 
 `--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
