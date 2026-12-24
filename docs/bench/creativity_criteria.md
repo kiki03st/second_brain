@@ -444,9 +444,12 @@ who had not seen the work went through the code, the readings and the write-up. 
 fair to new ideas. Written before the list was made. The engine is the one that read the fifteen objects, unchanged.
 
 - Three sources for each of the fifteen objects: eight of the first twenty ideas of the engine in use, eight of the first engine
-  (its lists are in `runs/creative/first_engine.json`), and eight things people named, spread evenly over their ratings.
+  (its lists are in `runs/creative/first_engine.json`), and eight answers of people as they wrote them, spread evenly over their
+  ratings. Answers that name the object are left out, because they cannot be moved.
 - Every idea stands in the list twice, once with its own object and once with another of the fifteen, drawn so that every object gets
-  as many as it gives. Every line has the same form, "a doorstop", whoever had the idea.
+  as many as it gives.
+- The engines' ideas are worded as people word theirs. In 89% of the cases that is the bare name, "doorstop", else "as a doorstop" or
+  "use it as a doorstop".
 - Two new raters mark all lines as before, without knowing that ideas were moved.
 - What the move costs is the share that works for the own object minus the share that works for the other.
 
@@ -454,7 +457,10 @@ fair to new ideas. Written before the list was made. The engine is the one that 
 |---|---|---|
 | H6 what the move costs the engine | half of what it costs people's ideas, and the interval above 0 | 0.80 to 0.50, so 0.30; people 0.90 to 0.45, so 0.45; passes |
 | the first engine, to see that the test can tell | less than the engine in use | 0.72 to 0.58, so 0.14 |
-| H4 in one form: works; originality; works and is new | 0.70; not below people's things; above them | 0.79; +0.45; 0.52 against 0.47 |
+| H4 again, worded like people: works; originality; works and is new | 0.70; not below people; above people | 0.79; +0.40; 0.52 against 0.45 |
 
 Where the numbers for the engines come from: the engine's own judge expects 0.85 to 0.50 for the engine in use and 0.71 to 0.58 for the
-first one. People's answers lose something here, because only the thing they name is shown and not the sentence around it.
+first one.
+
+Changed before any line was rated: at first every line was to be the bare name of a thing, also for people. That broke their
+answers ("a fishing", "a puke") and would have helped the engine, so people's answers stay as they were written.

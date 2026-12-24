@@ -12,7 +12,7 @@ picked at random are in it too; for H4 it is ten of the fixed list, the same for
 fifteen rated answers for other objects as an example of the scale, and gives every line two marks: works (0 or 1) and
 original (1 to 5). C2 is void when a rater agrees with people's own ratings of those answers less than 0.60.
 
-For H6 every line is the name of a thing, whoever had the idea, so that the form of a line does not tell its source.
+For H6 the model's ideas are worded as people word theirs, so that the form of a line tells less about its source.
 """
 
 import argparse
@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
-from creative_answers import ratings, thing
+from creative_answers import ratings
 from run_creative import OUT, commonest, correlation, first_ideas, memory, rounded, spread
 
 from brain.calc.creative import uses
@@ -35,6 +35,7 @@ from brain.calc.creative import uses
 RUDE = re.compile(r"sex|masturb|penis|dildo|vagin|porn|butt ?plug|anal\b|anus|suicid|murder|kill")  # some answers are; raters need not see them
 PEOPLE = {"rehearsal": 10, "confirm": 30, "fifteen": 20}  # answers of people per object
 MOVED = 8  # ideas per object and source for H6
+WORDED = {"": 843, "as": 43, "a": 31, "use it as": 14, "make": 11, "use as": 10}  # how often people put this before the thing, of the fifteen objects
 MASS = frozenset("art decor clothing furniture wood paper fire jewelry yarn artwork armor music firewood jewellery".split())
 
 
@@ -48,6 +49,12 @@ def phrase(thing: str) -> str:
     if thing in MASS or thing.split()[-1] in MASS or thing.endswith("s"):
         return thing
     return ("an " if thing[0] in "aeiou" else "a ") + thing
+
+
+def worded(thing: str, rng: random.Random) -> str:
+    """The idea as people write theirs: mostly the bare name, now and then "use it as a hat"."""
+    lead = rng.choices(list(WORDED), list(WORDED.values()))[0]
+    return f"{lead} {phrase(thing)}" if lead not in ("", "a") else phrase(thing) if lead else thing
 
 
 def spread_out(answers: list[tuple[str, float]], n: int, rng: random.Random) -> list[tuple[str, float]]:
@@ -108,28 +115,29 @@ def make_moved() -> None:
     m, rng = memory(), random.Random("blind moved")
     said = collections.defaultdict(list)
     for u in cr_data.fifteen(m.find):
-        if (t := thing(u.answer, m.ids)) and t != u.object and m.ids[t] in m.things and not RUDE.search(t):
-            said[u.object].append((t, u.score))
-    sources = {
+        if readable(a := " ".join(u.answer.lower().split())) and u.object not in a:
+            said[u.object].append((a, u.score))
+    engines = {
         "engine": json.loads((OUT / "confirm.json").read_text(encoding="utf-8"))["belongs"]["ideas"],
-        "first engine": json.loads((OUT / "first_engine.json").read_text(encoding="utf-8")), "people": said,
+        "first engine": json.loads((OUT / "first_engine.json").read_text(encoding="utf-8")),
     }
     objects, items = sorted(said), {}
-    for source, lists in sources.items():
+    for source in (*engines, "people"):
         ideas = {}
         for o in objects:
-            while source == "people" and (o not in ideas or len(set(ideas[o])) < MOVED):
-                ideas[o] = [t for t, _ in spread_out(said[o], MOVED, rng)]
-            ideas[o] = ideas[o] if source == "people" else rng.sample(lists[o], MOVED)
+            if source == "people":
+                while len(set(ideas.setdefault(o, []))) < MOVED:
+                    ideas[o] = [a for a, _ in spread_out(said[o], MOVED, rng)]
+            else:
+                ideas[o] = [worded(t, rng) for t in rng.sample(engines[source][o], MOVED)]
         for n in range(MOVED):
             while True:
                 others = rng.sample(objects, len(objects))
-                if all(p != o and m.ids[ideas[o][n]] != m.find(p) and not uses.itself(m, m.find(p), m.ids[ideas[o][n]]) for o, p in zip(objects, others)):
+                if all(p != o and p not in ideas[o][n] for o, p in zip(objects, others)):
                     break
             for o, p in zip(objects, others):
                 for where, place in ((o, "own"), (p, "moved")):
-                    name = ideas[o][n]
-                    items.setdefault((where, phrase(name)), {"thing": name, "from": []})["from"].append([source, place, o, n])
+                    items.setdefault((where, ideas[o][n]), {"from": []})["from"].append([source, place, o, n])
     order = list(items)
     rng.shuffle(order)
     path = folder("moved")
@@ -184,7 +192,7 @@ def read_moved() -> dict:
     return {
         "lines": len(key), "between raters": {"works": agree(0), "original": agree(1)}, **out,
         "H6 the engine's loss as a part of people's": part(pairs), "H6 95%": spread(pairs, part),
-        "marks": [[k["object"], k["thing"], k["from"], *(r[i] for r in raters)] for i, k in enumerate(key)],
+        "marks": [[k["object"], k["text"], k["from"], *(r[i] for r in raters)] for i, k in enumerate(key) if all(source != "people" for source, *_ in k["from"])],
     }
 
 
