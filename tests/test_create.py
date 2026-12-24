@@ -46,9 +46,10 @@ def test_a_korean_question_gets_ideas_with_reasons_and_the_way_they_took(create)
     assert out.startswith("물음  벽돌(brick)의 새 쓰임\n  뜻  brick  집을 짓는 네모난 돌.\n역할  creative_thinking  창의 사고  근거=")
     assert "  단계 5  기본 모드 네트워크로 돌아가 다른 방향을 찾음  ctx-a9-46v → ctx-9a\n" in out
     assert "계산  떠올리기=켜짐  쓸모 평가=켜짐  가치 매기기=켜짐  방향 바꾸기=켜짐\n" in out
-    anvil, doorstop = (next(line for line in out.split("생각  ")[1].splitlines() if thing in line) for thing in ("anvil", "doorstop"))
-    assert anvil.endswith("  벽돌(brick)이 그렇게 쓰였다는 글 4편, 돌(stone)을 그렇게 바꿔 쓴 답 90개")
-    assert doorstop.endswith("  돌(stone)을 그렇게 바꿔 쓴 답 9개, 벽돌(brick)이 그렇게 쓰였다는 글 7편")  # it was found along the way of people
+    rack, anvil, paperweight = (next(line for line in out.split("생각  ")[1].splitlines() if thing in line) for thing in ("rack", "anvil", "paperweight"))
+    assert rack.endswith("  벽돌(brick)이 그렇게 쓰였다는 글 40편, 닮은 돌(stone)이 그렇게 쓰였다는 글 20편")
+    assert anvil.endswith("  닮은 돌(stone)을 그렇게 바꿔 쓴 답 90개, 벽돌(brick)이 그렇게 쓰였다는 글 4편")
+    assert paperweight.endswith("  여러 물건을 그렇게 바꿔 쓴 답 35개, 벽돌(brick)을 그렇게 바꿔 쓴 답 30개")  # each came another way
 
 
 def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory):
@@ -56,7 +57,7 @@ def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory)
     things = [memory.find(re.sub(r".*\((.*)\)", r"\1", name)) for name in ideas(out)]
     assert len(things) == 5
     assert numbers(out, "될 확률") == [round(uses.works(memory, brick, t), 2) for t in things]
-    assert numbers(out, "독창성") == [round(uses.clues(memory, brick, t)["new"], 1) for t in things]
+    assert numbers(out, "독창성") == [round(uses.new(memory, brick, t), 1) for t in things]
     assert min(numbers(out, "될 확률")) >= IDEAL["uses"].strict > 0
 
 
@@ -65,17 +66,17 @@ def test_the_same_question_in_english_gets_the_same_ideas(create):
 
 
 def test_an_idea_that_goes_by_the_name_of_the_object_or_of_an_earlier_one_is_not_said(create, monkeypatch):
-    assert ideas(create("uses", "벽돌")[1]) == ["걸이(rack)", "anvil", "문 버팀쇠(doorstop)", "블록(block)", "선반(shelf)"]
+    assert ideas(create("uses", "벽돌")[1]) == ["걸이(rack)", "anvil", "paperweight", "블록(block)", "선반(shelf)"]
     monkeypatch.setattr(korean, "hand", lambda: {"names": {"anvil": "선 반"}, "asked": {}})  # and the memory calls the rack so, too, and the block a 벽돌
-    assert ideas(create("uses", "벽돌")[1]) == ["선반(rack)", "doorstop"]
-    assert ideas(create("uses", "벽돌", "-n", "2")[1]) == ["선반(rack)", "doorstop"]  # still as many as were asked for
+    assert ideas(create("uses", "벽돌")[1]) == ["선반(rack)", "paperweight"]
+    assert ideas(create("uses", "벽돌", "-n", "2")[1]) == ["선반(rack)", "paperweight"]  # still as many as were asked for
     assert ideas(create("uses", "brick", "-n", "1")[1]) == ["선반(rack)"]
 
 
 def test_the_question_keeps_the_name_it_was_asked_by(create):
     out = create("uses", "전돌")[1]
     assert out.startswith("물음  전돌(brick)의 새 쓰임\n  뜻  brick  바닥에 까는 벽돌.\n  같이 묶인 말  벽돌  (영어로는 brick 한 낱말이라서 기억이 가르지 못합니다)\n역할  ")
-    assert "전돌(brick)이 그렇게 쓰였다는 글 7편" in out and "벽돌(brick)" not in out
+    assert "전돌(brick)이 그렇게 쓰였다는 글 4편" in out and "벽돌(brick)" not in out
     assert ideas(out) == ideas(create("uses", "벽돌")[1])
 
 
@@ -193,8 +194,8 @@ def test_a_likeness_shows_how_well_it_goes_how_far_it_is_and_who_says_so(ask):
     code, out, err = ask("like", "느린", "기차")
     assert (code, err) == (0, "")
     assert out.startswith("물음  느린(slow) 기차(train)의 비유\n  뜻  slow  움직임이 빠르지 않다.\n  뜻  train  선로 위를 달리는 차.\n역할  ")
-    assert "  1  snail  어울릴 확률 0.52  거리 1.00  책이 그렇게 견준 횟수 80, 그 성질에서 이것을 떠올린 사람 5%\n" in out
-    assert "  2  tram  어울릴 확률 0.80  거리 0.30  책이 그렇게 견준 횟수 80, 그렇다고 설명한 사람 60%\n" in out
+    assert "  1  snail  어울릴 확률 0.87  거리 1.00  웹 글이 그렇게 견준 횟수 80, 그 성질에서 이것을 떠올린 사람 5%\n" in out
+    assert "  2  tram  어울릴 확률 0.89  거리 0.30  웹 글이 그렇게 견준 횟수 80, 그렇다고 설명한 사람 60%\n" in out
 
 
 def test_as_many_likenesses_as_were_asked_for(ask):
@@ -204,7 +205,7 @@ def test_as_many_likenesses_as_were_asked_for(ask):
 def test_a_reason_too_weak_to_print_is_none(cli, likeness_file, alter):
     weak = "update edge set w = 0.004 where kind = 'assoc' and a = (select id from word where text = 'slow') and b = (select id from word where text = 'snail')"
     out = cli("create", "--memory", str(alter(likeness_file, weak)), "like", "느린", "기차")[1]
-    assert "  1  snail  어울릴 확률 0.52  거리 1.00  책이 그렇게 견준 횟수 80, 뜻이 가까움 0.30\n" in out
+    assert "  1  snail  어울릴 확률 0.87  거리 1.00  웹 글이 그렇게 견준 횟수 80, 뜻이 가까움 0.30\n" in out
 
 
 def test_what_goes_by_the_name_of_the_thing_is_no_likeness_of_it(ask, monkeypatch):
@@ -239,11 +240,12 @@ def test_the_quality_is_as_many_words_as_make_one_but_leaves_one_for_the_thing(a
     assert ask("like", "느린기차")[1].startswith("물음  느린(slow) 기차(train)의 비유\n")
 
 
-def test_a_memory_from_before_the_comparisons_says_so(cli, likeness_file, alter):
-    old = str(alter(likeness_file, "delete from edge where kind = 'as'"))
-    code, out, err = cli("create", "--memory", old, "like", "느린", "기차")
-    assert (code, out) == (2, "") and "비유를 넣기 전에 만든 것" in err and "tools/build_creative.py" in err
-    assert cli("create", "--memory", old, "uses", "벽돌")[0] == 0
+@pytest.mark.parametrize("change", ["delete from about where key = 'layout'", "update about set value = '6' where key = 'layout'", "alter table thing drop column rare"])
+def test_a_memory_of_an_older_engine_says_so(cli, likeness_file, alter, change):
+    old = str(alter(likeness_file, change))
+    for question in (("like", "느린", "기차"), ("uses", "벽돌"), ("apart",)):
+        code, out, err = cli("create", "--memory", old, *question)
+        assert (code, out) == (2, "") and ("예전 엔진" in err or "읽을 수 없습니다" in err) and "tools/build_creative.py" in err
 
 
 def test_an_english_likeness_is_asked_without_its_articles(ask):
@@ -252,10 +254,10 @@ def test_an_english_likeness_is_asked_without_its_articles(ask):
     assert out == ask("like", "slow train")[1] and ideas(out) == ideas(ask("like", "느린 기차")[1])
 
 
-@pytest.mark.parametrize("cut, gone, left", [("ctx-10d:ctx-10v", "가치 매기기", "tram"), ("ctx-10r:ctx-10d", "쓸모 평가", "night train")])
+@pytest.mark.parametrize("cut, gone, left", [("ctx-10d:ctx-10v", "가치 매기기", "snail"), ("ctx-10r:ctx-10d", "쓸모 평가", "night train")])
 def test_a_likeness_takes_the_same_stages_as_a_use(ask, cut, gone, left):
-    out = ask("--cut", cut, "like", "느린", "것" if left == "night train" else "기차", "-n", "30")[1]
-    assert f"{gone}=꺼짐" in out and (left in ideas(out) if left == "night train" else left == ideas(out)[0])
+    whole, out = (ask(*more, "like", "느린", "것", "-n", "30")[1] for more in ((), ("--cut", cut)))
+    assert f"{gone}=꺼짐" in out and ideas(whole) == ["tram", "snail"] and left in (ideas(out) if left == "night train" else ideas(out)[0])
 
 
 @pytest.mark.parametrize("args, reason", [

@@ -135,18 +135,18 @@ def measure_link(pool, confirm: bool) -> dict:
     }
 
 
-# ---- judge: B1, B2, B3
+# ---- judge: B1, B2
 
 
-def rate(job: tuple[str, str]) -> tuple[float, float]:
+def rate(job: tuple[str, str]) -> float:
     m = memory()
-    i = m.find(job[0])
-    return judge.new(m, i, job[1]), judge.suits(m, i, job[1])
+    return judge.new(m, m.find(job[0]), job[1])
 
 
 def measure_judge(pool, confirm: bool) -> dict:
+    """B3, whether an answer is valid at all, was asked of a part of the judge that the seventh round removed (commit 9cb62e4 has it)."""
     said = cr_data.uses(confirm)
-    marks = [new for new, _ in pool.map(rate, [(u.object, u.answer) for u in said], chunksize=50)]
+    marks = list(pool.map(rate, [(u.object, u.answer) for u in said], chunksize=50))
     people, objects = collections.defaultdict(list), collections.defaultdict(list)
     for u, new in zip(said, marks):
         people[u.person].append((new, u.score))
@@ -160,17 +160,9 @@ def measure_judge(pool, confirm: bool) -> dict:
     if not confirm:
         return out
     bowl = cr_data.bowl()
-    both = list(pool.map(rate, [("bowl", a) for a, _ in bowl], chunksize=50))
-    pairs = [(new, statistics.fmean(marks)) for (new, _), (_, marks) in zip(both, bowl)]
-    fits = lambda want: [suits for (_, suits), (_, marks) in zip(both, bowl) if want(marks)]
-    valid, invalid, doubted = fits(lambda x: min(x) > 0), fits(lambda x: max(x) == 0), fits(lambda x: min(x) == 0)
-    rng = random.Random(0)
-    curve = sorted(under_curve(rng.choices(valid, k=len(valid)), rng.choices(invalid, k=len(invalid))) for _ in range(DRAWS // 4))
+    pairs = list(zip(pool.map(rate, [("bowl", a) for a, _ in bowl], chunksize=50), (statistics.fmean(marks) for _, marks in bowl)))
     return out | {
         "bowl answers": len(bowl), "B2 correlation": correlation(pairs), "B2 95%": spread(pairs, correlation),
-        "B3 area": under_curve(valid, invalid), "B3 95%": [curve[int(len(curve) * q)] for q in (0.025, 0.975)],
-        "B3 valid and invalid": [len(valid), len(invalid)],
-        "area when one rater said invalid": under_curve(valid, doubted),
         "published judges": {n: correlation(cr_data.published(n)) for n in ("SemDis_MEAN", "ocs-main", "t5-base", "gpt-ft-ada", "gpt-ft-babbage", "gpt-ft-curie")},
     }
 
@@ -260,8 +252,7 @@ def half_and_half(told: dict[str, dict[int, set[str]]], seed: int) -> tuple[floa
 
 
 def measure_belongs(pool, confirm: bool) -> dict:
-    """On the fifteen things nobody read before, or on the choosing objects. There the measure leans against the engine,
-    which knows what people said about the other objects; bench/creative_repair.py does without."""
+    """On the fifteen things nobody read before, or on the choosing objects."""
     m = memory()
     said = cr_data.fifteen(m.find) if confirm else [cr_data.Use(o, str(i), None, a, s) for i, (o, a, s) in enumerate(ratings()) if o != "backpack"]
     told = things_in((u.object, u.person, u.answer) for u in said)
@@ -273,7 +264,7 @@ def measure_belongs(pool, confirm: bool) -> dict:
     shared = [len(set(ideas[a]) & set(ideas[b])) / 20 for a in objects for b in objects if a < b]
     fixed = own_and_other({o: commonest() for o in objects}, told)
     marks = list(pool.map(rate, [(u.object, u.answer) for u in said], chunksize=50))
-    pairs = [(new, u.score) for u, (new, _) in zip(said, marks)]
+    pairs = [(new, u.score) for u, new in zip(said, marks)]
     return {
         "answers": len(said), "objects": len(objects),
         "H1 belongs": difference(rows), "H1 95%": spread(rows, difference), "own and other": [statistics.fmean(c) for c in zip(*rows)],

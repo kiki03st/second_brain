@@ -1,0 +1,1477 @@
+# Derived from ATOMIC 2020 (https://github.com/allenai/comet-atomic-2020, Hwang et al. 2021), which is licensed under CC-BY: what its phrases turn things into, counted.
+acetone	shirt 1
+acrylic	nail 1, stamp 1
+ad	toilet paper 1
+advertisement	collage 1, decoration 1, paper 1
+aerator	bubble bath 1, weapon 1
+air mattress	castle 1
+air pump	fan 1
+aircraft	museum 1
+airplane	paperweight 1
+alarm	song 1
+alarm clock	magnet 1, noise 1, outfit 1, picture frame 1
+album	coaster 1, gift 1
+alcohol	gift 1, insecticide 1
+alley	slip 1
+aloe	medicine 1
+ammunition	decoration 1, necklace 1
+amplifier	box 1
+anchor	weight 1
+animal	backpack 1, gift 1, horse 1, kid 1, pet 1, puppet 1
+antacid	candy 1
+antenna	bridge 1, pointer 1, stick 1, weapon 1
+apartment	house 1, office 1, space 1
+apparatus	chemical 1, paperweight 1, robot 1
+apparel	costume 3, blanket 1, carpet 1, flag 1, pillow 1
+apple	bong 1, breakfast 1, paperweight 1, slice 1, stamp 1
+apple pie	gift 1
+appliance	robot 2, course 1, gift 1, pot 1, weight 1
+applicator	sponge 1, straw 1
+appointment book	doorstop 1, tray 1
+apron	cape 1
+aquarium	diorama 1, terrarium 1
+arcade	ramp 1
+armored vehicle	shield 1
+arms	wall 1
+arrow	chopstick 1
+art	coaster 1
+article	bookmark 1, scrapbook 1
+artwork	gift 1, investment 1
+ashtray	frisbee 1, hat 1
+assignment	toilet paper 1
+attire	costume 6, blanket 2, comforter 1, pillow 1, pillowcase 1, scarecrow 1, scarf 1, toilet paper 1, wallet 1
+auto	planter 1, wall 1
+automobile	fire 1
+avocado	smoothie 1, tree 1
+award	prop 1
+awning	store 1
+axe	tree 1
+baby powder	drug 1, snow 1
+backpack	doorstop 1, pillow 1, umbrella 1
+badge	arrest 1, award 1, costume 1, frisbee 1, label 1, net 1, quilt 1
+bag	blanket 3, glove 3, pillow 3, gift 2, hat 2, poncho 2, puppet 2, wallet 2, accessory 1, balloon 1, bandage 1, bib 1, bird 1, blind 1, bowl 1, collector 1, cover 1, decoration 1, deposit 1, doorstop 1, drop 1, holder 1, luggage 1, mask 1, napkin 1, overnight bag 1, pack 1, pad 1, parachute 1, purse 1, quilt 1, raincoat 1, rug 1, sculpture 1, shaker 1, shoe 1, shopping bag 1, skirt 1, sleeping bag 1, tarp 1, tent 1, umbrella 1, weapon 1, wrapping paper 1
+baggage	pillow 1
+bail	toy 1
+bait	meal 1
+baking tray	sculpture 1, shield 1
+bale	ladder 1
+ball	bowling ball 2, pit 2, gift 1, massage 1, pillow 1, projectile 1, snowman 1, statue 1
+balloon	decor 1
+ballot	airplane 1, football 1, toilet paper 1, tool 1
+ballot box	holder 1
+banana	banana split 1
+banana peel	napkin 1
+band	ball 2, ammo 1, container 1, gun 1, musical instrument 1, necklace 1, tourniquet 1
+bandage	eyepatch 1, napkin 1, sack 1, sticker 1
+bank account	bank 1, investment 1
+bank card	star 1
+bankbook	wallet 1
+banner	fort 1, slide 1
+bar	weapon 2, box 1, drumstick 1, figure 1, fishing rod 1, holder 1, igloo 1, sculpture 1, shoe 1, snack 1, structure 1, wall 1
+barbell	doorstop 1, weapon 1
+barrel	planter 1, table 1
+barrier	exercise 1
+base	exercise 1, path 1
+baseball	ashtray 1, hammer 1, head 1, ornament 1, paperweight 1
+baseball bat	doorstop 1, firewood 1
+baseball cap	scarecrow 1
+baseball glove	decoration 1, hat 1
+basket	hat 2, carrier 1, seat 1
+basketball	cereal bowl 1
+basketball hoop	gate 1, planter 1, trash 1
+bassinet	decoration 1, gift 1, heirloom 1
+bat	pet 1, stake 1
+bath	lot 1
+bath mat	pillow 1
+bath towel	pillow 3, curtain 1
+bathrobe	costume 1, rag 1
+batter	cake 1
+battery	paperweight 3, fire 1, rolling pin 1
+batting	confetti 1, scrapbook 1
+beach chair	fort 1
+beachball	decoration 1, seat 1
+beacon	doorbell 1
+bead	ammo 1, bracelet 1, decoration 1, headpiece 1, keepsake 1, necklace 1
+beam	battering ram 1, frame 1, signal 1
+bean	drink 1, meal 1, weight 1
+beanbag	ammunition 1, chair 1
+beanie	bowl 1, hat 1
+bed	cushion 1, footrest 1, gift 1, pillow 1, playpen 1, prop 1, sled 1, trampoline 1
+bed sheet	costume 1, headdress 1, strip 1, toga 1
+bedding	cape 1, curtain 1, nest 1, outfit 1
+bedroll	pillow 1
+bedroom	library 1, nursery 1, office 1, walk 1
+bedspread	backdrop 1, banner 1, costume 1, fort 1
+beef	patty 2, bait 1, meatball 1
+beehive	farm 1
+beeper	accessory 1
+beer	beverage 1, christmas gift 1, gift 1, soup 1
+beer bottle	vase 2
+bell	cup 1, decoration 1, holder 1, planter 1, song 1
+belt	bracelet 1, camera 1, dog collar 1, lasso 1, necktie 1, strap 1, tapestry 1, treadmill 1
+bench	decor 2, fort 2, chair 1
+berry	back 1, pie 1, snack 1
+beverage	fluid 1, gift 1, ring 1
+bib	apron 1, blanket 1, confetti 1, hat 1, potholder 1, target 1, toilet paper 1
+bible	noise 1
+bifocals	accessory 1
+bikini	rope 1, scarecrow 1
+bill	airplane 3, bird 1, bookmark 1, chain 1, confetti 1, gift 1, paper 1, payment 1, ring 1, swan 1, tip 1
+bin	chair 2, face mask 1, fort 1, sculpture 1
+bird	hat 1, pet 1, pillow 1
+birdhouse	decor 1, dollhouse 1
+birdseed	bedding 1, pebble 1, snack 1
+birth certificate	collage 1, paper 1
+birthday card	airplane 1, collage 1, tent 1, tower 1
+biscuit	baseball 1
+bishop	ornament 1
+blade	weapon 2, cutter 1, decor 1, gravestone 1, knife 1, lever 1, marker 1
+blanket	cover 3, cape 2, tablecloth 2, carpet 1, collage 1, curtain 1, flag 1, fort 1, gift 1, kindling 1, pillow 1, rug 1, toga 1
+blazer	pattern 1, pillow 1
+bleach	drinking water 1
+blender	smoothie 1
+blinker	counter 1
+block	weight 2, barrier 1, firewood 1, lubricant 1, tower 1, wall 1, weapon 1
+blocker	makeup 1
+blood	prop 2
+blouse	cape 1, flag 1, strip 1, towel 1
+blow dryer	doorstop 1, paperweight 1
+blower	pile 1
+blueprint	building 1, coaster 1, house 1
+board	sign 3, table 3, tray 3, chair 2, house 2, airplane 1, bonfire 1, bridge 1, chessboard 1, coffee table 1, cutting board 1, deck 1, decoration 1, doghouse 1, door 1, fan 1, fence 1, fort 1, frame 1, headboard 1, kite 1, mural 1, paneling 1, pattern 1, shed 1, surfboard 1, tree house 1, video 1, wall 1, weapon 1
+body armor	costume 1
+bologna	sandwich 2, mask 1
+bolt	art 1, robot 1, watch 1
+bond	gift 1
+bone	club 1, decoration 1
+bong	paperweight 1, vase 1
+book	decoration 3, doorstop 3, gift 3, paperweight 3, seat 3, coaster 2, confetti 2, kindling 2, step stool 2, airplane 1, album 1, buck 1, calendar 1, christmas card 1, christmas gift 1, fort 1, fuel 1, hat 1, journal 1, note 1, origami 1, paper 1, pillow 1, prop 1, shelf 1, stand 1, stopper 1, stuffing 1, surface 1, tower 1, weapon 1, wrapping paper 1
+book bag	purse 2
+bookcase	fort 1, run 1
+booklet	kindling 2, paper 2, apron 1, liner 1, origami 1, toilet paper 1, weapon 1
+bookmark	airplane 1, bracelet 1, frame 1, gift 1, poster 1, sound 1
+bookshelf	shelf 2, canvas 1, decor 1
+boot	flowerpot 2, bookend 1, doorstop 1, gift 1, glove 1, holder 1, mitten 1, padding 1, weapon 1
+booth	library 1, phone call 1
+booze	lamp 1
+border	frame 1, wall 1
+bottle	vase 2, weapon 2, candle 1, cookie cutter 1, paperweight 1, rattle 1, salad dressing 1, shaker 1, water bottle 1, whisky 1, xylophone 1
+bouquet	compost 1, fuel 1, gift 1
+bow	decor 1, toy 1
+bowel	decor 1, footbath 1
+bowl	helmet 4, birdbath 2, casserole 1, drum 1, frisbee 1, guideline 1, hat 1, lampshade 1, terrarium 1
+bowling ball	gift 1, planter 1
+box	fort 5, bed 2, holder 2, house 2, prop 2, toy 2, artwork 1, briefcase 1, cake 1, call 1, cathouse 1, decoration 1, decoy 1, doghouse 1, footbath 1, fortress 1, gift 1, kindling 1, mold 1, music box 1, oven 1, pan 1, paperweight 1, picture frame 1, piggy bank 1, playhouse 1, seat 1, ship 1, sled 1, space 1, stand 1, step stool 1, steps 1, table 1, vase 1
+bra	slingshot 2, accessory 1, container 1, hat 1
+brace	prop 1
+bracelet	gift 1, tackle 1
+braces	accessory 1, weapon 1
+bracket	paperweight 1
+braid	hairstyle 1
+brake	stop 1
+brake pedal	necklace 1
+branch	weapon 2, arm 1, arms 1, firewood 1, instrument 1, sword 1, wand 1, whip 1
+brass knuckles	paperweight 1
+bread	sandwich 2, art 1, ashtray 1, base 1, bowl 1, sculpture 1, toast 1
+breadbox	box 1
+break	noise 1
+breath	bouquet 1, corsage 1
+breeches	scarecrow 1
+brick	doorstop 2, wall 2, weapon 2, chalk 1, fort 1, holder 1, house 1, paperweight 1, shelf 1, stopper 1, walkway 1
+bridle	costume 1, prop 1
+broccoli	salad 1
+brochure	airplane 1, gift 1
+broom	prop 3, weapon 2, decoration 1
+brownie	base 1, dessert 1
+brush	baton 1, chopstick 1, painting 1, paperweight 1, sculpture 1
+bubble bath	lubricant 1, pile 1
+bubbly	volcano 1
+buck	collage 1
+bucket	helmet 2, basket 1, drum 1, hat 1, step stool 1, stool 1, weapon 1
+buckle	weapon 1
+building	barrier 1, display 1
+bullet	ammo 1, ammunition 1, weight 1
+bulletin board	dart board 1
+bulletproof vest	costume 1
+bun	sandwich 2
+burrito	snack 1
+bus	billboard 1, room 1, unit 1
+bus ticket	gift 1
+business card	airplane 1, bookmark 1, house 1, paper 1
+button	buzzer 1, sound 1
+buzzer	alarm 2, beat 1, noise 1
+cabinet	decoration 1
+cable	belt 2, jump rope 2, leash 1, tie 1
+cafe	trip 1
+cage	decoration 1
+cake	puck 1
+cake mix	birthday cake 1, cake 1, mask 1, paint 1
+calculator	graph 1, letter 1, robot 1
+calendar	note 1
+calender	gift 1
+camera	collage 1, doorstop 1, gift 1, hammer 1, jewelry 1, ornament 1, phone 1, prop 1, video 1, weapon 1
+camouflage	costume 1
+campfire	fire 1
+can	alarm 1, cathouse 1, cooler 1, explosion 1, phone 1, star 1, stool 1, unit 1
+candle	weapon 1
+candy	gift 2
+cane	fishing pole 1
+canine	pet 1
+canister	candle 1
+cannabis	medicine 1
+cannon	ship 1
+canopy	tent 1
+canvas	blanket 1, camouflage 1, dress 1, surface 1
+canvass	cloth 1, dress 1, walkway 1
+cap	puck 2, bag 1, bed 1, costume 1, gift 1, holder 1, scarecrow 1, sculpture 1, sign 1, stocking 1, table 1, tower 1
+cape	bed sheet 1, chalkboard 1, cloth 1, costume 1, cover 1, skirt 1, tent 1
+car	desk 1, display 1, gift 1, payment 1, planter 1, prize 1, shed 1, strap 1, taxi 1, transport 1, transportation 1, workroom 1
+car door	awning 1, platter 1
+car seat	stroller 1
+carbon	element 1
+card	coaster 3, confetti 3, house 3, airplane 2, bookmark 2, gift 2, kindling 2, payment 2, adult 1, art 1, book 1, canvas 1, card game 1, container 1, doll 1, eating 1, fan 1, flashcard 1, fuel 1, game 1, hat 1, lot 1, mess 1, note 1, paper 1, prize 1, puck 1, scoop 1, screwdriver 1, stand 1, straightedge 1, tent 1, ticket 1, wallet 1, weapon 1, wrapper 1
+card game	house 1
+cardboard	fort 2, board 1, castle 1, clubhouse 1, costume 1, doghouse 1, sign 1
+carpet	mat 1
+carport	room 1, tent 1
+carrier	bark 1, board 1, briefcase 1, purse 1, table 1
+carrot	cake 1
+cart	bed 1, frame 1, wagon 1
+carton	bed 1, birdhouse 1, chair 1, fort 1, pad 1
+cartridge	paperweight 1, prop 1, robot 1
+cash	cover 1, wallpaper 1
+cash register	toy 1
+cashbox	box 1, doorstop 1, step stool 1
+casing	fort 1
+casserole	meal 1
+cast	copy 1
+castle	house 2, boat 1
+cat	pillow 1
+catalog	book 1, collage 1
+catheter	bow 1, prop 1, tube 1
+catsup	blood 1
+cell	organism 1, weight 1
+cellar	den 1
+cellphone	call 1, clock 1, coaster 1, flashlight 1, paperweight 1, phone call 1, weapon 1
+cement	backstop 1, fence 1, pipe 1, sidewalk 1, statue 1, wall 1
+cent	earring 1, paperweight 1
+centrifuge	weapon 1
+cereal	dessert 1, fertilizer 1, snack 1
+cereal box	box 1, costume 1
+certificate	airplane 1, ball 1, trophy 1
+certification	swan 1, toy 1, trainer 1
+chain	weapon 3, art 1, belt 1, bracelet 1, gift 1, jewelry 1, necklace 1, swing 1, whip 1
+chair	bed 2, fort 1, gift 1, snow 1, tent 1, throne 1
+chalk	barrier 1, crosswalk 1, makeup 1, picture 1
+chalkboard	bridge 1, canvas 1, coaster 1
+champagne	cocktail 1, drink 1, noise 1, weapon 1
+charger	paperweight 1
+chart	art 1, curtain 1, dart board 1, dustpan 1, hat 1, kindling 1, paper 1, picture 1, plate 1, poster 1, song 1
+check	award 1, boat 1, costume 1, gift 1, payment 1
+checkbook	payment 1
+checklist	guide 1
+cheese	chip 1, decoration 1, lunch 1, ornament 1, sandwich 1, sauce 1
+chemical	tonic 1, volcano 1
+chessboard	cutting board 1, doorstop 1, tabletop 1
+chest	bed 1
+chicken	bait 1, main course 1, omelette 1, pet 1, seasoning 1
+china	clock 1, decoration 1, frisbee 1, mosaic 1
+chips	snack 2, layer 1, recipe 1, topping 1
+chisel	ice pick 1, screwdriver 1, weapon 1
+chlorine	weapon 1
+chloroform	oil 1, solvent 1
+chocolate	gift 2, sculpture 1
+choir	team 1
+chop shop	truck 1
+chopstick	ornament 1, stake 1
+chow	fertilizer 1
+christmas tree	decoration 1, gift 1, pine 1, wreath 1
+church	bookstore 1
+cigarette	card 1, chimney 1, nest 1, wallet 1
+cilantro	garden 1
+cinnamon	fire 1
+clarinet	decoration 1
+class	sculpture 1
+classroom	hall 1, nursery 1
+claw	backscratcher 1
+clay	pot 2, bowl 1, sculpture 1
+cleat	decoration 1, painting 1, projectile 1
+cleaver	prop 1
+clip	backscratcher 1, brace 1, paper clip 1
+cloak	blanket 1
+clock	alarm 1, decor 1, doorstop 1, frisbee 1, rapper 1
+closet	bedroom 1, office 1, temple 1
+cloth	diaper 2, headband 2, quilt 2, bedding 1, blanket 1, compress 1, decor 1, decoration 1, dolly 1, mat 1, napkin 1, ocean 1, pair 1, pillow 1, puppet 1, rag 1, toilet paper 1, volcano 1
+clothes	costume 8, blanket 4, quilt 3, tent 3, cape 2, flag 2, gift 2, pillow 2, rag 2, scarecrow 2, uniform 2, bag 1, bed 1, bonfire 1, camouflage 1, entrance 1, hat 1, insulation 1, layer 1, napkin 1, parachute 1, pumpkin 1, rope 1, toilet paper 1, torch 1, towel 1
+clothespin	clip 1, earring 1
+clothing	costume 3, quilt 3, blanket 2, pillow 2, art 1, awning 1, fort 1, mitten 1, party 1, pillowcase 1, poser 1, rag 1, rope 1, rug 1, sock 1, string 1, tent 1, umbrella 1, uniform 1
+clove	decoration 1
+club	doorstop 1
+clutch	stocking 1
+clutter	gift 1, maze 1, wall 1
+coal	fuel 1, gift 1, light 1
+coaster	coin 1, frisbee 1
+coat	blanket 2, costume 1, doctor 1, mat 1, seat 1, wig 1
+coat hanger	antenna 1, slingshot 1
+cobweb	decoration 1, pet 1, yarn 1
+cocoa	dirt 1
+coffee	compress 1, enema 1, prop 1
+coffee bean	grinding 1
+coffee can	bank 1, drum 1, tin 1
+coffee filter	card 1, face mask 1
+coffee mug	decoration 1
+coffeepot	flowerpot 1, gift 1, planter 1
+coin	necklace 2, decoration 1, earring 1, investment 1, magnet 1, musical instrument 1, payment 1, toy 1
+collar	belt 2, bow tie 1, chain 1, decoration 1, necklace 1, wrap 1
+cologne	gift 1
+comb	decoration 1
+comforter	fort 2, cape 1, gift 1, rug 1, tapestry 1, teepee 1, tent 1
+commode	display 1
+company	ad 1
+compartment	boat 1
+compass	decoration 1, paperweight 1
+compress	gift 1
+computer	engine 1, file 1, mirror 1, paperweight 1, record 1, tv 1
+computer mouse	ball 1
+computer screen	paperweight 1
+concrete	island 1, seat 1, sidewalk 1, table 1, walkway 1, wall 1, wheel 1
+cone	hat 2, arrow 1, bra 1, gift 1, prop 1, sculpture 1, topping 1
+confection	gift 2, house 2
+console	beanbag 1, christmas gift 1, computer 1, dinner table 1, display 1, doorstop 1, gift 1, heater 1, paperweight 1, plate 1, table 1, tabletop 1
+contact	slide 1
+container	hat 2, mold 2, castle 1, confetti 1, cookie jar 1, drum 1, fort 1, kindling 1, organizer 1, paperweight 1, piggy bank 1, platform 1, step stool 1, watering 1
+contract	basket 1, insulation 1, kindling 1, tube 1
+contractor	deck 1, house 1
+controller	decor 1, decoy 1
+convertible	hairstyle 1
+conveyor	surfboard 1, wave 1
+conveyor belt	belt 1
+cookbook	gift 2, blog 1, notebook 1, paperweight 1
+cooker	turkey 1
+cookie	house 1
+cookie cutter	stencil 1
+cookware	cake 1, heirloom 1
+cooler	aquarium 1, sandbox 1
+copy	kindling 1, money 1
+cord	belt 1, decoration 1, exercise 1, fishing line 1, hammock 1, lamplight 1, leash 1, ponytail 1, rope 1, shoelace 1, tie 1, toy 1, whip 1
+corkscrew	decoration 1, spring 1, weapon 1
+corn	popcorn 1, rattle 1
+corner	chart 1
+corpse	decoration 1
+costume	blanket 1, kid 1, monster 1, pajama 1, parachute 1, pillow 1
+cot	bed 1
+cotton	animal 1, fabric 1, flower 1
+couch	prop 1, weapon 1
+counter	box 1, shelter 1, wheel 1
+country	president 1
+coupon	collage 1
+cover	blanket 2, dress 2, apron 1, barrier 1, bedspread 1, curtain 1, fort 1, hat 1, mitten 1, pillow 1, pillowcase 1, place mat 1, slide 1
+coverall	outfit 1
+cow	pet 1
+cracker	crust 1, house 1, meal 1, snack 1
+crank	doorstop 1, radio 1
+crate	bookshelf 1, chair 1
+crayon	candle 1, drawing 1, gift 1, lipstick 1, tower 1
+cream	lubricant 1
+cream cheese	bait 1, cheesecake 1
+creamer	beverage 1, paste 1
+crib	kennel 1
+croissant	prop 1, sandwich 1, snack 1
+crop	accessory 1
+cross	necklace 1
+crowbar	paperweight 1, walking stick 1
+crown	base 1, box 1, centerpiece 1, topper 1
+crumb	agent 1
+crust	frisbee 1, hat 1, potpie 1
+crutch	decoration 1, weapon 1
+crystal ball	ornament 1, prop 1
+cube	weapon 1
+cucumber	popsicle 1, salad 1, soup 1
+cuff	bracelet 1, weapon 1
+cup	hat 2, tower 2, ashtray 1, bulge 1, cake 1, castle 1, fixture 1, gift 1, glove 1, lamp 1, pot 1, sculpture 1, stand 1, vase 1
+cupboard	bed 1, bench 1
+cupcake	gift 1
+curler	crepe 1, egg roll 1, sandwich 1, soldering iron 1
+curling iron	weapon 1
+currency	souvenir 2, airplane 1, animal 1, confetti 1, gift 1, money 1, swan 1
+curtain	divider 1, flooring 1
+cushion	bed 1, fort 1, nest 1, noise 1, video 1
+cutlery	decor 1, drumstick 1, fan 1, wreath 1
+cutter	anchor 1, cube 1, decoration 1, gift 1, knife 1, slice 1, weapon 1, wheel 1
+cutting board	surface 1
+dagger	knight 1
+dandelion	bouquet 1, salad 1
+darkroom	closet 1
+dartboard	tray 1
+debit card	dough 1, payment 1, tab 1
+deck	oasis 1
+decoration	prop 1
+deed	animal 1, plane 1
+den	room 1
+denture	costume 1
+desk	bed 2, table 2, base 1, cathouse 1, dinner table 1, paperweight 1, stand 1
+diagram	exhibit 1
+dial	call 1, phone call 1, stencil 1
+diaper	cake 2, cushion 1, pillow 1, towel 1, turban 1
+diary	coaster 1, haiku 1, paperweight 1
+dice	noisemaker 1
+dictionary	paperweight 1, weight 1
+dime	collection 1
+dinner table	den 1
+dinnerware	frisbee 1
+diploma	airplane 2, collage 1, jigsaw puzzle 1
+dipstick	stick 1, sword 1
+dirt bike	video 1
+disc	coaster 2, frisbee 2, chime 1, decor 1
+dish	frisbee 4, hat 2, gift 1, holder 1, potholder 1, side dish 1, tower 1, tv show 1
+dishcloth	flag 1, gift 1, napkin 1, rag 1
+disk	charger 1, coaster 1, ornament 1
+dispenser	paperweight 2, tap 1
+display	box 1, mat 1, terrarium 1
+ditch	moat 1
+diving board	lookout 1
+document	evidence 2, ball 1, kite 1, napkin 1, spreadsheet 1, toilet paper 1
+dog collar	accessory 1, bracelet 1, costume 1
+dollar	gift 2, decoration 1, paper 1, ring 1, tip 1
+dolly	bookend 1, doorstop 1, ride 1
+dominoes	drawing 1, trail 1
+donut	dollhouse 1, paperweight 1, robot 1
+door	tabletop 2, boat 1, coffee table 1, desk 1, firewood 1, headboard 1, plank 1, sled 1, table 1
+doorknob	brace 1, button 1
+doormat	costume 1, fan 1
+doughnut	game 1, snack 1
+drainpipe	length 1, playground 1, vase 1
+drape	darkroom 1
+drawers	holder 1
+drawing	decoration 1, portrait 1
+dress	gift 2, tent 2, blanket 1, costume 1, curtain 1, decoration 1, flag 1, hammock 1, outfit 1, rope 1, strip 1, tablecloth 1, umbrella 1
+dresser	prop 1
+drink	cocktail 1, ice pack 1
+drive	bookmark 1, drop 1, key 1, plug 1, weapon 1
+driveway	basketball court 1, ramp 1
+drop	candy 2
+drum	doorstop 1, stool 1
+drumstick	chopstick 1, crutch 1, kindling 1, picture frame 1
+dryer	barrier 1, electric shock 1, fence 1, lot 1, table 1, tumbler 1
+drywall	box 1, canvas 1, wall 1
+duffel bag	drop 1
+dumpster	pool 1
+dust	cloud 1
+duster	hat 1, peacock 1, skirt 1, toy 1
+dustpan	edge 1, fan 1, sculpture 1
+dutch oven	meal 2, stew 1
+dwelling	address 1
+earphone	earring 1, phone call 1
+earpiece	prop 1
+earplug	earring 1
+earring	pendant 1, ring 1
+egg	omelette 1, one 1
+electronic device	weapon 1
+engine	doorstop 1, rocket 1
+entree	menu 1
+envelope	bookmark 1, deposit 1, football 1
+eraser	sign 1
+essay	airplane 1
+evening gown	costume 1
+exhibit	evidence 1
+extinguisher	costume 1, doorstop 1, weapon 1, weight 1
+eyeglasses	disguise 1, magnifying glass 1
+eyelet	element 1, necklace 1, shirt 1
+eyeshadow	camouflage 1
+fabric	dress 1, pillow 1
+factory	hotel 1
+family	chain 1
+family tree	painting 1
+fan	weapon 2, crowd 1, decoration 1, doorstop 1, paperweight 1, prop 1, queen 1
+fancy dress	costume 1, decoration 1
+feather	catcher 1, costume 1, mask 1, pillow 1, snow 1
+fee	airplane 1, payment 1
+feed	bait 1, counterweight 1, noisemaker 1
+fence	decor 1
+fertilizer	house 1, mess 1
+field	garden 1, spot 1
+figure	trophy 1
+file	airplane 2, origami 1, playlist 1
+file cabinet	wardrobe 1
+file folder	airplane 1, game 1, tent 1
+filing	earring 1
+filling	keepsake 1, pie 1
+film	decor 1
+fire hydrant	hurdle 1
+fire pit	pizza 1
+firewood	border 1, campfire 1
+firing pin	noise 1
+fish	bait 1, fertilizer 1, pet 1
+fishhook	earring 2, jewelry 1
+fishing pole	decoration 2
+fishing rod	fort 1
+flag	blanket 1, checkerboard 1, costume 1, decor 1, decoration 1, ornament 1, shawl 1, shirt 1, towel 1
+flashcard	game 1, mosaic 1
+flasher	morse code 1, traffic 1
+flashlight	lantern 1, paperweight 1, weapon 1
+flask	dispenser 1, paperweight 1, weapon 1
+flatiron	paperweight 1
+flatware	gift 1, mosaic 1
+flint	arrowhead 1, fire 1, flame 1
+floor	anvil 1, ice rink 1, sidewalk 1
+floor plan	horn 1
+flooring	floor 1, slide 1
+flour	ingredient 1
+flower	gift 5, accessory 1
+flowerpot	holder 1
+fluid	lamp 1, spackle 1
+flute	decor 1, gift 1, holder 1
+flyer	fan 1
+flyswatter	spoon 1
+folder	animal 1, bird 1, sled 1
+foot pedal	coaster 1, weapon 1
+footgear	tool 1, weapon 1
+footrest	step stool 1
+footstool	bed 1, staircase 1, step 1, table 1
+footwear	decoration 1, fire 1, gift 1, stopper 1
+forceps	tongs 1
+forest	movie 1
+fork	toast 1, weapon 1
+formula	chalk 1, ice cream 1, milk 1, potion 1
+fountain	weapon 1
+frame	cane 1, frisbee 1, house 1, table 1, tray 1
+fridge	water 1
+frisbee	plate 1
+fruit	pie 3, dessert 2, smoothie 2, base 1, fruit salad 1, hat 1, salad 1, wreath 1
+fryer	snack 1
+funds	park 2, payment 1
+funnel	cake 1, hat 1
+furnishing	fort 1
+furniture	fort 3, blockade 1, trampoline 1
+futon	bed 1, couch 1
+gadget	robot 1
+gag	headband 1
+game	coaster 1, toy 1
+garage	showroom 1
+garbage	sculpture 1
+garden hose	swing 1
+garlic	medicine 1
+gas tank	flower bed 1
+gate	ladder 1
+gauge	earring 1
+gavel	hammer 1
+gear	costume 2, gift 2, accessory 1, armor 1, bedspread 1, blanket 1, bun 1, decor 1, drum 1, exhibit 1, prop 1, puppet 1, storefront 1, tool 1
+gearshift	decor 1, spigot 1
+gel	detergent 1, dressing 1, hair gel 1, mosaic 1
+gem	lure 1, ring 1
+gift	sculpture 1, token 1
+gift wrap	collage 1
+gin	martini 1, punch 1
+gingerroot	juice 2, freshener 1
+glass	container 1, dish 1, gate 1, gift 1, mirror 1, musical instrument 1, ornament 1, parfait 1, prism 1, tabletop 1, toast 1, vase 1, weapon 1, window 1
+glasses	disguise 2, gift 2, vase 2, accessory 1, cake 1, dipper 1, display 1, fire 1, guide 1, holder 1, magnifying glass 1, pair 1, paperweight 1
+glove	balloon 7, costume 3, hat 2, accessory 1, cartoon 1, duster 1, mitt 1, mold 1, party 1, punch 1, puppet 1, rag 1, rooster 1, shower cap 1, slingshot 1, sock 1, wreath 1
+gnome	prop 1
+goalpost	divider 1, net 1
+goggles	chandelier 1, costume 1
+gooseberry	snack 1
+gown	costume 2, robe 2, blanket 1, cape 1, curtain 1, dress 1, kite 1, tarp 1, toilet paper 1, umbrella 1
+grain	confetti 1, pad 1, rice 1
+grape	sculpture 1, snack 1
+graphite	pencil 1, picture frame 1, weapon 1
+grass	basket 1, confetti 1, decor 1, lawn 1, mulch 1, nest 1, skirt 1
+grate	bridge 1, sculpture 1
+grater	breadcrumb 1
+grave	marker 1
+gravy	trap 1
+grease	lotion 1
+griddle	egg 1
+grocery	counterweight 1, door 1, prop 1
+grocery bag	glove 1, insulation 1
+grocery list	note 1, paper 1, plane 1
+ground	canvas 1, fence 1, garden 1
+grounds	garden 1
+guard	cast 1, frisbee 1, gift 1, scoop 1, stopper 1, toy 1
+guide	fan 2, airplane 1, coaster 1, collage 1, gift 1, itinerary 1, keepsake 1, kindling 1, paper 1, snowflake 1, wrapping paper 1
+guitar	doorstop 1
+gun	decoration 2, gift 2, house 2, doghouse 1, doorstop 1, football 1, hammer 1, topper 1, weapon 1
+gym	shelter 1
+hair spray	blowtorch 1
+hairnet	costume 1
+hairpin	bookmark 1
+hall	wind tunnel 1
+halter	belt 1
+ham	bait 1, filling 1, origami 1, pet 1
+hamburger	casserole 1, log 1, meatball 1
+hammer	crest 1
+hand mirror	knife 1
+hand towel	blanket 1
+handcart	golf cart 1, vehicle 1
+handcuff	arrest 1, chain 1, costume 1
+handle	holder 1, perch 1
+handrail	weapon 1
+hanger	hook 1, wall clock 1
+harp	bow 1
+hat	costume 3, basket 2, frisbee 2, baby 1, boat 1, bowl 1, disguise 1, face mask 1, flowerpot 1, kindling 1, parent 1, planter 1, scarecrow 1, toilet 1, toilet paper 1, worker 1
+hayfield	message 1
+headband	bracelet 1
+headboard	coffee table 1, door 1, table 1
+headgear	costume 2, accessory 1
+headphone	earmuff 1
+hearing aid	earmuff 1, necklace 1
+hearts	dart board 1, sound 1
+helium	chipmunk 1, phone call 1
+helmet	basket 1, decoration 1, dish 1, fish bowl 1, pad 1, weapon 1
+herb	medicine 1
+highlighter	artwork 1, drumstick 1, sign 1
+hockey stick	crutch 1
+hoe	crutch 1, tool 1, weapon 1
+holder	gift 1, handbag 1, paperweight 1, place mat 1, prop 1
+homework	airplane 1, litter 1, teacher 1, wrapping paper 1
+honeycomb	arts 1, honey 1, snack 1
+hood	grocery bag 1, purse 1
+hook	weapon 2, archway 1, art 1, blanket 1, bracelet 1, costume 1, earring 1, holder 1, jewelry 1, opener 1, pattern 1, scarf 1
+hoop	shot 1
+hot dog	bait 1
+hot sauce	mace 1
+hotdog	snack 1
+house	paperweight 1, rise 1
+hubcap	decor 1, frisbee 1, ornament 1
+hurdle	course 1
+ibuprofen	candy 1
+ice cream	cake 1, snowball 1
+ice pack	igloo 1, popsicle 1
+ice water	rainbow 1
+icebox	bookcase 1, pantry 1
+icing	lubricant 1
+ignition key	necklace 1, ornament 1, weapon 1
+ingredient	dish 3, meal 3, cake 2, casserole 2, aroma 1, face mask 1, mixture 1, painting 1, sandwich 1, sculpture 1
+insole	pad 1
+instrument	bookmark 1, gift 1, melody 1, tune 1, weapon 1
+insulator	bedding 1, light 1
+intercom	microphone 1, sound system 1
+invitation	flyswatter 1, guest 1, keepsake 1
+invoice	balance sheet 1, evidence 1, prop 1, toilet paper 1
+iodine	mouthwash 1
+iron	poker 1
+ironing board	desk 1, table 1
+jack	paperweight 1, weapon 1
+jacket	blanket 1, dress 1, gift 1, pillow 1, quilt 1, sail 1, vest 1
+jail	house 1
+jam	gift 1, topping 1
+jar	bank 1, weapon 1
+jean	cloth 1, hat 1, scarf 1
+jelly	art 1, dessert 1, garnish 1, lube 1, paint 1, pigment 1, slip 1
+jersey	blanket 2, pillow 2, art 1, bed 1, costume 1, cover 1, decor 1, dress 1, fan 1, keepsake 1, nightshirt 1, rag 1
+jewelry	chime 1, picture 1
+jigsaw	decoration 1, picture 1
+jockstrap	costume 2, hat 1, purse 1
+journal	airplane 1, origami 1, paper 1
+joystick	hook 1
+jug	weight 2, course 1, funnel 1, musical instrument 1, planter 1, sound 1, vessel 1
+juice	mess 1
+juicer	drink 1
+jukebox	decor 1, decoration 1
+jumpsuit	costume 2, flag 1, rope 1, shirt 1, tent 1
+junk	sculpture 1
+junkyard	garden 1
+keg	table 1
+ketchup	blood 1, prop 1, sauce 1, trail 1
+key	decor 2, chain 1, copy 1, jewelry 1, kindling 1, ornament 1, paperweight 1, pendant 1, plug 1, scrap metal 1, sculpture 1, stencil 1, tool 1, toy 1
+keycard	straightedge 1
+kiln	tray 1
+kindling	fire 2, campfire 1, house 1
+kiosk	shelter 1
+kiss	noise 1
+kit	costume 2, gift 2, display 1, glue 1, mixture 1, paperweight 1, prop 1, skirt 1
+kitchen table	table 1
+kleenex	pillow 1
+knapsack	pair 1
+knife	slice 2, weapon 2, gift 1, motion 1, portion 1, tree 1
+knitting needle	drumstick 1, scarf 1, steak 1, stick 1, weapon 1
+knob	earring 1, hook 1
+knot	aroma 1, slider 1, snack 1
+lab	bedroom 1
+lab coat	cap 1, cape 1
+label	name tag 2, sticker 1, tape 1
+laboratory	monster 1
+lacquer	coating 1
+lamp	light 1, weapon 1
+land	house 2, casino 1
+landline	call 1
+landscape	wall 1
+lanyard	slingshot 1
+laptop	weapon 2
+laundry	bedding 1
+laundry basket	toy 1
+lead	building 1, pencil 1, toilet paper 1
+leaf	barrier 1, bedding 1, incense 1, mulch 1, path 1
+leaflet	fuel 1
+leak	mess 1
+lease	safe house 1, souvenir 1
+leash	lasso 1, prop 1
+leather	napkin 1, pillow 1
+ledge	box 1
+ledger	airplane 1, evidence 1
+leftovers	snack 1
+legging	diaper 1, gift 1, tourniquet 1
+lego	castle 1, floor 1
+lemonade	trap 1
+lens	rainbow 1
+leotard	costume 1, mannequin 1, scarf 1
+letter	airplane 2, bookmark 1, cake 1, collage 1, evidence 1, fox 1, fuel 1, paper 1, record 1, shopping list 1
+letter opener	weapon 1
+lettuce	sandwich 1, wrap 1
+licence	collage 2, spatula 1, template 1
+license	pilot 2, candle 1, card 1, confetti 1, origami 1, paper 1, tool 1, toothpick 1, weapon 1
+license plate	stencil 1
+lid	cymbal 2, ashtray 1, box 1, feeder 1, fuel 1, hat 1, shield 1
+life jacket	costume 1, cushion 1, pillow 1
+light	christmas tree 1, decoration 1, lamp 1
+light bulb	decoration 1
+lighter	file 1, flame 1, light 1, spark 1
+lime	appetizer 1, slice 1
+limo	gift 1, hot tub 1
+limousine	transportation 1
+linen	curtain 1
+liner	raincoat 1, suitcase 1
+lingerie	costume 1, gift 1
+links	structure 1, toy 1
+liquid	potion 1, weapon 1
+liquor	drink 1, gift 1, solvent 1, torch 1
+list	airplane 1, bookmark 1, call 1, chart 1, hat 1, phone call 1, plane 1, toilet paper 1
+literature	decor 1
+living room	bed 1, bedroom 1, fort 1, rink 1
+lock	knob 1, paperweight 1, stuffing 1, weapon 1
+log	entrance 1, fire 1, tower 1
+logbook	fuel 1, surface 1
+lollipop	drumstick 1
+lotion	coconut 1, lubricant 1, slide 1
+loveseat	bed 2
+lozenge	checker 1
+luggage	bed 1, bin 1, coffee table 1, hat 1, stool 1, table 1
+lumber	bench 1, boat 1, building 1, cathouse 1, fire 1
+lunchroom	storeroom 1
+lyric	poem 1
+machete	weapon 1
+machine	paperweight 2, alarm 1, bookend 1, chair 1, fan 1, gift 1, image 1, milkshake 1, payment 1, universe 1, weapon 1
+machinery	doorstop 1
+magazine	board 1, collage 1, picture 1
+mail	airplane 2, armor 1, box 1
+mailbag	bed 1
+mailbox	birdhouse 1
+maker	coffee 1, cup 1, decoration 1, guide 1, pattern 1, piggy bank 1, pitcher 1
+makeup	paint 1, painting 1
+mallet	weapon 1, weaponry 1
+mannequin	doll 1
+manual	collage 1, doorstop 1, fan 1, gift 1, insulation 1, kindling 1, origami 1, paper 1, step stool 1, weapon 1
+manuscript	airplane 1
+map	animal 1, fan 1, mural 1
+mark	mural 1
+marker	advertisement 1, fishing pole 1, mark 1, note 1, poster 1, rolling pin 1
+marshmallow	filling 1, snowman 1
+mascara	bruise 1
+masher	paperweight 1
+mask	art 1, blindfold 1, body lotion 1, costume 1, filter 1, hat 1, tourniquet 1, toy 1
+massage	front 1
+mat	pillow 2, cap 1, dish 1, doormat 1, pad 1, rug 1
+match	house 2, car 1, flame 1, picture frame 1, tower 1
+matchbook	collage 1, souvenir 1
+matchbox	bed 1
+matchstick	candle 1
+mattress	trampoline 3, bedding 1, fort 1
+mayo	mask 1
+mayonnaise	conditioner 1, sauce 1
+meal	bait 2, compost 1, package 1, prop 1, supper 1
+meat	hamburger 2, meal 2, cheeseboard 1, fertilizer 1, little 1, meatloaf 1, salad 1, sandwich 1
+meatball	baseball 1
+mechanism	robot 1
+medicine	decoration 1, poison 1
+megaphone	funnel 1, weapon 1
+menu	airplane 1, collage 1, dessert 1, napkin 1, place mat 1
+metal	bracelet 1, jewelry 1, roof 1, shelf 1, sign 1, statue 1
+metronome	instrument 1, tower 1
+microphone	alarm 1, lamp 1, weapon 1
+microscope	decor 1
+microwave	noise 1
+mint	drink 1, milkshake 1, ring 1, star 1, volcano 1
+mirror	weapon 1
+mitt	bed 1, cushion 1, gift 1, glove 1, hat 1, puppet 1, rag 1, scarecrow 1, show 1
+mixer	cake 1, doorstop 1, prop 1, sidewalk 1, video 1
+mixture	cake 2, dessert 1
+mobile home	hideout 1
+modem	decoration 1, prop 1
+money	gift 2, payment 2, airplane 1, bookmark 1, bow tie 1, capital 1, cat 1, confetti 1, fee 1, kindling 1, liner 1, origami 1, prop 1, team 1
+mortarboard	costume 1, frisbee 1, kindling 1, tent 1
+motor	travel 1
+motorcycle	prop 1, sculpture 1
+mountain	railway 1
+mountain bike	decoration 1
+mouse	pet 2
+mousetrap	decor 1, weapon 1
+mower	car 1, prop 1
+mozzarella	beard 1, confetti 1, pizza 1
+mud	clay 1, hut 1
+mug	holder 1, knife 1, planter 1
+multivitamin	candy 1, gift 1
+music	decoration 1, kindling 1
+muzzle	costume 1
+nail	earring 1, stalagmite 1, table 1, toothpick 1
+nailfile	tool 1
+napkin	mess 2, bookmark 1, coaster 1, decor 1, fire 1, neckerchief 1, origami 1, swan 1, tent 1
+necklace	bracelet 2, gift 1, lure 1, whip 1
+necktie	blindfold 1
+needle	blanket 2, hat 1, quilt 1, rug 1
+net	barrier 1, curtain 1, fishnet 1, hammock 1, weapon 1
+netting	basket 1, catcher 1, pantyhose 1
+newspaper	insulation 1, liner 1, pad 1
+newspaper clipping	collage 1, shrine 1
+nightgown	clothing 1, costume 1, mask 1, tablecloth 1
+nightshirt	pillow 1, skirt 1
+nightstick	baton 1, weapon 1
+noodle	cooking 1, roof 1, spaghetti 1, stick 1
+note	airplane 1, card 1, coaster 1, collage 1, decor 1, decoration 1, fleet 1, guide 1, kite 1, list 1, paperweight 1, prop 1, sculpture 1, song 1, spoon 1, strap 1, weapon 1, wrapper 1
+notebook	coaster 1, frisbee 1, list 1, paperweight 1, shield 1, toy 1
+notepad	chain 1, frisbee 1, list 1, paper 1, plate 1, shopping list 1, signal 1
+notepaper	hat 1, list 1, origami 1
+novel	arch 1, decoration 1, script 1
+nozzle	funnel 1
+nut	bait 1, butter 1, gift 1
+nutcracker	decoration 1, paperweight 1
+nutrient	smoothie 1
+nylon	mask 1, stocking 1
+oak	sculpture 1
+oar	firewood 1, shovel 1
+oatmeal	ball 1
+office	cover letter 1, document 1, painting 1, report 1, resume 1
+oil	gift 1, lubricant 1, makeup 1, scent 1, trap 1
+ointment	lubricant 2
+onion	apple 1, blossom 1, ingredient 1, soup 1
+opener	gift 1, toy 1, weapon 1
+opening	divider 1
+orange	baseball 1
+orphanage	musical 1
+outfit	costume 6, blanket 2, gift 2, pillow 2, tourniquet 2, clothes 1, decoration 1, diaper 1, doormat 1, entrance 1, fuel 1, pajama 1, rope 1, scarecrow 1, skirt 1, souvenir 1, template 1, towel 1
+outlet	hub 1
+oven	meal 1
+owl	noise 1
+pacemaker	necklace 1
+pacifier	toy 2
+pack	explosion 1, hat 1, slingshot 1, weapon 1
+package	ball 1, prop 1
+packaging	cushion 1, stuffing 1
+packet	confetti 1
+pad	pillow 2, accessory 1, airplane 1, bandage 1, book 1, coaster 1, confetti 1, crash 1, journal 1, list 1, origami 1, paperweight 1, star 1
+page	airplane 2, document 1, flower 1, pad 1, toilet paper 1
+pail	bin 1, doorstop 1, fire 1, hammer 1, hat 1, pot 1, weapon 1
+painkiller	noisemaker 1
+paint	birthday card 1, sign 1, weight 1
+paintbrush	picture 1, torch 1
+painting	picture 1, umbrella 1, weapon 1
+pajama	christmas gift 1, costume 1, rag 1
+palette	decoration 1, plate 1
+pan	drum 3, weapon 2, armor 1, birthday cake 1, box 1, grill 1, hat 1, meatloaf 1, noise 1, planter 1, scrap 1, tray 1
+pane	machine 1
+panel	slide 1, studio 1
+pants	blanket 1, clothes 1, decoy 1, flag 1, gift 1, pajama 1, pillow 1, rag 1, rope 1, rug 1, scarecrow 1, scarf 1, short 1
+pantyhose	mask 1
+paper	airplane 7, list 4, card 2, kindling 2, letter 2, swan 2, teacher 2, wallpaper 2, art 1, backdrop 1, bandage 1, bin 1, board 1, boat 1, bookmark 1, bracelet 1, chain 1, checklist 1, cigarette 1, collage 1, cup 1, decoration 1, diffuser 1, document 1, dollhouse 1, dustpan 1, envelope 1, fan 1, flag 1, football 1, fortress 1, foundation 1, garland 1, grocery list 1, hat 1, joint 1, lining 1, origami 1, outfit 1, padding 1, picture 1, place mat 1, plane 1, portrait 1, post 1, ruler 1, sailboat 1, tablecloth 1, tissue 1, weight 1, white flag 1, wrapping paper 1
+paper bag	puppet 3, mask 1
+paper clip	chain 1, necklace 1
+paper cup	microphone 1, tower 1
+paper plate	frisbee 2, art 1, face mask 1, horn 1, picture 1
+paper towel	hat 1
+paperclip	bookmarker 1, chain 1, hanger 1, jewelry 1, tool 1, vest 1
+paperwork	airplane 2, book 1, plane 1
+parchment	scroll 1
+park	trip 1
+parka	bed 1, blanket 1, quilt 1, sled 1
+parking space	ad 1
+parking ticket	bookmark 1, napkin 1, paper 1
+parmesan	confetti 1, snow 1
+passport	book 1
+pastel	gift 1
+pastry	eclair 1
+pasture	circle 1, house 1, maze 1
+patch	pirate 1, sticker 1, tape 1
+path	walkway 1
+pattern	blueprint 1, kilt 1, quilt 1
+pawn	doorstop 1
+paycheck	football 1, kindling 1
+payment	deposit 2
+pea	ammunition 1, doorstop 1, meal 1, sculpture 1
+peanuts	garland 1, snack 1
+pear	cobbler 1, puree 1, snack 1
+pedal	bookend 1, button 1, doorstop 1, footrest 1, handle 1, piano 1
+pedestal	doorstop 1
+peeler	fork 1, weapon 1
+pellet	chip 1, paperweight 1
+pen	weapon 2, blood 1, blowgun 1, chopstick 1, drawing 1, house 1, mark 1, note 1, outline 1, poster 1
+pencil	candle 2, flag 1, graph 1, hairpin 1, handle 1, house 1, kindling 1, list 1, note 1, portrait 1, rubbing 1, sailboat 1, sculpture 1, sketch 1, skewer 1, weapon 1
+pendant	gift 1
+penny	dollar 1
+pepperoni	art 1, snack 1
+pet	scarf 1
+petition	sign 1
+petrol	plane 1
+pew	seat 1, swing 1
+phone	call 4, doorstop 2, alarm 1, camera 1, conference call 1, entry 1, film 1, flashlight 1, frame 1, paperweight 1, phone call 1, prop 1, signal 1, song 1
+phone number	password 2, pin number 1
+photo	collage 2, card 1, coaster 1, decoration 1, scene 1
+photograph	airplane 1, evidence 1, gift 1
+piano	decoration 1, sign 1
+piano stool	wood 1
+pick	necklace 3, gift 1, microphone 1, souvenir 1
+pickaxe	weapon 1
+pickle	snack 1
+picture	gift 2, board 1, collage 1, confetti 1, kindling 1
+pie	bait 1, breakfast 1, frisbee 1, gift 1, sample 1
+pigskin	decor 1, decoration 1, snack 1, wallet 1
+pike	spear 1, weapon 1
+pile	battlefield 1, castle 1, farm 1, meal 1
+pill	drug 1, mosaic 1, weight 1
+pillow	bed 3, clothing 1, fort 1, office 1, pallet 1, seat 1
+pillowcase	animal 1, hat 1, overnight bag 1, shirt 1
+pin	necklace 2, barrier 1, bracelet 1, chime 1, earring 1, gauntlet 1, loop 1, tweezer 1, weapon 1
+pipe	bat 1, collection 1, signal 1, weapon 1
+pistol	christmas gift 1, weapon 1
+pit	moat 1
+pizza	jacket 1
+placard	decoration 1, scrap metal 1, wallpaper 1
+place mat	mess 1
+plane ticket	gift 1, investment 1, passport 1, prize 1
+plank	battering ram 1, exercise 1, fence 1, ramp 1
+planner	book 1, sled 1
+plant	airplane 1, gift 1
+plaque	award 1, paperweight 1, pendant 1
+plastic	frame 2, container 1
+plastic bag	raincoat 1
+plate	shield 3, frisbee 2, weapon 2, ball 1, charger 1, decoration 1, flying saucer 1, helmet 1, mask 1, mess 1, paperweight 1, surface 1, table 1, target 1, tray 1, wall 1
+platter	christmas tree 1, decoration 1, doorstop 1, holder 1, pedestal 1, tabletop 1
+playbook	diary 1
+playlist	collection 1
+plug	ring 1, tongs 1
+plywood	fort 1, house 1
+pocket knife	figure 1
+pocketbook	coaster 1, fan 1
+poison	weapon 1
+polaroid	evidence 1
+pole	trap 2, cabin 1, flagpole 1, javelin 1, lever 1, path 1, prop 1, pull 1, sound 1, weapon 1
+polish	painting 1
+polo	headband 1
+poodle	pet 1
+pop	marinade 1, mouthwash 1, tower 1, vase 1
+popcorn	gift 1
+porch	zoo 1
+portfolio	drawing 1
+portion	back 1
+post	firewood 1
+postcard	art 1
+poster	memorabilia 1
+pot	garden 1, gift 1, hat 1, potty 1, stew 1
+potato	cannon 1, side dish 1, strip 1
+pothole	chest 1
+pouch	cup 1, pair 1, toy 1
+powder	dessert 1, topping 1
+power cable	chandelier 1, clothesline 1
+prayer book	confetti 1
+prescription	airplane 1, wrapper 1
+press	newspaper 1
+price tag	decoration 1
+primer	painting 1
+printer	base 1, copy 1, key 1, measure 1, place mat 1, prototype 1, shelf 1, template 1
+printout	ball 1, book 1, cartoon 1
+prison	movie 1
+processor	computer 1
+product	gift 2, fire 1, icing 1, meal 1, prop 1
+prop	decoration 1, dummy 1
+propane	explosion 2
+propeller	decor 1
+property	house 1, pool 1
+props	video 1
+protractor	frisbee 1, ruler 1
+publication	dustpan 1, sentence 1
+puck	paperweight 1
+pump	gun 1, prop 1
+pumpkin	pie 2, centerpiece 1, lantern 1, salad 1
+puppet	musical 1
+purse	fabric 1, paperweight 1, pillow 1
+quarter	pendant 1, phone call 1
+quarters	ammo 1
+questionnaire	kindling 1
+quilt	blind 1, gift 1, heirloom 1, rug 1
+quiver	doorstop 1, grocery bag 1
+rabbit	bait 1, pet 1
+race	contest 1
+rack	closet 1, decoration 1, dollhouse 1, gate 1, weapon 1
+racket	snowshoe 1
+radio	call 1, loudspeaker 1
+raft	bed 1, roof 1
+rag	cocktail 1, environment 1, flag 1
+rail	shelf 1
+raincoat	costume 1
+rattle	gift 1
+ray	artwork 1
+reader	board 1, doorstop 1, drawing board 1, paperweight 1
+receipt	ball 1, tail 1
+receipts	confetti 1, swan 1
+recipe	meal 2, art 1, cake 1, cocktail 1
+record	frisbee 2, car 1, doll 1, flying saucer 1
+recorder	evidence 1, grocery list 1
+recording	evidence 1, prop 1
+red carpet	party 1
+reel	resume 1
+reflector	costume 1, fire 1, scene 1
+registration	hat 1, kindling 1
+remote control	paperweight 1, prop 1
+remover	solvent 1, triangle 1
+report	airplane 1, boss 1, evidence 1, teacher 1
+residence	garden 1, kennel 1
+resin	polymer 1, seal 1
+revolver	prop 1
+ribbon	belt 1, bow 1, necklace 1, step 1
+rice	dodger 1, snow 1
+rifle	trophy 1
+rim	hoop 1, wreath 1
+ring	belt 1, marker 1, necklace 1
+ripcord	rope 1
+roast beef	desert 1, taco 1
+robe	blanket 2, bed 1, boss 1, coat 1, costume 1, doormat 1, gift 1, pillow 1, rag 1, ruler 1, sheet 1, tablecloth 1, tent 1, wrap 1
+rock	decoration 1, sculpture 1, weapon 1
+rocker	decoration 1, ride 1, swing 1
+rocket	prop 1
+rod	baton 1, fishing pole 1, sword 1, walking stick 1
+rodent	pet 2
+roll	cushion 2, bait 1, pot 1
+roller	megaphone 1, pattern 1, wheel 1
+rollerblade	skateboard 1, transportation 1, wagon 1
+rolling pin	circle 1, vat 1
+roof	bench 1
+room	bar 1, hotel room 1, meal 1, office 1, pantry 1, time machine 1
+rosary	belt 1, decoration 1
+rose	fertilizer 1, gift 1
+router	stand 1
+rubbish	sculpture 1
+rug	curtain 1, dance floor 1, decoration 1, fort 1
+ruler	bookmark 1, chime 1
+rum	cocktail 1, sunset 1
+sack	decoration 1, puppet 1, shoe 1, swing 1
+saddle	artifact 1, scene 1, stool 1
+safety harness	seat 1
+safety pin	earring 1
+sail	blanket 2, costume 1, cover 1, curtain 1, decoration 1, quilt 1
+salad	mulch 1, pet food 1, smoothie 1, soup 1
+salad dressing	marinade 1
+salary	kindling 1, origami 1
+salt	snow 2
+sample	picture 1
+sandwich	appetizer 1, museum 1
+sapling	gift 1, honey 1, necklace 1, stain 1, toy 1
+sardine	bait 2, topping 1
+sash	keepsake 1
+sauce	blood 1, gift 1, lava 1, pizza 1
+saucepan	drum 2, fountain 1, sauce 1
+saucer	display 1
+sauna	darkroom 1
+saxophone	lamp 1, sword 1
+scale	doorstop 1, paperweight 1, print 1
+scalpel	bark 1, gift 1, incision 1, weapon 1
+scarf	catcher 1, decoration 1
+scene	calendar 1
+scissors	bayonet 1, box 1, hairstyle 1
+scoop	spoon 1
+scrap	casserole 1
+scraper	weapon 1
+screen	blind 1, canvas 1, cutting board 1, flashlight 1, gift 1, mirror 1, table 1, window 1
+screwdriver	birdhouse 1
+script	kindling 1
+scrubber	weapon 1
+sculpture	water fountain 1
+seal	signal 1
+seashell	decoration 1, picture frame 1
+seasoning	potpourri 1
+seat	chair 1, furniture 1, ride 1
+seat belt	belt 2, dress 1
+seatbelt	belt 2, rope 1
+seating	movie theater 1
+seaweed	ice cream 1, snack 1
+secretary	desk 1
+seed	decoration 1, mosaic 1, toy 1
+seesaw	lever 1
+serving dish	frisbee 2, palette 1, plate 1
+sewing machine	quilt 1
+shaker	drink 1, musical instrument 1, rattle 1
+shampoo	lotion 1
+shard	decoration 1, weapon 1
+sharpener	doorstop 1, prop 1, weapon 1
+shawl	gift 1, scarf 1
+shears	mask 1, maze 1, spindle 1
+sheet	costume 4, airplane 3, blanket 2, collage 2, fan 2, fort 2, prop 2, toilet paper 2, backpack 1, ball 1, blind 1, board 1, calendar 1, checklist 1, cover 1, deodorant 1, football 1, guide 1, hammock 1, hat 1, kazoo 1, kindling 1, layer 1, list 1, paper 1, pizza 1, plane 1, potpourri 1, sachet 1, screen 1, shield 1, tent 1, tray 1
+sheetrock	doghouse 1, greenhouse 1, house 1
+shelf	bed 1, bench 1, bookshelf 1, spot 1
+shell	box 1, decoration 1, enchilada 1, nacho 1, necklace 1, pie 1
+shelter	hospital 1, parlor 1
+sherbet	juice 1, snack 1
+shifter	ball 1
+shingles	siding 1
+shirt	pillow 3, napkin 2, rag 2, belt 1, blanket 1, cash 1, clothing 1, costume 1, cover 1, curtain 1, dress 1, fort 1, gift 1, hammock 1, hat 1, headband 1, purse 1, rug 1, scarf 1, toilet paper 1, tourniquet 1, whip 1
+shirtsleeve	rag 1, tourniquet 1
+shoe	toy 3, weapon 3, decoration 2, gift 2, sound 2, bookend 1, bowl 1, christmas gift 1, costume 1, decor 1, dog 1, doorstop 1, football 1, glove 1, hammer 1, hat 1, holder 1, jump shot 1, mirror 1, planter 1, prop 1, scarecrow 1, sign 1, stamp 1, trail 1, watering 1
+shoe polish	makeup 1, paint 1
+shoebox	box 1, diagram 1, station 1
+shoehorn	doorstop 1
+shoelace	belt 3, bow 1, knot 1, necklace 1, tie 1
+shop	flower arrangement 1
+shopping bag	bag 1
+shopping basket	bed 1
+shopping cart	barricade 1, ride 1, structure 1
+shopping list	evidence 1, football 1, mat 1
+shore	castle 1
+shorts	bag 2, blanket 1, cloth 1, clothes 1, door 1, flag 1, hat 1, pajama 1, shirt 1, short 1, swimwear 1, trunk 1, underwear 1, washcloth 1
+shotgun	decor 1, stake 1
+shoulder bag	bag 1
+shovel	castle 1, marker 1, weapon 1
+shower	spa 1
+shower curtain	cape 1, dress 1
+shrimp	bait 1, weapon 1
+shutter	clothing 1, door 1, gate 1
+side dish	weapon 1
+sign	fence 2, decor 1, fan 1, sword 1, weapon 1
+signal	call 1
+silo	house 2, bunker 1
+silverware	decoration 1
+singlet	costume 2, bathing suit 1, dress 1, gift 1, suspender 1
+sink	bath 1, tub 1
+skate	mover 1, skateboard 1, weapon 1
+sketch	artwork 1, blueprint 1, gift 1
+sketch pad	notebook 2
+sketchbook	calendar 1, insulation 1
+ski	gift 1
+ski mask	video 1
+ski pole	decor 1
+skillet	gravy 1
+skipping rope	leash 1, sculpture 1
+skirt	costume 1, headdress 1
+sledgehammer	trap 1
+sleeping pill	prop 1
+sleeve	headband 1
+slice	candy 1
+slide	collage 1, slip 1
+slip	dress 2, ball 1, grocery list 1, kindling 1, paper 1, pillowcase 1, receipt 1, snowflake 1, wrapper 1
+slipper	toy 1
+slot machine	lamp 1
+sludge	wall 1
+smock	costume 1, parachute 1, roof 1
+smoker	meal 1, turkey 1
+sneaker	flowerpot 1, seashell 1, toy 1
+snowflake	snowball 2, cone 1, fort 1, snowman 1
+snowsuit	angel 1, doll 1, pillow 1
+soap	agent 4, decoration 2, bed 1, deodorant 1, lather 1, prop 1, sculpture 1, surf 1, surface 1
+soapbox	coffee table 1, house 1
+soccer ball	footrest 1, pillow 1, purse 1
+sock	glove 3, puppet 3, barrier 1, hat 1, mitten 1, sachet 1, show 1, toy 1
+soda	volcano 2, sauce 1
+soft drink	volcano 1
+software	calculator 1, coaster 1, gift 1, manuscript 1, pattern 1, video 1
+soil	castle 1
+song	lot 2
+sorbet	dessert 1, juice 1
+sound	morse code 1
+soup	drum 1, holder 1, leftover 1, telephone 1
+soy sauce	medicine 1
+space	apartment 1, bedroom 1, fort 1, garden 1, house 1, morgue 1, playroom 1, station 1, studio 1
+space shuttle	house 1
+spacesuit	costume 1
+spackle	surface 1
+spade	decor 1, decoration 1, target 1
+spark	flame 1
+spark plug	computer 1, robot 1
+spatula	arm 1, flyswatter 1, weapon 1
+speaker	gift 2, ottoman 1, paperweight 1, showpiece 1, studio 1, weapon 1
+speakerphone	jukebox 1, speaker 1
+spectacles	scene 1
+speed limit	contest 1
+sphere	ball 1, chandelier 1, display 1, game 1, replica 1
+spice	dish 1
+spigot	collection 1
+spike	goalpost 1, hairstyle 1
+spinner	hat 1
+splint	bracelet 1
+sponge	birth control 1, brush 1, gift 1, paintbrush 1
+spoon	casserole 1, decoration 1, drum 1, gift 1, instrument 1, musical instrument 1, screwdriver 1
+spot	gag 1
+spotlight	decoration 1
+spray	hair spray 1, lotion 1, lubricant 1
+spreader	signal 1, weapon 1
+spreadsheet	chart 1, invoice 1, list 1
+spring	shock 1
+springboard	paperweight 1
+spur	chime 1, cutter 1, weapon 1
+stadium	ski resort 1, space 1, venue 1
+stamp	sticker 2, accessory 1, collage 1, makeup 1
+stand	chair 1, easel 1, podium 1, stool 1, stopper 1, table 1, tripod 1, weapon 1
+staple	chain 1, fishhook 1, nail 1
+stapler	paperweight 2, weapon 1
+star	bandage 1
+statue	doorstop 1
+steak	bait 1, jerky 1, soup 1
+steel	frame 2, doorstop 1, doorway 1, knife 1, sculpture 1
+steering wheel	jewelry 1, prop 1, table 1
+stencil	pattern 1
+step	ladder 1
+step stool	firewood 1, unicycle 1
+stepladder	bridge 1, christmas tree 1, decor 1, seat 1
+steps	ladder 1
+stereo	alarm 1, ride 1, wheel 1
+stick	baton 2, weapon 2, bat 1, bridge 1, cane 1, drumstick 1, fire 1, javelin 1, lubricant 1, marker 1, ornament 1, pattern 1, picture frame 1, pit 1, post 1, prop 1, snowman 1, teepee 1, trap 1, walking stick 1
+sticker	gift 1, prize 1, tape 1
+stiletto	weapon 1
+stirrer	batter 1, chopstick 1, ornament 1
+stitch	costume 1, doll 1
+stomach	bowl 1
+stone	weapon 2, cheeseboard 1, cutting board 1, doorstop 1, fire pit 1, paperweight 1, rock 1, rock garden 1
+stool	sculpture 1, shield 1, table 1, weapon 1
+stop	paperweight 1
+stove	breakfast 1, glass 1, meal 1, planter 1
+straightjacket	blanket 1
+strap	belt 1, headband 1, prop 1
+straw	dropper 1
+straw hat	flowerpot 1
+streamer	curtain 1, decoration 1
+street lamp	tree 1
+street sign	platter 1, sled 1
+stretch pants	cord 1, potholder 1
+stretcher	chair 1, gift 1, shelf 1, table 1
+string	bracelet 1, leash 1, ponytail 1, trap 1
+strings	belt 1, bracelet 1, necklace 1, rope 1, string 1, tie 1, tourniquet 1
+strip	confetti 1, curtain 1, fire 1, flame 1, prop 1, rug 1, runway 1, sandpaper 1, shirt 1, weapon 1, weight 1
+stub	bookmark 1, earring 1, envelope 1, receipt 1, wrapper 1
+studio	apartment 1, darkroom 1, gym 1, home office 1, record 1, rink 1
+sugar	cake 1, ingredient 1, trap 1, weight 1
+suit	costume 3, curtain 1, fabric 1, money 1, snowsuit 1, sound 1, tent 1, uniform 1, zombie 1
+suitcase	decoration 1, stand 1, table 1
+sun	fire 1
+sun hat	frisbee 1, scarecrow 1
+sunglass	disguise 1
+sunglasses	blind 1, disguise 1
+sunscreen	butter 1, lubricant 1, shaving cream 1
+sunset	timer 1
+sunshade	frisbee 1
+supermarket	seafood 1
+surface	pillow 1
+surfboard	door 1, table 1
+suture	cadaver 1
+swatch	picture book 1, rug 1
+sweatband	blindfold 1, collar 1
+sweatpants	sweater 1
+sweatshirt	blanket 1, rug 1
+sweeper	javelin 1, microphone 1
+swimming trunks	rag 1
+swimsuit	flag 1
+swimwear	shower cap 1, underwear 1
+switch	gift 1, picture frame 1, robot 1, shower 1
+switchboard	prop 1
+swivel chair	transportation 1
+sword	post 1, shovel 1
+syringe	month 1, weapon 1
+syrup	blood 1, paperweight 1, wine 1
+tab	ball 1
+table	firewood 2, animal 1, bed 1, boat 1, cover 1, decor 1, decoration 1, desk 1, dinner table 1, fort 1, ironing board 1, shield 1, sofa 1, surface 1
+tablecloth	blanket 1, curtain 1, tent 1
+tablespoon	cake 1
+tablet	bookend 1, chip 1, coaster 1, drug 1, gift 1, medication 1, recorder 1, toy 1
+tachometer	artwork 1
+tackle	earring 2, accessory 1, costume 1
+tag	plane 1
+tail	snake 1
+taillight	flare 1
+tank	art 1
+tank top	bandage 1, bow 1, bra 1, wrap 1
+tape	belt 3, gift 2, brick 1, display 1, headband 1, lot 1, noise 1, prop 1, strap 1, torture 1, trim 1
+tape measure	dress 1
+tape recorder	record 1
+taper	hairstyle 1, holder 1
+tar	exhibit 1, glue 1, road 1
+target	drum 1
+tarot card	writing 1
+tassel	souvenir 1
+tax bill	collage 1
+taxi	bed 1, show 1
+taxicab	car 1
+tea	snack 1
+tea bag	drink 1, paper 1, pot 1
+teacup	decoration 1
+teakettle	decor 1
+team	house 1
+teddy bear	doorstop 1, pillow 1
+tee	mat 1, rug 1
+telephone number	password 1
+tennis ball	prop 1, weapon 1
+tennis racket	decoration 1, net 1
+tent	fort 1
+tequila	ingredient 1, margarita 1
+terrycloth	bathrobe 1, hat 1, toilet paper 1, towel 1
+test	airplane 3, evidence 1, teacher 1
+textbook	anchor 1, bookend 1, doorstop 1, guide 1, guideline 1, paper 1, stepladder 1, toilet paper 1, tray 1
+thermometer	prop 1
+thermos	doorstop 1
+thesaurus	weapon 1
+thimble	hat 1, teacup 1
+thorn	decoration 1
+thread	blanket 1, bracelet 1, dress 1
+thunder	kettledrum 1
+tiara	decoration 1
+ticket	gift 3, souvenir 3, kindling 2, origami 2, airplane 1, bookmark 1, collage 1, fan 1, grocery list 1, kid 1, notepad 1, paper 1, prize 1, toothpick 1
+tie	ring 2, bracelet 1
+tights	bag 1, tie 1
+tile	coaster 2, pair 1
+tiller	garden 1
+timecard	boss 1
+timepiece	heirloom 1, plug 1
+timer	holder 1, prop 1
+tin	drum 2, frisbee 2, artwork 1, cake 1, candle 1, gift 1, hat 1, holder 1, laundry basket 1, mask 1, pail 1, piggy bank 1, planter 1, pool 1, pot 1, stool 1, template 1
+tinfoil	hat 2, skirt 1
+tinsel	toy 1
+tire	swing 6, barrier 2, planter 2, toy 2, course 1, decoration 1, doorstop 1, footstool 1, hoop 1, jewelry 1, lasso 1, pouch 1, sandal 1, sled 1
+tissue	kindling 1, toilet paper 1
+toast	sandwich 1
+tobacco	incense 1
+toggle switch	prop 1, sculpture 1
+token	ring 1, tabletop 1
+tomato	bloody mary 1, ingredient 1, salad 1
+tomato sauce	blood 1
+tongue	sandwich 1
+tool	sculpture 2, table 2, weapon 2, arm 1, base 1, birdcage 1, chopstick 1, decoration 1, display 1, doorstop 1, gift 1, house 1, lantern 1, mark 1, meal 1, paperweight 1, plane 1, prop 1, shelter 1, silverware 1, spaceship 1
+toolbox	bucket 1
+toolshed	cave 1, room 1
+toothbrush	fishing pole 1, ruler 1, toiletry 1, weapon 1
+toothpaste	glue 1, plaster 1
+toothpick	house 2
+topper	hat 1
+topping	taste 1
+tornado	freight train 1
+tortilla	base 1, kite 1
+tote	doll 1, footstool 1, hat 1, pattern 1, pillow 1, pool 1, purse 1, rug 1
+towel	pillow 2, cape 1, costume 1, mark 1, mask 1, mess 1, rope 1, rug 1, sundress 1, tablecloth 1, underwear 1
+toy	decoration 2, alarm 1, basket 1, fishing rod 1, gift 1, plate 1, prop 1, stand 1, wreath 1
+train	time machine 1
+transport	outhouse 1
+trash	brick 1, fuel 1, sculpture 1, wall 1
+trash bin	drum 1
+trash can	drum 2, cathouse 1, doghouse 1, fire 1
+tray	frisbee 2, appetizer 1, artifact 1, decor 1, dinner 1, fan 1, house 1, meal 1, mirror 1, musical instrument 1, notebook 1, prop 1, shield 1, snack 1, surface 1
+treadmill	conveyor 1
+tree	campsite 1, community 1, firewood 1, log 1, shelter 1, tree house 1
+trench coat	tent 1
+trinket	ashtray 1, jewelry 1
+trojan horse	software 1
+trombone	decoration 1
+trophy	award 1, doorknocker 1, mirror 1, prize 1
+trouser	scarecrow 1
+truck	apartment 1, chamber 1, raft 1, tree 1
+trumpet	horn 1
+trunk	planter 1
+trunks	boxer 1, outfit 1
+tub	cooler 1, fish tank 1
+tube	baby 1, container 1, decor 1, kindling 1, raft 1, sled 1
+tuition	gift 1
+tuna	salad 1, sandwich 1
+tune	soundtrack 1
+tunic	gift 1, parachute 1
+tuning fork	prop 1
+turban	frisbee 1, headscarf 1, visor 1
+turntable	amusement park 1, record player 1
+tutu	rag 1, ribbon 1
+tuxedo	scarecrow 1
+typewriter	menu 1
+umbrella	parachute 1, toy 1
+undergarment	hat 1
+undershirt	costume 1, cover 1
+underwear	christmas gift 1, gift 1
+uniform	costume 2, blanket 1, pillow 1, souvenir 1, tarp 1
+unit	boat 1, chair 1, firewood 1, gift 1, ladder 1, sled 1
+university	gym 1, trip 1
+urine	whitener 1
+utensil	eating 1, gift 1, mirror 1, morsel 1, paperweight 1, portrait 1, sculpture 1, spoon 1, weapon 1
+vacuum	ponytail 1, vehicle 1
+van	mobile home 1
+vegetable	ice pack 1, lure 1, side dish 1, snack 1
+vehicle	honk 1, kennel 1, prop 1, trip 1, weapon 1
+veil	costume 1
+vent	table 1
+vermouth	martini 1, picture 1, syrup 1
+vest	animal 1, coat 1, costume 1, uniform 1
+vial	prop 1
+video	evidence 1
+videotape	decoration 1, movie 1
+vineyard	maze 1, wine 1
+vinyl	record 1, sculpture 1
+violin	lamp 1, rack 1
+vitamin	picture 1
+voicemail	evidence 1
+voucher	gift 2, art 1, card 1, coupon 1, fan 1
+waffle iron	mold 1
+wagon	prize 1
+waiting room	dance floor 1
+waiver	payment 1
+walker	dolly 1, planter 1
+walking stick	baton 1
+wall	firewood 1, show 1
+wallet	fan 1, gift 1, prop 1, purse 1
+wallpaper	airplane 1, collage 1, scrapbook 1
+wardrobe	closet 1, entrance 1
+ware	decoration 1, palette 1
+warrant	arrest 1
+wasabi	display 1
+washcloth	ball 1, bib 1, flag 1, wristband 1
+washrag	blanket 1, napkin 1
+wastebasket	head 1
+watch	gift 1
+water	weight 2, anchor 1, beard 1, drink 1, ice pack 1, lubricant 1, mirror 1, pond 1, recording 1, reflector 1, show 1, toy 1
+water bottle	noisemaker 1, weight 1
+water cooler	bucket 1, lot 1
+water heater	tank 1
+watercolor	hanging 1, painting 1, picture 1
+watering can	purse 1
+waterspout	horn 1
+wax	candle 2, skating rink 1
+weapon	decor 1, prop 1
+weaponry	art 1, prop 1
+weave	basket 1, weapon 1
+website	community 1
+wedding dress	blouse 1
+wedding gown	costume 1, quilt 1
+wedding ring	jewelry 1, weight 1
+weight	fireplace 1, paperweight 1
+wet suit	costume 1
+wheel	baby 1, bench 1, decoration 1, platform 1, swing 1, vase 1
+whipped cream	mousse 1
+whiskey	gift 2, christmas gift 1, cocktail 1, drink 1, ingredient 1, vase 1
+white	costume 1
+whiteout	makeup 1, paint 1, sign 1
+wicker	basket 1, furniture 1
+windbreaker	bag 1, parachute 1
+window	mirror 2, door 1, environment 1, nook 1, statue 1, windmill 1
+window box	ashtray 1, stopper 1
+windshield	tile 1
+wine	gift 2, sauce 2, disinfectant 1, measuring cup 1, paperweight 1, token 1, vinegar 1
+wine bottle	decoration 1, gift 1
+wiper	sword 1
+wire	antenna 1, display 1, fence 1, run 1, spark 1, tattoo 1
+wiring	decor 1
+wok	drum 1, hat 1, planter 1
+wood	deck 1, doghouse 1, weapon 1
+wooden spoon	arrow 1, gift 1
+wool	sweater 2, blanket 1, clothing 1, fuel 1, jacket 1, scarf 1, toy 1
+word processor	step 1
+worker	tool 1
+workstation	cave 1, gun 1
+worm	bait 1, dessert 1, farm 1
+wound	skin 1
+wrap	bag 1, catcher 1, dress 1, glove 1, lid 1, mummy 1, padding 1, skirt 1, wallpaper 1
+wrapper	ball 1, dress 1, wallpaper 1
+wrapping	dress 1, wallpaper 1
+wreath	collar 1
+wristband	tourniquet 1
+yacht	clubhouse 1
+yarn	blanket 1, pattern 1, shoelace 1, toy 1
+yearbook	dumbbell 1, journal 1
+yeast	cake 1, infection 1, loaf 1
+yellow pages	christmas tree 1
+yogurt	drink 1, parfait 1, smoothie 1
+zipper	flower 1, necklace 1, toy 1

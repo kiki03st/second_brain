@@ -80,6 +80,31 @@ TESTS += tuple((f"muce_{part}.jsonl.gz", f"{MUCE}{part}.jsonl.gz", sha, "answers
     ("validation", "30af80303b062b1d30902a24c35ebfdf13c234b23494a3cd5fa7ee7db49cfbd2"),
     ("test", "be14f49dc7b4d4c862dc7f4ff9ae3e91359e314e2615b125a46707c5c9522f5a"),
 ))
+FIGURES = "https://huggingface.co/datasets/nightingal3/fig-qa/resolve/b29ec2faf6ef73d634db9757f8741dee68f6c874/"
+TESTS += tuple((f"figqa_{part}.csv", f"{FIGURES}{part}.csv", sha, "likenesses people wrote and what follows from them, Liu 2022, MIT") for part, sha in (
+    ("train_xl", "1717bea9422620fb0c9271f8f013a30093e7fa0ff5356582fa5e67bd7f90efb3"),
+    ("dev", "eec904ed36967e1d364fb16e937bf19d8422dadb196d578efb6ee38a55b78daf"),
+))
+THEIRS = RAW + "rebekap01/aut-utility-prediction/6e3a0080dc4f41647350a196b03219087c084c92/data/"
+JUDGE = "https://huggingface.co/massivetexts/ocsai-1-minilm-l6/resolve/a05c9dee452b6ff419118ec4f95bd45e5b02c75e/"
+TESTS += (
+    ("students.xlsx", "https://pmc-oa-opendata.s3.amazonaws.com/PMC4749277.1/pone.0142567.s001.xlsx", "901134b6081de7bab24a712658a3add6598456a9545cc7b62b564a3f004502ef", "uses of ten objects, 201 students, Dumas and Dunbar 2016, CC BY"),
+    ("nath.csv", THEIRS + "Nath-2024-human.csv", "d877265395f4d59144e9dd4ddbc37b459ef2bde3d4ecc953d352827a91d033c1", "rated uses of a brick and a paperclip, Nath 2024, no licence stated"),
+    *((f"dutch_{name}_{n}.csv", f"{THEIRS}Stevenson-2020-human/CES_{study}_scored_rater0{n}.csv", sha, "rated uses in Dutch and English, Stevenson 2020, no licence stated") for name, study, n, sha in (
+        ("belt", "bp2016_belt", 1, "4c1865ad7e282bf522d15fef63984213985a0c481e388a88af703196c0e79d96"),
+        ("belt", "bp2016_belt", 2, "8144fa04cf57ea046174269e92dff485f2a061d6a177bfd60032b3cc5828f3de"),
+        ("book", "bp2016_book", 1, "25055ec1b4e428d9d7f80cb298ba774d65eaab8d1a9df55c6ac765e81bd60073"),
+        ("book", "bp2016_book", 2, "6f1a5332dcb049d31ec3702cf9c31f1fac4014c62aa8236c912064a0466f3e43"),
+        ("stick", "bp2016_stick", 1, "9b4913c38e9d1dc6d34f5c05cefc7274cab7cfe20153f8e63edc4ac611236db5"),
+        ("stick", "bp2016_stick", 2, "9c1ab22a08277cc38a40e46459278c3746c6f3bd069789ee7dc6c80fbf65a271"),
+        ("can", "bp2016_can", 1, "886841118807fef8ef7f59111b263a4528c5103798cc9e1cf839b40a663162d4"),
+        ("can", "bp2016_can", 2, "5b69e1e63746bf382b87fe081e2f0860ee326f25235f12e669ce2b0b9aad8696"),
+        ("cans", "tz2018_can", 1, "1f3988da8c78674fbf8bf737d99e02cb1d1220403e86f267e43d0e9421d92157"),
+        ("cans", "tz2018_can", 2, "8a600cad60fe0d3650ed2d4265eb90a36ee6ce15d5321cd4cbfbb7388ad45816"),
+    )),
+    ("ocsai_judge.onnx", JUDGE + "onnx/model.onnx", "5b79e4d1a95f4626a6a7aae5f7c85e06c298328be6f85398f47a2459027a649f", "a judge of originality that learned from people's marks, Organisciak 2023, Apache-2.0"),
+    ("ocsai_tokenizer.json", JUDGE + "tokenizer.json", "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66", "how it takes words apart"),
+)
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)

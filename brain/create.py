@@ -18,7 +18,7 @@ from pathlib import Path
 
 from brain.calc.creative import apart, free, liken, link, uses
 from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, senses, somebody, with_particle
-from brain.calc.creative.memory import MADE, PERSON, SOLID, Memory
+from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, person
 from brain.calc.creative.think import Mind, filled
 from brain.calc.creative.words import PEOPLES, PERSONS, UNSAID, UNSAID_KO, singulars
@@ -28,10 +28,10 @@ from brain.model import STAGES, Brain, Circuit, Reading
 ROLE = "creative_thinking"
 MEMORY = Path(__file__).resolve().parents[1] / ".cache" / "creative" / "memory.sqlite"
 IDEAL = {  # all the time in the world and everything weighed; how sure one must be differs with what is judged
-    "uses": Mind(reach=10**9, strict=0.7, hold=0.5),
+    "uses": Mind(reach=10**9, strict=0.65, hold=0.5),
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
-    "like": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "like": Mind(reach=10**9, strict=0.7, hold=0.5),
 }
 TURNS = 60  # what a simulated person gets: 8 turns are 15 seconds, so about two minutes
 STAGE_NAMES = {"search": "떠올리기", "judge": "쓸모 평가", "value": "가치 매기기", "switch": "방향 바꾸기"}
@@ -167,8 +167,6 @@ def parted(memory: Memory, text: str) -> list[str]:
 
 def likened(memory: Memory, words: list[str]) -> tuple[list[Asked], list[str]]:
     """A quality and the thing that has it. The quality is as many words as make one, but leaves one for the thing."""
-    if not memory.db.execute("select 1 from edge where kind = 'as' limit 1").fetchone():
-        raise ValueError(f"이 기억 파일은 비유를 넣기 전에 만든 것이라서 비유를 지을 자료가 없습니다\n{REMEDY}")
     words = [w for w in " ".join(words).split() if w.lower() not in ("a", "an", "the")]
     while len(words) > 1 and words[0].lower() in VERY:
         words = words[1:]
@@ -215,7 +213,8 @@ def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> s
         out.append({
             "text": f"{with_particle(mine, '이', '가')} 그렇게 쓰였다는 글 {r.n}편",
             "like": f"닮은 {with_particle(other, '이', '가')} 그렇게 쓰였다는 글 {r.n}편" if other else "",
-            "people": f"{with_particle(other, '을', '를')} 그렇게 바꿔 쓴 답 {r.n}개" if other else "",
+            "told": f"{with_particle(mine, '을', '를')} 그렇게 바꿔 쓴 답 {r.n}개",
+            "people": f"닮은 {with_particle(other, '을', '를')} 그렇게 바꿔 쓴 답 {r.n}개" if other else "",
             "broad": f"여러 물건을 그렇게 바꿔 쓴 답 {r.n}개",
             "made": f"재료가 같음 {other}", "part": f"같은 부분이 있음 {other}", "prop": f"성질이 같음 {other}",
         }[r.kind])
@@ -254,9 +253,12 @@ def recall(path: Path) -> Memory:
     if not path.exists():
         raise ValueError(f"{path}: 창의 사고의 기억 파일이 없습니다\n{REMEDY}")
     try:
-        return Memory(path)
+        memory = Memory(path)
     except sqlite3.DatabaseError as e:
         raise ValueError(f"{path}: 창의 사고의 기억 파일로 읽을 수 없습니다 ({e})\n{REMEDY}") from e
+    if memory.about.get("layout") != LAYOUT:
+        raise ValueError(f"{path}: 예전 엔진이 쓰던 기억 파일이라서 지금 엔진과 맞지 않습니다\n{REMEDY}")
+    return memory
 
 
 def create(brain: Brain, args) -> int:
@@ -351,8 +353,8 @@ def print_like(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
     mind, time, rng = thinker(args)
     ideas = distinct(memory, liken.imagine(memory, quality, topic, mind, time, rng, args.n + SPARE, cut), (topic_name, topic and korean(memory, topic)))[: args.n]
     print(many(ideas))
-    say = {"books": "책이 그렇게 견준 횟수 {:.0f}", "known": "그렇다고 설명한 사람 {:.0%}", "recalls": "듣고 그 성질을 떠올린 사람 {:.0%}",
-           "makes": "그 성질에서 이것을 떠올린 사람 {:.0%}", "said": "책에서 앞뒤로 붙여 쓰는 정도 {:.1f}", "near": "뜻이 가까움 {:.2f}"}
+    say = {"texts": "웹 글이 그렇게 견준 횟수 {:.0f}", "known": "그렇다고 설명한 사람 {:.0%}", "recalls": "듣고 그 성질을 떠올린 사람 {:.0%}",
+           "makes": "그 성질에서 이것을 떠올린 사람 {:.0%}", "near": "뜻이 가까움 {:.2f}"}
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
         far = f"  거리 {liken.far(memory, topic, thing):.2f}" if topic else ""

@@ -3,12 +3,15 @@
     search   some things come to mind along one way, the stronger their link the likelier
     judge    each is weighed; what does not work is dropped for good
     value    the best of the rest is said
-    switch   a turn that brought less than the turns before it did on average was the last one along its way
+    switch   a turn that brought no more than the turns so far did on average was the last one along its way
 
 The rule for switching is how people leave a patch of their memory (marginal value theorem; Hills, Jones and Todd 2012).
+With every switch search spreads out from the strongest links, as the brain looks farther afield when a task pays less
+(Aston-Jones and Cohen 2005). That is why people's first ideas are much alike and later ones are more original, in those
+who shift well (Wang et al. 2017).
 
 Two things carry over from one turn to the next. What is like something already said counts less, and what just
-came to mind pulls what goes with it: in people's lists a word brings the very next one eight times as often as
+came to mind pulls what goes with it: in people's lists a word brings the very next one five times as often as
 chance and has no hold on the one after (4,286 people naming ten words).
 
 The four numbers of `Mind` are what differs between two people or two moods. Where to look and what an idea is worth
@@ -19,19 +22,20 @@ everybody equally long: a mind with more reach gets more to choose from in the s
 
 import math
 import random
-from collections.abc import Callable, Collection, Iterable, Mapping
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 Field = Mapping[int, float]  # things and how strongly they come to mind
-PULL = 20.0  # how much more easily something comes to mind when everyone says it after the thing before
-ROOT = 0.2  # how a count grows into strength
-NEAR = 5.0  # how much more easily something comes to mind that is neither the same nor unrelated
+PULL = 30.0  # how much more easily something comes to mind when everyone says it after the thing before
+WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch
+ROOT = 0.75  # how fast strength grows with the counts, 1 being as fast as they do
+NEAR = 6.0  # how much more easily something comes to mind that is neither the same nor unrelated
 TASTE = 1.0  # how far people are apart in what they think of a thing, on the scale of `soft` (docs/bench/creativity.md)
 
 
 @dataclass(frozen=True)
 class Mind:
-    gain: float = 1.0  # how closely search follows the strongest links; 0 is aimless
+    gain: float = 1.0  # how closely search follows the strongest links at first; 0 is aimless
     reach: int = 5  # how many things come to mind in one turn
     strict: float = 0.5  # how well an idea has to work to be said, 0 to 1
     hold: float = 0.5  # how much less something counts when it is just like what was said
@@ -56,10 +60,11 @@ class Find:
     said: bool
 
 
-def strength(counts: Iterable[float], near: float) -> float:
-    """How strongly something comes to mind. Every cue multiplies what the others say (Hills, Jones and Todd 2012). A count
-    does so less and less the larger it is, and nearness of meaning the most half way between unrelated and the same."""
-    return math.prod(counts) ** ROOT * math.exp(NEAR * near * (1.0 - near))
+def strength(counts: Sequence[float], near: float) -> float:
+    """How strongly something comes to mind. Every cue multiplies what the others say (Hills, Jones and Todd 2012). The counts
+    do so by their geometric mean, less and less the larger they are, and nearness of meaning the most half way between
+    unrelated and the same."""
+    return math.prod(counts) ** (ROOT / len(counts)) * math.exp(NEAR * near * (1.0 - near))
 
 
 def draw(field: Field, n: int, gain: float, rng: random.Random | None) -> list[int]:
@@ -112,8 +117,8 @@ def think(
                 for w, share in task.leads(thing).items():
                     pull[w] = pull.get(w, 0.0) + share
             field = field | {w: field[w] * (1.0 + PULL * p) for w, p in pull.items() if w in field}
-        batch = draw(field, mind.reach, mind.gain, rng)
         now += 1
+        batch = draw(field, mind.reach, mind.gain * (1 + turn) ** -WIDER, rng)
         for w in batch:
             if w not in weighed:
                 own = rng.gauss(0.0, task.taste) if rng is not None and task.taste else 0.0
@@ -134,9 +139,9 @@ def think(
             for w in close:
                 close[w] = max(close[w], task.like(w, last))
         got = value[last] if last in good else 0.0
-        if "switch" not in cut and got <= paid / max(1, now - 1):
-            turn += 1
         paid += got
+        if "switch" not in cut and got <= paid / now:
+            turn += 1
     return out
 
 

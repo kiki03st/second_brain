@@ -1,7 +1,9 @@
 """People: many minds that differ in the four settings and, where it is a matter of taste, in what they think of a thing.
 
-How far apart they are is fitted to one thing only, the scores of 4,286 people who named ten words as different as
-possible (`bench/creative_settings.py people`). How far their opinions are apart is `think.TASTE`. Everything else such a
+How they search and how far they are apart is fitted to one thing only, the lists of 4,286 people who named ten words as
+different as possible: how likely two of them say the same word first, second and so on, how often a word reminds of the
+next one, and how the scores are spread. Two more numbers of the search belong to it, `think.WIDER` and `think.PULL`
+(`bench/creative_settings.py people`). How far their opinions are apart is `think.TASTE`. Everything else such a
 population shows follows from that.
 
 Somebody good at one kind of creative thinking is only a little better than others at the next. So most of what sets a
@@ -16,10 +18,10 @@ from statistics import NormalDist
 
 from brain.calc.creative.think import Mind
 
-GAIN, GAIN_SPREAD = 1.4, 0.3  # the middle person's, and how far people are apart in its logarithm
-REACH, REACH_SPREAD = 2.0, 1.0
+GAIN, GAIN_SPREAD = 1.5, 0.2  # the middle person's, and how far people are apart in its logarithm
+REACH, REACH_SPREAD = 0.9, 1.25
 MOST = 20  # nobody has more in mind at once
-SHARED = 0.25  # of the variance between people, what is the same in every task
+SHARED = 0.3  # of the variance between people, what is the same in every task
 EVEN = NormalDist()
 
 

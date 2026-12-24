@@ -4,6 +4,7 @@ confirm on. Read as data only, from what `tools/fetch_creative.py --tests` downl
 
 import collections
 import csv
+import functools
 import gzip
 import hashlib
 import io
@@ -26,6 +27,7 @@ from emit import CACHE
 from brain.calc.creative.words import GRAMMAR
 
 SRC = CACHE.parent / "creative" / "test"
+SHEET = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 NO_ANSWER = {"", "na", "none", "idk", "i dont know", "dont know"}
 FIFTEEN = tuple("barrel basket belt brush bucket candle cardboard fence football hammer marble mirror napkin pen umbrella".split())
 ASKED = re.compile(r"alternative use for the object (.+?) is: (.*)\. Only respond with a whole number 10 to 50\.$", re.S)
@@ -111,20 +113,27 @@ def rdata(path: Path) -> dict:
     return item()
 
 
-def sheet(path: Path) -> list[dict[str, str]]:
-    """The first sheet of an .xlsx file, one dict per row."""
-    z, ns = zipfile.ZipFile(path), {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-    shared = ["".join(t.text or "" for t in s.iterfind(".//x:t", ns)) for s in ET.fromstring(z.read("xl/sharedStrings.xml"))]
-    rows = []
-    for row in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iterfind(".//x:row", ns):
-        cells = {}
-        for c in row.iterfind("x:c", ns):
-            value = c.find("x:v", ns)
-            if value is not None:
-                cells[re.sub(r"\d", "", c.get("r"))] = shared[int(value.text)] if c.get("t") == "s" else value.text
-        rows.append(cells)
-    names = rows[0]
-    return [{names[k]: r.get(k, "") for k in names} for r in rows[1:]]
+def sheet(path: Path, number: int = 1) -> list[dict[int, str]]:
+    """The rows of a workbook's sheet, by the numbers of the columns from 1."""
+    with zipfile.ZipFile(path) as z:
+        texts = "xl/sharedStrings.xml"
+        shared = ["".join(t.text or "" for t in s.iter(SHEET + "t")) for s in ET.fromstring(z.read(texts))] if texts in z.namelist() else []
+        out = []
+        for row in ET.fromstring(z.read(f"xl/worksheets/sheet{number}.xml")).iter(SHEET + "row"):
+            cells = {}
+            for c in row:
+                v = c.find(SHEET + "v")
+                text = "".join(t.text or "" for t in c.iter(SHEET + "t")) if c.get("t") == "inlineStr" else None if v is None else shared[int(v.text)] if c.get("t") == "s" else v.text
+                if text and text.strip():
+                    cells[functools.reduce(lambda n, letter: 26 * n + ord(letter) - 64, re.match("[A-Z]+", c.get("r"))[0], 0)] = text.strip()
+            out.append(cells)
+        return out
+
+
+def table(path: Path, number: int = 1) -> list[dict[str, str]]:
+    """The rows by the names in the first of them."""
+    names, *rows = sheet(path, number)
+    return [{name: r.get(k, "") for k, name in names.items()} for r in rows]
 
 
 def halves(names: Iterator[str]) -> tuple[list[str], list[str]]:
@@ -198,7 +207,7 @@ def bowl() -> list[tuple[str, tuple[float, ...]]]:
     4 very original. To confirm on only."""
     return [
         (r["Responses"], tuple(float(r[k]) for k in ("rater1", "rater2", "rater3") if r[k]))
-        for r in sheet(SRC / "bowl.xlsx") if r["Responses"].strip()
+        for r in table(SRC / "bowl.xlsx") if r["Responses"].strip()
     ]
 
 

@@ -7,7 +7,7 @@ from dataclasses import replace
 
 import pytest
 
-from brain.calc.creative import apart, free, judge, liken, link, uses
+from brain.calc.creative import apart, free, judge, liken, link, served, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import MOST, SHARED, nature, person
 from brain.calc.creative.think import Mind, Task, filled, moved, soft, strength, think
@@ -39,10 +39,10 @@ def test_the_ideal_thinker_says_the_best_and_drops_what_does_not_work():
     assert [f.word for f in found if not f.said] == [3]
 
 
-def test_a_way_is_left_when_it_brings_less_than_the_turns_did_on_average():
+def test_a_way_is_left_when_it_brings_no_more_than_the_turns_did_on_average():
     worth = {1: 0.9, 2: 0.5, 3: 0.4, 4: 0.8, 5: 0.75, 6: 0.3}
     ways = task({"a": {1: 1, 2: 1, 3: 1}, "b": {4: 1, 5: 1, 6: 1}}, worth.get)
-    assert said(think(ways, IDEAL)) == [1, 2, 4, 5, 6, 3]  # 5 beats the average 0.733 of the turns before it, 6 does not
+    assert said(think(ways, IDEAL)) == [1, 4, 2, 5, 6, 3]  # 5 beats 0.74, the average of the four turns so far; 1 is its own average
 
 
 def test_a_way_that_brings_nothing_is_left_at_once():
@@ -77,8 +77,17 @@ def test_without_the_judge_everything_that_comes_to_mind_is_said():
 
 def test_without_switching_the_first_way_is_used_up_before_the_next():
     ways = task({"a": {1: 1, 2: 1, 3: 1}, "b": {4: 1}}, {1: 0.9, 2: 0.5, 3: 0.4, 4: 0.8}.get)
-    assert said(think(ways, IDEAL)) == [1, 2, 4, 3]
+    assert said(think(ways, IDEAL)) == [1, 4, 2, 3]
     assert said(think(ways, IDEAL, cut=["switch"])) == [1, 2, 3, 4]
+
+
+def test_people_start_alike_and_spread_out_with_every_switch():
+    ways = task({"a": {w: 1 / w for w in range(1, 101)}})
+    lists = lambda **k: [said(think(ways, Mind(gain=2, reach=1, hold=0), 6, random.Random(n), **k)) for n in range(600)]
+    rank = lambda lists, place: statistics.fmean(l[place] for l in lists)
+    whole, stuck = lists(), lists(cut=["switch"])
+    assert rank(whole, 0) == rank(stuck, 0) < rank(whole, 5) / 4
+    assert rank(whole, 5) > 1.4 * rank(stuck, 5)  # the strong ones are used up in both
 
 
 def test_a_way_can_be_cut():
@@ -100,7 +109,7 @@ def test_where_it_is_a_matter_of_taste_people_do_not_agree():
 
 def test_likenesses_and_uses_are_a_matter_of_taste_and_answers_are_not(memory, memory_of_trains):
     slow, train = memory_of_trains.find("slow"), memory_of_trains.find("train")
-    odd = lambda rng: {x.thing for x in liken.imagine(memory_of_trains, slow, train, Mind(reach=9), 9, rng)} - {"tram", "snail"}
+    odd = lambda rng: {x.thing for x in liken.imagine(memory_of_trains, slow, train, replace(SENSE, reach=9), 9, rng)} - {"tram", "snail"}
     assert not odd(None) and any(odd(random.Random(n)) for n in range(20))
     brick = memory.find("brick")
     few = lambda rng: {x.thing for x in uses.imagine(memory, brick, Mind(reach=9), 9, rng)}
@@ -141,6 +150,7 @@ def test_every_cue_multiplies_the_others_and_each_count_adds_less_than_the_one_b
     one, two, three = (strength([n, 1.0], 0.0) for n in (1, 2, 3))
     assert 0 < three - two < two - one
     assert strength([2, 3], 0.4) == pytest.approx(strength([2, 1], 0.4) * strength([1, 3], 0.4) / strength([1, 1], 0.4))
+    assert strength([2, 2, 2], 0.4) == pytest.approx(strength([2], 0.4))  # by how many cues it is known does not matter
     half, same, none = (strength([1.0], near) for near in (0.5, 1.0, 0.0))
     assert half > same == pytest.approx(none)
 
@@ -238,20 +248,26 @@ def test_a_way_brings_only_so_many_things_to_mind(memory, monkeypatch):
 
 def test_what_people_turn_anything_into_may_do_for_this_object_too(memory):
     hat, stone, anvil = (memory.find(w) for w in ("hat", "stone", "anvil"))
-    assert memory.turned[anvil] == memory.served("people", stone)[anvil] == 90
+    assert memory.turned[anvil] == memory.served("people", stone)[anvil] == memory.most == 90
     assert uses.broad(memory, hat)[anvil] == 90 and anvil in uses.fields(memory, hat)["broad"]
-    assert anvil not in uses.broad(memory, stone)  # only the stone was ever turned into one, and its own answers are not told
     assert [(r.kind, r.n) for r in uses.why(memory, hat, anvil, "broad")][:1] == [("broad", 90)]
     assert "broad" not in {r.kind for r in uses.why(memory, hat, anvil, "people")}
 
 
-def test_without_newness_an_idea_is_worth_as_much_as_it_works(memory):
-    brick, anvil, house = (memory.find(w) for w in ("brick", "anvil", "house"))
-    new = lambda t: uses.clues(memory, brick, t)["new"]
-    assert (uses.worth(memory, brick, anvil) > uses.worth(memory, brick, anvil, new=False)) == (new(anvil) > 0)
-    assert (uses.worth(memory, brick, house) > uses.worth(memory, brick, house, new=False)) == (new(house) > 0)
+def test_where_newness_goes_unnoticed_an_idea_is_worth_as_much_as_it_works(memory):
+    brick, anvil = memory.find("brick"), memory.find("anvil")
+    assert uses.worth(memory, brick, anvil, noticed=False) == uses.works(memory, brick, anvil) != uses.worth(memory, brick, anvil)
     plain = [i.thing for i in uses.imagine(memory, brick, IDEAL, cut=("new",))]
     assert plain != [i.thing for i in uses.imagine(memory, brick, IDEAL)]
+
+
+def test_the_more_original_an_idea_the_more_it_is_worth_and_the_less_the_more_people_have_it_for_anything(memory, monkeypatch):
+    brick, anvil, doorstop, shelf = (memory.find(w) for w in ("brick", "anvil", "doorstop", "shelf"))
+    monkeypatch.setattr(uses, "new", lambda memory, object, thing: 0.3)
+    assert [uses.general(memory, t) for t in (anvil, shelf)] == [1, 0] and 0 < uses.general(memory, doorstop) < 1
+    assert uses.worth(memory, brick, anvil) < uses.worth(memory, brick, doorstop) < uses.worth(memory, brick, shelf) == soft(0.3 * uses.NEWER)
+    monkeypatch.setattr(uses, "new", lambda memory, object, thing: 0.4)
+    assert uses.worth(memory, brick, shelf) > soft(0.3 * uses.NEWER)
 
 
 def test_things_are_alike_when_they_mean_the_same_or_did_the_same_jobs(memory):
@@ -260,7 +276,7 @@ def test_things_are_alike_when_they_mean_the_same_or_did_the_same_jobs(memory):
     assert jobs[stone] > 0 and jobs[bread] > 0 and hat not in jobs  # only the hat never held a door open
     weight = uses.likest(memory, brick, "text")
     assert weight[stone] > weight[bread] > 0
-    assert weight[bread] / weight[hat] == pytest.approx(math.exp(uses.LIKE * (memory.near(brick, bread) + jobs[bread] - memory.near(brick, hat))))
+    assert weight[bread] / weight[hat] == pytest.approx(math.exp(served.LIKE * (memory.near(brick, bread) + jobs[bread] - memory.near(brick, hat))))
     assert math.fsum(weight.values()) == pytest.approx(1.0)
     assert memory.jobs(memory.find("swiss")) == {}
 
@@ -278,27 +294,36 @@ def test_a_thing_with_a_common_word_needs_more_to_speak_for_it(memory):
     rare = uses.works(memory, brick, doorstop)
     memory.freq[doorstop] = 6.0
     uses.clues.cache_clear()
+    uses.works.cache_clear()
     assert uses.works(memory, brick, doorstop) < rare
 
 
-def test_only_a_thing_larger_than_the_object_has_its_size_held_against_it(memory):
-    hat, wall = memory.find("hat"), memory.find("wall")
-    assert uses.clues(memory, hat, wall)["larger"] > 0
-    assert uses.clues(memory, wall, hat)["larger"] == 0
+def test_what_is_known_of_the_object_itself_speaks_for_an_idea_more_than_what_is_known_of_its_like(memory):
+    brick, stone, paperweight = (memory.find(w) for w in ("brick", "stone", "paperweight"))
+    clues = lambda object: uses.clues(memory, object, paperweight)
+    assert clues(brick)["own"] == math.log1p(30) and clues(stone)["own"] == math.log1p(5)
+    assert clues(brick)["turned"] == clues(stone)["turned"] == math.log1p(35)  # whatever the object
+    assert clues(brick)["told"] == pytest.approx(math.log(0.01 + uses.carried(memory, brick, "people")[paperweight]))
+    assert clues(brick)["served"] == 0 and uses.clues(memory, brick, memory.find("house"))["served"] == math.log1p(4)
 
 
-def test_what_has_what_it_takes_serves_better(memory):
-    doorstop, able = memory.find("doorstop"), lambda w: uses.clues(memory, memory.find(w), memory.find("doorstop"))["able"]
-    assert able("hammer") > able("house") > able("cake")
-    assert able("hammer") == pytest.approx(-0.5 + math.sumprod(memory.takes(doorstop)[1], memory.vector(memory.find("hammer"))))
-    assert uses.clues(memory, memory.find("brick"), memory.find("dog"))["able"] == 0.0  # nobody knows what that takes
+def test_one_can_do_the_same_with_what_would_do_as_the_thing(memory):
+    fits = lambda object, thing: uses.clues(memory, memory.find(object), memory.find(thing))["fits"]
+    assert fits("hat", "cap") > 0.99 and fits("bread", "cake") > 0.9
+    assert fits("brick", "wall") > 0 > fits("brick", "cake")
+    assert fits("brick", "stone") == pytest.approx(fits("stone", "brick"))
+
+
+def test_a_thing_without_a_meaning_fits_nothing(memory_file, alter):
+    memory = Memory(alter(memory_file, "update word set vec = null where text = 'cap'"))
+    assert memory.fits(memory.find("hat"), memory.find("cap")) == memory.fits(memory.find("cap"), memory.find("hat")) == 0
 
 
 def test_an_idea_says_what_brought_it_to_mind(memory):
     brick, stone = memory.find("brick"), memory.find("stone")
     why = lambda thing: uses.why(memory, brick, memory.find(thing))
     assert why("doorstop") == [uses.Reason("text", None, 7), uses.Reason("like", stone, 5), uses.Reason("people", stone, 9)]
-    assert why("paperweight") == [uses.Reason("people", stone, 5)]  # not the thirty who said it of the brick
+    assert why("paperweight") == [uses.Reason("told", None, 30), uses.Reason("people", stone, 5)]  # the thirty said it of the brick itself
     assert why("wall") == [uses.Reason("people", stone, 3), uses.Reason("made", stone)]
     along = lambda way: [r.kind for r in uses.why(memory, brick, memory.find("doorstop"), way)]
     assert along("text") == ["text", "like", "people"] and along("people") == ["people", "text", "like"]  # what it was found by first
@@ -310,10 +335,29 @@ def test_the_judge_finds_the_usual_use_less_original(memory):
     assert judge.new(memory, brick, "build a wall") < judge.new(memory, brick, "a dog hat")
 
 
-def test_the_judge_tells_whether_an_idea_was_meant_for_the_object(memory):
+def test_the_judge_weighs_what_the_idea_means_and_how_it_goes_with_the_object(memory, monkeypatch):
+    brick, wall = memory.find("brick"), memory.find("wall")
+    signs, meaning = judge.signs(memory, brick, "wall")
+    assert meaning == memory.vector(wall) and signs["goes"] == math.log(0.603)  # six in ten think of a wall
+    assert signs["near"] == pytest.approx(memory.near(brick, wall)) and signs["fits"] == pytest.approx(memory.fits(brick, wall))
+    assert signs["common"] == 3 and signs["solid"] == 4.5 and signs["much"] == math.log1p(1)
+    mark = {"start": 0.5, "signs": dict.fromkeys(signs, 0.0) | {"near": 2.0}, "meaning": [1.0, 0, 0, 0, 0]}
+    monkeypatch.setitem(memory.about, "new", mark)
+    assert judge.new(memory, brick, "wall") == pytest.approx(0.5 + 2 * memory.near(brick, wall) + memory.vector(wall)[0])
+
+
+def test_the_judge_knows_what_the_object_is_for(memory):
     brick = memory.find("brick")
-    assert judge.suits(memory, brick, "build a wall") > judge.suits(memory, brick, "eat bread")
-    assert judge.suits(memory, brick, "of the") == 0.0
+    assert len(judge.known(memory, brick)) == 3  # to build a wall, and the two things people name first
+    known = lambda idea: judge.signs(memory, brick, idea)[0]["known"]
+    assert known("build") == pytest.approx(1) and known("wall") > known("cake")
+    assert judge.signs(memory, memory.find("cake"), "wall")[0]["known"] == 0  # nobody says what a cake is for
+
+
+def test_an_idea_of_unknown_words_is_judged_by_how_much_is_said(memory):
+    signs, meaning = judge.signs(memory, memory.find("brick"), "of the blorb zorp")
+    assert meaning is None and signs["much"] == math.log1p(2) and signs["near"] == signs["known"] == signs["fits"] == 0
+    assert judge.new(memory, memory.find("brick"), "of the") < judge.new(memory, memory.find("brick"), "blorb zorp frob")
 
 
 # ---- likenesses
@@ -324,11 +368,11 @@ def memory_of_trains(likeness_file):
     return Memory(likeness_file)
 
 
-SENSE = Mind(reach=10**9, strict=0.5, hold=0.5)
+SENSE = Mind(reach=10**9, strict=0.75, hold=0.5)
 
 
-def compare(memory, quality, topic=None, **more):
-    return [x.thing for x in liken.imagine(memory, memory.find(quality), memory.find(topic) if topic else None, SENSE, **more)]
+def compare(memory, quality, topic=None, mind=SENSE, **more):
+    return [x.thing for x in liken.imagine(memory, memory.find(quality), memory.find(topic) if topic else None, mind, **more)]
 
 
 def come(memory, quality, topic=None):
@@ -340,7 +384,7 @@ def come(memory, quality, topic=None):
 def test_of_what_makes_sense_the_farthest_from_the_topic_is_said_first(memory_of_trains):
     assert compare(memory_of_trains, "slow") == ["tram", "snail"]  # the surest
     assert compare(memory_of_trains, "slow", "train") == ["snail", "tram"]
-    assert compare(memory_of_trains, "slow", "train", cut=["value"]) == ["tram", "snail"]  # what comes to mind first
+    assert compare(memory_of_trains, "slow", cut=["value"]) == ["snail", "tram"]  # what comes to mind first, the snail being nearer to slow
 
 
 def test_what_makes_no_sense_is_not_said_however_far_it_is(memory_of_trains):
@@ -348,7 +392,7 @@ def test_what_makes_no_sense_is_not_said_however_far_it_is(memory_of_trains):
     assert liken.far(memory_of_trains, train, cake) > liken.far(memory_of_trains, train, tram)
     assert liken.works(memory_of_trains, slow, cake) < SENSE.strict < liken.works(memory_of_trains, slow, tram)
     assert "cake" in come(memory_of_trains, "slow", "train") and "cake" not in compare(memory_of_trains, "slow", "train")
-    assert "cake" in compare(memory_of_trains, "slow", "train", cut=["judge"])
+    assert "cake" in compare(memory_of_trains, "slow", "train", replace(SENSE, hold=0.0), cut=["judge"])
 
 
 def test_what_is_a_kind_of_the_topic_or_not_to_be_said_is_no_likeness(memory_of_trains):
@@ -360,7 +404,7 @@ def test_what_is_a_kind_of_the_topic_or_not_to_be_said_is_no_likeness(memory_of_
 
 def test_the_topic_in_one_word_with_another_is_a_kind_of_it(likeness_file, alter):
     row = "insert into word select max(id) + 1, ?, 1, 6, 3, 4.5, (select vec from word where text = 'cake') from word"
-    memory = Memory(alter(likeness_file, (row, ("night",)), (row, ("nighttrain",)), "insert into thing select id, 1, 0, 0, 0 from word where text = 'nighttrain'"))
+    memory = Memory(alter(likeness_file, (row, ("night",)), (row, ("nighttrain",)), "insert into thing select id, 1, 0, 0 from word where text = 'nighttrain'"))
     assert "nighttrain" in come(memory, "slow") and "nighttrain" not in come(memory, "slow", "train")
 
 
@@ -399,7 +443,7 @@ def test_what_is_a_little_near_or_often_reminded_of_comes_to_mind_the_sooner(mem
 
 
 def test_without_a_topic_the_surest_is_said_first_and_not_what_comes_to_mind_first(likeness_file, alter):
-    memory = Memory(alter(likeness_file, "insert into edge select 'assoc', a.id, b.id, 9 from word a, word b where a.text = 'stone' and b.text = 'snail'"))
+    memory = Memory(alter(likeness_file, "insert into edge select 'assoc', a.id, b.id, 9000 from word a, word b where a.text = 'stone' and b.text = 'snail'"))
     assert compare(memory, "slow") == ["tram", "snail"] == compare(memory, "slow", cut=["value"])[::-1]
 
 
@@ -413,7 +457,9 @@ def test_what_stands_for_everything_says_little_of_one_quality(memory_of_trains)
     stone, devil = (memory_of_trains.find(w) for w in ("stone", "devil"))
     hard = memory_of_trains.find("hard")
     assert memory_of_trains.out("as", hard)[stone] == memory_of_trains.out("as", hard)[devil] == 80
-    assert liken.compared(memory_of_trains, hard)[stone] > 3 * liken.compared(memory_of_trains, hard)[devil]
+    texts = liken.told(memory_of_trains, hard)["texts"]
+    assert texts[stone] > 3 * texts[devil] and liken.texts(memory_of_trains, devil) == 5980
+    assert liken.often(memory_of_trains, hard, stone) > liken.often(memory_of_trains, hard, devil) > 0
     assert liken.works(memory_of_trains, hard, stone) > liken.works(memory_of_trains, hard, devil)
 
 
@@ -422,22 +468,36 @@ def test_what_merely_goes_with_the_quality_does_not_have_it(likeness_file, alter
     slow, snail = before.find("slow"), before.find("snail")
     sure, close = liken.works(before, slow, snail), liken.clues(before, slow, snail)["close"]
     memory = Memory(alter(likeness_file, "update word set vec = (select vec from word where text = 'slow') where text = 'snail'"))  # as near as an opposite is
-    assert close == 0 < liken.clues(memory, slow, snail)["close"] and liken.works(memory, slow, snail) < sure / 5
+    assert close == 0 < liken.clues(memory, slow, snail)["close"] and liken.works(memory, slow, snail) < sure / 2
 
 
-def test_a_thing_that_books_put_after_the_quality_has_it_the_sooner(likeness_file, alter):
+def test_what_texts_call_so_oftener_than_chance_has_the_quality_the_sooner(memory_of_trains):
+    slow, tram, cake, stone = (memory_of_trains.find(w) for w in ("slow", "tram", "cake", "stone"))
+    often = lambda thing: liken.often(memory_of_trains, slow, thing)
+    chance = (80 + 80 + 900) * 80 / memory_of_trains.compared
+    assert often(tram) == pytest.approx(math.log(80.5 / (chance + 0.5))) and often(cake) == 0  # no text says anything of a cake
+    assert often(stone) < 0  # texts speak of stones, and never say that they are slow
+
+
+def test_what_has_the_opposite_quality_does_not_have_it(likeness_file, alter):
     before = Memory(likeness_file)
-    slow, cake = before.find("slow"), before.find("cake")
-    sure, reasons = liken.works(before, slow, cake), liken.why(before, slow, cake)
-    memory = Memory(alter(likeness_file, ("insert into edge values ('pair', ?, ?, 2.5)", (slow, cake))))
-    assert liken.works(memory, slow, cake) > 2 * sure
-    assert "said" not in reasons and liken.why(memory, slow, cake)["said"] == 2.5
+    slow, snail, train = (before.find(w) for w in ("slow", "snail", "train"))
+    assert liken.clues(before, slow, snail)["rather"] == liken.clues(before, slow, snail)["said"]  # nothing is known to be the opposite
+    memory = Memory(alter(
+        likeness_file, "insert into word select max(id) + 1, 'fast', 0, 0, 3, 4.5, (select vec from word where text = 'train') from word",
+        "insert into edge select 'anti', a.id, b.id, 1 from word a, word b where a.text = 'slow' and b.text = 'fast'",
+        "insert into edge select 'as', a.id, b.id, 80 from word a, word b where a.text = 'fast' and b.text = 'snail'",
+    ))
+    now, tram = liken.clues(memory, slow, snail), memory.find("tram")
+    assert now["rather"] == pytest.approx(now["said"] - liken.often(memory, memory.find("fast"), snail)) and now["rather"] < now["said"]
+    assert liken.clues(memory, slow, tram)["nearer"] == pytest.approx(memory.near(slow, tram) - memory.near(train, tram))
+    assert liken.works(memory, slow, snail) < liken.works(before, slow, snail) and liken.works(memory, slow, tram) < liken.works(before, slow, tram)
 
 
 def test_a_likeness_has_reasons_and_what_nobody_ties_to_the_quality_has_none(memory_of_trains):
     why = lambda thing: liken.why(memory_of_trains, memory_of_trains.find("slow"), memory_of_trains.find(thing))
-    assert why("snail") == {"books": 80, "makes": 0.05, "near": pytest.approx(0.298, abs=0.001)}
-    assert why("tram") == {"books": 80, "known": 0.6, "recalls": 0.5, "makes": 0.3}  # its meaning is farther from slow than most
+    assert why("snail") == {"texts": 80, "makes": 0.05, "near": pytest.approx(0.298, abs=0.001)}
+    assert why("tram") == {"texts": 80, "known": 0.6, "recalls": 0.5, "makes": 0.3}  # its meaning is farther from slow than most
     assert why("cake") == {}
 
 

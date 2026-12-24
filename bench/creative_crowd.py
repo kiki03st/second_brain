@@ -7,6 +7,9 @@
 What the crowd turns an object into is what 300 simulated people say, three ideas each. People are those of `cr_abroad`:
 answers in ten languages. The choosing part holds objects whose English answers were read in the rounds before, the
 confirming part all others. Nobody had read an answer about these, except for "book", which had been read in English.
+`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, too, the fresh part of the seventh round.
+
+Whether later ideas get more original (I5) is asked by `bench/creative_fair.py` now, on lists of known writers.
 """
 
 import argparse
@@ -24,9 +27,9 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 
 import cr_abroad
+import cr_fresh
 from cr_abroad import LEAST, Answer
-from creative_own import order as later_ideas
-from run_creative import CROWD, IDEAL, OUT, commonest, correlation, measure_free, measure_life, memory, named, own_and_other, rounded, slope, spread, things_in
+from run_creative import CROWD, IDEAL, OUT, commonest, correlation, measure_free, measure_life, memory, named, own_and_other, rounded, spread, things_in
 
 import cr_data
 
@@ -64,15 +67,20 @@ def top(count: collections.Counter) -> list[int]:
     return sorted(count, key=lambda t: (-count[t], t))[:TOP]
 
 
-@lru_cache(maxsize=2)
-def said(confirm: bool) -> dict[Cell, list[Answer]]:
-    return cr_abroad.said(memory(), confirm)
+@lru_cache(maxsize=3)
+def said(part: str) -> dict[Cell, list[Answer]]:
+    return cr_fresh.said(memory()) if part == "fresh" else cr_abroad.said(memory(), part == "confirming")
 
 
-def naming(confirm: bool) -> dict[Cell, list[Things]]:
+def naming(part: str) -> dict[Cell, list[Things]]:
     """The answers that name a thing, of every cell that has enough of them."""
-    out = {cell: [a.things for a in answers if a.things] for cell, answers in said(confirm).items()}
+    out = {cell: [a.things for a in answers if a.things] for cell, answers in said(part).items()}
     return {cell: things for cell, things in sorted(out.items()) if len(things) >= LEAST}
+
+
+def counted(part: str) -> list[Cell]:
+    """The cells to measure on. Of the fresh part those nobody had read, the others only stand beside them."""
+    return [c for c in naming(part) if part != "fresh" or cr_fresh.unread(c, memory())]
 
 
 def first(answers: Sequence[Things]) -> list[int]:
@@ -109,8 +117,8 @@ def belongs(rows: dict[Cell, tuple[float, float]]) -> list[float]:
     return [own, other, own - other]
 
 
-def measure_abroad(pool, confirm: bool) -> dict:
-    where = naming(confirm)
+def measure_abroad(pool, part: str) -> dict:
+    where = naming(part)
     objects = sorted({o for _, o in where})
     counts = dict(zip(objects, pool.map(crowd, [(o, "nothing") for o in objects])))
     ours, fixed = {c: top(counts[c[1]]) for c in where}, {c: commonest() for c in where}
@@ -154,19 +162,20 @@ GIVES = {"search": "overlap", "judge": "had", "value": "mark", "switch": "mark"}
 
 def gifts(count: collections.Counter, answers: Sequence[Answer]) -> dict[str, float]:
     """What the crowd says, held against people: how much of it they say as often, the share of ideas that they had, too, and
-    how original they find these, in spreads of the marks of all their answers."""
+    how original they find these, in spreads of the marks of all their answers. This only where somebody marked them."""
     naming, n = [a for a in answers if a.things], max(1, sum(count.values()))
-    middle, wide = mean(a.mark for a in answers), statistics.stdev(a.mark for a in answers)
-    marks = collections.defaultdict(list)
-    for a in naming:
-        for t in set(a.things):
-            marks[t].append((a.mark - middle) / wide)
-    had = {t: k for t, k in count.items() if t in marks}
-    return {
-        "overlap": sum(min(k / n, len(marks[t]) / len(naming)) for t, k in had.items()),
-        "had": sum(had.values()) / n,
-        "mark": sum(k * mean(marks[t]) for t, k in had.items()) / max(1, sum(had.values())),
-    }
+    theirs = collections.Counter(t for a in naming for t in set(a.things))
+    had = {t: k for t, k in count.items() if t in theirs}
+    out = {"overlap": sum(min(k / n, theirs[t] / len(naming)) for t, k in had.items()), "had": sum(had.values()) / n}
+    given = [a.mark for a in answers if a.mark is not None]
+    if given:
+        middle, wide, marks = mean(given), statistics.stdev(given), collections.defaultdict(list)
+        for a in naming:
+            for t in set(a.things) if a.mark is not None else ():
+                marks[t].append((a.mark - middle) / wide)
+        rated = {t: k for t, k in had.items() if t in marks}
+        out["mark"] = sum(k * mean(marks[t]) for t, k in rated.items()) / max(1, sum(rated.values()))
+    return out
 
 
 def two_minutes(job: tuple[str, str]) -> collections.Counter:
@@ -179,14 +188,14 @@ def two_minutes(job: tuple[str, str]) -> collections.Counter:
     return out
 
 
-def measure_stages(pool, confirm: bool) -> dict:
-    where = naming(confirm)
+def measure_stages(pool, part: str) -> dict:
+    where = counted(part)
     objects = sorted({o for _, o in where})
     jobs = [(o, cut) for cut in CUTS for o in objects]
     counts = dict(zip(jobs, pool.map(two_minutes, jobs)))
-    per = {cut: by_object({c: gifts(counts[c[1], cut], said(confirm)[c]) for c in where}) for cut in CUTS}
-    table = {cut: {k: [mean(r[k] for r in cells) for cells in per[cut]] for k in ("overlap", "had", "mark")} for cut in CUTS}
-    out = {"objects": len(objects), "table": {cut: {k: mean(v) for k, v in row.items()} for cut, row in table.items()}}
+    per = {cut: by_object({c: gifts(counts[c[1], cut], said(part)[c]) for c in where}) for cut in CUTS}
+    table = {cut: {k: [mean(r[k] for r in cells if k in r) for cells in per[cut] if any(k in r for r in cells)] for k in ("overlap", "had", "mark")} for cut in CUTS}
+    out = {"objects": len(objects), "objects with marks": len(table["nothing"]["mark"]), "table": {cut: {k: mean(v) for k, v in row.items()} for cut, row in table.items()}}
     for cut, k in GIVES.items():
         lost = [a - b for a, b in zip(table["nothing"][k], table[cut][k])]
         out[f"I3 {k} lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects": sum(x > 0 for x in lost)}
@@ -201,13 +210,13 @@ def best(object: str) -> list[int]:
     return [m.ids[x.thing] for x in uses.imagine(m, m.find(object), IDEAL, enough=TOP)]
 
 
-def measure_marks(pool, confirm: bool) -> dict:
+def measure_marks(pool, part: str) -> dict:
     """In spreads of the marks of all answers to the object in the same language."""
-    where = naming(confirm)
+    where = naming(part)
     objects = sorted({o for _, o in where})
     ideas, rows = dict(zip(objects, pool.map(best, objects))), collections.defaultdict(list)
     for c in where:
-        answers = said(confirm)[c]
+        answers = said(part)[c]
         middle, wide = mean(a.mark for a in answers), statistics.stdev(a.mark for a in answers)
         marks = collections.defaultdict(list)
         for a in answers:
@@ -224,31 +233,10 @@ def measure_marks(pool, confirm: bool) -> dict:
     }
 
 
-# ---- do later ideas get more original: I5
-
-
-def measure_order(pool, confirm: bool) -> dict:
-    """People: answers with the number they were written down under. Nothing says who wrote them, so the interval counts
-    answers. Marks in spreads of the object's marks."""
-    out, rows = {}, []
-    for (language, object), answers in sorted(said(confirm).items()):
-        placed = [(a.place, a.mark) for a in answers if a.place and a.place <= 12]
-        if len(placed) >= 100:
-            wide = statistics.stdev(y for _, y in placed)
-            middle = [mean(c) for c in zip(*placed)]
-            own = [(x - middle[0], (y - middle[1]) / wide) for x, y in placed]
-            rows += own
-            out[f"{language} {object}"] = {
-                "answers": len(own), "slope": slope(own), "95%": spread(own, slope),
-                "by place": {k: mean((y - middle[1]) / wide for x, y in placed if x == k) for k in range(1, 13) if any(x == k for x, _ in placed)},
-            }
-    return {"I5 people": slope(rows) if rows else None, "I5 people 95%": spread(rows, slope) if rows else None, "objects": out, "I5 model": later_ideas(pool, int(confirm))}
-
-
 # ---- first words nobody was asked about: J1, and E1 again as J2
 
 
-def cues(confirm: bool) -> list[tuple[int, dict[int, float]]]:
+def cues(part: str) -> list[tuple[int, dict[int, float]]]:
     """Cues of the norms with what people answered: the 400 the fill was fitted to, or the 1,000 after them."""
     m, out = memory(), []
     every = [a for a, in m.db.execute("select distinct a from edge where kind = 'assoc' order by a") if m.vector(a)]
@@ -259,7 +247,7 @@ def cues(confirm: bool) -> list[tuple[int, dict[int, float]]]:
             out.append((c, answers))
         if len(out) == SEEN + 1000:
             break
-    return out[SEEN:] if confirm else out[:SEEN]
+    return out[SEEN:] if part == "confirming" else out[:SEEN]
 
 
 def hidden(job: tuple[int, dict[int, float]]) -> tuple[float, float, float]:
@@ -270,8 +258,8 @@ def hidden(job: tuple[int, dict[int, float]]) -> tuple[float, float, float]:
     return far(answers), far(field), sum(answers.get(w, 0.0) for w in list(field)[:TOP]) / whole
 
 
-def measure_fill(pool, confirm: bool) -> dict:
-    rows = list(pool.map(hidden, cues(confirm), chunksize=10))
+def measure_fill(pool, part: str) -> dict:
+    rows = list(pool.map(hidden, cues(part), chunksize=10))
     theirs, ours, found = zip(*rows)
     return {
         "cues": len(rows), "J1 distance, people and fill": [mean(theirs), mean(ours)], "correlation": correlation(list(zip(theirs, ours))),
@@ -293,8 +281,8 @@ def minute(job: tuple[str, float, tuple[str, ...]]) -> list[list[tuple[float, fl
     return out
 
 
-def measure_readings(pool, confirm: bool) -> dict:
-    objects = sorted({o for _, o in naming(confirm)})
+def measure_readings(pool, part: str) -> dict:
+    objects = sorted({o for _, o in counted(part)})
     share = max(r.share for r in load().circuits[ROLE].readings)
     kinds = {"whole": (0.0, ()), "fewer": (share, ()), "plainer": (0.0, ("new",))}
     table, per = {}, {}
@@ -305,9 +293,9 @@ def measure_readings(pool, confirm: bool) -> dict:
     out = {"objects": len(objects), "table": table}
     for kind in ("fewer", "plainer"):
         for k, name in enumerate(("ideas", "distance")):
-            part = lambda pairs, k=k: mean(b[k] for _, b in pairs) / mean(a[k] for a, _ in pairs)
+            left = lambda pairs, k=k: mean(b[k] for _, b in pairs) / mean(a[k] for a, _ in pairs)
             pairs = list(zip(per["whole"], per[kind]))
-            out[f"K {kind}, {name} left"] = [part(pairs), *spread(pairs, part)]
+            out[f"K {kind}, {name} left"] = [left(pairs), *spread(pairs, left)]
         pairs = [b[2] - a[2] for a, b in zip(per["whole"], per[kind])]
         out[f"K {kind}, originality lost"] = [-mean(pairs), *spread([-p for p in pairs], mean)]
     return out
@@ -316,7 +304,7 @@ def measure_readings(pool, confirm: bool) -> dict:
 # ---- the English answers once more: C1, H1 and H3 with the crowd, no test because the strengths were fitted to them
 
 
-def measure_home(pool, confirm: bool) -> dict:
+def measure_home(pool, part: str) -> dict:
     m = memory()
     sets = {"C1 again, six objects": named(True), "H1 and H3 again, fifteen objects": things_in((u.object, u.person, u.answer) for u in cr_data.fifteen(m.find))}
     out = {}
@@ -332,8 +320,9 @@ def measure_home(pool, confirm: bool) -> dict:
 
 
 MEASURES = {
-    "abroad": measure_abroad, "stages": measure_stages, "marks": measure_marks, "order": measure_order, "fill": measure_fill,
-    "free": measure_free, "ties": measure_life, "readings": measure_readings, "home": measure_home,
+    "abroad": measure_abroad, "stages": measure_stages, "marks": measure_marks, "fill": measure_fill,
+    "free": lambda pool, part: measure_free(pool, part == "confirming"), "ties": lambda pool, part: measure_life(pool, part == "confirming"),
+    "readings": measure_readings, "home": measure_home,
 }
 
 
@@ -351,7 +340,7 @@ def main() -> int:
     with ProcessPoolExecutor(4) as pool:
         for name in wanted:
             start = time.time()
-            out[name] = rounded(MEASURES[name](pool, args.confirm))
+            out[name] = rounded(MEASURES[name](pool, "confirming" if args.confirm else "choosing"))
             path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"== {name}, {time.time() - start:.0f} s")
             for k, v in out[name].items():

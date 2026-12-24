@@ -478,7 +478,7 @@ lower than the others, give or take 0.8, on a scale from 10 to 50. Two of the cr
 **What is never said.** Words that insult, sexual words, a few for cruelty and names of peoples are left out of every
 answer. The command asks for no new uses of a person and likens no person to anything, because such likenesses belittle.
 A likeness names nobody by sex, kin, people or faith. Ten of these names were found only after the reading and taken out
-then. The numbers above change by 0.003 at most (`bench/creative_checks.py likenesses`), those of the review were made
+then. The numbers above change by 0.003 at most (`bench/creative_checks.py likenesses` of commit 9cb62e4), those of the review were made
 before.
 
 ## The sixth round: the same terms for everybody
@@ -529,7 +529,7 @@ different language models.
 | L1 | the crowd says what people say of a beginning more than each of the four tables does | above 0, four times | +0.2 | cosine **0.45** against 0.24, 0.19, 0.18 and 0.14, the smallest lead +0.21 [0.14, 0.29] | passes |
 | L2 | and more than with the topic of another beginning | above 0 | +0.06 | **+0.032** [0.004, 0.072] | passes by little |
 | L3 | people mark a likeness the higher, the more it is worth to the engine, correlation | above 0 | +0.15 | **+0.074** [0.013, 0.142] | passes, weak |
-| L4 | people had the thinker's twenty likenesses for this beginning more than for others | above 0 | +0.08 | **+0.118** [0.069, 0.169] | passes |
+| L4 | people had the thinker's ten likenesses for this beginning more than for others | above 0 | +0.08 | **+0.118** [0.069, 0.169] | passes |
 | O1 | how much more original every further idea is, by the engine's estimate | within people's interval | three in five | **+0.001**, people +0.003 [-0.001, 0.007] | passes, says little |
 | O2 | how much more alike two ideas are that follow each other | within people's interval | even odds | **+0.011**, people +0.015 [0.004, 0.026] | passes |
 | B1 | blind: the thinker's uses work | 0.70 | 0.80 | **0.77** [0.70, 0.84] | passes |
@@ -560,7 +560,7 @@ a twilight, a short bridge as a haircut, heavy rain as a typewriter and tight je
 where the twenty things that people of the same language name most of anything cover 20% (less by 0.035 [0.017, 0.052]).
 O1 passes because on its four objects the engine's estimate rises neither for people nor for the crowd. On 155 everyday
 objects it rises for the crowd by 0.005 with every idea [0.004, 0.006], most of it at the third (`bench/creative_own.py
-order`). The two experts who marked people's ideas for a brick and a newspaper do see a rise, 0.025 of a standard
+order` of commit 9cb62e4). The two experts who marked people's ideas for a brick and a newspaper do see a rise, 0.025 of a standard
 deviation with every idea [0.013, 0.037]. So the estimate misses something, and nobody has marked the crowd's ideas in
 their order. L2 is small, because most of what makes a likeness fit comes from the quality: with no topic at all the
 crowd still reaches 0.40.

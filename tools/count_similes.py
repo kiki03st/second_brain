@@ -1,72 +1,81 @@
-"""Count in books what is said to be as something as what, for brain/data/creative/similes.tsv.
+"""Count in web text what is said to be as something as what, for brain/data/creative/similes.tsv.
 
     python tools/count_similes.py
 
-Streams the 2.5 GB of five-word sequences that Google Books holds from "as" on ("as slow as a snail", "as black as coal .")
-and keeps those of a comparison, from 1950 on. Nothing else of it is stored. Google lists a sequence when it occurs forty
-times or more, so rare comparisons are missing, and it cuts "as big as a football field" after "football".
+Streams C4 (allenai/c4, English, 1,024 files of 319 MB) through `similes.c`, which knows "as slow as a snail", "as slow as
+snails" and "slow like a snail". Nothing of the text is stored. What is found in each file stays in
+.cache/creative/similes/, so a stopped run goes on where it was. Needs a C compiler, curl, the WordNet of `fetch_creative.py`,
+whose adjectives it looks for, and the memory of `build_creative.py`, whose things it looks for.
 
-"As long as the", "as far as" and the like are no comparisons. For such words only "as long as a" counts. Nor does "as good
-as mine" compare with a mine: words that stand for something said before, and "as soon as possible", are left out. So is what
-is never said (brain/data/creative/unsaid.txt and peoples.txt).
-
-The table is committed, because it takes minutes to stream. After the notice one line per quality: the quality, a tab, and
-what is compared with it, each with the number of times, the most first.
+The table is committed, because it takes 327 GB to stream. After the notice one line per quality: the quality, a tab, and
+what is said to have it, each with the number of texts that say so, the most first. What a likeness never names is left out.
 """
 
 import argparse
 import collections
-import re
 import subprocess
 import sys
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from brain.calc.creative.words import GRAMMAR, UNSAID
+from count_served import NOTICE, count, forms
+from emit import CACHE
+
+from brain.calc.creative.liken import nameable
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.words import GRAMMAR
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "brain/data/creative/similes.tsv"
-BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-all-5gram-20120701-as.gz"
-NOTICE = "# Derived from the Google Books Ngram data (https://storage.googleapis.com/books/ngrams/books/datasetsv3.html), Creative Commons Attribution 3.0 Unported License.\n"
-SAID = re.compile(r"as ([a-z]+) as (?:(a|an|the) ([a-z]+)|([a-z]+) [.,;!?])")
-JOINS = frozenset("long far soon well much many good often little".split())  # "as long as the war lasts" compares nothing
-NOTHING = GRAMMAR | frozenset(  # words that stand for something said before or for nothing in particular
-    "mine yours hers ours theirs myself yourself himself herself itself ourselves yourselves themselves one ones two others other another "
-    "someone somebody something anyone anybody anything everyone everybody everything none nobody nothing any some every each all both "
-    "former latter first last next previous preceding same rest whole most more ever before formerly earlier usual possible practicable".split()
-)
+NO_THINGS = frozenset(("mine", "lot"))  # "as big as mine", "as good as a lot of them"
 
 
-def pairs(lines) -> collections.Counter:
-    """(quality, thing) with the number of times, from lines of sequence, year, times, books."""
-    out: collections.Counter = collections.Counter()
-    for line in lines:
-        words, year, times, _ = line.split("\t")
-        if year >= "1950" and (m := SAID.fullmatch(words)) and (m[1] not in JOINS or m[2] in ("a", "an")):
-            out[m[1], m[3] or m[4]] += int(times)
-    return collections.Counter({(quality, thing): n for (quality, thing), n in out.items()
-                                if quality not in GRAMMAR and thing not in NOTHING and not UNSAID & {quality, thing}})
+def qualities(memory: Memory, wordnet: Path) -> dict[str, int]:
+    """The adjectives of WordNet that the memory knows."""
+    with zipfile.ZipFile(wordnet) as z:
+        lines = z.read("wordnet/index.adj").decode().splitlines()
+    adjectives = {line.split(" ", 1)[0] for line in lines if not line.startswith(" ")}
+    return {a: memory.ids[a] for a in sorted(adjectives - GRAMMAR) if a in memory.ids and a.isascii() and a.isalpha()}
+
+
+def table(counts: collections.Counter, memory: Memory, least: int) -> str:
+    said, rows = {t for t in nameable(memory) if memory.texts[t] not in NO_THINGS}, collections.defaultdict(list)
+    for (quality, thing), n in sorted(counts.items(), key=lambda x: (memory.texts[x[0][0]], -x[1], memory.texts[x[0][1]])):
+        if n >= least and thing in said and quality != thing:
+            rows[memory.texts[quality]].append(f"{memory.texts[thing]} {n}")
+    return NOTICE + "".join(f"{quality}\t{', '.join(things)}\n" for quality, things in rows.items())
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--books", default=BOOKS, help="where the sequences are")
-    parser.add_argument("--least", type=int, default=5, help="times a comparison must be made")
+    parser.add_argument("--files", type=int, default=1024)
+    parser.add_argument("--least", type=int, default=2, help="texts that must say it")
+    parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--memory", type=Path, default=CACHE.parent / "creative" / "memory.sqlite")
+    parser.add_argument("--wordnet", type=Path, default=CACHE.parent / "creative" / "src" / "wordnet.zip")
     parser.add_argument("--out", type=Path, default=TABLE)
     args = parser.parse_args()
-    # grep first: only one line in thousands is a comparison
-    command = f"set -o pipefail; curl -sSfL --retry 3 '{args.books}' | zcat | LC_ALL=C grep -E '^as [a-z]+ as ((a|an|the) [a-z]+|[a-z]+ [.,;!?])\t'"
-    with subprocess.Popen(["bash", "-c", command], stdout=subprocess.PIPE, text=True, encoding="utf-8") as found:
-        counts = pairs(found.stdout)
-    if found.returncode:
-        raise SystemExit("the books could not be read to the end")
-    rows: dict[str, list[str]] = collections.defaultdict(list)
-    for (quality, thing), n in sorted(counts.items(), key=lambda x: (x[0][0], -x[1], x[0][1])):
-        if n >= args.least:
-            rows[quality].append(f"{thing} {n}")
-    args.out.write_text(NOTICE + "".join(f"{quality}\t{', '.join(things)}\n" for quality, things in rows.items()), encoding="utf-8")
-    print(f"wrote {args.out}  {args.out.stat().st_size / 1e6:.1f} MB, {sum(map(len, rows.values()))} pairs of {len(rows)} qualities")
+    memory = Memory(args.memory)
+    work = CACHE.parent / "creative" / "similes"
+    work.mkdir(parents=True, exist_ok=True)
+    program, words = work / "similes", work / "words.tsv"
+    subprocess.run(["cc", "-O2", "-o", program, ROOT / "tools/similes.c"], check=True)
+    known = "".join(f"{kind}\t{i}\t{form}\n" for kind, of in (("T", forms(memory)), ("Q", qualities(memory, args.wordnet))) for form, i in of.items())
+    if any(work.glob("*.pairs")) and words.read_text(encoding="utf-8") != known:
+        raise SystemExit(f"{work}: made with other words than the memory has now, remove it to count again")
+    words.write_text(known, encoding="utf-8")
+    counts: collections.Counter = collections.Counter()
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for n, path in enumerate(pool.map(lambda i: count(i, words, program, work), range(args.files)), 1):
+            for line in path.read_text().splitlines():
+                quality, thing, texts = map(int, line.split("\t"))
+                counts[quality, thing] += texts
+            print(f"similes   {n}/{args.files}", flush=True)
+    args.out.write_text(found := table(counts, memory, args.least), encoding="utf-8")
+    print(f"wrote {args.out}  {len(found) / 1e6:.1f} MB, {found.count(',') + found.count(chr(10)) - 1} pairs")
     return 0
 
 

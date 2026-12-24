@@ -19,8 +19,10 @@ sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 import build_creative
 import count_served
 import count_similes
+import count_turned
 import creative_answers
 
+from brain.calc.creative import judge, liken
 from brain.calc.creative.memory import Memory, blob, unit
 from brain.calc.creative.words import GRAMMAR, UNSAID
 
@@ -28,22 +30,36 @@ THINGS = {n: w for n, w in enumerate(("tire", "planter", "brick", "doorstop", "p
 AFTER = " and then we all went home to eat something warm because it was late"
 
 
-@pytest.fixture(scope="module")
-def heard(tmp_path_factory):
-    """A function that gives the pairs the reader hears in sentences, one document per sentence."""
+def reader(program, here, words):
+    """A function that gives what a program of the tools hears in sentences, one document per sentence, as rows of numbers."""
     if shutil.which("cc") is None:
         pytest.skip("no C compiler")
-    here = tmp_path_factory.mktemp("served")
-    subprocess.run(["cc", "-O2", "-o", here / "served", REPO / "tools/served.c"], check=True)
-    names = {w: n for n, w in THINGS.items()} | {p: n for n, w in THINGS.items() for p in count_served.plurals(w)}
-    (here / "things.tsv").write_text("".join(f"{n}\t{w}\n" for w, n in names.items()), encoding="utf-8")
+    subprocess.run(["cc", "-O2", "-o", here / program, REPO / f"tools/{program}.c"], check=True)
+    (here / "words.tsv").write_text(words, encoding="utf-8")
 
     def hear(*sentences):
         text = "".join(json.dumps({"text": s + AFTER}) + "\n" for s in sentences)
-        out = subprocess.run([here / "served", here / "things.tsv"], input=text, capture_output=True, text=True, check=True).stdout
-        return [(int(way), THINGS[int(x)], THINGS[int(y)]) for way, x, y in map(str.split, out.splitlines())]
+        out = subprocess.run([here / program, here / "words.tsv"], input=text, capture_output=True, text=True, check=True).stdout
+        return [tuple(map(int, line.split())) for line in out.splitlines()]
 
     return hear
+
+
+@pytest.fixture(scope="module")
+def heard(tmp_path_factory):
+    """What served as what in sentences."""
+    names = {w: n for n, w in THINGS.items()} | {p: n for n, w in THINGS.items() for p in count_served.plurals(w)}
+    hear = reader("served", tmp_path_factory.mktemp("served"), "".join(f"{n}\t{w}\n" for w, n in names.items()))
+    return lambda *sentences: [(way, THINGS[x], THINGS[y]) for way, x, y in hear(*sentences)]
+
+
+@pytest.fixture(scope="module")
+def compared(tmp_path_factory):
+    """What is said to be as something as what in sentences, and in how many of them."""
+    words = dict(enumerate(("slow", "white", "long", "far", "good", "well", "snail", "snow", "river", "war", "book", "bear", "polar bear"), 1))
+    forms = "".join(f"Q\t{n}\t{w}\n" if n <= 6 else "".join(f"T\t{n}\t{form}\n" for form in (w, *count_served.plurals(w))) for n, w in words.items())
+    hear = reader("similes", tmp_path_factory.mktemp("similes"), forms)
+    return lambda *sentences: {(words[quality], words[thing]): n for quality, thing, n in hear(*sentences)}
 
 
 @pytest.mark.parametrize("sentence, way, thing, use", [
@@ -69,22 +85,75 @@ def test_a_pair_counts_once_in_a_document(heard):
     assert heard(twice, twice) == [(1, "brick", "doorstop")] * 2
 
 
-def test_books_compare_when_they_say_as_a_thing_and_not_when_they_only_join():
-    counts = {
-        "as slow as a snail": 5, "as slow as the snail": 2, "as black as coal .": 7, "as long as a river": 4,
-        "as long as the war": 50, "as well as men ,": 60, "as good as it gets": 9, "as slow as snails are": 3, f"as slow as a {min(UNSAID)}": 8,
-        "as good as mine .": 40, "as large as the others": 30, "as soon as possible .": 90, "as strong as ever .": 20, "as the as a snail": 10,
-        **{f"as {word} as the snow": 70 for word in count_similes.JOINS},
-    }
-    lines = [f"{words}\t{year}\t{n}\t1\n" for words, n in counts.items() for year in (1949, 1950)]
-    assert count_similes.pairs(lines) == {("slow", "snail"): 7, ("black", "coal"): 7, ("long", "river"): 4}
+@pytest.mark.parametrize("sentence, quality, thing", [
+    ("The old train is as slow as a snail", "slow", "snail"),
+    ("Those people are as slow as snails", "slow", "snail"),
+    ("Her hair was as white as the snow", "white", "snow"),
+    ("It moved slow like a snail", "slow", "snail"),
+    ("The coat was as white as a big polar bear", "white", "polar bear"),
+    ("The queue was as long as a river", "long", "river"),
+])
+def test_the_reader_hears_what_is_as_something_as_what(compared, sentence, quality, thing):
+    assert compared(sentence) == {(quality, thing): 1}
+
+
+def test_what_only_joins_compares_nothing(compared):
+    assert compared(
+        "He stayed as long as the war lasted", "She went as far as the river", "They read it as well as the book", "It is as good as the book was",
+        "The answer came as slow. As a snail he went", "It is as slow as mine", "White snow fell like a snail",
+    ) == {}
+
+
+def test_a_comparison_counts_once_in_a_document(compared):
+    twice = "The train is as slow as a snail. My bus is as slow as snails"
+    assert compared(twice) == {("slow", "snail"): 1}
+    assert compared(twice, twice, "It is as slow as the river") == {("slow", "snail"): 2, ("slow", "river"): 1}
+
+
+def test_what_is_compared_too_seldom_or_never_said_does_not_get_into_the_table(likeness_file):
+    m = Memory(likeness_file)
+    counts = {("slow", "snail"): 7, ("slow", "tram"): 9, ("slow", "devil"): 1, ("slow", "granny"): 50, ("hard", "stone"): 2, ("slow", "slow"): 9}
+    notice, *lines = count_similes.table({(m.find(q), m.find(t)): n for (q, t), n in counts.items()}, m, least=2).splitlines()
+    assert notice.startswith("# ") and lines == ["hard\tstone 2", "slow\ttram 9, snail 7"]
+
+
+def table(path):
+    """A table of the repository: its notice, and per line the name with the numbers."""
+    notice, *lines = path.read_text(encoding="utf-8").splitlines()
+    return notice, {name: {word: int(n) for word, _, n in (pair.rpartition(" ") for pair in rest.split(", "))} for name, rest in (line.split("\t") for line in lines)}
 
 
 def test_the_comparisons_in_the_repository_follow_the_rules_of_the_tool():
-    notice, *lines = count_similes.TABLE.read_text(encoding="utf-8").splitlines()
-    table = {quality: dict(pair.rsplit(" ", 1) for pair in things.split(", ")) for quality, things in (line.split("\t") for line in lines)}
-    assert "Creative Commons Attribution 3.0" in notice and int(table["slow"]["snail"]) > 100 and int(table["white"]["snow"]) > 1000
-    assert not (GRAMMAR | UNSAID) & table.keys() and not (count_similes.NOTHING | UNSAID) & {thing for things in table.values() for thing in things}
+    notice, found = table(count_similes.TABLE)
+    assert "ODC Attribution License" in notice and found["slow"]["snail"] > 100 and found["white"]["snow"] > 1000
+    assert min(n for things in found.values() for n in things.values()) >= 2
+    assert not GRAMMAR & found.keys() and not (UNSAID | liken.UNFIT | GRAMMAR) & {thing for things in found.values() for thing in things}
+
+
+def test_what_people_turn_things_into_follows_the_rules_of_the_tool():
+    notice, found = table(count_turned.TABLE)
+    assert "ATOMIC 2020" in notice and "CC-BY" in notice and found["tire"]["swing"] >= 1
+    assert not UNSAID & (found.keys() | {use for uses in found.values() for use in uses}) and not any(thing in uses for thing, uses in found.items())
+
+
+@pytest.mark.parametrize("phrase, use", [
+    ("use as a doorstop", "doorstop"), ("wear it like a hat", "hat"), ("turn into a makeshift hat", "hat"), ("cut up and sew into some hats", "hat"),
+    ("make a birdhouse", None), ("make a hat with", "hat"), ("wear on head", None), ("hold the door", None), ("use as unknown", None),
+])
+def test_a_phrase_tells_what_people_turn_the_thing_into(phrase, use):
+    assert count_turned.becomes(phrase, {"doorstop", "hat", "head", "door"}) == use
+
+
+def test_people_are_asked_about_a_thing_by_more_than_its_name():
+    asked = lambda name: count_turned.asked(name, {"tire", "coffee table", "table", "doorstop"})
+    assert [asked(x) for x in ("tire", "old tires", "PersonX's coffee table", "door stop", "very old and quite rusty tire", "idea")] == [
+        "tire", "tire", "coffee table", "doorstop", None, None]
+
+
+def test_what_conceptnet_says_word_for_word_is_left_out(memory_file):
+    m = Memory(memory_file)  # where ConceptNet says that a brick is used to "build a wall"
+    rows = [("old bricks", ["use as a doorstop", "as a doorstop", "As a doorstop.", "build a wall", "turn into a hat", "as a brick"]), ("wall", ["build a wall", "make a hat"])]
+    assert count_turned.count(rows, m) == {"brick": {"doorstop": 2, "hat": 1}, "wall": {"hat": 1}}
 
 
 @pytest.fixture
@@ -93,26 +162,50 @@ def draft(tmp_path):
     # meaning as (heavy, hollow, soft)
     for word, v in {"brick": (9, 0, 0), "stone": (8, 1, 0), "book": (6, 0, 1), "jar": (1, 9, 0), "cup": (0, 9, 1), "scarf": (0, 0, 9), "iron": (9, 1, 1), "doorstop": (5, 0, 1), "vase": (1, 7, 0)}.items():
         m.word(word, vec=blob(unit(list(map(float, v)))), conc=5.0, noun=1.0)
-        m.db.execute("insert into thing values (?, 1, 0, 0, 0)", (m.ids[word],))
+        m.db.execute("insert into thing values (?, 1, 0, 0)", (m.ids[word],))
     return m
 
 
-def test_the_table_of_the_repository_is_read_without_its_notice(draft, tmp_path, monkeypatch):
-    table = tmp_path / "served.tsv"
-    table.write_text("# where it comes from\nbrick\tdoorstop 4, vase 1, unknown 3\njar\tvase 6\nnobody\tvase 2\n", encoding="utf-8")
-    monkeypatch.setattr(build_creative, "SERVED", table)
-    build_creative.text(draft, tmp_path)
+@pytest.fixture
+def tables(tmp_path, monkeypatch):
+    """The tables of the repository, with these lines."""
+
+    def write(**lines):
+        for name in ("SERVED", "TURNED", "SIMILES"):
+            path = tmp_path / f"{name}.tsv"
+            path.write_text("# where it comes from\n" + lines.get(name.lower(), ""), encoding="utf-8")
+            monkeypatch.setattr(build_creative, name, path)
+
+    return write
+
+
+def test_the_tables_of_the_repository_are_read_without_their_notice(draft, tmp_path, tables):
+    texts = {"brick": "doorstop 4, vase 1, unknown 3", "jar": "vase 6", "cup": "vase 2", "book": "doorstop 5", "stone": "doorstop 1", "scarf": "cup 1", "nobody": "vase 2"}
+    tables(served="".join(f"{thing}\t{uses}\n" for thing, uses in texts.items()), turned="brick\tvase 3\nunknown\tvase 9\n")
+    build_creative.served(draft, tmp_path)
     ids = draft.ids
-    assert set(draft.db.execute("select thing, use, n from served")) == {(ids["brick"], ids["doorstop"], 4), (ids["brick"], ids["vase"], 1), (ids["jar"], ids["vase"], 6)}
-    assert draft.db.execute("select usual from thing where word = ?", (ids["vase"],)).fetchone() == (7,)
+    assert set(draft.db.execute("select thing, use, n from served where source = 'text' and thing in (?, ?)", (ids["brick"], ids["jar"]))) == {
+        (ids["brick"], ids["doorstop"], 4), (ids["brick"], ids["vase"], 1), (ids["jar"], ids["vase"], 6)}
+    assert draft.db.execute("select * from served where source = 'people'").fetchall() == [("people", ids["brick"], ids["vase"], 3)]
+    rare, jobs = zip(*(draft.db.execute("select rare, jobs from thing where word = ?", (ids[w],)).fetchone() for w in ("cup", "vase", "scarf", "iron")))
+    assert rare == pytest.approx((math.log(6 / 2), math.log(6 / 4), 0, 0))  # six things served as something, one as a cup and three as a vase
+    assert jobs == pytest.approx((math.log(3) * math.log(6 / 4), 0, math.log(2) * math.log(6 / 2), 0))
 
 
-def test_what_books_compare_is_read_by_its_singular_and_never_with_itself(draft, tmp_path, monkeypatch):
-    table = tmp_path / "similes.tsv"
-    table.write_text("# where it comes from\nstone\tbricks 4, brick 3, stone 9, unknown 8\nunknown\tbrick 7\n", encoding="utf-8")
-    monkeypatch.setattr(build_creative, "SIMILES", table)
+def test_what_texts_compare_is_never_the_quality_itself(draft, tmp_path, tables):
+    tables(similes="stone\tbrick 3, unknown 8, jar 2\nunknown\tbrick 7\n")
     build_creative.similes(draft, tmp_path)
-    assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 7}
+    assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 3, ("as", draft.ids["stone"], draft.ids["jar"]): 2}
+
+
+ADJECTIVES = """\
+00000001 00 a 02 slow 0 dull(p) 0 003 ! 00000002 a 0101 & 00000003 a 0000 & 00000005 a 0000 | not moving quickly
+00000002 00 a 01 fast 0 002 ! 00000001 a 0101 & 00000004 a 0000 | acting or moving quickly
+00000003 00 s 01 sluggish 0 001 & 00000001 a 0000 | with little movement
+00000004 00 s 01 swift 0 001 & 00000002 a 0000 | moving very fast
+00000005 00 s 02 poky 0 slow 1 001 & 00000001 a 0000 | wasting time
+00000006 00 a 01 wooden 0 000 | made of wood
+"""
 
 
 @pytest.fixture
@@ -129,6 +222,7 @@ def wordnet(tmp_path):
             for n in names.lower().split():
                 lemmas.setdefault(n, []).append(i)
         with zipfile.ZipFile(tmp_path / "wordnet.zip", "w") as z:
+            z.writestr("wordnet/data.adj", ADJECTIVES)
             z.writestr("wordnet/data.noun", "\n".join(data) + "\n")
             z.writestr("wordnet/index.noun", "".join(f"{n} n {len(ids)} 0 {len(ids)} 0 {' '.join(ids)}  \n" for n, ids in lemmas.items()))
             z.writestr("wordnet/index.sense", "".join(f"{n}%1:06:00:: {i} 1 1\n" for n, ids in lemmas.items() for i in ids))
@@ -139,6 +233,12 @@ def wordnet(tmp_path):
         return m
 
     return read
+
+
+def test_a_quality_without_an_opposite_has_that_of_the_word_it_is_a_kind_of(wordnet):
+    m = wordnet({}, "slow", "dull", "fast", "sluggish", "swift", "wooden")
+    text = {i: w for w, i in m.ids.items()}
+    assert {(text[a], text[b]) for kind, a, b in m.edges if kind == "anti"} == {("slow", "fast"), ("dull", "fast"), ("fast", "slow"), ("sluggish", "fast"), ("swift", "slow")}
 
 
 def test_what_kills_or_blows_up_and_kinds_of_person_are_no_things_to_make(wordnet):
@@ -155,33 +255,31 @@ def test_a_word_is_what_it_means_first_without_a_capital(wordnet):
     assert dict(m.db.execute("select text, cat from word")) == {"crane": 6, "bach": 18}
 
 
-def test_nothing_stands_in_for_what_is_no_thing_to_make(draft, tmp_path, monkeypatch):
+def test_nothing_stands_in_for_what_is_no_thing_to_make(draft, tmp_path, tables):
     ids = draft.ids
     draft.never.add(ids["cup"])  # as if a cup were a kind of person
-    monkeypatch.setattr(build_creative, "ratings", lambda unseen=False: [] if unseen else [("brick", "a cup", 3.0), ("brick", "a vase", 3.0)])
-    monkeypatch.setattr(creative_answers, "lexicon", lambda: ({("cup", "1"): 9, ("vase", "1"): 9}, {}))
-    table = tmp_path / "served.tsv"
-    table.write_text("brick\tcup 4, vase 2\ncup\tvase 5\n", encoding="utf-8")
-    monkeypatch.setattr(build_creative, "SERVED", table)
-    build_creative.people(draft, tmp_path)
-    build_creative.text(draft, tmp_path)
+    tables(served="brick\tcup 4, vase 2\ncup\tvase 5\n", turned="brick\tcup 1, vase 1\ncup\tvase 1\n")
+    build_creative.served(draft, tmp_path)
     assert set(draft.db.execute("select * from served")) == {("people", ids["brick"], ids["vase"], 1), ("text", ids["brick"], ids["vase"], 2)}
     assert draft.db.execute("select count(*) from thing where word = ?", (ids["cup"],)).fetchone() == (0,)
 
 
-def test_what_it_takes_is_learned_from_everything_that_served(draft, tmp_path):
-    ids = draft.ids
-    did = {"brick": "doorstop", "stone": "doorstop", "book": "doorstop", "jar": "vase", "cup": "vase", "scarf": "vase"}
-    draft.db.executemany("insert into served values ('text', ?, ?, 1)", [(ids[x], ids[y]) for x, y in did.items()])
-    build_creative.takes(draft, tmp_path)
-    draft.db.executemany("insert into about values (?, ?)", [("body", "{}"), ("middle", "[0, 0, 0]")])
-    draft.close()
-    memory = Memory(draft.path)
-    able = lambda thing: memory.able(ids[thing], ids["doorstop"])
-    assert able("iron") > 0.5 > 0 > able("cup")  # no text ever said it of the iron
-    assert math.fsum(map(able, did)) == pytest.approx(0, abs=1e-5)
-    assert math.fsum(able(x) ** 2 for x in did) / len(did) == pytest.approx(1, abs=1e-4)
-    assert memory.able(ids["iron"], ids["scarf"]) == 0.0  # nothing ever served as a scarf
+def test_what_people_find_original_is_learned_from_their_marks(memory_file, monkeypatch):
+    """People here find an answer the better the farther it is from the object and the more it says, whatever the object."""
+    m = Memory(memory_file)
+    things = ("doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "dog", "bread", "anvil", "shelf", "rack", "block")
+    told = [(o, answer, mark) for o in ("brick", "stone", "bread", "hammer") for t in things if t != o
+            for answer, mark in ((f"a {t}", 3 - m.near(m.ids[o], m.ids[t])), (f"a very big old funny {t}", 3.5 - m.near(m.ids[o], m.ids[t])))]
+    monkeypatch.setattr(build_creative, "ratings", lambda unseen=False: [] if unseen else told)
+    monkeypatch.setattr(creative_answers, "lexicon", lambda: ({(t, "1"): 9 for t in (*things, "stone", "hammer")}, {}))
+    learned = build_creative.original(m)
+    assert learned["signs"]["near"] < 0 < learned["signs"]["much"]
+    say = lambda o, idea: judge.scored(learned, *judge.signs(m, m.ids[o], idea))
+    assert say("stone", "cake") > say("stone", "wall") and say("stone", "a very big old funny cake") > say("stone", "a cake")
+    marks = [say(o, answer) for o, answer, _ in told]
+    assert abs(math.fsum(marks) / len(marks)) < 0.2  # an average answer stands at nought
+    without = build_creative.original(m, left="bread")  # to try it on an object it never saw
+    assert without != learned and without["signs"]["near"] < 0
 
 
 def test_a_name_of_two_words_is_as_frequent_as_books_say(tmp_path):

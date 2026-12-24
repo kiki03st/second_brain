@@ -19,9 +19,8 @@ create table edge (kind text, a integer, b integer, w real, primary key (kind, a
 create table use (word integer, text text, source text);
 create table ko (text text, pos text, level integer, sense integer, en text, gloss_en text, gloss_ko text, english text);
 create table name (word integer primary key, ko text);
-create table thing (word integer primary key, size real, usual integer, rare real, jobs real);
+create table thing (word integer primary key, size real, rare real, jobs real);
 create table served (source text, thing integer, use integer, n integer, primary key (source, thing, use)) without rowid;
-create table takes (use integer primary key, start real, vec blob);
 create table skill (action text primary key, vec blob, spread real);
 create table about (key text primary key, value text);
 """
@@ -33,6 +32,7 @@ create index ko_text on ko (text);
 create index ko_en on ko (en);
 """
 
+LAYOUT = 7  # goes up when the tables or what stands in them change, so that an older file is told from a new one
 Vector = list[float]
 SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
 MADE, ATTRIBUTE, PERSON = 6, 7, 18  # WordNet's fields of nouns for things people made, for colours, sizes and the like, and for people
@@ -68,11 +68,10 @@ class Memory:
             self.ids[text], self.texts[i] = i, text
             self.noun[i], self.cat[i], self.freq[i], self.conc[i] = known
         self.things: dict[int, float] = {}  # what an object could stand in for, with the size of what one can do with it
-        self.usual: dict[int, int] = {}  # texts in which anything at all served as it
         self.rare: dict[int, float] = {}  # the fewer things served as it the more it tells
         self.length: dict[int, float] = {}  # of the row of what it served as itself
-        for i, *known in self.db.execute("select word, size, usual, rare, jobs from thing"):
-            self.things[i], self.usual[i], self.rare[i], self.length[i] = known
+        for i, *known in self.db.execute("select word, size, rare, jobs from thing"):
+            self.things[i], self.rare[i], self.length[i] = known
         self.skills: dict[str, Vector] = {}
         self.spread: dict[str, float] = {}
         for action, v, spread in self.db.execute("select action, vec, spread from skill order by action"):
@@ -84,9 +83,7 @@ class Memory:
         self.uses = lru_cache(maxsize=8192)(self._uses)
         self.served = lru_cache(maxsize=65536)(self._served)
         self.jobs = lru_cache(maxsize=256)(self._jobs)
-        self.takes = lru_cache(maxsize=65536)(self._takes)
         self.doing = lru_cache(maxsize=256)(self._doing)
-        self.body = lru_cache(maxsize=65536)(self._body)
 
     def find(self, text: str) -> int | None:
         """The word's id. What the memory does not have as it is written is looked up without its spaces, then as a plural."""
@@ -131,15 +128,6 @@ class Memory:
         shifted = [a - b for a, b in zip(v, self.about["middle"])]
         return [math.sumprod(w, shifted) for w in self.skills.values()]
 
-    def _takes(self, use: int) -> tuple[float, Vector] | None:
-        got = self.db.execute("select start, vec from takes where use = ?", (use,)).fetchone()
-        return None if got is None else (got[0], numbers(got[1]))
-
-    def able(self, i: int, use: int) -> float:
-        """How much the thing has what it takes to serve as the other: 0 is an average thing, 1 one spread above."""
-        takes, v = self.takes(use), self.vector(i)
-        return 0.0 if takes is None or v is None else takes[0] + math.sumprod(takes[1], v)
-
     def _doing(self, i: int) -> Callable[[Vector, float], float]:
         """A function (meaning, size of its profile) that says how much it allows the same actions, -1 to 1."""
         v = self.vector(i)
@@ -151,18 +139,13 @@ class Memory:
         rest = math.sumprod(pull, self.about["middle"])
         return lambda other, size: (math.sumprod(pull, other) - rest) / size if size else 0.0
 
-    def _body(self, i: int) -> Vector:
-        """How large, worn, metal and glass the thing is, 0 for the average thing."""
-        v = self.vector(i)
-        return [math.sumprod(axis, v) - middle if v else 0.0 for axis, middle in self.about["body"].values()]
-
     @cached_property
     def korean(self) -> dict[int, str]:
         return dict(self.db.execute("select word, ko from name"))
 
     @cached_property
     def served_by(self) -> dict[str, tuple[int, ...]]:
-        """The things each source knows a use of: "people" turned them into something, "text" says what they served as."""
+        """The things each source knows a use of: "people" would turn them into something, "text" says what they served as."""
         out: dict[str, tuple[int, ...]] = {}
         for source in ("people", "text"):
             rows = self.db.execute("select distinct thing from served where source = ? order by thing", (source,))
@@ -170,7 +153,7 @@ class Memory:
         return out
 
     def _served(self, source: str, thing: int) -> dict[int, int]:
-        """What the thing served as, with the number of people or of texts that say so."""
+        """What the thing served as, with the number of texts or of people's answers that say so."""
         return dict(self.db.execute("select use, n from served where source = ? and thing = ?", (source, thing)))
 
     def _jobs(self, thing: int) -> dict[int, float]:
@@ -192,10 +175,25 @@ class Memory:
 
     @cached_property
     def turned(self) -> dict[int, int]:
-        """People who turned anything at all into the thing."""
+        """Answers of people that turn anything at all into the thing."""
         return dict(self.db.execute("select use, sum(n) from served where source = 'people' group by use"))
+
+    @cached_property
+    def most(self) -> int:
+        """The same of the thing people turn the most into."""
+        return max(self.turned.values(), default=1)
+
+    @cached_property
+    def compared(self) -> float:
+        """How many times texts say of anything that it is so and so."""
+        return self.db.execute("select total(w) from edge where kind = 'as'").fetchone()[0]
 
     def alike(self, i: int, v: Vector) -> float:
         """How much a thing of meaning `v` allows the same actions as word `i`, -1 to 1."""
         p = self.profile(v)
         return self.doing(i)(v, math.sqrt(math.sumprod(p, p)))
+
+    def fits(self, i: int, thing: int) -> float:
+        """How much the thing allows the same actions as word `i`, -1 to 1, 0 when its meaning is not known."""
+        v = self.vector(thing)
+        return self.doing(i)(v, self.things.get(thing) or self.size(v)) if v else 0.0

@@ -5,13 +5,13 @@ Two ways to come up with something:
     quality   it has to do with the quality
     topic     it has to do with the topic
 
-Along both what people and books tie to the quality comes to mind the more easily: the quality makes people think of it or
-it makes them think of the quality, they describe it so, or books compare with it, "as slow as a snail".
+Along both what people and texts tie to the quality comes to mind the more easily: the quality makes people think of it or
+it makes them think of the quality, they describe it so, or texts say so of it, "as slow as a snail".
 
-The judge asks whether it makes sense that the thing is so. People who describe it so and comparisons in books speak for
-it. What merely goes with the quality does not have it: "clean" is close to "dirt" and "toothpaste", and neither is clean.
-Of what makes sense the farthest from the topic is said: that a slow train is a slow bus says nothing. Without a topic it
-is what makes the most sense.
+The judge asks whether it makes sense that the thing is so. People who describe it so speak for it, and texts that call it so
+oftener than chance and oftener than the opposite. What merely goes with the quality does not have it: "clean" is close to
+"dirt" and "toothpaste", and neither is clean. Of what makes sense the farthest from the topic is said: that a slow train is
+a slow bus says nothing. Without a topic it is what makes the most sense.
 """
 
 import math
@@ -26,16 +26,17 @@ from brain.calc.creative.think import TASTE, Mind, Task, soft, strength, think
 from brain.calc.creative.words import GRAMMAR, UNSAID
 
 WIDE = 300  # things a way brings to mind at most
-NEVER = {"makes": 0.003, "recalls": 0.003, "known": 0.01, "books": 0.05}  # added to every count, so that a thing only some of them know comes to mind, too
+NEVER = {"makes": 0.003, "recalls": 0.003, "known": 0.01, "texts": 0.05}  # added to every count, so that a thing only some of them know comes to mind, too
 EASE = 0.01  # the same for how easily a thing comes to mind at all
-ANYWAY = 20  # comparisons every thing is taken to stand in, so that a rare thing with a single one does not win
+ANYWAY = 20  # texts every thing is taken to stand in, so that a rare thing with a single one does not win
+HALF = 0.5  # a text more on both sides of a ratio, so that few texts tell little
 UNFIT = frozenset(  # "as strong as a man" says what is thought of men, not what a thing is like; the last ones are nouns in the dictionary alone
     "man men male guy gent fellow chap hunk woman women female girl lady maiden hag starlet boy mother father mamma ma dad parent offspring twin granny nanny wife "
     "husband couple family kin kinsfolk folk folks population race tribe clergy priest minister pastor reverend bishop nun rabbi "
     "servant orphan police ghetto dug eats meshed sat shook spat tore wetter".split()
 )
 CLOSE = 0.4  # nearer to the quality than that is what merely goes with it, or its opposite
-WORKS = {"start": -1.86, "known": 0.32, "books": 0.25, "said": 0.48, "close": -6.24, "solid": 0.64}  # learned by bench/creative_settings.py
+WORKS = {"start": 0.38, "known": 0.29, "said": 0.27, "rather": 0.23, "nearer": 1.24, "close": -4.56}  # learned by bench/creative_settings.py
 
 
 @dataclass(frozen=True)
@@ -53,20 +54,20 @@ def nameable(memory: Memory) -> tuple[int, ...]:
     return tuple(t for t in sorted(memory.things) if memory.cat[t] != ATTRIBUTE and memory.noun[t] >= 0.3 and memory.texts[t] not in never)
 
 
-@lru_cache(maxsize=512)
-def compared(memory: Memory, quality: int) -> dict[int, float]:
-    """How much books compare with each thing when it is about the quality. A thing that stands for everything counts less."""
-    return {t: n / math.sqrt(ANYWAY + sum(memory.into("as", t).values())) for t, n in memory.out("as", quality).items()}
+@lru_cache(maxsize=1 << 16)
+def texts(memory: Memory, thing: int) -> float:
+    """How many texts say of the thing that it is so and so."""
+    return math.fsum(memory.into("as", thing).values())
 
 
 @lru_cache(maxsize=512)
 def told(memory: Memory, quality: int) -> dict[str, dict[int, float]]:
-    """What people and books tie to the quality."""
+    """What people and texts tie to the quality. A thing that stands for everything counts less."""
     return {
         "makes": memory.out("assoc", quality),  # the quality makes people think of it
         "recalls": memory.into("assoc", quality),  # it makes them think of the quality
         "known": memory.into("prop", quality),  # they describe it so
-        "books": compared(memory, quality),
+        "texts": {t: n / math.sqrt(ANYWAY + texts(memory, t)) for t, n in memory.out("as", quality).items()},
     }
 
 
@@ -88,14 +89,22 @@ def fields(memory: Memory, quality: int, topic: int | None = None) -> dict[str, 
     return out
 
 
+def often(memory: Memory, quality: int, thing: int) -> float:
+    """How much oftener than chance texts call the thing so, a natural logarithm."""
+    said = memory.out("as", quality)
+    chance = math.fsum(said.values()) * texts(memory, thing) / max(1.0, memory.compared)
+    return math.log((said.get(thing, 0.0) + HALF) / (chance + HALF))
+
+
 @lru_cache(maxsize=1 << 18)
 def clues(memory: Memory, quality: int, thing: int) -> dict[str, float]:
     """All that speaks for and against the thing having the quality."""
-    much = counts(memory, quality, thing)
+    against = memory.out("anti", quality)
+    said, near = often(memory, quality, thing), memory.near(quality, thing)
     return {
-        "known": math.log(much["known"]), "books": math.log(much["books"]),
-        "said": memory.out("pair", quality).get(thing, 0.0),  # books put the one before the other, "empty tomb", more often than chance
-        "close": max(0.0, memory.near(quality, thing) - CLOSE), "solid": memory.conc[thing] or 3.0,  # one can see and touch it
+        "known": math.log(counts(memory, quality, thing)["known"]), "said": said,
+        "rather": said - max((often(memory, other, thing) for other in against), default=0.0),  # than the opposite
+        "nearer": near - max((memory.near(other, thing) for other in against), default=0.0), "close": max(0.0, near - CLOSE),
     }
 
 
@@ -115,12 +124,11 @@ def worth(memory: Memory, quality: int, topic: int | None, thing: int) -> float:
 
 
 def why(memory: Memory, quality: int, thing: int) -> dict[str, float]:
-    """What speaks for it: the number of comparisons in books, shares of people, how much more often than chance books put the
-    one before the other, on a scale of tens, and the nearness of meaning."""
+    """What speaks for it: the number of texts that say so, shares of people, and the nearness of meaning."""
     out = {
-        "books": memory.out("as", quality).get(thing, 0.0), "known": memory.into("prop", quality).get(thing, 0.0),
+        "texts": memory.out("as", quality).get(thing, 0.0), "known": memory.into("prop", quality).get(thing, 0.0),
         "recalls": memory.into("assoc", quality).get(thing, 0.0), "makes": memory.out("assoc", quality).get(thing, 0.0),
-        "said": memory.out("pair", quality).get(thing, 0.0), "near": memory.near(quality, thing),
+        "near": memory.near(quality, thing),
     }
     return {k: x for k, x in out.items() if x > 0}
 

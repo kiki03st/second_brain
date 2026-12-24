@@ -136,7 +136,7 @@ The first eight were measured before a guess was written, so they say nothing ab
 | similar objects | what people turned a very similar object into counts most (likeness times 8, in the exponent) | kept |
 | availability | a common word comes to mind because it is common, not because it works: its frequency counts against it | kept, share that works 0.72 to 0.78 |
 
-These three were written down with a guess first (commit 7110a68) and measured afterwards (`bench/creative_own.py`).
+These three were written down with a guess first (commit 7110a68) and measured afterwards (`bench/creative_own.py` of commit 9cb62e4).
 
 | idea | in one line | guess | measured |
 |---|---|---|---|
@@ -158,7 +158,7 @@ ideas, by the marks of the blind raters. Guess, written before measuring: withou
 prefrontal cortex) the share that works falls to 0.45 and the originality to -0.2. The named ones fall too, from 0.50 to 0.40
 without the value and to 0.30 without all three.
 
-Measured (`bench/creative_own.py cuts`): the direction of the originality was right, its size and the rest were not.
+Measured (`bench/creative_own.py cuts` of commit 9cb62e4): the direction of the originality was right, its size and the rest were not.
 
 | cut | stages lost | works | originality | new and works | named by a person |
 |---|---|---|---|---|---|
@@ -421,7 +421,7 @@ interval over the objects.
 Guess: the slope is 0.004, its interval does not hold 0, and 60% of the objects have one above 0. Whatever comes out, F1 on the
 six objects stays failed.
 
-Measured (`bench/creative_own.py order`): 0.0119 [0.0099, 0.0140] on 153 objects, 81% of them above 0. More than I guessed. The
+Measured (`bench/creative_own.py order` of commit 9cb62e4): 0.0119 [0.0099, 0.0140] on 153 objects, 81% of them above 0. More than I guessed. The
 effect is there and small: from one object to the next it differs as much as it is large. Nothing is repaired, and the second half stays
 unmeasured.
 
@@ -438,7 +438,7 @@ who had not seen the work went through the code, the readings and the write-up. 
   people said of the paperclip, the bottle, the pants, the spoon and the shovel. Only the object asked about is left out.
 - **A rater could see where a line came from.** An idea of the engine is "a doorstop", an answer of people is often a sentence.
 
-`bench/creative_checks.py` measures again on fair terms what had been read before. That is a check and no test.
+`bench/creative_checks.py` of commit 9cb62e4 measures again on fair terms what had been read before. That is a check and no test.
 
 **One more test, H6: does an idea still work when it is moved to another object?** It asks what H1 was meant to ask, and it is
 fair to new ideas. Written before the list was made. The engine is the one that read the fifteen objects, unchanged.
@@ -649,7 +649,7 @@ What the numbers do not say:
 
 **Repaired after the reading.** Ten names of persons by sex, kin, people or faith had been missed and still came up in likenesses, "hag" for
 an old book. They are taken out now. The same half once more, which is a check of the repair and no test: L1 0.413 [0.258, 0.615], 22 of 26;
-L2 0.769; L3 +0.153; L4 +0.050 [0.007, 0.111]; L5 0.027, 0.010, 0.009 (`bench/creative_checks.py likenesses`).
+L2 0.769; L3 +0.153; L4 +0.050 [0.007, 0.111]; L5 0.027, 0.010, 0.009 (`bench/creative_checks.py likenesses` of commit 9cb62e4).
 
 ## Sixth round: the same terms for everybody, and people nobody had read
 
@@ -747,7 +747,7 @@ ideas that people had, too, from 27% to 20%. The memory knows the parts of few o
 | L1 The crowd says what people say more than each of the four tables does by itself | four intervals above 0 | +0.34, +0.28, +0.33, +0.27, the lowest bound 0.15 | +0.2; nine in ten |
 | L2 And more than it does with the topic of another beginning | interval above 0 | +0.095 [0.025, 0.169] | +0.06; three in four |
 | L3 People mark a likeness the higher the more it is worth to the engine | interval above 0 | +0.23 [0.10, 0.35] | +0.15; nine in ten |
-| L4 The thinker's twenty likenesses are ones people had for this beginning rather than for others | interval above 0 | +0.113 [0.059, 0.179] | +0.08; certain |
+| L4 The thinker's twenty likenesses (a slip of the pen: ten, then and now, `creative_like.TOP`) are ones people had for this beginning rather than for others | interval above 0 | +0.113 [0.059, 0.179] | +0.08; certain |
 | O1 How much more original every further idea is, by the engine's estimate: simulated people within the interval of people | inside | -0.002, people -0.003 [-0.015, 0.010] | three in five |
 | O2 How much more alike two ideas are that follow each other than two that stand farther apart: the same | inside | +0.012, people +0.001 [-0.022, 0.025] | even odds |
 | B1 Uses, blind: the thinker's ideas work | 0.70 | 0.83 by its own judge | 0.80; nine in ten |

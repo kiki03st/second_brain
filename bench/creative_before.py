@@ -1,14 +1,16 @@
-"""An engine of an earlier commit by the yardsticks of the sixth round, next to the one in use.
+"""An engine of an earlier commit by the yardsticks of `creative_fair`, next to the one in use.
 
-    python bench/creative_before.py              the engine of the fifth round, on the choosing part
-    python bench/creative_before.py --confirm    on what bench/creative_fair.py has read to confirm on
+    python bench/creative_before.py --memory old.sqlite                 the engine of the sixth round, on the choosing part
+    python bench/creative_before.py --memory old.sqlite --part fresh    on another part, after creative_fair has read it
 
-The older engine runs in a process of its own, on the memory in use and with the same luck. It only has to say what comes to
-mind, the measuring is that of `creative_fair`. Written to runs/creative/fair_before.json.
+The older engine runs in a process of its own, on the memory that `tools/build_creative.py` of its commit made, and with the
+same luck. It only has to say what comes to mind, the measuring is that of `creative_fair`. Written to
+runs/creative/fair_before.json, where the parts of the sixth round are what it had said of the engine before that.
 """
 
 import argparse
 import collections
+import functools
 import json
 import random
 import subprocess
@@ -19,50 +21,56 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FIFTH = "eeb6433"  # the commit of the engine that rounds four and five confirmed
+SIXTH = "9cb62e4"  # the commit of the engine that the sixth round confirmed
 KEPT = {  # what is held side by side
     "uses": ("U1 the difference", "U2 crowd, half of the people", "U2 part", "covers", "U3 both, more than the popular alone", "the crowd, more than the popular", "U4 likeness",
              "the same thing is said by the crowd and a person, by two people, by two of the crowd"),
     "thinker": ("share of the ideas", "U5 above any thing people named"),
-    "likes": ("L1 likeness", "L1 the crowd, more than", "the same thing is said by the crowd and a person, by two people, by two of the crowd"),
+    "likes": ("L1 likeness", "L1 the crowd, more than", "the same thing is said by the crowd and a person, by two people, by two of the crowd",
+              "L4 the thinker's ideas that people had, of its own beginning, of another", "L4 the difference"),
+    "figures": ("the crowd says it, two of the crowd agree", "L1 likeness", "L1 the crowd, more than",
+                "L4 it is among the thinker's ideas, of its own beginning, of another", "L4 the difference"),
 }
-Job = tuple[str, object, int, float, int]  # best, crowd or likes; what is asked; how many people, for how many turns, for how many ideas
+Job = tuple[str, object, int, float, int]  # best, crowd, liked or likes; what is asked; how many people, for how many turns, for how many ideas
 
 
 @lru_cache(maxsize=1)
-def remembered():
+def remembered(path: str):
     from brain.calc.creative.memory import Memory
 
-    return Memory(HERE.parent / ".cache" / "creative" / "memory.sqlite")
+    return Memory(path)
 
 
-def speak(job: Job) -> list:
-    """What the engine that comes first in `sys.path` says: things with how many of the crowd say them, or the thinker's things."""
+def speak(path: str, job: Job) -> list:
+    """What the engine that comes first in `sys.path` says: names of things with how many of the crowd say them, or the
+    thinker's things. Its numbers for them are its own."""
     from brain.calc.creative import liken, uses
     from brain.calc.creative.people import person
     from brain.create import IDEAL
 
     kind, asked, people, turns, ideas = job
-    m, out = remembered(), collections.Counter()
+    m, out = remembered(path), collections.Counter()
     if kind == "best":
-        return [m.ids[x.thing] for x in uses.imagine(m, m.find(asked), IDEAL["uses"], enough=ideas)]
+        return [x.thing for x in uses.imagine(m, m.find(asked), IDEAL["uses"], enough=ideas)]
+    if kind == "liked":
+        return [x.thing for x in liken.imagine(m, *map(m.find, asked), IDEAL["like"], enough=ideas)]
     start, *rest = asked if kind == "likes" else (asked,)
     for n in range(people):
         if kind == "crowd":
             rng = random.Random(f"crowd {start} {n}")
-            out.update(m.ids[x.thing] for x in uses.imagine(m, m.find(start), person(rng), turns, rng, ideas))
+            out.update(x.thing for x in uses.imagine(m, m.find(start), person(rng), turns, rng, ideas))
         else:
             rng, topic = random.Random(f"like {tuple(start)} {n}"), rest[0]
-            out.update(m.ids[x.thing] for x in liken.imagine(m, m.find(start[0]), m.find(topic) if topic else None, person(rng), turns, rng, ideas))
+            out.update(x.thing for x in liken.imagine(m, m.find(start[0]), m.find(topic) if topic else None, person(rng), turns, rng, ideas))
     return list(out.items())
 
 
-def older(commit: str, jobs: list[Job]) -> dict[str, list]:
-    """What the engine of a commit says, by the job written as JSON."""
+def older(commit: str, memory: Path, jobs: list[Job]) -> dict[str, list]:
+    """What the engine of a commit says on its memory, by the job written as JSON."""
     with tempfile.TemporaryDirectory() as folder:
         code = subprocess.run(["git", "archive", commit, "brain"], cwd=HERE.parent, check=True, capture_output=True).stdout
         subprocess.run(["tar", "-x", "-C", folder], input=code, check=True)
-        got = subprocess.run([sys.executable, __file__, "--speak", folder], input=json.dumps(jobs), check=True, stdout=subprocess.PIPE, text=True).stdout
+        got = subprocess.run([sys.executable, __file__, "--speak", folder, "--memory", str(memory)], input=json.dumps(jobs), check=True, stdout=subprocess.PIPE, text=True).stdout
     return dict(zip(map(json.dumps, jobs), json.loads(got)))
 
 
@@ -74,42 +82,51 @@ class Here:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("commit", nargs="?", default=FIFTH)
-    parser.add_argument("--confirm", action="store_true")
+    parser.add_argument("commit", nargs="?", default=SIXTH)
+    parser.add_argument("--memory", type=Path, required=True, help="the memory file of that commit")
+    parser.add_argument("--part", choices=["choosing", "confirming", "fresh"], default="choosing")
     parser.add_argument("--speak", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.speak:
         sys.path.insert(0, args.speak)
         with ProcessPoolExecutor(4) as pool:
-            print(json.dumps(list(pool.map(speak, json.load(sys.stdin)))))
+            print(json.dumps(list(pool.map(functools.partial(speak, str(args.memory)), json.load(sys.stdin)))))
         return 0
 
     import creative_fair as fair
     from creative_crowd import TOP
-    from run_creative import OUT, rounded
+    from creative_like import TOP as FEW
+    from run_creative import OUT, memory, rounded
 
-    if args.confirm and not (OUT / "fair_confirm.json").exists():
-        print("bench/creative_fair.py --confirm comes first", file=sys.stderr)
+    there, name = fair.PARTS[args.part]
+    if not (OUT / name).exists():
+        print(f"bench/creative_fair.py --part {args.part} comes first", file=sys.stderr)
         return 1
     crowd = lambda o: ("crowd", o, fair.CROWD, 10 * fair.MINUTE, fair.IDEAS)
     best = lambda o: ("best", o, 1, 0, TOP)
+    liked = lambda start: ("liked", list(start), 1, 0, FEW)
     likes = lambda job: ("likes", [list(job[0]), job[1]], fair.CROWD, fair.MINUTE, 1)
-    objects, starts = sorted({o for _, o in fair.naming(args.confirm)}), list(fair.compared(args.confirm))
-    topics = fair.other_topics(starts)
-    said = older(args.commit, [f(o) for f in (crowd, best) for o in objects] + [likes((s, t)) for s in starts for t in (s[1], topics[s], None)])
-    fair.crowd = lambda o: collections.Counter(dict(said[json.dumps(crowd(o))]))
-    fair.likes = lambda job: collections.Counter(dict(said[json.dumps(likes(job))]))
-    fair.best = lambda o: said[json.dumps(best(o))]
+    objects = sorted({o for _, o in fair.counted(args.part)})
+    jobs = [f(o) for f in (crowd, best) for o in objects]
+    for kind, beginnings, others in (("likes", fair.compared, (None,)), ("figures", fair.figures, ())):
+        starts = list(beginnings(args.part)) if kind in there else []
+        jobs += [liked(s) for s in starts] + [likes((s, t)) for s, topic in fair.other_topics(starts).items() for t in (s[1], topic, *others)]
+    said, ids = older(args.commit, args.memory.resolve(), jobs), memory().ids
+    fair.crowd = lambda o: collections.Counter({ids[t]: n for t, n in said[json.dumps(crowd(o))]})
+    fair.likes = lambda job: collections.Counter({ids[t]: n for t, n in said[json.dumps(likes(job))]})
+    fair.best = lambda o: [ids[t] for t in said[json.dumps(best(o))]]
+    fair.liked = lambda start: [ids[t] for t in said[json.dumps(liked(start))]]
     path = OUT / "fair_before.json"
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    now = json.loads((OUT / ("fair_confirm.json" if args.confirm else "fair_rehearsal.json")).read_text(encoding="utf-8"))
-    part = out.setdefault("confirming part" if args.confirm else "choosing part", {})
+    now = json.loads((OUT / name).read_text(encoding="utf-8"))
+    part = out.setdefault(f"seventh round, {args.part} part", {})
     for name, keep in KEPT.items():
-        got = rounded(fair.MEASURES[name](Here, args.confirm))
-        for k in keep:
-            part.setdefault(name, {})[k] = {args.commit: got[k], "in use": now[name][k]}
-            print(k, json.dumps(part[name][k], ensure_ascii=False))
-    if args.commit == FIFTH:
+        if name in there:
+            got = rounded(fair.MEASURES[name](Here, args.part))
+            for k in keep:
+                part.setdefault(name, {})[k] = {args.commit: got[k], "in use": now[name][k]}
+                print(k, json.dumps(part[name][k], ensure_ascii=False))
+    if args.commit == SIXTH:
         path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 

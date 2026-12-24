@@ -6,6 +6,7 @@
 import json
 import re
 import zipfile
+from collections.abc import Sequence
 from functools import lru_cache
 
 from emit import CACHE
@@ -104,11 +105,11 @@ def thing(answer: str, ids) -> str | None:
     return head(text, ids)
 
 
-def ratings(unseen: bool = False) -> list[tuple[str, str, float]]:
-    """(object, answer, originality 1 to 5) of ocsai1, the five unseen objects only when asked for."""
+def ratings(unseen: bool = False, parts: Sequence[str] = ("train", "val", "test")) -> list[tuple[str, str, float]]:
+    """(object, answer, originality 1 to 5) of ocsai1, the five unseen objects only when asked for. The parts are those of its authors."""
     z = zipfile.ZipFile(SRC / "ratings.zip")
     out = []
-    for part in ("train", "val", "test"):
+    for part in parts:
         name = next(n for n in z.namelist() if n.endswith(f"data/ocsai1/finetune-gt_main2_prepared_{part}.jsonl"))
         for line in z.read(name).decode().splitlines():
             if not line.strip():

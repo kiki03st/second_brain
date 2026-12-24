@@ -10,16 +10,15 @@ committed. Tables:
     use     word, text, source                        what a thing is for, as a phrase
     ko      text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
     name    word, ko                                  the Korean noun or adjective that dictionary and ConceptNet agree on most
-    thing   word, size, usual, rare, jobs             what an object could be turned into; size of what one can do with it; texts
-                                                      in which anything served as it; the fewer things did the more it tells;
-                                                      length of the row of what it served as itself
-    served  source, thing, use, n                     what the thing was used as or made into: by n people asked for unusual uses
-                                                      of it, or in n texts on the web
-    takes   use, start, vec                           what it takes to serve as a thing: start + vec times a meaning
+    thing   word, size, rare, jobs                    what an object could be turned into; size of what one can do with it; the
+                                                      fewer things served as it the more that tells; length of the row of what
+                                                      it served as itself
+    served  source, thing, use, n                     what the thing serves as or is turned into: in n answers of people who
+                                                      were asked what one can use it for, or in n texts on the web
     skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
                                                       far things spread along it
-    about   key, value                                middle: mean meaning of the things; taste: meaning of answers rated original;
-                                                      body: directions of meaning for size and stuff, each with the average thing's place
+    about   key, value                                middle: mean meaning of the things; new: how original people find an idea,
+                                                      the start, the weight of every sign and the direction of meaning
 """
 
 import argparse
@@ -37,6 +36,7 @@ import statistics
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -45,8 +45,9 @@ import ridge
 from creative_answers import LIGHT, ratings, thing
 from emit import CACHE
 
-from brain.calc.creative.memory import INDEX, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
-from brain.calc.creative.words import GRAMMAR, singulars, tokens
+from brain.calc.creative import judge
+from brain.calc.creative.memory import INDEX, LAYOUT, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
+from brain.calc.creative.words import GRAMMAR
 
 KINDS = {
     "pair": "a stands before b in books more often than chance, log10 of how many times more often",
@@ -58,17 +59,12 @@ KINDS = {
     "part": "a has b as a part",
     "isa": "a is a kind of b",
     "rel": "any relation of ConceptNet, its weight",
-    "as": "number of times books say that something is as a as b",
+    "as": "number of texts on the web that say something is as a as b, or a like b",
+    "anti": "the quality a is the opposite of the quality b",
 }
-BODY = {  # physical axes, from the words at one end to the words at the other
-    "large": ("small little tiny miniature", "large big huge enormous"),
-    "worn": ("tool object", "wear clothing worn"),
-    "metal": ("cloth fabric paper", "metal steel iron"),
-    "glass": ("rubber cloth", "glass fragile"),
-}
-LOOSE = 20.0  # keeps the direction of a job short when few things did it
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, SIMILES = (Path(__file__).resolve().parents[1] / "brain/data/creative" / name for name in ("served.tsv", "similes.tsv"))
+SERVED, TURNED, SIMILES = (Path(__file__).resolve().parents[1] / "brain/data/creative" / name for name in ("served.tsv", "turned.tsv", "similes.tsv"))
+SMALL = 10.0  # keeps the weights of originality small
 COMMON = 100  # an action needs this many normed things to get a direction
 PURPOSE = re.compile(
     r"\b(?:used|serves?|designed|intended|suitable|worn|employed)\s+(?:especially |chiefly |mainly |primarily |usually |"
@@ -91,6 +87,7 @@ class Draft:
         self.path = path
         self.db = sqlite3.connect(path)
         self.db.executescript(SCHEMA)
+        self.db.execute("insert into about values ('layout', ?)", (json.dumps(LAYOUT),))
         self.ids: dict[str, int] = {}
         self.edges: dict[tuple[str, int, int], float] = {}
         self.korean: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
@@ -109,9 +106,13 @@ class Draft:
         if x and y and (x != y or kind == "comp"):
             self.edges[kind, x, y] = max(w, self.edges.get((kind, x, y), 0.0))
 
-    def close(self) -> None:
+    def write(self) -> None:
+        """From here on a `Memory` can read it."""
         self.db.executemany("insert into edge values (?, ?, ?, ?)", ((*k, w) for k, w in self.edges.items()))
         self.db.executescript(INDEX)
+        self.db.commit()
+
+    def close(self) -> None:
         self.db.commit()
         self.db.execute("vacuum")
         self.db.close()
@@ -181,15 +182,9 @@ def pairs(m: Draft, src: Path) -> None:
 
 
 def similes(m: Draft, src: Path) -> None:
-    """What books compare with what: the table `count_similes.py` made and the repository holds."""
-    for line in SIMILES.read_text(encoding="utf-8").splitlines():
-        quality, _, things = line.partition("\t")
-        if quality in m.ids:  # the notice at the top is none
-            for name, _, n in (t.rpartition(" ") for t in things.split(", ")):
-                thing = next((m.ids[w] for w in (name, *singulars(name)) if w in m.ids), None)
-                if thing and thing != m.ids[quality]:
-                    pair = "as", m.ids[quality], thing
-                    m.edges[pair] = m.edges.get(pair, 0.0) + int(n)
+    """What is said to be as something as what, from the table `count_similes.py` made."""
+    for quality, things in told(SIMILES, m.ids).items():
+        m.edges.update((("as", quality, thing), n) for thing, n in things.items())
 
 
 def closed(m: Draft) -> None:
@@ -226,8 +221,38 @@ def noun_senses(z: zipfile.ZipFile) -> tuple[dict[str, list[str]], dict[str, tup
     return first, synsets
 
 
+def opposites(z: zipfile.ZipFile) -> dict[str, set[str]]:
+    """The opposites of every adjective: its own, or, when it has none, those of the words that mean the same and of the word
+    it is a kind of (sluggish is a kind of slow, so its opposite is fast)."""
+    synsets = {}
+    for line in z.read("wordnet/data.adj").decode().splitlines():
+        if line.startswith("  "):
+            continue
+        f = line.split(" | ")[0].split(" ")
+        n = int(f[3], 16)
+        k = 4 + 2 * n
+        links = [(f[k + 1 + 4 * i], f[k + 2 + 4 * i], f[k + 4 + 4 * i]) for i in range(int(f[k])) if f[k + 3 + 4 * i] in "as"]
+        synsets[f[0]] = [plain(f[4 + 2 * i].partition("(")[0]) for i in range(n)], links
+    own, kind = collections.defaultdict(set), collections.defaultdict(set)
+    for names, links in synsets.values():
+        for sign, target, ends in links:
+            if sign == "!":
+                other = synsets[target][0][int(ends[2:], 16) - 1]
+                own[names[int(ends[:2], 16) - 1]].add(other)
+                for name in names:
+                    kind[name].add(other)
+            elif sign == "&":
+                far = [synsets[t][0][int(e[2:], 16) - 1] for s, t, e in synsets[target][1] if s == "!"]
+                for name in names:
+                    kind[name].update(far)
+    return {name: own.get(name) or others for name, others in (kind | own).items() if own.get(name) or others}
+
+
 def wordnet(m: Draft, src: Path) -> None:
     z = zipfile.ZipFile(src / "wordnet.zip")
+    for a, others in opposites(z).items():
+        for b in others:
+            m.edge("anti", a, b, 1.0)
     count = collections.Counter()
     for line in z.read("wordnet/index.sense").decode().splitlines():
         key, _, _, n = line.split(" ")
@@ -417,109 +442,103 @@ def skills(m: Draft, src: Path) -> None:
         shifted = [a - b for a, b in zip(vec[i], middle)]
         profile = [math.sumprod(w, shifted) for w in directions]
         squares = [s + x * x for s, x in zip(squares, profile)]
-        m.db.execute("insert into thing values (?, ?, 0, 0, 0)", (i, math.hypot(*profile)))
+        m.db.execute("insert into thing values (?, ?, 0, 0)", (i, math.hypot(*profile)))
     m.db.executemany("insert into skill values (?, ?, ?)", (
         (text[b], blob(w), math.sqrt(s / len(named))) for b, w, s in zip(actions, directions, squares)
     ))
 
 
-def body(m: Draft, src: Path) -> None:
-    """How large, worn, metal or glass a thing is, read off its meaning (semantic projection, Grand et al. 2022).
-    Scaled so that the average thing is at 0 and the spread of the things is 1."""
-    vec = {w: numbers(v) for w, v in m.db.execute("select text, vec from word where vec is not null")}
-    things = [vec[w] for w, in m.db.execute("select text from thing join word on word.id = thing.word")]
-
-    def middle(names: str) -> list[float]:
-        return [math.fsum(x) / len(x) for x in zip(*(vec[w] for w in names.split()))]
-
-    axes = {}
-    for name, (low, high) in BODY.items():
-        axis = [b - a for a, b in zip(middle(low), middle(high))]
-        places = [math.sumprod(axis, v) for v in things]
-        spread = statistics.pstdev(places)
-        axes[name] = [round(x / spread, 6) for x in axis], round(statistics.fmean(places) / spread, 6)
-    m.db.execute("insert into about values ('body', ?)", (json.dumps(axes),))
-
-
-def people(m: Draft, src: Path) -> None:
-    """What people turned twenty-one objects into when they were asked for unusual uses. No object stands in for a person,
-    and nobody should be told to make a bomb, a noose or a drug."""
-    m.db.executemany("delete from thing where word = ?", ((i,) for i in m.never))
-    things = {i for i, in m.db.execute("select word from thing")}
-    told = collections.Counter(
-        (m.ids[object], m.ids[name]) for object, answer, _ in ratings() + ratings(unseen=True)
-        if (name := thing(answer, m.ids)) and name != object and m.ids[name] in things
-    )
-    m.db.executemany("insert into served values ('people', ?, ?, ?)", ((o, t, n) for (o, t), n in told.items()))
-
-
-def text(m: Draft, src: Path) -> None:
-    """What served as what in web text: the table `count_served.py` made and the repository holds."""
-    known = {name: i for i, name in m.db.execute("select word, text from thing join word on word.id = thing.word")}
-    told: dict[int, dict[int, int]] = {}
-    for line in SERVED.read_text(encoding="utf-8").splitlines():
-        name, _, uses = line.partition("\t")
-        if name in known:  # the notice at the top is no name
-            counts = (u.rpartition(" ") for u in uses.split(", "))
-            told[known[name]] = {known[use]: int(n) for use, _, n in counts if use in known}
-    m.db.executemany("insert into served values ('text', ?, ?, ?)", ((x, y, n) for x, row in told.items() for y, n in row.items()))
-    usual, things = collections.Counter(), collections.Counter()
-    for row in told.values():
-        usual.update(row)
-        things.update(row.keys())
-    rare = {y: math.log(len(told) / (1 + n)) for y, n in things.items()}
-    for x in m.db.execute("select word from thing").fetchall():
-        length = math.hypot(*(math.log1p(n) * rare[y] for y, n in told.get(x[0], {}).items()))
-        m.db.execute("update thing set usual = ?, rare = ?, jobs = ? where word = ?", (usual[x[0]], rare.get(x[0], 0.0), length, x[0]))
-
-
-def takes(m: Draft, src: Path) -> None:
-    """What it takes to serve as a thing: the direction of meaning that tells the things that did from those that did not,
-    by ridge regression over everything text knows a use of. The average thing is at 0, the spread of the things is 1."""
-    vec = {i: numbers(v) for i, v in m.db.execute("select id, vec from word where vec is not null")}
-    served: dict[int, list[int]] = collections.defaultdict(list)
-    known = set()
-    for x, y in m.db.execute("select thing, use from served where source = 'text'"):
-        if x in vec:
-            served[y].append(x)
-            known.add(x)
-    rows = [vec[x] for x in sorted(known)]
-    columns = list(zip(*rows))
-    middle = [math.fsum(c) / len(rows) for c in columns]
-    gram = [
-        [math.sumprod(a, columns[j]) - len(rows) * middle[i] * middle[j] + (LOOSE if i == j else 0.0) for j in range(i + 1)]
-        for i, a in enumerate(columns)
-    ]
-    low = ridge.factor(gram)
-    inverse = [ridge.solve(low, [float(i == j) for j in range(len(low))]) for i in range(len(low))]
-    for y, xs in served.items():
-        apart = [sum(c) - len(xs) * a for c, a in zip(zip(*(vec[x] for x in xs)), middle)]
-        w = [math.sumprod(line, apart) for line in inverse]
-        spread = math.sqrt((math.sumprod(w, apart) - LOOSE * math.sumprod(w, w)) / len(rows))
-        w = [x / spread for x in w]
-        m.db.execute("insert into takes values (?, ?, ?)", (y, -math.sumprod(w, middle), blob(w)))
-
-
-def taste(m: Draft, src: Path) -> None:
-    """The direction of meaning of answers that people rate as original, learned within each choosing object."""
-    m.db.commit()
-    weights, _ = ridge.fit(ridge.total(taste_sums(Memory(m.path)).values()), 10.0)
-    m.db.execute("insert into about values ('taste', ?)", (json.dumps([round(x, 6) for x in weights[0]]),))
-
-
-def taste_sums(memory: Memory) -> dict[str, tuple]:
-    """Per choosing object the sums `ridge.fit` needs, so that one object can be left out."""
-    told = collections.defaultdict(list)
-    for object, answer, score in ratings():
-        if v := memory.phrase(tokens(answer), {object}):
-            told[object].append((v, score))
+def told(path: Path, things: dict[str, int]) -> dict[int, dict[int, int]]:
+    """A table of the repository: what each thing serves as or is turned into, or what each quality is said of, and how many say so."""
     out = {}
-    for object, answers in told.items():
-        scores = [s for _, s in answers]
-        mean, spread = statistics.fmean(scores), statistics.pstdev(scores)
-        goal = [(s - mean) / spread for s in scores]
-        out[object] = ridge.sums([v for v, _ in answers], [goal], [len(goal) ** -0.5 * 30] * len(goal))
+    for line in path.read_text(encoding="utf-8").splitlines():
+        name, _, uses = line.partition("\t")
+        if name in things:  # the notice at the top is no name
+            counts = (u.rpartition(" ") for u in uses.split(", "))
+            out[things[name]] = {things[use]: int(n) for use, _, n in counts if use in things}
     return out
+
+
+def served(m: Draft, src: Path) -> None:
+    """What people would turn things into and what served as what in web text, from the tables `count_turned.py` and
+    `count_served.py` made. No object stands in for a person, and nobody should be told to make a bomb, a noose or a drug."""
+    m.db.executemany("delete from thing where word = ?", ((i,) for i in m.never))
+    things = {name: i for i, name in m.db.execute("select word, text from thing join word on word.id = thing.word")}
+    people, text = told(TURNED, things), told(SERVED, things)
+    for source, rows in (("people", people), ("text", text)):
+        m.db.executemany("insert into served values (?, ?, ?, ?)", ((source, x, y, n) for x, row in rows.items() for y, n in row.items()))
+    rare = {y: math.log(len(text) / (1 + n)) for y, n in collections.Counter(y for row in text.values() for y in row).items()}
+    m.db.executemany("update thing set rare = ?, jobs = ? where word = ?", (
+        (rare.get(x, 0.0), math.hypot(*(math.log1p(n) * rare[y] for y, n in text.get(x, {}).items())), x) for x in things.values()
+    ))
+
+
+def newness(m: Draft) -> None:
+    """How original people find an idea, learned from their marks for the answers to twenty-one objects."""
+    m.db.execute("insert into about values ('new', ?)", (json.dumps(original(Memory(m.path))),))
+
+
+Answer = tuple[dict[str, float], list[float] | None, float, str | None]  # its signs, what it means, its mark, the thing it names
+
+
+@lru_cache(maxsize=1)
+def marked(memory: Memory) -> dict[str, list[Answer]]:
+    """The answers to every rated object. Its marks are on one scale: 0 is their mean, 1 a standard deviation."""
+    answers = collections.defaultdict(list)
+    for object, answer, mark in ratings() + ratings(unseen=True):
+        answers[object].append((answer, mark))
+    out = {}
+    for object, theirs in answers.items():
+        middle, wide = statistics.fmean(mark for _, mark in theirs), statistics.pstdev(mark for _, mark in theirs)
+        i = memory.find(object)
+        name = lambda answer: got if (got := thing(answer, memory.ids)) and got != object and memory.ids[got] in memory.things else None
+        out[object] = [(*judge.signs(memory, i, answer), (mark - middle) / wide, name(answer)) for answer, mark in theirs]
+    return out
+
+
+def things_named(memory: Memory, object: str) -> tuple[list[list[float]], list[float], list[float]]:
+    """For every thing people named: its signs and its meaning in one row, the mean mark of the answers that name it, and what
+    it weighs, the more the more of them there are."""
+    marks = collections.defaultdict(list)
+    for _, _, mark, name in marked(memory)[object]:
+        if name:
+            marks[name].append(mark)
+    found = [judge.signs(memory, memory.find(object), name) for name in marks]
+    rows = [[x for k, x in signs.items() if k != "much"] + v for signs, v in found]
+    return rows, [statistics.fmean(x) for x in marks.values()], [len(x) / (len(x) + 2) for x in marks.values()]
+
+
+def original(memory: Memory, left: str | None = None) -> dict:
+    """What tells the marks best, from the answers to all rated objects or to all but one.
+
+    What the signs weigh and the direction of meaning come from the things people named, by one ridge regression within the
+    objects. Things do not differ in how much is said, whole answers do: its weight and the start come from those.
+    """
+    objects = [o for o in marked(memory) if o != left]
+    signs = [k for k in marked(memory)[objects[0]][0][0] if k != "much"]
+    tables = {o: things_named(memory, o) for o in objects}
+    spread = [statistics.pstdev(column) or 1.0 for column in zip(*(row[: len(signs)] for rows, _, _ in tables.values() for row in rows))]
+    sums = []
+    for rows, marks, weights in tables.values():
+        whole = math.fsum(weights)
+        middle = [math.sumprod(column, weights) / whole for column in zip(*rows)]
+        mean = math.sumprod(marks, weights) / whole
+        apart = [[(x - a) / (spread[n] if n < len(signs) else 1.0) for n, (x, a) in enumerate(zip(row, middle))] for row in rows]
+        sums.append(ridge.sums(apart, [[x - mean for x in marks]], weights))
+    (learned,), _ = ridge.fit(ridge.total(sums), SMALL)
+    weight = {k: w / s for k, w, s in zip(signs, learned, spread)}
+    meaning = learned[len(signs):]
+    over = across = 0.0
+    middles = []  # per object: how much is said, and what the rest foretells
+    for o in objects:
+        much = [found["much"] for found, _, _, _ in marked(memory)[o]]
+        rest = [math.fsum(w * found[k] for k, w in weight.items()) + (math.sumprod(meaning, v) if v else 0.0) for found, v, _, _ in marked(memory)[o]]
+        middles.append((statistics.fmean(much), statistics.fmean(rest)))
+        over += math.fsum((x - middles[-1][0]) * (mark - r + middles[-1][1]) for x, r, (_, _, mark, _) in zip(much, rest, marked(memory)[o]))
+        across += math.fsum((x - middles[-1][0]) ** 2 for x in much)
+    weight["much"] = over / across
+    start = -statistics.fmean(rest + weight["much"] * much for much, rest in middles)
+    return {"start": start, "signs": weight, "meaning": [round(x, 6) for x in meaning]}
 
 
 def main() -> int:
@@ -530,10 +549,12 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, skills, body, people, text, takes, taste):
+    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, skills, served):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)
+    m.write()
+    newness(m)
     m.close()
     os.replace(partial, args.out)
     print(f"wrote {args.out}  {args.out.stat().st_size / 1e6:.0f} MB")

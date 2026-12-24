@@ -116,13 +116,12 @@ def asked(start: Start) -> tuple[int, int | None]:
     return m.find(start[0]), m.find(start[1]) if start[1] else None
 
 
-def crowd(job: tuple[Start, tuple[str, ...]]) -> collections.Counter:
+def crowd(start: Start) -> collections.Counter:
     """The first likeness of every simulated person within a minute."""
-    start, cut = job
     m, out = memory(), collections.Counter()
     for n in range(CROWD):
         rng = random.Random(f"like {start} {n}")
-        out.update(m.ids[x.thing] for x in liken.imagine(m, *asked(start), person(rng), MINUTE, rng, 1, cut))
+        out.update(m.ids[x.thing] for x in liken.imagine(m, *asked(start), person(rng), MINUTE, rng, 1))
     return out
 
 
@@ -134,7 +133,7 @@ def same(a: collections.Counter, b: collections.Counter | None = None) -> float:
     return sum(k * b[t] for t, k in a.items()) / (sum(a.values()) * sum(b.values()))
 
 
-# ---- does the crowd come up with what people come up with: L1, and L4 without the books
+# ---- does the crowd come up with what people come up with: L1
 
 
 def agreement(ours: dict[Start, collections.Counter], theirs: dict[Start, collections.Counter]) -> dict:
@@ -150,14 +149,8 @@ def agreement(ours: dict[Start, collections.Counter], theirs: dict[Start, collec
 def measure_agree(pool, confirm: bool) -> dict:
     theirs, out = named(confirm), {}
     for kind, starts in (("L1", metaphors(confirm)), ("instances", [s for s in theirs if not s[1]])):
-        ours = dict(zip(starts, pool.map(crowd, [(s, ()) for s in starts])))
+        ours = dict(zip(starts, pool.map(crowd, starts)))
         out[kind] = agreement(ours, theirs)
-        if kind == "L1":
-            bare = dict(zip(starts, pool.map(crowd, [(s, ("books",)) for s in starts])))
-            rows = [(same(ours[s], theirs[s]), same(bare[s], theirs[s]), same(theirs[s])) for s in starts]
-            more = lambda rows: sum(a - b for a, b, _ in rows) / sum(c for _, _, c in rows)
-            out["L4 without the books"] = agreement(bare, theirs)["part"]
-            out["L4 lost"], out["L4 95%"] = more(rows), spread(rows, more)
         out[f"{kind} ideas"] = {" ".join(s).strip(): [memory().texts[t] for t, _ in c.most_common(12)] for s, c in ours.items()}
     return out
 
