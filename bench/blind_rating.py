@@ -1,15 +1,18 @@
-"""C2 and H4, the blind rating: do the model's ideas work, and are they as original as people's?
+"""C2, H4 and H6, the blind rating: do the model's ideas work, are they as original as people's, and do they still work when
+they are moved to another object?
 
     python bench/blind_rating.py make rehearsal    writes list.tsv, anchors.tsv and key.json
     python bench/blind_rating.py read rehearsal    reads rater1.tsv and rater2.tsv, writes runs/creative/
 
-The parts are `rehearsal` (the choosing objects), `confirm` (the six unseen ones, C2) and `fifteen` (H4).
+The parts are `rehearsal` (the choosing objects), `confirm` (the six unseen ones, C2), `fifteen` (H4) and `moved` (H6).
 
 The list mixes, in random order and without saying which is which, the model's first twenty ideas for every object, ten
 things of a simple list, and answers of people. For C2 the simple list is the one that got the most hits, and ten things
 picked at random are in it too; for H4 it is ten of the fixed list, the same for every object. A rater gets the list and
 fifteen rated answers for other objects as an example of the scale, and gives every line two marks: works (0 or 1) and
 original (1 to 5). C2 is void when a rater agrees with people's own ratings of those answers less than 0.60.
+
+For H6 every line is the name of a thing, whoever had the idea, so that the form of a line does not tell its source.
 """
 
 import argparse
@@ -24,13 +27,14 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
-from creative_answers import ratings
+from creative_answers import ratings, thing
 from run_creative import OUT, commonest, correlation, first_ideas, memory, rounded, spread
 
 from brain.calc.creative import uses
 
 RUDE = re.compile(r"sex|masturb|penis|dildo|vagin|porn|butt ?plug|anal\b|anus|suicid|murder|kill")  # some answers are; raters need not see them
 PEOPLE = {"rehearsal": 10, "confirm": 30, "fifteen": 20}  # answers of people per object
+MOVED = 8  # ideas per object and source for H6
 MASS = frozenset("art decor clothing furniture wood paper fire jewelry yarn artwork armor music firewood jewellery".split())
 
 
@@ -98,7 +102,45 @@ def make(part: str) -> None:
     print(path, len(order), "lines", sum("people" in items[k] for k in order), "of people")
 
 
-def read(part: str) -> dict:
+def make_moved() -> None:
+    """Ideas for the fifteen objects from three sources, each as a use of its own object and of another one, drawn so that
+    every object gets as many as it gives."""
+    m, rng = memory(), random.Random("blind moved")
+    said = collections.defaultdict(list)
+    for u in cr_data.fifteen(m.find):
+        if (t := thing(u.answer, m.ids)) and t != u.object and m.ids[t] in m.things and not RUDE.search(t):
+            said[u.object].append((t, u.score))
+    sources = {
+        "engine": json.loads((OUT / "confirm.json").read_text(encoding="utf-8"))["belongs"]["ideas"],
+        "first engine": json.loads((OUT / "first_engine.json").read_text(encoding="utf-8")), "people": said,
+    }
+    objects, items = sorted(said), {}
+    for source, lists in sources.items():
+        ideas = {}
+        for o in objects:
+            while source == "people" and (o not in ideas or len(set(ideas[o])) < MOVED):
+                ideas[o] = [t for t, _ in spread_out(said[o], MOVED, rng)]
+            ideas[o] = ideas[o] if source == "people" else rng.sample(lists[o], MOVED)
+        for n in range(MOVED):
+            while True:
+                others = rng.sample(objects, len(objects))
+                if all(p != o and m.ids[ideas[o][n]] != m.find(p) and not uses.itself(m, m.find(p), m.ids[ideas[o][n]]) for o, p in zip(objects, others)):
+                    break
+            for o, p in zip(objects, others):
+                for where, place in ((o, "own"), (p, "moved")):
+                    name = ideas[o][n]
+                    items.setdefault((where, phrase(name)), {"thing": name, "from": []})["from"].append([source, place, o, n])
+    order = list(items)
+    rng.shuffle(order)
+    path = folder("moved")
+    (path / "list.tsv").write_text("".join(f"{n}\t{o}\t{t}\n" for n, (o, t) in enumerate(order, 1)), encoding="utf-8")
+    (path / "anchors.tsv").write_text((folder("fifteen") / "anchors.tsv").read_text(encoding="utf-8"), encoding="utf-8")
+    (path / "key.json").write_text(json.dumps([{"object": o, "text": t, **items[o, t]} for o, t in order], ensure_ascii=False), encoding="utf-8")
+    print(path, len(order), "lines")
+
+
+def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
+    """What the lines are, and per rater the marks of every line."""
     path = folder(part)
     key = json.loads((path / "key.json").read_text(encoding="utf-8"))
     raters = []
@@ -108,6 +150,46 @@ def read(part: str) -> dict:
         if set(marks) != set(range(1, len(key) + 1)):
             raise SystemExit(f"rater {n}: {len(marks)} marks for {len(key)} lines")
         raters.append([marks[i] for i in range(1, len(key) + 1)])
+    return key, raters
+
+
+def read_moved() -> dict:
+    """Per source: how many ideas work for their own object and for another one, and what the move costs."""
+    key, raters = marked("moved")
+    works = [statistics.fmean(r[i][0] for r in raters) for i in range(len(key))]
+    new = [statistics.fmean(r[i][1] for r in raters) for i in range(len(key))]
+    ideas = collections.defaultdict(lambda: collections.defaultdict(dict))  # source, object it was meant for: number of the idea: line by place
+    for i, k in enumerate(key):
+        for source, place, o, n in k["from"]:
+            ideas[source][o].setdefault(n, {})[place] = i
+    people = {o: statistics.fmean(new[x["own"]] for x in rows.values()) for o, rows in ideas["people"].items()}
+    unit = statistics.stdev(new[x["own"]] - people[o] for o, rows in ideas["people"].items() for x in rows.values())
+    flat = lambda n: lambda c: statistics.fmean(x[n] for g in c for x in g)
+    out, lost = {}, {}
+    for source, by_object in ideas.items():
+        rows = []
+        for o, got in sorted(by_object.items()):
+            scaled = lambda i: (new[i] - people[key[i]["object"]]) / unit
+            both = lambda i: float(works[i] == 1 and scaled(i) > 0)
+            rows.append([(works[x["own"]], works[x["moved"]], works[x["own"]] - works[x["moved"]], scaled(x["own"]), both(x["own"]), both(x["moved"])) for x in got.values()])
+        lost[source] = rows
+        out[source] = {
+            "ideas": sum(map(len, rows)), "works": flat(0)(rows), "works 95%": spread(rows, flat(0)), "works when moved": flat(1)(rows),
+            "lost": flat(2)(rows), "lost 95%": spread(rows, flat(2)), "original": flat(3)(rows), "original 95%": spread(rows, flat(3)),
+            "works and more original than people's mean": flat(4)(rows), "the same when moved": flat(5)(rows),
+        }
+    pairs = list(zip(lost["engine"], lost["people"]))
+    part = lambda c: flat(2)([a for a, _ in c]) / flat(2)([b for _, b in c])
+    agree = lambda n: correlation([(a[n], b[n]) for a, b in zip(*raters)])
+    return {
+        "lines": len(key), "between raters": {"works": agree(0), "original": agree(1)}, **out,
+        "H6 the engine's loss as a part of people's": part(pairs), "H6 95%": spread(pairs, part),
+        "marks": [[k["object"], k["thing"], k["from"], *(r[i] for r in raters)] for i, k in enumerate(key)],
+    }
+
+
+def read(part: str) -> dict:
+    key, raters = marked(part)
     works = [statistics.fmean(r[i][0] for r in raters) for i in range(len(key))]
     new = [statistics.fmean(r[i][1] for r in raters) for i in range(len(key))]
     told = [i for i, k in enumerate(key) if "people" in k]
@@ -158,12 +240,12 @@ def read(part: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read"])
-    parser.add_argument("part", choices=list(PEOPLE))
+    parser.add_argument("part", choices=[*PEOPLE, "moved"])
     args = parser.parse_args()
     if args.step == "make":
-        make(args.part)
+        make_moved() if args.part == "moved" else make(args.part)
         return 0
-    got = rounded(read(args.part))
+    got = rounded(read_moved() if args.part == "moved" else read(args.part))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"rating_{args.part}.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():

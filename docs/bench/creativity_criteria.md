@@ -313,7 +313,8 @@ twenty ideas 0.83 work and not 0.80. The originality falls by 0.05, because anim
 Measured: wrong. The area does not rise (0.863 to 0.862, five readings of the field between 0.860 and 0.862), because the
 other clues know it already. Left out. One thing is taken from it as a rule and not as a clue: a word that means nothing
 but a kind of person ("princess", "clown") is no thing an object can stand in for. Two of twenty such ideas worked, and
-they are 1% of what the engine says.
+they are 1% of what the engine says. [Correction: until the fifteen objects had been read the second example here was
+"goalkeeper". The rule does not catch that word, and the engine said it of the football.]
 
 **The fifteen new objects: which answers count.** The set mixes languages. An answer counts as English when the memory knows
 every word of it and none is a small word of another language ("de", "und", "som"). This is the rule by which the objects
@@ -387,7 +388,9 @@ at the best share and belongs by 0.214. On the choosing objects: 0.89 work, orig
 
 **What I expect now.** Written with the final engine, before the fifteen objects are read. The six objects of the first confirmation
 were read long ago and taught the engine nothing, but I looked at what the final engine says for them while writing this:
-0.53 are named by people, the difference of H1 is 0.33 (people 0.41), two lists have 0.14 in common.
+0.53 are named by people, the difference of H1 is 0.33 (people 0.41), two lists have 0.14 in common. [Correction: "taught
+the engine nothing" is wrong. Since the repair the memory holds what people said of five of them, and it helped to choose
+the pull. See the last section.]
 
 | | pass | choosing part | expected |
 |---|---|---|---|
@@ -407,7 +410,7 @@ adds must show in H1 and H4.
 
 **After the reading: the order effect once more.** F1 failed on the six objects. The slope of the model is 0.0007
 [-0.002, 0.003] there, where 0.010 was expected. The interval counts simulated people and not objects, and by object the
-slope runs from -0.010 to +0.030, so six objects say little either way. The model's side of F1 needs no answers of people and
+slope runs from -0.010 to +0.030 [correction: to +0.010], so six objects say little either way. The model's side of F1 needs no answers of people and
 can be measured on any object. Taken are all words that the memory knows about as well as the objects in use: the
 first meaning is something made (WordNet), one word, concreteness 4.7 or more, frequency 2 or more, no larger than the
 largest of the objects in use by the memory's own sense of size, used as at least 60 different things in the text, and none of
@@ -421,3 +424,37 @@ six objects stays failed.
 Measured (`bench/creative_own.py order`): 0.0119 [0.0099, 0.0140] on 153 objects, 81% of them above 0. More than I guessed. The
 effect is there and small: from one object to the next it differs as much as it is large. Nothing is repaired, and the second half stays
 unmeasured.
+
+## After two reviews
+
+Everything above was written before the reading it speaks of, apart from the corrections in square brackets. Two reviewers
+who had not seen the work went through the code, the readings and the write-up. What they found of the measures:
+
+- **H1 looked things up on unequal terms.** The engine's twenty were looked up in what all people named, people's twenty in what
+  the other half of them named. On equal terms the engine reaches about a third of what people reach, and H1 misses its mark.
+- **H1 leans against new ideas.** An idea that nobody else had counts as if it did not belong to the object. People's twenty are
+  the ones most people had, the engine's are chosen for being new.
+- **C1, F1, F3 and G1 were read the second time on objects the engine knew something about.** Since the repair the memory holds what
+  people said of the paperclip, the bottle, the pants, the spoon and the shovel. Only the object asked about is left out.
+- **A rater could see where a line came from.** An idea of the engine is "a doorstop", an answer of people is often a sentence.
+
+`bench/creative_checks.py` measures again on fair terms what had been read before. That is a check and no test.
+
+**One more test, H6: does an idea still work when it is moved to another object?** It asks what H1 was meant to ask, and it is
+fair to new ideas. Written before the list was made. The engine is the one that read the fifteen objects, unchanged.
+
+- Three sources for each of the fifteen objects: eight of the first twenty ideas of the engine in use, eight of the first engine
+  (its lists are in `runs/creative/first_engine.json`), and eight things people named, spread evenly over their ratings.
+- Every idea stands in the list twice, once with its own object and once with another of the fifteen, drawn so that every object gets
+  as many as it gives. Every line has the same form, "a doorstop", whoever had the idea.
+- Two new raters mark all lines as before, without knowing that ideas were moved.
+- What the move costs is the share that works for the own object minus the share that works for the other.
+
+| | pass | expected |
+|---|---|---|
+| H6 what the move costs the engine | half of what it costs people's ideas, and the interval above 0 | 0.80 to 0.50, so 0.30; people 0.90 to 0.45, so 0.45; passes |
+| the first engine, to see that the test can tell | less than the engine in use | 0.72 to 0.58, so 0.14 |
+| H4 in one form: works; originality; works and is new | 0.70; not below people's things; above them | 0.79; +0.45; 0.52 against 0.47 |
+
+Where the numbers for the engines come from: the engine's own judge expects 0.85 to 0.50 for the engine in use and 0.71 to 0.58 for the
+first one. People's answers lose something here, because only the thing they name is shown and not the sentence around it.
