@@ -35,7 +35,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 import cr_abroad
 import creative_like
 from creative_answers import thing
-from creative_crowd import IDEAS, LARGE, MINUTE, Cell, Things, best, by_object, first, measure_readings, measure_stages, naming, said, top, twice
+from creative_crowd import IDEAS, LARGE, MINUTE, TOP, Cell, Things, best, by_object, first, measure_readings, measure_stages, naming, said, top, twice
 from creative_like import SHORT, Start, asked
 from run_creative import OUT, correlation, memory, rounded, slope, spread
 
@@ -246,6 +246,11 @@ def compared(confirm: bool) -> dict[Start, list[Things]]:
     return {s: things for s, things in out.items() if len(things) >= cr_abroad.LEAST}
 
 
+def other_topics(starts: Sequence[Start]) -> dict[Start, str]:
+    """For every beginning the topic of one that is far down the list."""
+    return {s: starts[(i + len(starts) // 2) % len(starts)][1] for i, s in enumerate(starts)}
+
+
 def likes(job: tuple[Start, str | None]) -> collections.Counter:
     """The first likeness of every simulated person within a minute, of a quality and a topic, or of the quality alone."""
     start, topic = job
@@ -268,7 +273,7 @@ def as_people(ours: Mapping[int, float], answers: Sequence[Things]) -> Alike:
 def measure_likes(pool, confirm: bool) -> dict:
     m, where = memory(), compared(confirm)
     starts = list(where)
-    topics = {s: starts[(i + len(starts) // 2) % len(starts)][1] for i, s in enumerate(starts)}  # of a beginning far down the list
+    topics = other_topics(starts)
     jobs = [(s, t) for s in starts for t in (s[1], topics[s], None)]
     counts = dict(zip(jobs, pool.map(likes, jobs)))
     can = set(liken.nameable(m))

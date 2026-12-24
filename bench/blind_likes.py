@@ -106,7 +106,7 @@ def make(part: str) -> None:
         for way, things in speakers(part, start).items():
             for place, thing in enumerate(things):
                 if not any(o == text and k.get("thing") == thing for (o, _), k in items.items()):
-                    items[text, worded(thing, start[0], rng)] = {"thing": thing, "from": []}
+                    items[text, worded(thing, start[0], rng)] = {"thing": thing, "from": [], "sure": liken.works(m, asked(start)[0], m.ids[thing])}
                 next(k for (o, _), k in items.items() if o == text and k.get("thing") == thing)["from"].append([way, place])
         answers = [(" ".join(a.split()), mark, t) for t, a, mark in told if t and len(a.split()) <= SHORT and readable(a)]
         chosen = spread_out([(a, mark) for a, mark, _ in answers], PEOPLE, rng)

@@ -214,6 +214,7 @@ def make_abroad() -> None:
             for place, t in enumerate(things):
                 items.setdefault((object, form[t]), {}).setdefault("thing", t)
                 items[object, form[t]].setdefault("from", []).append([source, place])
+                items[object, form[t]]["sure"] = uses.works(m, i, m.ids[t])
     write("abroad", items, (folder("fifteen") / "anchors.tsv").read_text(encoding="utf-8"), rng)
 
 
@@ -242,7 +243,8 @@ def on_scale(key: list[dict], raters: list[list[tuple[float, float]]], told: lis
 
 def by_source(part: str, works_is: str = "works") -> dict:
     """What the raters say of the lines of every source, and what each source is ahead of people's answers and of the things
-    people named, worded like the model's. Zero is the mean originality of people's answers to the object, one their spread."""
+    people named, worded like the model's. Zero is the mean originality of people's answers to the object, one their spread.
+    How sure the engine is of its own ideas is in the key where the list was made with it."""
     key, raters = marked(part)
     told = [i for i, k in enumerate(key) if "people" in k]
     works, new = on_scale(key, raters, told)
@@ -260,9 +262,14 @@ def by_source(part: str, works_is: str = "works") -> dict:
 
     agree = [correlation([(r[i][1], key[i]["people"]) for i in told]) for r in raters]
     between = lambda n: correlation([(a[n], b[n]) for a, b in zip(*raters)])
+    said = collections.defaultdict(list)  # object: how sure the engine is of an idea, does it work
+    for i, k in enumerate(key):
+        if "sure" in k and any(s == "engine" for s, _ in k["from"]):
+            said[k["object"]].append((k["sure"], works[i]))
+    sure = {"how sure the engine is of its ideas, minus how many the raters find good": interval(list(said.values()), lambda c: flat(0)(c) - flat(1)(c))} if said else {}
     return {
         "lines": len(key), "answers of people": len(told), "agreement with people": agree, "agreement of the mean": correlation([(statistics.fmean(r[i][1] for r in raters), key[i]["people"]) for i in told]),
-        "between raters": {works_is: between(0), "original": between(1)}, "void": min(agree) < 0.60,
+        "between raters": {works_is: between(0), "original": between(1)}, "void": min(agree) < 0.60, **sure,
         "by source": {s: {"lines": sum(map(len, g.values())), **{k: interval(list(g.values()), flat(n)) for n, k in enumerate(names)}} for s, g in rows.items()},
         **{f"minus {b}": {a: ahead(a, b) for a in rows if a not in ("people", "people's things")} for b in ("people", "people's things")},
         "marks": [[k["object"], k["thing"], [f for f in k["from"] if not f[0].startswith("people")], *(r[i] for r in raters)]

@@ -649,3 +649,115 @@ What the numbers do not say:
 **Repaired after the reading.** Ten names of persons by sex, kin, people or faith had been missed and still came up in likenesses, "hag" for
 an old book. They are taken out now. The same half once more, which is a check of the repair and no test: L1 0.413 [0.258, 0.615], 22 of 26;
 L2 0.769; L3 +0.153; L4 +0.050 [0.007, 0.111]; L5 0.027, 0.010, 0.009 (`bench/creative_checks.py likenesses`).
+
+## Sixth round: the same terms for everybody, and people nobody had read
+
+Written before anything of the parts to confirm on was read with these yardsticks. **It is the last round.** Whatever comes out is
+reported, and nothing is repaired afterwards.
+
+**Why another round.** A second review recomputed rounds four and five from the answers. It found no fault in the reading, but several
+passes rest on terms that were not the same for everybody. All of that was reproduced.
+
+| what was said | what holds |
+|---|---|
+| H1 again passes with 0.527 | The crowd's list was made from 900 ideas, the people's from half of their answers. With as many answers on both sides it is 0.388 [0.23, 0.57]. **H1 is still missed.** |
+| I2: the crowd names more than the fixed list, +0.062 | The fixed list comes from English answers to 21 objects. Against a list made the same way from the choosing part it is -0.003 [-0.026, 0.022], against that of the same language -0.031 [-0.055, -0.006]. **Withdrawn.** |
+| I4: people find the thinker's ideas more original, +0.21 and +0.10 | Any thing that people named gives +0.22 and +0.10, because the commonest answers, which are marked lowest, count once each. Against such a thing the thinker has +0.041 [-0.053, 0.134]. **Withdrawn.** |
+| I1 passes with 0.816 | True of 16 cells of 11 objects, but the interval is [0.48, 1.22]. |
+| I5: people's later ideas are more original | They are the answers to one question by writers nobody knows. From the fourth place on it is +0.029 [-0.003, 0.062], and where the writers are known nothing rises after the third idea. |
+| L1 passes with 0.414 | One draw from what books compare reaches 0.745 by that yardstick, one from the association norms 0.730. Without the topic the engine did better than with it. **Withdrawn.** |
+| L2 passes with 0.769 | Nearness of meaning to the quality alone reaches 0.737. The judge adds 0.031 [0.018, 0.046]. |
+| 128 objects nobody had read | 127. "Book" had been read in English. |
+
+**The yardsticks now** (`bench/creative_fair.py`).
+
+- A list of twenty things is worth the share of people's answers that name one of them. That does not hang on how many answers there are.
+- Whoever knows less is an opponent: what people of the same language name most for other objects, a thing picked by chance among all
+  that people named, the engine with another topic, and each table the engine reads by itself.
+- Whether the crowd says what people say is the cosine of the two shares. It is 1 when both say the same things equally often, and it
+  falls when the crowd is too much of one mind.
+- Every number has a 95% interval over objects or beginnings.
+
+**What was changed in the engine, on the choosing part only.** The engine of the fifth round was measured by the same yardsticks
+(`bench/creative_before.py`).
+
+- *One rule of search* for uses and likenesses. How easily a thing comes to mind is the product of what its sources count, to the power
+  0.2, times a bump that favours what is neither the same nor unrelated. Two numbers take the place of seven.
+- *Newness counts double* what the raters' marks had taught.
+- *Likenesses.* The judge is learned from 582 marks of language models on the choosing half, and among what it lets pass only the
+  distance from the topic counts. Before, the judge's own sureness was a factor of the value and worked against people's marks.
+- *Everybody has an opinion of their own.* Chance moves what a simulated person thinks of a thing, once per person and thing, by one unit on
+  the logistic scale. The basis: two trained raters of the same answers for a bowl agree by 0.40, 0.28 and 0.23, so that what they do
+  not share spreads about 1.5 times as much as what they do. The engine's own judgements spread 0.7 to 1.3 units. One unit is the round
+  number in between. Without it two of the crowd said the same likeness with a chance of 0.129, with it 0.042, people 0.025.
+- *Never said* are now also names of peoples, more insults and names for persons.
+
+| choosing part | fifth round's engine | now |
+|---|---|---|
+| U1 covers more of its own object's answers than of others' | +0.113 [0.086, 0.144] | +0.109 [0.077, 0.145] |
+| U2 the same as a part of what half of the people reach | 0.548 [0.435, 0.648] | 0.550 [0.426, 0.664] |
+| the crowd's list against the popular list | -0.001 [-0.029, 0.027] | +0.016 [-0.016, 0.047] |
+| U4 cosine of crowd and people | 0.378 [0.342, 0.415] | 0.422 [0.381, 0.464] |
+| U5 the thinker's ideas against a thing picked by chance among all that people named | +0.111 [-0.009, 0.216] | +0.189 [0.080, 0.291] |
+| L1 cosine of crowd and people, likenesses | 0.296 [0.201, 0.386] | 0.534 [0.367, 0.683] |
+| the same, more than with another topic | -0.018 [-0.063, 0.029] | +0.095 [0.025, 0.169] |
+| the same, more than the best single table | +0.036 [-0.015, 0.082] | +0.274 [0.161, 0.363] |
+
+So the search for uses is simpler and about as good as before, and the likenesses are much better.
+
+**Tried and left out: taking the object apart.** Gilhooly 2007 ties new uses above all to that. On the choosing part, ideas that only a
+part of the object can serve as are 8% of people's answers, and people mark them 0.11 of a standard deviation higher [-0.02, 0.25]. A
+way of searching through the parts the memory knows changed nothing for sure (U1 0.105, U2 0.54, U5 +0.22 [0.09, 0.37]) and took the
+ideas that people had, too, from 27% to 20%. The memory knows the parts of few objects. This is a limit of the engine.
+
+**Data to confirm on.**
+
+- *Uses:* the 127 objects of the fourth round in their nine languages and English. They are **read a second time**, and the numbers in the
+  first table above were seen. The engine was changed on the choosing part only, but a second reading proves less than a first.
+- *Likenesses:* 53 beginnings nobody had read, 50 of them Spanish with 3,390 answers, and "boring class", "bad movie", "messy room" in
+  English. No beginning is one of the 50 read before. Single words are: eleven qualities (clean, dark, empty, fast, full, long, slow,
+  smooth, strong, wet, young) and three topics (car, train, tree) occur in the choosing half. The Spanish reader takes the noun after
+  "como un" or else the first one. It was written on 40 made-up answers.
+- *One idea after the other:* what is known here is who wrote what in which order. A brick and a newspaper, 166 people each, in Spanish,
+  marked by two experts ([Zenodo 23698633](https://zenodo.org/records/23698633)). Tin cans, 123 people, and cardboard boxes, 101, in English
+  ([Zenodo 6323426](https://zenodo.org/records/6323426)), where the numbers next to the answers are distances a program counted and no
+  marks of people. While the file was opened, the first letters of about 35 answers for tin cans were printed (watches, earrings,
+  plant pots, stencils). The opinions (fourth point above) were put into the engine after that. Nothing about cans was looked at for them.
+- *Two blind ratings* (`bench/blind_rating.py`, `bench/blind_likes.py`) by two different language models that see only the lines, fifteen
+  lines with people's marks and no word about where a line comes from. Uses: 25 of the 127 objects drawn by chance, for each the thinker's
+  first eight ideas, eight answers of people spread over their marks and put into English word for word, four first ideas of simulated
+  people, four things people named, and four of the fixed list, all things worded alike. Likenesses: the 26 beginnings of the
+  fifth round's confirming half and the three unread English ones, for each the thinker's first six, six answers of people, the bare
+  things in them, and four of simulated people. As before, the raters' marks for originality count only if each of the two agrees with
+  people's marks by 0.60 or more. On the choosing half of the likenesses they did not (0.48 and 0.37).
+
+| | pass | choosing part | expected, and how likely a pass is |
+|---|---|---|---|
+| U1 The crowd's twenty commonest things cover more of the answers to their object than of those to the others of the language | interval above 0 | +0.109 [0.077, 0.145] | +0.10; certain |
+| U2 The same as a part of what half of the people reach, in cells of 100 answers and more. The mark is the one H1 had from the start | 0.50 | 0.550 [0.426, 0.664] | 0.42; one in three |
+| U3 What the crowd says and what is popular together cover more than what is popular alone | interval above 0 | +0.071 [0.051, 0.092] | +0.05; certain |
+| U5 Those of the thinker's twenty ideas that people had, too, are marked higher than a thing picked by chance among all that people named | interval above 0 | +0.189 [0.080, 0.291] | +0.10; two in three |
+| S1 With one way of searching in place of four the crowd's ideas overlap less with people's | interval above 0 | 0.080 [0.057, 0.108] | 0.08; certain |
+| S2 Without the judge fewer of them were had by people | interval above 0 | 0.043 [0.034, 0.054] | 0.05; certain |
+| S3 Without the value people find them less original | interval above 0 | 0.033 [0.018, 0.049] | 0.02; four in five |
+| S4 Without switching, too | interval above 0 | 0.016 [-0.008, 0.041] | 0.015; two in three |
+| K1 The reading "number": ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.747; 0.997; 0.004 | the same; certain |
+| K2 The reading "originality": distance left; ideas left | interval below 1; 0.97 to 1.03 | 0.969 [0.965, 0.974]; 0.995 | the same; certain |
+| L1 The crowd says what people say more than each of the four tables does by itself | four intervals above 0 | +0.34, +0.28, +0.33, +0.27, the lowest bound 0.15 | +0.2; nine in ten |
+| L2 And more than it does with the topic of another beginning | interval above 0 | +0.095 [0.025, 0.169] | +0.06; three in four |
+| L3 People mark a likeness the higher the more it is worth to the engine | interval above 0 | +0.23 [0.10, 0.35] | +0.15; nine in ten |
+| L4 The thinker's twenty likenesses are ones people had for this beginning rather than for others | interval above 0 | +0.113 [0.059, 0.179] | +0.08; certain |
+| O1 How much more original every further idea is, by the engine's estimate: simulated people within the interval of people | inside | -0.002, people -0.003 [-0.015, 0.010] | three in five |
+| O2 How much more alike two ideas are that follow each other than two that stand farther apart: the same | inside | +0.012, people +0.001 [-0.022, 0.025] | even odds |
+| B1 Uses, blind: the thinker's ideas work | 0.70 | 0.83 by its own judge | 0.80; nine in ten |
+| B2 They are as original as people's answers; more of them than of people's work and are more original than people's mean | difference of 0 or more, twice | | +0.3, +0.05; two in three, if the marks count, which is even odds |
+| B3 Likenesses, blind: the thinker's make sense | 0.50 | 0.68 | 0.60; nine in ten |
+| B4 The engine knows how sure it can be: its own mean chance minus the share the raters find good, for uses and for likenesses | within 0.10, twice | likenesses -0.05 | four in five each |
+
+If the chances are right, about 16 of the 20 are met. What a miss would mean: U2, that the crowd knows less than half as much about an
+object as a group of people does. U5, that the thinker's ideas are no more original than whatever people come up with. S4, that switching
+adds no originality. L2, that the crowd looks for the quality and forgets the topic. O1 and O2, that the course of its thinking is
+not people's.
+
+Reported without a mark: U4 and the crowd's own list against the popular one (the crowd is not made to know what people of one
+language say most), the older engine by the same yardsticks, single languages, and what the raters say of the other sources.
