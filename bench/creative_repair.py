@@ -4,7 +4,8 @@
     python bench/creative_repair.py own        a part: before, alone, together, own, settings
 
 Needs numpy. The guesses are in docs/bench/creativity_criteria.md. Works on tables of all clues for the choosing objects,
-because the engine itself would take hours for all combinations; `before` checks that the tables give the engine's lists.
+because the engine itself would take hours for all combinations. "The engine" is that of the third round (e239318): `before`
+checked then that the tables give its lists. The rounds after it search by another rule, so today that share is lower.
 
 The measure is fair to both objects of a pair: the two lists are made without what people said about either.
 """
@@ -301,7 +302,7 @@ def which_object(t: Tables, value: np.ndarray) -> float:
 OLD = ("told", "doing", "body", "larger", "common", "new")
 NEW = tuple(list(uses.WORKS)[1:])  # the engine as it is; its `alike` is the clue `job` here
 CLUES = tuple("job" if c == "alike" else c for c in NEW)
-WAYS = uses.WAYS
+WAYS = ("text", "people", "traits")  # those of the third round
 
 
 def before(t: Tables) -> dict:

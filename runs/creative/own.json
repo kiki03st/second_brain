@@ -121,222 +121,222 @@
  },
  "switching": {
   "judging costs 1": {
-   "best": 2,
-   "lost at 1": 0.006,
-   "lost at 40": 0.9099,
+   "best": 1,
+   "lost at 1": 0.0,
+   "lost at 40": 0.9172,
    "by things per judging": {
     "1": {
      "switches": 120,
-     "ideas": 34.86,
-     "work": 27.8222,
-     "new and work": 12.3991
+     "ideas": 37.5,
+     "work": 29.2701,
+     "new and work": 12.3875
     },
     "2": {
      "switches": 80,
-     "ideas": 31.4717,
-     "work": 25.433,
-     "new and work": 12.4734
+     "ideas": 33.92,
+     "work": 26.0822,
+     "new and work": 12.1401
     },
     "3": {
      "switches": 60,
-     "ideas": 26.185,
-     "work": 21.2032,
-     "new and work": 11.0877
+     "ideas": 28.0383,
+     "work": 21.3298,
+     "new and work": 10.6594
     },
     "5": {
      "switches": 40,
-     "ideas": 19.0167,
-     "work": 15.5776,
-     "new and work": 8.7146
+     "ideas": 19.6717,
+     "work": 14.8487,
+     "new and work": 8.1589
     },
     "8": {
      "switches": 26,
-     "ideas": 12.7683,
-     "work": 10.6575,
-     "new and work": 6.3954
+     "ideas": 12.98,
+     "work": 9.6376,
+     "new and work": 5.7886
     },
     "12": {
      "switches": 18,
-     "ideas": 8.9567,
-     "work": 7.6326,
-     "new and work": 4.7528
+     "ideas": 9.0,
+     "work": 6.6521,
+     "new and work": 4.1739
     },
     "20": {
      "switches": 10,
-     "ideas": 4.99,
-     "work": 4.3798,
-     "new and work": 2.7548
+     "ideas": 5.0,
+     "work": 3.8182,
+     "new and work": 2.4797
     },
     "40": {
      "switches": 4,
      "ideas": 2.0,
-     "work": 1.8683,
-     "new and work": 1.1243
+     "work": 1.6074,
+     "new and work": 1.0255
     }
    }
   },
   "judging costs 2": {
    "best": 2,
-   "lost at 1": 0.114,
-   "lost at 40": 0.8816,
+   "lost at 1": 0.0869,
+   "lost at 40": 0.8882,
    "by things per judging": {
     "1": {
      "switches": 80,
-     "ideas": 23.94,
-     "work": 19.2325,
-     "new and work": 8.4118
+     "ideas": 25.755,
+     "work": 20.3464,
+     "new and work": 8.3761
     },
     "2": {
      "switches": 60,
-     "ideas": 23.9417,
-     "work": 19.467,
-     "new and work": 9.4938
+     "ideas": 25.65,
+     "work": 19.9542,
+     "new and work": 9.1736
     },
     "3": {
      "switches": 48,
-     "ideas": 21.02,
-     "work": 17.1024,
-     "new and work": 8.8632
+     "ideas": 22.4733,
+     "work": 17.1707,
+     "new and work": 8.549
     },
     "5": {
      "switches": 34,
-     "ideas": 16.2033,
-     "work": 13.3327,
-     "new and work": 7.4051
+     "ideas": 16.7217,
+     "work": 12.6664,
+     "new and work": 6.9402
     },
     "8": {
      "switches": 24,
-     "ideas": 11.79,
-     "work": 9.8528,
-     "new and work": 5.8978
+     "ideas": 11.9833,
+     "work": 8.9207,
+     "new and work": 5.3513
     },
     "12": {
      "switches": 16,
-     "ideas": 7.9583,
-     "work": 6.7896,
-     "new and work": 4.1965
+     "ideas": 8.0,
+     "work": 5.9423,
+     "new and work": 3.7009
     },
     "20": {
      "switches": 10,
-     "ideas": 4.99,
-     "work": 4.3798,
-     "new and work": 2.7548
+     "ideas": 5.0,
+     "work": 3.8182,
+     "new and work": 2.4797
     },
     "40": {
      "switches": 4,
      "ideas": 2.0,
-     "work": 1.8683,
-     "new and work": 1.1243
+     "work": 1.6074,
+     "new and work": 1.0255
     }
    }
   },
   "judging costs 4": {
    "best": 2,
-   "lost at 1": 0.2055,
-   "lost at 40": 0.822,
+   "lost at 1": 0.1753,
+   "lost at 40": 0.8334,
    "by things per judging": {
     "1": {
      "switches": 48,
-     "ideas": 14.5867,
-     "work": 11.8235,
-     "new and work": 5.0192
+     "ideas": 15.765,
+     "work": 12.5974,
+     "new and work": 5.076
     },
     "2": {
      "switches": 40,
-     "ideas": 16.0783,
-     "work": 13.1716,
-     "new and work": 6.3174
+     "ideas": 17.245,
+     "work": 13.5686,
+     "new and work": 6.1552
     },
     "3": {
      "switches": 34,
-     "ideas": 14.9717,
-     "work": 12.2805,
-     "new and work": 6.2943
+     "ideas": 15.955,
+     "work": 12.2976,
+     "new and work": 6.0713
     },
     "5": {
      "switches": 26,
-     "ideas": 12.405,
-     "work": 10.2942,
-     "new and work": 5.6719
+     "ideas": 12.785,
+     "work": 9.7736,
+     "new and work": 5.3238
     },
     "8": {
      "switches": 20,
-     "ideas": 9.8467,
-     "work": 8.2879,
-     "new and work": 4.9397
+     "ideas": 9.985,
+     "work": 7.4523,
+     "new and work": 4.4256
     },
     "12": {
      "switches": 14,
-     "ideas": 6.965,
-     "work": 5.9729,
-     "new and work": 3.6644
+     "ideas": 7.0,
+     "work": 5.2353,
+     "new and work": 3.2369
     },
     "20": {
      "switches": 10,
-     "ideas": 4.99,
-     "work": 4.3798,
-     "new and work": 2.7548
+     "ideas": 5.0,
+     "work": 3.8182,
+     "new and work": 2.4797
     },
     "40": {
      "switches": 4,
      "ideas": 2.0,
-     "work": 1.8683,
-     "new and work": 1.1243
+     "work": 1.6074,
+     "new and work": 1.0255
     }
    }
   },
   "judging costs 8": {
-   "best": 5,
-   "lost at 1": 0.3086,
-   "lost at 40": 0.714,
+   "best": 2,
+   "lost at 1": 0.2657,
+   "lost at 40": 0.7274,
    "by things per judging": {
     "1": {
      "switches": 26,
-     "ideas": 8.105,
-     "work": 6.6086,
-     "new and work": 2.7182
+     "ideas": 8.7333,
+     "work": 7.0656,
+     "new and work": 2.7627
     },
     "2": {
      "switches": 24,
-     "ideas": 9.8367,
-     "work": 8.1212,
-     "new and work": 3.8002
+     "ideas": 10.4467,
+     "work": 8.2886,
+     "new and work": 3.7622
     },
     "3": {
      "switches": 20,
-     "ideas": 8.9567,
-     "work": 7.4162,
-     "new and work": 3.6963
+     "ideas": 9.465,
+     "work": 7.3693,
+     "new and work": 3.6065
     },
     "5": {
      "switches": 18,
-     "ideas": 8.6233,
-     "work": 7.2253,
-     "new and work": 3.9316
+     "ideas": 8.8583,
+     "work": 6.8464,
+     "new and work": 3.6857
     },
     "8": {
      "switches": 14,
-     "ideas": 6.895,
-     "work": 5.8338,
-     "new and work": 3.4377
+     "ideas": 6.99,
+     "work": 5.2807,
+     "new and work": 3.0798
     },
     "12": {
      "switches": 12,
-     "ideas": 5.9733,
-     "work": 5.1549,
-     "new and work": 3.1394
+     "ideas": 6.0,
+     "work": 4.5149,
+     "new and work": 2.7776
     },
     "20": {
      "switches": 8,
-     "ideas": 3.995,
-     "work": 3.5657,
-     "new and work": 2.2109
+     "ideas": 4.0,
+     "work": 3.0957,
+     "new and work": 1.9623
     },
     "40": {
      "switches": 4,
      "ideas": 2.0,
-     "work": 1.8683,
-     "new and work": 1.1243
+     "work": 1.6074,
+     "new and work": 1.0255
     }
    }
   }
@@ -344,104 +344,104 @@
  "cuts": {
   "ideal thinker, first twenty": {
    "nothing": {
-    "hits": 0.39,
-    "named by two": 0.2733,
-    "works": 0.898,
-    "original": 0.3871,
-    "both": 0.6161,
-    "marked": 0.8933
+    "hits": 0.3833,
+    "named by two": 0.2567,
+    "works": 0.8603,
+    "original": 0.4913,
+    "both": 0.6299,
+    "marked": 0.8633
    },
    "ctx-10d - ctx-10v": {
-    "hits": 0.6567,
-    "named by two": 0.5267,
-    "works": 0.9167,
-    "original": -0.2938,
-    "both": 0.3037,
-    "marked": 0.7733
-   },
-   "ctx-10r - ctx-10d": {
-    "hits": 0.6633,
-    "named by two": 0.5067,
-    "works": 0.9054,
-    "original": -0.3612,
-    "both": 0.3011,
+    "hits": 0.69,
+    "named by two": 0.5233,
+    "works": 0.9316,
+    "original": -0.3606,
+    "both": 0.2823,
     "marked": 0.77
    },
-   "no single connection": {
-    "hits": 0.42,
-    "named by two": 0.29,
-    "works": 0.9104,
-    "original": 0.2275,
-    "both": 0.5539,
+   "ctx-10r - ctx-10d": {
+    "hits": 0.6833,
+    "named by two": 0.52,
+    "works": 0.8994,
+    "original": -0.4086,
+    "both": 0.2633,
     "marked": 0.7467
+   },
+   "no single connection": {
+    "hits": 0.4333,
+    "named by two": 0.3,
+    "works": 0.8821,
+    "original": 0.3465,
+    "both": 0.5789,
+    "marked": 0.7067
    }
   }
  },
  "order": {
   "half 1": {
-   "objects": 153,
-   "slope": 0.0119,
+   "objects": 155,
+   "slope": 0.0049,
    "95% over objects": [
-    0.0099,
-    0.014
+    0.004,
+    0.0058
    ],
-   "objects above 0": 0.8105,
+   "objects above 0": 0.8194,
    "originality by place": [
-    -0.3738,
-    -0.3716,
-    -0.2468,
-    -0.2294,
-    -0.2373,
-    -0.2438,
-    -0.2504,
-    -0.2269,
-    -0.2149,
-    -0.2168,
-    -0.2193,
-    -0.2171
+    -0.2207,
+    -0.2156,
+    -0.1858,
+    -0.1987,
+    -0.1915,
+    -0.1794,
+    -0.1689,
+    -0.1694,
+    -0.1686,
+    -0.1751,
+    -0.1635,
+    -0.1651
    ],
    "lowest": [
     [
-     -0.0173,
-     "pan"
+     -0.0105,
+     "car"
     ],
     [
-     -0.0149,
-     "motel"
+     -0.0098,
+     "saddle"
     ],
     [
-     -0.0148,
-     "leash"
+     -0.0058,
+     "disc"
     ],
     [
-     -0.0134,
-     "gutter"
+     -0.0047,
+     "toilet"
     ],
     [
-     -0.0122,
-     "jacket"
+     -0.0044,
+     "broom"
     ]
    ],
    "highest": [
     [
-     0.0357,
-     "earring"
+     0.0173,
+     "pub"
     ],
     [
-     0.0362,
-     "bed"
+     0.0192,
+     "bouquet"
     ],
     [
-     0.0364,
-     "nightclub"
+     0.0199,
+     "manor"
     ],
     [
-     0.0464,
+     0.0205,
      "cubicle"
     ],
     [
-     0.0494,
-     "mattress"
+     0.0238,
+     "bridge"
     ]
    ]
   }

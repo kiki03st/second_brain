@@ -1,5 +1,7 @@
-"""The tools that make the memory of creative thinking, on a few words and sentences."""
+"""The tools that make the memory of creative thinking, on a few words and sentences, and the benches that measure it."""
 
+import ast
+import importlib
 import json
 import math
 import shutil
@@ -7,11 +9,12 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "tools"))
+sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 
 import build_creative
 import count_served
@@ -215,3 +218,14 @@ def test_korean_nouns_come_after_the_english_words_with_their_compounds(tmp_path
     assert list(m.ids) == ["stew", "김치", "물", "김치찌개", "찌개", "물김치", "찌"]
     name = {i: t for t, i in m.ids.items()}
     assert {(k, name[a], name[b]): w for (k, a, b), w in m.edges.items()} == {("comp", "김치", "찌개"): 1.0, ("comp", "물", "김치"): 0.8}
+
+
+@pytest.mark.parametrize("name", sorted(p.stem for kind in ("creative_*", "blind_*", "cr_*", "run_creative") for p in (REPO / "bench").glob(kind + ".py")))
+def test_a_bench_asks_the_engine_only_for_what_it_has(name):
+    """When the engine changes, a bench that is not run stays behind and nobody sees it."""
+    pytest.importorskip("numpy")
+    bench = importlib.import_module(name)
+    engine = {k: v for k, v in vars(bench).items() if isinstance(v, ModuleType) and v.__name__.startswith("brain.")}
+    tree = ast.parse(Path(bench.__file__).read_text(encoding="utf-8"))
+    asked = {(n.value.id, n.attr) for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in engine}
+    assert [f"{module}.{name}" for module, name in sorted(asked) if not hasattr(engine[module], name)] == []

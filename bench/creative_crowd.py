@@ -324,7 +324,7 @@ def measure_home(pool, confirm: bool) -> dict:
         objects = sorted(told)
         ours = dict(zip(objects, map(top, pool.map(crowd, [(o, "nothing") for o in objects]))))
         lists = {"crowd": ours, "fixed list": {o: commonest() for o in objects}}
-        lists |= {way: {o: list(uses.fields(m, m.find(o))[way])[:TOP] for o in objects} for way in uses.WAYS}
+        lists |= {way: {o: list(uses.fields(m, m.find(o))[way])[:TOP] for o in objects} for way in uses.FINDERS}
         rows = {k: own_and_other(v, told) for k, v in lists.items()}
         out[name] = {k: [mean(a for a, _ in r), mean(b for _, b in r), mean(a - b for a, b in r)] for k, r in rows.items()}
         out[name]["objects above the fixed list"] = sum(a[0] > b[0] for a, b in zip(rows["crowd"], rows["fixed list"]))

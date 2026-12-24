@@ -3,9 +3,9 @@
 The criteria, the pass marks and the guesses were fixed before anything was measured: `creativity_criteria.md`. This
 file says what came out. `runs/creative/` holds the numbers. Nothing of the data of people is in the repository.
 
-The work went in five rounds and the sections follow them. What one round found wrong, the next repaired and measured on
-data that nobody had read. "In short", the table after it and everything from "The fourth round" on are about the engine
-in use now. The sections between give the numbers of the engine of their time.
+The work went in six rounds and the sections follow them. What one round found wrong, the next repaired and measured
+again. "In short", the table after it and everything from "The sixth round" on are about the engine in use now. The
+sections before give the numbers of the engine of their time, and "the engine in use" is there the one of that round.
 
 "Works" and "original" of the blind ratings are the marks of two raters who saw one mixed list and were not told which
 line came from where. The raters are language models. Originality 0 is the mean of people's answers for the same object,
@@ -13,28 +13,34 @@ line came from where. The raters are language models. Originality 0 is the mean 
 
 ## In short
 
-One process with five settings stands behind five things people do in tests of creativity: finding new uses for an
-object, saying what a thing is like, finding the one word that goes with three others, naming ten words that have
-nothing to do with each other, and saying the first word that comes to mind. No language model runs in it, nothing is
-paid, and nothing is sent anywhere. Language models had a part in making it: what it holds to be a use that works was
-learned from 1,544 marks that they gave as blind raters.
+One process stands behind five things people do in tests of creativity: finding new uses for an object, saying what a
+thing is like, finding the one word that goes with three others, naming ten words that have nothing to do with each
+other, and saying the first word that comes to mind. No language model runs in it, nothing is paid, and nothing is sent
+anywhere. Language models had a part in making it. What it holds to be a use that works and a likeness that makes sense
+was learned from 1,544 and 582 marks that they gave as blind raters.
 
-- **It has ideas that work and are new.** On fifteen objects that nobody had read before, 80% of its ideas work and 53%
-  work and are more original than the average answer of people. Of people's own answers these are 93% and 45%, of the
-  better half of them 90% and 65%, of a fixed list of popular ideas 68% and 27%. The search was changed after this
-  rating, but of the 300 ideas it says for these objects now 280 are the ones that were rated (79% and 54%).
-- **Its ideas belong to the object.** Asked of another object, the share of them that works falls from 79% to 46%. With
-  people's ideas it falls from 97% to 58%.
-- **It does more than repeat.** 37% of the rated ideas no text it read says of the object. They are the most original,
-  and 72% of them work, against 84% of the others.
-- **Many simulated people say what many people say.** Three hundred of them were held against 15,499 answers in nine
-  languages about 128 objects nobody had read. What they say most is this object's own by 82% of what people of another
-  country reach, and more so than a fixed list of what is said of everything.
+Of the 20 criteria of the last round 16 are met, three are missed and one does not count.
+
+- **Its uses work about as often as things people name.** For 25 objects 77% of its first ideas work, 78% of the bare
+  things people named, 84% of people's whole answers and 64% of a fixed list of popular ideas.
+- **They belong to the object.** The twenty things that 300 simulated people say most for an object cover 17% of what
+  people say about it and 8% of what they say about others. That is about half of what a group of people knows about it,
+  a little less than the mark that was set.
+- **What people say of anything is still the better list.** The twenty most popular things cover 20% of the answers.
+  Both lists together cover 24%, so the crowd knows something the popular list does not.
+- **Works and is new.** On fifteen objects nobody had read before 53% of the third round's ideas worked and were more
+  original than the average answer of people. Of people's own answers that was 45%, of the better half of them 65%, of
+  the fixed list 27%. Of the 300 ideas it has for these objects now 235 are among those marked then, and 56% of them are
+  of that kind. In the last round the raters' marks for originality agreed too little with people's to count, and
+  people's own marks show no sure lead.
+- **It does more than repeat.** 37% of the ideas marked then no text it read says of the object. 72% of these worked,
+  against 84% of the others. Asked of another object, the share of its ideas that works fell from 79% to 46%, with
+  people's ideas from 97% to 58%.
 - **Every stage does its part, by people's own yardsticks.** Without the search the crowd says less of what people say,
   without the judge fewer ideas that people had, too, without the value or the switch ideas that people mark lower.
-- **It likens things as people do.** Asked what a full glass or a heavy rain is like, a simulated person first says what
-  a person said, 41% as often as two people say the same. People mark a likeness the higher the farther it is from its
-  topic, and that is what the engine goes by.
+- **It likens things more as people do than any table it reads.** The shares of what the crowd says and of what people
+  say have a cosine of 0.45. The best single table reaches 0.24. But only half of its likenesses make sense to the
+  raters (49%), against 60% of the bare things people say, and what the topic adds is small.
 - **It judges originality much as people do**, at 0.50 and 0.56 on objects it did not learn from. The usual automatic
   score reaches 0.14 on the first of the two.
 - **It connects what is far apart.** With all the time it wants it solves 92% of 144 remote associates problems. Its
@@ -43,25 +49,24 @@ learned from 1,544 marks that they gave as blind raters.
 - **What the default network adds is disputed, and every side of it runs.** Take out a part that helps the search, and
   the command gives the ideas under each reading of the studies, side by side.
 - **The good ideas are those of a thinker without limits.** Simulated people bring up a few things at a time and run out
-  of time. 78% of their ideas work and 39% work and are new, against 93% and 45% of people's answers (raters marked a
-  quarter of these ideas, the rest is expected from other marks). Their later ideas are more original, as people's are,
-  but nearly all of that is one step after the second idea, where people go on climbing to the twelfth.
+  of time. 67% of their first ideas work.
 
 ## What was missed on the way, and what became of it
 
-Six of the marks fixed for the first three rounds were missed. In the fourth and the fifth round every mark that had
-been fixed beforehand was met.
+Six of the marks fixed for the first three rounds were missed. For the fourth and the fifth round I wrote that every
+mark was met, and the review after them showed that three of these passes rested on terms that favoured the engine. This
+table goes through all of them. The sixth round is the last word on each.
 
-| | missed | why | then |
+| | missed | why | now |
 |---|---|---|---|
-| H1 | ideas belong to the object by half of what people's do: 0.38 | one thinker without limits was held against what many people say | asked of a crowd on 17 new objects: **0.53**, passes |
-| C1, H3 | people name more of a fixed list than of the engine's ideas | the same | on 128 new objects the crowd is above it by **0.06** [0.04, 0.09], passes |
-| E1 | distance of first associations: 0.031 where 0.03 was asked | the memory held three links of one cue | repaired: **0.016** on the same data |
-| F3 | without the switch fewer kinds of things | one way of searching holds many kinds, so their number cannot show it | asked by people's marks on 128 new objects: 0.027 [0.011, 0.044] lost without the switch, passes |
-| G1 | who is good at one task is a little better at the next: 0.15, 0.33, -0.04, after the repair 0.57, 0.32, 0.61 | simulated people took one mind to every task, people hardly do | a quarter of it goes with them now: **0.09, 0.09, 0.06**, all three intervals above 0, on data read before |
-
-On the objects of the old tests, read before and so no test, the crowd now has 0.48 against 0.39 for the fixed list (H3)
-and 0.73 against 0.67 (C1). C1 also asked to be above the list on five of its six objects. The crowd is on three.
+| H1 | ideas belong to the object by half of what people's do: 0.38 | one thinker without limits was held against what many people say. Asked of a crowd it seemed to pass with 0.53, on equal terms it was 0.39 | 0.496 where 0.50 was asked (U2). **Still missed**, by less than the test can tell |
+| C1, H3, I2 | people name more of a fixed list than of the engine's ideas | what people say of anything is a strong list. The fourth round seemed to beat it, but that list came from another language | **still so**: the list of the same language covers 20% of people's answers, the crowd's 17%. Together they cover 24%, so the crowd adds what the list lacks (U3) |
+| I4 | people find the thinker's ideas, where they had them, too, more original than their own | any thing that people named passed the first yardstick as well | +0.05 [-0.04, 0.14] above such a thing (U5). **Missed** |
+| E1 | distance of first associations: 0.031 where 0.03 was asked | the memory held three links of one cue | repaired: 0.016 on the same data, which is no test |
+| F1 | later ideas are more original. After the repair of the third round they were not: 0.0007 | the memory held people's answers for these objects. Without them it was 0.0045 | on the four objects for which people's order is known, the engine's own estimate rises neither in people nor in the crowd (O1). Experts see a rise in people |
+| F3 | without the switch fewer kinds of things | one way of searching holds many kinds, so their number cannot show it | asked by people's marks: 0.022 [0.004, 0.043] lost without the switch (S4), passes |
+| G1 | who is good at one task is a little better at the next: 0.15, 0.33, -0.04, after the repair 0.57, 0.32, 0.61 | simulated people took one mind to every task, people hardly do | a quarter of it goes with them now: 0.15, 0.04, 0.10. The middle one, ten words with links, is below people's interval [0.06, 0.12], the other two are inside. On data read before |
+| L1 | a simulated person's first likeness is what a person said | one draw from what books compare did better by that yardstick | asked by a fairer one: the crowd says what people say more than any table it reads, and a little more than with another topic (L1, L2 of the sixth round), passes |
 
 ## The first engine against people, read once
 
@@ -387,17 +392,18 @@ is 0.003 per place. How large it is in people cannot be said from these data (se
 kinds, so staying on one costs nothing that this measure sees. It costs the ideal thinker: 0.55 of its ideas work and
 are new without the switch, 0.61 with it.
 
-**G1** passes by more than it should. In people the three correlations are near 0.1, 0.1 and 0. Simulated people differ
-in four numbers and in nothing else, no knowledge, no mood, no luck of the day, and their scores are averages of 20
-problems and two objects. So their abilities hang together far more than those of people.
+**G1** passes by more than it should. In people the three correlations are near 0.1, 0.1 and 0. Simulated people
+differed in four numbers then and in nothing else, no knowledge, no mood, no luck of the day, and their scores were
+averages of 20 problems and two objects. So their abilities hung together far more than those of people.
 
 ## How often to judge
 
 Bringing things to mind takes time and so does judging. How many things should come to mind before one judges? That
 follows from what a judging is assumed to cost, and what it costs people is not known. For a simulated person the best
-share of the time for bringing things to mind is 91% when a judging costs a tenth of bringing up one thing, 50% when it
-costs as much, 38% at eight times and 20% at 32 times as much (engine in use now). At every cost judging only after 40
-things loses much, 40 to 95% of the ideas that work and are new.
+share of the time for bringing things to mind is 91% when a judging costs a tenth of bringing up one thing, 50 to 67%
+when it costs as much, because judging after every thing or after every second one comes out nearly the same, and 20% at
+eight and at 32 times as much (engine in use now). At every cost judging only after 40 things loses much, 42 to 95% of
+the ideas that work and are new.
 
 I first took the middle of this range as agreement with Chen and others (2025, 10.1038/s42003-025-07470-9), who found
 creativity highest in people whose default and control networks spend about as much time apart as together, a weak
@@ -413,30 +419,164 @@ most came far too often. Two simulated people said the same with a chance of 0.0
 turned things into comes to mind more easily among what texts say, and the other way round. A fourth way of searching
 goes through what people turn anything into and asks whether this object could be that; it is one of the four that
 people report who think aloud (Gilhooly 2007). First associations without links are filled by meaning. The criteria file
-has what was tried.
+has what was tried. The sixth round put one rule in the place of these numbers.
 
 **Data.** Alternate uses with people's marks of originality, from a collection in many languages. Things were found in
-an answer with word lists. The confirming part are 128 objects with 15,499 answers that name a thing, most of them
-Chinese.
+an answer with word lists. They find one in 41% of the answers, in the German ones in 25%. The confirming part are 127
+objects nobody had read and "book", which had been read in English: 145 cells of one object in one language with 15,499
+answers that name a thing. 107 of the cells are Chinese, with 36% of the answers. One Polish cell alone (can) holds 21%
+of them. Half of the cells have fewer than 46.
+
+Every criterion that had been fixed was met. A second review then recomputed the numbers and found that some of the
+terms had favoured the engine. The last column is what is left of each pass.
+
+| | what was measured | pass | expected | measured | after the review |
+|---|---|---|---|---|---|
+| I1 | the crowd's twenty commonest things belong to the object, as a part of what people of another country reach | 0.75 | 0.8 | 0.82 (11 objects) | stands, but the interval is [0.48, 1.22] |
+| I2 | the crowd names more of what people say than the fixed list does | above 0 | passes | +0.062 [0.039, 0.085] | **withdrawn.** The fixed list comes from English answers. Against one made the same way from the choosing part it is -0.003 [-0.026, 0.022], from that of the same language -0.031 [-0.055, -0.006] |
+| H1 again | the same as I1 against the other half of the same people | 0.50 | 0.55 | 0.53 (17 objects) | **withdrawn.** The crowd's list was made from 900 ideas, people's from half of their answers. With as many on both sides it is 0.39 [0.23, 0.57] |
+| I3 | lost without the search, in what people say | above 0 | passes | 0.078 [0.066, 0.090] | stands |
+| | without the judge, in ideas that people had, too | above 0 | passes | 0.064 [0.058, 0.071] | stands |
+| | without the value, in people's marks | above 0 | passes | 0.021 [0.011, 0.031] | stands |
+| | without the switch, in people's marks | above 0 | two in three | 0.027 [0.011, 0.044] | stands |
+| I4 | the thinker's ideas that people had, too, are marked above the average answer; above answers that name a thing | above 0, twice | +0.2; +0.15 | +0.21 [0.13, 0.30]; +0.10 [0.01, 0.19] | **withdrawn.** Any thing that people named, counted once, does as well (+0.22; +0.10). Above such a thing the thinker is by 0.041 [-0.053, 0.134] |
+| I5 | later ideas are more original: people; the engine on 153 objects | above 0, twice | both | +0.055 a place [0.037, 0.074]; +0.0056 [0.0045, 0.0067] | stands, on one question to writers nobody knows |
+| J1 | first words where the links are hidden, 1,000 cues: distance; people's answers among the first twenty | within 0.03; 0.35 | passes | 0.562 against 0.576; 0.41 | stands. Some of the cue's own answers were still in use. Without them it is 0.565 and 0.40, by nearness of meaning alone 0.27 |
+
+The rise of I5 is a climb in people, from -0.32 at the first answer to +0.59 at the twelfth. But these are answers to
+one question, what to do with a newspaper, in Chinese, and nobody knows who wrote which. From the fourth place on the
+climb is no longer certain: +0.029 [-0.003, 0.062]. Where the writers are known nothing rises after the third idea:
+-0.018 [-0.042, 0.005]. In the engine the rise was a step, from -0.22 to -0.16 after the second idea and hardly more
+from there.
+
+## The fifth round: likenesses
+
+What is a slow train like, and what is red at all? People who make metaphors use the left angular gyrus, the dorsomedial
+prefrontal and the posterior cingulate cortex and a flexible use of what they know (Benedek 2014,
+10.1016/j.neuroimage.2013.12.046, abstract). The role runs through these parts already. So the same process does it,
+with ways of searching of its own, a judge that asks whether the thing goes with this quality and no other, and a value.
+
+**Data.** English metaphors with people's marks: "The slow train is...", finished by 45 to 79 people each. The
+collection holds 86 English beginnings with 8,918 answers. 50 of them, with 3,261 answers, are a quality and a topic. 24
+of these served to choose on, 26 were read once to confirm. A thing is found in 55% of the answers.
+
+Here, too, every criterion was met, and the review showed how little some of them ask.
+
+| | what was measured | pass | expected | measured | after the review |
+|---|---|---|---|---|---|
+| L1 | a simulated person's first likeness is what a person said, as a part of how often two people say the same; its own beginning against the others | 0.25; 20 of 26 | 0.38; 23 | 0.41 [0.26, 0.61]; 22 | **withdrawn.** One draw from what books compare reaches 0.75, from the association norms 0.73. The engine did better without the topic, by 0.07 [0.00, 0.21] |
+| L2 | the judge tells what was said of this beginning from what was said of others, area under the curve | 0.70 | 0.74 | 0.77 [0.73, 0.80] | stands. Nearness to the quality alone reaches 0.74 |
+| L3 | the farther from the topic, the higher people mark it, correlation | above 0 | +0.2 | +0.15 [0.07, 0.23] | stands, but the engine went by distance times the judge's sureness, and that went with no marks at all: -0.07 [-0.17, 0.01] |
+| L4 | what books compare adds to L1 | above 0 | +0.08 | +0.05 [0.01, 0.11] | stands |
+| L5 | without the search, the judge, the switch fewer that people had, too | above 0, three times | 0.03; 0.01; 0.01 | 0.027, 0.010, 0.009, no interval touches 0 | stands |
+
+So the first engine for likenesses found things that go with the quality and paid no heed to the topic. Its likenesses
+were no better than people's either. 35 of 260 were among people's short answers, and people marked those 1.2 points
+lower than the others, give or take 0.8, on a scale from 10 to 50. Two of the crowd said the same with a chance of
+0.055, two people with 0.022. The sixth round is about all this.
+
+**What is never said.** Words that insult, sexual words, a few for cruelty and names of peoples are left out of every
+answer. The command asks for no new uses of a person and likens no person to anything, because such likenesses belittle.
+A likeness names nobody by sex, kin, people or faith. Ten of these names were found only after the reading and taken out
+then. The numbers above change by 0.003 at most (`bench/creative_checks.py likenesses`), those of the review were made
+before.
+
+## The sixth round: the same terms for everybody
+
+The review of rounds four and five showed what was wrong with the yardsticks, and fair yardsticks showed what was wrong
+with the engine. Its likenesses paid no heed to the topic, and its people were too much of one mind. The criteria, the
+changes and the numbers of the choosing part are in the criteria file. It was fixed beforehand that this is the last
+round and that nothing is repaired after the reading.
+
+**The yardsticks** (`bench/creative_fair.py`). A list of twenty things is worth the share of people's answers that name
+one of them, which does not hang on how many answers there are. Whoever knows less is an opponent: what people of the
+same language name most for other objects, a thing picked by chance among all that people named, the engine with another
+topic, each table the engine reads by itself. Whether a crowd says what people say is the cosine of the two shares.
+
+**What changed in the engine.**
+
+- *One rule of search* for uses and likenesses. How easily a thing comes to mind is the product of what its sources
+  count, to the power 0.2, times a bump that favours what is neither the same nor unrelated. Two numbers take the place
+  of seven.
+- *Newness counts double* what the raters' marks had taught.
+- *Likenesses.* The judge is learned from 582 marks of language models, and among what it lets pass only the distance
+  from the topic counts.
+- *Everybody has an opinion of their own* (`TASTE`). Chance moves what a simulated person thinks of a thing, once per
+  person and thing, by one unit on the logistic scale. The basis: of three trained raters two marked every answer about
+  a bowl, and the three pairs agree by 0.40, 0.28 and 0.23. So what two of them do not share spreads about one and a
+  half times as much as what they do. The engine's own judgements spread 0.7 to 1.3 units, and one unit is the round
+  number in between. It is a choice and was not measured in people.
+
+**Data.** The 127 objects of the fourth round a second time, which proves less than a first reading. 53 beginnings of
+likenesses that nobody had read, 50 of them Spanish; 38 have enough things in their answers to compare. 556 lists of
+ideas for four objects in the order in which one person had them (Zenodo 23698633 and 6323426). Two blind ratings by two
+different language models.
 
 | | what was measured | pass | expected | measured | |
 |---|---|---|---|---|---|
-| I1 | the crowd's twenty commonest things belong to the object, as a part of what people of another country reach | 0.75 | 0.8 | **0.82** (11 objects) | passes |
-| I2 | the crowd names more of what people say than the fixed list does | above 0 | passes | **+0.062** [0.039, 0.085] | passes |
-| H1 again | the same as I1 against the other half of the same people | 0.50 | 0.55 | **0.53** (17 objects) | passes |
-| I3 | lost without the search, in what people say | above 0 | passes | **0.078** [0.066, 0.090] | passes |
-| | without the judge, in ideas that people had, too | above 0 | passes | **0.064** [0.058, 0.071] | passes |
-| | without the value, in people's marks | above 0 | passes | **0.021** [0.011, 0.031] | passes |
-| | without the switch, in people's marks | above 0 | two in three | **0.027** [0.011, 0.044] | passes |
-| I4 | the thinker's ideas that people had, too, are marked above the average answer; above answers that name a thing | above 0, twice | +0.2; +0.15 | **+0.21** [0.13, 0.30]; **+0.10** [0.01, 0.19] | passes, the second by little |
-| I5 | later ideas are more original: people; the engine on 153 objects | above 0, twice | both | **+0.055** a place [0.037, 0.074]; **+0.0056** [0.0045, 0.0067] | passes |
-| J1 | first words where the links are hidden, 1,000 cues: distance; people's answers among the first twenty | within 0.03; 0.35 | passes | **0.562** against 0.576; **0.41** | passes |
+| U1 | the crowd's twenty commonest things cover more of the answers to their object than of those to others | above 0 | +0.10 | **+0.086** [0.072, 0.101], 17% against 8% | passes |
+| U2 | the same as a part of what half of the people reach, in large cells | 0.50 | 0.42 | **0.496** [0.32, 0.69] | **misses** |
+| U3 | the crowd's things on top of what is popular cover more | above 0 | +0.05 | **+0.034** [0.020, 0.049] | passes |
+| U5 | people mark the thinker's ideas, where they had them, too, above any thing people named | above 0 | +0.10 | **+0.050** [-0.044, 0.143] | **misses** |
+| S1 | lost without the search, in what people say | above 0 | 0.08 | **0.068** [0.056, 0.080] | passes |
+| S2 | without the judge, in ideas that people had, too | above 0 | 0.05 | **0.035** [0.032, 0.039] | passes |
+| S3 | without the value, in people's marks | above 0 | 0.02 | **0.016** [0.007, 0.025] | passes |
+| S4 | without the switch, in people's marks | above 0 | 0.015 | **0.022** [0.004, 0.043] | passes |
+| K1 | reading `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | as built | **0.749**; **0.996**; **0.006** | passes |
+| K2 | reading `originality`: distance left; ideas left | below 1; 0.97 to 1.03 | as built | **0.967** [0.963, 0.970]; **1.001** | passes |
+| L1 | the crowd says what people say of a beginning more than each of the four tables does | above 0, four times | +0.2 | cosine **0.45** against 0.24, 0.19, 0.18 and 0.14, the smallest lead +0.21 [0.14, 0.29] | passes |
+| L2 | and more than with the topic of another beginning | above 0 | +0.06 | **+0.032** [0.004, 0.072] | passes by little |
+| L3 | people mark a likeness the higher, the more it is worth to the engine, correlation | above 0 | +0.15 | **+0.074** [0.013, 0.142] | passes, weak |
+| L4 | people had the thinker's twenty likenesses for this beginning more than for others | above 0 | +0.08 | **+0.118** [0.069, 0.169] | passes |
+| O1 | how much more original every further idea is, by the engine's estimate | within people's interval | three in five | **+0.001**, people +0.003 [-0.001, 0.007] | passes, says little |
+| O2 | how much more alike two ideas are that follow each other | within people's interval | even odds | **+0.011**, people +0.015 [0.004, 0.026] | passes |
+| B1 | blind: the thinker's uses work | 0.70 | 0.80 | **0.77** [0.70, 0.84] | passes |
+| B2 | blind: as original as people's answers, and more that work and are more original than their mean | 0 or more, twice | +0.3; +0.05 | +0.25; +0.05, but the raters agree with people's marks by 0.33 and 0.40 only | does not count |
+| B3 | blind: the thinker's likenesses make sense | 0.50 | 0.60 | **0.49** [0.38, 0.60] | **misses** |
+| B4 | the engine's own mean chance minus the share the raters find good, uses; likenesses | within 0.10, twice | both | **+0.05**; **+0.10** | passes, the second barely |
 
-Two simulated people still say the same more often than two people do, 0.021 against 0.012. In the three English cells,
-all of them small, the crowd's things are no more this object's than any other's (0.100 against 0.115), in the 107
-Chinese ones they are (0.246 against 0.139). I4 rests on the 488 of 2,900 ideas that people had, too, and says nothing
-about the others. The rise of I5 is a climb in people, from -0.32 at the first answer to +0.59 at the twelfth, and a
-step in the engine, from -0.22 to -0.16 after the second idea and hardly more from there.
+16 of 20 are met, three are missed and one does not count. That is as many as the chances written down before had let
+expect.
+
+| blind, 25 objects and 29 beginnings | uses that work | likenesses that make sense |
+|---|---|---|
+| people's whole answers | 0.84 | 0.74 |
+| the bare things in them, or named by people | 0.78 | 0.60 |
+| **the thinker's first ideas** | **0.77** | **0.49** |
+| first ideas of simulated people | 0.67 | 0.36 |
+| the fixed list | 0.64 | |
+
+**What the misses mean.** *U2:* what the crowd knows about an object is about half of what a group of people knows about
+it, and whether a little more or less the test cannot tell. *U5:* where people had the thinker's ideas, too, they do not
+find them more original for sure than anything else that people named. *B3:* half of its likenesses make no sense. Three
+beginnings gave 18 of the 59 that both raters turned down, and none of theirs was accepted: a high mountain (wages,
+kidney), a wide ocean (pencil, valve) and an important meeting (hardware, oil). There the engine takes the quality as it
+is said of anything, high as of wages, and not as it is said of a mountain. Best rated were a quiet street as a crypt or
+a twilight, a short bridge as a haircut, heavy rain as a typewriter and tight jeans as a vise.
+
+**What the passes do not say.** By itself the crowd's list is worse than what is popular: it covers 17% of the answers
+where the twenty things that people of the same language name most of anything cover 20% (less by 0.035 [0.017, 0.052]).
+O1 passes because on its four objects the engine's estimate rises neither for people nor for the crowd. On 155 everyday
+objects it rises for the crowd by 0.005 with every idea [0.004, 0.006], most of it at the third (`bench/creative_own.py
+order`). The two experts who marked people's ideas for a brick and a newspaper do see a rise, 0.025 of a standard
+deviation with every idea [0.013, 0.037]. So the estimate misses something, and nobody has marked the crowd's ideas in
+their order. L2 is small, because most of what makes a likeness fit comes from the quality: with no topic at all the
+crowd still reaches 0.40.
+
+**What the round changed.** The fifth round's engine by the same yardsticks on the same part:
+
+| | fifth round's engine | now | people |
+|---|---|---|---|
+| uses, own minus other | +0.089 | +0.086 | |
+| uses, cosine of crowd and people | 0.34 [0.31, 0.38] | 0.38 [0.35, 0.42] | |
+| two of the crowd say the same use | 0.021 | 0.014 | 0.012 |
+| likenesses, cosine of crowd and people | 0.23 [0.15, 0.32] | 0.45 [0.28, 0.59] | |
+| the same against the best single table | 0.00 [-0.08, 0.07] | +0.21 [0.14, 0.29] | |
+| the same against no topic at all | -0.05 [-0.10, -0.01] | +0.05 [0.01, 0.09] | |
+| two of the crowd say the same likeness | 0.065 | 0.054 | 0.056 |
+
+For uses the simpler rule does as well as the numbers it replaced, and the crowd is less of one mind. For likenesses the
+crowd is about twice as much like people as before.
 
 ## What the default network adds: every side of the dispute
 
@@ -445,66 +585,49 @@ Two studies stimulated the brains of patients who were thinking of new uses, and
 Bartoli 2024 (10.1093/brain/awae199) the ideas of nine moved closer to the object, 0.97 to 0.94, and were as many. The
 role no longer picks one or waits for a choice. The hippocampus gives the material. The angular gyrus, the posterior
 cingulate and the medial prefrontal cortex help, and what is lost without one of them is worked out under three
-readings:
+readings. The numbers are those of the engine in use, for 60 simulated people and a minute with each of the 127 objects:
 
-| reading | what is lost | ideas in two minutes | distance from the object | originality |
+| reading | what is lost | ideas in a minute | distance from the object | originality |
 |---|---|---|---|---|
-| nothing cut | | 20.4 | 0.710 | -0.10 |
-| `number` (Shofty 2022) | in 26% of the turns nothing comes to mind | 15.2 | 0.707 | -0.10 |
-| `originality` (Bartoli 2024) | nobody notices that an idea is new | 20.4 | 0.685 | -0.19 |
+| nothing cut | | 22.4 | 0.712 | -0.09 |
+| `number` (Shofty 2022) | in 26% of the turns nothing comes to mind | 16.8 | 0.709 | -0.09 |
+| `originality` (Bartoli 2024) | nobody notices that an idea is new | 22.4 | 0.688 | -0.18 |
 | `place` | the angular gyrus costs number, the two medial parts originality | as one or the other | | |
 
-That the number falls to 0.75 says little, because the share of empty turns is taken from the study. That nothing else
-changes with it (distance -0.003, originality -0.003) could have failed, and so could the second reading, in which
-nothing is fitted to a number: the distance falls to 0.965 of what it was, in the study to 0.97, and the ideas stay as
-many (1.004). All marks were met.
+That the number falls to 0.75 says little, because the share of empty turns is taken from the study. What could have
+failed is the second reading. Nothing in it is fitted to a number, and with newness not counted the ideas move closer to
+the object: the distance falls to 0.967 of what it was, and the ideas stay as many (1.001). The study's 0.94 out of 0.97
+is on another scale, so only the direction can be compared and not the size. A simulated person has 22 ideas in a minute
+and the patients had 2.64. The model counts whatever comes to mind and passes the judge, not what somebody says aloud on
+an operating table, so its numbers mean something only as parts of each other.
 
 **The two studies may both be right.** The first stimulated the outer side of the hemisphere that has language, the
-second mostly the medial prefrontal cortex. This is an inference from two studies side by side. Nobody has compared the
-two places in the same people. The command shows all readings that differ, or one of them with `--reading`.
+second mostly the medial prefrontal cortex. Magnetic pulses on the left angular gyrus, which lies on the outer side,
+cost ideas as well (Thakral 2020, 10.1073/pnas.2003535117, abstract). Read by place, the outer side gives the number of
+ideas and the medial side their originality. This is an inference from studies side by side. A search of PubMed found
+none that compared the two places in the same people. The command shows all readings that differ, or one of them with
+`--reading`. If one had to be picked, this would be it.
 
-The studies asked for new uses only, so the other four questions are calculated as if nothing were lost, and the command
-says so.
-
-## The fifth round: likenesses
-
-What is a slow train like, and what is red at all? People who make metaphors use the left angular gyrus, the dorsomedial
-prefrontal and the posterior cingulate cortex and a flexible use of what they know (Benedek 2014,
-10.1016/j.neuroimage.2013.12.046, abstract). The role runs through these parts already. So the same process does it,
-with four ways of searching (what the quality brings to mind, what people describe so, what books compare with it, what
-means nearly the same), a judge that asks whether the thing goes with this quality and no other, and a value: the
-farther from the topic, the better.
-
-26 beginnings such as "The slow train is...", finished by 45 to 79 people each, were read once.
-
-| | what was measured | pass | expected | measured | |
-|---|---|---|---|---|---|
-| L1 | a simulated person's first likeness is what a person said, as a part of how often two people say the same; its own beginning against the others | 0.25; 20 of 26 | 0.38; 23 | **0.41** [0.26, 0.61]; **22** | passes |
-| L2 | the judge tells what was said of this beginning from what was said of others, area under the curve | 0.70 | 0.74 | **0.77** [0.73, 0.80] | passes |
-| L3 | the farther from the topic, the higher people mark it, correlation | above 0 | +0.2 | **+0.15** [0.07, 0.23] | passes |
-| L4 | what books compare adds to L1 | above 0 | +0.08 | **+0.05** [0.01, 0.11] | passes by little |
-| L5 | without the search, the judge, the switch fewer that people had, too | above 0, three times | 0.03; 0.01; 0.01 | **0.027**, **0.010**, **0.009**, no interval touches 0 | passes |
-
-The crowd is too much of one mind here: two of them say the same with a chance of 0.055, two people with 0.022. The
-thinker's likenesses are no better than people's: 35 of 260 were among people's short answers, and people marked those
-1.2 points lower than the others, give or take 0.8. Nobody has marked the rest.
-
-**What is never said.** Words that insult, sexual words and a few for cruelty are left out of every answer. The command
-asks for no new uses of a person and likens no person to anything, because such likenesses belittle. A likeness names
-nobody by sex, kin, people or faith. Ten of these names were found only after the reading and taken out then. The
-numbers above change by 0.002 at most (`bench/creative_checks.py likenesses`).
+**The other four questions** are calculated as if nothing were lost, and the command says so. Neither study asked them.
+Bartoli 2024 also looked at mind wandering, which did not change. What is known from elsewhere speaks for no loss. With
+the left angular gyrus disturbed by magnetic pulses people named as many free associates as before (Thakral 2017,
+10.1523/JNEUROSCI.1319-17.2017). Under weak currents meant to hold the angular gyrus down they gave more creative
+answers to remote associates (Pick and Lavidor 2019, 10.1016/j.neuropsychologia.2019.04.010) and more new metaphors
+(Lifshitz-Ben-Basat and Mashal 2021, 10.1007/s00221-020-06023-2). All three are known here from their abstracts. If
+people do get better at these without it, the model misses that.
 
 ## Cuts in the structure
 
 The role in the brain model says which connections each stage needs (`python -m brain create --cut A:B`). Ideal thinker,
-choosing objects, first twenty ideas, the engine in use now.
+choosing objects, first twenty ideas, the engine in use now. The marks of these objects taught the engine, so this shows
+what a cut does and not how good the engine is.
 
 | cut | stages lost | named by a person | works | originality | works and is new |
 |---|---|---|---|---|---|
-| none | | 0.39 | 0.90 | +0.39 | 0.62 |
-| `ctx-10d` - `ctx-10v` (medial prefrontal, ventral part) | value | 0.66 | 0.92 | -0.29 | 0.30 |
-| `ctx-10r` - `ctx-10d` (medial to lateral prefrontal) | judge, value, switch | 0.66 | 0.91 | -0.36 | 0.30 |
-| no single connection, the way back is the way there | switch | 0.42 | 0.91 | +0.23 | 0.55 |
+| none | | 0.38 | 0.86 | +0.49 | 0.63 |
+| `ctx-10d` - `ctx-10v` (medial prefrontal, ventral part) | value | 0.69 | 0.93 | -0.36 | 0.28 |
+| `ctx-10r` - `ctx-10d` (medial to lateral prefrontal) | judge, value, switch | 0.68 | 0.90 | -0.41 | 0.26 |
+| no single connection, the way back is the way there | switch | 0.43 | 0.88 | +0.35 | 0.58 |
 
 What comes to mind first mostly works and is mostly what others say too. In this model the novelty comes from the choice
 and not from the search. That is a property of the model and no finding about brains.
@@ -515,29 +638,37 @@ and not from the search. That is a property of the model and no finding about br
   the world.
 - **It carries over, it does not invent things.** Whatever it says, somebody made it out of something once. New is the
   pair of object and use. The one idea that was to go further, the gaps, gave ideas of which 0.58 work.
-- **The raters are language models, and language models taught the engine what works.** The raters agree with people's
-  own ratings at 0.67 to 0.79 on the three lists of unseen objects, which is above the mark set before and far from 1.
-  The weights of the engine were fitted to marks of the same kind. A taste that all of them share would not show.
+- **It does not take the object apart.** People who think aloud get their newest uses above all that way (Gilhooly
+  2007). A way of searching through the parts was tried twice and gave nothing, because the memory knows the parts of
+  few objects.
+- **The raters are language models, and language models taught the engine what works and what makes sense.** The weights
+  of the engine were fitted to marks of the same kind. A taste that all of them share would not show.
 - **Whether an idea works was never tested on people.** Only the raters say so. How original it is was, where people had
-  the idea, too.
+  the idea, too. On the last two lists the raters agreed with people's marks for originality by 0.33 and 0.40 for uses
+  and by 0.38 and 0.18 for likenesses, so there their marks for originality say nothing.
 - **The good ideas come from the thinker without limits.** Simulated people are a model of how people differ and of what
-  is hard for them. Their ideas are no better than people's average.
-- **A rater could have told a line by its form.** In the two blind lists the engine's ideas are "a doorstop" and
-  people's often a phrase. In H6 both are worded alike.
+  is hard for them. Their first ideas work less often than what people name (67% against 78%), and they have far too
+  many of them: 22 in a minute.
+- **How much opinions differ is a choice.** One unit was picked between two bounds and not measured in people.
 - **It cannot tell the senses of one spelling apart.** A football is also a sport to it, and a ruler also someone who
-  rules. The command names the other Korean words that are the same word in English, so that one can see it.
-- **Korean is a demonstration.** Questions and answers are translated by a dictionary and by 1,787 names given by hand.
+  rules. In likenesses it takes a quality as it is said of anything. A high mountain is like wages to it, an important
+  meeting like oil. The command names the other Korean words that are the same word in English, so that one can see it.
+- **It falls silent where nothing convinces it.** Asked what a tasty meal is like it says nothing, and for new shoes it
+  says "taxi" and no more.
+- **Korean is a demonstration.** Questions and answers are translated by a dictionary and by 1,919 names given by hand.
   Link in Korean runs on the compounds of the Korean dictionary. No public set of Korean problems with people's answers
-  was found to check it, and none of likenesses.
+  was found to check it, and none of uses or likenesses.
 - **The stages of the role are taken from studies of groups.** Which stage a connection carries is the document's
   reading of them. That a cut switches a stage off completely is a rule of the model; in people things get weaker.
 - **It does not settle the dispute** whether the default network adds the number of ideas or their originality. It shows
-  what follows from either side.
+  what follows from every side.
 
-## What two reviews changed
+## What four reviews changed
 
-Two reviewers who had not seen the work read the code, ran the benches again and tried to break the command. Every
-finding was measured again before it was believed. This is what no longer stands as it was first written:
+Reviewers who had not seen the work read the code, ran the benches again and tried to break the command. Every finding
+was measured again before it was believed.
+
+**After the first three rounds** this no longer stood as it was first written:
 
 - "Its ideas belong to the object, at 69% of what people reach." The two had been looked up on unequal terms. On equal
   terms it is 38% and H1 misses. H6 was made to ask the question fairly.
@@ -555,3 +686,28 @@ finding was measured again before it was believed. This is what no longer stands
   another object without a word about it, gave the object itself as its own use, and counted a cue said twice as two.
   Twelve such faults are repaired in 87c1616. The engine itself was not touched: its lists for 229 objects came out the
   same.
+
+**After rounds four and five** two more reviewers did the same. One recomputed the numbers from the answers. No number
+had been read wrongly, but the terms were not the same for everybody, and I had written that every mark was met. What no
+longer stands:
+
+- "H1 passes at the second try." The crowd's list came from more answers than people's. On equal terms it is 39% and H1
+  is still missed.
+- "The crowd says more of what people say than a fixed list does." The list came from English answers. One of the same
+  language does better than the crowd.
+- "People find the thinker's ideas more original." So they find any thing that people named, counted once each.
+- "It likens things as people do, 41% as often as two people agree." One draw from the books' counts reaches 75% by that
+  yardstick.
+- "The farther from the topic, the better, and that is what the engine goes by." It went by distance times the judge's
+  sureness, which went with no marks at all.
+- "People go on climbing to the twelfth idea." These were answers to one question by writers nobody knows. Where the
+  writers are known nothing climbs after the third.
+- "128 objects nobody had read." It is 127. "Ideas in two minutes" were ideas in one. "Most answers are Chinese" was
+  true of the objects and not of the answers.
+- "The studies asked for new uses only." Bartoli 2024 also looked at mind wandering.
+
+The other tried to break the command and found 20 faults. It likened persons and peoples to things when they were asked
+about by another road, gave a slur as a Korean name, refused harmless things, did not know everyday nouns, took wrong
+senses, and accepted broken role data. With the judge cut it stopped weighing the dispute. Some of the tests could not
+notice a fault at all. Everything is repaired and tested. Then 155 places of the new code were broken one at a time. The
+tests noticed all but two, which were left on purpose.

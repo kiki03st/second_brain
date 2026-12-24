@@ -546,7 +546,7 @@ words was set), and G1 as J3, ties inside the 95% intervals of people: three of 
 expected on the other.
 
 **Measured on the confirming part, read once** (`runs/creative/crowd_confirm.json`; 128 objects, 145 cells, 15,499 answers that name a
-thing). Every criterion that had been fixed is met.
+thing). Every criterion that had been fixed is met. (The sixth round shows that H1, I2 and I4 were met on unequal terms only.)
 
 | | pass | measured | | as expected? |
 |---|---|---|---|---|
@@ -622,7 +622,8 @@ to apply, so no answer and no table of answers is committed.
 The value has no mark. Without it the crowd names a little more of what people had (-0.003 lost) and people like these a little less (0.024
 [-0.009, 0.054] of a standard deviation). That is about even odds on 26 beginnings, and a test that passes by luck says nothing.
 
-**Measured on the confirming half, read once** (`runs/creative/like_confirm.json`). Every criterion that had been fixed is met.
+**Measured on the confirming half, read once** (`runs/creative/like_confirm.json`). Every criterion that had been fixed is met. (The sixth
+round withdraws L1.)
 
 | | pass | measured | | as expected? |
 |---|---|---|---|---|
@@ -761,3 +762,66 @@ not people's.
 
 Reported without a mark: U4 and the crowd's own list against the popular one (the crowd is not made to know what people of one
 language say most), the older engine by the same yardsticks, single languages, and what the raters say of the other sources.
+
+**Measured on the confirming part, read once** (`runs/creative/fair_confirm.json`, `rating_abroad.json`, `rating_likes_confirm.json`). 16 of the 20 criteria
+are met, three are missed and one does not count. Nothing was changed in the engine afterwards.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| U1 | above 0 | +0.086 [0.072, 0.101] (112 of 127 objects above 0; 16.9% of the answers to its own object, 8.3% of those to others) | passes | yes |
+| U2 | 0.50 | 0.496 [0.321, 0.686] (16 cells of 14 objects; crowd 0.110, half of the people 0.222) | **misses** | better than expected, and short by 0.004 |
+| U3 | above 0 | +0.034 [0.020, 0.049] (20.3% to 23.7%, 123 objects) | passes | a little less |
+| U5 | above 0 | +0.050 [-0.044, 0.143] (449 ideas for 122 objects) | **misses** | half of what was expected |
+| S1 | above 0 | 0.068 [0.056, 0.080] | passes | yes |
+| S2 | above 0 | 0.035 [0.032, 0.039] | passes | yes |
+| S3 | above 0 | 0.016 [0.007, 0.025] | passes | yes |
+| S4 | above 0 | 0.022 [0.004, 0.043] | passes | yes, this was the uncertain one |
+| K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.749; 0.996; 0.006 | passes | yes |
+| K2 | interval below 1; 0.97 to 1.03 | 0.967 [0.963, 0.970]; 1.001 | passes | yes |
+| L1 | four intervals above 0 | +0.21 [0.14, 0.29], +0.27 [0.17, 0.36], +0.30 [0.19, 0.40], +0.25 [0.15, 0.35] (crowd 0.446; 38 beginnings) | passes | yes |
+| L2 | above 0 | +0.032 [0.004, 0.072] | passes | half of what was expected |
+| L3 | above 0 | +0.074 [0.013, 0.142] (1,024 answers) | passes | half of what was expected |
+| L4 | above 0 | +0.118 [0.069, 0.169] | passes | yes |
+| O1 | inside | +0.0007, people +0.0027 [-0.0009, 0.0070] | passes | yes |
+| O2 | inside | +0.011, people +0.015 [0.004, 0.026] | passes | yes |
+| B1 | 0.70 | 0.772 [0.696, 0.839] (197 ideas for 25 objects; bare things people named 0.783, people's whole answers 0.844, the fixed list 0.640) | passes | yes |
+| B2 | 0 or more, twice | the raters agree with people's marks by 0.33 and 0.40, so theirs do not count. By them it would be +0.25 [0.01, 0.46] and +0.05 [-0.06, 0.15] | **does not count** | even odds had been given |
+| B3 | 0.50 | 0.490 [0.379, 0.599] (145 likenesses; for 2 of the 29 beginnings the thinker had none; bare things people named 0.600, people's whole answers 0.738) | **misses** | no, a pass was called nine in ten. Short by 0.010 |
+| B4 | within 0.10, twice | uses +0.046 [-0.024, 0.126], likenesses +0.099 [-0.004, 0.201] | passes, the second barely | yes |
+
+What the numbers do not say:
+
+- **The crowd's own list is worse than what is popular.** The twenty things that people of a language name most for other objects cover 20.3% of the
+  answers, the crowd's twenty 16.8%, less by 0.035 [0.017, 0.052]. On the choosing part it had been above by 0.016. What the crowd
+  adds is U3.
+- In the two English cells, both small, the crowd's things are named more for the other objects (4.7% against 10.9%).
+- **O1 is a weak pass.** By the engine's estimate nothing rises, in people or in the crowd. The two experts who marked the bricks and
+  newspapers do see a rise in people, 0.025 of a standard deviation with every idea [0.013, 0.037]. The engine's estimate misses what they
+  see, and nobody has marked the crowd's ideas in their order.
+- L2 is small. With no topic at all the crowd still reaches 0.40 of the 0.45. Most of what makes a likeness fit comes from the quality.
+- Two of the crowd say the same use with a chance of 0.0139, two people with 0.0118. For likenesses it is 0.054 and 0.056.
+- **The likenesses that make no sense.** Three beginnings gave 18 of the 59 that both raters turned down, and none of theirs was accepted. They
+  are a high mountain (wages, kidney), a wide ocean (pencil, valve) and an important meeting (hardware, oil). The engine takes the quality there
+  as it is said of anything, high as of wages, and not as it is said of a mountain. The raters were stricter here than on the choosing
+  half, with people's answers too (0.74 for 0.84). Against bare things of people the thinker is short by 0.12 [0.00, 0.25].
+- For uses the raters find the thinker's ideas as good as the bare things people named (-0.01 [-0.12, 0.09]). The first ideas of simulated
+  people work less often (0.67).
+
+**The fifth round's engine by the same yardsticks**, on the same part (`fair_before.json`):
+
+| | fifth round's engine | now |
+|---|---|---|
+| U1 | +0.089 [0.075, 0.104] | +0.086 [0.072, 0.101] |
+| U2 | 0.494 [0.324, 0.692] | 0.496 [0.321, 0.686] |
+| U3 | +0.032 [0.015, 0.049] | +0.034 [0.020, 0.049] |
+| the crowd's list against the popular list | -0.047 [-0.065, -0.028] | -0.035 [-0.052, -0.017] |
+| U4 cosine of crowd and people | 0.342 [0.309, 0.379] | 0.384 [0.349, 0.422] |
+| two of the crowd say the same use (people 0.012) | 0.021 | 0.014 |
+| U5 | +0.040 [-0.056, 0.138] | +0.050 [-0.044, 0.143] |
+| L1 cosine of crowd and people, likenesses | 0.231 [0.151, 0.319] | 0.446 [0.285, 0.587] |
+| the same, more than the best single table | -0.004 [-0.077, 0.066] | +0.211 [0.135, 0.285] |
+| the same, more than with another topic | +0.028 [-0.007, 0.067] | +0.032 [0.004, 0.072] |
+| the same, more than with no topic | -0.054 [-0.105, -0.008] | +0.046 [0.010, 0.092] |
+
+For uses the simpler rule does as well as the seven numbers it replaced, and the crowd is less of one mind. For likenesses the crowd is about twice
+as much like people as before.

@@ -185,32 +185,32 @@
  },
  "quality": {
   "choosing objects, without limits": {
-   "works": 0.898,
-   "original": 0.3871,
-   "both": 0.6161,
-   "marked by raters": 0.8933,
-   "both, by the model of the marks": 0.5551
+   "works": 0.8603,
+   "original": 0.4913,
+   "both": 0.6299,
+   "marked by raters": 0.8633,
+   "both, by the model of the marks": 0.5686
   },
   "choosing objects, simulated people": {
-   "works": 0.8163,
-   "original": 0.0165,
-   "both": 0.4044,
-   "marked by raters": 0.5351,
-   "both, by the model of the marks": 0.4054
+   "works": 0.7715,
+   "original": -0.0295,
+   "both": 0.3681,
+   "marked by raters": 0.4756,
+   "both, by the model of the marks": 0.3739
   },
   "the fifteen, without limits": {
-   "works": 0.7944,
-   "original": 0.4361,
-   "both": 0.5364,
-   "marked by raters": 0.9333,
-   "both, by the model of the marks": 0.553
+   "works": 0.7889,
+   "original": 0.5055,
+   "both": 0.556,
+   "marked by raters": 0.8,
+   "both, by the model of the marks": 0.5647
   },
   "the fifteen, simulated people": {
-   "works": 0.7783,
-   "original": 0.0241,
-   "both": 0.3907,
-   "marked by raters": 0.2493,
-   "both, by the model of the marks": 0.4056
+   "works": 0.7336,
+   "original": -0.0185,
+   "both": 0.3583,
+   "marked by raters": 0.2065,
+   "both, by the model of the marks": 0.374
   }
  },
  "sample": {
@@ -279,10 +279,10 @@
  },
  "kept": {
   "ideas": 300,
-  "marked then": 280,
-  "works": 0.7946,
-  "original": 0.4327,
-  "works and is new": 0.5357
+  "marked then": 235,
+  "works": 0.7872,
+  "original": 0.513,
+  "works and is new": 0.5617
  },
  "carried": {
   "ideas": 110,
@@ -638,37 +638,37 @@
    "things per judging": 1,
    "share of the time": 0.9091,
    "lost at 1": 0.0,
-   "lost at 40": 0.9489
+   "lost at 40": 0.9531
   },
   "a judging costs 0.25": {
    "things per judging": 1,
    "share of the time": 0.8,
    "lost at 1": 0.0,
-   "lost at 40": 0.9427
+   "lost at 40": 0.9474
   },
   "a judging costs 1": {
    "things per judging": 1,
    "share of the time": 0.5,
    "lost at 1": 0.0,
-   "lost at 40": 0.9074
+   "lost at 40": 0.9173
   },
   "a judging costs 8": {
-   "things per judging": 5,
-   "share of the time": 0.3846,
-   "lost at 1": 0.307,
-   "lost at 40": 0.7055
+   "things per judging": 2,
+   "share of the time": 0.2,
+   "lost at 1": 0.2669,
+   "lost at 40": 0.7283
   },
   "a judging costs 16": {
    "things per judging": 5,
    "share of the time": 0.2381,
-   "lost at 1": 0.3958,
-   "lost at 40": 0.5168
+   "lost at 1": 0.3431,
+   "lost at 40": 0.5351
   },
   "a judging costs 32": {
    "things per judging": 8,
    "share of the time": 0.2,
-   "lost at 1": 0.4932,
-   "lost at 40": 0.399
+   "lost at 1": 0.4505,
+   "lost at 40": 0.4211
   }
  },
  "likenesses": {
