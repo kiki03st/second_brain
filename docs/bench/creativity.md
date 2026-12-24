@@ -410,7 +410,7 @@ and not from the search. That is a property of the model and no finding about br
 - **A rater could have told a line by its form.** In the two blind lists the engine's ideas are "a doorstop" and
   people's often a phrase. In H6 both are worded alike.
 - **It cannot tell the senses of one spelling apart.** A football is also a sport to it, and a ruler also someone who
-  rules. The command says so when the Korean word names only one of the two.
+  rules. The command names the other Korean words that are the same word in English, so that one can see it.
 - **Korean is a demonstration.** Questions and answers are translated by a dictionary and by 1,699 names given by hand.
   Link in Korean runs on the compounds of the Korean dictionary. No public set of Korean problems with people's answers
   was found to check it.
