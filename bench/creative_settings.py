@@ -171,7 +171,8 @@ def traits(object: str, thing: str) -> list[float]:
 
 class Marks:
     """What blind raters said of ideas for the choosing objects: does it work (0 to 1), how original is it (0 is the mean of
-    people's answers, 1 their spread). An idea they never saw gets what the marks of the other objects let expect."""
+    people's answers, 1 their spread). An idea they never saw gets what the marks of the other objects let expect, and an
+    object without marks what all of them do."""
 
     def __init__(self):
         rows = json.loads((OUT / "marks.json").read_text(encoding="utf-8"))
@@ -184,8 +185,8 @@ class Marks:
         self.works, self.new, self.both = (works >= 0.75).astype(float), new, ((works >= 0.75) & (new > 0)).astype(float)
         z = (self.x - self.middle) / self.wide
         self.rules = {}
-        for o in self.objects:
-            rest = self.owner != o
+        for o in (*self.objects, None):
+            rest = np.array([owner != o for owner in self.owner])
             line = np.linalg.solve(z[rest].T @ z[rest] + SMALL * np.eye(z.shape[1]), z[rest].T @ (new[rest] - new[rest].mean()))
             self.rules[o] = logistic(z[rest], self.works[rest], SMALL), np.append(line, new[rest].mean()), logistic(z[rest], self.both[rest], SMALL)
 
@@ -193,8 +194,12 @@ class Marks:
         """Works, originality, and works while more original than people's mean."""
         if got := self.known.get((object, thing)):
             return *got, float(got[0] == 1 and got[1] > 0)
+        return self.guess(object, thing)
+
+    def guess(self, object: str, thing: str) -> tuple[float, float, float]:
+        """The same without a look at the marks of this idea."""
         z = np.append((np.array(traits(object, thing)) - self.middle) / self.wide, 1.0)
-        works, new, both = (float(z @ b) for b in self.rules[object])
+        works, new, both = (float(z @ b) for b in self.rules.get(object, self.rules[None]))
         return soft(works), new, soft(both)
 
     def learn(self, goal: np.ndarray, left: str | None = None) -> dict[str, float]:

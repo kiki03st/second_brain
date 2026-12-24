@@ -161,25 +161,30 @@ def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
     return key, raters
 
 
+def on_scale(key: list[dict], raters: list[list[tuple[float, float]]], told: list[int]) -> tuple[list[float], list[float]]:
+    """The mean of the raters for every line: does it work, and its originality, 0 for the mean of what people `told` for the
+    object and 1 for their spread."""
+    works, new = ([statistics.fmean(r[i][n] for r in raters) for i in range(len(key))] for n in (0, 1))
+    average = {o: statistics.fmean(new[i] for i in told if key[i]["object"] == o) for o in {key[i]["object"] for i in told}}
+    unit = statistics.stdev(new[i] - average[key[i]["object"]] for i in told)
+    return works, [(x - average[k["object"]]) / unit for x, k in zip(new, key)]
+
+
 def read_moved() -> dict:
     """Per source: how many ideas work for their own object and for another one, and what the move costs."""
     key, raters = marked("moved")
-    works = [statistics.fmean(r[i][0] for r in raters) for i in range(len(key))]
-    new = [statistics.fmean(r[i][1] for r in raters) for i in range(len(key))]
+    works, new = on_scale(key, raters, [i for i, k in enumerate(key) if any(f[:2] == ["people", "own"] for f in k["from"])])
     ideas = collections.defaultdict(lambda: collections.defaultdict(dict))  # source, object it was meant for: number of the idea: line by place
     for i, k in enumerate(key):
         for source, place, o, n in k["from"]:
             ideas[source][o].setdefault(n, {})[place] = i
-    people = {o: statistics.fmean(new[x["own"]] for x in rows.values()) for o, rows in ideas["people"].items()}
-    unit = statistics.stdev(new[x["own"]] - people[o] for o, rows in ideas["people"].items() for x in rows.values())
     flat = lambda n: lambda c: statistics.fmean(x[n] for g in c for x in g)
     out, lost = {}, {}
     for source, by_object in ideas.items():
         rows = []
         for o, got in sorted(by_object.items()):
-            scaled = lambda i: (new[i] - people[key[i]["object"]]) / unit
-            both = lambda i: float(works[i] == 1 and scaled(i) > 0)
-            rows.append([(works[x["own"]], works[x["moved"]], works[x["own"]] - works[x["moved"]], scaled(x["own"]), both(x["own"]), both(x["moved"])) for x in got.values()])
+            both = lambda i: float(works[i] == 1 and new[i] > 0)
+            rows.append([(works[x["own"]], works[x["moved"]], works[x["own"]] - works[x["moved"]], new[x["own"]], both(x["own"]), both(x["moved"])) for x in got.values()])
         lost[source] = rows
         out[source] = {
             "ideas": sum(map(len, rows)), "works": flat(0)(rows), "works 95%": spread(rows, flat(0)), "works when moved": flat(1)(rows),
@@ -189,27 +194,31 @@ def read_moved() -> dict:
     pairs = list(zip(lost["engine"], lost["people"]))
     part = lambda c: flat(2)([a for a, _ in c]) / flat(2)([b for _, b in c])
     agree = lambda n: correlation([(a[n], b[n]) for a, b in zip(*raters)])
+    score = {(u.object, " ".join(u.answer.lower().split())): u.score for u in cr_data.fifteen(memory().find)}
+    theirs = [i for i, k in enumerate(key) if any(f[:2] == ["people", "own"] for f in k["from"])]
+    minus = lambda n: lambda c: flat(n)([a for a, _ in c]) - flat(n)([b for _, b in c])
+    ahead = lambda source, n: [minus(n)(c := list(zip(lost["engine"], lost[source]))), *spread(c, minus(n))]
     return {
-        "lines": len(key), "between raters": {"works": agree(0), "original": agree(1)}, **out,
+        "lines": len(key), "agreement with people": [correlation([(r[i][1], score[key[i]["object"], key[i]["text"]]) for i in theirs]) for r in raters],
+        "between raters": {"works": agree(0), "original": agree(1)}, **out,
         "H6 the engine's loss as a part of people's": part(pairs), "H6 95%": spread(pairs, part),
+        "the engine's loss minus the first engine's": ahead("first engine", 2),
+        "works and more original than people's mean, minus people": ahead("people", 4), "the same, minus the first engine": ahead("first engine", 4),
         "marks": [[k["object"], k["text"], k["from"], *(r[i] for r in raters)] for i, k in enumerate(key) if all(source != "people" for source, *_ in k["from"])],
     }
 
 
 def read(part: str) -> dict:
     key, raters = marked(part)
-    works = [statistics.fmean(r[i][0] for r in raters) for i in range(len(key))]
-    new = [statistics.fmean(r[i][1] for r in raters) for i in range(len(key))]
     told = [i for i, k in enumerate(key) if "people" in k]
+    works, new = on_scale(key, raters, told)
     checked = [i for i in told if key[i]["object"] != "bowl"]  # the bowl was rated on another scale
     agree = [correlation([(r[i][1], key[i]["people"]) for i in checked]) for r in raters]
-    average = {o: statistics.fmean(new[i] for i in told if key[i]["object"] == o) for o in {key[i]["object"] for i in told}}
-    unit = statistics.stdev(new[i] - average[key[i]["object"]] for i in told)
 
     def row(which: list[int]) -> dict:
         groups = collections.defaultdict(list)
         for i in which:
-            groups[key[i]["object"]].append((works[i], (new[i] - average[key[i]["object"]]) / unit))
+            groups[key[i]["object"]].append((works[i], new[i]))
         flat = lambda c, n: statistics.fmean(x[n] for g in c for x in g)
         both = lambda c: statistics.fmean(float(w == 1 and o > 0) for g in c for w, o in g)
         rows = list(groups.values())
@@ -223,8 +232,7 @@ def read(part: str) -> dict:
     against = {}  # by object, the model minus the simple list: works, original, both
     for i, k in enumerate(key):
         for s in {s for s, _ in k.get("from", ())} & {"mind", "list"}:
-            n = (new[i] - average[k["object"]]) / unit
-            against.setdefault(k["object"], {}).setdefault(s, []).append((works[i], n, float(works[i] == 1 and n > 0)))
+            against.setdefault(k["object"], {}).setdefault(s, []).append((works[i], new[i], float(works[i] == 1 and new[i] > 0)))
     ahead = [[a - b for a, b in zip(*(map(statistics.fmean, zip(*x[s])) for s in ("mind", "list")))] for x in against.values()]
     pairs = lambda n: [(a[n], b[n]) for a, b in zip(*raters)]
     m, by_texts = memory(), collections.defaultdict(list)  # how many texts say that the object itself served so
@@ -232,7 +240,7 @@ def read(part: str) -> dict:
         n = m.served("text", m.find(key[i]["object"])).get(m.ids[key[i]["thing"]], 0)
         by_texts["none" if not n else "one" if n == 1 else "2 to 9" if n < 10 else "10 or more"].append(i)
     return {
-        "agreement with people": agree, "agreement of the mean": correlation([(new[i], key[i]["people"]) for i in checked]),
+        "agreement with people": agree, "agreement of the mean": correlation([(statistics.fmean(r[i][1] for r in raters), key[i]["people"]) for i in checked]),
         "people's answers checked": len(checked), "between raters": {"works": correlation(pairs(0)), "original": correlation(pairs(1))},
         "void": min(agree) < 0.60, "model": row(source("mind")), "people": row(told), "simple list": row(source("list")),
         "model by texts that say it of the object": {k: {a: v for a, v in row(which).items() if a != "by object"} for k, which in sorted(by_texts.items())},
