@@ -486,7 +486,9 @@ before.
 The review of rounds four and five showed what was wrong with the yardsticks, and fair yardsticks showed what was wrong
 with the engine. Its likenesses paid no heed to the topic, and its people were too much of one mind. The criteria, the
 changes and the numbers of the choosing part are in the criteria file. It was fixed beforehand that this is the last
-round and that nothing is repaired after the reading.
+round and that nothing is repaired after the reading. Only words on the screen were touched since. 26 more are never
+said, 213 more have a Korean name, and `free` no longer answers with the name it was asked by. Of 400 objects and 240
+qualities the engine says the same 6,317 things with the same values as before.
 
 **The yardsticks** (`bench/creative_fair.py`). A list of twenty things is worth the share of people's answers that name
 one of them, which does not hang on how many answers there are. Whoever knows less is an opponent: what people of the
@@ -655,7 +657,7 @@ and not from the search. That is a property of the model and no finding about br
   meeting like oil. The command names the other Korean words that are the same word in English, so that one can see it.
 - **It falls silent where nothing convinces it.** Asked what a tasty meal is like it says nothing, and for new shoes it
   says "taxi" and no more.
-- **Korean is a demonstration.** Questions and answers are translated by a dictionary and by 1,919 names given by hand.
+- **Korean is a demonstration.** Questions and answers are translated by a dictionary and by 2,132 names given by hand.
   Link in Korean runs on the compounds of the Korean dictionary. No public set of Korean problems with people's answers
   was found to check it, and none of uses or likenesses.
 - **The stages of the role are taken from studies of groups.** Which stage a connection carries is the document's

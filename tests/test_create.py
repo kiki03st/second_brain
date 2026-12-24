@@ -326,6 +326,11 @@ def test_the_uncommon_side_of_free_association_says_the_weaker_links_more_often(
     assert said["드문 쪽"] > said["흔한 쪽"] + 3
 
 
+def test_a_first_word_is_not_the_name_that_was_asked_about(create, monkeypatch):
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"wall": "벽돌"}, "asked": {"벽돌": ["brick"]}})
+    assert "벽돌(wall)" in create("free", "brick")[1] and "벽돌(wall)" not in create("free", "벽돌")[1]
+
+
 def test_a_person_who_follows_the_strongest_links_says_them_on_every_side(create, monkeypatch):
     monkeypatch.setattr("brain.create.person", lambda rng: Mind(gain=50.0))
     assert [line.split("  ", 2)[2] for line in create("--person", "1", "free", "벽돌")[1].splitlines() if line.startswith("생각  ")] == ["벽(wall)"] * 3
