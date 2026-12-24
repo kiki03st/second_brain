@@ -6,7 +6,7 @@
 
 What the crowd turns an object into is what 300 simulated people say, three ideas each. People are those of `cr_abroad`:
 answers in ten languages. The choosing part holds objects whose English answers were read in the rounds before, the
-confirming part objects of which nobody had read an answer in any language.
+confirming part all others. Nobody had read an answer about these, except for "book", which had been read in English.
 """
 
 import argparse

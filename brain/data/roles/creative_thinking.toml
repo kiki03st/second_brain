@@ -145,7 +145,7 @@ fewer = ["각회가 함께 떠올림"]
 plainer = ["후대상피질이 함께 떠올림", "내측 전전두피질이 함께 떠올림"]
 share = 0.26
 source = "design"
-note = "Both studies can hold: the first stimulated the outer side of the hemisphere, the second mostly the medial prefrontal cortex. The posterior cingulate cortex lies on the medial side and was stimulated in neither."
+note = "Both studies can hold: the first stimulated the outer side of the hemisphere, the second mostly the medial prefrontal cortex. Magnetic pulses on the left angular gyrus cost ideas, too (Thakral 2020). The posterior cingulate cortex lies on the medial side and was stimulated in neither."
 
 [[omitted]]
 step = 2

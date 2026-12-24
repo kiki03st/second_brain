@@ -3987,5 +3987,117 @@
     915
    ]
   }
+ },
+ "stages": {
+  "objects": 127,
+  "table": {
+   "nothing": {
+    "overlap": 0.1523,
+    "had": 0.1591,
+    "mark": 0.113
+   },
+   "search": {
+    "overlap": 0.0848,
+    "had": 0.1168,
+    "mark": -0.0422
+   },
+   "judge": {
+    "overlap": 0.1203,
+    "had": 0.1238,
+    "mark": 0.1174
+   },
+   "value": {
+    "overlap": 0.1595,
+    "had": 0.1677,
+    "mark": 0.0971
+   },
+   "switch": {
+    "overlap": 0.1476,
+    "had": 0.1543,
+    "mark": 0.0908
+   }
+  },
+  "I3 overlap lost without search": {
+   "mean": 0.0675,
+   "95%": [
+    0.0558,
+    0.0799
+   ],
+   "objects": 108
+  },
+  "I3 had lost without judge": {
+   "mean": 0.0352,
+   "95%": [
+    0.0316,
+    0.0389
+   ],
+   "objects": 122
+  },
+  "I3 mark lost without value": {
+   "mean": 0.016,
+   "95%": [
+    0.0069,
+    0.0247
+   ],
+   "objects": 86
+  },
+  "I3 mark lost without switch": {
+   "mean": 0.0222,
+   "95%": [
+    0.0042,
+    0.0425
+   ],
+   "objects": 66
+  }
+ },
+ "readings": {
+  "objects": 127,
+  "table": {
+   "whole": {
+    "ideas": 22.401,
+    "distance": 0.7117,
+    "originality": -0.087
+   },
+   "fewer": {
+    "ideas": 16.7875,
+    "distance": 0.709,
+    "originality": -0.0928
+   },
+   "plainer": {
+    "ideas": 22.4148,
+    "distance": 0.6878,
+    "originality": -0.1781
+   }
+  },
+  "K fewer, ideas left": [
+   0.7494,
+   0.7469,
+   0.752
+  ],
+  "K fewer, distance left": [
+   0.9963,
+   0.9956,
+   0.997
+  ],
+  "K fewer, originality lost": [
+   0.0058,
+   0.0044,
+   0.0072
+  ],
+  "K plainer, ideas left": [
+   1.0006,
+   0.9977,
+   1.0037
+  ],
+  "K plainer, distance left": [
+   0.9665,
+   0.963,
+   0.9699
+  ],
+  "K plainer, originality lost": [
+   0.0911,
+   0.0832,
+   0.0991
+  ]
  }
 }
