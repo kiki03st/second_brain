@@ -495,6 +495,7 @@ def test_the_lists_made_by_hand_hold_words_and_no_remarks():
     for words in (UNSAID_KO, PERSONS_KO):
         assert words and all("가" <= letter <= "힣" for w in words for letter in w)
     assert PEOPLES <= UNSAID and PEOPLES <= PERSONS and {"crew", "crowd"} <= PERSONS - UNSAID and "사람" in PERSONS_KO
+    assert {"shit", "suicide", "holocaust"} <= UNSAID - PERSONS
 
 
 @pytest.mark.parametrize("verb, going_on, over", [

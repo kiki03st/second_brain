@@ -479,12 +479,12 @@ def test_what_the_table_says_of_a_word_before_a_noun_is_final(likeness_file, mon
 def test_what_a_word_before_a_noun_says_is_an_adjective_first_and_no_other_noun_than_a_colour(likeness_file, alter, no_table):
     memory = Memory(alter(
         likeness_file, (SAYS, ("느리다", "동사", 0, "harden", "")), (ENTRY.format(-1), ("느리다", "형용사", 1, "hard", "(비유적으로) 둔하다.")),
-        (SAYS, ("더디다", "형용사", 1, "slow", "")), (SAYS, ("회색", "명사", 0, "slow", "재의 색.")), (SAYS, ("회사", "명사", 0, "slow", "")),
+        (SAYS, ("더디다", "형용사", 1, "slow", "")), (SAYS, ("더디다", "동사", 0, "harden", "")), (SAYS, ("회색", "명사", 0, "slow", "재의 색.")), (SAYS, ("회사", "명사", 0, "slow", "")),
     ))
     known = subject(memory, "quality")
     found = lambda text: [memory.texts[s.word] for s in korean.described(memory, text, known)]
     assert found("느린") == ["slow", "hard"]  # the first sense of the adjective before its later one, and no verb
-    assert found("더딘") == []  # a later sense never stands alone
+    assert found("더딘") == []  # a later sense never stands alone, and what is an adjective is no verb
     assert found("회색") == ["slow"] and found("회사") == found("날") == []
 
 
@@ -506,14 +506,18 @@ def test_a_verb_before_a_noun_says_what_goes_on_or_is_over(likeness_file, alter,
 
 @pytest.mark.parametrize("gloss, called", [
     ("공을 던지는 선수.", ["선수"]), ("배에서 일하는 사람들.", ["사람"]), ("남자로 태어난 자식. 아들.", ["자식", "아들"]), ("(비유적으로) 음흉한 사람.", ["사람"]),
-    ("일을 돕는 사람이나 물건.", ["물건", "사람"]), ("무리 또는 짝.", ["짝", "무리"]),
+    ("일을 돕는 사람이나 물건.", ["물건", "사람"]), ("무리 또는 짝.", ["짝", "무리"]), ("돌을 깎아 만든 것(주로 사람).", ["것"]),
 ])
 def test_what_the_dictionary_calls_a_word(gloss, called):
     assert korean.kinds(gloss) == called
 
 
 def test_who_is_a_person_and_who_only_may_be_one(likeness_file, alter, monkeypatch):
-    memory = Memory(alter(likeness_file, "update word set cat = 18 where text in ('snail', 'tram', 'anvil')"))  # for WordNet
+    memory = Memory(alter(
+        likeness_file, "update word set cat = 18 where text in ('snail', 'tram', 'anvil', 'cake')",  # for WordNet
+        "insert into name select id, '과자' from word where text = 'cake'",
+        (SAYS, ("과자", "명사", 0, "cake", "(비유적으로) 어수룩한 사람.")), (SAYS, ("과자", "명사", 0, "cake", "구운 음식.")),
+    ))
     ask = lambda word, gloss="": [korean.somebody(memory, Sense(memory.find(word), gloss), unsure) for unsure in (False, True)]
     assert ask("train", "남의 집에서 일하는 사람.") == [True, True]  # the dictionary decides
     assert ask("tram", "개와 비슷한 동물.") == [False, False]
@@ -522,6 +526,7 @@ def test_who_is_a_person_and_who_only_may_be_one(likeness_file, alter, monkeypat
     assert ask("snail") == [False, True]  # the dictionary knows nothing of it
     assert ask("anvil") == [False, False]  # people turned stones into it
     assert ask("mason") == [True, True] and ask("stone") == [False, False]  # by what their Korean names mean
+    assert korean.korean(memory, memory.find("cake")) == "과자" and ask("cake") == [False, False]  # a figure of speech does not count
     monkeypatch.setattr(korean, "PERSONS", frozenset({"train", "stone"}))
     assert ask("train") == ask("stone") == [True, True] and ask("train", "사람들의 무리.") == [True, True] and ask("train", "선로 위를 달리는 차.") == [False, False]
 
@@ -539,6 +544,13 @@ def test_nobody_is_used_or_likened_whatever_the_question(ask, monkeypatch, quest
     monkeypatch.setattr(korean, "PERSONS", frozenset((persons + " " + peoples).split()))
     code, out, err = ask(*question)
     assert (code, out) == (2, "") and err.startswith(reason)
+
+
+def test_what_only_may_be_somebody_is_used_like_a_thing_but_never_likened(cli, likeness_file, alter):
+    file = str(alter(likeness_file, "update word set cat = 18 where text = 'snail'"))  # a person first for WordNet, and no dictionary knows better
+    assert cli("create", "--memory", file, "uses", "snail")[0] == 0
+    code, out, err = cli("create", "--memory", file, "like", "slow", "snail")
+    assert (code, out) == (2, "") and err.startswith("'snail': 사람을 무엇에 빗대면")
 
 
 def test_a_quality_that_is_seldom_a_person_can_be_asked_about(ask, monkeypatch):
