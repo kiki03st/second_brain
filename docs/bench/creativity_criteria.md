@@ -464,3 +464,83 @@ first one.
 
 Changed before any line was rated: at first every line was to be the bare name of a thing, also for people. That broke their
 answers ("a fishing", "a puke") and would have helped the engine, so people's answers stay as they were written.
+
+## Fourth round: a crowd of simulated people against people in ten languages
+
+Written before any answer of the confirming part was read. Looked at were the names of its objects, how many answers there are, and how
+many of them name a thing.
+
+**What had failed, and why** (all on parts already read):
+
+- *C1, H1, H3, the engine names other things than people do.* The tests compared the thinker who has all the time in the world and
+  weighs newness with what most people say. Like must be held against like: 300 simulated people, three ideas each. Seen so, the engine
+  had a real fault. What came to mind most came far too often: two simulated people said the same with a chance of 0.07, people with
+  0.015. "Gift" and "tool" made up a sixth of all answers.
+- *E1, distance of first words.* The whole error came from one cue, "hairdresser", which the norms never asked anybody about. The memory had
+  three links for it.
+- *F3, without switching fewer kinds of things.* One way of searching holds many kinds by itself, so the number of kinds cannot show
+  whether the thinker switched.
+- *G1, ties between three tasks in one person.* Simulated people took one mind to all tasks. People hardly do.
+
+**What was changed:**
+
+- A count grows into strength less and less, and what texts say of everything comes to mind less. What people turned things into comes
+  to mind more easily among what texts say, and the other way round.
+- A fourth way of searching: go through what people turn anything into and see whether this object could be that. Gilhooly 2007
+  (abstract) found four strategies in people who thought aloud: uses known before, properties, broad uses, taking apart. The first
+  three are in the engine now.
+- Where the norms have nothing, words near in meaning come to mind, those first that come to mind easily anyway.
+- A quarter of what sets a person apart goes with them from task to task.
+
+What was tried for the strength of ideas, one thing at a time and then together, on 26 objects with answers from nine languages (I1 with the
+lists of small groups still in it, order is the slope of originality over the first twelve ideas on 35 English objects):
+
+| | I1 part | H1 part | above the fixed list | overlap | order |
+|---|---|---|---|---|---|
+| **other way 0.2, fan 0.15, broad uses 0.5: taken** | 0.90 | 0.54 | +0.12 | 0.242 | +0.0042 |
+| the same, fan 0.2 | 0.94 | 0.54 | +0.10 | 0.236 | +0.0038 |
+| the same, fan 0.1 | 0.91 | 0.53 | +0.14 | 0.247 | +0.0029 |
+| the same, own evidence 0.45 | 0.87 | 0.54 | +0.13 | 0.246 | +0.0042 |
+| the same and taking apart | 0.89 | 0.53 | +0.12 | 0.241 | +0.0040 |
+| other way 0.2 without broad uses | 0.91 | 0.55 | +0.12 | 0.242 | +0.0014 |
+| other way 0.25 | 0.86 | 0.54 | +0.12 | 0.244 | +0.0018 |
+| other way 0.35 without broad uses | 0.84 | 0.50 | +0.12 | 0.249 | -0.0011 |
+| broad uses alone | 0.88 | 0.51 | +0.06 | 0.224 | +0.0055 |
+| taking apart alone | 0.88 | 0.53 | +0.05 | 0.220 | +0.0024 |
+| none of these, only the flatter counts | 0.85 | 0.49 | +0.04 | 0.219 | +0.0019 |
+
+Taking apart (what the object's stuff and its parts serve as) gave nothing on top and was left out. The memory knows parts of
+few objects.
+
+**Data.** Answers to the alternate uses task with people's marks in the release of MuCE that covers many languages. Things are found in an
+answer with word lists from ConceptNet and no translation by a model (`bench/cr_abroad.py`). The choosing part are the objects whose
+English answers had been read in the rounds before: 26 objects, nine languages, 14,356 answers that name a thing. The confirming part are
+all others: 128 objects, most of them asked in Chinese only. A cell is one object in one language, with at least 25 answers that name a
+thing. Where a list of what people say most is needed, it is made from at least 100 such answers. In smaller groups most things
+were said once, and a list of them is no yardstick: against one the engine would have passed without deserving it.
+
+**What a simulated person lacks when the search is weakened (K).** The survey calls it disputed what the default network adds, and the
+role now holds three readings. Shofty 2022 found fewer ideas, 2.64 to 1.95. Bartoli 2024 found less distant ones, 0.97 to 0.94, and no fewer.
+In the first reading 26% of the turns bring nothing. That share is taken from the study, so the number of ideas has to come out right and
+says little. What can fail is that nothing else changes. In the second nobody notices whether an idea is new. Nothing in it is
+fitted to a number.
+
+| | pass | choosing part | expected |
+|---|---|---|---|
+| I1 The crowd's twenty commonest things: own share minus share for other objects, against the same for people of another country | 0.75 of it | 0.79 | 0.8, close to the mark |
+| I2 The crowd's own share above that of the list of twenty things people say most of anything | interval over objects above 0 | +0.12 [0.07, 0.17] | passes |
+| H1 again: own minus other in cells of 100 answers and more, against the other half of the same people, both looked up in the same half | half of it | 0.56 | 0.55, close to the mark |
+| I3 Every stage gives what it is there for, by people's yardsticks: without the search less overlap with what people say; without the judge fewer ideas that people had, too; without the value and without switching people find the ideas less original | each of the four intervals above 0 | 0.083, 0.090, 0.030, 0.034, all above 0 | the first three pass, switching two times in three |
+| I4 The thinker's first twenty ideas: how original people find those that they had, too | above the average answer and above answers that name a thing, intervals above 0 | +0.30, +0.23 | +0.2, +0.15, less than before because small groups mark with much noise |
+| I5 Later ideas are more original: people by the place of the answer (newspaper, Chinese, 1,718 answers with a number), the engine on the 153 objects kept back | both intervals above 0 | people +0.10 a place, engine +0.0062 | both pass, the engine at 0.006 |
+| J1 First words where the links are hidden, 1,000 new cues: mean distance; people's answers among the first twenty | within 0.03; 0.35 | 0.570 against 0.580; 0.41 | passes |
+| K fewer: ideas left; distance and originality | in 0.66 to 0.81; change by less than 0.02 | 0.746; -0.002, -0.006 | passes |
+| K plainer: distance left; ideas left | 0.95 to 0.99; 0.97 to 1.03 | 0.970; 0.996 | passes |
+
+I3 replaces F3. The yardsticks were chosen after a look at twelve of them on the choosing part. The two that speak against a stage there:
+without the value the crowd says a little *more* of what people say (+0.010), because people's common answers are not the ones worth most,
+and without switching it says more in the same time (54 ideas in two minutes for 46).
+
+Two repairs of what was read before. They are no tests: E1 on its confirming part (expected 0.016, limit 0.03; it was seen while the number of
+words was set), and G1 as J3, ties inside the 95% intervals of people: three of three on the half that `SHARED` was chosen on, two of three
+expected on the other.

@@ -94,7 +94,7 @@ def test_a_cut_connection_takes_only_the_stage_that_needs_it(create):
     assert code == 0
     assert "끊김  ctx-10d에서 ctx-10v로 지나갈 수 있는 연결이 구조에 없습니다" in out
     assert "계산  떠올리기=켜짐  쓸모 평가=켜짐  가치 매기기=꺼짐  방향 바꾸기=켜짐" in out
-    assert ideas(out)[0] == "선반(shelf)" != ideas(create("uses", "벽돌")[1])[0]  # the first that works, not the best
+    assert ideas(out)[0] == "문 버팀쇠(doorstop)" != ideas(create("uses", "벽돌")[1])[0]  # the first that works, not the best
 
 
 def test_without_the_judge_what_does_not_work_is_said_too(create, memory):

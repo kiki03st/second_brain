@@ -12,8 +12,8 @@ from brain.calc.creative.memory import Memory
 from brain.calc.creative.think import Mind, Task, think
 
 BACK = 0.5  # a link counts half when it runs the other way
-CLOSE = 15.0  # how much more easily a word comes to mind the nearer its meaning is
-FEW = 50  # words that come to mind by meaning alone
+CLOSE = 12.0  # how much more easily a word comes to mind the nearer its meaning is
+FEW = 200  # words that come to mind by meaning alone
 
 
 def told(memory: Memory, cue: int) -> dict[int, float]:

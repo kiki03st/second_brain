@@ -1,7 +1,8 @@
 """Learn the numbers of creative thinking again from the choosing part and show them next to those in the code.
 
-    python bench/creative_settings.py            all five
+    python bench/creative_settings.py            all six
     python bench/creative_settings.py people     how far people are apart, from the scores of ten words
+    python bench/creative_settings.py shared     how much of it goes with a person from task to task, from the ties between three tasks
     python bench/creative_settings.py new        weights of originality, from people's ratings
     python bench/creative_settings.py suits      does an idea belong to the object, own answers against others'
     python bench/creative_settings.py sure       from fit to the chance that a word is the answer
@@ -29,7 +30,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import cr_data
 from build_creative import taste_sums
 from creative_answers import ratings
-from run_creative import IDEAL, OUT, memory, named, under_curve
+from run_creative import IDEAL, OUT, life, memory, named, questions, three, under_curve
 
 import ridge
 from brain.calc.creative import apart, judge, link, people, uses
@@ -86,6 +87,22 @@ def learn_people(pool) -> None:
 
 
 # ---- judge
+
+
+def life_at(job) -> tuple:
+    """Somebody's three tasks when this much of what sets people apart is the same in all of them."""
+    people.SHARED, one = job
+    return life(one)
+
+
+def learn_shared(pool) -> None:
+    objects, problems, theirs = questions(False)
+    print("people:", "  ".join(f"{k} {r:.3f} [{lo:.3f}, {hi:.3f}]" for k, (r, lo, hi) in theirs.items()))
+    for share in (0.0, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5):
+        rows = list(pool.map(life_at, [(share, (seed, objects, problems)) for seed in range(1000)], chunksize=10))
+        ties = {k: r for k, (r, _) in three(rows).items()}
+        off = statistics.fmean(((ties[k] - r) / (hi - lo)) ** 2 for k, (r, lo, hi) in theirs.items())
+        print(f"shared {share:.2f}{' *' if share == people.SHARED else '  '}", "  ".join(f"{k} {r:.3f}" for k, r in ties.items()), f"off by {off:.3f}")
 
 
 def learn_new(pool) -> None:
@@ -257,7 +274,7 @@ def learn_uses(pool) -> None:
     print("   first twenty:", show(quality({o: [i.thing for i in uses.imagine(m, m.find(o), IDEAL, enough=20)] for o in got.objects})))
 
 
-LEARN = {"people": learn_people, "new": learn_new, "suits": learn_suits, "sure": learn_sure, "uses": learn_uses}
+LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "suits": learn_suits, "sure": learn_sure, "uses": learn_uses}
 
 
 def main() -> int:

@@ -149,6 +149,7 @@ def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> s
             "text": f"{with_particle(mine, '이', '가')} 그렇게 쓰였다는 글 {r.n}편",
             "like": f"닮은 {with_particle(other, '이', '가')} 그렇게 쓰였다는 글 {r.n}편" if other else "",
             "people": f"{with_particle(other, '을', '를')} 그렇게 바꿔 쓴 답 {r.n}개" if other else "",
+            "broad": f"여러 물건을 그렇게 바꿔 쓴 답 {r.n}개",
             "made": f"재료가 같음 {other}", "part": f"같은 부분이 있음 {other}", "prop": f"성질이 같음 {other}",
         }[r.kind])
     return ", ".join(out)

@@ -174,12 +174,22 @@ def test_what_text_says_of_the_object_itself_counts_most(memory):
     assert field[memory.find("house")] > field[memory.find("hammer")] > 0  # four texts say it of the stone too
 
 
-def test_a_count_grows_into_strength_less_and_less_and_what_everything_serves_as_comes_to_mind_less(memory):
+def test_a_count_grows_into_strength_less_and_less_and_one_way_helps_the_other(memory):
     brick = memory.find("brick")
-    for way, everywhere in (("text", memory.usual), ("people", memory.turned)):
-        counts, field = uses.FINDERS[way](memory, brick), uses.fields(memory, brick)[way]
-        assert field and field == {t: pytest.approx(counts[t] ** uses.OFTEN / (1 + everywhere[t]) ** uses.FAN) for t in field}
-    assert memory.turned[memory.find("anvil")] == 90 and set(uses.fields(memory, brick)["traits"].items()) <= set(uses.traits(memory, brick).items())
+    ways, field = {way: find(memory, brick) for way, find in uses.FINDERS.items()}, uses.fields(memory, brick)
+    for way, other in (("text", "people"), ("people", "text")):
+        strong = lambda t: ways[way][t] ** uses.OFTEN * (ways[other].get(t, 0.0) + uses.NEVER[other]) ** uses.OTHER / (1 + memory.usual[t]) ** uses.FAN
+        assert field[way] and field[way] == {t: pytest.approx(strong(t)) for t in field[way]}
+    assert set(field["traits"].items()) <= set(ways["traits"].items())
+
+
+def test_what_people_turn_anything_into_may_do_for_this_object_too(memory):
+    hat, stone, anvil = (memory.find(w) for w in ("hat", "stone", "anvil"))
+    assert memory.turned[anvil] == memory.served("people", stone)[anvil] == 90
+    assert uses.broad(memory, hat)[anvil] == 90 and uses.fields(memory, hat)["broad"][anvil] == pytest.approx(90**uses.ANY)
+    assert anvil not in uses.broad(memory, stone)  # only the stone was ever turned into one, and its own answers are not told
+    assert [(r.kind, r.n) for r in uses.why(memory, hat, anvil, "broad")][:1] == [("broad", 90)]
+    assert "broad" not in {r.kind for r in uses.why(memory, hat, anvil, "people")}
 
 
 def test_without_newness_an_idea_is_worth_as_much_as_it_works(memory):

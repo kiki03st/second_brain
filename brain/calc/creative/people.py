@@ -18,7 +18,7 @@ from brain.calc.creative.think import Mind
 GAIN, GAIN_SPREAD = 1.4, 0.3  # the middle person's, and how far people are apart in its logarithm
 REACH, REACH_SPREAD = 2.0, 1.0
 MOST = 20  # nobody has more in mind at once
-SHARED = 0.3  # of the variance between people, what is the same in every task
+SHARED = 0.25  # of the variance between people, what is the same in every task
 EVEN = NormalDist()
 
 

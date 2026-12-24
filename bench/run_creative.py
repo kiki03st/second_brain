@@ -417,7 +417,7 @@ def measure_break(pool, confirm: bool) -> dict:
 
 # ---- cutting a stage: F3
 
-CUTS = {"nothing": (), "search": uses.WAYS[:-1], "judge": ("judge",), "switch": ("switch",)}  # one way is left, or there is nothing to count
+CUTS = {"nothing": (), "search": ("text", "people", "broad"), "judge": ("judge",), "switch": ("switch",)}  # one way is left, or there is nothing to count
 
 
 @lru_cache(maxsize=1)
@@ -487,17 +487,28 @@ def three(rows) -> dict[str, tuple[float | None, int]]:
     return out
 
 
-def measure_life(pool, confirm: bool) -> dict:
-    rng = random.Random("questions")
+def sure(r: float, n: int) -> tuple[float, float]:
+    """The 95% interval of a correlation of n pairs."""
+    low, high = (math.tanh(math.atanh(r) + side * 1.96 / math.sqrt(n - 3)) for side in (-1, 1))
+    return low, high
+
+
+def questions(confirm: bool) -> tuple[tuple[str, ...], tuple[cr_data.Problem, ...], dict[str, tuple[float, float, float]]]:
+    """The objects and problems for the simulated people, and how three tasks go together in people, with 95%."""
     objects = tuple(sorted({u.object for u in cr_data.uses(confirm)} - {"backpack"})[:2])
-    problems = tuple(rng.sample(cr_data.problems(confirm), 20))
-    rows = list(pool.map(life, [(s, objects, problems) for s in range(1000)], chunksize=10))
+    problems = tuple(random.Random("questions").sample(cr_data.problems(confirm), 20))
     real = [(uses, dat, cra) for dat, uses, cra in cr_data.traits(confirm)]
+    return objects, problems, {k: (r, *sure(r, n)) for k, (r, n) in three(real).items()}
+
+
+def measure_life(pool, confirm: bool) -> dict:
+    objects, problems, theirs = questions(confirm)
+    rows = list(pool.map(life, [(s, objects, problems) for s in range(1000)], chunksize=10))
+    model = {k: r for k, (r, _) in three(rows).items()}
     return {
-        "objects": objects, "problems": len(problems),
-        "people": {k: [r, n] for k, (r, n) in three(real).items()},
-        "G1 model": {k: r for k, (r, _) in three(rows).items()},
-        "G1 model 95%": {k: spread(rows, lambda c, k=k: three(c)[k][0]) for k in ("uses and apart", "apart and link", "uses and link")},
+        "objects": objects, "problems": len(problems), "people, 95%": theirs, "G1 model": model,
+        "G1 model 95%": {k: spread(rows, lambda c, k=k: three(c)[k][0]) for k in model},
+        "J3 inside": sum(low <= model[k] <= high for k, (_, low, high) in theirs.items()),
     }
 
 

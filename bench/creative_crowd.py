@@ -12,7 +12,6 @@ confirming part objects of which nobody had read an answer in any language.
 import argparse
 import collections
 import json
-import math
 import random
 import statistics
 import sys
@@ -39,8 +38,9 @@ from brain.create import ROLE
 TOP = 20  # things in a list
 IDEAS = 3  # of every simulated person
 MINUTE = 32  # turns
+LARGE = 100  # answers from which people's own twenty commonest things say something: of fifty people's things most were said once
 SEEN = 400  # cues the fill by meaning was fitted to
-CUTS = {"nothing": (), "search": uses.WAYS[:-1], "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
+CUTS = {"nothing": (), "search": ("text", "people", "broad"), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
 Cell = tuple[str, str]  # a language and an object
 Things = tuple[int, ...]  # what an answer names, in up to three meanings
 mean = statistics.fmean
@@ -114,18 +114,19 @@ def measure_abroad(pool, confirm: bool) -> dict:
     counts = dict(zip(objects, pool.map(crowd, [(o, "nothing") for o in objects])))
     ours, fixed = {c: top(counts[c[1]]) for c in where}, {c: commonest() for c in where}
     rows = {"crowd": own_other(ours, where), "fixed list": own_other(fixed, where)}
-    both = {}  # where another country was asked about the object, too: its commonest answers looked up here
+    both = {}  # where another country gave enough answers about the object, too: its commonest looked up here
     for c in where:
-        if others := [first(a) for d, a in where.items() if d[1] == c[1] and d != c]:
+        if others := [first(a) for d, a in where.items() if d[1] == c[1] and d != c and len(a) >= LARGE]:
             both[c] = tuple(mean(x) for x in zip(*(own_other({c: things}, where)[c] for things in others)))
     here = {k: belongs({c: r[c] for c in both}) for k, r in rows.items()} | {"another country": belongs(both)}
     people, model = [], []  # one half of the people looked up in the other, and the crowd looked up in the same half
+    large = [c for c, a in where.items() if len(a) >= LARGE]
     for seed in range(10):
         rng = random.Random(f"half {seed}")
         mixed = {c: rng.sample(a, len(a)) for c, a in where.items()}
         rest = {c: a[len(a) // 2:] for c, a in mixed.items()}
-        people.append(belongs(own_other({c: first(a[: len(a) // 2]) for c, a in mixed.items()}, rest)))
-        model.append(belongs(own_other(ours, rest)))
+        people.append(belongs(own_other({c: first(mixed[c][: len(mixed[c]) // 2]) for c in large}, rest)))
+        model.append(belongs(own_other({c: ours[c] for c in large}, rest)))
     halves = {"other half of the people": [mean(x) for x in zip(*people)], "crowd": [mean(x) for x in zip(*model)]}
     above = by_object({c: rows["crowd"][c][0] - rows["fixed list"][c][0] for c in where})
     flat = lambda groups: mean(map(mean, groups))
@@ -136,7 +137,7 @@ def measure_abroad(pool, confirm: bool) -> dict:
         "I2 own, other, difference": {k: belongs(r) for k, r in rows.items()},
         "I2 above the fixed list": flat(above), "I2 95%": spread(above, flat), "I2 objects above it": sum(mean(a) > 0 for a in above),
         "by language": {l: {k: belongs({c: v for c, v in r.items() if c[0] == l}) for k, r in rows.items()} for l in sorted({l for l, _ in where})},
-        "H1 own, other, difference": halves, "H1 part": halves["crowd"][2] / halves["other half of the people"][2],
+        "H1 cells, objects": [len(large), len({o for _, o in large})], "H1 own, other, difference": halves, "H1 part": halves["crowd"][2] / halves["other half of the people"][2],
         "two ideas are the same": {
             "crowd": mean(map(twice, counts.values())),
             "people": mean(map(mean, by_object({c: twice(collections.Counter(x[0] for x in a)) for c, a in where.items()}))),
@@ -145,25 +146,49 @@ def measure_abroad(pool, confirm: bool) -> dict:
     }
 
 
-# ---- does every stage make them more like people: I3
+# ---- what does every stage give, by people's own yardsticks: I3
+
+GIVES = {"search": "overlap", "judge": "had", "value": "mark", "switch": "mark"}
 
 
-def overlap(count: collections.Counter, answers: Sequence[Things]) -> float:
-    """How much of what the crowd says people say as often."""
-    n, theirs = sum(count.values()), collections.Counter(t for a in answers for t in set(a))
-    return sum(min(k / n, theirs[t] / len(answers)) for t, k in count.items())
+def gifts(count: collections.Counter, answers: Sequence[Answer]) -> dict[str, float]:
+    """What the crowd says, held against people: how much of it they say as often, the share of ideas that they had, too, and
+    how original they find these, in spreads of the marks of all their answers."""
+    naming, n = [a for a in answers if a.things], max(1, sum(count.values()))
+    middle, wide = mean(a.mark for a in answers), statistics.stdev(a.mark for a in answers)
+    marks = collections.defaultdict(list)
+    for a in naming:
+        for t in set(a.things):
+            marks[t].append((a.mark - middle) / wide)
+    had = {t: k for t, k in count.items() if t in marks}
+    return {
+        "overlap": sum(min(k / n, len(marks[t]) / len(naming)) for t, k in had.items()),
+        "had": sum(had.values()) / n,
+        "mark": sum(k * mean(marks[t]) for t, k in had.items()) / max(1, sum(had.values())),
+    }
+
+
+def two_minutes(job: tuple[str, str]) -> collections.Counter:
+    """All that a hundred simulated people say in two minutes when one stage is cut."""
+    object, cut = job
+    m, out = memory(), collections.Counter()
+    for n in range(100):
+        rng = random.Random(f"long {object} {n}")
+        out.update(m.ids[x.thing] for x in uses.imagine(m, m.find(object), person(rng), 2 * MINUTE, rng, cut=CUTS[cut]))
+    return out
 
 
 def measure_stages(pool, confirm: bool) -> dict:
     where = naming(confirm)
     objects = sorted({o for _, o in where})
     jobs = [(o, cut) for cut in CUTS for o in objects]
-    counts = dict(zip(jobs, pool.map(crowd, jobs)))
-    per = {cut: [mean(r) for r in by_object({c: overlap(counts[c[1], cut], a) for c, a in where.items()})] for cut in CUTS}
-    out = {"objects": len(objects), "overlap": {cut: mean(v) for cut, v in per.items()}}
-    for cut in list(CUTS)[1:]:
-        lost = [a - b for a, b in zip(per["nothing"], per[cut])]
-        out[f"I3 lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects": sum(x > 0 for x in lost)}
+    counts = dict(zip(jobs, pool.map(two_minutes, jobs)))
+    per = {cut: by_object({c: gifts(counts[c[1], cut], said(confirm)[c]) for c in where}) for cut in CUTS}
+    table = {cut: {k: [mean(r[k] for r in cells) for cells in per[cut]] for k in ("overlap", "had", "mark")} for cut in CUTS}
+    out = {"objects": len(objects), "table": {cut: {k: mean(v) for k, v in row.items()} for cut, row in table.items()}}
+    for cut, k in GIVES.items():
+        lost = [a - b for a, b in zip(table["nothing"][k], table[cut][k])]
+        out[f"I3 {k} lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects": sum(x > 0 for x in lost)}
     return out
 
 
@@ -253,20 +278,6 @@ def measure_fill(pool, confirm: bool) -> dict:
     }
 
 
-# ---- one person, three tests: J3
-
-
-def sure(r: float, n: int) -> list[float]:
-    """The 95% interval of a correlation of n pairs."""
-    return [math.tanh(math.atanh(r) + side * 1.96 / math.sqrt(n - 3)) for side in (-1, 1)]
-
-
-def measure_ties(pool, confirm: bool) -> dict:
-    got = measure_life(pool, confirm)
-    out = {k: {"people": r, "95%": sure(r, n), "model": got["G1 model"][k]} for k, (r, n) in got["people"].items()}
-    return out | {"J3 inside": sum(v["95%"][0] <= v["model"] <= v["95%"][1] for v in out.values())}
-
-
 # ---- the sides of the dispute: K
 
 
@@ -321,7 +332,7 @@ def measure_home(pool, confirm: bool) -> dict:
 
 MEASURES = {
     "abroad": measure_abroad, "stages": measure_stages, "marks": measure_marks, "order": measure_order, "fill": measure_fill,
-    "free": measure_free, "ties": measure_ties, "readings": measure_readings, "home": measure_home,
+    "free": measure_free, "ties": measure_life, "readings": measure_readings, "home": measure_home,
 }
 
 

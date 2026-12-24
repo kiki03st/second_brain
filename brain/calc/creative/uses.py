@@ -1,13 +1,15 @@
 """New uses for an object: what could it stand in for?
 
-Three ways to come up with one:
+Four ways to come up with one:
 
     text    what the object, and things like it, served as in earnest: web text says so
     people  what people turned things like it into when they were asked for unusual uses
     traits  things of the same stuff, with the same parts or the same properties
+    broad   what people turn anything into: go through the uses there are and see which this object could have
 
 Two things are alike when they mean much the same or did the same jobs. What one served as, the other may serve as too:
-the more alike they are, the more this counts, and what an object served as itself counts most.
+the more alike they are, the more this counts, and what an object served as itself counts most. It is one memory: what
+people turned things into also comes to mind more easily among what texts say, and the other way round.
 
 The judge asks whether the object would work as the thing. Of what works, the idea that is worth most is said: it is new,
 and it belongs to this object more than to any other.
@@ -23,12 +25,13 @@ from brain.calc.creative import judge
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.think import Mind, Task, soft, think
 
-WAYS = ("text", "people", "traits")
-SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "part", "prop")}  # the kinds of reason each way goes by
+WAYS = ("text", "people", "traits", "broad")
+SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "part", "prop"), "broad": ("broad",)}  # the kinds of reason each way goes by
 WIDE = 300  # things a way brings to mind at most
 LIKE = 8  # how much more another object counts the more it is like the one asked about
 NEAREST = 400  # other objects that count at most
-OFTEN, FAN = 0.35, 0.15  # what was met a hundred times as often comes to mind five times as easily; what goes with everything half as easily
+OFTEN, OTHER, FAN, ANY = 0.35, 0.2, 0.15, 0.5  # how a count grows into strength: of the way itself, of the other way, of all texts (these weaken), of all people
+NEVER = {"text": 0.05, "people": 0.02}  # what counts as the other way's strength for a thing it does not know
 WORKS = {"start": 5.02, "told": 0.32, "served": 0.44, "alike": 0.44, "able": 0.4, "usual": 0.0, "common": -0.88, "solid": -0.48, "larger": -0.14, "new": 0.16}
 WORTH = {"start": 0.5, "told": 0.19, "served": -0.09, "alike": 0.45, "able": 0.2, "usual": -0.27, "common": -0.37, "solid": 0.52, "larger": -0.25, "new": 1.23}
 
@@ -46,7 +49,7 @@ class Idea:
 class Reason:
     """What brings the idea to mind."""
 
-    kind: str  # "text": the object served so, "like": the other thing did, "people": it was turned into that, or "made", "part", "prop": both have the other
+    kind: str  # "text": the object served so, "like": the other thing did, "people": it was turned into that, "broad": anything was, or "made", "part", "prop": both have the other
     other: int | None = None
     n: int = 0  # texts or answers of people that say so
 
@@ -93,7 +96,13 @@ def traits(memory: Memory, object: int) -> dict[int, float]:
     return out
 
 
-FINDERS = {"text": text, "people": people, "traits": traits}
+def broad(memory: Memory, object: int) -> dict[int, float]:
+    """As a count of people. What they said of the object itself is left out."""
+    own = memory.served("people", object)
+    return {t: more for t, n in memory.turned.items() if (more := n - own.get(t, 0)) > 0}
+
+
+FINDERS = {"text": text, "people": people, "traits": traits, "broad": broad}
 
 
 def itself(memory: Memory, object: int, thing: int) -> bool:
@@ -107,15 +116,18 @@ def itself(memory: Memory, object: int, thing: int) -> bool:
 
 @lru_cache(maxsize=512)
 def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
-    """Per way the things that come to mind, and how strongly. A count grows into strength less and less, and what is
-    said of everything comes to mind less for this object (the exponents: bench/creative_crowd.py)."""
-    out, everywhere = {}, {"text": memory.usual, "people": memory.turned}
-    for way, find in FINDERS.items():
-        field = {t: s for t, s in find(memory, object).items() if t in memory.things and not itself(memory, object, t)}
-        out[way] = dict(sorted(field.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
-        if way in everywhere:
-            out[way] = {t: s**OFTEN / (1 + everywhere[way].get(t, 0)) ** FAN for t, s in out[way].items()}
-    return out
+    """Per way the things that come to mind, and how strongly. A count grows into strength less and less, and what texts
+    say of everything comes to mind less for this object (how the exponents were chosen: docs/bench/creativity_criteria.md)."""
+    counts = {way: find(memory, object) for way, find in FINDERS.items()}
+    out = {}
+    for way, count in counts.items():
+        known = {t: s for t, s in count.items() if t in memory.things and not itself(memory, object, t)}
+        out[way] = dict(sorted(known.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
+    for way, other in (("text", "people"), ("people", "text")):
+        out[way] = {
+            t: s**OFTEN * (counts[other].get(t, 0.0) + NEVER[other]) ** OTHER / (1 + memory.usual[t]) ** FAN for t, s in out[way].items()
+        }
+    return out | {"broad": {t: s**ANY for t, s in out["broad"].items()}}
 
 
 @lru_cache(maxsize=1 << 18)
@@ -147,7 +159,8 @@ def worth(memory: Memory, object: int, thing: int, new: bool = True) -> float:
 
 def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
     """Everything that speaks for the idea. First what belongs to the way it was found, then texts, people and traits."""
-    out = [Reason("text", None, n)] if (n := memory.served("text", object).get(thing)) else []
+    out = [Reason("broad", None, n)] if way == "broad" and (n := broad(memory, object).get(thing)) else []
+    out += [Reason("text", None, n)] if (n := memory.served("text", object).get(thing)) else []
     for kind, source in (("like", "text"), ("people", "people")):
         gave = {x: w * math.log1p(k) for x, w in likest(memory, object, source).items() if (k := memory.served(source, x).get(thing))}
         if gave:
