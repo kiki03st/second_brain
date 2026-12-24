@@ -35,7 +35,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 import cr_abroad
 import creative_like
 from creative_answers import thing
-from creative_crowd import IDEAS, LARGE, MINUTE, TOP, Cell, Things, best, by_object, first, measure_readings, measure_stages, naming, said, top, twice
+from creative_crowd import IDEAS, LARGE, MINUTE, Cell, Things, best, by_object, first, measure_readings, measure_stages, naming, said, top, twice
 from creative_like import SHORT, Start, asked
 from run_creative import OUT, correlation, memory, rounded, slope, spread
 

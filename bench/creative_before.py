@@ -85,13 +85,14 @@ def main() -> int:
         return 0
 
     import creative_fair as fair
+    from creative_crowd import TOP
     from run_creative import OUT, rounded
 
     if args.confirm and not (OUT / "fair_confirm.json").exists():
         print("bench/creative_fair.py --confirm comes first", file=sys.stderr)
         return 1
     crowd = lambda o: ("crowd", o, fair.CROWD, 10 * fair.MINUTE, fair.IDEAS)
-    best = lambda o: ("best", o, 1, 0, fair.TOP)
+    best = lambda o: ("best", o, 1, 0, TOP)
     likes = lambda job: ("likes", [list(job[0]), job[1]], fair.CROWD, fair.MINUTE, 1)
     objects, starts = sorted({o for _, o in fair.naming(args.confirm)}), list(fair.compared(args.confirm))
     topics = fair.other_topics(starts)
