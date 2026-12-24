@@ -1,12 +1,13 @@
 """Learn the numbers of creative thinking again from the choosing part and show them next to those in the code.
 
-    python bench/creative_settings.py            all six
+    python bench/creative_settings.py            all seven
     python bench/creative_settings.py people     how far people are apart, from the scores of ten words
     python bench/creative_settings.py shared     how much of it goes with a person from task to task, from the ties between three tasks
     python bench/creative_settings.py new        weights of originality, from people's ratings
     python bench/creative_settings.py suits      does an idea belong to the object, own answers against others'
     python bench/creative_settings.py sure       from fit to the chance that a word is the answer
     python bench/creative_settings.py uses       what works and what is worth saying, from the blind raters' marks
+    python bench/creative_settings.py like       does a thing go with a quality, people's metaphors against those with other qualities
 
 Needs numpy, which the brain itself does not.
 """
@@ -30,22 +31,24 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import cr_data
 from build_creative import taste_sums
 from creative_answers import ratings
+from creative_like import metaphors
+from creative_like import named as compared
 from run_creative import IDEAL, OUT, life, memory, named, questions, three, under_curve
 
 import ridge
-from brain.calc.creative import apart, judge, link, people, uses
+from brain.calc.creative import apart, judge, liken, link, people, uses
 from brain.calc.creative.think import Mind, soft
 from brain.calc.creative.words import tokens
 
 
-def logistic(x: np.ndarray, y: np.ndarray, small: float = 1.0) -> np.ndarray:
-    """Weights and, last, the start. `small` keeps the weights small, the start is free."""
+def logistic(x: np.ndarray, y: np.ndarray, small: float = 1.0, much: np.ndarray | float = 1.0) -> np.ndarray:
+    """Weights and, last, the start. `small` keeps the weights small, the start is free. `much` is how much each row counts."""
     x = np.hstack([x, np.ones((len(x), 1))])
     keep = np.diag([small] * (x.shape[1] - 1) + [1e-9])
     w = np.zeros(x.shape[1])
     for _ in range(50):
         p = 1 / (1 + np.exp(-(x @ w)))
-        step = np.linalg.solve(x.T @ (x * (p * (1 - p))[:, None]) + keep, x.T @ (y - p) - keep @ w)
+        step = np.linalg.solve(x.T @ (x * (much * p * (1 - p))[:, None]) + keep, x.T @ (much * (y - p)) - keep @ w)
         w += step
         if np.abs(step).max() < 1e-9:
             break
@@ -274,7 +277,36 @@ def learn_uses(pool) -> None:
     print("   first twenty:", show(quality({o: [i.thing for i in uses.imagine(m, m.find(o), IDEAL, enough=20)] for o in got.objects})))
 
 
-LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "suits": learn_suits, "sure": learn_sure, "uses": learn_uses}
+# ---- like
+
+
+def learn_like(pool) -> None:
+    """A thing people said of one beginning against the things they said only of others. Both sides count the same."""
+    m, told = memory(), compared(False)
+    can = set(liken.nameable(m))
+    starts = metaphors(False)
+    every = sorted(set().union(*(told[s] for s in starts)) & can)
+    owner, y = np.repeat(np.arange(len(starts)), len(every)), np.array([float(t in told[s]) for s in starts for t in every])
+    x = np.array([list(liken.clues(m, m.find(s[0]), t).values()) for s in starts for t in every])
+    middle, wide = x.mean(0), x.std(0)
+    z = (x - middle) / wide
+
+    def fit(use: np.ndarray) -> np.ndarray:
+        own = y[use]
+        return logistic(z[use], own, 2.0, np.where(own == 1, 1.0, own.sum() / (own == 0).sum()))
+
+    areas = []
+    for k in range(len(starts)):
+        score, own = z[owner == k] @ fit(owner != k)[:-1], y[owner == k]
+        areas.append(under_curve(list(score[own == 1]), list(score[own == 0])))
+    *b, start = fit(np.full(len(y), True))
+    b = np.array(b) / wide
+    print("like in the code:", liken.WORKS)
+    print("   learned:", {"start": round(float(start - b @ middle), 2)} | {k: round(float(v), 2) for k, v in zip(list(liken.WORKS)[1:], b)},
+          f"area on beginnings left out {statistics.fmean(areas):.3f}")
+
+
+LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "suits": learn_suits, "sure": learn_sure, "uses": learn_uses, "like": learn_like}
 
 
 def main() -> int:

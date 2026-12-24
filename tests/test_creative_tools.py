@@ -15,8 +15,10 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import build_creative
 import count_served
+import count_similes
 
 from brain.calc.creative.memory import Memory, blob, unit
+from brain.calc.creative.words import UNSAID
 
 THINGS = {n: w for n, w in enumerate(("tire", "planter", "brick", "doorstop", "pallet", "coffee table", "table", "jar", "vase", "scarf", "belt"), 1)}
 AFTER = " and then we all went home to eat something warm because it was late"
@@ -63,6 +65,15 @@ def test_a_pair_counts_once_in_a_document(heard):
     assert heard(twice, twice) == [(1, "brick", "doorstop")] * 2
 
 
+def test_books_compare_when_they_say_as_a_thing_and_not_when_they_only_join():
+    counts = {
+        "as slow as a snail": 5, "as slow as the snail": 2, "as black as coal .": 7, "as long as a river": 4,
+        "as long as the war": 50, "as well as men ,": 60, "as good as it gets": 9, "as slow as snails are": 3, f"as slow as a {min(UNSAID)}": 8,
+    }
+    lines = [f"{words}\t{year}\t{n}\t1\n" for words, n in counts.items() for year in (1949, 1950)]
+    assert count_similes.pairs(lines) == {("slow", "snail"): 7, ("black", "coal"): 7, ("long", "river"): 4}
+
+
 @pytest.fixture
 def draft(tmp_path):
     m = build_creative.Draft(tmp_path / "memory.sqlite")
@@ -81,6 +92,14 @@ def test_the_table_of_the_repository_is_read_without_its_notice(draft, tmp_path,
     ids = draft.ids
     assert set(draft.db.execute("select thing, use, n from served")) == {(ids["brick"], ids["doorstop"], 4), (ids["brick"], ids["vase"], 1), (ids["jar"], ids["vase"], 6)}
     assert draft.db.execute("select usual from thing where word = ?", (ids["vase"],)).fetchone() == (7,)
+
+
+def test_what_books_compare_is_read_by_its_singular_and_never_with_itself(draft, tmp_path, monkeypatch):
+    table = tmp_path / "similes.tsv"
+    table.write_text("# where it comes from\nstone\tbricks 4, brick 3, stone 9, unknown 8\nunknown\tbrick 7\n", encoding="utf-8")
+    monkeypatch.setattr(build_creative, "SIMILES", table)
+    build_creative.similes(draft, tmp_path)
+    assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 7}
 
 
 def test_what_kills_or_blows_up_and_kinds_of_person_are_no_things_to_make(tmp_path):

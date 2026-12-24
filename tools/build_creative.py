@@ -46,7 +46,7 @@ from creative_answers import LIGHT, ratings, thing
 from emit import CACHE
 
 from brain.calc.creative.memory import INDEX, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
-from brain.calc.creative.words import GRAMMAR, tokens
+from brain.calc.creative.words import GRAMMAR, singulars, tokens
 
 KINDS = {
     "pair": "a stands before b in books more often than chance, log10 of how many times more often",
@@ -58,6 +58,7 @@ KINDS = {
     "part": "a has b as a part",
     "isa": "a is a kind of b",
     "rel": "any relation of ConceptNet, its weight",
+    "as": "number of times books say that something is as a as b",
 }
 BODY = {  # physical axes, from the words at one end to the words at the other
     "large": ("small little tiny miniature", "large big huge enormous"),
@@ -67,7 +68,7 @@ BODY = {  # physical axes, from the words at one end to the words at the other
 }
 LOOSE = 20.0  # keeps the direction of a job short when few things did it
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED = Path(__file__).resolve().parents[1] / "brain/data/creative/served.tsv"
+SERVED, SIMILES = (Path(__file__).resolve().parents[1] / "brain/data/creative" / name for name in ("served.tsv", "similes.tsv"))
 COMMON = 100  # an action needs this many normed things to get a direction
 PURPOSE = re.compile(
     r"\b(?:used|serves?|designed|intended|suitable|worn|employed)\s+(?:especially |chiefly |mainly |primarily |usually |"
@@ -177,6 +178,18 @@ def pairs(m: Draft, src: Path) -> None:
         w = math.log10(n * total / (first[a] * second[b])) * min(1.0, math.log10(1 + n) / 2)
         if w >= 0.9 and n >= 3:
             m.edge("pair", a, b, round(w, 3))
+
+
+def similes(m: Draft, src: Path) -> None:
+    """What books compare with what: the table `count_similes.py` made and the repository holds."""
+    for line in SIMILES.read_text(encoding="utf-8").splitlines():
+        quality, _, things = line.partition("\t")
+        if quality in m.ids:  # the notice at the top is none
+            for name, _, n in (t.rpartition(" ") for t in things.split(", ")):
+                thing = next((m.ids[w] for w in (name, *singulars(name)) if w in m.ids), None)
+                if thing and thing != m.ids[quality]:
+                    pair = "as", m.ids[quality], thing
+                    m.edges[pair] = m.edges.get(pair, 0.0) + int(n)
 
 
 def closed(m: Draft) -> None:
@@ -515,7 +528,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, wordnet, conceptnet, korean, vectors, skills, body, people, text, takes, taste):
+    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, skills, body, people, text, takes, taste):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

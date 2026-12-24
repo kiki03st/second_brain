@@ -35,7 +35,7 @@ create index ko_en on ko (en);
 
 Vector = list[float]
 SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
-MADE, PERSON = 6, 18  # WordNet's fields of nouns for things people made and for people
+MADE, ATTRIBUTE, PERSON = 6, 7, 18  # WordNet's fields of nouns for things people made, for colours, sizes and the like, and for people
 FEW = 5.0  # added to the length of a row, so that two things with one use in common are not the same
 
 

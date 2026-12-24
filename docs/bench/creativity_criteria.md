@@ -573,3 +573,51 @@ What the numbers do not say:
   object's than any other's (0.100 against 0.115). In the 107 Chinese ones they were (0.246 against 0.139).
 - I4 rests on the 488 of 2,900 ideas that people had, too. About the others people's marks say nothing.
 - The slope of the engine and the slope of people are on different scales and are not to be compared.
+
+## Fifth round: likenesses
+
+Written before any answer of the confirming half was read. Looked at were the names of its beginnings and how many answers there are.
+
+**What is built.** A fifth kind of question for the same process: what is a slow train like (`like slow train`), and what is red at all
+(`like red things`). Making metaphors goes with the left angular gyrus, the dorsomedial prefrontal and the posterior cingulate cortex,
+and with a flexible use of what the memory knows (Benedek 2014, abstract). These are the parts the role already runs through, so the role stays as it
+is. New are only four ways of searching, a judge and a value (`brain/calc/creative/liken.py`):
+
+- *said*: the quality makes people think of it, or it makes them think of the quality. *known*: people describe it so. *books*: books compare with it,
+  "as slow as a snail". *near*: it means nearly the same as the quality.
+- The judge asks whether the thing goes with this quality rather than with another one. Its six numbers were learned on the choosing half.
+- The value is that chance times the distance of meaning from the topic, because people mark a likeness the higher the farther it is.
+
+The new memory for it is a count of comparisons in the five-word sequences of Google Books (`tools/count_similes.py`): 54,540 pairs of
+3,637 qualities. Every other table of the memory is the same as before, so nothing measured in the rounds before changes.
+
+**What is left out.** Words that insult are never said, in no kind of question (`unsaid.txt`). A likeness names nobody by sex, kin, people or
+faith. The command likens no person to anything, and it asks for no new uses of one. The measurement is not touched by that: two
+beginnings are about a person (child, baby) and are calculated like the others.
+
+**Data.** The English metaphors of MuCE, "The slow train is...", finished by 45 to 79 people each, every answer with people's mark of its
+originality. A hash of the beginning's text halves them: 24 beginnings with 1,525 answers to choose on, 26 to confirm. A reader of 60 lines
+takes the thing out of an answer ("a snail in the snow" is a snail) and finds one in 58% of them. The instances ("name something red") are
+five concepts and three, too few for a mark. They are reported only. MuCE says of itself that the conditions of its sources go on
+to apply, so no answer and no table of answers is committed.
+
+**What was tried on the choosing half**, by the part of L1:
+
+| | part |
+|---|---|
+| **as built** | 0.44 |
+| names of two words come to mind by meaning, too | 0.42; they are 16% of what the crowd says and 4% of what people say |
+| nothing comes to mind by meaning alone | 0.49, but the crowd says the same things over and over, and rare qualities have nothing |
+| without what is nearly the topic itself | 0.43; people say it, too, though they mark it low |
+| without what books compare | 0.33 |
+
+| | pass | choosing half | expected |
+|---|---|---|---|
+| L1 The crowd's first likeness (300 simulated people, a minute each) is what a random person said, against how often two people say the same; and its own beginning against the others | 0.25 of it; own above the others on 20 of 26 | 0.44 [0.27, 0.63]; 22 of 24 | 0.38; 23 |
+| L2 The judge tells what people said of this beginning from what they said only of others, area under the curve | 0.70 | 0.757 [0.728, 0.783], beginnings left out 0.757 | 0.74 |
+| L3 People mark a short answer the higher the farther its thing is from the topic, correlation within a beginning | interval above 0 | +0.23 [0.12, 0.35] | +0.2 |
+| L4 What books compare adds to L1 | interval above 0 | +0.11 [0.03, 0.21] of it | +0.08, two times in three |
+| L5 Without the search, without the judge and without switching fewer of the crowd's likenesses are among those people had | each of the three intervals above 0 | 0.035, 0.011, 0.009 | 0.03, 0.01, 0.01; the first is safe, the others four times in five |
+
+The value has no mark. Without it the crowd names a little more of what people had (-0.003 lost) and people like these a little less (0.024
+[-0.009, 0.054] of a standard deviation). That is about even odds on 26 beginnings, and a test that passes by luck says nothing.

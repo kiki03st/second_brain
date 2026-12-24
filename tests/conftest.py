@@ -64,6 +64,20 @@ SENSES = [  # Korean, how hard a word (1 to 3), which sense of the entry, Englis
     ("석공", 3, 0, "mason", "돌을 다루는 사람."), ("전돌", 3, 0, "brick", "바닥에 까는 벽돌."), ("힘", 1, 1, "hammer", "(비유적으로) 밀어붙이는 것."),
 ]
 COMPOUNDS = [("김치", "찌개"), ("된장", "찌개"), ("부대", "찌개"), ("배추", "김치")]
+MORE = {  # what "a slow train" needs on top. text: share as a noun, WordNet's field, meaning as above
+    "slow": (0, 0, (-1, 0, 0, -2, 2)), "hard": (0, 0, (1, 0, -1, 0, 0)), "train": (1, 6, (1, 0, 0, 9, 0)), "tram": (1, 6, (3, 0, 0, 6, 6)),
+    "snail": (1, 5, (0, 1, 0, 0, 9)), "snail mail": (1, 10, (0, 1, 0, 0, 9)), "night train": (1, 6, (5, 0, 0, 5, 0)), "devil": (1, 18, (0, 0, 5, 0, 5)),
+    "speed": (1, 7, (0, 0, 0, 9, 9)), "granny": (1, 18, (0, 0, 9, 0, 1)), "wetter": (1, 27, (0, 9, 0, 9, 0)),
+}
+LIKE = [  # kind, from, to, strength
+    ("assoc", "slow", "tram", 0.3), ("assoc", "tram", "slow", 0.5), ("prop", "tram", "slow", 0.6), ("as", "slow", "tram", 80), ("assoc", "slow", "snail", 0.05),
+    ("as", "slow", "snail", 80), ("as", "slow", "devil", 900), ("as", "hard", "stone", 80), ("as", "hard", "devil", 80),
+    *((kind, *(pair if kind == "assoc" else pair[::-1]), 0.9) for kind in ("assoc", "prop") for pair in (("slow", w) for w in ("speed", "granny", "wetter", "night train"))),
+]
+QUALITIES = [  # Korean, part of speech, which sense of the entry, English, what it means
+    ("느리다", "형용사", 0, "slow", "움직임이 빠르지 않다."), ("굳다", "동사", 0, "hard", "단단하게 되다."), ("기차", "명사", 0, "train", "선로 위를 달리는 차."),
+    ("날", "명사", 0, "tram", "하루."), ("날다", "동사", 0, "tram", "공중에 뜨다."),
+]
 
 
 @pytest.fixture
@@ -100,3 +114,21 @@ def memory_file(tmp_path):
     db.commit()
     db.close()
     return path
+
+
+@pytest.fixture
+def likeness_file(memory_file):
+    """The small memory with what it takes to say what a slow train is like."""
+    db = sqlite3.connect(memory_file)
+    first, = db.execute("select max(id) + 1 from word").fetchone()
+    db.executemany("insert into word values (?, ?, ?, ?, 3, 4.5, ?)", [
+        (n, w, noun, cat, blob(unit(list(map(float, v))))) for n, (w, (noun, cat, v)) in enumerate(MORE.items(), first)
+    ])
+    ids = dict(db.execute("select text, id from word"))
+    db.executemany("insert into thing values (?, 1, 0, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
+    db.executemany("insert into edge values (?, ?, ?, ?)", [(kind, ids[a], ids[b], w) for kind, a, b, w in LIKE])
+    db.execute("insert into name values (?, '기차')", (ids["train"],))
+    db.executemany("insert into ko values (?, ?, 1, ?, ?, '', ?, ?)", [(ko, pos, sense, en, gloss, en) for ko, pos, sense, en, gloss in QUALITIES])
+    db.commit()
+    db.close()
+    return memory_file

@@ -6,10 +6,11 @@ import statistics
 
 import pytest
 
-from brain.calc.creative import apart, free, judge, link, uses
+from brain.calc.creative import apart, free, judge, liken, link, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import MOST, SHARED, nature, person
 from brain.calc.creative.think import Mind, Task, think
+from brain.calc.creative.words import GRAMMAR, UNSAID
 
 IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)
 
@@ -261,6 +262,56 @@ def test_the_judge_tells_whether_an_idea_was_meant_for_the_object(memory):
     brick = memory.find("brick")
     assert judge.suits(memory, brick, "build a wall") > judge.suits(memory, brick, "eat bread")
     assert judge.suits(memory, brick, "of the") == 0.0
+
+
+# ---- likenesses
+
+
+@pytest.fixture
+def memory_of_trains(likeness_file):
+    return Memory(likeness_file)
+
+
+def compare(memory, quality, topic=None, **more):
+    return [x.thing for x in liken.imagine(memory, memory.find(quality), memory.find(topic) if topic else None, IDEAL, **more)]
+
+
+def test_of_what_goes_with_the_quality_the_farthest_from_the_topic_is_said_first(memory_of_trains):
+    assert compare(memory_of_trains, "slow", enough=2) == ["tram", "snail"]
+    assert compare(memory_of_trains, "slow", "train", enough=2) == ["snail", "tram"]
+    assert compare(memory_of_trains, "slow", "train", enough=2, cut=["value"]) == ["tram", "snail"]  # the strongest link
+
+
+def test_what_is_a_kind_of_the_topic_or_not_to_be_said_is_no_likeness(memory_of_trains):
+    slow, train = memory_of_trains.find("slow"), memory_of_trains.find("train")
+    comes = lambda topic: {memory_of_trains.texts[t] for field in liken.fields(memory_of_trains, slow, topic).values() for t in field}
+    # all of them are tied to slowness as strongly as can be: an attribute, a person by age and kin, and a word that is a noun in the dictionary alone
+    assert not {"speed", "granny", "wetter"} & comes(None) and "night train" in comes(None)
+    assert not {"train", "night train"} & comes(train)
+    assert min(UNSAID) not in GRAMMAR and UNSAID.isdisjoint(memory_of_trains.texts[t] for t in liken.nameable(memory_of_trains))
+
+
+def test_what_stands_for_everything_says_little_of_one_quality(memory_of_trains):
+    stone, devil = (memory_of_trains.find(w) for w in ("stone", "devil"))
+    hard = memory_of_trains.find("hard")
+    assert memory_of_trains.out("as", hard)[stone] == memory_of_trains.out("as", hard)[devil] == 80
+    assert liken.compared(memory_of_trains, hard)[stone] > 3 * liken.compared(memory_of_trains, hard)[devil]
+    assert liken.works(memory_of_trains, hard, stone) > liken.works(memory_of_trains, hard, devil)
+
+
+def test_a_name_of_two_words_does_not_come_to_mind_by_meaning_alone(memory_of_trains):
+    slow, snail, mail = (memory_of_trains.find(w) for w in ("slow", "snail", "snail mail"))
+    assert memory_of_trains.near(slow, snail) == memory_of_trains.near(slow, mail)
+    ways = liken.fields(memory_of_trains, slow)
+    assert snail in ways["near"] and mail not in ways["near"]
+    assert memory_of_trains.find("night train") in ways["said"]  # it does when people say so
+
+
+def test_a_likeness_has_reasons_and_what_nobody_ties_to_the_quality_has_none(memory_of_trains):
+    why = lambda thing: liken.why(memory_of_trains, memory_of_trains.find("slow"), memory_of_trains.find(thing))
+    assert {k: v for k, v in why("snail").items() if k != "near"} == {"books": 80, "makes": 0.05}
+    assert why("tram") == {"books": 80, "known": 0.6, "recalls": 0.5, "makes": 0.3}  # its meaning is farther from slow than most
+    assert why("cake") == {}
 
 
 # ---- ten words, free association, people

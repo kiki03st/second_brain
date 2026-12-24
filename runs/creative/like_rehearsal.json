@@ -1,0 +1,900 @@
+{
+ "agree": {
+  "L1": {
+   "beginnings": 24,
+   "crowd says what a person says": 0.0122,
+   "two people say the same": 0.0277,
+   "crowd says what a person says of another beginning": 0.0009,
+   "part": 0.4395,
+   "95%": [
+    0.2697,
+    0.6255
+   ],
+   "beginnings where its own is above the others": 22,
+   "two of the crowd say the same": 0.061
+  },
+  "L4 without the books": 0.3321,
+  "L4 lost": 0.1074,
+  "L4 95%": [
+   0.0311,
+   0.2103
+  ],
+  "L1 ideas": {
+   "cheap toy": [
+    "motel",
+    "dirt",
+    "polyester",
+    "souvenir",
+    "money",
+    "airfare",
+    "fare",
+    "prescription",
+    "perfume",
+    "ford",
+    "plastic",
+    "pill"
+   ],
+   "clean window": [
+    "dustpan",
+    "cleaner",
+    "hound",
+    "toothbrush",
+    "peroxide",
+    "sponge",
+    "cleaning",
+    "shampoo",
+    "hospital",
+    "bath",
+    "washcloth",
+    "detergent"
+   ],
+   "clear sky": [
+    "crystal",
+    "tape",
+    "vodka",
+    "water",
+    "glass",
+    "light",
+    "haze",
+    "evidence",
+    "solid",
+    "pane",
+    "matter",
+    "bell"
+   ],
+   "cold ice": [
+    "north",
+    "heat",
+    "winter",
+    "cellar",
+    "weather",
+    "stone",
+    "refrigerator",
+    "icicle",
+    "lizard",
+    "kleenex",
+    "mitten",
+    "wind"
+   ],
+   "crowded bus": [
+    "slum",
+    "concert",
+    "subway",
+    "room",
+    "crowd",
+    "street",
+    "pub",
+    "passage",
+    "hall",
+    "city",
+    "tube",
+    "market"
+   ],
+   "dark night": [
+    "cave",
+    "cellar",
+    "tunnel",
+    "cavern",
+    "tan",
+    "shadow",
+    "light",
+    "dungeon",
+    "chocolate",
+    "blindness",
+    "twilight",
+    "cloud"
+   ],
+   "deep lake": [
+    "trench",
+    "pit",
+    "ocean",
+    "cello",
+    "sea",
+    "canyon",
+    "root",
+    "darkness",
+    "core",
+    "breath",
+    "river",
+    "digs"
+   ],
+   "empty bottle": [
+    "space",
+    "hollow",
+    "room",
+    "desert",
+    "church",
+    "shell",
+    "tomb",
+    "vacuum",
+    "box",
+    "vessel",
+    "house",
+    "lot"
+   ],
+   "expensive watch": [
+    "gold",
+    "house",
+    "gas",
+    "car",
+    "money",
+    "mink",
+    "perfume",
+    "lot",
+    "coal",
+    "clothes",
+    "jewel",
+    "silk"
+   ],
+   "fast car": [
+    "speed",
+    "hare",
+    "cougar",
+    "cheetah",
+    "motion",
+    "microwave",
+    "runner",
+    "running",
+    "rabbit",
+    "flow",
+    "wind",
+    "bolt"
+   ],
+   "full moon": [
+    "brim",
+    "tick",
+    "barrel",
+    "boot",
+    "filling",
+    "egg",
+    "dressing",
+    "load",
+    "room",
+    "tank",
+    "pain",
+    "basket"
+   ],
+   "large house": [
+    "giant",
+    "whale",
+    "ostrich",
+    "elephant",
+    "intestine",
+    "walrus",
+    "scale",
+    "pattern",
+    "arena",
+    "moose",
+    "tuba",
+    "shrimp"
+   ],
+   "long river": [
+    "day",
+    "fingernail",
+    "novel",
+    "string",
+    "gown",
+    "month",
+    "paragraph",
+    "limousine",
+    "tail",
+    "list",
+    "tube",
+    "skirt"
+   ],
+   "new shoes": [
+    "day",
+    "explorer",
+    "birth",
+    "novel",
+    "nova",
+    "taxi",
+    "car",
+    "office",
+    "church",
+    "house",
+    "list",
+    "prototype"
+   ],
+   "red apple": [
+    "blood",
+    "cardinal",
+    "stoplight",
+    "brick",
+    "burgundy",
+    "rash",
+    "ruby",
+    "flag",
+    "lipstick",
+    "rose",
+    "wagon",
+    "robin"
+   ],
+   "salty sea": [
+    "seawater",
+    "saltine",
+    "taste",
+    "saline",
+    "ocean",
+    "saltiness",
+    "sweat",
+    "pickle",
+    "brine",
+    "vinegar",
+    "meat",
+    "buttery"
+   ],
+   "shiny coin": [
+    "mirror",
+    "gloss",
+    "glass",
+    "metal",
+    "emerald",
+    "glow",
+    "diamond",
+    "day",
+    "enamel",
+    "silver",
+    "skin",
+    "surface"
+   ],
+   "slow train": [
+    "tortoise",
+    "snail",
+    "molasses",
+    "slug",
+    "speed",
+    "turtle",
+    "glacier",
+    "traffic",
+    "movement",
+    "motion",
+    "tractor",
+    "breath"
+   ],
+   "smooth road": [
+    "silk",
+    "satin",
+    "glass",
+    "velvet",
+    "surface",
+    "marble",
+    "pebble",
+    "buttery",
+    "skin",
+    "sandpaper",
+    "gloss",
+    "leather"
+   ],
+   "strong wind": [
+    "muscle",
+    "gorilla",
+    "ox",
+    "solid",
+    "iron",
+    "leader",
+    "backbone",
+    "oak",
+    "bull",
+    "steel",
+    "garlic",
+    "horse"
+   ],
+   "tall tree": [
+    "skyscraper",
+    "giraffe",
+    "steeple",
+    "building",
+    "standing",
+    "tower",
+    "flagpole",
+    "mountain",
+    "giant",
+    "basketball",
+    "monument",
+    "stool"
+   ],
+   "tasty meal": [
+    "smell",
+    "fudge",
+    "morsel",
+    "jelly",
+    "peach",
+    "candy",
+    "gum",
+    "chocolate",
+    "flavor",
+    "pizza",
+    "bologna",
+    "cashew"
+   ],
+   "wet ground": [
+    "sponge",
+    "rain",
+    "dew",
+    "dripping",
+    "drool",
+    "towel",
+    "saliva",
+    "marsh",
+    "moisture",
+    "rat",
+    "mist",
+    "sweat"
+   ],
+   "young child": [
+    "colt",
+    "dawn",
+    "day",
+    "teens",
+    "kid",
+    "cub",
+    "foal",
+    "chick",
+    "pup",
+    "offspring",
+    "maiden",
+    "month"
+   ]
+  },
+  "instances": {
+   "beginnings": 5,
+   "crowd says what a person says": 0.0122,
+   "two people say the same": 0.0099,
+   "crowd says what a person says of another beginning": 0.0009,
+   "part": 1.2316,
+   "95%": [
+    0.5472,
+    2.1631
+   ],
+   "beginnings where its own is above the others": 5,
+   "two of the crowd say the same": 0.1135
+  },
+  "instances ideas": {
+   "frozen": [
+    "ice",
+    "snow",
+    "ground",
+    "yogurt",
+    "freezer",
+    "freezing",
+    "iceberg",
+    "refrigerator",
+    "pea",
+    "ice cream",
+    "solid",
+    "dinner"
+   ],
+   "huge": [
+    "elephant",
+    "giant",
+    "mountain",
+    "wall",
+    "house",
+    "iceberg",
+    "monster",
+    "whale",
+    "ship",
+    "mansion",
+    "sucking",
+    "lion"
+   ],
+   "red": [
+    "blood",
+    "orange",
+    "cherry",
+    "rose",
+    "tomato",
+    "beet",
+    "flame",
+    "raspberry",
+    "radish",
+    "strawberry",
+    "brick",
+    "fire"
+   ],
+   "smelly": [
+    "pig",
+    "smelling",
+    "stench",
+    "garlic",
+    "gas",
+    "cow",
+    "garbage",
+    "smell",
+    "trash",
+    "armpit",
+    "ashtray",
+    "cigar"
+   ],
+   "wet": [
+    "rain",
+    "sponge",
+    "water",
+    "mud",
+    "dripping",
+    "marsh",
+    "soaking",
+    "dew",
+    "moisture",
+    "towel",
+    "mist",
+    "shower"
+   ]
+  }
+ },
+ "judge": {
+  "L2": 0.7573,
+  "95%": [
+   0.7278,
+   0.7833
+  ],
+  "beginnings": 24,
+  "lowest": 0.5878
+ },
+ "marks": {
+  "answers, beginnings": [
+   613,
+   24
+  ],
+  "L3 far from the topic": 0.2332,
+  "L3 95%": [
+   0.1203,
+   0.3511
+  ],
+  "goes with the quality": -0.175,
+  "its 95%": [
+   -0.2801,
+   -0.0684
+  ]
+ },
+ "stages": {
+  "table": {
+   "nothing": {
+    "had": 0.0833,
+    "mark": 0.0462
+   },
+   "search": {
+    "had": 0.0483,
+    "mark": 0.0965
+   },
+   "judge": {
+    "had": 0.0721,
+    "mark": 0.0233
+   },
+   "value": {
+    "had": 0.0859,
+    "mark": 0.0226
+   },
+   "switch": {
+    "had": 0.074,
+    "mark": 0.0346
+   }
+  },
+  "had lost without search": [
+   0.0349,
+   0.0266,
+   0.0428,
+   23
+  ],
+  "mark lost without search": [
+   -0.0503,
+   -0.1957,
+   0.0966,
+   10
+  ],
+  "had lost without judge": [
+   0.0112,
+   0.0055,
+   0.017,
+   20
+  ],
+  "mark lost without judge": [
+   0.0229,
+   -0.0108,
+   0.0578,
+   14
+  ],
+  "had lost without value": [
+   -0.0027,
+   -0.0053,
+   0.0,
+   7
+  ],
+  "mark lost without value": [
+   0.0236,
+   -0.0089,
+   0.0536,
+   15
+  ],
+  "had lost without switch": [
+   0.0093,
+   0.0053,
+   0.0134,
+   20
+  ],
+  "mark lost without switch": [
+   0.0116,
+   -0.0377,
+   0.0637,
+   11
+  ]
+ },
+ "thinker": {
+  "ideas": {
+   "cheap toy": [
+    "motel",
+    "polyester",
+    "dirt",
+    "airfare",
+    "fare",
+    "prescription",
+    "money",
+    "souvenir",
+    "plastic"
+   ],
+   "clean window": [
+    "dustpan",
+    "peroxide",
+    "washcloth",
+    "hospital",
+    "toothbrush",
+    "shampoo",
+    "detergent",
+    "sponge",
+    "broom",
+    "rag"
+   ],
+   "clear sky": [
+    "vodka",
+    "crystal",
+    "tape",
+    "water",
+    "evidence",
+    "day",
+    "passage",
+    "glass",
+    "ice",
+    "text"
+   ],
+   "cold ice": [
+    "sneeze",
+    "flu",
+    "kleenex",
+    "lizard",
+    "allergy",
+    "mitten",
+    "scarf",
+    "north",
+    "blanket",
+    "sinus"
+   ],
+   "crowded bus": [
+    "crowd",
+    "room",
+    "subway",
+    "slum",
+    "street",
+    "market",
+    "pub",
+    "shop",
+    "tube",
+    "city"
+   ],
+   "dark night": [
+    "tan",
+    "cavern",
+    "tunnel",
+    "dungeon",
+    "mahogany",
+    "cellar",
+    "attic",
+    "cloud",
+    "indigo",
+    "blindness"
+   ],
+   "deep lake": [
+    "trench",
+    "skin",
+    "pit",
+    "root",
+    "core",
+    "ankle",
+    "ocean",
+    "marrow",
+    "crevice",
+    "darkness"
+   ],
+   "empty bottle": [
+    "space",
+    "hollow",
+    "church",
+    "desert",
+    "tomb",
+    "room",
+    "mailbox",
+    "vessel",
+    "word",
+    "bin"
+   ],
+   "expensive watch": [
+    "gas",
+    "silk",
+    "mink",
+    "gold",
+    "car",
+    "perfume",
+    "limousine",
+    "house",
+    "clothes",
+    "money"
+   ],
+   "fast car": [
+    "movement",
+    "pulse",
+    "hare",
+    "cheetah",
+    "flow",
+    "microwave",
+    "rabbit",
+    "motion",
+    "runner",
+    "racehorse"
+   ],
+   "frozen": [
+    "ice",
+    "yogurt",
+    "snow",
+    "ground",
+    "freezer",
+    "dinner",
+    "iceberg",
+    "pea",
+    "freezing",
+    "solid"
+   ],
+   "full moon": [
+    "brim",
+    "contents",
+    "barrel",
+    "filling",
+    "load",
+    "overflow",
+    "tank",
+    "room",
+    "basket",
+    "speed"
+   ],
+   "huge": [
+    "giant",
+    "elephant",
+    "wall",
+    "house",
+    "monster",
+    "whale",
+    "building",
+    "chunk",
+    "mountain",
+    "gallery"
+   ],
+   "large house": [
+    "whale",
+    "intestine",
+    "ostrich",
+    "scale",
+    "chunk",
+    "hippopotamus",
+    "walrus",
+    "grapefruit",
+    "giant",
+    "barrel"
+   ],
+   "long river": [
+    "fingernail",
+    "sleeve",
+    "novel",
+    "paragraph",
+    "string",
+    "stick",
+    "gown",
+    "list",
+    "pants",
+    "ruler"
+   ],
+   "new shoes": [
+    "novel",
+    "explorer",
+    "birth",
+    "day",
+    "car",
+    "nova",
+    "address",
+    "construction",
+    "opening",
+    "house"
+   ],
+   "red": [
+    "blood",
+    "rose",
+    "cherry",
+    "tomato",
+    "apple",
+    "wine",
+    "brick",
+    "lobster",
+    "orange",
+    "ruby"
+   ],
+   "red apple": [
+    "stoplight",
+    "cardinal",
+    "flag",
+    "blood",
+    "dress",
+    "bandanna",
+    "rash",
+    "flame",
+    "stripe",
+    "rooster"
+   ],
+   "salty sea": [
+    "saline",
+    "taste",
+    "saltine",
+    "pickle",
+    "seawater",
+    "sweat",
+    "popcorn",
+    "beef",
+    "buttery",
+    "porridge"
+   ],
+   "shiny coin": [
+    "gloss",
+    "glow",
+    "mirror",
+    "glass",
+    "sun",
+    "chrome",
+    "metal",
+    "surface",
+    "emerald",
+    "varnish"
+   ],
+   "slow train": [
+    "tortoise",
+    "slug",
+    "snail",
+    "molasses",
+    "motion",
+    "turtle",
+    "speed",
+    "movement",
+    "bog",
+    "worm"
+   ],
+   "smelly": [
+    "stench",
+    "pig",
+    "garlic",
+    "garbage",
+    "gas",
+    "puke",
+    "armpit",
+    "belly",
+    "deodorant",
+    "dirt"
+   ],
+   "smooth road": [
+    "satin",
+    "skin",
+    "marble",
+    "cream",
+    "sandpaper",
+    "ivory",
+    "pebble",
+    "glass",
+    "gloss",
+    "velvet"
+   ],
+   "strong wind": [
+    "gorilla",
+    "muscle",
+    "ox",
+    "oak",
+    "backbone",
+    "leader",
+    "garlic",
+    "iron",
+    "firm",
+    "solid"
+   ],
+   "tall tree": [
+    "skyscraper",
+    "steeple",
+    "camel",
+    "basketball",
+    "giraffe",
+    "adult",
+    "building",
+    "flagpole",
+    "inch",
+    "mast"
+   ],
+   "tasty meal": [
+    "smell",
+    "peach",
+    "fudge",
+    "buttery",
+    "morsel",
+    "cashew",
+    "jelly",
+    "confectionery",
+    "spice",
+    "drinkable"
+   ],
+   "wet": [
+    "rain",
+    "water",
+    "dew",
+    "sponge",
+    "moisture",
+    "dripping",
+    "towel",
+    "mud",
+    "fish",
+    "marsh"
+   ],
+   "wet ground": [
+    "saliva",
+    "sponge",
+    "drool",
+    "rain",
+    "dew",
+    "washcloth",
+    "mildew",
+    "mist",
+    "swimsuit",
+    "river"
+   ],
+   "young child": [
+    "colt",
+    "cub",
+    "kitten",
+    "day",
+    "chick",
+    "maiden",
+    "lamb",
+    "kid",
+    "foal",
+    "baby"
+   ]
+  },
+  "metaphors, had too, more than a short answer": [
+   239,
+   35,
+   -0.8593,
+   0.8057
+  ]
+ }
+}
