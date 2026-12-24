@@ -1,12 +1,18 @@
 """The command `create` on the small memory and the real structure."""
 
+import argparse
+import random
+import re
+import sqlite3
 import tomllib
 
 import pytest
 
-from brain.calc.creative import korean
+from brain.calc.creative import apart, korean, link, uses
 from brain.calc.creative.memory import Memory
-from brain.create import MEMORY
+from brain.calc.creative.people import person
+from brain.calc.creative.think import Mind
+from brain.create import IDEAL, MEMORY, spelled, subject, thinker
 
 
 @pytest.fixture
@@ -14,8 +20,17 @@ def create(cli, memory_file):
     return lambda *args: cli("create", "--memory", str(memory_file), *args)
 
 
+@pytest.fixture
+def memory(memory_file):
+    return Memory(memory_file)
+
+
 def ideas(out):
-    return [line.split()[1] for line in out.split("생각  ")[1].splitlines()[1:]]
+    return [line.split("  ")[2] for line in out.split("생각  ")[1].splitlines()[1:]]
+
+
+def numbers(out, name):
+    return [float(x) for x in re.findall(name + r" ([+-]?[0-9.]+)", out)]
 
 
 def test_a_korean_question_gets_ideas_with_reasons_and_the_way_they_took(create):
@@ -24,12 +39,37 @@ def test_a_korean_question_gets_ideas_with_reasons_and_the_way_they_took(create)
     assert out.startswith("물음  벽돌(brick)의 새 쓰임\n  뜻  brick  집을 짓는 네모난 돌.\n역할  creative_thinking  창의 사고  근거=")
     assert "  단계 5  기본 모드 네트워크로 돌아가 다른 방향을 찾음  ctx-a9-46v → ctx-9a\n" in out
     assert "계산  떠올리기=켜짐  쓸모 평가=켜짐  가치 매기기=켜짐  방향 바꾸기=켜짐\n" in out
-    doorstop = next(line for line in out.splitlines() if "(doorstop)" in line)
-    assert doorstop.endswith("벽돌이 그렇게 쓰였다는 글 7편, 닮은 돌(stone)이 그렇게 쓰였다는 글 5편")
+    anvil, doorstop = (next(line for line in out.split("생각  ")[1].splitlines() if thing in line) for thing in ("anvil", "doorstop"))
+    assert anvil.endswith("  벽돌(brick)이 그렇게 쓰였다는 글 4편, 돌(stone)을 그렇게 바꿔 쓴 답 90개")
+    assert doorstop.endswith("  돌(stone)을 그렇게 바꿔 쓴 답 9개, 벽돌(brick)이 그렇게 쓰였다는 글 7편")  # it was found along the way of people
+
+
+def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory):
+    out, brick = create("uses", "벽돌")[1], memory.find("brick")
+    things = [memory.find(re.sub(r".*\((.*)\)", r"\1", name)) for name in ideas(out)]
+    assert len(things) == 5
+    assert numbers(out, "될 확률") == [round(uses.works(memory, brick, t), 2) for t in things]
+    assert numbers(out, "독창성") == [round(uses.clues(memory, brick, t)["new"], 1) for t in things]
+    assert min(numbers(out, "될 확률")) >= IDEAL["uses"].strict > 0
 
 
 def test_the_same_question_in_english_gets_the_same_ideas(create):
     assert ideas(create("uses", "벽돌")[1]) == ideas(create("uses", "brick")[1]) != []
+
+
+def test_an_idea_that_goes_by_the_name_of_the_object_or_of_an_earlier_one_is_not_said(create, monkeypatch):
+    assert ideas(create("uses", "벽돌")[1]) == ["걸이(rack)", "anvil", "문 버팀쇠(doorstop)", "블록(block)", "선반(shelf)"]
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"anvil": "선 반"}, "asked": {}})  # and the memory calls the rack so, too, and the block a 벽돌
+    assert ideas(create("uses", "벽돌")[1]) == ["선반(rack)", "doorstop"]
+    assert ideas(create("uses", "벽돌", "-n", "2")[1]) == ["선반(rack)", "doorstop"]  # still as many as were asked for
+    assert ideas(create("uses", "brick", "-n", "1")[1]) == ["선반(rack)"]
+
+
+def test_the_question_keeps_the_name_it_was_asked_by(create):
+    out = create("uses", "전돌")[1]
+    assert out.startswith("물음  전돌(brick)의 새 쓰임\n  뜻  brick  바닥에 까는 벽돌.\n  섞인 뜻  벽돌  (영어로는 모두 brick이라서 기억이 가르지 못합니다)\n역할  ")
+    assert "전돌(brick)이 그렇게 쓰였다는 글 7편" in out and "벽돌(brick)" not in out
+    assert ideas(out) == ideas(create("uses", "벽돌")[1])
 
 
 def test_a_word_with_several_senses_says_which_one_it_took(create):
@@ -38,7 +78,15 @@ def test_a_word_with_several_senses_says_which_one_it_took(create):
 
 def test_the_number_of_ideas_can_be_chosen(create):
     whole = ideas(create("uses", "벽돌")[1])
+    assert len(whole) == 5
     assert ideas(create("uses", "벽돌", "-n", "2")[1]) == whole[:2]
+
+
+@pytest.mark.parametrize("n", ["0", "-1", "1.5", "many"])
+def test_the_number_of_ideas_has_to_be_one(create, capsys, n):
+    with pytest.raises(SystemExit) as stop:
+        create("uses", "벽돌", "-n", n)
+    assert stop.value.code == 2 and f"{n}: a number from 1 on" in capsys.readouterr().err
 
 
 def test_a_cut_connection_takes_only_the_stage_that_needs_it(create):
@@ -46,7 +94,17 @@ def test_a_cut_connection_takes_only_the_stage_that_needs_it(create):
     assert code == 0
     assert "끊김  ctx-10d에서 ctx-10v로 지나갈 수 있는 연결이 구조에 없습니다" in out
     assert "계산  떠올리기=켜짐  쓸모 평가=켜짐  가치 매기기=꺼짐  방향 바꾸기=켜짐" in out
-    assert ideas(out)
+    assert ideas(out)[0] == "선반(shelf)" != ideas(create("uses", "벽돌")[1])[0]  # the first that works, not the best
+
+
+def test_without_the_judge_what_does_not_work_is_said_too(create, memory):
+    out = create("--cut", "ctx-10r:ctx-10d", "uses", "벽돌")[1]
+    assert "쓸모 평가=꺼짐" in out and min(numbers(out, "될 확률")) < 0.1
+    out = create("--cut", "ctx-10r:ctx-10d", "link", "cottage", "swiss", "cake")[1]
+    goes, _ = link.known(memory, ["cottage", "swiss", "cake"])
+    names = [re.sub(r".*\((.*)\)", r"\1", name) for name in ideas(out)]
+    assert names != [w for w, _ in link.answers(memory, ["cottage", "swiss", "cake"], 5)]
+    assert numbers(out, "맞을 확률") == [round(link.chance(goes, memory.find(w)), 2) for w in names]
 
 
 @pytest.mark.parametrize("question", [("uses", "벽돌"), ("link", "cottage", "swiss", "cake"), ("apart",), ("free", "벽돌")])
@@ -65,6 +123,12 @@ def test_one_word_for_three_cues_with_how_it_goes_with_each(create):
     assert first.endswith("  cottage+cheese  swiss+cheese  cheese+cake")
 
 
+def test_the_chance_is_printed_for_three_cues_only_because_it_was_learned_on_three(create):
+    assert numbers(create("link", "cottage", "swiss", "cake")[1], "맞을 확률")
+    two = create("link", "cottage", "swiss", "cottage")[1]
+    assert two.startswith("물음  cottage, 스위스(swiss)에 모두 어울리는") and "맞을 확률은 낱말이 셋일 때만" in two and not numbers(two, "맞을 확률")
+
+
 def test_korean_cues_stay_korean_and_are_marked_as_unchecked(create):
     code, out, _ = create("link", "김치", "된장", "부대")
     assert code == 0
@@ -72,22 +136,43 @@ def test_korean_cues_stay_korean_and_are_marked_as_unchecked(create):
     assert out.split("시연입니다\n")[1].startswith("  1  찌개  김치+찌개  된장+찌개  부대+찌개\n")
 
 
-def test_ten_words_and_first_words(create):
-    assert "생각  " in create("apart")[1]
-    out = create("free", "벽돌")[1]
-    assert "생각  흔한 쪽  " in out and "생각  드문 쪽  " in out
-    assert create("free", "dog")[1].endswith("생각  없음  연상 자료에 없는 말입니다\n")
+def test_ten_words_and_how_far_apart_they_are(create, memory):
+    out = create("apart")[1]
+    words = [re.sub(r".*\((.*)\)", r"\1", w) for w in re.search(r"생각  10개  (.*)", out)[1].split(", ")]
+    assert len(set(words)) == 10
+    assert numbers(out, "거리 ") == [round(apart.score(memory, words), 1)]
 
 
-def test_a_simulated_person_is_the_same_one_every_time(create):
-    asked = ("--person", "3", "uses", "벽돌")
-    assert create(*asked) == create(*asked)
+def test_the_uncommon_side_of_free_association_says_the_weaker_links_more_often(create):
+    said = {"흔한 쪽": 0, "드문 쪽": 0}
+    for seed in range(12):
+        for line in create("--person", str(seed), "free", "벽돌")[1].splitlines():
+            for side in said:
+                said[side] += line.startswith(f"생각  {side}  ") and "집(house)" in line
+    assert said["드문 쪽"] > said["흔한 쪽"] + 3
+
+
+def test_a_person_who_follows_the_strongest_links_says_them_on_every_side(create, monkeypatch):
+    monkeypatch.setattr("brain.create.person", lambda rng: Mind(gain=50.0))
+    assert [line.split("  ", 2)[2] for line in create("--person", "1", "free", "벽돌")[1].splitlines() if line.startswith("생각  ")] == ["벽(wall)"] * 3
+
+
+def test_a_simulated_person_is_the_same_one_every_time_and_not_the_ideal_thinker(create):
+    said = {seed: ideas(create("--person", str(seed), "uses", "벽돌")[1]) for seed in range(6)}
+    assert said[3] == ideas(create("--person", "3", "uses", "벽돌")[1])
+    assert any(one != ideas(create("uses", "벽돌")[1]) for one in said.values())
+    assert thinker(argparse.Namespace(person=3, kind="uses"))[0] == person(random.Random("person 3"))
 
 
 @pytest.mark.parametrize("args, reason", [
-    (("uses", "없는말"), "'없는말': 기억에 없는 말입니다. 영어로"),
-    (("uses", "zzz"), "'zzz': 기억에 없는 말입니다"),
+    (("uses", "없는말"), "'없는말': 기억에 없는 물건입니다. 영어로"),
+    (("uses", "zzz"), "'zzz': 기억에 없는 물건입니다"),
+    (("uses", "석공"), "'석공': 사람은 물건이 아니라서"),
+    (("uses", "mason"), "'mason': 사람은 물건이 아니라서"),
+    (("uses", "힘"), "'힘': 기억에 없는 물건입니다"),
+    (("free", "mason"), "'mason': 연상 자료에 없는 말입니다"),
     (("link", "김치"), "둘 이상"),
+    (("link", "김치", "김치"), "서로 다른 낱말이 둘 이상"),
     (("link", "김치", "cake"), "모두 한국어로 적거나 모두 영어로"),
     (("link", "김치", "뷁뷁"), "'뷁뷁'"),
     (("--cut", "ctx-H:ctx-4", "uses", "벽돌"), "--cut ctx-H:ctx-4: 구조에 없는 연결입니다"),
@@ -99,34 +184,93 @@ def test_what_cannot_be_asked_exits_2_with_the_reason(create, args, reason):
     assert reason in err
 
 
-def test_a_missing_memory_says_how_to_make_one(cli, tmp_path):
-    code, out, err = cli("create", "--memory", str(tmp_path / "none.sqlite"), "uses", "벽돌")
+@pytest.mark.parametrize("name, holds, reason", [("none.sqlite", None, "없습니다"), ("text.sqlite", b"not a memory", "읽을 수 없습니다"), ("empty.sqlite", b"", "읽을 수 없습니다")])
+def test_a_missing_or_broken_memory_says_how_to_make_one(cli, tmp_path, name, holds, reason):
+    if holds is not None:
+        (tmp_path / name).write_bytes(holds)
+    code, out, err = cli("create", "--memory", str(tmp_path / name), "uses", "벽돌")
     assert (code, out) == (2, "")
-    assert "tools/fetch_creative.py" in err and "tools/build_creative.py" in err
+    assert reason in err and "tools/fetch_creative.py" in err and "tools/build_creative.py" in err
+
+
+def test_the_memory_may_lie_anywhere(cli, memory_file, tmp_path):
+    odd = tmp_path / "a#b?c %41"
+    odd.mkdir()
+    memory_file.rename(odd / "memory.sqlite")
+    assert cli("create", "--memory", str(odd / "memory.sqlite"), "uses", "벽돌")[0] == 0
+    assert sorted(p.name for p in odd.iterdir()) == ["memory.sqlite"]
+
+
+def test_without_the_role_the_command_says_which_file_is_missing(cli, data, memory_file):
+    (data / "roles" / "creative_thinking.toml").unlink()
+    code, out, err = cli("create", "--memory", str(memory_file), "uses", "벽돌", data=data)
+    assert (code, out) == (2, "") and "roles/creative_thinking.toml" in err
+
+
+# ---- what a question is about
+
+
+@pytest.mark.parametrize("asked, word", [("brick", "brick"), ("Bricks", "brick"), ("door stop", "doorstop"), ("door-stops", "doorstop"), ("hat", "hat"), ("cheese", "cheese"), ("nothing", None)])
+def test_a_question_finds_its_word_however_it_is_spelled(memory, asked, word):
+    found = spelled(memory, asked, subject(memory, "uses"))
+    assert (memory.texts[found] if found else None) == word
+
+
+def test_of_two_spellings_the_one_with_more_to_tell_counts_and_a_plural_stands_for_itself_if_it_can(memory_file):
+    db = sqlite3.connect(memory_file)
+    row = db.execute("select noun, cat, freq, conc, vec from word where text = 'brick'").fetchone()
+    db.executemany("insert into word values (?, ?, ?, ?, ?, ?, ?)", [(901, "sto ne", *row), (902, "stones", *row), (903, "bricks", *row)])
+    db.execute("insert into served values ('text', 902, (select id from word where text = 'hat'), 1)")
+    db.commit()
+    memory = Memory(memory_file)
+    find = lambda text: memory.texts[spelled(memory, text, subject(memory, "uses"))]
+    assert find("sto ne") == find("stone") == "stone"
+    assert find("stones") == "stones" and find("bricks") == "brick"
+
+
+@pytest.mark.parametrize("lacks", ["vec = null", "conc = 2.0", "cat = 18"])
+def test_a_question_about_uses_needs_an_object_with_a_meaning(cli, memory_file, lacks):
+    db = sqlite3.connect(memory_file)
+    db.execute(f"update word set {lacks} where text = 'cheese'")
+    db.commit()
+    assert cli("create", "--memory", str(memory_file), "uses", "cheese")[0] == 2
 
 
 # ---- Korean names
 
 
-def test_the_name_made_by_hand_goes_before_the_dictionary(memory_file):
-    memory = Memory(memory_file)
+def test_the_name_made_by_hand_goes_before_the_dictionary(memory):
+    known = subject(memory, "uses")
     assert korean.korean(memory, memory.find("doorstop")) == "문 버팀쇠"
     assert korean.korean(memory, memory.find("stone")) == "돌"
     assert korean.korean(memory, memory.find("dog")) is None
-    assert [memory.texts[s.word] for s in korean.senses(memory, "문버팀쇠")] == ["doorstop"]
-    assert [memory.texts[s.word] for s in korean.senses(memory, "빵")] == ["bread"]  # only the other dictionary has it
+    assert [memory.texts[s.word] for s in korean.senses(memory, "문버팀쇠", known)] == ["doorstop"]
+    assert [memory.texts[s.word] for s in korean.senses(memory, "빵", known)] == ["bread"]  # only the other dictionary has it
 
 
-def test_of_two_things_with_one_name_the_better_known_comes_first_unless_the_table_says_otherwise(memory_file, monkeypatch):
-    memory, table = Memory(memory_file), {"names": {"doorstop": "물건", "stone": "물건"}, "asked": {}}
+def test_of_two_things_with_one_name_the_better_known_comes_first_unless_the_table_says_otherwise(memory, monkeypatch):
+    table = {"names": {"doorstop": "물건", "stone": "물건"}, "asked": {}}
     monkeypatch.setattr(korean, "hand", lambda: table)
-    found = lambda: [memory.texts[s.word] for s in korean.senses(memory, "물건")]
+    found = lambda: [memory.texts[s.word] for s in korean.senses(memory, "물건", subject(memory, "uses"))]
     assert found() == ["stone", "doorstop"]  # texts say what a stone served as, and nothing of the doorstop
-    table["asked"]["물건"] = "doorstop"
-    assert found() == ["doorstop", "stone"]
+    table["asked"]["물건"] = ["build", "doorstop"]
+    memory.conc[memory.find("build")] = 1.0
+    assert found() == ["doorstop", "stone"]  # the first that the question can be about
+    table["asked"]["물건"] = ["build"]
+    assert found() == []  # what the table says is final
 
 
-@pytest.mark.parametrize("word, right", [("벽돌", "벽돌이"), ("의자", "의자가"), ("벽돌(brick)", "벽돌(brick)이"), ("의자(chair)", "의자(chair)가"), ("tarp", "tarp이"), ("shoe", "shoe가")])
+def test_first_words_can_be_asked_of_what_is_no_thing(create, memory, monkeypatch):
+    memory.conc[memory.find("cheese")] = 1.0
+    assert subject(memory, "uses")(memory.find("cheese")) is None and subject(memory, "free")(memory.find("cheese"))
+    code, out, _ = create("free", "치즈")
+    assert code == 0 and out.startswith("물음  치즈(cheese) 하면 떠오르는 낱말\n") and "생각  흔한 쪽  " in out
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"cheese": "말", "house": "말", "stone": "말"}, "asked": {}})
+    assert [memory.texts[s.word] for s in korean.senses(memory, "말", subject(memory, "free"), nouns=False)] == ["house", "cheese"]  # more words lead to a house, none to a stone
+
+
+@pytest.mark.parametrize("word, right", [("벽돌", "벽돌이"), ("의자", "의자가"), ("벽돌(brick)", "벽돌(brick)이"), ("의자(chair)", "의자(chair)가"),
+                                         ("brick", "brick이"), ("Bottle", "Bottle이"), ("ring", "ring이"), ("ruler", "ruler가"), ("box", "box가"), ("belt", "belt가"), ("shoe", "shoe가")])
 def test_the_particle_follows_the_last_sound(word, right):
     assert korean.with_particle(word, "이", "가") == right
 
@@ -135,10 +279,10 @@ def test_the_table_made_by_hand_is_korean_and_says_nothing_twice():
     table = tomllib.loads(korean.HAND.read_text(encoding="utf-8"))
     assert set(table) == {"names", "asked"}
     assert all(korean.HANGUL.search(ko) for ko in [*table["names"].values(), *table["asked"]])
-    assert not any(korean.HANGUL.search(en) for en in [*table["names"], *table["asked"].values()])
+    assert not any(korean.HANGUL.search(en) for en in [*table["names"], *sum(table["asked"].values(), [])])
 
 
 @pytest.mark.skipif(not MEMORY.exists(), reason="no memory file; run tools/fetch_creative.py and tools/build_creative.py")
 def test_the_real_memory_knows_every_word_of_the_table():
     memory, table = Memory(MEMORY), korean.hand()
-    assert [en for en in [*table["names"], *table["asked"].values()] if en not in memory.ids] == []
+    assert [en for en in [*table["names"], *sum(table["asked"].values(), [])] if en not in memory.ids] == []

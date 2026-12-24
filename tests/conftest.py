@@ -40,22 +40,29 @@ WORDS = {
     "chocolate": (0, 9, 1, 0, 0), "army": (1, 0, 1, 3, 0), "brick": (7, 0, 0, 3, 0), "stone": (6, 0, 0, 4, 1), "doorstop": (4, 0, 0, 5, 0),
     "paperweight": (2, 0, 0, 7, 0), "hat": (0, 0, 9, 1, 0), "cap": (0, 0, 9, 1.2, 0), "wall": (9, 0, 0, 2, 0), "dog": (1, 1, 0, 0, 9),
     "bread": (0, 8, 0, 1, 0), "hammer": (1, 0, 0, 9, 0), "stop": (1, 0, 0, 2, 1), "hold": (0, 0, 2, 4, 0), "build": (8, 0, 0, 4, 0),
+    "anvil": (0, 0, 0, 5, 9), "shelf": (9, 0, 7, 0, 0), "rack": (0, 5, 9, 0, 0), "block": (9, 0, 0, 0, 9), "mason": (6, 0, 0, 4, 3),
 }
 EDGES = [  # kind, from, to, strength
     ("comp", "cottage", "cheese", 1), ("comp", "swiss", "cheese", 1), ("comp", "cheese", "cake", 1), ("comp", "swiss", "army", 1),
     ("comp", "chocolate", "cake", 1), ("comp", "swiss", "chocolate", 1), ("assoc", "cottage", "house", 0.5), ("assoc", "cake", "chocolate", 0.3),
     ("assoc", "house", "cottage", 0.2), ("assoc", "bread", "cheese", 0.2), ("assoc", "brick", "wall", 0.6), ("assoc", "hat", "cap", 0.4),
-    ("assoc", "brick", "house", 0.2), ("act", "brick", "build", 0.7), ("act", "brick", "stop", 0.1), ("made", "brick", "stone", 1), ("made", "wall", "stone", 1),
+    ("assoc", "brick", "house", 0.2), ("assoc", "hold", "hat", 0.1), ("assoc", "hold", "hammer", 0.1), ("assoc", "hold", "shelf", 0.1),
+    ("assoc", "stop", "dog", 0.1), ("assoc", "stop", "anvil", 0.1), ("act", "brick", "build", 0.7), ("act", "brick", "stop", 0.1), ("made", "brick", "stone", 1), ("made", "wall", "stone", 1),
 ]
 SERVED = [  # who says so, what served, as what, how many say so
     ("people", "stone", "doorstop", 9), ("people", "hat", "doorstop", 1), ("people", "stone", "paperweight", 5), ("people", "brick", "paperweight", 30),
     ("people", "cake", "hat", 1), ("people", "cake", "cap", 1), ("people", "stone", "wall", 3),
     ("text", "brick", "doorstop", 7), ("text", "brick", "house", 4), ("text", "stone", "doorstop", 5), ("text", "stone", "hammer", 4),
     ("text", "bread", "doorstop", 3), ("text", "bread", "dog", 2), ("text", "hat", "cap", 9),
+    ("text", "brick", "shelf", 40), ("text", "stone", "shelf", 20), ("text", "brick", "rack", 40), ("text", "stone", "rack", 20),
+    ("text", "brick", "block", 40), ("text", "stone", "block", 20), ("text", "brick", "anvil", 4), ("people", "stone", "anvil", 90),
 ]
-THINGS = ("brick", "stone", "doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "dog", "bread")
-KOREAN = {"brick": "벽돌", "stone": "돌", "hat": "모자", "wall": "벽", "house": "집", "cheese": "치즈", "bread": "빵"}
-SENSES = [("벽돌", "brick", "집을 짓는 네모난 돌."), ("돌", "stone", "바위의 조각."), ("모자", "hat", "머리에 쓰는 것."), ("모자", "cap", "챙이 있는 것.")]
+THINGS = ("brick", "stone", "doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "dog", "bread", "anvil", "shelf", "rack", "block", "mason")
+KOREAN = {"brick": "벽돌", "stone": "돌", "hat": "모자", "wall": "벽", "house": "집", "cheese": "치즈", "bread": "빵", "shelf": "선반", "rack": "선반", "block": "벽돌", "mason": "석공"}
+SENSES = [  # Korean, how hard a word (1 to 3), which sense of the entry, English, what it means
+    ("벽돌", 1, 0, "brick", "집을 짓는 네모난 돌."), ("돌", 1, 0, "stone", "바위의 조각."), ("모자", 1, 0, "hat", "머리에 쓰는 것."), ("모자", 1, 0, "cap", "챙이 있는 것."),
+    ("석공", 3, 0, "mason", "돌을 다루는 사람."), ("전돌", 3, 0, "brick", "바닥에 까는 벽돌."), ("힘", 1, 1, "hammer", "(비유적으로) 밀어붙이는 것."),
+]
 COMPOUNDS = [("김치", "찌개"), ("된장", "찌개"), ("부대", "찌개"), ("배추", "김치")]
 
 
@@ -67,7 +74,7 @@ def memory_file(tmp_path):
     db.executescript(SCHEMA + INDEX)
     ids = {w: n for n, w in enumerate(WORDS, 1)}
     vectors = {w: unit(list(map(float, v))) for w, v in WORDS.items()}
-    db.executemany("insert into word values (?, ?, 1, 6, 3, 4.5, ?)", [(ids[w], w, blob(v)) for w, v in vectors.items()])
+    db.executemany("insert into word values (?, ?, 1, ?, 3, 4.5, ?)", [(ids[w], w, 18 if w == "mason" else 6, blob(v)) for w, v in vectors.items()])
     db.executemany("insert into edge values (?, ?, ?, ?)", [(k, ids[a], ids[b], w) for k, a, b, w in EDGES])
     db.executemany("insert into use values (?, ?, 'test')", [(ids["brick"], "build a wall")])
     middle = [statistics.fmean(c) for c in zip(*vectors.values())]
@@ -83,9 +90,10 @@ def memory_file(tmp_path):
     about = {"middle": middle, "taste": [0.0] * 5, "body": {"large": [[1.0, 0, 0, 0, 0], 0.4]}}
     db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in about.items()])
     takes = {"doorstop": (-0.5, unit([1.0, 0, 0, 2.0, 0])), "cap": (-0.5, unit([0, 0, 1.0, 0, 0]))}
+    takes |= {thing: (start, unit([1.0, 0, 0, 2.0, 0])) for thing, start in (("anvil", 7.0), ("shelf", 2.0), ("rack", 2.0), ("block", 3.0))}
     db.executemany("insert into takes values (?, ?, ?)", [(ids[use], start, blob(v)) for use, (start, v) in takes.items()])
     db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in KOREAN.items()])
-    db.executemany("insert into ko values (?, '명사', 1, 0, ?, '', ?, ?)", [(ko, en, gloss, en) for ko, en, gloss in SENSES])
+    db.executemany("insert into ko values (?, '명사', ?, ?, ?, '', ?, ?)", [(ko, level, sense, en, gloss, en) for ko, level, sense, en, gloss in SENSES])
     nouns = {ko: n for n, ko in enumerate(("김치", "된장", "배추", "부대", "찌개"), len(ids) + 1)}
     db.executemany("insert into word values (?, ?, 0, 0, 0, 0, null)", [(n, ko) for ko, n in nouns.items()])
     db.executemany("insert into edge values ('comp', ?, ?, 1)", [(nouns[a], nouns[b]) for a, b in COMPOUNDS])

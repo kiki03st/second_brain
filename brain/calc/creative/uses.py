@@ -24,6 +24,7 @@ from brain.calc.creative.memory import Memory
 from brain.calc.creative.think import Mind, Task, soft, think
 
 WAYS = ("text", "people", "traits")
+SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "part", "prop")}  # the kinds of reason each way goes by
 WIDE = 300  # things a way brings to mind at most
 LIKE = 8  # how much more another object counts the more it is like the one asked about
 NEAREST = 400  # other objects that count at most
@@ -46,7 +47,7 @@ class Reason:
 
     kind: str  # "text": the object served so, "like": the other thing did, "people": it was turned into that, or "made", "part", "prop": both have the other
     other: int | None = None
-    n: int = 0  # texts or people that say so
+    n: int = 0  # texts or answers of people that say so
 
 
 @lru_cache(maxsize=512)
@@ -94,7 +95,7 @@ FINDERS = {"text": text, "people": people, "traits": traits}
 
 
 def itself(memory: Memory, object: int, thing: int) -> bool:
-    """The object, under this name or another ("bulb" for "lightbulb"), or a kind of it ("cowboy hat", "sandbox")."""
+    """The object or a kind of it, as far as the spelling tells: "bulb" for "lightbulb", "cowboy hat" for "hat"."""
     name, other = (memory.texts[i].replace(" ", "") for i in (object, thing))
     if name.endswith(other) or other == name + "s":
         return True
@@ -138,20 +139,23 @@ def worth(memory: Memory, object: int, thing: int) -> float:
     return soft(WORTH["start"] + sum(WORTH[k] * x for k, x in clues(memory, object, thing).items()))
 
 
-def why(memory: Memory, object: int, thing: int) -> list[Reason]:
-    """Everything that speaks for the idea, what weighs most first within its kind."""
+def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
+    """Everything that speaks for the idea. First what belongs to the way it was found, then texts, people and traits."""
     out = [Reason("text", None, n)] if (n := memory.served("text", object).get(thing)) else []
     for kind, source in (("like", "text"), ("people", "people")):
         gave = {x: w * math.log1p(k) for x, w in likest(memory, object, source).items() if (k := memory.served(source, x).get(thing))}
         if gave:
             best = max(gave, key=lambda x: (gave[x], -x))
             out.append(Reason(kind, best, memory.served(source, best)[thing]))
-    for kind in ("made", "part", "prop"):
+    traits = {}
+    for kind in SHOWN["traits"]:
         theirs = memory.out(kind, thing)
         both = {t: w * theirs[t] / math.log(2 + len(memory.into(kind, t))) for t, w in memory.out(kind, object).items() if t in theirs}
         if both:
-            out.append(Reason(kind, max(both, key=lambda t: (both[t], -t))))
-    return out
+            best = max(both, key=lambda t: (both[t], -t))
+            traits[Reason(kind, best)] = both[best]
+    out += sorted(traits, key=lambda r: -traits[r])
+    return sorted(out, key=lambda r: r.kind not in SHOWN.get(way, ()))
 
 
 def like(memory: Memory, a: int, b: int) -> float:

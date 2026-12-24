@@ -45,7 +45,7 @@ import ridge
 from creative_answers import LIGHT, ratings, thing
 from emit import CACHE
 
-from brain.calc.creative.memory import INDEX, SCHEMA, Memory, blob, numbers, unit
+from brain.calc.creative.memory import INDEX, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
 from brain.calc.creative.words import GRAMMAR, tokens
 
 KINDS = {
@@ -74,7 +74,6 @@ PURPOSE = re.compile(
     r"often |typically )?(for|to|as)\s+([^;\"(),.]+)"
 )
 HANGUL = re.compile("[가-힣][가-힣 ]*")
-PERSON = 18  # WordNet's field of nouns for people
 # Kinds of thing, and words, that no object should be turned into.
 HARM = ("explosive device", "explosive", "instrument of execution"), ("noose", "strangulation", "cocaine", "heroin", "meth", "methamphetamine")
 BAD = re.compile(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]")
@@ -372,7 +371,7 @@ def store(m: Draft, got) -> None:
 def nameable(db: sqlite3.Connection) -> list[int]:
     """Nouns for what one can see or touch."""
     return [i for i, w, noun, conc in db.execute("select id, text, noun, conc from word where vec is not null order by id")
-            if noun >= 0.03 and conc >= 3.5 and w not in LIGHT]
+            if noun >= 0.03 and conc >= SOLID and w not in LIGHT]
 
 
 def skills(m: Draft, src: Path) -> None:

@@ -34,6 +34,8 @@ create index ko_en on ko (en);
 """
 
 Vector = list[float]
+SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
+MADE, PERSON = 6, 18  # WordNet's fields of nouns for things people made and for people
 FEW = 5.0  # added to the length of a row, so that two things with one use in common are not the same
 
 
@@ -55,7 +57,7 @@ class Memory:
         path = Path(path)
         if not path.exists():
             raise FileNotFoundError(path)
-        self.db = sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
+        self.db = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True, check_same_thread=False)
         self.ids: dict[str, int] = {}
         self.texts: dict[int, str] = {}
         self.noun: dict[int, float] = {}
@@ -87,7 +89,7 @@ class Memory:
         self.body = lru_cache(maxsize=65536)(self._body)
 
     def find(self, text: str) -> int | None:
-        """The word's id. "paper clip" and "paperclip" find each other, "forks" finds "fork"."""
+        """The word's id. What the memory does not have as it is written is looked up without its spaces, then as a plural."""
         text = " ".join(text.lower().split())
         for t in (text, text.replace(" ", ""), *singulars(text)):
             if t in self.ids:

@@ -211,6 +211,9 @@ def test_an_idea_says_what_brought_it_to_mind(memory):
     assert why("doorstop") == [uses.Reason("text", None, 7), uses.Reason("like", stone, 5), uses.Reason("people", stone, 9)]
     assert why("paperweight") == [uses.Reason("people", stone, 5)]  # not the thirty who said it of the brick
     assert why("wall") == [uses.Reason("people", stone, 3), uses.Reason("made", stone)]
+    along = lambda way: [r.kind for r in uses.why(memory, brick, memory.find("doorstop"), way)]
+    assert along("text") == ["text", "like", "people"] and along("people") == ["people", "text", "like"]  # what it was found by first
+    assert [r.kind for r in uses.why(memory, brick, memory.find("wall"), "traits")] == ["made", "people"]
 
 
 def test_the_judge_finds_the_usual_use_less_original(memory):
@@ -241,8 +244,8 @@ def test_the_gain_decides_how_common_the_first_word_is(memory):
     first = lambda gain: [free.say(memory, brick, Mind(gain=gain), random.Random(n)) for n in range(60)]
     assert set(first(30.0)) == {"wall"}
     assert set(first(-30.0)) == {"house"}
-    steps = [free.farness(memory, memory.find("cottage"), g) for g in (-3, 0, 3)]
-    assert steps == sorted(steps, reverse=True) or steps == sorted(steps)
+    far, even, close = (free.farness(memory, brick, g) for g in (-3, 0, 3))
+    assert far > even > close  # a brick leads to a wall more than to a house, and means more nearly the same
 
 
 def test_people_stay_within_reason_and_a_seed_is_a_person():
@@ -256,7 +259,7 @@ def test_people_stay_within_reason_and_a_seed_is_a_person():
 
 
 def test_words_are_found_in_their_other_spellings(memory):
-    assert memory.find("Door Stop") == memory.find("doorstops") == memory.find("doorstop")
+    assert memory.texts[memory.find("Door Stop")] == memory.texts[memory.find("doorstops")] == "doorstop"
     assert memory.find("nothing") is None
 
 
