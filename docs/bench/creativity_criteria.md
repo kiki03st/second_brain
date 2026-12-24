@@ -621,3 +621,27 @@ to apply, so no answer and no table of answers is committed.
 
 The value has no mark. Without it the crowd names a little more of what people had (-0.003 lost) and people like these a little less (0.024
 [-0.009, 0.054] of a standard deviation). That is about even odds on 26 beginnings, and a test that passes by luck says nothing.
+
+**Measured on the confirming half, read once** (`runs/creative/like_confirm.json`). Every criterion that had been fixed is met.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| L1 | 0.25; 20 of 26 | 0.414 [0.260, 0.614] (crowd and a person 0.0090, two people 0.0217, other beginnings 0.0006); 22 of 26 | passes | yes |
+| L2 | 0.70 | 0.769 [0.732, 0.801], the lowest beginning 0.48 | passes | a little better |
+| L3 | above 0 | +0.153 [0.074, 0.231], 630 short answers | passes | yes, weaker |
+| L4 | above 0 | +0.052 [0.009, 0.113] | passes | by little, half of what the choosing half gave |
+| L5 search | above 0 | 0.027 [0.017, 0.039] | passes | yes |
+| L5 judge | above 0 | 0.010 [0.006, 0.015] | passes | yes |
+| L5 switch | above 0 | 0.009 [0.005, 0.014] | passes | yes |
+
+Without a mark: without the value the crowd names as much of what people had (-0.002 lost [-0.005, 0.000]), and people like it less by 0.032
+[0.003, 0.061] of a standard deviation. The three instances give a part of 0.46 [0.16, 0.85].
+
+What the numbers do not say:
+
+- Two of the crowd say the same with a chance of 0.055, two people with 0.022. The crowd is still too much of one mind here.
+- The thinker's likenesses are no better than people's. 35 of 260 were among people's short answers, and people marked those 1.2 points
+  lower than the others, with a standard error of 0.8. About the 225 that nobody had the marks say nothing.
+- People mark a thing the lower the better it goes with the quality (-0.18 [-0.28, -0.07]). The judge asks for exactly that, so it
+  keeps out nonsense and does not look for what people admire.
+- Everything was measured in English. The Korean questions go through a dictionary and a table made by hand.

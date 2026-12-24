@@ -1,0 +1,901 @@
+{
+ "agree": {
+  "L1": {
+   "beginnings": 26,
+   "crowd says what a person says": 0.009,
+   "two people say the same": 0.0217,
+   "crowd says what a person says of another beginning": 0.0006,
+   "part": 0.4145,
+   "95%": [
+    0.2603,
+    0.6137
+   ],
+   "beginnings where its own is above the others": 22,
+   "two of the crowd say the same": 0.0546
+  },
+  "L4 without the books": 0.363,
+  "L4 lost": 0.0515,
+  "L4 95%": [
+   0.0086,
+   0.1127
+  ],
+  "L1 ideas": {
+   "ancient ruins": [
+    "fossil",
+    "temple",
+    "city",
+    "dinosaur",
+    "art",
+    "village",
+    "tomb",
+    "monument",
+    "pottery",
+    "building",
+    "land",
+    "kingdom"
+   ],
+   "bright light": [
+    "star",
+    "flash",
+    "sun",
+    "day",
+    "lightning",
+    "bird",
+    "sunshine",
+    "glow",
+    "jewel",
+    "orange",
+    "lamp",
+    "flame"
+   ],
+   "calm beach": [
+    "sedative",
+    "pond",
+    "storm",
+    "death",
+    "lake",
+    "sleeping",
+    "mill",
+    "mirror",
+    "clock",
+    "breath",
+    "sea",
+    "water"
+   ],
+   "difficult puzzle": [
+    "hiccup",
+    "step",
+    "childbirth",
+    "mechanics",
+    "test",
+    "matter",
+    "day",
+    "spelling",
+    "mine",
+    "art",
+    "passage",
+    "lot"
+   ],
+   "dry desert": [
+    "towel",
+    "bone",
+    "powder",
+    "raisin",
+    "dandruff",
+    "martini",
+    "sawdust",
+    "biscuit",
+    "moisture",
+    "umbrella",
+    "cotton",
+    "skin"
+   ],
+   "easy task": [
+    "breeze",
+    "rider",
+    "pie",
+    "facility",
+    "money",
+    "pedal",
+    "chair",
+    "straw",
+    "fluid",
+    "setup",
+    "breathing",
+    "cradle"
+   ],
+   "fast horse": [
+    "speed",
+    "microwave",
+    "car",
+    "rocket",
+    "cheetah",
+    "lightning",
+    "jet",
+    "computer",
+    "fleet",
+    "motorcycle",
+    "flash",
+    "motion"
+   ],
+   "fresh fruit": [
+    "mint",
+    "daisy",
+    "air",
+    "fridge",
+    "day",
+    "air conditioning",
+    "water",
+    "spring",
+    "menthol",
+    "smell",
+    "rose",
+    "carpet"
+   ],
+   "full glass": [
+    "tick",
+    "brim",
+    "moon",
+    "boot",
+    "egg",
+    "load",
+    "contents",
+    "room",
+    "house",
+    "filling",
+    "dressing",
+    "stomach"
+   ],
+   "green grass": [
+    "emerald",
+    "leek",
+    "orange",
+    "money",
+    "broccoli",
+    "lizard",
+    "cabbage",
+    "frog",
+    "sea",
+    "grape",
+    "pickle",
+    "jade"
+   ],
+   "happy baby": [
+    "glow",
+    "lark",
+    "laughter",
+    "day",
+    "sunshine",
+    "whistling",
+    "graduation",
+    "cry",
+    "trigger",
+    "wedding",
+    "award",
+    "king"
+   ],
+   "heavy rain": [
+    "ton",
+    "anchor",
+    "load",
+    "metal",
+    "sledgehammer",
+    "anvil",
+    "light",
+    "iron",
+    "stone",
+    "cannon",
+    "brick",
+    "elephant"
+   ],
+   "high mountain": [
+    "ceiling",
+    "marijuana",
+    "school",
+    "graduation",
+    "helium",
+    "college",
+    "loft",
+    "kite",
+    "ladder",
+    "shoulder",
+    "stool",
+    "tower"
+   ],
+   "hot tea": [
+    "fire",
+    "heat",
+    "flame",
+    "furnace",
+    "inferno",
+    "oven",
+    "radiator",
+    "piping",
+    "climate",
+    "stove",
+    "lava",
+    "sun"
+   ],
+   "important meeting": [
+    "teeth",
+    "head",
+    "monument",
+    "money",
+    "vault",
+    "message",
+    "matter",
+    "environment",
+    "thumb",
+    "product",
+    "key",
+    "document"
+   ],
+   "modern building": [
+    "microwave",
+    "space",
+    "picture",
+    "dance",
+    "art",
+    "poetry",
+    "architecture",
+    "armchair",
+    "furniture",
+    "plastic",
+    "jazz",
+    "decor"
+   ],
+   "noisy party": [
+    "flock",
+    "noise",
+    "rattling",
+    "boiler",
+    "siren",
+    "street",
+    "crow",
+    "room",
+    "shouting",
+    "traffic",
+    "thumping",
+    "snoring"
+   ],
+   "old book": [
+    "wrinkle",
+    "hag",
+    "rot",
+    "shack",
+    "dinosaur",
+    "castle",
+    "fossil",
+    "prune",
+    "nation",
+    "attic",
+    "town",
+    "dirt"
+   ],
+   "quiet street": [
+    "library",
+    "church",
+    "mouse",
+    "meow",
+    "chime",
+    "noise",
+    "grave",
+    "monastery",
+    "chapel",
+    "hideaway",
+    "countryside",
+    "swan"
+   ],
+   "short bridge": [
+    "paragraph",
+    "haircut",
+    "shorts",
+    "weekend",
+    "skirt",
+    "elf",
+    "day",
+    "nap",
+    "month",
+    "stub",
+    "sentence",
+    "inch"
+   ],
+   "soft pillow": [
+    "putty",
+    "skin",
+    "fur",
+    "flesh",
+    "carpet",
+    "suede",
+    "tissue",
+    "butter",
+    "wool",
+    "silk",
+    "conditioner",
+    "firm"
+   ],
+   "sweet candy": [
+    "glucose",
+    "honey",
+    "song",
+    "fragrance",
+    "bitters",
+    "nectarine",
+    "peach",
+    "sugar",
+    "rose",
+    "taste",
+    "tangerine",
+    "molasses"
+   ],
+   "thick fog": [
+    "cream",
+    "rope",
+    "plank",
+    "layer",
+    "molasses",
+    "cardboard",
+    "porridge",
+    "syrup",
+    "slab",
+    "wood",
+    "sweater",
+    "thigh"
+   ],
+   "thin air": [
+    "foil",
+    "wafer",
+    "string",
+    "twig",
+    "stick",
+    "strand",
+    "layer",
+    "pencil",
+    "sheet",
+    "waist",
+    "tail",
+    "wire"
+   ],
+   "tight jeans": [
+    "grip",
+    "drum",
+    "hose",
+    "knot",
+    "stiff",
+    "belt",
+    "swimsuit",
+    "skirt",
+    "rope",
+    "skin",
+    "strings",
+    "pants"
+   ],
+   "wide ocean": [
+    "boulevard",
+    "angle",
+    "road",
+    "nation",
+    "chin",
+    "beam",
+    "load",
+    "head",
+    "front",
+    "river",
+    "shoulder",
+    "round"
+   ]
+  },
+  "instances": {
+   "beginnings": 3,
+   "crowd says what a person says": 0.0086,
+   "two people say the same": 0.0186,
+   "crowd says what a person says of another beginning": 0.0004,
+   "part": 0.4629,
+   "95%": [
+    0.1557,
+    0.8468
+   ],
+   "beginnings where its own is above the others": 3,
+   "two of the crowd say the same": 0.0378
+  },
+  "instances ideas": {
+   "fun": [
+    "party",
+    "weekend",
+    "game",
+    "carnival",
+    "dance",
+    "camp",
+    "concert",
+    "festival",
+    "circus",
+    "toy",
+    "high school",
+    "plaything"
+   ],
+   "soft": [
+    "pillow",
+    "silk",
+    "cotton",
+    "cushion",
+    "fur",
+    "velvet",
+    "bed",
+    "suede",
+    "skin",
+    "sofa",
+    "feather",
+    "cloud"
+   ],
+   "tasty": [
+    "meal",
+    "pizza",
+    "morsel",
+    "meat",
+    "sandwich",
+    "sauce",
+    "chocolate",
+    "cheese",
+    "bread",
+    "dish",
+    "juice",
+    "flavor"
+   ]
+  }
+ },
+ "judge": {
+  "L2": 0.7687,
+  "95%": [
+   0.7321,
+   0.8013
+  ],
+  "beginnings": 26,
+  "lowest": 0.4825
+ },
+ "marks": {
+  "answers, beginnings": [
+   630,
+   26
+  ],
+  "L3 far from the topic": 0.1526,
+  "L3 95%": [
+   0.074,
+   0.2307
+  ],
+  "goes with the quality": -0.1754,
+  "its 95%": [
+   -0.2848,
+   -0.07
+  ]
+ },
+ "stages": {
+  "table": {
+   "nothing": {
+    "had": 0.0785,
+    "mark": 0.1145
+   },
+   "search": {
+    "had": 0.0512,
+    "mark": 0.1634
+   },
+   "judge": {
+    "had": 0.0686,
+    "mark": 0.0804
+   },
+   "value": {
+    "had": 0.0806,
+    "mark": 0.0826
+   },
+   "switch": {
+    "had": 0.0693,
+    "mark": 0.1186
+   }
+  },
+  "had lost without search": [
+   0.0272,
+   0.0166,
+   0.0387,
+   22
+  ],
+  "mark lost without search": [
+   -0.0489,
+   -0.1516,
+   0.0626,
+   9
+  ],
+  "had lost without judge": [
+   0.0099,
+   0.0056,
+   0.0151,
+   22
+  ],
+  "mark lost without judge": [
+   0.0341,
+   0.0065,
+   0.0632,
+   15
+  ],
+  "had lost without value": [
+   -0.0022,
+   -0.0046,
+   0.0002,
+   6
+  ],
+  "mark lost without value": [
+   0.0319,
+   0.0034,
+   0.0611,
+   15
+  ],
+  "had lost without switch": [
+   0.0091,
+   0.0045,
+   0.014,
+   19
+  ],
+  "mark lost without switch": [
+   -0.0041,
+   -0.039,
+   0.0348,
+   12
+  ]
+ },
+ "thinker": {
+  "ideas": {
+   "ancient ruins": [
+    "fossil",
+    "pottery",
+    "art",
+    "dinosaur",
+    "chariot",
+    "temple",
+    "monument",
+    "tomb",
+    "city",
+    "village"
+   ],
+   "bright light": [
+    "star",
+    "jewel",
+    "bird",
+    "flash",
+    "peacock",
+    "day",
+    "daytime",
+    "summer",
+    "bloom",
+    "spark"
+   ],
+   "calm beach": [
+    "sedative",
+    "storm",
+    "death",
+    "breathing",
+    "water",
+    "sleeping",
+    "smiling",
+    "pond",
+    "sky",
+    "surroundings"
+   ],
+   "difficult puzzle": [
+    "childbirth",
+    "test",
+    "step",
+    "passage",
+    "matter",
+    "course",
+    "lot",
+    "individual",
+    "day",
+    "hurdle"
+   ],
+   "dry desert": [
+    "towel",
+    "bone",
+    "powder",
+    "skin",
+    "cleaning",
+    "dandruff",
+    "sherry",
+    "biscuit",
+    "hay",
+    "sawdust"
+   ],
+   "easy task": [
+    "rider",
+    "breeze",
+    "pie",
+    "trip",
+    "phone",
+    "money",
+    "flow",
+    "facility",
+    "chair",
+    "talking"
+   ],
+   "fast horse": [
+    "microwave",
+    "pulse",
+    "jet",
+    "flow",
+    "flash",
+    "rocket",
+    "fleet",
+    "movement",
+    "motion",
+    "computer"
+   ],
+   "fresh fruit": [
+    "air",
+    "daisy",
+    "mint",
+    "spring",
+    "breeze",
+    "carpet",
+    "fridge",
+    "breath",
+    "water",
+    "menthol"
+   ],
+   "full glass": [
+    "brim",
+    "load",
+    "moon",
+    "speed",
+    "contents",
+    "barrel",
+    "filling",
+    "stomach",
+    "tank",
+    "overflow"
+   ],
+   "fun": [
+    "party",
+    "game",
+    "weekend",
+    "carnival",
+    "dance",
+    "toy",
+    "festival",
+    "camp",
+    "concert",
+    "laughter"
+   ],
+   "green grass": [
+    "money",
+    "elf",
+    "pickle",
+    "leek",
+    "turtle",
+    "bottle",
+    "chalkboard",
+    "dollar",
+    "stoplight",
+    "goo"
+   ],
+   "happy baby": [
+    "laughter",
+    "whistling",
+    "glow",
+    "sunshine",
+    "graduation",
+    "trigger",
+    "wedding",
+    "lark",
+    "day",
+    "song"
+   ],
+   "heavy rain": [
+    "anchor",
+    "ton",
+    "load",
+    "anvil",
+    "metal",
+    "truck",
+    "sledgehammer",
+    "cannon",
+    "luggage",
+    "solid"
+   ],
+   "high mountain": [
+    "platform",
+    "helium",
+    "marijuana",
+    "salary",
+    "beam",
+    "ceiling",
+    "graduation",
+    "waist",
+    "voltage",
+    "loft"
+   ],
+   "hot tea": [
+    "inferno",
+    "radiator",
+    "flame",
+    "weather",
+    "fire",
+    "lava",
+    "climate",
+    "heat",
+    "air",
+    "asphalt"
+   ],
+   "important meeting": [
+    "money",
+    "monument",
+    "head",
+    "product",
+    "contents",
+    "works",
+    "mechanics",
+    "text",
+    "brain",
+    "links"
+   ],
+   "modern building": [
+    "dance",
+    "poetry",
+    "space",
+    "jazz",
+    "art",
+    "computer",
+    "furniture",
+    "architecture",
+    "plastic",
+    "air conditioning"
+   ],
+   "noisy party": [
+    "rattling",
+    "siren",
+    "flock",
+    "noise",
+    "humming",
+    "snoring",
+    "street",
+    "screeching",
+    "thumping",
+    "shouting"
+   ],
+   "old book": [
+    "wrinkle",
+    "hag",
+    "rot",
+    "dinosaur",
+    "shack",
+    "castle",
+    "prune",
+    "fossil",
+    "cane",
+    "attic"
+   ],
+   "quiet street": [
+    "library",
+    "mouse",
+    "church",
+    "monastery",
+    "clam",
+    "hideaway",
+    "noise",
+    "sleeping",
+    "lamb",
+    "room"
+   ],
+   "short bridge": [
+    "haircut",
+    "skirt",
+    "elf",
+    "paragraph",
+    "shorts",
+    "sleeve",
+    "book",
+    "month",
+    "nap",
+    "stub"
+   ],
+   "soft": [
+    "pillow",
+    "silk",
+    "feather",
+    "fur",
+    "skin",
+    "sponge",
+    "cloth",
+    "carpet",
+    "suede",
+    "tissue"
+   ],
+   "soft pillow": [
+    "putty",
+    "palate",
+    "cheese",
+    "flesh",
+    "firm",
+    "cloud",
+    "clay",
+    "skin",
+    "water",
+    "lamb"
+   ],
+   "sweet candy": [
+    "glucose",
+    "pea",
+    "nectarine",
+    "maiden",
+    "song",
+    "bitters",
+    "mandarin",
+    "fragrance",
+    "breath",
+    "sherry"
+   ],
+   "tasty": [
+    "meal",
+    "pizza",
+    "sauce",
+    "morsel",
+    "chocolate",
+    "meat",
+    "spice",
+    "taste",
+    "dish",
+    "juice"
+   ],
+   "thick fog": [
+    "plank",
+    "soup",
+    "cream",
+    "molasses",
+    "cardboard",
+    "wood",
+    "rope",
+    "thigh",
+    "paste",
+    "porridge"
+   ],
+   "thin air": [
+    "twig",
+    "strand",
+    "pencil",
+    "string",
+    "wafer",
+    "skeleton",
+    "sliver",
+    "paper",
+    "toothpick",
+    "waist"
+   ],
+   "tight jeans": [
+    "grip",
+    "knot",
+    "hose",
+    "drum",
+    "firm",
+    "rope",
+    "stiff",
+    "belt",
+    "skin",
+    "wound"
+   ],
+   "wide ocean": [
+    "angle",
+    "beam",
+    "boulevard",
+    "slit",
+    "frame",
+    "road",
+    "nation",
+    "load",
+    "shoulder",
+    "round"
+   ]
+  },
+  "metaphors, had too, more than a short answer": [
+   260,
+   35,
+   -1.1726,
+   0.8021
+  ]
+ }
+}
