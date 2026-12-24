@@ -152,11 +152,11 @@ def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
     path = folder(part)
     key = json.loads((path / "key.json").read_text(encoding="utf-8"))
     raters = []
-    for n in (1, 2):
-        rows = [line.split("\t") for line in (path / f"rater{n}.tsv").read_text(encoding="utf-8").splitlines() if line.strip()]
+    for file in sorted(path.glob("rater*.tsv")):
+        rows = [line.split("\t") for line in file.read_text(encoding="utf-8").splitlines() if line.strip()]
         marks = {int(r[0]): (float(r[1]), float(r[2])) for r in rows}
         if set(marks) != set(range(1, len(key) + 1)):
-            raise SystemExit(f"rater {n}: {len(marks)} marks for {len(key)} lines")
+            raise SystemExit(f"{file.name}: {len(marks)} marks for {len(key)} lines")
         raters.append([marks[i] for i in range(1, len(key) + 1)])
     return key, raters
 
