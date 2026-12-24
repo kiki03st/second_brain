@@ -645,3 +645,7 @@ What the numbers do not say:
 - People mark a thing the lower the better it goes with the quality (-0.18 [-0.28, -0.07]). The judge asks for exactly that, so it
   keeps out nonsense and does not look for what people admire.
 - Everything was measured in English. The Korean questions go through a dictionary and a table made by hand.
+
+**Repaired after the reading.** Ten names of persons by sex, kin, people or faith had been missed and still came up in likenesses, "hag" for
+an old book. They are taken out now. The same half once more, which is a check of the repair and no test: L1 0.413 [0.258, 0.615], 22 of 26;
+L2 0.769; L3 +0.153; L4 +0.050 [0.007, 0.111]; L5 0.027, 0.010, 0.009 (`bench/creative_checks.py likenesses`).
