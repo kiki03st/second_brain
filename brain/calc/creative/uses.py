@@ -28,6 +28,7 @@ SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "pa
 WIDE = 300  # things a way brings to mind at most
 LIKE = 8  # how much more another object counts the more it is like the one asked about
 NEAREST = 400  # other objects that count at most
+OFTEN, FAN = 0.35, 0.15  # what was met a hundred times as often comes to mind five times as easily; what goes with everything half as easily
 WORKS = {"start": 5.02, "told": 0.32, "served": 0.44, "alike": 0.44, "able": 0.4, "usual": 0.0, "common": -0.88, "solid": -0.48, "larger": -0.14, "new": 0.16}
 WORTH = {"start": 0.5, "told": 0.19, "served": -0.09, "alike": 0.45, "able": 0.2, "usual": -0.27, "common": -0.37, "solid": 0.52, "larger": -0.25, "new": 1.23}
 
@@ -72,12 +73,13 @@ def carried(memory: Memory, object: int, source: str) -> dict[int, float]:
 
 
 def text(memory: Memory, object: int) -> dict[int, float]:
-    """As a count and not as its logarithm: what was met twice as often comes to mind twice as easily."""
+    """As a count of texts."""
     mine, lent = memory.served("text", object), carried(memory, object, "text")
     return {t: math.expm1(lent.get(t, 0.0) + math.log1p(mine.get(t, 0))) for t in lent.keys() | mine.keys()}
 
 
 def people(memory: Memory, object: int) -> dict[int, float]:
+    """As a count of people."""
     return {t: math.expm1(s) for t, s in carried(memory, object, "people").items()}
 
 
@@ -105,11 +107,14 @@ def itself(memory: Memory, object: int, thing: int) -> bool:
 
 @lru_cache(maxsize=512)
 def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
-    """Per way the things that come to mind most easily."""
-    out = {}
+    """Per way the things that come to mind, and how strongly. A count grows into strength less and less, and what is
+    said of everything comes to mind less for this object (the exponents: bench/creative_crowd.py)."""
+    out, everywhere = {}, {"text": memory.usual, "people": memory.turned}
     for way, find in FINDERS.items():
         field = {t: s for t, s in find(memory, object).items() if t in memory.things and not itself(memory, object, t)}
         out[way] = dict(sorted(field.items(), key=lambda x: (-x[1], x[0]))[:WIDE])
+        if way in everywhere:
+            out[way] = {t: s**OFTEN / (1 + everywhere[way].get(t, 0)) ** FAN for t, s in out[way].items()}
     return out
 
 
@@ -134,9 +139,10 @@ def works(memory: Memory, object: int, thing: int) -> float:
     return soft(WORKS["start"] + sum(WORKS[k] * x for k, x in clues(memory, object, thing).items()))
 
 
-def worth(memory: Memory, object: int, thing: int) -> float:
-    """What the thing is worth as a use of the object, 0 to 1: it works, it is new, and it is this object's."""
-    return soft(WORTH["start"] + sum(WORTH[k] * x for k, x in clues(memory, object, thing).items()))
+def worth(memory: Memory, object: int, thing: int, new: bool = True) -> float:
+    """What the thing is worth as a use of the object, 0 to 1: it works, it is new, and it is this object's. Without `new`
+    nobody notices that it is."""
+    return soft(WORTH["start"] + sum(WORTH[k] * x for k, x in clues(memory, object, thing).items() if new or k != "new"))
 
 
 def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
@@ -164,11 +170,11 @@ def like(memory: Memory, a: int, b: int) -> float:
 
 
 def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng: random.Random | None = None,
-            enough: int | None = None, cut: Collection[str] = ()) -> list[Idea]:
-    """Ideas in the order they are said."""
+            enough: int | None = None, cut: Collection[str] = (), blank: float = 0.0) -> list[Idea]:
+    """Ideas in the order they are said. Besides what `think` knows, "new" can be cut: that an idea is new counts for nothing."""
     task = Task(
-        fields(memory, object), lambda t: worth(memory, object, t), lambda a, b: like(memory, a, b),
+        fields(memory, object), lambda t: worth(memory, object, t, "new" not in cut), lambda a, b: like(memory, a, b),
         lambda t: memory.out("assoc", t), lambda t: works(memory, object, t),
     )
-    found = think(task, mind, time, rng, enough, cut)
+    found = think(task, mind, time, rng, enough, cut, blank=blank)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, clues(memory, object, f.word)["new"]) for f in found if f.said]

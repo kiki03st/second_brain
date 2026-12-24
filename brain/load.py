@@ -22,6 +22,7 @@ from brain.model import (
     Network,
     Omitted,
     Port,
+    Reading,
     Region,
     Relay,
     Segment,
@@ -44,7 +45,7 @@ LAYOUT = {
 }
 """Every other roles/*.toml is a circuit role: one [role] table plus CIRCUIT_TABLES."""
 
-CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted, "trigger": Trigger, "stage": Stage}
+CIRCUIT_TABLES = {"segment": Segment, "omitted": Omitted, "trigger": Trigger, "stage": Stage, "reading": Reading}
 
 _BAD = object()
 
@@ -89,6 +90,7 @@ def _read_circuit(path, rel, errors) -> Circuit | None:
         "omitted": tuple(r for _, r in rows.get("omitted", [])),
         "triggers": tuple(r for _, r in rows.get("trigger", [])),
         "stages": tuple(r for _, r in rows.get("stage", [])),
+        "readings": tuple(r for _, r in rows.get("reading", [])),
     }
     circuit = _parse(Circuit, head, f"{rel} [role]", errors, given)
     return None if len(errors) > before else circuit
@@ -280,6 +282,7 @@ def _check(rows, circuits, errors) -> Brain:
         omitted = [(f"{rel} [[omitted]] #{i}", o) for i, o in enumerate(c.omitted, 1)]
         triggers = [(f"{rel} [[trigger]] #{i}", t) for i, t in enumerate(c.triggers, 1)]
         stages = [(f"{rel} [[stage]] #{i}", t) for i, t in enumerate(c.stages, 1)]
+        readings = [(f"{rel} [[reading]] #{i}", r) for i, r in enumerate(c.readings, 1)]
         if len(triggers) > 1:
             errors.append(f"{rel}: a circuit role has at most one [[trigger]]")
         for where, t in triggers:
@@ -292,7 +295,17 @@ def _check(rows, circuits, errors) -> Brain:
                 errors.append(f"{where}: step {t.step} is not the step of a segment")
         for does in sorted({t.does for t in c.stages if sum(o.does == t.does for o in c.stages) > 1}):
             errors.append(f"{rel}: more than one [[stage]] does {does!r}")
-        for where, row in [(f"{rel} [role]", c), *segments, *omitted, *triggers, *stages]:
+        helping = sorted(s.label for s in c.segments if s.helps)
+        for where, r in readings:
+            if sorted(r.fewer + r.plainer) != helping:
+                errors.append(f"{where}: fewer and plainer together must name every segment that helps once: {', '.join(helping) or 'none'}")
+            if not (0 < r.share < 1 if r.fewer else r.share == 0):
+                errors.append(f"{where}: share must lie between 0 and 1 with fewer and be left out without it, got {r.share}")
+        if helping and not readings:
+            errors.append(f"{rel}: a segment helps, but no [[reading]] says what is lost without it")
+        for id in sorted({r.id for r in c.readings if sum(o.id == r.id for o in c.readings) > 1}):
+            errors.append(f"{rel}: more than one [[reading]] is called {id!r}")
+        for where, row in [(f"{rel} [role]", c), *segments, *omitted, *triggers, *stages, *readings]:
             if row.source not in CIRCUIT_SOURCES:
                 errors.append(f"{where}: source {row.source!r} is not one of {', '.join(CIRCUIT_SOURCES)}")
             elif row.source not in sources:

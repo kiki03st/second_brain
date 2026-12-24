@@ -2,7 +2,8 @@
 # mind from memory, the control network judges whether it works, the reward system makes one value of
 # new and working, and the next round searches another way. The role starts from state (an open
 # question the human gives), not from an input, so its entry is the hippocampus, as in
-# self-generated thought. The [[stage]] rows say what each step computes in brain/calc/creative.
+# self-generated thought. The [[stage]] rows say what each step computes in brain/calc/creative, the
+# [[reading]] rows what the search loses with the parts that only help it.
 
 [role]
 id = "creative_thinking"
@@ -10,7 +11,7 @@ label = "창의 사고"
 status = "확립(떠올리기), 모형(평가와 전환), 일부 논쟁"
 source = "brain_roles"
 locator = "창의 사고"
-stance = "기본 모드 네트워크가 보태는 것이 생각의 수(Shofty 2022)인지 독창성(Bartoli 2024)인지는 고르지 않음. 1단계가 끊기면 떠오르는 것이 없어 둘이 함께 사라짐"
+stance = "기본 모드 네트워크가 보태는 것이 생각의 수(Shofty 2022)인지 독창성(Bartoli 2024)인지는 고르지 않음. 떠올리기를 돕는 부분이 빠지면 읽는 법마다 따로 계산해 나란히 보이고, --reading으로 하나를 고를 수 있음"
 
 [[trigger]]
 rule = "question_given"
@@ -28,6 +29,7 @@ locator = "창의 사고 1"
 step = 1
 label = "각회가 함께 떠올림"
 path = ["ctx-H", "ctx-TF", "ctx-TE1p", "ctx-PGi"]
+helps = true
 source = "brain_roles"
 locator = "창의 사고 1"
 note = "Angular gyrus mapped to ctx-PGi along the path of self-generated thought step 2. ctx-TF and ctx-TE1p are not named in the document (decision 1)."
@@ -36,6 +38,7 @@ note = "Angular gyrus mapped to ctx-PGi along the path of self-generated thought
 step = 1
 label = "후대상피질이 함께 떠올림"
 path = ["ctx-H", "ctx-EC", "ctx-RSC", "ctx-v23ab"]
+helps = true
 source = "brain_roles"
 locator = "창의 사고 1"
 note = "Posterior cingulate cortex mapped to ctx-v23ab along the path of self-generated thought steps 1 and 2. ctx-EC and ctx-RSC are not named in this role's steps (decision 1)."
@@ -44,6 +47,7 @@ note = "Posterior cingulate cortex mapped to ctx-v23ab along the path of self-ge
 step = 1
 label = "내측 전전두피질이 함께 떠올림"
 path = ["ctx-v23ab", "ctx-33pr", "ctx-a24", "ctx-10r"]
+helps = true
 source = "brain_roles"
 locator = "창의 사고 1"
 note = "Medial prefrontal cortex mapped to ctx-10r along the path of self-generated thought step 3. ctx-33pr and ctx-a24 (cingulate) are not named in the document (decision 1)."
@@ -97,7 +101,7 @@ note = "Default mode network mapped to ctx-9a, the member of the CAB-NP default 
 step = 1
 does = "search"
 source = "design"
-note = "Things come to mind along one way of searching. The document says memory gives the material; that a break leaves nothing at all is this project's rule. In people, inhibiting the angular gyrus lowers the number of ideas and does not end them, and there is no basis for an amount."
+note = "Things come to mind along one way of searching. The hippocampus gives the material. The three parts that remember with it only help: with one of them disturbed, people had fewer ideas or less original ones, never none."
 
 [[stage]]
 step = 3
@@ -116,6 +120,32 @@ step = 5
 does = "switch"
 source = "design"
 note = "The next round searches another way and what is like something already said counts less. Without it the search stays on one way."
+
+[[reading]]
+id = "number"
+label = "생각의 수가 준다 (Shofty 2022)"
+fewer = ["각회가 함께 떠올림", "후대상피질이 함께 떠올림", "내측 전전두피질이 함께 떠올림"]
+share = 0.26
+source = "brain_roles"
+locator = "창의 사고"
+note = "Uses thought of in a minute fell by 26% when a default network site was stimulated. That a disturbed search has turns in which nothing comes to mind is design. The study did not stimulate the medial parts."
+
+[[reading]]
+id = "originality"
+label = "독창성이 떨어진다 (Bartoli 2024)"
+plainer = ["각회가 함께 떠올림", "후대상피질이 함께 떠올림", "내측 전전두피질이 함께 떠올림"]
+source = "brain_roles"
+locator = "창의 사고"
+note = "The answers moved closer to the object and stayed as many. The default network encodes how new an idea is (Moreno-Rodriguez 2025), so what is lost here is that newness counts; this step is design and needs no amount."
+
+[[reading]]
+id = "place"
+label = "자리마다 다르다 (두 연구를 함께)"
+fewer = ["각회가 함께 떠올림"]
+plainer = ["후대상피질이 함께 떠올림", "내측 전전두피질이 함께 떠올림"]
+share = 0.26
+source = "design"
+note = "Both studies can hold: the first stimulated the outer side of the hemisphere, the second mostly the medial prefrontal cortex. The posterior cingulate cortex lies on the medial side and was stimulated in neither."
 
 [[omitted]]
 step = 2

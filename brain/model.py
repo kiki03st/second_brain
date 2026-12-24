@@ -127,6 +127,8 @@ class Segment:
     """The step whose result this segment works on: it runs only if that step ran without a break."""
     needs: str | None = None
     """A condition from SEGMENT_NEEDS the role's module must hold for this segment to run."""
+    helps: bool = False
+    """Only helps its step: without it the step still runs, weaker. What is lost then the [[reading]] rows say."""
 
 
 @dataclass(frozen=True)
@@ -170,6 +172,22 @@ class Stage:
 
 
 @dataclass(frozen=True)
+class Reading:
+    """One side of a dispute about what a role loses with its helping segments, which are named by their labels."""
+
+    id: str
+    label: str
+    source: str
+    fewer: tuple[str, ...] = ()
+    """Without one of these less comes to mind: `share` of the turns bring nothing."""
+    plainer: tuple[str, ...] = ()
+    """Without one of these it goes unnoticed that something is new."""
+    share: float = 0.0
+    locator: str | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
 class Circuit:
     id: str
     label: str
@@ -182,6 +200,7 @@ class Circuit:
     omitted: tuple[Omitted, ...] = ()
     triggers: tuple[Trigger, ...] = ()
     stages: tuple[Stage, ...] = ()
+    readings: tuple[Reading, ...] = ()
 
 
 @dataclass(frozen=True)

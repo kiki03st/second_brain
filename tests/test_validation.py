@@ -331,6 +331,37 @@ def test_bad_circuit_stage_fails(data, rows, expected):
     assert expected in error and PROBE in error
 
 
+HELPED = PROBE_TEXT.replace('label = "second"', 'label = "second"\nhelps = true')
+READING = '\n[[reading]]\nid = "less"\nlabel = "less"\nfewer = ["second"]\nshare = 0.5\nsource = "design"\n'
+
+
+def test_circuit_readings_load(data):
+    write(data, PROBE, HELPED + READING + READING.replace("less", "plain").replace("fewer", "plainer").replace("share = 0.5\n", ""))
+    probe = load(data).circuits["probe"]
+    assert [s.helps for s in probe.segments] == [False, True]
+    assert [(r.id, r.fewer, r.plainer, r.share) for r in probe.readings] == [("less", ("second",), (), 0.5), ("plain", (), ("second",), 0.0)]
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        (HELPED, "a segment helps, but no [[reading]] says what is lost without it"),
+        (HELPED + READING.replace('"second"', '"first"'), "must name every segment that helps once: second"),
+        (HELPED + READING.replace("source", 'plainer = ["second"]\nsource'), "must name every segment that helps once: second"),
+        (PROBE_TEXT + READING, "must name every segment that helps once: none"),
+        (HELPED + READING.replace("share = 0.5\n", ""), "share must lie between 0 and 1 with fewer"),
+        (HELPED + READING.replace("0.5", "1.0"), "share must lie between 0 and 1 with fewer"),
+        (HELPED + READING.replace("fewer", "plainer"), "be left out without it, got 0.5"),
+        (HELPED + READING + READING, "more than one [[reading]] is called 'less'"),
+        (HELPED + READING.replace('"design"', '"brain_roles"'), "source 'brain_roles' needs a locator"),
+    ],
+)
+def test_bad_circuit_reading_fails(data, text, expected):
+    write(data, PROBE, text)
+    [error] = errors_of(data)
+    assert expected in error and PROBE in error
+
+
 def test_an_entry_segment_may_start_anywhere(data):
     assert set(load(data).circuits["working_memory"].segments[1].path) == {"ctx-45"}
     path = data / "roles" / "working_memory.toml"

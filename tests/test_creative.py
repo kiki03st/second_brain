@@ -8,7 +8,7 @@ import pytest
 
 from brain.calc.creative import apart, free, judge, link, uses
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.people import MOST, person
+from brain.calc.creative.people import MOST, SHARED, nature, person
 from brain.calc.creative.think import Mind, Task, think
 
 IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)
@@ -98,6 +98,15 @@ def test_time_is_counted_in_turns_and_more_reach_finds_the_best_sooner():
     assert solved(10) == pytest.approx(0.5, abs=0.1)
 
 
+def test_a_weak_search_has_turns_that_bring_nothing_and_no_other_ideas():
+    ways = task({"a": {n: 1 for n in range(1, 40)}, "b": {n: 1 for n in range(40, 80)}}, lambda w: 1 / w)
+    whole, weak = (think(ways, Mind(reach=10**9, strict=0), 20, blank=blank) for blank in (0.0, 0.25))
+    assert (len(whole), len(weak)) == (20, 15)
+    assert said(weak) == said(whole)[:15] and weak[-1].time > whole[14].time
+    crowd = [len(think(ways, Mind(strict=0), 20, random.Random(n), blank=0.25)) for n in range(400)]
+    assert statistics.fmean(crowd) == pytest.approx(15, abs=0.3)
+
+
 def test_what_just_came_to_mind_pulls_what_goes_with_it():
     ways = lambda leads: task({"a": {w: 1.0 for w in range(1, 41)}}, leads=leads)
     second = lambda leads: sum(said(think(ways(leads), Mind(reach=1), 2, random.Random(n)))[1] == 40 for n in range(400))
@@ -145,7 +154,7 @@ def test_uses_come_best_first_and_never_name_the_object_itself(memory):
 def test_a_use_has_to_work_and_the_best_of_what_works_is_said(memory, monkeypatch):
     brick = memory.find("brick")
     monkeypatch.setattr(uses, "works", lambda m, object, thing: float(m.texts[thing] != "hat"))
-    monkeypatch.setattr(uses, "worth", lambda m, object, thing: {"hat": 0.9, "paperweight": 0.8}.get(m.texts[thing], 0.1))
+    monkeypatch.setattr(uses, "worth", lambda m, object, thing, new: {"hat": 0.9, "paperweight": 0.8}.get(m.texts[thing], 0.1))
     ideas = uses.imagine(memory, brick, IDEAL)
     assert "hat" not in [i.thing for i in ideas]
     assert next(i.thing for i in ideas if i.way == "people") == "paperweight"
@@ -163,6 +172,23 @@ def test_what_text_says_of_the_object_itself_counts_most(memory):
     field = uses.text(memory, brick)
     assert field[memory.find("house")] == pytest.approx(4)
     assert field[memory.find("house")] > field[memory.find("hammer")] > 0  # four texts say it of the stone too
+
+
+def test_a_count_grows_into_strength_less_and_less_and_what_everything_serves_as_comes_to_mind_less(memory):
+    brick = memory.find("brick")
+    for way, everywhere in (("text", memory.usual), ("people", memory.turned)):
+        counts, field = uses.FINDERS[way](memory, brick), uses.fields(memory, brick)[way]
+        assert field and field == {t: pytest.approx(counts[t] ** uses.OFTEN / (1 + everywhere[t]) ** uses.FAN) for t in field}
+    assert memory.turned[memory.find("anvil")] == 90 and set(uses.fields(memory, brick)["traits"].items()) <= set(uses.traits(memory, brick).items())
+
+
+def test_without_newness_an_idea_is_worth_as_much_as_it_works(memory):
+    brick, anvil, house = (memory.find(w) for w in ("brick", "anvil", "house"))
+    new = lambda t: uses.clues(memory, brick, t)["new"]
+    assert (uses.worth(memory, brick, anvil) > uses.worth(memory, brick, anvil, new=False)) == (new(anvil) > 0)
+    assert (uses.worth(memory, brick, house) > uses.worth(memory, brick, house, new=False)) == (new(house) > 0)
+    plain = [i.thing for i in uses.imagine(memory, brick, IDEAL, cut=("new",))]
+    assert plain != [i.thing for i in uses.imagine(memory, brick, IDEAL)]
 
 
 def test_things_are_alike_when_they_mean_the_same_or_did_the_same_jobs(memory):
@@ -246,6 +272,28 @@ def test_the_gain_decides_how_common_the_first_word_is(memory):
     assert set(first(-30.0)) == {"house"}
     far, even, close = (free.farness(memory, brick, g) for g in (-3, 0, 3))
     assert far > even > close  # a brick leads to a wall more than to a house, and means more nearly the same
+
+
+def test_a_word_nobody_was_asked_about_brings_to_mind_what_means_nearly_the_same(memory):
+    asked = {a for a, in memory.db.execute("select a from edge where kind = 'assoc'")}
+    never = memory.find("stone")
+    assert never not in asked and memory.find("brick") in asked
+    field = free.by_meaning(memory, never)
+    assert sum(field.values()) == pytest.approx(1) and never not in field
+    best = max(field, key=lambda w: memory.reminders[w] * math.exp(free.CLOSE * memory.near(never, w)))
+    assert max(field, key=field.get) == best
+    assert free.links(memory, never).keys() >= field.keys()
+    assert free.links(memory, memory.find("brick")) == free.told(memory, memory.find("brick"))
+
+
+def test_somebody_met_twice_is_a_little_like_before():
+    rng, pairs = random.Random(0), []
+    for _ in range(4000):
+        known = nature(rng)
+        pairs.append([math.log(person(rng, known).gain) for _ in range(2)])
+    assert statistics.correlation(*zip(*pairs)) == pytest.approx(SHARED, abs=0.05)
+    alone = [math.log(person(rng).gain) for _ in range(4000)]
+    assert statistics.stdev(alone) == pytest.approx(statistics.stdev(a for a, _ in pairs), abs=0.02)
 
 
 def test_people_stay_within_reason_and_a_seed_is_a_person():

@@ -21,8 +21,8 @@ from brain.calc.creative.memory import MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, person
 from brain.calc.creative.think import Mind
 from brain.calc.creative.words import singulars
-from brain.circuit import NotStarted, RoleResult, able, run_role
-from brain.model import STAGES, Brain
+from brain.circuit import NotStarted, RoleResult, able, helpless, run_role
+from brain.model import STAGES, Brain, Circuit, Reading
 
 ROLE = "creative_thinking"
 MEMORY = Path(__file__).resolve().parents[1] / ".cache" / "creative" / "memory.sqlite"
@@ -49,6 +49,7 @@ def add_parser(commands) -> None:
     create = commands.add_parser("create", help="think of something new: the creative thinking role, then its calculation")
     create.add_argument("--memory", type=Path, default=MEMORY, metavar="PATH", help="memory file made by tools/build_creative.py")
     create.add_argument("--cut", action="append", default=[], metavar="A:B", help="leave this connection out of the structure for this run")
+    create.add_argument("--reading", metavar="ID", help="when a part that helps the search is missing, follow this side of the dispute only: number, originality or place")
     create.add_argument("--person", type=int, metavar="SEED", help="think like one simulated person instead of the ideal thinker")
     kinds = create.add_subparsers(dest="kind", required=True)
     one = kinds.add_parser("uses", help="new uses for an object")
@@ -82,7 +83,7 @@ def subject(memory: Memory, kind: str) -> Known:
     """What a question can be about, with how much there is to tell of it: an object is something to see or touch and no
     person, a first word needs something it leads to."""
     if kind == "free":
-        return lambda i: sum(free.links(memory, i).values()) or None
+        return lambda i: sum(free.told(memory, i).values()) or None
     solid = lambda i: memory.vector(i) and memory.cat[i] != PERSON and (memory.conc[i] >= SOLID or not memory.conc[i] and memory.cat[i] == MADE)
     return lambda i: len(memory.served("text", i)) if i in memory.things or solid(i) else None
 
@@ -153,16 +154,30 @@ def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> s
     return ", ".join(out)
 
 
-def print_role(brain: Brain, result: RoleResult) -> frozenset[str]:
+def print_role(circuit: Circuit, result: RoleResult) -> frozenset[str]:
     """One line for every segment the role walked. Gives the stages the calculation has left."""
-    circuit = brain.circuits[ROLE]
     print(f"역할  {ROLE}  {circuit.label}  근거={circuit.status}")
     for step in result.trail:
         path = [step.segment.path[0], *(hop.target for hop in step.hops)]
         print(f"  단계 {step.segment.step}  {step.segment.label}  {' → '.join(path)}" + (f"  끊김  {step.failed}" if step.failed else ""))
-    left = able(circuit, result)
-    print("계산  " + "  ".join(f"{name}={'켜짐' if stage in left else '꺼짐'}" for stage, name in STAGE_NAMES.items()))
+    left, weak = able(circuit, result), helpless(circuit, result)
+    state = lambda stage: "꺼짐" if stage not in left else "약해짐" if stage == "search" and weak else "켜짐"
+    print("계산  " + "  ".join(f"{name}={state(stage)}" for stage, name in STAGE_NAMES.items()))
     return left
+
+
+def lost(reading: Reading, weak: Collection[str]) -> tuple[frozenset[str], float]:
+    """What the calculation loses with these parts: what to cut from it, and the share of its turns that bring nothing."""
+    return frozenset({"new"} if set(reading.plainer) & set(weak) else ()), reading.share if set(reading.fewer) & set(weak) else 0.0
+
+
+def sides(circuit: Circuit, weak: Collection[str], chosen: str | None) -> dict[tuple[frozenset[str], float], list[Reading]]:
+    """The readings to follow, all or the chosen one, by what is lost."""
+    out: dict[tuple[frozenset[str], float], list[Reading]] = {}
+    for r in circuit.readings:
+        if chosen in (None, r.id):
+            out.setdefault(lost(r, weak), []).append(r)
+    return out
 
 
 def recall(path: Path) -> Memory:
@@ -185,6 +200,8 @@ def create(brain: Brain, args) -> int:
         else:
             word, name, about = meant(memory, " ".join(args.words), args.kind)
             asked = [(word, name)]
+        if args.reading and args.reading not in (known := [r.id for r in brain.circuits[ROLE].readings]):
+            raise ValueError(f"--reading {args.reading}: {', '.join(known)} 가운데 하나를 적습니다")
         result = run_role(brain, ROLE, frozenset(), held=True)
         if isinstance(result, NotStarted):
             raise ValueError(result.reason)
@@ -196,11 +213,18 @@ def create(brain: Brain, args) -> int:
                    "apart": "서로 가장 다른 낱말 열 개"}[args.kind])
     for line in about:
         print(line)
-    left = print_role(brain, result)
-    if "search" not in left:
-        print("생각  없음  떠올리는 단계가 끊겨 재료가 나오지 않습니다")
-        return 0
-    KINDS[args.kind](memory, args, asked, frozenset(STAGES) - left)
+    circuit = brain.circuits[ROLE]
+    cut, weak = frozenset(STAGES) - print_role(circuit, result), helpless(circuit, result)
+    if args.kind != "uses":
+        if weak:
+            print("읽기  없음  떠올리기가 약해지면 무엇이 줄어드는지 본 연구는 새 쓰임만 물었으므로, 이 물음은 약해지지 않은 것으로 계산합니다")
+        KINDS[args.kind](memory, args, asked, cut)
+    elif not weak:
+        print_uses(memory, args, asked, cut)
+    else:
+        for (gone, blank), readings in sides(circuit, weak, args.reading).items():
+            print("읽기  " + "  ".join(f"{r.id}={r.label}" for r in readings))
+            print_uses(memory, args, asked, cut | gone, blank)
     return 0
 
 
@@ -223,10 +247,17 @@ def distinct(memory: Memory, ideas: list[uses.Idea], names: Collection[str | Non
     return out
 
 
-def print_uses(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -> None:
+def print_uses(memory: Memory, args, asked: list[Asked], cut: Collection[str], blank: float = 0.0) -> None:
     (object, name), = asked
-    found = uses.imagine(memory, object, *thinker(args), args.n + SPARE, cut)
-    ideas = distinct(memory, found, (name, korean(memory, object)))[: args.n]
+
+    def said(time: float, blank: float) -> list[uses.Idea]:
+        mind, most, rng = thinker(args)
+        found = uses.imagine(memory, object, mind, min(time, most), rng, args.n + SPARE, cut, blank)
+        return distinct(memory, found, (name, korean(memory, object)))[: args.n]
+
+    ideas = said(math.inf, 0.0)
+    if blank and ideas:  # a weak search gets as long as the whole one took for as many
+        ideas = said(ideas[-1].time, blank)
     print(f"생각  {len(ideas)}개")
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
@@ -278,4 +309,4 @@ def print_free(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
         print(f"생각  {name}  " + ", ".join(named(memory, memory.ids[w]) for w in said))
 
 
-KINDS = {"uses": print_uses, "link": print_link, "apart": print_apart, "free": print_free}
+KINDS = {"link": print_link, "apart": print_apart, "free": print_free}

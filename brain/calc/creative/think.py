@@ -55,8 +55,8 @@ def draw(field: Field, n: int, gain: float, rng: random.Random | None) -> list[i
     """Up to `n` different things of the field, each by its strength to the power of gain. Without `rng` the strongest."""
     if rng is None:
         return sorted(field, key=lambda w: (-field[w], w))[:n]
-    # the n largest of u ** (1 / weight) are a weighted draw without return (Efraimidis and Spirakis 2006)
-    keys = {w: math.log(rng.random() or 1e-300) / math.exp(gain * math.log(s)) for w, s in field.items()}
+    # the n largest of u ** (1 / weight) are a weighted draw without return (Efraimidis and Spirakis 2006), here twice in logarithm
+    keys = {w: gain * math.log(s) - math.log(-math.log(rng.random() or 1e-300)) for w, s in field.items()}
     return sorted(keys, key=lambda w: (-keys[w], w))[:n]
 
 
@@ -69,13 +69,15 @@ def think(
     cut: Collection[str] = (),
     held: Collection[int] = (),
     rest: float = math.inf,
+    blank: float = 0.0,
 ) -> list[Find]:
     """Everything that was judged, in order, in at most `time` turns.
 
     `cut` names what is missing: "judge" (all works, all is worth the same), "value" (the first that works is said, not the best), "switch"
     (the next turn goes on the same way and nothing said is held down) or a way. `held` are things somebody put in
     one's head: until a break after `rest` turns they and what goes with them keep coming to mind, also when they are
-    no good.
+    no good. `blank` is the share of turns in which nothing comes to mind, evenly spread without `rng`; they take time
+    and tell nothing about the way.
     """
     left = {name: {w: s for w, s in field.items() if s > 0} for name, field in task.ways.items() if name not in cut}
     names = list(left)
@@ -86,13 +88,16 @@ def think(
     weighed: dict[int, tuple[float, float]] = {}  # how well it works, what it is worth
     out: list[Find] = []
     last: int | None = None
-    now, turn = 0, 0
+    now, turn, empty = 0, 0, 0
     paid = 0.0  # what all turns brought together
     while names and now < time and (enough is None or len(said) < enough):
         name = names[turn % len(names)]
         field = left[name]
         if not field:
             names.remove(name)
+            continue
+        if blank and (rng.random() < blank if rng else int((now + 1) * blank + 0.5) > int(now * blank + 0.5)):
+            now, empty = now + 1, empty + 1
             continue
         stuck = held if now < rest else ()
         if rng is not None:
@@ -122,7 +127,7 @@ def think(
             for w in close:
                 close[w] = max(close[w], task.like(w, last))
         got = value[last] if last in good else 0.0
-        if "switch" not in cut and got <= paid / max(1, now - 1):
+        if "switch" not in cut and got <= paid / max(1, now - empty - 1):
             turn += 1
         paid += got
     return out

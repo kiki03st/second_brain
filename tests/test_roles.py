@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from brain import Connection, load
-from brain.circuit import NotStarted, Ran, RoleFailed, able
+from brain.circuit import helpless, NotStarted, Ran, RoleFailed, able
 from brain.pathway import passable
 from brain.roles.sensory_relay import Signal, default_gates
 from brain.run import ROLES, State, process, reached
@@ -470,6 +470,18 @@ def test_stage_rows_are_design_or_cite_the_survey():
                 assert stage.locator == f"{circuit.locator} {stage.step}" and stage.step in steps[circuit.locator], stage
 
 
+def test_reading_rows_are_design_or_cite_the_survey_which_names_their_study_and_number():
+    text = SURVEY.read_text(encoding="utf-8")
+    for circuit in load().circuits.values():
+        for reading in circuit.readings:
+            assert reading.source in ("brain_roles", "design") and (reading.note or "").strip(), reading
+            if reading.source == "brain_roles":
+                assert reading.locator == circuit.locator
+                section = text.split(f"### {circuit.locator}\n")[1].split("\n## ")[0].split("\n### ")[0]
+                assert reading.label.split("(")[1].rstrip(")") in section
+                assert not reading.fewer or f"{reading.share:.0%}" in section
+
+
 def test_a_debated_role_states_the_side_it_follows():
     for circuit in load().circuits.values():
         if "논쟁" in circuit.status:
@@ -805,9 +817,9 @@ def test_creative_thinking_can_do_all_its_stages_on_the_whole_structure():
 @pytest.mark.parametrize(
     "a, b, left",
     [
-        ("ctx-TF", "ctx-TE1p", set()),
-        ("ctx-EC", "ctx-RSC", set()),
-        ("ctx-33pr", "ctx-a24", set()),
+        ("ctx-TF", "ctx-TE1p", {"search", "judge", "value", "switch"}),
+        ("ctx-EC", "ctx-RSC", {"search"}),  # the way to the judge leads through the medial prefrontal cortex
+        ("ctx-33pr", "ctx-a24", {"search"}),
         ("ctx-10r", "ctx-10v", {"search", "judge", "value", "switch"}),
         ("ctx-10r", "ctx-10d", {"search"}),
         ("ctx-9a", "ctx-a9-46v", {"search"}),
@@ -820,6 +832,23 @@ def test_a_cut_takes_away_the_stages_that_work_on_it(data, a, b, left):
     result, stages = creative(load(data))
     assert isinstance(result, RoleFailed)
     assert stages == left
+
+
+@pytest.mark.parametrize(
+    "a, b, weak",
+    [
+        ("ctx-TE1p", "ctx-PGi", {"각회가 함께 떠올림"}),
+        ("ctx-EC", "ctx-RSC", {"후대상피질이 함께 떠올림", "내측 전전두피질이 함께 떠올림"}),  # the second is never reached
+        ("ctx-33pr", "ctx-a24", {"내측 전전두피질이 함께 떠올림"}),
+        ("ctx-10r", "ctx-10d", set()),
+    ],
+)
+def test_a_part_that_only_helps_the_search_does_not_end_it(data, a, b, weak):
+    cut(data, a, b)
+    brain = load(data)
+    result, stages = creative(brain)
+    assert helpless(brain.circuits["creative_thinking"], result) == weak
+    assert isinstance(result, RoleFailed) and "search" in stages
 
 
 def test_without_a_question_creative_thinking_does_not_start(cli):

@@ -107,12 +107,51 @@ def test_without_the_judge_what_does_not_work_is_said_too(create, memory):
     assert numbers(out, "맞을 확률") == [round(link.chance(goes, memory.find(w)), 2) for w in names]
 
 
-@pytest.mark.parametrize("question", [("uses", "벽돌"), ("link", "cottage", "swiss", "cake"), ("apart",), ("free", "벽돌")])
-def test_without_the_search_nothing_comes_to_mind(create, question):
-    code, out, _ = create("--cut", "ctx-TF:ctx-H", *question)
-    assert code == 0
-    assert "계산  떠올리기=꺼짐  쓸모 평가=꺼짐  가치 매기기=꺼짐  방향 바꾸기=꺼짐" in out
-    assert out.endswith("생각  없음  떠올리는 단계가 끊겨 재료가 나오지 않습니다\n")
+ANGULAR, MEDIAL = "ctx-TF:ctx-H", "ctx-33pr:ctx-a24"  # a connection of two parts that only help the search
+
+
+def by_reading(out):
+    """What is said below every line about readings."""
+    return {part.split("\n")[0]: "생각  " + part.split("생각  ")[1] for part in out.split("읽기  ")[1:]}
+
+
+def test_without_a_part_that_helps_the_search_every_side_of_the_dispute_is_shown(create):
+    whole = create("uses", "벽돌", "-n", "4")[1]
+    code, out, _ = create("--cut", ANGULAR, "uses", "벽돌", "-n", "4")
+    assert code == 0 and "계산  떠올리기=약해짐  쓸모 평가=켜짐  가치 매기기=켜짐  방향 바꾸기=켜짐" in out
+    fewer, plainer = by_reading(out).items()
+    assert fewer[0] == "number=생각의 수가 준다 (Shofty 2022)  place=자리마다 다르다 (두 연구를 함께)"
+    assert ideas(fewer[1]) == ideas(whole)[:3]  # a quarter of the turns are empty, the ideas are the same
+    assert plainer[0] == "originality=독창성이 떨어진다 (Bartoli 2024)"
+    assert len(ideas(plainer[1])) == 4 and ideas(plainer[1]) != ideas(whole)
+    assert sum(numbers(plainer[1], "독창성")) < sum(numbers(whole, "독창성"))
+
+
+def test_the_medial_part_takes_the_stages_behind_it_along(create):
+    out = create("--cut", MEDIAL, "uses", "벽돌", "-n", "4")[1]
+    assert "계산  떠올리기=약해짐  쓸모 평가=꺼짐  가치 매기기=꺼짐  방향 바꾸기=꺼짐" in out
+    number, both = by_reading(out)
+    assert number.startswith("number=") and both == "originality=독창성이 떨어진다 (Bartoli 2024)  place=자리마다 다르다 (두 연구를 함께)"
+
+
+def test_one_side_of_the_dispute_can_be_chosen(create):
+    everything = by_reading(create("--cut", ANGULAR, "uses", "벽돌")[1])
+    out = create("--cut", ANGULAR, "--reading", "originality", "uses", "벽돌")[1]
+    assert by_reading(out) == {"originality=독창성이 떨어진다 (Bartoli 2024)": everything["originality=독창성이 떨어진다 (Bartoli 2024)"]}
+    assert create("--reading", "number", "uses", "벽돌") == create("uses", "벽돌")  # nothing is missing
+    assert create("--reading", "both", "uses", "벽돌")[::2] == (2, "--reading both: number, originality, place 가운데 하나를 적습니다\n")
+
+
+def test_a_person_whose_search_is_weak_has_fewer_ideas(create):
+    count = lambda *more: sum(len(ideas(create(*more, "--person", str(n), "uses", "벽돌", "-n", "4")[1])) for n in range(12))
+    assert count("--cut", ANGULAR, "--reading", "originality") >= count() > count("--cut", ANGULAR, "--reading", "number")
+
+
+@pytest.mark.parametrize("question", [("link", "cottage", "swiss", "cake"), ("apart",), ("free", "벽돌")])
+def test_what_the_studies_did_not_ask_is_not_weakened(create, question):
+    out = create("--cut", ANGULAR, *question)[1]
+    assert "떠올리기=약해짐" in out and "\n읽기  없음  " in out
+    assert out.split("생각  ", 1)[1] == create(*question)[1].split("생각  ", 1)[1]
 
 
 def test_one_word_for_three_cues_with_how_it_goes_with_each(create):

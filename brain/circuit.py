@@ -68,9 +68,9 @@ def run_circuit(
     A missing connection stops that segment; a later segment runs only if its first region was
     walked, so a branch that does not depend on the break goes on. An `if_reached` segment runs only
     when an earlier result points at its last region: it goes to something that is already there.
-    An `after_step` segment runs only if that step ran and none of its segments broke. A segment
-    with `needs` runs only if the role's module says that condition holds; an entry one then starts
-    from that held state, not from an input."""
+    An `after_step` segment runs only if that step ran and none of its segments broke, apart from
+    those that only help (`helps`). A segment with `needs` runs only if the role's module says that
+    condition holds; an entry one then starts from that held state, not from an input."""
     within = containing(brain, reached)
     seeds = {
         s.path[0]
@@ -106,7 +106,10 @@ def run_circuit(
             hops += (Hop(a, b, connection),)
             walked.add(b)
         trail += (StepDone(segment, hops, failed),)
-        (broken if failed else ran).add(segment.step)
+        if not failed:
+            ran.add(segment.step)
+        elif not segment.helps:
+            broken.add(segment.step)
     if not trail:
         return not_started
     if first is not None:
@@ -116,12 +119,18 @@ def run_circuit(
 
 def able(circuit: Circuit, result: RoleResult) -> frozenset[str]:
     """What the role can compute after this run: a stage is there only if its step ran and none of
-    its segments broke."""
+    its segments broke, apart from those that only help."""
     if isinstance(result, NotStarted):
         return frozenset()
-    ran = {step.segment.step for step in result.trail}
-    broken = {step.segment.step for step in result.trail if step.failed}
+    ran = {step.segment.step for step in result.trail if not step.failed}
+    broken = {step.segment.step for step in result.trail if step.failed and not step.segment.helps}
     return frozenset(stage.does for stage in circuit.stages if stage.step in ran - broken)
+
+
+def helpless(circuit: Circuit, result: RoleResult) -> frozenset[str]:
+    """The labels of the segments that only help their step and did not run to their end."""
+    whole = () if isinstance(result, NotStarted) else [step.segment.label for step in result.trail if not step.failed]
+    return frozenset(s.label for s in circuit.segments if s.helps and s.label not in whole)
 
 
 def containing(brain: Brain, regions) -> frozenset[str]:

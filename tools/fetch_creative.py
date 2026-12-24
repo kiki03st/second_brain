@@ -74,6 +74,12 @@ TESTS += tuple((f"many_{part}.jsonl", f"{MANY}{part}.jsonl", sha, "rated uses of
     ("validation", "429522554cb94108ce0e69d32a2f019ee93e221ebeb4289447962fdcaba3bfa5"),
     ("test", "43123a1bd08f030f25109da82efcc6a413557fc2c441a37dd63870dec4bf2cee"),
 ))
+MUCE = "https://huggingface.co/datasets/CNCL-Penn-State/MuCE-ORACL-Gemma-Full/resolve/b026bd2e3b9770e2aa19e744eb7ad16cb1510c8f/data/"
+TESTS += tuple((f"muce_{part}.jsonl.gz", f"{MUCE}{part}.jsonl.gz", sha, "answers to creativity tests in many languages with people's ratings, Luchini 2025; its card: the sources' own terms go on") for part, sha in (
+    ("train", "d16da28ae9568d4ba121c0fce81befdbb76281cfd4967adbd2a90bca6f5db4c8"),
+    ("validation", "30af80303b062b1d30902a24c35ebfdf13c234b23494a3cd5fa7ee7db49cfbd2"),
+    ("test", "be14f49dc7b4d4c862dc7f4ff9ae3e91359e314e2615b125a46707c5c9522f5a"),
+))
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)

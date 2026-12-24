@@ -13,7 +13,7 @@ import struct
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Collection, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -203,15 +203,20 @@ def bowl() -> list[tuple[str, tuple[float, ...]]]:
 
 
 def fifteen(known: Callable[[str], object]) -> list[Use]:
-    """Rated uses of fifteen things nothing was learned from, to confirm on only. English answers: every word is one the
-    memory knows and none a small word of another language."""
+    """Rated uses of fifteen things nothing was learned from, to confirm on only."""
+    return many(FIFTEEN, known)
+
+
+def many(objects: Collection[str], known: Callable[[str], object]) -> list[Use]:
+    """Rated uses out of a set in several languages. English answers: every word is one the memory knows and none a small
+    word of another language."""
     out = []
     for part in ("train", "test", "validation"):
         lines = [json.loads(line) for line in (SRC / f"many_{part}.jsonl").read_text(encoding="utf-8").splitlines()]
         for asked, rated in zip(lines[::2], lines[1::2]):
             object, answer = ASKED.search(asked["content"]).groups()
             words = re.findall(r"[a-z']+", answer.lower()) if answer.isascii() else []
-            if object.lower() in FIFTEEN and words and not FOREIGN & set(words) and all(w in GRAMMAR or known(w) for w in words):
+            if object.lower() in objects and words and not FOREIGN & set(words) and all(w in GRAMMAR or known(w) for w in words):
                 out.append(Use(object.lower(), str(len(out)), None, answer, float(rated["content"]) / 10))
     return out
 

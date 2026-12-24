@@ -190,6 +190,11 @@ class Memory:
         than its frequency how easily a word comes to mind on its own."""
         return dict(self.db.execute("select b, sum(w) from edge where kind = 'assoc' group by b"))
 
+    @cached_property
+    def turned(self) -> dict[int, int]:
+        """People who turned anything at all into the thing."""
+        return dict(self.db.execute("select use, sum(n) from served where source = 'people' group by use"))
+
     def alike(self, i: int, v: Vector) -> float:
         """How much a thing of meaning `v` allows the same actions as word `i`, -1 to 1."""
         p = self.profile(v)

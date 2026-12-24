@@ -33,7 +33,7 @@ from emit import CACHE
 
 from brain.calc.creative import apart, free, judge, link, uses
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.people import person
+from brain.calc.creative.people import nature, person
 from brain.create import IDEAL as THINKERS
 
 IDEAL = THINKERS["uses"]
@@ -469,11 +469,13 @@ def measure_cut(pool, confirm: bool) -> dict:
 def life(job: tuple[int, tuple[str, ...], tuple[cr_data.Problem, ...]]) -> tuple[float | None, float | None, float]:
     """One simulated person takes the three tests: originality of uses, ten words, share of problems solved."""
     seed, objects, problems = job
-    m, mind = memory(), person(random.Random(f"life {seed}"))
+    m, rng = memory(), random.Random(f"life {seed}")
+    known = nature(rng)
+    at_uses, at_apart, at_link = (person(rng, known) for _ in range(3))
     rng = random.Random(f"day {seed}")
-    new = [i.new for o in objects for i in uses.imagine(m, m.find(o), mind, 40, rng)]
-    words = apart.name(m, mind, rng=rng)
-    right = sum(any(f.said and m.texts[f.word] == p.answer for f in link.guess(m, p.cues, mind, round(30 * SECOND), rng, 1)) for p in problems)
+    new = [i.new for o in objects for i in uses.imagine(m, m.find(o), at_uses, 40, rng)]
+    words = apart.name(m, at_apart, rng=rng)
+    right = sum(any(f.said and m.texts[f.word] == p.answer for f in link.guess(m, p.cues, at_link, round(30 * SECOND), rng, 1)) for p in problems)
     return (statistics.fmean(new) if new else None), apart.score(m, words), right / len(problems)
 
 
