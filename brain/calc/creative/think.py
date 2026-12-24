@@ -11,8 +11,9 @@ Two things carry over from one turn to the next. What is like something already 
 came to mind pulls what goes with it: in people's lists a word brings the very next one eight times as often as
 chance and has no hold on the one after (4,286 people naming ten words).
 
-The four numbers of `Mind` are all that differs between two people or two moods. Where to look and what an
-idea is worth comes from the task (`uses`, `link`, `apart`, `free`). Time is counted in turns, and a turn takes
+The four numbers of `Mind` are what differs between two people or two moods. Where to look and what an idea is worth
+comes from the task (`uses`, `like`, `link`, `apart`, `free`). Where worth is a matter of taste nobody judges quite like
+the next: chance moves everyone's opinion of a thing, once and for good. Time is counted in turns, and a turn takes
 everybody equally long: a mind with more reach gets more to choose from in the same time.
 """
 
@@ -25,6 +26,7 @@ Field = Mapping[int, float]  # things and how strongly they come to mind
 PULL = 20.0  # how much more easily something comes to mind when everyone says it after the thing before
 ROOT = 0.2  # how a count grows into strength
 NEAR = 5.0  # how much more easily something comes to mind that is neither the same nor unrelated
+TASTE = 1.0  # how far people are apart in what they think of a thing, on the scale of `soft` (docs/bench/creativity.md)
 
 
 @dataclass(frozen=True)
@@ -42,6 +44,7 @@ class Task:
     like: Callable[[int, int], float]  # how much two things are one idea, 0 to 1
     leads: Callable[[int], Field] = lambda thing: {}  # what a thing makes people think of, shares of people
     works: Callable[[int], float] | None = None  # how well a thing works, 0 to 1, where that is not all it is worth
+    taste: float = 0.0  # how far people are apart in both; 0 where one thing is right for everybody
 
 
 @dataclass(frozen=True)
@@ -113,7 +116,8 @@ def think(
         now += 1
         for w in batch:
             if w not in weighed:
-                weighed[w] = (1.0, 1.0) if "judge" in cut else (works(w), task.worth(w))
+                own = rng.gauss(0.0, task.taste) if rng is not None and task.taste else 0.0
+                weighed[w] = (1.0, 1.0) if "judge" in cut else (moved(works(w), own), moved(task.worth(w), own))
                 close[w] = max((task.like(w, s) for s in said), default=0.0)
         fresh = {w: 1.0 - hold * close[w] for w in batch}
         value = {w: weighed[w][1] * fresh[w] for w in batch}
@@ -145,3 +149,8 @@ def filled(time: int, blank: float, rng: random.Random | None) -> int:
 def soft(x: float) -> float:
     """Any number squeezed between 0 and 1."""
     return 1.0 / (1.0 + math.exp(-max(-60.0, min(60.0, x))))
+
+
+def moved(part: float, by: float) -> float:
+    """A number between 0 and 1, moved on the scale of `soft`."""
+    return soft(math.log(max(part, 1e-9) / max(1.0 - part, 1e-9)) + by) if by else part

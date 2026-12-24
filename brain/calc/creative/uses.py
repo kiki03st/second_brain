@@ -23,7 +23,7 @@ from functools import lru_cache
 
 from brain.calc.creative import judge
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.think import Mind, Task, soft, strength, think
+from brain.calc.creative.think import TASTE, Mind, Task, soft, strength, think
 
 SHOWN = {"text": ("text", "like"), "people": ("people",), "traits": ("made", "part", "prop")}  # the kinds of reason a way goes by
 WIDE = 300  # things a way brings to mind at most
@@ -184,7 +184,7 @@ def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng
     """Ideas in the order they are said. Besides what `think` knows, "new" can be cut: that an idea is new counts for nothing."""
     task = Task(
         fields(memory, object), lambda t: worth(memory, object, t, "new" not in cut), lambda a, b: like(memory, a, b),
-        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t),
+        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t), TASTE,
     )
     found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, clues(memory, object, f.word)["new"]) for f in found if f.said]

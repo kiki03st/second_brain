@@ -22,7 +22,7 @@ from functools import lru_cache
 
 from brain.calc.creative import uses
 from brain.calc.creative.memory import ATTRIBUTE, Memory
-from brain.calc.creative.think import Mind, Task, soft, strength, think
+from brain.calc.creative.think import TASTE, Mind, Task, soft, strength, think
 from brain.calc.creative.words import GRAMMAR, UNSAID
 
 WIDE = 300  # things a way brings to mind at most
@@ -35,7 +35,7 @@ UNFIT = frozenset(  # "as strong as a man" says what is thought of men, not what
     "servant orphan police ghetto dug eats meshed sat shook spat tore wetter".split()
 )
 CLOSE = 0.4  # nearer to the quality than that is what merely goes with it, or its opposite
-WORKS = {"start": -1.92, "known": 0.32, "books": 0.25, "said": 0.48, "close": -6.22, "solid": 0.66}  # learned by bench/creative_settings.py
+WORKS = {"start": -1.86, "known": 0.32, "books": 0.25, "said": 0.48, "close": -6.24, "solid": 0.64}  # learned by bench/creative_settings.py
 
 
 @dataclass(frozen=True)
@@ -133,6 +133,6 @@ def imagine(memory: Memory, quality: int, topic: int | None, mind: Mind, time: f
         ways = dict(rng.sample(list(ways.items()), len(ways)))
     task = Task(
         ways, lambda t: worth(memory, quality, topic, t), lambda a, b: uses.like(memory, a, b),
-        lambda t: memory.out("assoc", t), lambda t: works(memory, quality, t),
+        lambda t: memory.out("assoc", t), lambda t: works(memory, quality, t), TASTE,
     )
     return [Likeness(f.time, f.way, memory.texts[f.word], f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

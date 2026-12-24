@@ -1,7 +1,8 @@
-"""People: many minds that differ in nothing but the four settings.
+"""People: many minds that differ in the four settings and, where it is a matter of taste, in what they think of a thing.
 
 How far apart they are is fitted to one thing only, the scores of 4,286 people who named ten words as different as
-possible (`bench/creative_settings.py people`). Everything else such a population shows follows from that.
+possible (`bench/creative_settings.py people`). How far their opinions are apart is `think.TASTE`. Everything else such a
+population shows follows from that.
 
 Somebody good at one kind of creative thinking is only a little better than others at the next. So most of what sets a
 person apart belongs to the task and only `SHARED` of it goes with them (fitted to the ties between three tasks in the

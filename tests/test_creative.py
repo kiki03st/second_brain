@@ -3,13 +3,14 @@
 import math
 import random
 import statistics
+from dataclasses import replace
 
 import pytest
 
 from brain.calc.creative import apart, free, judge, liken, link, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import MOST, SHARED, nature, person
-from brain.calc.creative.think import Mind, Task, filled, strength, think
+from brain.calc.creative.think import Mind, Task, filled, moved, soft, strength, think
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, participles
 
 IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)
@@ -82,6 +83,29 @@ def test_without_switching_the_first_way_is_used_up_before_the_next():
 
 def test_a_way_can_be_cut():
     assert said(think(task({"a": {1: 1}, "b": {2: 1}}), IDEAL, cut=["a"])) == [2]
+
+
+def test_where_it_is_a_matter_of_taste_people_do_not_agree():
+    poor = Task({"a": {1: 1}}, lambda w: 0.4, lambda a, b: 0.0)
+    say = lambda task: statistics.fmean(bool(said(think(task, Mind(), rng=random.Random(n)))) for n in range(1000))
+    assert say(poor) == 0 and 0.30 < say(replace(poor, taste=1.0)) < 0.39  # 0.4 is 0.41 below 0.5 on the scale of `soft`
+    assert said(think(replace(poor, taste=1.0), Mind())) == []  # the thinker has nobody's taste
+    two = Task({"a": {1: 1, 2: 1}}, {1: 0.6, 2: 0.7}.get, lambda a, b: 0.0, works=lambda w: 0.999)
+    first = lambda task: statistics.fmean(said(think(task, Mind(reach=2), rng=random.Random(n)))[0] == 1 for n in range(1000))
+    assert first(two) == 0 and 0.3 < first(replace(two, taste=1.0)) < 0.45  # nor on what is better
+    again = replace(poor, ways={"a": {1: 1}, "b": {1: 1}}, taste=1.0)
+    assert say(again) == say(replace(poor, taste=1.0))  # nobody changes their mind
+    assert moved(0.3, 0) == 0.3 and moved(0.5, 1) == soft(1) and moved(1.0, -1) > 0.99 and moved(0.0, 1) < 0.01
+
+
+def test_likenesses_and_uses_are_a_matter_of_taste_and_answers_are_not(memory, memory_of_trains):
+    slow, train = memory_of_trains.find("slow"), memory_of_trains.find("train")
+    odd = lambda rng: {x.thing for x in liken.imagine(memory_of_trains, slow, train, Mind(reach=9), 9, rng)} - {"tram", "snail"}
+    assert not odd(None) and any(odd(random.Random(n)) for n in range(20))
+    brick = memory.find("brick")
+    few = lambda rng: {x.thing for x in uses.imagine(memory, brick, Mind(reach=9), 9, rng)}
+    assert len({frozenset(few(random.Random(n))) for n in range(20)}) > 1
+    assert link.problem(memory, ("bread", "house")).taste == 0
 
 
 def test_what_is_like_something_already_said_waits():

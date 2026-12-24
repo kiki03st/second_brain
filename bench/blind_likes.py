@@ -1,14 +1,15 @@
-"""The blind rating of likenesses: do they make sense, and are they as original as people's?
+"""The blind rating of likenesses: do they make sense, and are they as original as people's? B2 of the sixth round.
 
     python bench/blind_likes.py make choosing     writes list.tsv, anchors.tsv and key.json
     python bench/blind_likes.py read choosing     reads rater1.tsv and rater2.tsv, writes runs/creative/
     python bench/blind_likes.py make drawn        the second list, once the first one is marked
     python bench/blind_likes.py marks             both lists as marks to learn from, runs/creative/marks_likes.json
+    python bench/blind_likes.py make confirm      on the confirming half and the three English beginnings nobody had read
 
 For every beginning ("The slow train is...") the list mixes, in random order and without saying which is which, the engine's
 first ideas, short answers of people that name a thing, and these things alone, worded like the engine's. On the choosing
 half the engine speaks in several ways: how sure it must be that a thing goes with the quality, and what it goes by.
-The second list is there to learn from what the engine never says.
+The second list is there to learn from what the engine never says. To confirm, simulated people speak next to the engine.
 """
 
 import argparse
@@ -24,12 +25,15 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import numpy as np
-from blind_rating import folder, marked, on_scale, readable, spread_out
+from blind_rating import FEW, by_source, folder, marked, readable, spread_out
+from blind_rating import write as write_down
+from creative_fair import ENGLISH, likened
 from creative_like import SHORT, Start, asked, metaphors, said
 from creative_settings import logistic
-from run_creative import OUT, correlation, memory, rounded, spread
+from run_creative import OUT, memory, rounded
 
 from brain.calc.creative import liken, uses
+from brain.calc.creative.people import person
 from brain.calc.creative.think import Task, soft, think
 from brain.create import IDEAL
 
@@ -37,6 +41,7 @@ mean = statistics.fmean
 FIRST = 6  # ideas of every way to speak
 PEOPLE = 6  # answers of people per beginning
 WORDED = {"": 324, "a": 260, "like": 181, "as": 25}  # how often people put this before the thing, of the choosing half
+MANY = frozenset("shoes jeans ruins".split())  # what "are"
 MASS = frozenset(  # said without "a"
     "blood brine butter charcoal cheddar cheese chocolate chrome cream dew dirt drool dusk evidence filth fudge garlic gas gloss gold heat ink ivory jelly laundry light mahogany "
     "marble marrow meat medicine metal mildew moisture molasses money perfume peroxide plastic polyester popcorn rain saline saliva sandpaper satin shampoo silk skin soap space speed "
@@ -66,32 +71,44 @@ def worded(thing: str, quality: str, rng: random.Random) -> str:
 
 
 def opening(start: Start) -> str:
-    return f"The {start[0]} {start[1]} {'are' if start[1] == 'shoes' else 'is'}..."
+    return f"The {start[0]} {start[1]} {'are' if start[1] in MANY else 'is'}..."
+
+
+def answered(part: str) -> dict[Start, list[tuple[int | None, str, float]]]:
+    """By beginning the thing an answer names, the answer and its mark."""
+    if part != "confirm":
+        return {s: said(False)[s] for s in metaphors(False)}
+    others = {s: [(things[0] if things else None, text, mark) for things, text, mark in likened(True)[s]] for s in (tuple(e.split()) for e in ENGLISH)}
+    return {s: said(True)[s] for s in metaphors(True)} | others
+
+
+def speakers(part: str, start: Start) -> dict[str, list[str]]:
+    """What the engine says, by way of speaking or, to confirm, by who speaks."""
+    if part != "confirm":
+        return {way: ideas(start, way) for way in WAYS}
+    m, mind = memory(), random.Random(f"blind {start}")
+    return {
+        "engine": [x.thing for x in liken.imagine(m, *asked(start), IDEAL["like"], enough=FIRST)],
+        "simulated people": [x.thing for _ in range(FEW) for x in liken.imagine(m, *asked(start), person(mind), rng=mind, enough=1)],
+    }
 
 
 def write(part: str, items: dict[tuple[str, str], dict], anchors: list[tuple[str, str, float]], rng: random.Random) -> None:
-    """The lines in random order for the raters, and for us what each of them is."""
-    order = list(items)
-    rng.shuffle(order)
-    path = folder(f"likes {part}")
-    (path / "list.tsv").write_text("".join(f"{n}\t{o}\t{items[o, t].get('text', t)}\n" for n, (o, t) in enumerate(order, 1)), encoding="utf-8")
-    (path / "anchors.tsv").write_text("".join(f"{o}\t{a}\t{s / 10:.1f}\n" for o, a, s in sorted(anchors, key=lambda x: x[2])), encoding="utf-8")
-    (path / "key.json").write_text(json.dumps([{"object": o, "text": t, **items[o, t]} for o, t in order], ensure_ascii=False), encoding="utf-8")
-    print(path, len(order), "lines,", sum("people" in items[k] for k in order), "answers of people")
+    write_down(f"likes {part}", items, "".join(f"{o}\t{a}\t{s / 10:.1f}\n" for o, a, s in sorted(anchors, key=lambda x: x[2])), rng)
 
 
 def make(part: str) -> None:
     m, rng = memory(), random.Random(f"blind likes {part}")
     items: dict[tuple[str, str], dict] = {}
     left = []
-    for start in metaphors(part != "choosing"):
+    for start, told in answered(part).items():
         text = opening(start)
-        for way in WAYS:
-            for place, thing in enumerate(ideas(start, way)):
+        for way, things in speakers(part, start).items():
+            for place, thing in enumerate(things):
                 if not any(o == text and k.get("thing") == thing for (o, _), k in items.items()):
                     items[text, worded(thing, start[0], rng)] = {"thing": thing, "from": []}
                 next(k for (o, _), k in items.items() if o == text and k.get("thing") == thing)["from"].append([way, place])
-        answers = [(" ".join(a.split()), mark, t) for t, a, mark in said(part != "choosing")[start] if t and len(a.split()) <= SHORT and readable(a)]
+        answers = [(" ".join(a.split()), mark, t) for t, a, mark in told if t and len(a.split()) <= SHORT and readable(a)]
         chosen = spread_out([(a, mark) for a, mark, _ in answers], PEOPLE, rng)
         things = {a: m.texts[t] for a, _, t in answers}
         for answer, mark in dict.fromkeys(chosen):
@@ -99,7 +116,7 @@ def make(part: str) -> None:
             named = next((k for (o, _), k in items.items() if o == text and k.get("thing") == things[answer]), None)
             if named is None:
                 named = items[text, worded(things[answer], start[0], rng)] = {"thing": things[answer], "from": []} | items.get((text, worded(things[answer], start[0], rng)), {})
-            named.setdefault("from", []).append(["people's thing", 0])
+            named.setdefault("from", []).append(["people's things", 0])
         left += [(text, a, mark) for a, mark, _ in answers if (text, a) not in items]
     anchors = []
     for level in (1, 2, 3, 4, 5):
@@ -155,38 +172,14 @@ def marks() -> list[tuple[str, str, str, float]]:
     starts, out = {opening(s): s for s in metaphors(False)}, []
     for part in ("likes choosing", "likes drawn"):
         key, raters = marked(part)
-        out += [(*starts[k["object"]], k["thing"], mean(r[i][0] for r in raters)) for i, k in enumerate(key) if any(f != "people's thing" for f, _ in k.get("from", ()))]
+        out += [(*starts[k["object"]], k["thing"], mean(r[i][0] for r in raters)) for i, k in enumerate(key) if any(f != "people's things" for f, _ in k.get("from", ()))]
     return sorted(out)
-
-
-def read(part: str) -> dict:
-    key, raters = marked(f"likes {part}")
-    told = [i for i, k in enumerate(key) if "people" in k]
-    works, new = on_scale(key, raters, told)
-    agree = [correlation([(r[i][1], key[i]["people"]) for i in told]) for r in raters]
-    sources = {"people": told} | {s: [i for i, k in enumerate(key) if any(f == s for f, _ in k.get("from", ()))] for s in (*WAYS, "people's thing")}
-    rows = {s: collections.defaultdict(list) for s in sources}  # by beginning: does it fit, how original is it, is it both and more original than people's mean
-    for s, which in sources.items():
-        for i in which:
-            rows[s][key[i]["object"]].append((works[i], new[i], float(works[i] == 1 and new[i] > 0)))
-    flat = lambda n: lambda groups: mean(x[n] for g in groups for x in g)
-    names = ("fits", "original", "fits and more original than people's mean")
-    ahead = lambda a, b, n: ([(x, rows[b][o]) for o, x in rows[a].items() if o in rows[b]], lambda c: flat(n)([x for x, _ in c]) - flat(n)([y for _, y in c]))
-    interval = lambda c, f: [f(c), *spread(c, f)]
-    between = lambda n: correlation([(a[n], b[n]) for a, b in zip(*raters)])
-    return {
-        "lines": len(key), "answers of people": len(told), "agreement with people": agree, "agreement of the mean": correlation([(mean(r[i][1] for r in raters), key[i]["people"]) for i in told]),
-        "between raters": {"fits": between(0), "original": between(1)}, "void": min(agree) < 0.60,
-        **{s: {"lines": sum(map(len, g.values())), **{k: interval(list(g.values()), flat(n)) for n, k in enumerate(names)}} for s, g in rows.items()},
-        "minus people's thing": {s: {k: interval(*ahead(s, "people's thing", n)) for n, k in enumerate(names)} for s in WAYS if rows[s]},
-        "marks": [[k["object"], k["thing"], [f for f in k["from"] if f[0] in WAYS], *(r[i] for r in raters)] for i, k in enumerate(key) if any(f in WAYS for f, _ in k.get("from", ()))],
-    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read", "marks"])
-    parser.add_argument("part", nargs="?", choices=["choosing", "drawn"], default="choosing")
+    parser.add_argument("part", nargs="?", choices=["choosing", "drawn", "confirm"], default="choosing")
     args = parser.parse_args()
     if args.step == "make":
         make_drawn() if args.part == "drawn" else make(args.part)
@@ -194,7 +187,7 @@ def main() -> int:
     if args.step == "marks":
         (OUT / "marks_likes.json").write_text("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in marks()) + "\n]\n", encoding="utf-8")
         return 0
-    got = rounded(read(args.part))
+    got = rounded(by_source(f"likes {args.part}", "fits"))
     (OUT / f"rating_likes_{args.part}.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
         if k != "marks":

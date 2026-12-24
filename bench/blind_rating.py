@@ -1,10 +1,11 @@
-"""C2, H4 and H6, the blind rating: do the model's ideas work, are they as original as people's, and do they still work when
-they are moved to another object?
+"""C2, H4, H6 and B1, the blind rating: do the model's ideas work, are they as original as people's, and do they still work
+when they are moved to another object?
 
     python bench/blind_rating.py make rehearsal    writes list.tsv, anchors.tsv and key.json
     python bench/blind_rating.py read rehearsal    reads rater1.tsv and rater2.tsv, writes runs/creative/
 
-The parts are `rehearsal` (the choosing objects), `confirm` (the six unseen ones, C2), `fifteen` (H4) and `moved` (H6).
+The parts are `rehearsal` (the choosing objects), `confirm` (the six unseen ones, C2), `fifteen` (H4), `moved` (H6) and
+`abroad` (B1).
 
 The list mixes, in random order and without saying which is which, the model's first twenty ideas for every object, ten
 things of a simple list, and answers of people. For C2 the simple list is the one that got the most hits, and ten things
@@ -12,7 +13,9 @@ picked at random are in it too; for H4 it is ten of the fixed list, the same for
 fifteen rated answers for other objects as an example of the scale, and gives every line two marks: works (0 or 1) and
 original (1 to 5). C2 is void when a rater agrees with people's own ratings of those answers less than 0.60.
 
-For H6 the model's ideas are worded as people word theirs, so that the form of a line tells less about its source.
+For H6 and B1 the model's ideas are worded as people word theirs, so that the form of a line tells less about its source.
+B1 asks about objects of the fourth round. Their answers are in nine languages, so the first `make abroad` writes the ones
+it drew to foreign.tsv, and once somebody has written them in English to english.tsv, number and text, the second makes the list.
 """
 
 import argparse
@@ -26,15 +29,19 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+import cr_abroad
 import cr_data
 from creative_answers import ratings
-from run_creative import OUT, commonest, correlation, first_ideas, memory, rounded, spread
+from run_creative import IDEAL, OUT, commonest, correlation, first_ideas, memory, rounded, spread
 
 from brain.calc.creative import uses
+from brain.calc.creative.people import person
 
 RUDE = re.compile(r"sex|masturb|penis|dildo|vagin|porn|butt ?plug|anal\b|anus|suicid|murder|kill")  # some answers are; raters need not see them
 PEOPLE = {"rehearsal": 10, "confirm": 30, "fifteen": 20}  # answers of people per object
 MOVED = 8  # ideas per object and source for H6
+ABROAD, TOLD, FEW = 25, 8, 4  # objects of B1; answers of people and ideas of the model for each; lines of the other sources
+SHORT = {"chinese": 12}  # letters of an answer that is put into English, elsewhere 50
 WORDED = {"": 843, "as": 43, "a": 31, "use it as": 14, "make": 11, "use as": 10}  # how often people put this before the thing, of the fifteen objects
 MASS = frozenset("art decor clothing furniture wood paper fire jewelry yarn artwork armor music firewood jewellery".split())
 
@@ -147,6 +154,69 @@ def make_moved() -> None:
     print(path, len(order), "lines")
 
 
+def write(part: str, items: dict[tuple[str, str], dict], anchors: str, rng: random.Random) -> None:
+    """The lines in random order for the raters, and for us what each of them is."""
+    order = list(items)
+    rng.shuffle(order)
+    path = folder(part)
+    (path / "list.tsv").write_text("".join(f"{n}\t{o}\t{items[o, t].get('text', t)}\n" for n, (o, t) in enumerate(order, 1)), encoding="utf-8")
+    (path / "anchors.tsv").write_text(anchors, encoding="utf-8")
+    (path / "key.json").write_text(json.dumps([{"object": o, "text": t, **items[o, t]} for o, t in order], ensure_ascii=False), encoding="utf-8")
+    print(path, len(order), "lines,", sum("people" in items[k] for k in order), "answers of people")
+
+
+def drawn_abroad() -> list[dict]:
+    """For 25 of the objects the short answers of the language that has most of them, eight as different in their marks as all
+    of them are, and four more that name a thing."""
+    m, rng = memory(), random.Random("blind abroad")
+    called = {(language, foreign): name for language in cr_abroad.OBJECTS for foreign, name in cr_abroad.objects(language).items()}
+    said = collections.defaultdict(lambda: collections.defaultdict(dict))
+    for language, foreign, answer, mark in cr_abroad.rows("Alternate Uses of Objects Task"):
+        name = called.get((language, foreign))
+        text = " ".join(cr_abroad.PLACE.sub("", answer).split())
+        if name and name not in cr_abroad.READ and 1 < len(text) <= SHORT.get(language, 50):
+            said[name][language][text] = mark
+    most = {o: max(by.items(), key=lambda x: (len(x[1]), x[0])) for o, by in said.items()}
+    out = []
+    for object in sorted(rng.sample(sorted(o for o, (_, answers) in most.items() if len(answers) >= 5 * TOLD), ABROAD)):
+        language, answers = most[object]
+        chosen = spread_out(sorted(answers.items()), TOLD, rng)
+        things = {a: t[0] for a in answers if (t := cr_abroad.names(cr_abroad.CODES[language], a, m)) and m.find(object) not in t}
+        out += [{"object": object, "language": language, "answer": a, "people": mark} for a, mark in chosen]
+        out += [{"object": object, "thing": m.texts[things[a]]} for a, _ in spread_out([(a, answers[a]) for a in things], FEW, rng)]
+    return out
+
+
+def make_abroad() -> None:
+    m, rng, path = memory(), random.Random("blind abroad, the list"), folder("abroad")
+    drawn = drawn_abroad()
+    foreign = [d for d in drawn if "answer" in d]
+    if not (path / "english.tsv").exists():
+        (path / "foreign.tsv").write_text("".join(f"{n}\t{d['language']}\t{d['object']}\t{d['answer']}\n" for n, d in enumerate(foreign, 1)), encoding="utf-8")
+        print(path / "foreign.tsv", len(foreign), "answers to put into English")
+        return
+    english = dict(line.split("\t") for line in (path / "english.tsv").read_text(encoding="utf-8").splitlines())
+    items: dict[tuple[str, str], dict] = {}
+    for n, d in enumerate(foreign, 1):
+        if readable(text := " ".join(english[str(n)].split())):
+            items.setdefault((d["object"], text), {"people": d["people"], "from": [["people", 0]]})
+    fixed = [m.texts[t] for t in commonest()]
+    for object in sorted({d["object"] for d in drawn}):
+        i, mind = m.find(object), random.Random(f"blind {object}")
+        lists = {
+            "engine": [x.thing for x in uses.imagine(m, i, IDEAL, enough=TOLD)],
+            "simulated people": [x.thing for _ in range(FEW) for x in uses.imagine(m, i, person(mind), rng=mind, enough=1)],
+            "people's things": [d["thing"] for d in drawn if d["object"] == object and "thing" in d],
+            "the fixed list": rng.sample([t for t in fixed if not uses.itself(m, i, m.ids[t])], FEW),
+        }
+        form = {t: worded(t, rng) for things in lists.values() for t in dict.fromkeys(things)}  # one line for a thing, whoever named it
+        for source, things in lists.items():
+            for place, t in enumerate(things):
+                items.setdefault((object, form[t]), {}).setdefault("thing", t)
+                items[object, form[t]].setdefault("from", []).append([source, place])
+    write("abroad", items, (folder("fifteen") / "anchors.tsv").read_text(encoding="utf-8"), rng)
+
+
 def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
     """What the lines are, and per rater the marks of every line."""
     path = folder(part)
@@ -168,6 +238,36 @@ def on_scale(key: list[dict], raters: list[list[tuple[float, float]]], told: lis
     average = {o: statistics.fmean(new[i] for i in told if key[i]["object"] == o) for o in {key[i]["object"] for i in told}}
     unit = statistics.stdev(new[i] - average[key[i]["object"]] for i in told)
     return works, [(x - average[k["object"]]) / unit for x, k in zip(new, key)]
+
+
+def by_source(part: str, works_is: str = "works") -> dict:
+    """What the raters say of the lines of every source, and what each source is ahead of people's answers and of the things
+    people named, worded like the model's. Zero is the mean originality of people's answers to the object, one their spread."""
+    key, raters = marked(part)
+    told = [i for i, k in enumerate(key) if "people" in k]
+    works, new = on_scale(key, raters, told)
+    rows = collections.defaultdict(lambda: collections.defaultdict(list))  # source, object: does it work, how original is it, is it both and more original than people's mean
+    for i, k in enumerate(key):
+        for source in dict.fromkeys(["people"] * ("people" in k) + [s for s, _ in k.get("from", ())]):
+            rows[source][k["object"]].append((works[i], new[i], float(works[i] == 1 and new[i] > 0)))
+    names = (works_is, "original", f"{works_is} and more original than people's mean")
+    flat = lambda n: lambda groups: statistics.fmean(x[n] for g in groups for x in g)
+    interval = lambda c, f: [f(c), *spread(c, f)]
+
+    def ahead(a: str, b: str) -> dict:
+        pairs = [(x, rows[b][o]) for o, x in rows[a].items() if o in rows[b]]
+        return {k: interval(pairs, lambda c, n=n: flat(n)([x for x, _ in c]) - flat(n)([y for _, y in c])) for n, k in enumerate(names)}
+
+    agree = [correlation([(r[i][1], key[i]["people"]) for i in told]) for r in raters]
+    between = lambda n: correlation([(a[n], b[n]) for a, b in zip(*raters)])
+    return {
+        "lines": len(key), "answers of people": len(told), "agreement with people": agree, "agreement of the mean": correlation([(statistics.fmean(r[i][1] for r in raters), key[i]["people"]) for i in told]),
+        "between raters": {works_is: between(0), "original": between(1)}, "void": min(agree) < 0.60,
+        "by source": {s: {"lines": sum(map(len, g.values())), **{k: interval(list(g.values()), flat(n)) for n, k in enumerate(names)}} for s, g in rows.items()},
+        **{f"minus {b}": {a: ahead(a, b) for a in rows if a not in ("people", "people's things")} for b in ("people", "people's things")},
+        "marks": [[k["object"], k["thing"], [f for f in k["from"] if not f[0].startswith("people")], *(r[i] for r in raters)]
+                  for i, k in enumerate(key) if any(not s.startswith("people") for s, _ in k.get("from", ()))],
+    }
 
 
 def read_moved() -> dict:
@@ -256,12 +356,12 @@ def read(part: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read"])
-    parser.add_argument("part", choices=[*PEOPLE, "moved"])
+    parser.add_argument("part", choices=[*PEOPLE, "moved", "abroad"])
     args = parser.parse_args()
     if args.step == "make":
-        make_moved() if args.part == "moved" else make(args.part)
+        {"moved": make_moved, "abroad": make_abroad}.get(args.part, lambda: make(args.part))()
         return 0
-    got = rounded(read_moved() if args.part == "moved" else read(args.part))
+    got = rounded({"moved": read_moved, "abroad": lambda: by_source("abroad")}.get(args.part, lambda: read(args.part))())
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"rating_{args.part}.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
