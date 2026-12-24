@@ -544,3 +544,32 @@ and without switching it says more in the same time (54 ideas in two minutes for
 Two repairs of what was read before. They are no tests: E1 on its confirming part (expected 0.016, limit 0.03; it was seen while the number of
 words was set), and G1 as J3, ties inside the 95% intervals of people: three of three on the half that `SHARED` was chosen on, two of three
 expected on the other.
+
+**Measured on the confirming part, read once** (`runs/creative/crowd_confirm.json`; 128 objects, 145 cells, 15,499 answers that name a
+thing). Every criterion that had been fixed is met.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| I1 | 0.75 | 0.816 (16 cells of 11 objects; crowd 0.306 own, 0.127 other; another country 0.361, 0.142) | passes | yes |
+| I2 | above 0 | +0.062 [0.039, 0.085], above on 82 of 128 objects | passes | half of what the choosing part gave |
+| H1 again | 0.50 | 0.527 (20 cells of 17 objects; crowd 0.385, 0.080; people 0.662, 0.084) | passes | a little less |
+| I3 search | above 0 | 0.078 [0.066, 0.090] | passes | yes |
+| I3 judge | above 0 | 0.064 [0.058, 0.071] | passes | yes |
+| I3 value | above 0 | 0.021 [0.011, 0.031] | passes | yes |
+| I3 switch | above 0 | 0.027 [0.011, 0.044] | passes | yes, this was the uncertain one |
+| I4 | above 0, twice | +0.21 [0.13, 0.30]; +0.10 [0.01, 0.19] | passes | yes; the second by little |
+| I5 | above 0, twice | people +0.055 a place [0.037, 0.074]; engine +0.0056 [0.0045, 0.0067] | passes | engine yes, people half as steep |
+| J1 | 0.03; 0.35 | 0.562 against 0.576; 0.414 [0.399, 0.429] | passes | yes |
+| K fewer | 0.66 to 0.81; 0.02 | 0.749; distance -0.003, originality -0.003 | passes | yes |
+| K plainer | 0.95 to 0.99; 0.97 to 1.03 | 0.965; 1.004 | passes | yes |
+
+The repairs: E1 0.0156 (limit 0.03, largest error 0.045). J3 two of three. The tie between uses and links is 0.064 and people's interval,
+from two objects and twenty problems, ends at 0.017.
+
+What the numbers do not say:
+
+- Two simulated people still say the same more often than two people do, 0.021 against 0.012.
+- The parts differ by language. In the three English cells, all small (81, 75 and 33 answers), the crowd's things were no more this
+  object's than any other's (0.100 against 0.115). In the 107 Chinese ones they were (0.246 against 0.139).
+- I4 rests on the 488 of 2,900 ideas that people had, too. About the others people's marks say nothing.
+- The slope of the engine and the slope of people are on different scales and are not to be compared.
