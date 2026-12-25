@@ -1184,3 +1184,55 @@ to the topic; O2, that its thoughts do not follow each other as people's do.
 Reported without a mark: U4, the crowd's list against the popular one, the seventh round's engine by the same yardsticks and in the
 same blind lists, what the sixth and the seventh round had confirmed on once more, single sets of answers, and what the raters
 say of the other sources.
+
+**Measured, read once** (`runs/creative/fair_unread.json`, `fair_marks.json`, `rating_unrated.json`, `rating_unread.json`,
+`rating_likes_unread.json`). 17 of the 20 criteria are met and three are missed: U5, L2 and O1. That is one more than in the sixth
+and the seventh round and two fewer than the 19 expected. L1 and O2, missed in the seventh round, are met by people nobody had read. U5 is
+missed for the third time and L2 for the second. O1 had been met twice and is missed by 0.0002. Nothing was changed in the engine afterwards.
+
+| | pass | measured | | as expected? | the seventh round's engine on the same |
+|---|---|---|---|---|---|
+| U1 | above 0 | +0.190 [0.149, 0.236] (14 of 14 objects above 0; 27.1% of the answers to its own object, 8.1% of those to others) | passes | yes | +0.180 [0.141, 0.223] |
+| U2 | 0.50 | 0.593 [0.491, 0.707] (16 cells of 14 objects; crowd 0.191, half of the people 0.323) | passes | less, 0.70 was expected | 0.565 [0.468, 0.669] |
+| U3 | above 0 | +0.124 [0.081, 0.169] (19.4% to 31.8%, 14 objects) | passes | better | +0.129 [0.091, 0.169] |
+| U5 | above 0, on the four unread cells the estimate | all marked cells +0.137 [0.043, 0.224] (459 ideas for 123 objects); the four alone -0.006 [-0.240, 0.134] (29 ideas, as high by chance in 51 of 100 draws) | **misses** | no, +0.3 was expected on the four | all +0.115 [0.039, 0.190], the four +0.196 [0.073, 0.313] |
+| S1 | above 0 | 0.190 [0.156, 0.233] | passes | better | |
+| S2 | above 0 | 0.073 [0.054, 0.090] | passes | yes | |
+| S3 | above 0 | 0.015 [0.008, 0.022] (86 objects); the four alone 0.042 | passes | yes | |
+| S4 | above 0 | 0.054 [0.032, 0.078] (92 objects); the four alone 0.074 | passes | yes | |
+| K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.760; 0.993; 0.011 | passes | yes | |
+| K2 | interval below 1; 0.97 to 1.03 | 0.984 [0.976, 0.991]; 1.020 | passes | yes | |
+| L1 | five intervals above 0 | +0.09 [0.05, 0.12], +0.12 [0.08, 0.16], +0.12 [0.08, 0.16], +0.08 [0.04, 0.12], +0.12 [0.07, 0.17] (crowd 0.151; 144 beginnings) | passes | better, +0.06 was expected for the smallest | +0.08, +0.11, +0.11, +0.07 [0.03, 0.11], +0.11 |
+| L2 | above 0 | +0.056 [-0.010, 0.116] (the ten; its own topic above the others in 10 of 10) | **misses** | half of the +0.10 expected | +0.050 [-0.036, 0.137] |
+| L3 | above 0 | +0.074 [0.013, 0.142] (1,024 answers, the fourth reading) | passes, shows nothing new | yes | the same |
+| L4 | above 0 | +0.034 [0.007, 0.066] | passes | a third of the +0.09 expected | +0.114 [0.067, 0.167] |
+| O1 | inside, above 0 where people are | +0.0259, people +0.0167 [0.0034, 0.0257]; over lists people [0.015, 0.019], crowd [0.025, 0.027] (13 objects, 3,371 lists) | **misses** | no, +0.015 was expected | |
+| O2 | the same | +0.021, people +0.023 [0.015, 0.031]; over lists people [0.019, 0.026], crowd [0.021, 0.022] (13 objects, 2,885 lists) | passes | yes | |
+| B1 | 0.70 | 0.765 [0.713, 0.815] (200 ideas for 25 objects) | passes | yes | 0.765 [0.688, 0.834] |
+| B2 | 0 or more, twice | +0.48 [0.29, 0.64]; +0.18 [0.02, 0.32] (66% work and are more original than people's mean, of people's answers 48%) | passes | yes | +0.38; +0.13 |
+| B3 | 0.50 | 0.820 [0.752, 0.874] (217 likenesses for 40 beginnings; things people found so 0.738, the opposite 0.238) | passes | better | 0.812 |
+| B4 | within 0.10, twice | uses -0.005 [-0.054, 0.046], likenesses -0.050 [-0.104, 0.017] | passes | yes | uses -0.058 |
+
+What was confirmed on before, once more and with nothing at stake. On the sixth round's part: U1 +0.114 [0.101, 0.128], U2 0.557 [0.407,
+0.745], U3 +0.051 [0.036, 0.067], U5 +0.164 [0.066, 0.246], L1 all five above 0 (crowd 0.504, the best table 0.253), L2 +0.072
+[0.022, 0.129], L4 +0.143 [0.091, 0.202], O1 and O2 inside. On the seventh round's: U1 +0.174 [0.142, 0.208], U2 0.573 [0.485, 0.656], U3
++0.124 [0.086, 0.165], O1 and O2 inside, but U5 on its five cells -0.048 [-0.499, 0.532], L1 above four tables and level with that of the
+texts (+0.03 [0.00, 0.05]), and K1 at 0.752; 0.989; 0.020, where below 0.02 is asked.
+
+What the numbers do not say:
+
+- **The sense of what is original carries over in part.** Thing by thing within an object the engine's estimate goes with people's marks
+  by 0.49 on the four unread cells and by 0.27 on all 199 read ones. Where one group of answers names a thing twice, about 0.65 of the
+  spread of the marks belongs to the thing. What the thinker says comes from the top of a long list, though, and there two things pull the other
+  way: ideas that surely work are the less original ones, and what an idea is worth goes down the more easily anything does as it. So on
+  the ideas that people had, too, it gained little.
+- **The topic tells, but little.** Over the 144 single sentences the crowd is nearer to people with its own topic than with another by +0.014
+  [0.001, 0.027], over the ten by +0.056. Two people who are given the same quality and different topics name the same thing in 4.4 of 100 pairs, so
+  people themselves say much whatever the topic. Ten beginnings were too few to show such a difference.
+- **Search widens too fast for uses.** The crowd's originality rises half again as fast as people's. How fast it widens was fitted to lists of
+  ten words and never to uses.
+- **The thinker's likenesses are said by people less often than those of the seventh round's engine**, 4.0 of 100 for 11.8 on the 144
+  beginnings. More of them make sense by the raters' marks, 82 for 81 of 100, so they are not worse as likenesses. They are farther
+  from what people write.
+- **K1 is met by a margin that is not wide.** Fewer ideas in the same time also means that search has widened less, and so the ideas are a
+  little less original. The faster it widens the more.
