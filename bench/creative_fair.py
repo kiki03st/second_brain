@@ -49,6 +49,7 @@ from brain.calc.creative import liken, uses
 from brain.calc.creative.people import person
 
 CROWD = 1000  # simulated people
+PICKS = 10_000  # sets of things picked at random
 OTHERS = 3  # objects of the same language that a list of what is popular there needs at least
 mean = statistics.fmean
 flat = lambda groups: mean(map(mean, groups))  # every object counts once
@@ -161,11 +162,12 @@ def measure_uses(pool, part: str) -> dict:
 
 def measure_thinker(pool, part: str) -> dict:
     """In spreads of the marks of all answers to the object in the language. The mark of a thing is the mean of the answers
-    that name it, and zero is a thing picked at random among all that people named. Where nobody marked anything, there is
+    that name it, and zero is a thing picked at random among all that people named. The interval is over objects. The chance
+    is that as many things picked at random for the same objects are marked as high. Where nobody marked anything, there is
     nothing to say."""
     marked = {c: given for c in counted(part) if (given := [a for a in said(part)[c] if a.mark is not None])}
     objects = sorted({o for _, o in marked})
-    ideas, rows, had = dict(zip(objects, pool.map(best, objects))), collections.defaultdict(list), []
+    ideas, rows, had, urns = dict(zip(objects, pool.map(best, objects))), collections.defaultdict(list), [], []
     for c, answers in marked.items():
         wide, marks = statistics.stdev(a.mark for a in answers), collections.defaultdict(list)
         for a in answers:
@@ -174,9 +176,13 @@ def measure_thinker(pool, part: str) -> dict:
         any_thing = mean(map(mean, marks.values()))
         rows[c[1]] += (got := [mean(marks[t]) - any_thing for t in ideas[c[1]] if t in marks])
         had.append(len(got) / len(ideas[c[1]]))
+        urns.append(([mean(v) - any_thing for v in marks.values()], len(got)))
     groups = [r for r in rows.values() if r]
     pooled = lambda g: mean(x for r in g for x in r)
+    rng, high = random.Random(0), pooled(groups)
+    picked = [pooled([rng.sample(urn, n) for urn, n in urns if n]) for _ in range(PICKS)]
     return {"ideas people had, objects": [sum(map(len, groups)), len(groups)], "share of the ideas": mean(had), "U5 above any thing people named": interval(groups, pooled),
+            "U5 as high by chance": mean(x >= high for x in picked),
             "by object": {o: [len(r), mean(r)] for o, r in rows.items() if r}}
 
 

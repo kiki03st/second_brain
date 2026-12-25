@@ -69,7 +69,8 @@ def top(count: collections.Counter) -> list[int]:
 
 @lru_cache(maxsize=4)
 def said(part: str) -> dict[Cell, list[Answer]]:
-    """The marked part is every answer with a mark that nothing was chosen by: those of the fresh and of the confirming part."""
+    """The marked part is every answer with a mark that nothing was learned from: those of the fresh part and those of the
+    confirming part, which had been read and looked at while the engine was repaired."""
     if part == "marked":
         new = {c: said("fresh")[c] for c in counted("fresh")}
         return said("confirming") | {(f"{asked}, new", o): a for (asked, o), a in new.items() if any(x.mark is not None for x in a)}

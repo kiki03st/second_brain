@@ -189,6 +189,19 @@ def test_what_people_wrote_is_found_by_the_crowd_and_not_for_another_topic(monke
     assert all(ahead[0] > 0.5 for ahead in got["L1 the crowd, more than"].values())
 
 
+def test_the_thinker_is_held_against_things_picked_at_random_among_those_people_named(monkeypatch):
+    """Ten things with the marks 0 to 9. The thinker has the three best, and one that nobody named."""
+    cell, mark = ("dutch", "can"), lambda n: creative_crowd.Answer((n,), float(n), None)
+    monkeypatch.setattr(creative_fair, "counted", lambda part: [cell])
+    monkeypatch.setattr(creative_fair, "said", lambda part: {cell: [mark(n) for n in range(10)]})
+    ahead = lambda *ideas: monkeypatch.setattr(creative_fair, "best", lambda object: list(ideas)) or creative_fair.measure_thinker(SimpleNamespace(map=map), "made up")
+    got = ahead(7, 8, 9, 99)
+    assert got["ideas people had, objects"] == [3, 1] and got["share of the ideas"] == 0.75
+    assert got["U5 above any thing people named"][0] == pytest.approx(3.5 / statistics.stdev(range(10)))
+    assert 0.004 < got["U5 as high by chance"] < 0.013  # one set of three in 120
+    assert ahead(0, 1, 2)["U5 as high by chance"] == 1
+
+
 def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_read(monkeypatch):
     answers = lambda mark: [creative_crowd.Answer((n,), mark, None) for n in range(cr_abroad.LEAST)]
     monkeypatch.setattr(creative_crowd, "memory", lambda: None)

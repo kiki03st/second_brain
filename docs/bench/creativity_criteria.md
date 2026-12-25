@@ -825,3 +825,161 @@ What the numbers do not say:
 
 For uses the simpler rule does as well as the seven numbers it replaced, and the crowd is less of one mind. For likenesses the crowd is about twice
 as much like people as before.
+
+## Seventh round: what was missed is repaired, and asked of answers nobody had read
+
+Written before anything of the parts to confirm on was read, except where it says so.
+
+**The rule that is broken here.** The sixth round was announced as the last, with nothing to be repaired after it. Three
+of its criteria were missed and one did not count, so what it was all for, an engine that comes up with ideas as people
+do, was not shown. This round repairs the engine and asks again. The record of the sixth stays as it is: 16 of 20 met.
+Nothing below turns one of its misses into a pass. Whoever tries again gets another chance to pass by luck. Against that
+the yardsticks and the marks stay the same, what was missed is asked of answers nobody had read (U5 only in part, see
+below), and everything is read once.
+
+**What was wrong**, found on the choosing part and on what the rounds before had read.
+
+| | sixth round | what was wrong | what was done |
+|---|---|---|---|
+| U2 the crowd knows half as much about an object as people do | 0.496 for 0.50 | A count grew into strength to the power 0.2, so that what everybody turns an object into came to mind hardly sooner than what one in a hundred does. The memory knew only what people had said of the choosing objects | What people would turn 1,476 things into (ATOMIC 2020) takes the place of these answers. Counts go into strength by their geometric mean to the power 0.75 |
+| U5 the thinker's ideas are marked higher than any thing people named | +0.05 [-0.04, 0.14] | Its sense of what is original knew distances, but not what kind of idea people find original | It is learned from people's marks again, and what the idea means is a sign itself. The value of a use is how original it is, less when people turn anything into that |
+| B2 as original as people's answers | does not count | Language models do not mark originality as people do (0.33 and 0.40) | A published judge that was trained on people's marks, Ocsai 1 (Organisciak and others 2023, 10.1016/j.tsc.2023.101356), says how original an idea is. It agrees with people's marks within an object by 0.70, on 3,030 answers it was not trained on. The raters say whether an idea works |
+| B3 the thinker's likenesses make sense | 0.490 for 0.50 | "High wages" stand in books, so wages were high as a mountain is | What texts on the web liken, "as high as a kite", takes the place of the words that stand side by side in books. The judge is learned from 2,124 marks and from 717 likenesses of Fig-QA with their opposites |
+| O1 later ideas are more original | passed, but nothing rose in anybody | The search never left the strongest links | From the first find on it spreads out with every switch. See below |
+
+**A course of thought that people have and the engine did not.** Where it is known who wrote what in which order,
+people's later ideas are more original (Wang and others 2017, 10.1016/j.neuropsychologia.2017.03.001; Hass and Beaty
+2018, 10.3389/fpsyg.2018.02327), by little and in groups rather than in every person (Barbot 2026,
+10.3390/jintelligence14060100). They also begin alike. Two people say the same in the first place far more often than in
+the sixth: 8.7, 3.4, 2.1, 1.9, 1.8 and 1.6% at places one to six for uses (mean of five objects), and the same falls in
+the lists of 4,286 people who named ten words. The crowd agreed by 0.8 to 1.0% at every place, and does by 5.2, 4.1,
+1.8, 1.3, 1.0 and 0.9% now. Search starts at the strongest links and, once something was found, spreads out with every
+switch, as attention looks farther afield when a task pays less (Aston-Jones and Cohen 2005,
+10.1146/annurev.neuro.28.061604.135709). How fast it does so, how strongly a word pulls the next one and how far people
+are apart, six numbers in all, were fitted to three things the lists of ten words show and to nothing about uses. At
+first search spread out from the start. Then simulated people solved 25% of the 144 link problems in half a minute, and
+their wrong answers were less like people's. Who has found nothing yet is not getting less than before, so now nothing
+spreads until then, and they solve 34% (the sixth round's engine 40%, people 54%). The rise was found on people's
+answers for a fork, a brick, a newspaper, tin cans and boxes. These served to choose, so O1 and O2 are asked of others.
+
+**Something the crowd said and nobody else.** One idea in thirteen of the crowd was a gift, of people one in three
+hundred. Of the seven ways in which the reader of the web heard that a thing serves as another, one had brought it:
+every fourth "X makes a great Y" says "gift". That way is dropped. The text was read again, all 1,024 files, with the
+six others and a seventh ("hold X like a Y"), which now also hear "used as decoration" and "a back scratcher" for what
+the memory knows as one word. It tells 1,383,416 pairs of things now and told 912,042 before. 1.3% of the crowd's ideas
+are still gifts, of people's 0.3%.
+
+**Changed besides.**
+
+- *The thinker* is as strict with likenesses as with uses, 0.65 for 0.7. At 0.7 it was silent for 62 of 334 beginnings
+  of Fig-QA, at 0.65 for 31.
+- *What works* is learned from 3,427 ideas for 121 objects, among them 600 for sixty objects nobody was asked about.
+- *A turn that brings no more than all turns so far did on average*, itself included, is the last one along its way.
+- *What is original* is told better than before where nothing was learned from: by 0.60 for 0.54 within the fifteen
+  objects of another set, and better in eight of nine other languages. For the bowl of the first rounds it is told
+  worse, 0.345 for 0.402, which is just under the 0.35 that had been asked for then.
+
+**Tried and left out.** Spreading out with every turn and not only with every switch (switching and value then did less
+by people's marks). More signs for the judge of likenesses (that a thing is there to make others so, as soap is for
+clean; how common and how concrete the thing and the quality are; in how many texts they stand together; what the thing
+is best known for): all within chance. For the topic to count more in likenesses: what it makes people think of, what it
+has in common with the thing, nearness counted twice (none made L2 larger). What people themselves do was looked at in
+591 similes out of books and 288 of Fig-QA. There nearness of meaning to the topic tells the thing by little in the
+first and not at all in the second, so L2 is a small effect in people, too. Ten more ways to hear that something serves
+as something ("X becomes a Y", "X as a Y", "make a Y with X", "use X for a Y" and others brought nothing or did harm).
+What texts say of everything counting less (no better once the gift was gone).
+
+On the choosing part, both engines by the same yardsticks:
+
+| | the sixth round's engine | now |
+|---|---|---|
+| U1 | +0.108 [0.076, 0.145] | +0.121 [0.094, 0.151] |
+| U2 | 0.550 [0.425, 0.664] | 0.559 [0.456, 0.652] |
+| U3 | +0.071 [0.051, 0.092] | +0.087 [0.070, 0.102] |
+| U5 | +0.189 [0.080, 0.291] | +0.399 [0.262, 0.490] |
+| L1, how like people, 23 beginnings | 0.534 | 0.520 |
+| L1, 334 beginnings of Fig-QA | 0.141 | 0.143 |
+| L2 | +0.095 [0.025, 0.169] | +0.102 [0.047, 0.166] |
+| L4, 23 beginnings | +0.113 [0.059, 0.178] | +0.159 [0.101, 0.218] |
+| L4, 334 beginnings of Fig-QA | +0.062 [0.037, 0.089] | +0.080 [0.053, 0.111] |
+
+So by these yardsticks the thinker gained much and the crowd little. That more of the thinker's likenesses make sense
+showed in two blind lists made on the way: 0.64 and, after the judge had learned from it, 0.76 (people's own things 0.79
+and 0.73).
+
+**Data to confirm on.** Nobody had read any of these answers. The engine, its numbers and the benches were finished
+before.
+
+- *Uses* (`bench/cr_fresh.py`). 201 students and ten objects, two minutes each, unmarked (Dumas and Dunbar 2016,
+  10.1371/journal.pone.0142567). A brick and a paperclip, 220 people, one rater
+  ([files](https://github.com/rebekap01/aut-utility-prediction)). A belt, a book and a stick, 34 people, and a tin can,
+  338, in Dutch with two raters (same place). How the students' answers are parted was made on those to the fork, so
+  nine objects count. The memory knows no such thing as sandals, so they are asked about as a sandal, as the command
+  does. Of the students a part was asked to answer as a poet or as a librarian would.
+- *Some of the objects are not new, the answers are.* From other people the brick, the paperclip, the book, the table,
+  the pants, the shovel and the belt had been read in English, the trumpet and the table in German, the hammer in
+  English and Italian, the can in other languages. The thinker's ideas for a truck had been rated, no answers to it
+  read. Carrot, sandal and stick were never read or rated.
+- *Likenesses:* every fifth pair of Fig-QA ([files](https://huggingface.co/datasets/nightingal3/fig-qa)), 141
+  beginnings. Only their number was looked at. There are one to three likenesses of people for each, too few to see what
+  the topic adds. So L2 and L3 are asked once more of the 38 beginnings of the sixth round. That is a second reading for
+  L2 and a third for L3. Of three of these beginnings (class, movie, room) the raters' marks were learned from.
+- *Everything the sixth round had confirmed on* is measured once more and reported beside.
+- *Three blind lists*, two raters each, two different language models. `strangers`: 25 objects no idea had been rated
+  for, 22 of them out of the two parts of ATOMIC that the engine does not know. `judged`: the 20 objects of the
+  published judge. `likes fresh`: 40 beginnings out of the unread fifth of Fig-QA. In all of them stand the first ideas
+  of the thinker and those of the sixth round's engine, eight or for likenesses six each. Beside them stand, in
+  `strangers`, four ideas of simulated people, four things of a fixed list and eight answers of people for the three
+  objects that have any; in `judged`, twelve answers of people; in `likes fresh`, four ideas of simulated people, a
+  thing somebody found so and one that somebody took for the opposite.
+
+**What is measured otherwise than in the sixth round.**
+
+- The crowd has 1,000 people for 300, against chance.
+- U5, S3 and S4 rest on marks, and only six of the fresh cells have any. They are decided on these six and on the cells
+  of the sixth round together. The latter are no fresh data. While repairing the engine I looked at them again and
+  again, and by now U5 is +0.21 [0.13, 0.28] on what had been read in other languages. So the open part of U5 is the
+  six. Their estimate alone must lie above 0, too, and its interval is reported with the chance that as many things
+  picked at random among those people named are marked as high. Six objects are few: of the thinker's ideas for them
+  some thirty will be among people's, so that neither would come out clearly more than about every second time even if
+  the engine is as good there as elsewhere. S3 and S4 had not been measured on the old cells with the new engine.
+- The intervals of O1 and O2 are over objects and the lists within them. The sixth round had drawn lists only, which
+  makes an interval too narrow. Being inside is easier now, so this is added: where the interval over lists lies above 0
+  in people, it has to in the crowd.
+- L1 and L4 are asked of the unread beginnings. With one to three likenesses of people for each the first is the chance
+  that somebody of the crowd says a person's own, against the root of the chance that two of the crowd agree.
+- The judge of B2 is the published one. While the engine was being chosen I saw that by this judge the thinker's first
+  eight ideas for these objects are more original than people's things (3.22 against 2.68 of 5). So the first half of B2
+  is no open question, the second is.
+
+| | pass | choosing part | expected, and how likely a pass is |
+|---|---|---|---|
+| U1 the crowd covers its own object's answers more than others' | interval above 0 | +0.121 [0.094, 0.151] | +0.14, 0.99 |
+| U2 as a part of what half of the people cover, cells of 100 answers and more | 0.50 | 0.559 [0.456, 0.652]; read before, English 0.75, other languages 0.51 | 0.65, 0.90 |
+| U3 crowd and popular list together more than the popular alone | above 0 | +0.087 [0.070, 0.102] | +0.09, 0.95 |
+| U5 the thinker's ideas marked higher than any thing people named | above 0, on the six fresh cells the estimate | +0.399 [0.262, 0.490] | +0.21, on the six +0.2, 0.92 |
+| S1 covered less without three of four ways to search | above 0 | 0.073 [0.049, 0.102] | 0.08, 0.98 |
+| S2 fewer ideas that people had without the judge | above 0 | 0.049 [0.041, 0.058] | 0.05, 0.98 |
+| S3 marked lower without the value | above 0 | 0.029 [0.014, 0.044] | 0.025, 0.93 |
+| S4 marked lower without the switch | above 0 | 0.038 [0.015, 0.061] | 0.03, 0.93 |
+| K1 `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.757; 0.994; 0.012 | the same, 0.95 |
+| K2 `originality`: distance left; ideas left | interval below 1; 0.97 to 1.03 | 0.976 [0.971, 0.982]; 1.014 | the same, 0.95 |
+| L1 the crowd more like people than each of four tables | four intervals above 0 | Fig-QA +0.07, +0.11, +0.10, +0.07 [0.04, 0.09] | the same with wider intervals, 0.95 |
+| L2 and more than with another beginning's topic | above 0 | +0.102 [0.047, 0.166] | +0.05, 0.75 |
+| L3 marks go with what the engine goes by | above 0 | +0.234 [0.103, 0.351] | +0.07 as before, 0.95 |
+| L4 the thinker's likenesses are ones people had for this beginning rather than another | above 0 | Fig-QA +0.080 [0.053, 0.111] | +0.08, 0.97 |
+| O1 rise of originality with every idea: the crowd inside people's interval, and above 0 where people are | as said | +0.006, people +0.008 [-0.001, 0.027] (all lists read before) | +0.006, 0.80 |
+| O2 likeness of neighbouring ideas: the same | as said | +0.009, people +0.012 [-0.002, 0.024] (all lists read before) | +0.009, 0.88 |
+| B1 blind: the thinker's uses work | 0.70 | 0.73 on the list the judge learned from | 0.79, 0.93 |
+| B2 as original as people's answers by the published judge; and more that work and are more original than people's mean | both differences 0 or more | first half +0.54 of 5 | +0.7 spreads; +0.15; 0.96 |
+| B3 blind: the thinker's likenesses make sense | 0.50 | 0.76 on the second list on the way | 0.74, 0.99 |
+| B4 how sure the engine is, less the share found good, uses and likenesses | both within 0.10 | likenesses +0.01 | +0.02 and +0.03, 0.83 |
+
+Taken together I expect 18 or 19 of the 20 to pass. That all twenty do has a chance of one in five. The weakest are L2,
+whose effect is small in people, too, O1, B4 and O2.
+
+What a miss would mean is as in the sixth round. New are: O1 and O2, that the course of its thinking is not people's
+although it was built for that; B2, that its ideas are new at the price of working less often than people's.
+
+Reported without a mark: U4, the crowd's list against the popular one, the engine of the sixth round by the same
+yardsticks and in the same blind lists, single sets of answers, and what the raters say of the other sources.
