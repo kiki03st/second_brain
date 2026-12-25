@@ -1,6 +1,7 @@
 """The benches of creative thinking on made-up answers of people: how these are read, and that the sums are right."""
 
 import collections
+import csv
 import gzip
 import json
 import math
@@ -24,7 +25,9 @@ import cr_figures
 import cr_fresh
 import cr_judge
 import cr_left
+import cr_tenth
 import cr_unread
+import creative_before
 import creative_crowd
 import creative_fair
 
@@ -518,13 +521,56 @@ def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_
     monkeypatch.setattr(cr_unread, "unread", lambda cell, m: cell[1] == "brick")
     monkeypatch.setattr(cr_left, "said", lambda m: {("english", "brick"): answers(4.0), ("english", "belt"): answers(5.0)})
     monkeypatch.setattr(cr_left, "unread", lambda cell, m: cell[1] == "brick")
+    tenth = {("chinese", "tape"): answers(6.0), ("chinese", "belt"): answers(7.0)}
+    monkeypatch.setitem(creative_crowd.NEW, "tenth", SimpleNamespace(said=lambda m: tenth, unread=lambda cell, m: cell[1] == "tape"))
+    monkeypatch.setitem(creative_crowd.NEW, "control", SimpleNamespace(said=lambda m: {("english", "tape"): answers(None)}, unread=lambda cell, m: True))
     monkeypatch.setattr(cr_abroad, "said", lambda m, confirming: {("dutch", "can"): answers(2.0)} if confirming else {})
     creative_crowd.said.cache_clear()
     try:
-        got = creative_crowd.said("marked")
+        marked, unheard = ({cell: a[0].mark for cell, a in creative_crowd.said(part).items()} for part in ("marked", "unheard"))
     finally:
         creative_crowd.said.cache_clear()
-    assert {cell: a[0].mark for cell, a in got.items()} == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0, ("english, left", "brick"): 4.0}
+    assert marked == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0, ("english, left", "brick"): 4.0, ("chinese, tenth", "tape"): 6.0}
+    assert unheard == {("english, left", "brick"): 4.0, ("chinese, tenth", "tape"): 6.0}  # since the ninth round's thinker was made
+
+
+def test_the_ways_of_made_up_lists_are_found_from_how_likely_each_brings_each_thing():
+    """Three ways that bring ten things each with different chances. Drawn anew for every idea, or gone on with every other time."""
+    np = pytest.importorskip("numpy")
+    import creative_settings
+
+    brings = np.array([[5, 5, 5, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 5, 5, 5, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 5, 5, 5, 5]], float)
+    brings /= brings.sum(1, keepdims=True)
+    often = [0.5, 0.3, 0.2]
+    for sticks in (0.0, 0.5):
+        rng, lists = random.Random(1), []
+        for _ in range(3000):
+            line, way = [], None
+            for _ in range(rng.randint(2, 7)):
+                if way is None or rng.random() >= sticks:
+                    way = rng.choices(range(3), often)[0]
+                line.append(brings[:, rng.choices(range(10), brings[way])[0]])
+            lists.append(np.array(line))
+        shares, first, again, chance = creative_settings.taken(lists)
+        assert list(shares) == pytest.approx(often, abs=0.03) and chance == pytest.approx(0.38, abs=0.02)
+        assert list(first) == pytest.approx(often, abs=0.05)
+        assert again == pytest.approx(sticks + (1 - sticks) * 0.38, abs=0.04)
+
+
+def test_what_a_stage_gives_is_taken_object_by_object_and_marks_only_where_there_are_any(monkeypatch):
+    """Nobody marked anything for the box. Without the switch nothing marked is said of the brick, so the hat alone tells what was lost."""
+    cells = [("english", "box"), ("english", "brick"), ("english", "hat")]
+    marks = {("brick", "nothing"): 3.0, ("hat", "nothing"): 2.0, ("brick", "value"): 1.0, ("hat", "value"): 1.0, ("hat", "switch"): 0.5}
+    monkeypatch.setattr(creative_crowd, "counted", lambda part: cells)
+    monkeypatch.setattr(creative_crowd, "said", lambda part: {c: c[1] for c in cells})
+    monkeypatch.setattr(creative_crowd, "two_minutes", lambda job: job[1])
+    monkeypatch.setattr(creative_crowd, "gifts", lambda cut, object: {"overlap": 0.5, "had": 0.25} | ({"mark": marks[object, cut]} if (object, cut) in marks else {}))
+    got = creative_crowd.measure_stages(SimpleNamespace(map=map), "made up")
+    assert (got["objects"], got["objects with marks"]) == (3, 2)
+    assert got["I3 mark lost without value"]["mean"] == 1.5 and got["I3 mark lost without value"]["objects, above 0"] == [2, 2]
+    assert got["I3 mark lost without switch"]["mean"] == 1.5 and got["I3 mark lost without switch"]["objects, above 0"] == [1, 1]
+    marks.clear()
+    assert "I3 mark lost without value" not in creative_crowd.measure_stages(SimpleNamespace(map=map), "made up")
 
 
 def test_the_two_readings_are_asked_of_the_blind_lists_objects_where_people_answered_about_few(monkeypatch, tmp_path):
@@ -535,7 +581,7 @@ def test_the_two_readings_are_asked_of_the_blind_lists_objects_where_people_answ
     monkeypatch.setattr(creative_crowd, "minute", lambda job: [[(0.5, 1.0)] * (2 if job[1] else 3)])
     asked = lambda part: creative_crowd.measure_readings(SimpleNamespace(map=map), part)
     assert asked("fresh")["objects"] == 1
-    assert asked("left")["objects"] == 3
+    assert asked("left")["objects"] == asked("tenth")["objects"] == 3
     assert asked("left")["K fewer, ideas left"] == pytest.approx([2 / 3] * 3, abs=1e-4)
 
 
@@ -558,8 +604,58 @@ def test_simulated_people_write_as_much_for_every_object_as_people_do(monkeypatc
     got = creative_fair.measure_order(SimpleNamespace(map=map), "made up")
     assert got["lists by object"] == {"brick": 2, "hat": 2}
     o1 = got["O1 change with every idea"]
-    assert o1["people, the engine's estimate"] == {"over objects": [0, 0, 0], "over lists": [0, 0, 0], "objects, lists": [2, 3]}
-    assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 60]}
+    assert o1["people, the engine's estimate"] == {"over objects": [0, 0, 0], "over lists": [0, 0, 0], "objects, lists": [2, 3], "by object": {"brick": 0, "hat": 0}}
+    assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 60], "by object": {"brick": 1, "hat": 1}}
+
+
+def test_simulated_lists_are_also_held_against_people_s_at_the_places_where_these_named_a_thing(monkeypatch):
+    """Of four answers the second named no thing. The ideas of simulated people are worth 1, 4, 9 and 16: the first three in a
+    row rise by 4 a place, those at the first, third and fourth place by less than five."""
+    m = SimpleNamespace(ids=dict(zip("abcd", range(1, 5))), find=lambda name: name, near=lambda a, b: 0.0)
+    monkeypatch.setattr(creative_fair, "memory", lambda: m)
+    monkeypatch.setattr(creative_fair, "written", lambda part: {("brick", "x"): [(1, 1, None), (2, None, None), (3, 2, None), (4, 3, None)]})
+    monkeypatch.setattr(creative_fair.uses, "new", lambda m, object, thing: 0.0)
+    monkeypatch.setattr(creative_fair.uses, "imagine", lambda m, object, mind, time, rng, enough: [SimpleNamespace(thing=t, new=k * k) for k, t in enumerate("abcd"[:enough], 1)])
+    o1 = creative_fair.measure_order(SimpleNamespace(map=map), "made up")["O1 change with every idea"]
+    assert o1["simulated people, the engine's estimate"]["over lists"][0] == pytest.approx(4)
+    there = [(1, 1), (3, 9), (4, 16)]
+    x, y = (statistics.fmean(v) for v in zip(*there))
+    assert o1["simulated people at people's places, the engine's estimate"]["over lists"][0] == pytest.approx(sum((a - x) * (b - y) for a, b in there) / sum((a - x) ** 2 for a, _ in there), abs=1e-4)
+
+
+def test_an_older_engine_writes_as_many_lists_with_the_same_luck(monkeypatch):
+    m = SimpleNamespace(ids=dict(zip("abcd", range(1, 5))), find=lambda name: name)
+    monkeypatch.setattr(creative_fair, "memory", lambda: m), monkeypatch.setattr(creative_before, "remembered", lambda path: m)
+    drawn = lambda m, object, mind, time, rng, enough: [SimpleNamespace(thing=rng.choice("abcd"), new=mind.gain + rng.random()) for _ in range(enough)]
+    monkeypatch.setattr(creative_fair.uses, "imagine", drawn)
+    places = ((1, 2, 3), (1, 3, 5), (1, 1, 2))  # in one set of lists some numbers stand twice
+    lists = creative_before.speak("", ("wrote", ["brick", places], 20, 10 * creative_fair.MINUTE, 0))
+    assert [[(k, m.ids[t], new) for k, (t, new) in enumerate(line, 1)] for line in lists] == creative_fair.wrote(("brick", places))
+    assert [len(line) for line in lists[:3]] == [3, 5, 3]
+
+
+def test_who_does_not_act_had_been_read_and_the_others_not(tmp_path, monkeypatch):
+    head = [cr_tenth.GROUP, "Participant ID", *(o.capitalize() for o in cr_tenth.OBJECTS)]
+    rows = [["1", "7", "a hat\n\n- a boat.\n"], ["2", "8", "a dog, a cap, a wall"], ["3", "9", "a dog, a cap"]]
+    with open(tmp_path / "actors.csv", "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows([head, *([*row, *[""] * 9] for row in rows)])
+    monkeypatch.setattr(cr_tenth, "SRC", tmp_path)
+    told = lambda control: [(x.object, x.person, x.place, x.answer) for x in cr_tenth.actors(control)]
+    assert told(True) == [("book", "7", 1, "a hat"), ("book", "7", 2, "a boat")]
+    assert told(False) == [("book", "8", 1, "a dog"), ("book", "8", 2, "a cap"), ("book", "8", 3, "a wall"), ("book", "9", 1, "a dog, a cap")]
+
+
+def test_answers_of_the_chinese_study_come_in_their_order_with_the_marks_of_their_idea(tmp_path, monkeypatch):
+    """The second answer was counted as the same idea as the first of the other person. A rater who gave no mark does not count."""
+    files = {
+        "responses": "original_answer_id,participant_id,task_id,response_text,idea_id\n12,a,AUT2,second,i1\n11,a,AUT2,first,i2\n13,b,AUT2,third,i1\n14,b,OTHER,none of these,i3\n",
+        "human_ratings": "idea_id,dimension,rating\ni1,originality,2\ni1,originality,4\ni1,originality,NA\ni1,usefulness,5\ni2,originality,1\n",
+    }
+    with zipfile.ZipFile(tmp_path / "raters.zip", "w") as z:
+        for name, text in files.items():
+            z.writestr(f"Creativity_Study/data/{name}.csv", text)
+    monkeypatch.setattr(cr_tenth, "SRC", tmp_path)
+    assert [(x.asked, x.object, x.person, x.place, x.answer, x.mark) for x in cr_tenth.chinese()] == [("chinese", "bottle", "a", 1, "first", 1), ("chinese", "bottle", "a", 2, "second", 3), ("chinese", "bottle", "b", 1, "third", 3)]
 
 
 def test_the_marks_of_a_list_tell_whether_ideas_get_better_when_others_wrote_without_marks(monkeypatch):

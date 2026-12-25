@@ -6,6 +6,10 @@
     switch   a turn that brought no more than the turns so far did on average was the last one along its way
 
 The rule for switching is how people leave a patch of their memory (marginal value theorem; Hills, Jones and Todd 2012).
+A patch runs dry: what one has said or thrown out keeps coming to mind and takes its turn for nothing (`Task.dry`). Who
+cannot leave it soon says little, and nothing that is hard to think of. Where it is known how often people take each way,
+chance picks the next one, be it the same again (`Task.often`). In people's lists two uses in a row came by one way in 40 of
+100 cases, where 23 would be chance; with the ways in turn it is 28 and 25 (docs/bench/creativity.md).
 With every switch search spreads out from the strongest links, as the brain looks farther afield when a task pays less
 (Aston-Jones and Cohen 2005). That is why people's first ideas are much alike and later ones are more original, in those
 who shift well (Wang et al. 2017). Before anything was found nothing pays less, so there search keeps to the strongest
@@ -53,6 +57,8 @@ class Task:
     works: Callable[[int], float] | None = None  # how well a thing works, 0 to 1, where that is not all it is worth
     taste: float = 0.0  # how far people are apart in both; 0 where one thing is right for everybody
     pull: float | None = None  # how strongly what just came to mind pulls what goes with it, where that is not PULL
+    often: Mapping[str, float] | None = None  # how often people take each way; where nobody counted, the ways take turns
+    dry: bool = False  # what was said or thrown out keeps coming to mind, so that a way runs dry
 
 
 @dataclass(frozen=True)
@@ -108,14 +114,19 @@ def think(
     close: dict[int, float] = {}  # how like something said a thing is, kept up to date for the things judged so far
     weighed: dict[int, tuple[float, float]] = {}  # how well it works, what it is worth
     out: list[Find] = []
+    done: set[int] = set()  # what comes to mind again for nothing
     last: int | None = None
+    name = None  # the way it goes along
     now, turn, wide = 0, 0, 0
     paid = 0.0  # what all turns brought together
     while names and now < time and (enough is None or len(said) < enough):
-        name = names[turn % len(names)]
+        if name is None:
+            by_chance = rng is not None and task.often
+            name = rng.choices(names, [task.often[n] for n in names])[0] if by_chance else names[turn % len(names)]
         field = left[name]
-        if not field:
+        if not field or done.issuperset(field):
             names.remove(name)
+            name = None
             continue
         stuck = held if now < rest else ()
         if rng is not None:
@@ -125,7 +136,7 @@ def think(
                     pull[w] = pull.get(w, 0.0) + share
             field = field | {w: field[w] * (1.0 + (PULL if task.pull is None else task.pull) * p) for w, p in pull.items() if w in field}
         now += 1
-        batch = draw(field, mind.reach, mind.gain * (1 + wide) ** -WIDER, rng)
+        batch = [w for w in draw(field, mind.reach, mind.gain * (1 + wide) ** -WIDER, rng) if w not in done]
         for w in batch:
             if w not in weighed:
                 own = rng.gauss(0.0, task.taste) if rng is not None and task.taste else 0.0
@@ -134,13 +145,17 @@ def think(
         fresh = {w: 1.0 - hold * close[w] for w in batch}
         value = {w: weighed[w][1] * fresh[w] for w in batch}
         good = [w for w in batch if weighed[w][0] * fresh[w] >= mind.strict]
-        last = good[0] if good and "value" in cut else max(good or batch, key=value.__getitem__)  # of equals the first
+        if batch:
+            last = good[0] if good and "value" in cut else max(good or batch, key=value.__getitem__)  # of equals the first
         for w in batch:
             keep = w == last and last in good
             if keep or (w not in good and w not in stuck):
                 out.append(Find(now, name, w, value[w], keep))
-                for other in left.values():
-                    other.pop(w, None)
+                if task.dry and rng is not None:
+                    done.add(w)
+                else:
+                    for other in left.values():
+                        other.pop(w, None)
         if last in good:
             said.append(last)
             for w in close:
@@ -148,6 +163,7 @@ def think(
         got = value[last] if last in good else 0.0
         paid += got
         if "switch" not in cut and got <= paid / now:
+            name = None
             turn += 1
             wide += paid > 0
     return out

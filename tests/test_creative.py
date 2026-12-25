@@ -97,6 +97,46 @@ def test_what_comes_easily_to_one_mind_does_so_along_every_way():
     assert came({1: 1, 2: 3, 3: 1}) == [("a", 2)] and came({1: 9, 2: 3, 3: 1}) == [("a", 1), ("b", 2)]
 
 
+def test_chance_picks_the_way_where_it_is_known_how_often_people_take_each():
+    """Every turn brings as much as the one before, so each is the last along its way. Without the shares the ways take turns."""
+    turns = task({"a": {w: 1.0 for w in range(1, 41)}, "b": {w: 1.0 for w in range(41, 81)}})
+    drawn = replace(turns, often={"a": 0.8, "b": 0.2})
+    came = lambda task, n: "".join(f.way for f in think(task, Mind(reach=1, hold=0), 8, random.Random(n)))
+    assert {came(turns, n) for n in range(20)} == {"abababab"}
+    lists = [came(drawn, n) for n in range(500)]
+    assert statistics.fmean(l.count("a") / 8 for l in lists) == pytest.approx(0.8, abs=0.03)
+    assert statistics.fmean(x == y for l in lists for x, y in zip(l, l[1:])) == pytest.approx(0.8**2 + 0.2**2, abs=0.03)  # the same way again, too
+    assert [f.way for f in think(drawn, IDEAL, 8)] == [f.way for f in think(turns, IDEAL, 8)]  # the thinker has no chance
+    stays = [think(drawn, Mind(reach=1, hold=0), 8, random.Random(n), cut=["switch"]) for n in range(200)]
+    assert {len({f.way for f in l}) for l in stays} == {1} and {f.way for l in stays for f in l} == {"a", "b"}
+
+
+def test_a_way_that_is_used_up_is_not_picked_again():
+    ways = replace(task({"a": {1: 1.0}, "b": {2: 1.0, 3: 1.0}}), often={"a": 0.99, "b": 0.01})
+    assert {frozenset(said(think(ways, Mind(reach=1, hold=0), rng=random.Random(n)))) for n in range(20)} == {frozenset({1, 2, 3})}
+
+
+def test_a_way_runs_dry_where_what_was_said_keeps_coming_to_mind():
+    """Three of a hundred things come to mind as good as always. Somebody who cannot leave the way hardly gets past them."""
+    strong = lambda first: {w: 1000.0 if w < first + 3 else 1.0 for w in range(first, first + 100)}
+    ways = task({"a": strong(1), "b": strong(101), "c": strong(201)})
+    dry = replace(ways, dry=True)
+    says = lambda task, **k: statistics.fmean(len(said(think(task, Mind(reach=1, hold=0), 20, random.Random(n), **k))) for n in range(200))
+    assert says(ways) == says(ways, cut=["switch"]) == 20
+    assert says(dry, cut=["switch"]) < 5 < 9 < says(dry)
+    assert all(len(set(l)) == len(l) for n in range(50) if (l := said(think(dry, Mind(reach=3, hold=0), 20, random.Random(n)))))  # nothing is said twice
+    assert think(dry, IDEAL, 20) == think(ways, IDEAL, 20)  # the thinker looks at all there is and does not go over it again
+    few = replace(task({"a": {1: 1000.0, 2: 1.0}, "b": {3: 1.0}}), dry=True)
+    assert {frozenset(said(think(few, Mind(reach=1, hold=0), rng=random.Random(n)))) for n in range(20)} == {frozenset({1, 2, 3})}  # in the end it is over
+
+
+def test_simulated_people_take_the_ways_to_a_use_as_often_as_people_do(memory, monkeypatch):
+    seen = []
+    monkeypatch.setattr(uses, "think", lambda task, *_: seen.append(task) or [])
+    uses.imagine(memory, memory.find("brick"), Mind(), 3, random.Random(0))
+    assert set(seen[0].often) == set(seen[0].ways) and sum(seen[0].often.values()) == pytest.approx(1) and seen[0].dry
+
+
 def test_who_has_found_nothing_yet_keeps_to_the_strongest_links():
     ways = task({"a": {w: 1 / w for w in range(1, 101)}}, lambda w: 0.0)
     came = lambda **k: [[f.word for f in think(ways, Mind(gain=2, reach=1), 6, random.Random(n), **k)] for n in range(50)]

@@ -7,8 +7,8 @@
 What the crowd turns an object into is what 300 simulated people say, three ideas each. People are those of `cr_abroad`:
 answers in ten languages. The choosing part holds objects whose English answers were read in the rounds before, the
 confirming part all others. Nobody had read an answer about these, except for "book", which had been read in English.
-`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, `cr_unread` and `cr_left`, too, which nobody had read
-before the seventh, the eighth and the ninth round.
+`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, `cr_unread`, `cr_left` and `cr_tenth`, too, which nobody had read
+before the seventh to the tenth round.
 
 Whether later ideas get more original (I5) is asked by `bench/creative_fair.py` now, on lists of known writers.
 """
@@ -30,6 +30,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 import cr_abroad
 import cr_fresh
 import cr_left
+import cr_tenth
 import cr_unread
 from cr_abroad import LEAST, Answer
 from run_creative import CROWD, IDEAL, OUT, commonest, correlation, measure_free, measure_life, memory, named, own_and_other, rounded, spread, things_in
@@ -48,7 +49,8 @@ MINUTE = 32  # turns
 LARGE = 100  # answers from which people's own twenty commonest things say something: of fifty people's things most were said once
 SEEN = 400  # cues the fill by meaning was fitted to
 CUTS = {"nothing": (), "search": ("text", "people", "broad"), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
-NEW = {"fresh": cr_fresh, "unread": cr_unread, "left": cr_left}  # what nobody had read before the seventh, the eighth and the ninth round
+NEW = {"fresh": cr_fresh, "unread": cr_unread, "left": cr_left, "tenth": cr_tenth.NEW, "control": cr_tenth.OLD}  # what nobody had read before the seventh to the tenth round, and people of the same study as the last who had been
+UNHEARD = ("left", "tenth")
 Cell = tuple[str, str]  # a language and an object
 Things = tuple[int, ...]  # what an answer names, in up to three meanings
 mean = statistics.fmean
@@ -74,10 +76,11 @@ def top(count: collections.Counter) -> list[int]:
 @lru_cache(maxsize=6)
 def said(part: str) -> dict[Cell, list[Answer]]:
     """The marked part is every answer with a mark that nothing was learned from: those nobody had read and those of the
-    confirming part, which had been read and looked at while the engine was repaired."""
-    if part == "marked":
-        new = {(f"{asked}, {name}", o): said(name)[asked, o] for name in NEW for asked, o in counted(name)}
-        return said("confirming") | {c: a for c, a in new.items() if any(x.mark is not None for x in a)}
+    confirming part, which had been read and looked at while the engine was repaired. The unheard part is what of these nobody
+    had read when the thinker got the shape it has, in the ninth round."""
+    if part in ("marked", "unheard"):
+        new = {(f"{asked}, {name}", o): said(name)[asked, o] for name in (NEW if part == "marked" else UNHEARD) for asked, o in counted(name)}
+        return (said("confirming") if part == "marked" else {}) | {c: a for c, a in new.items() if any(x.mark is not None for x in a)}
     return NEW[part].said(memory()) if part in NEW else cr_abroad.said(memory(), part == "confirming")
 
 
@@ -203,11 +206,11 @@ def measure_stages(pool, part: str) -> dict:
     jobs = [(o, cut) for cut in CUTS for o in objects]
     counts = dict(zip(jobs, pool.map(two_minutes, jobs)))
     per = {cut: by_object({c: gifts(counts[c[1], cut], said(part)[c]) for c in where}) for cut in CUTS}
-    table = {cut: {k: [mean(r[k] for r in cells if k in r) for cells in per[cut] if any(k in r for r in cells)] for k in ("overlap", "had", "mark")} for cut in CUTS}
-    out = {"objects": len(objects), "objects with marks": len(table["nothing"]["mark"]), "table": {cut: {k: mean(v) for k, v in row.items()} for cut, row in table.items()}}
+    table = {cut: {k: {n: mean(r[k] for r in cells if k in r) for n, cells in enumerate(per[cut]) if any(k in r for r in cells)} for k in ("overlap", "had", "mark")} for cut in CUTS}
+    out = {"objects": len(objects), "objects with marks": len(table["nothing"]["mark"]), "table": {cut: {k: mean(v.values()) for k, v in row.items() if v} for cut, row in table.items()}}
     for cut, k in GIVES.items():
-        lost = [a - b for a, b in zip(table["nothing"][k], table[cut][k])]
-        out[f"I3 {k} lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects, above 0": [len(lost), sum(x > 0 for x in lost)]}
+        if lost := [v - table[cut][k][n] for n, v in table["nothing"][k].items() if n in table[cut][k]]:  # nobody marked the answers of some parts
+            out[f"I3 {k} lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects, above 0": [len(lost), sum(x > 0 for x in lost)]}
     return out
 
 
@@ -291,10 +294,10 @@ def minute(job: tuple[str, float, tuple[str, ...]]) -> list[list[tuple[float, fl
 
 
 def nobody_asked(part: str) -> set[str]:
-    """What is left without the parts that only help is asked of the simulated people alone. Where people answered about few
-    objects, those of the blind list `unasked` are asked, too."""
+    """What is left without the parts that only help is asked of the simulated people alone. In the ninth and the tenth round,
+    where people answered about few objects, those of the blind list `unasked` are asked, too."""
     listed = cr_data.SRC / "blind" / "unasked" / "key.json"
-    return {line["object"] for line in json.loads(listed.read_text(encoding="utf-8"))} if part == "left" else set()
+    return {line["object"] for line in json.loads(listed.read_text(encoding="utf-8"))} if part in ("left", "tenth") else set()
 
 
 def measure_readings(pool, part: str) -> dict:

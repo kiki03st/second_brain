@@ -4,9 +4,11 @@
     python bench/run_creative.py link judge          some of them
     python bench/run_creative.py --confirm           on the confirming part, written to runs/creative/confirm.json
     python bench/run_creative.py --again uses        the confirming part once more after a repair, to confirm_again.json
+    python bench/run_creative.py --now link life     and with the engine as it is now, to now.json, as often as one likes
 
 On the choosing part the numbers are too good wherever the model learned from that part. The confirming part is meant to
-be read once: the run refuses to replace a result that is already there.
+be read once: the run refuses to replace a result that is already there. By now it has been read long ago, and what the engine
+in use does on it proves little.
 """
 
 import argparse
@@ -515,13 +517,14 @@ def main() -> int:
     read = parser.add_mutually_exclusive_group()
     read.add_argument("--confirm", action="store_true", help="read the confirming part")
     read.add_argument("--again", action="store_true", help="read the confirming part again, after a repair")
+    read.add_argument("--now", action="store_true", help="the confirming part with the engine as it is now")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
-    path = OUT / ("confirm.json" if args.confirm else "confirm_again.json" if args.again else "rehearsal.json")
-    confirm = args.confirm or args.again
+    path = OUT / ("confirm.json" if args.confirm else "confirm_again.json" if args.again else "now.json" if args.now else "rehearsal.json")
+    confirm, once = args.confirm or args.again or args.now, args.confirm or args.again
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     wanted = args.measures or list(MEASURES)
-    if confirm and (done := [w for w in wanted if w in out]):
+    if once and (done := [w for w in wanted if w in out]):
         print(f"already read once: {', '.join(done)}", file=sys.stderr)
         return 1
     OUT.mkdir(parents=True, exist_ok=True)

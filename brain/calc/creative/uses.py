@@ -29,7 +29,8 @@ SHOWN = {"text": ("text", "like"), "people": ("told", "people"), "traits": ("mad
 WIDE = 300  # things a way brings to mind at most
 NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of people, so that a thing only one of them knows comes to mind, too
 NEWER = 4.0  # how much more an idea is worth the more original it is
-PULL = 100.0  # one use brings the next to mind, more than one word does the next where all are to differ
+PULL = 130.0  # one use brings the next to mind, more than one word does the next where all are to differ
+OFTEN = {"text": 0.33, "people": 0.15, "traits": 0.11, "broad": 0.41}  # how often people take each way: so the uses of simulated people come by them in the shares that people's do
 EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
 OVERRATED = 0.4  # what looks best out of hundreds looks better than it is: by so much, in odds, when raters judged the ideas (docs/bench/creativity.md)
 
@@ -175,7 +176,7 @@ def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng
     """Ideas in the order they are said. Besides what `think` knows, "new" can be cut: that an idea is new counts for nothing."""
     task = Task(
         fields(memory, object), lambda t: worth(memory, object, t, "new" not in cut), lambda a, b: like(memory, a, b),
-        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t), TASTE, PULL,
+        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t), TASTE, PULL, OFTEN, dry=True,
     )
     found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, new(memory, object, f.word)) for f in found if f.said]

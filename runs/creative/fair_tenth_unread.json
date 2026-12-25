@@ -1,0 +1,679 @@
+{
+ "uses": {
+  "cells, objects, answers": [
+   16,
+   14,
+   13938
+  ],
+  "covers of its object, of the others": [
+   0.2832,
+   0.093
+  ],
+  "U1 the difference": [
+   0.1902,
+   0.1506,
+   0.236,
+   14,
+   14
+  ],
+  "U2 large cells, objects": [
+   16,
+   14
+  ],
+  "U2 crowd, half of the people": [
+   0.1922,
+   0.3227
+  ],
+  "U2 part": [
+   0.5958,
+   0.4932,
+   0.7062
+  ],
+  "U2 by object": {
+   "brick": [
+    0.2097,
+    0.3506
+   ],
+   "fork": [
+    0.1443,
+    0.309
+   ],
+   "paperclip": [
+    0.1869,
+    0.3936
+   ],
+   "towel": [
+    0.1848,
+    0.34
+   ],
+   "book": [
+    0.0817,
+    0.303
+   ],
+   "bucket": [
+    0.3729,
+    0.3754
+   ],
+   "button": [
+    0.093,
+    0.273
+   ],
+   "key": [
+    0.1177,
+    0.3057
+   ],
+   "knife": [
+    0.212,
+    0.2487
+   ],
+   "pencil": [
+    0.1306,
+    0.2796
+   ],
+   "shoe": [
+    0.1678,
+    0.2474
+   ],
+   "sock": [
+    0.3162,
+    0.3917
+   ],
+   "tin can": [
+    0.2567,
+    0.3868
+   ],
+   "tire": [
+    0.217,
+    0.3129
+   ]
+  },
+  "U3 cells, objects": [
+   16,
+   14
+  ],
+  "covers": {
+   "crowd": 0.2832,
+   "popular": 0.1937,
+   "both": 0.3241
+  },
+  "U3 both, more than the popular alone": [
+   0.1304,
+   0.0912,
+   0.1738
+  ],
+  "the crowd, more than the popular": [
+   0.0895,
+   0.0358,
+   0.1451
+  ],
+  "U4 likeness": [
+   0.6146,
+   0.5218,
+   0.7072
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.0124,
+   0.0174,
+   0.0233
+  ],
+  "by language": {
+   "dutch": [
+    0.2669,
+    0.08,
+    4
+   ],
+   "english": [
+    0.2886,
+    0.0993,
+    12
+   ]
+  },
+  "ideas": {
+   "book": [
+    "paper",
+    "gift",
+    "guide",
+    "movie",
+    "journal",
+    "note",
+    "money",
+    "film",
+    "tool",
+    "weapon",
+    "pillow",
+    "doorstop",
+    "art",
+    "decoration",
+    "text",
+    "album",
+    "hat",
+    "picture",
+    "quilt",
+    "list"
+   ],
+   "brick": [
+    "wall",
+    "house",
+    "weapon",
+    "paperweight",
+    "fort",
+    "bridge",
+    "doorstop",
+    "fire pit",
+    "bed",
+    "rock",
+    "walkway",
+    "castle",
+    "garden",
+    "tower",
+    "sculpture",
+    "table",
+    "tool",
+    "building",
+    "pillow",
+    "decoration"
+   ],
+   "bucket": [
+    "hat",
+    "basket",
+    "drum",
+    "stool",
+    "pot",
+    "helmet",
+    "seat",
+    "planter",
+    "bin",
+    "container",
+    "chair",
+    "toilet",
+    "vase",
+    "box",
+    "table",
+    "holder",
+    "mold",
+    "bowl",
+    "step stool",
+    "bag"
+   ],
+   "button": [
+    "tool",
+    "box",
+    "call",
+    "table",
+    "key",
+    "sound",
+    "earring",
+    "bracelet",
+    "jewelry",
+    "necklace",
+    "pad",
+    "keyboard",
+    "ring",
+    "mirror",
+    "weapon",
+    "bookmark",
+    "display",
+    "gift",
+    "alarm",
+    "list"
+   ],
+   "fork": [
+    "weapon",
+    "knife",
+    "tool",
+    "spoon",
+    "shovel",
+    "gift",
+    "chopstick",
+    "screwdriver",
+    "marker",
+    "holder",
+    "hook",
+    "necklace",
+    "sword",
+    "ring",
+    "instrument",
+    "prop",
+    "decoration",
+    "stick",
+    "drum",
+    "musical instrument"
+   ],
+   "key": [
+    "tool",
+    "weapon",
+    "jewelry",
+    "chain",
+    "necklace",
+    "pendant",
+    "table",
+    "base",
+    "box",
+    "guide",
+    "ring",
+    "sound",
+    "card",
+    "bracelet",
+    "copy",
+    "gift",
+    "button",
+    "plug",
+    "ornament",
+    "toy"
+   ],
+   "knife": [
+    "weapon",
+    "sword",
+    "gun",
+    "tool",
+    "hammer",
+    "lever",
+    "gift",
+    "screwdriver",
+    "cutter",
+    "marker",
+    "slice",
+    "shield",
+    "mirror",
+    "spear",
+    "dagger",
+    "pencil",
+    "anchor",
+    "pattern",
+    "razor",
+    "axe"
+   ],
+   "paperclip": [
+    "tool",
+    "hanger",
+    "necklace",
+    "jewelry",
+    "chain",
+    "hook",
+    "earring",
+    "paperweight",
+    "bookmark",
+    "ring",
+    "weapon",
+    "pin",
+    "bracelet",
+    "holder",
+    "house",
+    "marker",
+    "fishhook",
+    "slingshot",
+    "hammer",
+    "magnet"
+   ],
+   "pencil": [
+    "weapon",
+    "gift",
+    "candle",
+    "sculpture",
+    "chopstick",
+    "sword",
+    "knife",
+    "drawing",
+    "tool",
+    "paint",
+    "house",
+    "marker",
+    "stick",
+    "art",
+    "paper",
+    "handle",
+    "lipstick",
+    "pen",
+    "stylus",
+    "bow"
+   ],
+   "shoe": [
+    "toy",
+    "weapon",
+    "planter",
+    "gift",
+    "hammer",
+    "hat",
+    "boot",
+    "holder",
+    "decoration",
+    "glove",
+    "pair",
+    "football",
+    "costume",
+    "mirror",
+    "stamp",
+    "canvas",
+    "decor",
+    "accessory",
+    "prop",
+    "art"
+   ],
+   "sock": [
+    "glove",
+    "mitten",
+    "puppet",
+    "hat",
+    "toy",
+    "blanket",
+    "dress",
+    "scarf",
+    "pillow",
+    "sweater",
+    "doll",
+    "ball",
+    "bed",
+    "bag",
+    "barrier",
+    "cover",
+    "gift",
+    "clothing",
+    "purse",
+    "rag"
+   ],
+   "tin can": [
+    "holder",
+    "planter",
+    "pot",
+    "drum",
+    "candle",
+    "container",
+    "gift",
+    "hat",
+    "toy",
+    "stove",
+    "vase",
+    "box",
+    "lantern",
+    "piggy bank",
+    "cake",
+    "jewelry",
+    "sculpture",
+    "lamp",
+    "cup",
+    "decoration"
+   ],
+   "tire": [
+    "swing",
+    "planter",
+    "barrier",
+    "toy",
+    "sandal",
+    "decoration",
+    "wall",
+    "fuel",
+    "chair",
+    "car",
+    "table",
+    "sled",
+    "belt",
+    "bed",
+    "surface",
+    "jewelry",
+    "mat",
+    "seat",
+    "shoe",
+    "house"
+   ],
+   "towel": [
+    "pillow",
+    "cape",
+    "blanket",
+    "rug",
+    "rag",
+    "curtain",
+    "napkin",
+    "tablecloth",
+    "mat",
+    "rope",
+    "apron",
+    "costume",
+    "cover",
+    "bag",
+    "scarf",
+    "dress",
+    "paper",
+    "bed",
+    "mask",
+    "skirt"
+   ]
+  }
+ },
+ "order": {
+  "lists by object": {
+   "belt": 34,
+   "book": 304,
+   "brick": 1361,
+   "bucket": 237,
+   "can": 338,
+   "fork": 999,
+   "knife": 238,
+   "paperclip": 881,
+   "pencil": 239,
+   "sock": 240,
+   "stick": 34,
+   "tin can": 271,
+   "towel": 275
+  },
+  "answers, those that name a thing": [
+   42335,
+   21670
+  ],
+  "O1 change with every idea": {
+   "people, marks": {
+    "over objects": [
+     0.0528,
+     0.0458,
+     0.0653
+    ],
+    "over lists": [
+     0.0528,
+     0.0493,
+     0.0563
+    ],
+    "objects, lists": [
+     8,
+     3269
+    ],
+    "by object": {
+     "belt": 0.0977,
+     "book": 0.0463,
+     "brick": 0.0534,
+     "can": 0.0638,
+     "fork": 0.0641,
+     "paperclip": 0.0429,
+     "stick": 0.0551,
+     "towel": 0.0615
+    }
+   },
+   "people, the engine's estimate": {
+    "over objects": [
+     0.0176,
+     0.0033,
+     0.0262
+    ],
+    "over lists": [
+     0.0176,
+     0.0154,
+     0.0198
+    ],
+    "objects, lists": [
+     13,
+     3371
+    ],
+    "by object": {
+     "belt": 0.0196,
+     "book": -0.0054,
+     "brick": 0.0301,
+     "bucket": -0.0023,
+     "can": 0.0108,
+     "fork": 0.0199,
+     "knife": 0.0202,
+     "paperclip": 0.004,
+     "pencil": 0.0107,
+     "sock": -0.0039,
+     "stick": 0.0233,
+     "tin can": 0.0024,
+     "towel": 0.0034
+    }
+   },
+   "simulated people, the engine's estimate": {
+    "over objects": [
+     0.0168,
+     0.0048,
+     0.0235
+    ],
+    "over lists": [
+     0.0168,
+     0.0162,
+     0.0175
+    ],
+    "objects, lists": [
+     13,
+     67420
+    ],
+    "by object": {
+     "belt": 0.012,
+     "book": 0.0208,
+     "brick": 0.0276,
+     "bucket": -0.0001,
+     "can": 0.0036,
+     "fork": 0.0108,
+     "knife": 0.034,
+     "paperclip": 0.0062,
+     "pencil": -0.002,
+     "sock": 0.0036,
+     "stick": 0.0123,
+     "tin can": 0.0021,
+     "towel": 0.0065
+    }
+   },
+   "simulated people at people's places, the engine's estimate": {
+    "over objects": [
+     0.0113,
+     0.0038,
+     0.0159
+    ],
+    "over lists": [
+     0.0113,
+     0.0109,
+     0.0117
+    ],
+    "objects, lists": [
+     13,
+     67420
+    ],
+    "by object": {
+     "belt": 0.006,
+     "book": 0.0207,
+     "brick": 0.0181,
+     "bucket": -0.0002,
+     "can": 0.0037,
+     "fork": 0.0106,
+     "knife": 0.0258,
+     "paperclip": 0.0035,
+     "pencil": -0.0005,
+     "sock": 0.0023,
+     "stick": 0.0103,
+     "tin can": 0.0019,
+     "towel": 0.0055
+    }
+   }
+  },
+  "O2 next to each other, more alike than farther apart": {
+   "people": {
+    "over objects": [
+     0.0225,
+     0.015,
+     0.0313
+    ],
+    "over lists": [
+     0.0225,
+     0.0185,
+     0.0264
+    ],
+    "objects, lists": [
+     13,
+     2885
+    ],
+    "by object": {
+     "belt": -0.0027,
+     "book": 0.0147,
+     "brick": 0.0168,
+     "bucket": 0.0134,
+     "can": 0.0281,
+     "fork": 0.0403,
+     "knife": -0.005,
+     "paperclip": 0.0319,
+     "pencil": 0.0109,
+     "sock": 0.014,
+     "stick": -0.0061,
+     "tin can": 0.0198,
+     "towel": 0.0369
+    }
+   },
+   "simulated people": {
+    "over objects": [
+     0.0279,
+     0.0251,
+     0.0309
+    ],
+    "over lists": [
+     0.0279,
+     0.0271,
+     0.0287
+    ],
+    "objects, lists": [
+     13,
+     51540
+    ],
+    "by object": {
+     "belt": 0.0308,
+     "book": 0.0324,
+     "brick": 0.0281,
+     "bucket": 0.0262,
+     "can": 0.0197,
+     "fork": 0.0314,
+     "knife": 0.038,
+     "paperclip": 0.0279,
+     "pencil": 0.0367,
+     "sock": 0.0381,
+     "stick": 0.0296,
+     "tin can": 0.0195,
+     "towel": 0.0201
+    }
+   },
+   "simulated people at people's places": {
+    "over objects": [
+     0.0245,
+     0.0216,
+     0.0274
+    ],
+    "over lists": [
+     0.0245,
+     0.0236,
+     0.0254
+    ],
+    "objects, lists": [
+     13,
+     58020
+    ],
+    "by object": {
+     "belt": 0.0207,
+     "book": 0.0304,
+     "brick": 0.0258,
+     "bucket": 0.0263,
+     "can": 0.0184,
+     "fork": 0.0231,
+     "knife": 0.033,
+     "paperclip": 0.0225,
+     "pencil": 0.0318,
+     "sock": 0.0391,
+     "stick": 0.0211,
+     "tin can": 0.0171,
+     "towel": 0.0156
+    }
+   }
+  }
+ }
+}

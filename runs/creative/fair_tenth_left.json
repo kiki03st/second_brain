@@ -1,0 +1,387 @@
+{
+ "uses": {
+  "cells, objects, answers": [
+   4,
+   4,
+   1612
+  ],
+  "covers of its object, of the others": [
+   0.307,
+   0.1212
+  ],
+  "U1 the difference": [
+   0.1858,
+   0.1272,
+   0.2602,
+   4,
+   4
+  ],
+  "U2 large cells, objects": [
+   2,
+   2
+  ],
+  "U2 crowd, half of the people": [
+   0.1449,
+   0.1788
+  ],
+  "U2 part": [
+   0.81,
+   0.7764,
+   0.8676
+  ],
+  "U2 by object": {
+   "box": [
+    0.1144,
+    0.1318
+   ],
+   "rope": [
+    0.1754,
+    0.2259
+   ]
+  },
+  "U3 cells, objects": [
+   4,
+   4
+  ],
+  "covers": {
+   "crowd": 0.307,
+   "popular": 0.2134,
+   "both": 0.3281
+  },
+  "U3 both, more than the popular alone": [
+   0.1147,
+   0.1052,
+   0.1236
+  ],
+  "the crowd, more than the popular": [
+   0.0936,
+   0.0552,
+   0.1244
+  ],
+  "U4 likeness": [
+   0.4644,
+   0.4176,
+   0.7616
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.0122,
+   0.0302,
+   0.0228
+  ],
+  "by language": {
+   "english": [
+    0.307,
+    0.1212,
+    4
+   ]
+  },
+  "ideas": {
+   "bottle": [
+    "vase",
+    "weapon",
+    "container",
+    "weight",
+    "cup",
+    "gift",
+    "lamp",
+    "candle",
+    "bag",
+    "pot",
+    "flower",
+    "drink",
+    "box",
+    "plastic",
+    "planter",
+    "decoration",
+    "toy",
+    "light",
+    "house",
+    "necklace"
+   ],
+   "box": [
+    "house",
+    "bed",
+    "table",
+    "holder",
+    "toy",
+    "fort",
+    "stand",
+    "gift",
+    "chair",
+    "decoration",
+    "seat",
+    "boat",
+    "costume",
+    "oven",
+    "cake",
+    "castle",
+    "ship",
+    "space",
+    "board",
+    "sled"
+   ],
+   "brick": [
+    "wall",
+    "house",
+    "weapon",
+    "paperweight",
+    "fort",
+    "bridge",
+    "doorstop",
+    "fire pit",
+    "bed",
+    "rock",
+    "walkway",
+    "castle",
+    "garden",
+    "tower",
+    "sculpture",
+    "table",
+    "tool",
+    "building",
+    "pillow",
+    "decoration"
+   ],
+   "rope": [
+    "whip",
+    "belt",
+    "bracelet",
+    "leash",
+    "necklace",
+    "chain",
+    "tie",
+    "toy",
+    "hammock",
+    "strap",
+    "ring",
+    "bow",
+    "weapon",
+    "decoration",
+    "swing",
+    "rug",
+    "lasso",
+    "fence",
+    "wall",
+    "bridge"
+   ]
+  }
+ },
+ "order": {
+  "lists by object": {
+   "book": 90,
+   "bottle": 23,
+   "box": 202,
+   "brick": 1504,
+   "can": 400,
+   "fork": 90,
+   "knife": 443,
+   "rope": 487,
+   "shoe": 90,
+   "tire": 91
+  },
+  "answers, those that name a thing": [
+   20351,
+   10521
+  ],
+  "O1 change with every idea": {
+   "people, marks": {
+    "over objects": [
+     0.0573,
+     0.0281,
+     0.0752
+    ],
+    "over lists": [
+     0.0573,
+     0.0507,
+     0.0641
+    ],
+    "objects, lists": [
+     10,
+     2977
+    ],
+    "by object": {
+     "book": 0.0266,
+     "bottle": 0.2337,
+     "box": 0.0435,
+     "brick": 0.0809,
+     "can": 0.0471,
+     "fork": 0.0721,
+     "knife": 0.0474,
+     "rope": 0.0004,
+     "shoe": 0.0472,
+     "tire": 0.0836
+    }
+   },
+   "people, the engine's estimate": {
+    "over objects": [
+     0.0152,
+     -0.004,
+     0.0284
+    ],
+    "over lists": [
+     0.0152,
+     0.0109,
+     0.0195
+    ],
+    "objects, lists": [
+     10,
+     1751
+    ],
+    "by object": {
+     "book": -0.007,
+     "bottle": 0.0665,
+     "box": -0.0039,
+     "brick": 0.0321,
+     "can": 0.0073,
+     "fork": 0.0273,
+     "knife": 0.0028,
+     "rope": 0.002,
+     "shoe": -0.0166,
+     "tire": 0.0088
+    }
+   },
+   "simulated people, the engine's estimate": {
+    "over objects": [
+     0.0245,
+     0.0035,
+     0.0354
+    ],
+    "over lists": [
+     0.0245,
+     0.0233,
+     0.0258
+    ],
+    "objects, lists": [
+     10,
+     35020
+    ],
+    "by object": {
+     "book": 0.0196,
+     "bottle": 0.0045,
+     "box": 0.004,
+     "brick": 0.0384,
+     "can": -0.0033,
+     "fork": 0.0182,
+     "knife": 0.0286,
+     "rope": 0.0004,
+     "shoe": 0.0046,
+     "tire": 0.0033
+    }
+   },
+   "simulated people at people's places, the engine's estimate": {
+    "over objects": [
+     0.0192,
+     0.0036,
+     0.0284
+    ],
+    "over lists": [
+     0.0192,
+     0.0183,
+     0.0201
+    ],
+    "objects, lists": [
+     10,
+     35020
+    ],
+    "by object": {
+     "book": 0.009,
+     "bottle": -0.0099,
+     "box": 0.0021,
+     "brick": 0.0322,
+     "can": 0.0022,
+     "fork": 0.017,
+     "knife": 0.0239,
+     "rope": 0.0039,
+     "shoe": 0.0039,
+     "tire": 0.0056
+    }
+   }
+  },
+  "O2 next to each other, more alike than farther apart": {
+   "people": {
+    "over objects": [
+     0.0277,
+     0.0204,
+     0.0372
+    ],
+    "over lists": [
+     0.0277,
+     0.022,
+     0.0336
+    ],
+    "objects, lists": [
+     10,
+     1426
+    ],
+    "by object": {
+     "book": 0.036,
+     "bottle": 0.0679,
+     "box": 0.043,
+     "brick": 0.0264,
+     "can": 0.0225,
+     "fork": 0.0372,
+     "knife": 0.0211,
+     "rope": 0.0293,
+     "shoe": 0.0221,
+     "tire": 0.0171
+    }
+   },
+   "simulated people": {
+    "over objects": [
+     0.0275,
+     0.0227,
+     0.0328
+    ],
+    "over lists": [
+     0.0275,
+     0.0262,
+     0.0288
+    ],
+    "objects, lists": [
+     10,
+     24860
+    ],
+    "by object": {
+     "book": 0.0325,
+     "bottle": 0.0155,
+     "box": 0.0274,
+     "brick": 0.0275,
+     "can": 0.0187,
+     "fork": 0.0392,
+     "knife": 0.0405,
+     "rope": 0.0213,
+     "shoe": 0.014,
+     "tire": 0.0244
+    }
+   },
+   "simulated people at people's places": {
+    "over objects": [
+     0.0255,
+     0.021,
+     0.0292
+    ],
+    "over lists": [
+     0.0255,
+     0.0241,
+     0.0269
+    ],
+    "objects, lists": [
+     10,
+     28700
+    ],
+    "by object": {
+     "book": 0.0207,
+     "bottle": 0.03,
+     "box": 0.0257,
+     "brick": 0.026,
+     "can": 0.0177,
+     "fork": 0.0332,
+     "knife": 0.035,
+     "rope": 0.0196,
+     "shoe": 0.0175,
+     "tire": 0.0292
+    }
+   }
+  }
+ }
+}

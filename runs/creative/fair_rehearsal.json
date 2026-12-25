@@ -6,13 +6,13 @@
    14788
   ],
   "covers of its object, of the others": [
-   0.2127,
-   0.0843
+   0.2225,
+   0.0949
   ],
   "U1 the difference": [
-   0.1284,
-   0.1002,
-   0.1587,
+   0.1276,
+   0.0961,
+   0.1604,
    27,
    27
   ],
@@ -21,85 +21,85 @@
    18
   ],
   "U2 crowd, half of the people": [
-   0.1484,
+   0.1479,
    0.2538
   ],
   "U2 part": [
-   0.5849,
-   0.4826,
-   0.678
+   0.5827,
+   0.4639,
+   0.6763
   ],
   "U2 by object": {
    "bottle": [
-    0.0901,
+    0.0581,
     0.2952
    ],
    "sock": [
-    0.2242,
+    0.3363,
     0.4471
    ],
    "umbrella": [
-    0.3447,
+    0.2353,
     0.3885
    ],
    "brick": [
-    0.0587,
+    0.0486,
     0.1736
    ],
    "fork": [
-    0.0404,
+    0.0331,
     0.067
    ],
    "paperclip": [
-    0.1424,
+    0.1632,
     0.225
    ],
    "belt": [
-    0.2893,
+    0.3364,
     0.4425
    ],
    "hat": [
-    0.217,
+    0.2006,
     0.2715
    ],
    "knife": [
-    0.1649,
+    0.1564,
     0.1511
    ],
    "rope": [
-    0.1485,
+    0.1276,
     0.2119
    ],
    "table": [
-    0.1734,
+    0.196,
     0.2784
    ],
    "barrel": [
-    0.1888,
+    0.2765,
     0.3434
    ],
    "basket": [
-    0.1914,
+    0.1678,
     0.3158
    ],
    "book": [
-    0.0282,
+    0.031,
     0.1852
    ],
    "lightbulb": [
-    0.1699,
+    0.1414,
     0.235
    ],
    "spoon": [
-    0.0751,
+    0.0317,
     0.1534
    ],
    "pen": [
-    0.0471,
+    0.0432,
     0.16
    ],
    "tire": [
-    0.0777,
+    0.0789,
     0.2239
    ]
   },
@@ -108,64 +108,64 @@
    26
   ],
   "covers": {
-   "crowd": 0.2197,
+   "crowd": 0.2331,
    "popular": 0.2004,
-   "both": 0.2883
+   "both": 0.2867
   },
   "U3 both, more than the popular alone": [
-   0.0879,
-   0.0674,
-   0.1063
+   0.0863,
+   0.0632,
+   0.1075
   ],
   "the crowd, more than the popular": [
-   0.0193,
-   -0.0116,
-   0.0481
+   0.0327,
+   0.0009,
+   0.0626
   ],
   "U4 likeness": [
-   0.4457,
-   0.386,
-   0.5049
+   0.4632,
+   0.4023,
+   0.5244
   ],
   "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
-   0.0092,
+   0.0089,
    0.0152,
-   0.028
+   0.0241
   ],
   "by language": {
    "chinese": [
-    0.2025,
-    0.078,
+    0.2286,
+    0.0935,
     14
    ],
    "dutch": [
-    0.0936,
-    0.0369,
+    0.096,
+    0.0446,
     3
    ],
    "french": [
-    0.2909,
-    0.0648,
+    0.2986,
+    0.0626,
     2
    ],
    "german": [
-    0.2437,
-    0.0785,
+    0.2542,
+    0.0851,
     5
    ],
    "hebrew": [
-    0.237,
-    0.1259,
+    0.2353,
+    0.1272,
     4
    ],
    "italian": [
-    0.2468,
-    0.0979,
+    0.2513,
+    0.1096,
     11
    ],
    "polish": [
-    0.1479,
-    0.0723,
+    0.1603,
+    0.0972,
     4
    ]
   },
@@ -175,594 +175,594 @@
     "chair",
     "planter",
     "weapon",
-    "seat",
     "drum",
     "house",
+    "seat",
+    "bed",
+    "wall",
     "frame",
     "stool",
     "container",
-    "boat",
-    "bed",
-    "raft",
-    "wall",
-    "box",
-    "pond",
-    "bench",
-    "feeder",
     "art",
-    "fuel"
+    "base",
+    "boat",
+    "pot",
+    "coffee table",
+    "vase",
+    "box",
+    "holder"
    ],
    "basket": [
     "seat",
     "hat",
     "table",
-    "container",
-    "box",
     "chair",
-    "carrier",
-    "strainer",
-    "planter",
-    "toy",
     "bed",
-    "pot",
-    "holder",
+    "planter",
+    "box",
+    "toy",
+    "container",
     "gift",
-    "lamp",
-    "nest",
+    "pot",
     "bag",
+    "holder",
+    "strainer",
+    "stool",
     "colander",
-    "cage",
-    "boat"
+    "shelf",
+    "nest",
+    "carrier",
+    "decoration"
    ],
    "belt": [
     "bracelet",
     "strap",
     "chain",
+    "weapon",
+    "necklace",
     "headband",
     "tie",
-    "weapon",
-    "dog collar",
-    "necklace",
-    "necktie",
-    "lasso",
-    "bag",
     "tourniquet",
+    "dog collar",
     "leash",
-    "jewelry",
-    "accessory",
     "dress",
-    "whip",
+    "accessory",
+    "necktie",
+    "jewelry",
+    "rope",
     "ring",
     "purse",
-    "wallet"
+    "scarf",
+    "bag",
+    "tool"
    ],
    "book": [
-    "guide",
     "paper",
-    "journal",
     "gift",
+    "guide",
     "movie",
-    "money",
+    "journal",
     "note",
+    "money",
+    "film",
+    "tool",
+    "weapon",
+    "pillow",
+    "doorstop",
+    "art",
+    "decoration",
     "text",
     "album",
-    "film",
-    "script",
-    "art",
-    "pillow",
-    "weapon",
+    "hat",
     "picture",
-    "card",
-    "decoration",
-    "doorstop",
-    "tool",
-    "letter"
+    "quilt",
+    "list"
    ],
    "bottle": [
     "vase",
+    "weapon",
     "container",
     "weight",
     "cup",
-    "weapon",
-    "candle",
-    "lamp",
-    "bag",
-    "shaker",
     "gift",
+    "lamp",
+    "candle",
+    "bag",
     "pot",
-    "rattle",
+    "flower",
+    "drink",
     "box",
     "plastic",
-    "jar",
     "planter",
-    "boat",
-    "drink",
-    "holder",
-    "garden"
+    "decoration",
+    "toy",
+    "light",
+    "house",
+    "necklace"
    ],
    "box": [
     "house",
     "bed",
-    "holder",
     "table",
-    "stand",
-    "fort",
+    "holder",
     "toy",
-    "ship",
-    "oven",
-    "seat",
-    "space",
-    "chair",
-    "castle",
-    "boat",
-    "board",
-    "decoration",
+    "fort",
+    "stand",
     "gift",
+    "chair",
+    "decoration",
+    "seat",
+    "boat",
+    "costume",
+    "oven",
     "cake",
-    "sled",
-    "playhouse"
+    "castle",
+    "ship",
+    "space",
+    "board",
+    "sled"
    ],
    "brick": [
     "wall",
     "house",
     "weapon",
-    "rock",
-    "fire pit",
     "paperweight",
-    "walkway",
-    "building",
-    "bridge",
-    "floor",
     "fort",
-    "bed",
-    "tower",
+    "bridge",
     "doorstop",
-    "oven",
-    "sidewalk",
+    "fire pit",
+    "bed",
+    "rock",
+    "walkway",
     "castle",
+    "garden",
+    "tower",
     "sculpture",
     "table",
-    "shelter"
+    "tool",
+    "building",
+    "pillow",
+    "decoration"
    ],
    "brush": [
-    "painting",
     "weapon",
+    "painting",
+    "tool",
     "baton",
     "paint",
-    "tool",
-    "ruler",
-    "knife",
-    "pencil",
-    "pen",
     "picture",
+    "pen",
+    "knife",
     "sculpture",
-    "sponge",
-    "comb",
-    "art",
+    "pencil",
+    "toy",
     "drumstick",
-    "kindling",
-    "stamp",
-    "marker",
-    "handle",
-    "fire"
+    "ruler",
+    "art",
+    "mask",
+    "fire",
+    "sword",
+    "chopstick",
+    "comb",
+    "marker"
    ],
    "candle": [
     "light",
     "decoration",
-    "centerpiece",
     "gift",
+    "centerpiece",
     "lamp",
-    "vase",
-    "holder",
     "decor",
+    "vase",
     "weapon",
-    "lantern",
     "ornament",
-    "accessory",
+    "holder",
     "fire",
-    "oil lamp",
+    "accessory",
     "flame",
+    "lantern",
+    "lighting",
+    "oil lamp",
     "torch",
-    "oil",
-    "lotion",
-    "light source",
-    "glass"
+    "bulb",
+    "flower",
+    "oil"
    ],
    "fork": [
     "weapon",
     "knife",
     "tool",
-    "shovel",
     "spoon",
-    "screwdriver",
-    "hook",
-    "chopstick",
-    "instrument",
-    "marker",
-    "sword",
-    "musical instrument",
-    "holder",
-    "lever",
-    "handle",
-    "spatula",
-    "necklace",
-    "drumstick",
+    "shovel",
     "gift",
-    "bracelet"
+    "chopstick",
+    "screwdriver",
+    "marker",
+    "holder",
+    "hook",
+    "necklace",
+    "sword",
+    "ring",
+    "instrument",
+    "prop",
+    "decoration",
+    "stick",
+    "drum",
+    "musical instrument"
    ],
    "hammer": [
     "weapon",
     "tool",
     "screwdriver",
-    "lever",
     "knife",
+    "lever",
     "sword",
-    "instrument",
     "prop",
-    "shield",
-    "paperweight",
     "gift",
-    "handle",
-    "anchor",
-    "javelin",
     "gun",
-    "weight",
-    "ice pick",
+    "shield",
+    "doorstop",
+    "instrument",
+    "paperweight",
     "tree",
+    "art",
+    "drumstick",
+    "anchor",
     "axe",
-    "bat"
+    "mallet",
+    "frame"
    ],
    "hat": [
     "costume",
     "basket",
-    "bowl",
     "frisbee",
+    "bowl",
     "boat",
     "dress",
-    "disguise",
     "pillow",
-    "planter",
     "decoration",
-    "purse",
-    "accessory",
+    "gift",
     "scarf",
-    "helmet",
+    "disguise",
+    "planter",
     "headband",
+    "purse",
     "mask",
-    "toilet",
     "bag",
+    "toy",
+    "accessory",
     "cover",
     "ring"
    ],
    "knife": [
     "weapon",
-    "lever",
     "sword",
-    "cutter",
-    "screwdriver",
+    "gun",
+    "tool",
     "hammer",
+    "lever",
     "gift",
+    "screwdriver",
+    "cutter",
     "marker",
     "slice",
-    "gun",
-    "handle",
-    "mirror",
-    "tool",
     "shield",
+    "mirror",
     "spear",
+    "dagger",
     "pencil",
     "anchor",
-    "bayonet",
-    "hook",
-    "tree"
+    "pattern",
+    "razor",
+    "axe"
    ],
    "lightbulb": [
     "light",
     "decoration",
     "vase",
     "ornament",
-    "candle",
     "lamp",
+    "candle",
     "planter",
-    "terrarium",
     "flame",
     "flowerpot",
-    "glass",
-    "speaker",
-    "torch",
-    "holder",
+    "terrarium",
     "necklace",
-    "oil lamp",
+    "speaker",
+    "light source",
     "switch",
-    "chandelier",
-    "flashlight",
-    "centerpiece"
+    "holder",
+    "oil lamp",
+    "gift",
+    "sculpture",
+    "prop",
+    "earring"
    ],
    "napkin": [
     "pillow",
-    "swan",
     "blanket",
-    "coaster",
     "paper",
+    "coaster",
+    "swan",
     "curtain",
     "tent",
-    "rag",
-    "origami",
-    "bib",
     "decor",
-    "flower",
-    "hat",
-    "quilt",
+    "rag",
+    "decoration",
     "tablecloth",
-    "rug",
-    "cape",
+    "hat",
+    "origami",
     "bag",
-    "tissue",
-    "scarf"
+    "scarf",
+    "quilt",
+    "cape",
+    "cover",
+    "cloth",
+    "headband"
    ],
    "paperclip": [
-    "hanger",
     "tool",
+    "hanger",
     "necklace",
     "jewelry",
-    "hook",
     "chain",
+    "hook",
     "earring",
+    "paperweight",
     "bookmark",
-    "pin",
-    "magnet",
     "ring",
-    "screwdriver",
     "weapon",
+    "pin",
+    "bracelet",
+    "holder",
     "house",
     "marker",
-    "paperweight",
-    "holder",
-    "ornament",
     "fishhook",
-    "slingshot"
+    "slingshot",
+    "hammer",
+    "magnet"
    ],
    "pen": [
     "weapon",
-    "chopstick",
-    "knife",
-    "marker",
-    "drawing",
-    "handle",
-    "house",
     "sword",
-    "mark",
-    "sculpture",
-    "paper",
-    "pencil",
-    "mouse",
-    "outline",
-    "stylus",
-    "wand",
-    "gift",
+    "chopstick",
+    "house",
+    "marker",
+    "knife",
     "tool",
+    "mark",
+    "drawing",
+    "gift",
+    "brush",
+    "sculpture",
+    "stylus",
+    "handle",
     "gun",
-    "flashlight"
+    "mouse",
+    "pencil",
+    "art",
+    "paint",
+    "candle"
    ],
    "pencil": [
     "weapon",
-    "sword",
-    "chopstick",
-    "knife",
-    "marker",
-    "candle",
-    "lipstick",
-    "drawing",
     "gift",
-    "handle",
-    "paint",
-    "stick",
-    "house",
+    "candle",
     "sculpture",
+    "chopstick",
+    "sword",
+    "knife",
+    "drawing",
     "tool",
-    "sketch",
-    "eyeliner",
-    "portrait",
+    "paint",
+    "house",
+    "marker",
+    "stick",
+    "art",
+    "paper",
+    "handle",
+    "lipstick",
+    "pen",
     "stylus",
-    "drumstick"
+    "bow"
    ],
    "rope": [
     "whip",
     "belt",
-    "leash",
     "bracelet",
-    "tie",
-    "lasso",
-    "toy",
-    "chain",
-    "hammock",
+    "leash",
     "necklace",
+    "chain",
+    "tie",
+    "toy",
+    "hammock",
     "strap",
     "ring",
-    "snake",
-    "necktie",
     "bow",
+    "weapon",
     "decoration",
-    "knot",
-    "fishing line",
+    "swing",
+    "rug",
+    "lasso",
     "fence",
-    "ladder"
+    "wall",
+    "bridge"
    ],
    "shoe": [
     "toy",
-    "planter",
-    "hammer",
     "weapon",
+    "planter",
     "gift",
+    "hammer",
+    "hat",
     "boot",
     "holder",
-    "football",
-    "hat",
-    "pair",
-    "glove",
-    "mirror",
     "decoration",
-    "stamp",
+    "glove",
+    "pair",
+    "football",
     "costume",
-    "prop",
-    "pillow",
+    "mirror",
+    "stamp",
+    "canvas",
+    "decor",
     "accessory",
-    "flowerpot",
-    "footwear"
+    "prop",
+    "art"
    ],
    "shovel": [
     "weapon",
     "knife",
     "spoon",
     "tool",
-    "lever",
     "sword",
-    "hammer",
-    "walking stick",
     "castle",
     "sled",
-    "marker",
-    "spear",
+    "hammer",
+    "lever",
     "basket",
-    "instrument",
-    "stand",
-    "screwdriver",
-    "axe",
     "prop",
     "shield",
-    "cane"
+    "decoration",
+    "gun",
+    "stick",
+    "marker",
+    "measuring stick",
+    "axe",
+    "stand",
+    "walking stick"
    ],
    "sock": [
     "glove",
     "mitten",
     "puppet",
-    "toy",
     "hat",
+    "toy",
     "blanket",
-    "scarf",
     "dress",
-    "sweater",
+    "scarf",
     "pillow",
+    "sweater",
     "doll",
     "ball",
-    "dog",
+    "bed",
     "bag",
-    "coat",
     "barrier",
-    "clothes",
-    "rug",
     "cover",
-    "sachet"
+    "gift",
+    "clothing",
+    "purse",
+    "rag"
    ],
    "spoon": [
     "gift",
     "drum",
+    "weapon",
+    "musical instrument",
     "screwdriver",
     "instrument",
-    "musical instrument",
     "knife",
-    "weapon",
     "drumstick",
-    "stick",
     "decoration",
+    "stick",
+    "tool",
     "mirror",
-    "marker",
     "holder",
+    "ring",
+    "sword",
+    "marker",
     "necklace",
-    "fork",
-    "microphone",
+    "dish",
     "lamp",
-    "puppet",
-    "bracelet",
-    "lever"
+    "ornament"
    ],
    "table": [
     "desk",
     "bed",
     "chair",
     "surface",
-    "space",
     "seat",
-    "stand",
-    "bench",
-    "sofa",
-    "ironing board",
     "decoration",
-    "stool",
-    "boat",
-    "furniture",
+    "bench",
     "fort",
-    "decor",
+    "stand",
+    "space",
     "house",
     "box",
-    "station",
-    "board"
+    "decor",
+    "stool",
+    "ironing board",
+    "sofa",
+    "boat",
+    "base",
+    "cover",
+    "furniture"
    ],
    "tire": [
     "swing",
     "planter",
+    "barrier",
     "toy",
     "sandal",
-    "barrier",
-    "shoe",
-    "car",
+    "decoration",
     "wall",
     "fuel",
-    "table",
     "chair",
+    "car",
+    "table",
     "sled",
-    "decoration",
-    "platform",
-    "seat",
-    "bench",
-    "mat",
-    "surface",
     "belt",
-    "hoop"
+    "bed",
+    "surface",
+    "jewelry",
+    "mat",
+    "seat",
+    "shoe",
+    "house"
    ],
    "toothbrush": [
     "weapon",
-    "paintbrush",
     "knife",
+    "tool",
     "toy",
+    "paintbrush",
     "chopstick",
+    "bracelet",
     "robot",
-    "ruler",
     "microphone",
     "comb",
     "accessory",
-    "tool",
-    "baton",
     "cleaner",
-    "bracelet",
-    "instrument",
+    "baton",
     "painting",
-    "fork",
-    "sword",
+    "ruler",
+    "ring",
+    "holder",
+    "rag",
     "applicator",
-    "rag"
+    "cloth"
    ],
    "umbrella": [
     "parachute",
     "shield",
-    "weapon",
     "cover",
     "tent",
-    "toy",
+    "weapon",
     "gift",
     "bag",
-    "accessory",
-    "shelter",
+    "toy",
     "decoration",
-    "boat",
-    "sword",
-    "prop",
-    "cane",
-    "holder",
-    "walking stick",
+    "accessory",
     "dress",
-    "pillow",
-    "basket"
+    "blanket",
+    "boat",
+    "prop",
+    "shelter",
+    "sword",
+    "hat",
+    "basket",
+    "costume",
+    "holder"
    ]
   }
  },
@@ -1619,7 +1619,13 @@
     "objects, lists": [
      4,
      441
-    ]
+    ],
+    "by object": {
+     "bottle": -0.0431,
+     "pants": -0.0068,
+     "paperclip": 0.0161,
+     "shovel": -0.0029
+    }
    },
    "people, the engine's estimate": {
     "over objects": [
@@ -1635,23 +1641,57 @@
     "objects, lists": [
      4,
      189
-    ]
+    ],
+    "by object": {
+     "bottle": 0.014,
+     "pants": -0.0156,
+     "paperclip": 0.0065,
+     "shovel": -0.013
+    }
    },
    "simulated people, the engine's estimate": {
     "over objects": [
-     0.0102,
-     -0.0021,
-     0.0228
+     0.0108,
+     -0.0001,
+     0.0224
     ],
     "over lists": [
-     0.0102,
-     0.0058,
-     0.0146
+     0.0108,
+     0.0062,
+     0.0154
     ],
     "objects, lists": [
      4,
      3780
-    ]
+    ],
+    "by object": {
+     "bottle": 0.0016,
+     "pants": 0.0009,
+     "paperclip": 0.0224,
+     "shovel": 0.02
+    }
+   },
+   "simulated people at people's places, the engine's estimate": {
+    "over objects": [
+     0.0071,
+     0.0016,
+     0.013
+    ],
+    "over lists": [
+     0.0071,
+     0.0037,
+     0.0105
+    ],
+    "objects, lists": [
+     4,
+     3780
+    ],
+    "by object": {
+     "bottle": 0.0013,
+     "pants": 0.006,
+     "paperclip": 0.0105,
+     "shovel": 0.0144
+    }
    }
   },
   "O2 next to each other, more alike than farther apart": {
@@ -1669,23 +1709,57 @@
     "objects, lists": [
      4,
      132
-    ]
+    ],
+    "by object": {
+     "bottle": 0.0102,
+     "pants": 0.0106,
+     "paperclip": -0.015,
+     "shovel": 0.019
+    }
    },
    "simulated people": {
     "over objects": [
-     0.0252,
-     0.0189,
-     0.0325
+     0.0262,
+     0.0199,
+     0.0356
     ],
     "over lists": [
-     0.0252,
-     0.02,
-     0.0303
+     0.0262,
+     0.0209,
+     0.0314
     ],
     "objects, lists": [
      4,
      1920
-    ]
+    ],
+    "by object": {
+     "bottle": 0.0216,
+     "pants": 0.0272,
+     "paperclip": 0.024,
+     "shovel": 0.0398
+    }
+   },
+   "simulated people at people's places": {
+    "over objects": [
+     0.0295,
+     0.023,
+     0.0396
+    ],
+    "over lists": [
+     0.0295,
+     0.0243,
+     0.0351
+    ],
+    "objects, lists": [
+     4,
+     2640
+    ],
+    "by object": {
+     "bottle": 0.0235,
+     "pants": 0.0304,
+     "paperclip": 0.0268,
+     "shovel": 0.0453
+    }
    }
   }
  },
@@ -1694,112 +1768,124 @@
   "objects with marks": 27,
   "table": {
    "nothing": {
-    "overlap": 0.2352,
-    "had": 0.2789,
-    "mark": 0.1647
+    "overlap": 0.2401,
+    "had": 0.2881,
+    "mark": 0.1589
    },
    "search": {
-    "overlap": 0.1592,
-    "had": 0.2447,
-    "mark": 0.1084
+    "overlap": 0.1637,
+    "had": 0.2653,
+    "mark": 0.1074
    },
    "judge": {
-    "overlap": 0.2037,
-    "had": 0.2299,
-    "mark": 0.143
+    "overlap": 0.2108,
+    "had": 0.2413,
+    "mark": 0.1328
    },
    "value": {
-    "overlap": 0.2454,
-    "had": 0.2989,
-    "mark": 0.1301
+    "overlap": 0.2481,
+    "had": 0.3042,
+    "mark": 0.1393
    },
    "switch": {
-    "overlap": 0.2373,
-    "had": 0.2951,
-    "mark": 0.1235
+    "overlap": 0.2678,
+    "had": 0.3518,
+    "mark": 0.1176
    }
   },
   "I3 overlap lost without search": {
-   "mean": 0.076,
+   "mean": 0.0764,
    "95%": [
-    0.051,
-    0.1052
+    0.0497,
+    0.106
    ],
-   "objects": 25
+   "objects, above 0": [
+    27,
+    24
+   ]
   },
   "I3 had lost without judge": {
-   "mean": 0.049,
+   "mean": 0.0468,
    "95%": [
-    0.0392,
-    0.0598
+    0.0367,
+    0.0582
    ],
-   "objects": 27
+   "objects, above 0": [
+    27,
+    27
+   ]
   },
   "I3 mark lost without value": {
-   "mean": 0.0347,
+   "mean": 0.0196,
    "95%": [
-    0.0222,
-    0.0477
+    0.0087,
+    0.03
    ],
-   "objects": 23
+   "objects, above 0": [
+    27,
+    21
+   ]
   },
   "I3 mark lost without switch": {
    "mean": 0.0413,
    "95%": [
-    0.0168,
-    0.0648
+    0.0191,
+    0.062
    ],
-   "objects": 19
+   "objects, above 0": [
+    27,
+    22
+   ]
   }
  },
  "readings": {
   "objects": 27,
   "table": {
    "whole": {
-    "ideas": 24.1043,
-    "distance": 0.6936,
-    "originality": -0.018
+    "ideas": 20.9049,
+    "distance": 0.6971,
+    "originality": -0.0253
    },
    "fewer": {
-    "ideas": 18.2426,
-    "distance": 0.6885,
-    "originality": -0.0303
+    "ideas": 15.8994,
+    "distance": 0.693,
+    "originality": -0.035
    },
    "plainer": {
-    "ideas": 24.5284,
-    "distance": 0.6821,
-    "originality": -0.1014
+    "ideas": 20.4858,
+    "distance": 0.6849,
+    "originality": -0.1003
    }
   },
   "K fewer, ideas left": [
-   0.7568,
-   0.753,
-   0.7614
+   0.7606,
+   0.7556,
+   0.766
   ],
   "K fewer, distance left": [
-   0.9926,
-   0.9913,
-   0.9938
+   0.9941,
+   0.9929,
+   0.9953
   ],
   "K fewer, originality lost": [
-   0.0123,
-   0.0091,
-   0.0157
+   0.0097,
+   0.0059,
+   0.0137
   ],
   "K plainer, ideas left": [
-   1.0176,
-   1.0107,
-   1.0256
+   0.98,
+   0.9721,
+   0.9881
   ],
   "K plainer, distance left": [
-   0.9835,
-   0.979,
+   0.9825,
+   0.977,
    0.9878
   ],
   "K plainer, originality lost": [
-   0.0834,
-   0.0706,
-   0.0979
+   0.075,
+   0.0632,
+   0.0884
   ]
  },
  "figures": {

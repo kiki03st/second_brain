@@ -1,10 +1,11 @@
 """Learn the numbers of creative thinking again from the choosing part and show them next to those in the code.
 
-    python bench/creative_settings.py            all six
+    python bench/creative_settings.py            all seven
     python bench/creative_settings.py people     how people search and how far they are apart, from their lists of ten words
     python bench/creative_settings.py shared     how much of it goes with a person from task to task, from the ties between three tasks
     python bench/creative_settings.py new        how original people find an idea, from their marks
     python bench/creative_settings.py sure       from fit to the chance that a word is the answer
+    python bench/creative_settings.py ways       how often people take each way to a use, from what they wrote one after another
     python bench/creative_settings.py uses       does an object do as a thing, from the blind raters' marks
     python bench/creative_settings.py like       does it make sense that a thing has a quality, from the same
 
@@ -31,7 +32,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import cr_data
 from build_creative import RATED, RATED_LIKES, marked, original, rated, yes
 from creative_answers import KEPT, KEPT_QUALITIES, thing
-from creative_crowd import twice
+from creative_crowd import MINUTE, twice
+from creative_fair import written, wrote
 from run_creative import OUT, correlation, life, memory, questions, three, under_curve
 
 from brain.calc.creative import apart, judge, liken, link, people, think, uses
@@ -136,6 +138,79 @@ def learn_people(pool) -> None:
             better = next((t for t in tries if min(t) > 0 and off(t)[0] < off(best)[0]), None)
             best = better or best
     say("   learned:", best)
+
+
+# ---- the ways to a use
+
+READ = ("choosing", "confirming", "fresh", "unread", "left")  # the lists that had been read before the tenth round
+
+
+def one_way(job: tuple[str, str]) -> collections.Counter:
+    """What 300 simulated people say first, three things each, who know only one way."""
+    object, way = job
+    m, out = memory(), collections.Counter()
+    for n in range(300):
+        rng = random.Random(f"{object} {way} alone {n}")
+        out.update(m.ids[x.thing] for x in uses.imagine(m, m.find(object), people.person(rng), 10 * MINUTE, rng, 3, cut=[w for w in uses.FINDERS if w != way]))
+    return out
+
+
+def taken(lists: Sequence[np.ndarray], steps: int = 60) -> tuple[np.ndarray, np.ndarray, float, float]:
+    """Which way each thing of a list came by cannot be seen, only how likely each way brings it: a row of `lists` for every
+    thing, a column for every way. A hidden Markov model tells how often each way is taken, how often for the first thing, how
+    often the same one twice in a row, and how often that would be if every idea came by any way (Baum and Welch's expectation
+    and maximisation)."""
+    ways = lists[0].shape[1]
+    long = max(map(len, lists))
+    brings = np.ones((long, len(lists), ways))  # what comes after the end of a list tells nothing
+    for n, l in enumerate(lists):
+        brings[: len(l), n] = l
+    here = np.arange(long)[:, None] < [len(l) for l in lists]
+    start, goes = np.full(ways, 1 / ways), np.full((ways, ways), 0.6 / (ways - 1)) + np.eye(ways) * (0.4 - 0.6 / (ways - 1))
+    for _ in range(steps):
+        ahead, size, back = np.empty_like(brings), np.empty(brings.shape[:2]), np.ones_like(brings)
+        for k in range(long):
+            ahead[k] = (ahead[k - 1] @ goes if k else start) * brings[k]
+            size[k] = ahead[k].sum(1)
+            ahead[k] /= size[k][:, None]
+        for k in range(long - 2, -1, -1):
+            back[k] = (brings[k + 1] * back[k + 1]) @ goes.T / size[k + 1][:, None]
+        pairs = sum((ahead[k][here[k + 1]] / size[k + 1][here[k + 1]][:, None]).T @ (brings[k + 1] * back[k + 1])[here[k + 1]] for k in range(long - 1)) * goes
+        start, goes = (ahead[0] * back[0]).mean(0), pairs / pairs.sum(1, keepdims=True)
+    every = (ahead * back)[here]
+    pairs /= pairs.sum()
+    return every.mean(0), start, float(np.trace(pairs)), float(pairs.sum(0) @ pairs.sum(1))
+
+
+def learn_ways(pool) -> None:
+    """The four ways, and as a fifth anything there is. The ways are drawn as often as makes the uses of simulated people come
+    by each of them as often as people's do."""
+    m, lists = memory(), collections.defaultdict(list)
+    for part in READ:
+        for (object, _), line in written(part).items():
+            if len(at := [(k, t) for k, t, _ in line if t is not None]) >= 3:
+                lists[object].append(at)
+    chosen = {o: random.Random(o).sample(l, min(len(l), 120)) for o, l in sorted(lists.items())}
+    jobs = [(o, w) for o in chosen for w in uses.FINDERS]
+    alone = dict(zip(jobs, pool.map(one_way, jobs)))
+    chance = lambda o, t: [(alone[o, w][t] + 0.02) / (sum(alone[o, w].values()) + 0.02 * len(m.things)) for w in uses.FINDERS] + [1 / len(m.things)]
+    look = lambda told: taken([np.array([chance(o, t) for t in l[:8]]) for o, ls in told.items() for l in ls if len(l) > 1])
+    shares = lambda p: "  ".join(f"{w} {x:.3f}" for w, x in zip((*uses.FINDERS, "anything"), p))
+    say = lambda name, got: print(f"{name:18}{shares(got[0])}\n{'   first idea':18}{shares(got[1])}\n   the same way again {got[2]:.3f}, by chance {got[3]:.3f}", flush=True)
+    theirs = look({o: [[t for _, t in l] for l in ls] for o, ls in chosen.items()})
+    say("people", theirs)
+    for often in (None, uses.OFTEN):
+        lines = pool.map(ways_drawn, [(often, o, tuple(tuple(k for k, _ in l) for l in ls[:6])) for o, ls in chosen.items()])
+        ours = look({o: [l[: len(at)] for l, at in zip(got, [[k for k, _ in l] for l in chosen[o][:6]] * 20)] for o, got in zip(chosen, lines)})
+        say("the ways in turn" if often is None else "drawn, as in code", ours)
+    fit = {w: uses.OFTEN[w] * p / q for w, p, q in zip(uses.FINDERS, theirs[0], ours[0])}
+    print("   learned:", {w: round(float(x / sum(fit.values())), 3) for w, x in fit.items()})
+
+
+def ways_drawn(job: tuple[dict[str, float] | None, str, tuple[tuple[int, ...], ...]]) -> list[list[int]]:
+    """The things in `creative_fair.wrote` when the ways are drawn that often, or take turns."""
+    uses.OFTEN, *rest = job
+    return [[t for _, t, _ in l] for l in wrote(tuple(rest))]
 
 
 # ---- judge
@@ -293,7 +368,7 @@ def learn_like(pool) -> None:
     learn_marks("sense", pool)
 
 
-LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "sure": learn_sure, "uses": learn_uses, "like": learn_like}
+LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "sure": learn_sure, "ways": learn_ways, "uses": learn_uses, "like": learn_like}
 
 
 def main() -> int:
@@ -301,7 +376,7 @@ def main() -> int:
     parser.add_argument("what", nargs="*", choices=[*LEARN, []], help="all when none is named")
     args = parser.parse_args()
     for name in args.what or LEARN:
-        with ProcessPoolExecutor(4) as pool:  # a new one each time: the first two try other numbers than those in the code
+        with ProcessPoolExecutor(4) as pool:  # a new one each time: three of them try other numbers than those in the code
             LEARN[name](pool)
         sys.stdout.flush()
     return 0

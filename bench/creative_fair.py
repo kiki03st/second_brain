@@ -1,14 +1,15 @@
-"""The yardsticks of the sixth to the ninth round of docs/bench/creativity_criteria.md: against people, on terms that are the
+"""The yardsticks of the sixth to the tenth round of docs/bench/creativity_criteria.md: against people, on terms that are the
 same for everybody.
 
     python bench/creative_fair.py                      all of it on the choosing part, a rehearsal
     python bench/creative_fair.py uses thinker         some of it
     python bench/creative_fair.py --part books         likenesses out of the half of the books that may be read, to runs/creative/fair_books.json
-    python bench/creative_fair.py --part left          once, on what nobody had read, to runs/creative/fair_left.json
-    python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_ninth_marked.json
-    python bench/creative_fair.py --part unread        once more on what the eighth round read, to runs/creative/fair_ninth_unread.json
-    python bench/creative_fair.py --part fresh         on what the seventh read, to runs/creative/fair_ninth_fresh.json
-    python bench/creative_fair.py --part confirming    and on what the sixth read, to runs/creative/fair_ninth_confirming.json
+    python bench/creative_fair.py --part control       people of the study that the tenth round reads, who had been read, to runs/creative/fair_control.json
+    python bench/creative_fair.py --part tenth         once, on what nobody had read, to runs/creative/fair_tenth.json
+    python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_tenth_marked.json
+    python bench/creative_fair.py --part unheard       what takes people's marks, on those that nobody had read when the thinker got its shape, to runs/creative/fair_tenth_unheard.json
+    python bench/creative_fair.py --part left          what simulated people say, once more on what the ninth round read, to runs/creative/fair_tenth_left.json,
+                                                       and in the same way --part unread, fresh and confirming on what the rounds before it read
 
 A list of twenty things is worth the share of people's answers that name one of them. That share does not hang on how many
 answers there are, so small and large groups of people can be held side by side, and a list that knows nothing of the object
@@ -18,9 +19,10 @@ people of the same language name most for other objects; and, for likenesses, ea
 The sixth round confirmed on the 127 objects of the fourth, read a second time; on 53 beginnings nobody had read, 50 of them
 Spanish; and on what people wrote down in turn, 166 of them for a brick and a newspaper, 123 for tin cans and 101 for
 cardboard boxes. The seventh read the answers of `cr_fresh` and the last part of `cr_figures`, the eighth those of `cr_unread`,
-the ninth reads those of `cr_left` and `cr_books`. What the rounds before measured stays as it is: fair_confirm.json is the
-record of the sixth, fair_fresh.json, fair_marked.json and fair_again.json are those of the seventh, fair_unread.json,
-fair_marks.json, fair_fresh_again.json and fair_confirm_again.json those of the eighth.
+the ninth those of `cr_left` and `cr_books`, the tenth reads those of `cr_tenth`. What the rounds before measured stays as it
+is: fair_confirm.json is the record of the sixth, fair_fresh.json, fair_marked.json and fair_again.json are those of the
+seventh, fair_unread.json, fair_marks.json, fair_fresh_again.json and fair_confirm_again.json those of the eighth,
+fair_left.json and the fair_ninth_*.json those of the ninth.
 """
 
 import argparse
@@ -43,12 +45,11 @@ import cr_abroad
 import cr_books
 import cr_figures
 import cr_fresh
-import cr_left
 import cr_unread
 import creative_like
 from cr_unread import Line
 from creative_answers import thing
-from creative_crowd import IDEAS, LARGE, MINUTE, Cell, Things, best, by_object, counted, first, measure_readings, measure_stages, naming, said, top, twice
+from creative_crowd import IDEAS, LARGE, MINUTE, NEW, Cell, Things, best, by_object, counted, first, measure_readings, measure_stages, naming, said, top, twice
 from creative_like import SHORT, Start, asked
 from run_creative import DRAWS, OUT, correlation, memory, rounded, slope, spread
 
@@ -452,8 +453,8 @@ def written(part: str) -> dict[tuple[str, str], Line]:
     """By object and person. The marks of the Spanish set are two experts'. Those of the cans and boxes are no marks: a program
     counted how far every answer is from the one before. Nobody marked what the students of the fresh part wrote."""
     m, out = memory(), collections.defaultdict(list)
-    if part in ("unread", "left"):
-        return {"unread": cr_unread, "left": cr_left}[part].lists(m)
+    if part in NEW and part != "fresh":
+        return NEW[part].lists(m)
     english = lambda answer, object: i if (t := thing(answer, m.ids)) and t != object and (i := m.ids[t]) in m.things else None
     if part == "fresh":
         for x in cr_fresh.students():
@@ -504,38 +505,59 @@ def anew(objects: Sequence[Sequence], f) -> list[float]:
     return [over(objects), *(round(got[int(len(got) * q)], 4) for q in (0.025, 0.975))]
 
 
-def wrote(job: tuple[str, tuple[int, ...]]) -> list[list[tuple[int, int, float]]]:
-    """Twenty lists of simulated people for each of people's, as long as it: place, thing, the engine's own estimate of how
-    original it is. With five the draw alone moved O2 from 0.004 to 0.011."""
-    object, lengths = job
+def stood(part: str) -> dict[str, tuple[tuple[int, ...], ...]]:
+    """By object, where the things stand in the lists of those people who named three or more."""
+    out = collections.defaultdict(tuple)
+    for (object, _), line in written(part).items():
+        if len(at := tuple(k for k, t, _ in line if t is not None)) >= 3:
+            out[object] += (at,)
+    return dict(out)
+
+
+def wrote(job: tuple[str, tuple[tuple[int, ...], ...]]) -> list[list[tuple[int, int, float]]]:
+    """Twenty lists of simulated people for each of people's, as long as it is up to its last thing: place, thing, the engine's
+    own estimate of how original it is. With five the draw alone moved O2 from 0.004 to 0.011. In one set of people's lists some
+    numbers stand twice; there a list is at least as long as there are things."""
+    object, places = job
     m, out = memory(), []
-    for n, length in enumerate(lengths * 20):
+    for n, at in enumerate(places * 20):
         rng = random.Random(f"list {object} {n}")
-        found = uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, length)
+        found = uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, max(at[-1], len(at)))
         out.append([(k, m.ids[x.thing], x.new) for k, x in enumerate(found, 1)])
     return out
 
 
 def measure_order(pool, part: str) -> dict:
     """Do later ideas get more original, and does one idea bring the next? In people's lists and in those of simulated people,
-    who write as many of the same length for every object."""
+    who write as many of the same length for every object.
+
+    Every idea of a simulated person is a thing, and of people's answers many are none ("hit somebody with it"). They leave
+    gaps in the numbers. So the simulated lists are held against people's in two ways: with as many ideas as the person named
+    things, one after another, as in the sixth to the ninth round; and with the ideas at the very places where the person
+    named a thing. Only the second is the same for both: over a list with gaps the same rise is a smaller one per place."""
     m, lines = memory(), written(part)
     objects = sorted({o for o, _ in lines})
     of = {o: [l for (q, _), l in lines.items() if q == o] for o in objects}
     wide = {o: statistics.stdev(marks) for o in objects if (marks := [y for l in of[o] for *_, y in l if y is not None])}  # nobody marked the others
-    lengths = {o: tuple(n for l in of[o] if (n := sum(t is not None for _, t, _ in l)) >= 3) for o in objects}
-    ours = dict(zip(objects, pool.map(wrote, lengths.items())))
+    places = {o: () for o in objects} | stood(part)
+    whole = {o: list(zip(places[o] * 20, lists)) for o, lists in zip(objects, pool.map(wrote, places.items()))}
+    ours = {o: [l[: len(at)] for at, l in lists] for o, lists in whole.items()}
+    there = {o: [[l[k - 1] for k in at if k <= len(l)] for at, l in lists] for o, lists in whole.items()}
     fresh = lambda o, t: uses.new(m, m.find(o), t)
     over = lambda lists: math.fsum(up for up, _ in lists) / math.fsum(down for _, down in lists)
-    each = lambda row, among: [rows for o in objects if (rows := [r for l in among[o] if (r := row(o, l)) is not None])]  # by object, those lists that tell something
+    each = lambda row, among: {o: rows for o in objects if (rows := [r for l in among[o] if (r := row(o, l)) is not None])}  # those lists that tell something
     climbs = {
         "people, marks": each(lambda o, l: rising([(k, y / wide[o]) for k, _, y in l if y is not None]), of),
         "people, the engine's estimate": each(lambda o, l: rising([(k, fresh(o, t)) for k, t, _ in l if t]), of),
         "simulated people, the engine's estimate": each(lambda o, l: rising([(k, x) for k, _, x in l]), ours),
+        "simulated people at people's places, the engine's estimate": each(lambda o, l: rising([(k, x) for k, _, x in l]), there),
     }
     apart = lambda o, l: one_after_another(l, m)
-    chains = {"people": each(apart, of), "simulated people": each(apart, ours)}
-    both = lambda groups, f: {"over objects": anew(groups, f), "over lists": interval([r for g in groups for r in g], f), "objects, lists": [len(groups), sum(map(len, groups))]}
+    chains = {"people": each(apart, of), "simulated people": each(apart, ours), "simulated people at people's places": each(apart, there)}
+    both = lambda by, f: {
+        "over objects": anew([*by.values()], f), "over lists": interval([r for rows in by.values() for r in rows], f),
+        "objects, lists": [len(by), sum(map(len, by.values()))], "by object": {o: f(rows) for o, rows in by.items()},
+    }
     return {
         "lists by object": {o: len(of[o]) for o in objects}, "answers, those that name a thing": [sum(map(len, lines.values())), sum(t is not None for l in lines.values() for _, t, _ in l)],
         "O1 change with every idea": {k: both(v, over) for k, v in climbs.items() if v},
@@ -547,15 +569,20 @@ MEASURES = {
     "uses": measure_uses, "thinker": measure_thinker, "likes": measure_likes, "figures": measure_figures, "order": measure_order,
     "stages": measure_stages, "readings": measure_readings,
 }
+PEOPLE = ("uses", "order", "stages", "readings")  # what the simulated people make of an object
 PARTS = {  # what is measured on it, and where the numbers go
     "choosing": (tuple(MEASURES), "fair_rehearsal.json"),
     "books": (("figures",), "fair_books.json"),
-    "confirming": (tuple(k for k in MEASURES if k != "figures"), "fair_ninth_confirming.json"),
-    "fresh": (tuple(k for k in MEASURES if k != "likes"), "fair_ninth_fresh.json"),
-    "unread": (tuple(MEASURES), "fair_ninth_unread.json"),
-    "left": (tuple(k for k in MEASURES if k != "likes"), "fair_left.json"),
-    "marked": (("thinker", "stages"), "fair_ninth_marked.json"),
+    "control": (PEOPLE, "fair_control.json"),
+    "tenth": (("thinker", *PEOPLE), "fair_tenth.json"),
+    "confirming": (("uses", "order"), "fair_tenth_confirming.json"),
+    "fresh": (("uses", "order"), "fair_tenth_fresh.json"),
+    "unread": (("uses", "order"), "fair_tenth_unread.json"),
+    "left": (("uses", "order"), "fair_tenth_left.json"),
+    "marked": (("thinker", "stages"), "fair_tenth_marked.json"),
+    "unheard": (("thinker",), "fair_tenth_unheard.json"),
 }
+AGAIN = ("choosing", "books", "control")  # these may be measured as often as one likes
 
 
 def main() -> int:
@@ -567,7 +594,7 @@ def main() -> int:
     path = OUT / name
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     wanted = args.measures or there
-    if args.part not in ("choosing", "books") and (done := [w for w in wanted if w in out]):
+    if args.part not in AGAIN and (done := [w for w in wanted if w in out]):
         print(f"already read once: {', '.join(done)}", file=sys.stderr)
         return 1
     if nothing := [w for w in wanted if w not in there]:

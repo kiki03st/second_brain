@@ -1,0 +1,571 @@
+{
+ "uses": {
+  "cells, objects, answers": [
+   10,
+   10,
+   2858
+  ],
+  "covers of its object, of the others": [
+   0.3789,
+   0.1157
+  ],
+  "U1 the difference": [
+   0.2633,
+   0.2206,
+   0.2997,
+   10,
+   10
+  ],
+  "U2 large cells, objects": [
+   10,
+   10
+  ],
+  "U2 crowd, half of the people": [
+   0.2627,
+   0.357
+  ],
+  "U2 part": [
+   0.7359,
+   0.6226,
+   0.844
+  ],
+  "U2 by object": {
+   "book": [
+    0.108,
+    0.3015
+   ],
+   "bottle": [
+    0.1864,
+    0.3372
+   ],
+   "brick": [
+    0.3476,
+    0.4561
+   ],
+   "fork": [
+    0.2203,
+    0.3965
+   ],
+   "pants": [
+    0.3183,
+    0.3327
+   ],
+   "rope": [
+    0.2769,
+    0.2828
+   ],
+   "shoe": [
+    0.2623,
+    0.3474
+   ],
+   "shovel": [
+    0.3602,
+    0.3888
+   ],
+   "table": [
+    0.2728,
+    0.3945
+   ],
+   "tire": [
+    0.2742,
+    0.3321
+   ]
+  },
+  "U3 cells, objects": [
+   10,
+   10
+  ],
+  "covers": {
+   "crowd": 0.3789,
+   "popular": 0.2833,
+   "both": 0.4178
+  },
+  "U3 both, more than the popular alone": [
+   0.1345,
+   0.0959,
+   0.1734
+  ],
+  "the crowd, more than the popular": [
+   0.0956,
+   0.0235,
+   0.1616
+  ],
+  "U4 likeness": [
+   0.7076,
+   0.6188,
+   0.7818
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.0186,
+   0.0289,
+   0.0239
+  ],
+  "by language": {
+   "english": [
+    0.3789,
+    0.1157,
+    10
+   ]
+  },
+  "ideas": {
+   "book": [
+    "paper",
+    "gift",
+    "guide",
+    "movie",
+    "journal",
+    "note",
+    "money",
+    "film",
+    "tool",
+    "weapon",
+    "pillow",
+    "doorstop",
+    "art",
+    "decoration",
+    "text",
+    "album",
+    "hat",
+    "picture",
+    "quilt",
+    "list"
+   ],
+   "bottle": [
+    "vase",
+    "weapon",
+    "container",
+    "weight",
+    "cup",
+    "gift",
+    "lamp",
+    "candle",
+    "bag",
+    "pot",
+    "flower",
+    "drink",
+    "box",
+    "plastic",
+    "planter",
+    "decoration",
+    "toy",
+    "light",
+    "house",
+    "necklace"
+   ],
+   "brick": [
+    "wall",
+    "house",
+    "weapon",
+    "paperweight",
+    "fort",
+    "bridge",
+    "doorstop",
+    "fire pit",
+    "bed",
+    "rock",
+    "walkway",
+    "castle",
+    "garden",
+    "tower",
+    "sculpture",
+    "table",
+    "tool",
+    "building",
+    "pillow",
+    "decoration"
+   ],
+   "fork": [
+    "weapon",
+    "knife",
+    "tool",
+    "spoon",
+    "shovel",
+    "gift",
+    "chopstick",
+    "screwdriver",
+    "marker",
+    "holder",
+    "hook",
+    "necklace",
+    "sword",
+    "ring",
+    "instrument",
+    "prop",
+    "decoration",
+    "stick",
+    "drum",
+    "musical instrument"
+   ],
+   "pants": [
+    "pillow",
+    "dress",
+    "bag",
+    "scarf",
+    "blanket",
+    "rag",
+    "clothes",
+    "skirt",
+    "costume",
+    "hat",
+    "napkin",
+    "headband",
+    "quilt",
+    "cover",
+    "rug",
+    "pajama",
+    "purse",
+    "rope",
+    "outfit",
+    "clothing"
+   ],
+   "rope": [
+    "whip",
+    "belt",
+    "bracelet",
+    "leash",
+    "necklace",
+    "chain",
+    "tie",
+    "toy",
+    "hammock",
+    "strap",
+    "ring",
+    "bow",
+    "weapon",
+    "decoration",
+    "swing",
+    "rug",
+    "lasso",
+    "fence",
+    "wall",
+    "bridge"
+   ],
+   "shoe": [
+    "toy",
+    "weapon",
+    "planter",
+    "gift",
+    "hammer",
+    "hat",
+    "boot",
+    "holder",
+    "decoration",
+    "glove",
+    "pair",
+    "football",
+    "costume",
+    "mirror",
+    "stamp",
+    "canvas",
+    "decor",
+    "accessory",
+    "prop",
+    "art"
+   ],
+   "shovel": [
+    "weapon",
+    "knife",
+    "spoon",
+    "tool",
+    "sword",
+    "castle",
+    "sled",
+    "hammer",
+    "lever",
+    "basket",
+    "prop",
+    "shield",
+    "decoration",
+    "gun",
+    "stick",
+    "marker",
+    "measuring stick",
+    "axe",
+    "stand",
+    "walking stick"
+   ],
+   "table": [
+    "desk",
+    "bed",
+    "chair",
+    "surface",
+    "seat",
+    "decoration",
+    "bench",
+    "fort",
+    "stand",
+    "space",
+    "house",
+    "box",
+    "decor",
+    "stool",
+    "ironing board",
+    "sofa",
+    "boat",
+    "base",
+    "cover",
+    "furniture"
+   ],
+   "tire": [
+    "swing",
+    "planter",
+    "barrier",
+    "toy",
+    "sandal",
+    "decoration",
+    "wall",
+    "fuel",
+    "chair",
+    "car",
+    "table",
+    "sled",
+    "belt",
+    "bed",
+    "surface",
+    "jewelry",
+    "mat",
+    "seat",
+    "shoe",
+    "house"
+   ]
+  }
+ },
+ "order": {
+  "lists by object": {
+   "book": 91,
+   "bottle": 92,
+   "brick": 89,
+   "fork": 90,
+   "pants": 90,
+   "rope": 90,
+   "shoe": 90,
+   "shovel": 87,
+   "table": 91,
+   "tire": 91
+  },
+  "answers, those that name a thing": [
+   5491,
+   2858
+  ],
+  "O1 change with every idea": {
+   "people, the engine's estimate": {
+    "over objects": [
+     0.0123,
+     0.0018,
+     0.0242
+    ],
+    "over lists": [
+     0.0123,
+     0.0047,
+     0.0195
+    ],
+    "objects, lists": [
+     10,
+     500
+    ],
+    "by object": {
+     "book": -0.0038,
+     "bottle": 0.0133,
+     "brick": 0.0166,
+     "fork": 0.0229,
+     "pants": 0.0265,
+     "rope": 0.002,
+     "shoe": -0.0204,
+     "shovel": 0.0365,
+     "table": 0.0131,
+     "tire": 0.0225
+    }
+   },
+   "simulated people, the engine's estimate": {
+    "over objects": [
+     0.0136,
+     0.0042,
+     0.0224
+    ],
+    "over lists": [
+     0.0136,
+     0.0112,
+     0.0161
+    ],
+    "objects, lists": [
+     10,
+     10000
+    ],
+    "by object": {
+     "book": 0.0196,
+     "bottle": -0.0004,
+     "brick": 0.0322,
+     "fork": 0.0182,
+     "pants": -0.0001,
+     "rope": 0.0072,
+     "shoe": -0.0026,
+     "shovel": 0.0154,
+     "table": 0.0271,
+     "tire": 0.0033
+    }
+   },
+   "simulated people at people's places, the engine's estimate": {
+    "over objects": [
+     0.0115,
+     0.005,
+     0.018
+    ],
+    "over lists": [
+     0.0115,
+     0.0098,
+     0.0133
+    ],
+    "objects, lists": [
+     10,
+     10000
+    ],
+    "by object": {
+     "book": 0.0148,
+     "bottle": 0.0005,
+     "brick": 0.0265,
+     "fork": 0.0185,
+     "pants": 0.0031,
+     "rope": 0.0054,
+     "shoe": -0.0038,
+     "shovel": 0.011,
+     "table": 0.0249,
+     "tire": 0.0062
+    }
+   }
+  },
+  "O2 next to each other, more alike than farther apart": {
+   "people": {
+    "over objects": [
+     0.0318,
+     0.0179,
+     0.0457
+    ],
+    "over lists": [
+     0.0318,
+     0.0198,
+     0.0433
+    ],
+    "objects, lists": [
+     10,
+     410
+    ],
+    "by object": {
+     "book": 0.0478,
+     "bottle": 0.0419,
+     "brick": 0.035,
+     "fork": 0.0369,
+     "pants": 0.0334,
+     "rope": 0.0306,
+     "shoe": 0.0315,
+     "shovel": 0.0219,
+     "table": 0.0119,
+     "tire": 0.0174
+    }
+   },
+   "simulated people": {
+    "over objects": [
+     0.0267,
+     0.0221,
+     0.0314
+    ],
+    "over lists": [
+     0.0267,
+     0.0243,
+     0.0292
+    ],
+    "objects, lists": [
+     10,
+     6940
+    ],
+    "by object": {
+     "book": 0.0317,
+     "bottle": 0.0242,
+     "brick": 0.0304,
+     "fork": 0.0392,
+     "pants": 0.034,
+     "rope": 0.018,
+     "shoe": 0.0217,
+     "shovel": 0.0205,
+     "table": 0.0182,
+     "tire": 0.0244
+    }
+   },
+   "simulated people at people's places": {
+    "over objects": [
+     0.0247,
+     0.02,
+     0.0295
+    ],
+    "over lists": [
+     0.0247,
+     0.0223,
+     0.0273
+    ],
+    "objects, lists": [
+     10,
+     8260
+    ],
+    "by object": {
+     "book": 0.0233,
+     "bottle": 0.0247,
+     "brick": 0.0288,
+     "fork": 0.0324,
+     "pants": 0.0365,
+     "rope": 0.0173,
+     "shoe": 0.01,
+     "shovel": 0.0238,
+     "table": 0.0191,
+     "tire": 0.0291
+    }
+   }
+  }
+ },
+ "stages": {
+  "objects": 10,
+  "objects with marks": 0,
+  "table": {
+   "nothing": {
+    "overlap": 0.3209,
+    "had": 0.3771
+   },
+   "search": {
+    "overlap": 0.1784,
+    "had": 0.3188
+   },
+   "judge": {
+    "overlap": 0.2753,
+    "had": 0.3109
+   },
+   "value": {
+    "overlap": 0.3357,
+    "had": 0.4045
+   },
+   "switch": {
+    "overlap": 0.3663,
+    "had": 0.4734
+   }
+  },
+  "I3 overlap lost without search": {
+   "mean": 0.1425,
+   "95%": [
+    0.1296,
+    0.1543
+   ],
+   "objects, above 0": [
+    10,
+    10
+   ]
+  },
+  "I3 had lost without judge": {
+   "mean": 0.0662,
+   "95%": [
+    0.0483,
+    0.0816
+   ],
+   "objects, above 0": [
+    10,
+    10
+   ]
+  }
+ }
+}
