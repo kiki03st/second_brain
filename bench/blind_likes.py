@@ -1,15 +1,16 @@
 """The blind rating of likenesses: do they make sense? B3 and B4.
 
-    python bench/blind_likes.py make --before old.sqlite    writes list.tsv, anchors.tsv and key.json
-    python bench/blind_likes.py read                        reads rater1.tsv and rater2.tsv, writes runs/creative/
-    python bench/blind_likes.py marks                       the oldest lists as marks to learn from, runs/creative/marks_likes.json
+    python bench/blind_likes.py make "likes books" --before old.sqlite    writes list.tsv, anchors.tsv and key.json
+    python bench/blind_likes.py read "likes books"                        reads rater1.tsv and rater2.tsv, writes runs/creative/
+    python bench/blind_likes.py marks                                     the oldest lists as marks to learn from, runs/creative/marks_likes.json
 
 For every beginning ("The slow train is...") the list mixes, in random order and without saying which is which, the first
 ideas of the engine, those of simulated people and, with `--before`, those of the engine of the round before, and two things
 people wrote: what somebody found as slow as the train, and what somebody wrote for another beginning. The last kind shows
-whether a rater can tell sense from nonsense. All of them are worded alike. The forty beginnings are out of the sentences of
-`cr_books`, which nobody had read and for which no idea had been rated. None is about a person, because the command does not
-liken people to anything.
+whether a rater can tell sense from nonsense. All of them are worded alike. The forty beginnings of `likes books` are out of the
+sentences of `cr_books`, which nobody had read and for which no idea had been rated. None is about a person, because the command
+does not liken people to anything. `likes trial again` are forty of the choosing half of the books, for the engine to learn
+from: what it says first, and things it is less sure of.
 
 The lists of the rounds before were made and read by the code of the commits 9cb62e4, 3ccdf11 (the seventh round) and d22c81c
 (the eighth), where the last kind was what somebody took for the opposite.
@@ -40,8 +41,8 @@ from brain.calc.creative.words import PERSONS, singulars
 from brain.create import IDEAL
 
 mean = statistics.fmean
-FIRST, BEGINNINGS = 6, 40  # ideas of the engine for each beginning
-PART = "likes books"
+FIRST, BEGINNINGS, UNSURE = 6, 40, 2  # ideas of the engine for each beginning; things it is less sure of
+PARTS = {"likes books": cr_books.unread, "likes trial again": lambda m: cr_books.books(m, False)}
 THEIRS, STRANGE = "people's things", "a thing from another beginning"
 WORDED = {"": 324, "a": 260, "like": 181, "as": 25}  # how often people put this before the thing, of the choosing half
 MASS = frozenset(  # said without "a"
@@ -94,12 +95,12 @@ class Lines(dict):
                 self.name(start, thing, source.replace("_", " "), place)
 
 
-def beginnings() -> dict[Start, tuple[str, str]]:
+def beginnings(part: str) -> dict[Start, tuple[str, str]]:
     """Each with another quality, with what somebody wrote for it and what somebody wrote for another of them."""
     m, by, chosen = memory(), collections.defaultdict(set), {}
-    for x in cr_books.unread(m):
+    for x in PARTS[part](m):
         by[m.texts[x.quality], m.texts[x.topic]].add(m.texts[x.thing])
-    rng, asked_before = random.Random(f"beginnings of {PART}"), {line.partition("\t")[0] for line in RATED_LIKES.read_text(encoding="utf-8").splitlines()}
+    rng, asked_before = random.Random(f"beginnings of {part}"), {line.partition("\t")[0] for line in RATED_LIKES.read_text(encoding="utf-8").splitlines()}
     order = sorted(s for s, things in by.items() if s[1] not in PERSONS and " ".join(s) not in asked_before and not RUDE.search(" ".join([*s, *things])))
     for start in rng.sample(order, len(order)):
         if len(chosen) < BEGINNINGS:
@@ -108,16 +109,23 @@ def beginnings() -> dict[Start, tuple[str, str]]:
     return {start: (rng.choice(sorted(by[start])), rng.choice(strange(start))) for start in chosen.values()}
 
 
-def make(before: Path | None) -> None:
-    rng, lines, chosen, then = random.Random(PART), Lines(random.Random(f"{PART}, how they are worded")), beginnings(), {}
+def unsure(start: Start) -> list[str]:
+    m, (quality, topic) = memory(), asked(start)
+    field = sorted({t for way in liken.fields(m, quality, topic).values() for t in way if 0.4 <= liken.works(m, quality, t) < IDEAL["like"].strict})
+    return [m.texts[t] for t in random.Random(f"unsure {start}").sample(field, min(UNSURE, len(field)))]
+
+
+def make(part: str, before: Path | None) -> None:
+    rng, lines, chosen, then = random.Random(part), Lines(random.Random(f"{part}, how they are worded")), beginnings(part), {}
     if before:
         jobs = [("liked", list(start), 1, 0, FIRST) for start in chosen]
         then = {tuple(job[1]): said for job, said in zip(jobs, older(BEFORE, before.resolve(), jobs).values())}
     for start, (right, strange) in chosen.items():
-        lines.speak(start, engine=engine, simulated_people=simulated, the_engine_before=lambda s: then.get(s, []))
+        others = {"less_sure": unsure} if part == "likes trial again" else {"simulated_people": simulated, "the_engine_before": lambda s: then.get(s, [])}
+        lines.speak(start, engine=engine, **others)
         lines.name(start, right, THEIRS)
         lines.name(start, strange, STRANGE)
-    write_down(PART, lines, (folder("likes confirm") / "anchors.tsv").read_text(encoding="utf-8"), rng)
+    write_down(part, lines, (folder("likes confirm") / "anchors.tsv").read_text(encoding="utf-8"), rng)
 
 
 def read(part: str) -> dict:
@@ -161,16 +169,17 @@ def marks() -> list[tuple[str, str, str, float]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read", "marks"])
+    parser.add_argument("part", nargs="?", choices=PARTS, default="likes books")
     parser.add_argument("--before", type=Path, help="the memory file of the engine of the round before")
     args = parser.parse_args()
     if args.step == "make":
-        make(args.before)
+        make(args.part, args.before)
         return 0
     if args.step == "marks":
         (OUT / "marks_likes.json").write_text("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in marks()) + "\n]\n", encoding="utf-8")
         return 0
-    got = rounded(read(PART))
-    (OUT / "rating_likes_books.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    got = rounded(read(args.part))
+    (OUT / f"rating_{args.part.replace(' ', '_')}.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
         if k != "marks":
             print(f"{k}: {json.dumps(v)}")

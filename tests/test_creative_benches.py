@@ -277,6 +277,13 @@ def test_a_likeness_out_of_a_book_or_an_exam_is_new_when_nobody_had_read_its_beg
     assert names(cr_books.unread(m)) == [("slow", "train", "snail"), ("slow", "train", "tram"), ("hard", "cake", "hammer"), ("slow", "hat", "snail")]
 
 
+def test_two_books_agree_by_whether_they_speak_of_the_same_topic():
+    """Of three pairs about one topic two name another thing. What stands in one book, or in an exam, is no pair."""
+    said = lambda book, topic, thing: cr_figures.Likeness(book, topic, 1, thing, True)
+    got = cr_books.agree([said("a", 10, 5), said("b", 10, 5), said("c", 11, 5), said("c", 10, 6), said("similes_exams.csv", 10, 5)])
+    assert got == {"the same topic": 1 / 3, "another topic": 1}
+
+
 @pytest.mark.parametrize("ending, behind", [
     ("The train is hard.", ("hard", "train", "snail")), ("The train was really very hard!", ("hard", "train", "snail")), ("It is not hard.", None), ("The train is slow.", None), ("The train went home.", None),
 ])
@@ -396,8 +403,8 @@ def test_people_are_heard_on_the_objects_of_the_judge_when_nobody_had_read_them(
 def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind):
     key = [line("The slow train is...", "a snail", "engine", blind_likes.THEIRS, thing="snail", sure=0.9), line("The slow train is...", "a hat", "engine", thing="hat", sure=0.7),
            line("The slow train is...", "a rocket", blind_likes.STRANGE, thing="rocket", sure=0.1)]
-    blind(blind_likes.PART, key, [(1, 2), (0, 2), (0, 1)], [(1, 1), (1, 3), (0, 1)])
-    got = blind_likes.read(blind_likes.PART)
+    blind("likes books", key, [(1, 2), (0, 2), (0, 1)], [(1, 1), (1, 3), (0, 1)])
+    got = blind_likes.read("likes books")
     assert got["makes sense"]["engine"][:2] == [2, 0.75] and got["the engine minus"][blind_likes.STRANGE][0] == 0.75
     assert got["each rater tells people's things from those of another beginning"] == [1, 1]
     assert got["how sure the engine is of its ideas, minus how many make sense"][0] == pytest.approx(0.05)
@@ -412,8 +419,8 @@ def test_raters_get_beginnings_of_different_qualities_that_are_about_no_person_a
     (tmp_path / "rated_likes.tsv").write_text("# marks\nwhite snow\tmilk 1\n", encoding="utf-8")
     monkeypatch.setattr(blind_likes, "RATED_LIKES", tmp_path / "rated_likes.tsv")
     monkeypatch.setattr(blind_likes, "memory", lambda: m)
-    monkeypatch.setattr(blind_likes.cr_books, "unread", lambda m: [cr_figures.Likeness("", ids[topic], ids[quality], ids[thing], True) for quality, topic, thing in wrote])
-    got = blind_likes.beginnings()
+    monkeypatch.setitem(blind_likes.PARTS, "likes books", lambda m: [cr_figures.Likeness("", ids[topic], ids[quality], ids[thing], True) for quality, topic, thing in wrote])
+    got = blind_likes.beginnings("likes books")
     assert {quality for quality, _ in got} == {"slow", "cold"} and len(got) == 2  # nobody likens the man to a lion, and the snow had been rated
     for (quality, _), (right, strange) in got.items():
         assert (right in {"snail", "turtle"}, strange in {"snail", "turtle"}) == ((True, False) if quality == "slow" else (False, True))
@@ -504,6 +511,18 @@ def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_
     finally:
         creative_crowd.said.cache_clear()
     assert {cell: a[0].mark for cell, a in got.items()} == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0, ("english, left", "brick"): 4.0}
+
+
+def test_the_two_readings_are_asked_of_the_blind_lists_objects_where_people_answered_about_few(monkeypatch, tmp_path):
+    (listed := tmp_path / "blind" / "unasked").mkdir(parents=True)
+    (listed / "key.json").write_text(json.dumps([{"object": "mast"}, {"object": "crib"}, {"object": "mast"}]), encoding="utf-8")
+    monkeypatch.setattr(cr_data, "SRC", tmp_path)
+    monkeypatch.setattr(creative_crowd, "counted", lambda part: [("english", "brick"), ("polish", "brick")])
+    monkeypatch.setattr(creative_crowd, "minute", lambda job: [[(0.5, 1.0)] * (2 if job[1] else 3)])
+    asked = lambda part: creative_crowd.measure_readings(SimpleNamespace(map=map), part)
+    assert asked("fresh")["objects"] == 1
+    assert asked("left")["objects"] == 3
+    assert asked("left")["K fewer, ideas left"] == pytest.approx([2 / 3] * 3, abs=1e-4)
 
 
 def test_the_interval_over_objects_is_as_wide_as_the_objects_differ():

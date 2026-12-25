@@ -1,6 +1,8 @@
 # Marks of blind raters, two language models, from runs/creative: the share of them who say that it makes sense to liken the one to the other.
+abundant employment	amethyst 0, dandelion 1, helium 0, island 0, movie 0, neck 0, plank 0, sycamore 0, tin 0, wildflower 1
 ambitious man	house 0, public school 0, target 0, works 0
 ancient ruins	building 0, church 1, city 0, cliff 0.5, ice cream 0
+ancient temple	bible 1, cathedral 1, city 0.5, dinosaur 1, encyclopedia 1, paper 0.5, psalm 1, relic 1, tomb 1
 angry dog	animal 0, baby 0.5, bird 0, bull 1, fighter 1, hornet 1, king 0.5, mob 1, spider 0, teacher 0.5, tide 0.5, tiger 1
 appealing ice cream	bath 0, cake 1, cereal 0, strawberry 0.5, watermelon 0.5
 athletic teacher	kid 0.5, olympics 0, sloth 0, woods 0
@@ -13,12 +15,15 @@ beautiful flower	bay 0, clothes 0, coast 0.5, country 0, countryside 0.5, interi
 beautiful handwriting	bloom 1, butterfly 1, collection 0, diamond 1, emerald 1, heart 0, island 0, lagoon 1, meadow 1, peacock 1, prescription 0, queen 0.5, rose 1, sunset 1, swan 1, writing 0
 beautiful painting	art 0, bloom 1, butterfly 1, emerald 1, flower 1, fruit 0, gem 1, hill 0, house 0, lotus 1, peacock 1, pearl 1, queen 1, rose 1, song 1, swan 1
 believable ending	ad 0, birth certificate 1, monster 0, star 0.5, witness 0.5
+big bug	bridge 0, bus 1, festival 0, mansion 1, ocean 0.5, orchid 0, palace 0.5, shell 0.5, stadium 1, statue 0
 big house	blast 0, buffalo 1, bus 1, castle 1, continent 1, cow 1, dinosaur 1, dog 0, elephant 1, globe 1, ship 1, shoebox 0, thumb 0, tiger 0, van 0.5, wall 0, whale 1
 big pimple	buffalo 1, building 1, bus 1, continent 1, couch 0, dinner 0, elephant 1, fist 1, hotel 0.5, microbe 0, office 0, ship 1, stadium 1, truck 1, van 0.5
 big share	bus 1, elephant 1, globe 1, moon 1, mouse 0, ocean 1, pony 0, thumb 0, truck 1, van 1
 bitter personality	battle 1, broccoli 1, chicory 1, grapefruit 1, ice cream 0, lemon 1, melon 0.5, wormwood 1
+blank life	blackboard 1, candle 0.5, canvas 1, document 1, drumstick 0, notebook 1, paper 1, room 1, sheet 1
 blue lake	black hole 0.5, blueberry 1, bruise 1, cornflower 1, flag 0, flame 0.5, mint 0, peacock 1, robe 0, sky 1, vein 1
 boring class	bag 0, ballet 0.5, book 0, horse 0, pub 0
+boundless ambition	ground 0, horizon 1, moonlight 0, prairie 1, sea 1, sky 1, statue 0, universe 1, witness 0
 brave enemy	flower 0, horse 0.5, kid 0, lion 1
 busy farmer	airport 1, ant 1, beach 0, beaver 1, bee 1, beehive 1, downtown 1, elves 1, freeway 1, hive 1, mall 1, road 0.5, sidewalk 0, site 0, sloth 0, station 1
 calm atmosphere	cucumber 1, forest 1, garden 1, hotel 0.5, kitten 1, lake 1, mirror 1, ocean 1, park 1, pond 1, sage 1, swan 1, swimming pool 1, tomb 1, turtle 1
@@ -30,10 +35,12 @@ cheap price	chips 1, coal 0.5, copper 1, dirt 1, engine 0, gold 0, hemp 0.5, mot
 cheap toy	copper 1, dirt 1, fare 0, fuel 0, money 0, motel 1, plastic 0, polyester 1, shoe 0, snow 0, souvenir 1, spoon 0, stocking 0, water 0
 classic song	carol 1, cookie 0.5, denim 1, dress 0.5, ice cream 1, jacket 0.5, martini 1, movie 1, stone 0
 clear car	bell 1, boss 0, crystal 1, dawn 0.5, daylight 1, gin 1, glass 1, ice 1, tap water 1, toy 1, vodka 1, water 1
+clear sight	bell 1, brook 1, crystal 1, diamond 1, mirror 1, paper 0, ray 1, skin 0, trumpet 0, vodka 1
 clear sky	angel 1, bell 1, blood 0, crystal 1, day 0, daylight 1, evidence 1, front 0, gin 1, glass 1, haze 0, headache 0, ice 1, light 0, mud 0, noonday 1, passage 0.5, plastic 1, skin 1, snow 0, solid 0, song 0, tape 0, text 0, tune 0, vodka 1, water 1, window 1
 clear vision	bell 1, crystal 1, day 1, daylight 1, dive 0, front 0, gin 0.5, glass 1, mud 0, stained glass 0
 close couple	beating 0, breath 0, door 0, gate 0, kitchen 0, lip 1, magnet 1, mile 0, north 0, telephone 0, yard 0
 coarse sand	coal 0.5, head 0, thread 0.5, wire 1
+cold hole	antarctic 1, cavern 1, climate 0, crypt 1, icebox 1, igloo 1, morgue 1, pine 0, refrigerator 1, reptile 1
 cold ice	air 1, allergy 0, car 0, cave 1, cellar 1, clay 0, climate 0, concrete 1, faucet 0, flu 0, freezer 1, freezing 0, germ 0, heat 0, iceberg 0, kleenex 0, lizard 1, marble 1, medicine 0.5, middle 0, mitten 0, mountain 1, night 1, north 1, ocean 1, park 0, pie 0, scarf 0, sheep 0, sinus 0, sneeze 0, steel 1, stone 1, tomb 1, water 0, winter 1
 cold place	church 0.5, flesh 0, fur 0, glacier 1, iceberg 1, icicle 1, igloo 1, penguin 0.5, popsicle 1, reptile 0.5, sauna 0
 cold winter	bunk 0, coffin 1, corpse 1, death 1, grave 1, ice 0.5, ice cream 0.5, icebox 1, marble 1, mars 1, mother 0, pumpkin 0, refrigerator 1, reptile 1, seal 0, stone 1, tomb 1
@@ -62,6 +69,7 @@ delicate material	bloom 1, butterfly 1, cake 0.5, copper 0, daffodil 1, daisy 1,
 delicate movement	blood 0, cake 0, champagne 1, flesh 0, hammer 0, lettuce 0, lily 1, linebacker 0, pastry 1, vase 1
 demanding toddler	arts 0, class 0.5, course 0.5, granite 0.5, king 1, kitten 0.5, painting 0, running 0, school 0, telephone 0.5, worker 0
 detailed shopping list	arts 0, letter 0.5, map 1, paper 0, photograph 1, portrait 1, skull 0, survey 0.5
+different denunciation	chalk 0, jungle 0.5, orchid 0, station 0, vibration 0
 difficult homework	battle 1, climbing 1, death 1, exam 1, illness 0.5, path 0, peak 0.5, test 1
 difficult puzzle	jelly 0, letter 0, team 0, water 0
 dry desert	dandruff 0.5, lamb 0, paper 1, pool 0, powder 1, sandpaper 1, sawdust 1, sherry 0.5, skin 0.5, tinder 1
@@ -74,9 +82,11 @@ empty bottle	box 0.5, castle 0, church 0, cigarette 1, contents 0, desert 1, dru
 empty room	bus 0, cage 1, desert 1, flag 0, space 1, tomb 1, vacuum 1
 eventful life	book 1, confinement 0, olympics 1, sitting 0, summer 0.5
 exciting book	bowling 0.5, box 0, day 0, floor 0, heat 0, hockey 1, playground 1, racing 0.5, skiing 1, talking 0, tournament 0.5
+exotic face	bank 0, hibiscus 1, iguana 0.5, jewel 1, massage 0, orchid 1, parrot 1, rainforest 1, vanilla 0
 expensive price	car 0.5, crown 0.5, diamond 1, emerald 1, funeral 0.5, gold 1, jewel 1, knife 0.5, limousine 1, mink 1, precious metal 0.5, ruby 1, sofa 0.5, stone 0, store 0, ticket 0, yacht 1
 expensive watch	bath 0, bracelet 1, car 1, clothes 0, diamond 1, frog 0, gas 1, house 1, limousine 1, lobster 1, mink 1, money 0.5, party 0, perfume 1, road 0, silk 1, soccer 0, sofa 0, stereo 0, suite 0.5
 faded pants	breath 0, grave 0.5, hammer 0, left 0, mist 1, pair 0, sun 0
+familiar witchcraft	hymn 1, influenza 0.5, mall 0, meal 0, sky 0
 far city	bench 0, cannon 0, cape 0, dam 0, date 0, jury 0, letter 0, moon 1, neighbor 0, ocean 0.5, radio 0, south 0, suit 0
 fast animal	bolt 1, buffalo 0, building 0, charger 1, day 0, fleet 0, gas 0, gazelle 1, ground 0, lightening 1, microwave 0.5, missile 1, scooter 1, snake 1, subway 1
 fast car	bicycle 0, cake 0, cheetah 1, clock 0, eyes 0, field 0, flow 0, fox 1, gazelle 1, hare 1, head 0, jet 1, mare 1, microwave 1, motion 0, movement 0, ostrich 1, park 0, processor 1, pulse 1, pump 0, rabbit 1, racehorse 1, runner 1, running 0, speed 0, squirrel 1, stick 0, tortoise 0, train 1, trigger 0, wages 0, word 0
@@ -99,14 +109,19 @@ fun conference	ball 1, carnival 1, chair 0, concert 1, dance 0.5, festival 1, ga
 fun party	circus 1, pie 0, playground 1, roller coaster 1, word 0
 funny comedian	bang 0, book 0.5, corpse 0, crutch 0, joker 1, novel 0
 funny movie	bang 0, book 0, lecture 0, onion 0
+glossy waistcoat	acrylic 0.5, candy 0.5, cookie 0, gloss 0, magazine 1, marble 1, paper 1, satin 1, skin 1, velvet 1
 good book	film 1, mud 0, pie 1, prize 1, shrimp 0, whisky 1
+good knowledge	angel 1, banana 0, book 1, cake 0.5, gold 1, knight 1, leader 1, meal 1, rose 0, strawberry 0
 graceful ballerina	bird 1, blossom 1, deer 1, dolphin 1, donkey 0, gazelle 1, horse 1, sculpture 1, snowflake 1, waltz 1, wind 1
 grand mosque	canyon 1, castle 1, cathedral 1, mansion 1, olympics 0.5, opera 1, palace 1, park 0.5, piano 0.5, prize 0.5, shack 0, statue 0.5, sunset 1, wedding 1
 green field	crocodile 1, leek 0.5, mint 1, pickle 0.5, pine 0.5, rainforest 1, salad 1, school bus 0, tennis 0, toad 1, valley 0.5
 green grass	board 0, bottle 0, cash 1, chalkboard 0.5, dollar 1, eyes 0.5, goo 0, pea 1, salad 1, toad 0.5
 happy baby	bug 0, clam 1, fish 0, king 1, lark 1, pool 0, rose 1, sand 0, school 0, wolf 0
 hard bread	armor 1, cabbage 0, candy 0.5, concrete 1, floor 0.5, helmet 1, pavement 1, pillow 0, puck 1, tooth 0.5, writing 0
+hard pear	adult 0, baseball 1, battle 0.5, chemistry 0, construction 0, corn 0.5, name 0, neck 0, soldier 0.5, worker 0
+harmless inhabitant	baby 1, banana 0, bunny 1, butterfly 1, dove 1, lemonade 0, moonshine 0, puppy 1, shell 0, soap 0
 helpful woman	building 0, jacket 0, oil 0, sack 0, teacher 1
+high block	airplane 1, cloud 1, eagle 1, graduation 0, hall 0, kite 1, monster 1, neck 0, pond 0, steeple 1
 high mountain	cabinet 0, ceiling 0.5, cliff 0.5, elbow 0, kidney 0, ship 0, telephone 0, thyroid 0, tide 0.5, wages 0
 high place	airplane 0.5, apple 0, cloud 1, earth 0, flute 1, flyover 1, king 0.5, kite 1, mast 1, mountain 1, shoulder 0.5, skyscraper 1, soprano 1, steeple 1, stool 0.5, waist 0
 high score	balcony 1, hill 1, kite 1, ledge 0.5, mast 1, medal 1, president 0, steeple 1, summit 1, tower 1, town 0
@@ -124,11 +139,14 @@ itchy foot	blanket 0, clothes 0, ivy 1, mosquito 0.5, shirt 0
 joyful place	dirt 0, flag 0, funeral 0, mixture 0, party 1, treasure 1
 juicy conversation	blueberry 1, grape 1, juice 1, lime 1, magazine 1, nectarine 1, patty 1, pear 0.5, plane 0, steak 1, tangerine 1, tomato 1
 juicy discussion	grape 0.5, novel 1, orange 0.5, patty 0.5, pear 0.5, sandpaper 0, strawberry 1, tangerine 0.5, tomato 0.5, treasure 1, watermelon 0.5
+just claim	angel 0.5, book 0, bubble 0.5, deck 0, diamond 0.5, moon 0, rose 0, song 0
 kind woman	board 0, mixture 0, shop 0, spider 0.5, summer 1, teacher 1
 large dresser	arena 1, attic 1, box 1, buffalo 1, bull 1, candy bar 0, continent 1, crowd 0.5, flow 0, house 1, whale 1
+large hole	bedroom 0.5, billboard 0.5, city 1, fist 0.5, grapefruit 0.5, ground 0, king 0, nation 1, poster 0, stadium 1
 large house	barn 1, barrel 0, buffalo 1, building 0, calf 0, camel 0, church 1, city 1, clothes 0, cloud 0, coffin 1, crater 0, dinosaur 1, elephant 1, factory 1, galaxy 1, garden 0, giant 1, grapefruit 0, inch 0, intestine 0, kingdom 1, moose 1, music 0, ostrich 0, scale 0, umbrella 1, whale 1
 light box	balloon 1, dawn 1, daytime 0.5, feather 1, head 0, helium 1, lamp 1, laser 0.5, leaf 1, mist 1, moth 0.5, mousse 1, prism 0.5, rainbow 0.5, sun 1, tree 0
 light dog	brick 0, chandelier 0.5, dancing 0, diamond 0, feather 1, helium 1, mousse 1, prism 0, projector 0.5, sponge 0.5, torch 1
+light suit	banana 0, bank 0, candle 1, cobweb 1, foil 1, helium 1, kaleidoscope 0, mist 1, mousse 1, sunrise 1
 lighthearted child	balloon 1, book 0, brain 0, funeral 0, game 0.5
 linear process	brake 0, game 0.5, gate 0, pencil 1, train 1
 lively meeting	capital 0, city 1, cricket 0.5, dancing 0.5, fire 1, flea 0, movement 0
@@ -136,6 +154,7 @@ lively personality	beach 1, cartoon 1, choir 1, christmas tree 1, city 1, festiv
 long hair	baton 0, bridge 0.5, bus 1, canoe 0.5, eyelash 0.5, flight 0.5, hoe 0, intestine 1, mane 1, novel 1, ruler 1
 long journey	broom 0, bulb 0, car 0, hose 1, inferno 0.5, neck 0.5, rat 0, rifle 0, rod 0.5, sleeve 0.5, string 1, tail 0, tunic 0.5, worm 1
 long river	aircraft 0, arm 1, baby 0, bayonet 0.5, blood 0, day 0.5, death 1, desert 0, essay 1, fingernail 0, garden 0, giraffe 1, image 0, mile 1, month 0, mouse 0, novel 1, ostrich 0, paragraph 1, pencil 1, road 1, ruler 0, sheep 0, sleeve 1, snake 1, stick 1, string 1, swan 1, tail 1, tape 1, tongue 1
+long thing	cigar 1, death 0.5, drumstick 1, giraffe 1, hose 1, pencil 1, ruler 1, scale 0, tube 1, wolf 0
 loud drinking	amplifier 1, bagpipe 1, landing 0.5, orchestra 1, signal 0, sneeze 1, speaker 1, stereo 1, truck 1, violin 0, wheel 0
 loud sound	ambulance 1, balloon 1, dishwasher 1, engine 1, lightning 1, machine 1, motorcycle 1, parade 1, pistol 1, rattle 1, subway 1, thunder 1, tractor 1, tune 0.5
 low odds	cent 0.5, digit 0, freezing 0.5, fuel 0, ground 1, moon 0.5, nerve 0, nickel 1, parcel 0, penny 1, pill 0
@@ -144,9 +163,11 @@ luxurious bed	apartment 0, bathroom 0, cashmere 1, fur 1, furniture 0, gold 1, h
 meaningful friendship	contract 1, exam 0, funeral 0, gift 1, kingdom 0.5, sea 1, wedding 0.5
 melodic song	cat 0, chime 1, instrument 0, poetry 1, tune 0
 messy room	bread 0, closet 0.5, desk 0.5, dress 0, kitchen 0.5, rug 0, star 0
+mild day	animal 0, bell pepper 0.5, bunny 1, butterfly 1, celery 1, cleanser 0.5, gingivitis 0, lamb 1, summer 0.5
 modern building	noise 0, state 0, tower 0, train 0
 modern system	abacus 0, apartment 0, bike 0.5, hotel 0, lot 0, mall 0, newspaper 0, noise 0, phone 0.5, sculpture 0, town 0
 moist bread	brownie 1, clay 1, cotton 0.5, cupcake 1, dew 0.5, earth 0.5, forest 0.5, leather 0, meat 0.5, pudding 1, restaurant 0, sand 0, sponge 1, towel 0.5
+necessary dike	air 1, bank 0.5, breathing 0.5, electricity 1, exam 0, foundation 1, mineral 0, oxygen 1, pine 0
 new shoes	address 0, basketball 0, birth 1, car 1, church 0, clothes 0, explorer 1, house 0.5, luggage 0, newspaper 0, novel 0, opening 0, pair 0, rubber 1, runner 0, sofa 1
 nice people	bag 0, bouquet 1, bread 0, grip 0, hotel 0.5, pastor 1, suite 0.5
 nimble dancer	bike 0, boat 0, bull 0, creature 0, deer 1, elephant 0, goat 1, monkey 1, sedan 0
@@ -165,11 +186,13 @@ outgoing lady	cat 0.5, nun 0, pup 1, summer 1
 pale skin	bottle 0, corpse 1, milk 1, pearl 1, sauce 0, sheet 1, snow 1, wax 1
 patient boy	donkey 0.5, team 0, tree 1
 permanent color	committee 0, ink 1, monument 1, post office 0, tattoo 1, wood 0
+poisonous vice	baby 0, cigarette 1, cyanide 1, pond 0, rattlesnake 1, scorpion 1, spider 1, venom 1, viper 1, wolf 0.5
 popular girl	bowl 0, city 0, giant 0.5, sailing 0, slice 0, soccer 0.5, tub 0
 powerful machine	cannon 1, crocodile 1, desktop 0.5, freight train 1, personal computer 1, president 0.5, processor 1, stream 0, tank 1, track 0
 powerful villain	bullet 1, cannon 1, car 0, computer 0.5, core 0, desktop 0, engine 0.5, flash 0, governor 1, hurricane 1, insect 0.5, mainframe 1, pail 0, president 1, processor 0.5, river 0.5
 pretty shirt	bouquet 1, butterfly 1, cake 0.5, doll 1, fabric 0, field 0, linen 0, postcard 1, sunset 1, tarp 0
 private beach	apartment 0.5, bathroom 0.5, land 0, rooms 0, stall 0
+quick tongue	bullet 1, cobra 1, deck 0, flash 1, heart 0, jab 1, lightning 1, nutcracker 0, safari 0, sneeze 1
 quiet place	chapel 1, churchyard 1, crypt 1, graveyard 1, hut 1, lair 1, lamb 1, library 1, light 0, mist 1, morgue 1, mouse 1, owl 1, temple 1, tomb 1, traffic jam 0
 quiet speaker	baby 0, chapel 1, circuit 0, engine 0, freight train 0, grave 1, graveyard 1, ground 0, library 1, mouse 1, tomb 1
 quiet street	bird 0, churchyard 1, crypt 1, lamb 1, morgue 1, mouse 1, twilight 1, village 1
@@ -177,14 +200,17 @@ quiet voice	cathedral 1, cemetery 1, chapel 1, churchyard 1, cottage 0.5, crypt 
 random order	board 0, log 0, lottery 1, post 0, smoke 0.5, stock market 1
 rational teacher	cell 0, earth 0, machine 1
 red apple	ambulance 0, ant 0, arms 0, balloon 1, berry 1, blood 1, brick 1, burning 1, bus 0.5, cardinal 1, cherry 1, clay 1, coke 1, copper 1, dirt 0, dress 0, flag 0.5, flame 1, frog 0, ivy 0, knickers 1, lobster 1, onion 1, rash 1, rooster 1, rose 1, stoplight 1, stripe 0, sunset 1, toast 0, tomato 1, uniform 0, wine 1
+red nose	cardinal 1, ember 1, flag 1, gown 0, heart 1, jam 1, lantern 1, mars 1, stoplight 1, sunrise 1
 relaxed patient	bath 0.5, guest 1, hanging 0, soldier 0, spa 1
 reliable train	heating system 0, membrane 0, pill 0, sample 0
 religious child	camp 0, course 0, funeral 0, medicine 0
 resilient product	fiber 0.5, layer 0, metal 1, net 0, nylon 1, paper 0, tree 1
+restless glance	animal 1, audience 0.5, book 0, circus 1, monkey 1, poison 0.5, tiger 1, willow 0
 rigid policy	fiber 0, log 1, mast 1, metal 1, plank 1, plaster 0.5, roller 0.5, solid 0.5, stick 1, wood 1
 round earth	ball 1, balloon 1, basketball 1, blueberry 1, bush 0, cylinder 0, disc 1, grapefruit 1, hose 0, house 0, pound 0
 rusty chain	broom 0, pickle 0, puke 0, quarterback 0.5
 sad story	death 1, fan 0, funeral 1, grave 0.5, party 0, store 0
+safe bog	airplane 0, bank 0.5, bond 0, crib 1, ground 0, hound 0, kitten 0.5, sanctuary 1, toy 0, vault 0.5
 safe toy	arms 0, bank 1, birth 0, fortress 1, money 0, nest 1, pillow 1, razor 0, vault 1
 salty dinner	chip 1, ham 0.5, ocean 1, salt 0, sardine 1, seawater 1, soy sauce 0.5
 salty sea	brine 0.5, cheddar 0.5, chip 1, cottage 0, insect 0, lunch 0, meat 0, ocean 0, peanut 1, pickle 1, popcorn 1, restaurant 0, saline 0, saltine 1, seawater 0, sweat 1, taste 0, toffee 0, vinegar 1, water 0, wine 0
@@ -198,8 +224,10 @@ sharp blade	banana 0, fang 1, harpoon 1, lens 0, lime 0, pencil 0.5, shot 0.5, t
 sharp scissors	cheddar 0.5, claw 1, cliff 0.5, ferret 0, fox 0, hawk 1, knife 1, lens 0, razor 1, saber 1, salt 0, shark 1, spoon 0, sword 1, thorn 1, weasel 0.5, wolf 0.5
 sharp teeth	ax 1, bayonet 1, canon 0, cheddar 1, clipper 1, dagger 1, guillotine 1, harpoon 1, icicle 1, knife 1, machete 1, needle 1, scalpel 1, scythe 1, snake 1, thorn 1
 short bridge	dress 0.5, haircut 1, nap 1, nightgown 0.5, paragraph 1, sentence 1, shorts 1
+short letter	blouse 0, choker 0.5, city 0, day 0, elf 1, essay 0, haiku 1, pixie 1, sentence 1, telegram 1
 silent house	cell 1, crypt 1, film 0.5, lamb 1, locomotive 0, mouse 1, shadow 1, statue 1, tomb 1, yard 0
 silly tale	candy 1, glasses 0, left 0, underwear 0
+sleek coat	baby 0, bullet 1, dolphin 1, jet 1, otter 1, panther 1, satin 1, sculpture 1, silk 1, stealth bomber 1
 slippery floor	banana peel 1, eel 1, fox 0, ice 1, metal 0.5, pad 0, snake 1, soap 1, tile 0
 slow train	beef 0, bog 0, brake 0, bus 1, glacier 1, molasses 1, slug 1, snail 1, soup 0, speed 0, store 0, taste 0, ticket 0, tortoise 1, tractor 1, traffic 1, turtle 1, worm 1
 small chance	cap 0, cherry 1, gem 0.5, holding 0, marble 1, milk 0, ornament 0.5, pea 1, pebble 1, raisin 1, shrimp 1, shrub 0, thimble 1, twig 1, walnut 1
@@ -209,12 +237,16 @@ smart boyfriend	adult 0, ape 0.5, chimp 1, dolphin 1, elephant 1, goldfish 0.5, 
 smart child	ape 0.5, apple 0, card 0, chimp 1, dog 0.5, dolphin 1, elephant 1, encyclopedia 1, orange 0, plant 0.5, plug 0, pot 0, skirt 0, teacher 1
 smelly bus station	cab 0, dog 1, pipe 1, skunk 1, sock 1, stomach 1, water 0
 smooth road	baby 1, bed 1, brush 0, butter 1, carpet 1, cheek 1, cocktail 1, conditioner 1, cream 1, crystal 1, dolphin 1, glass 1, honey 1, iron 1, ivory 1, juice 0, knife 1, lawn 1, lipstick 1, marble 1, oil 1, pebble 1, pudding 1, room 0, rum 1, sandpaper 0, satin 1, scotch 1, silk 1, silver 1, skin 1, skirt 0, stone 1, suede 1, surface 0, surfboard 1, wrinkle 0
+solid iceberg	brick 1, cathedral 1, diamond 1, hammer 1, house 1, ivory 0.5, oak 1, pavement 1, steel 1, trio 0
 solid plan	concrete 1, glass 0, marble 1, pavement 1, rock 1, steel 1, wall 1, woods 0.5
 soothing friend	bath 1, blanket 1, breeze 1, cup 0, ice storm 0, lullaby 1, massage 1, tea 1, tub 1
 sore neck	bird 0, chest 0, eagle 0, fireman 0, guard 0
 sound structure	burp 0, house 1, howl 0, meow 0, pain 0, prison 0.5, quack 0, seal 0, siren 0, word 0, yell 0
 special food	bond 0.5, breakfast 0, cake 1, camp 0, card 0, club 0, concert 0.5, dinner 0, gown 0.5, honeymoon 1, jewel 1, meal 0, recipient 0, taste 0, wedding 1
 spicy tofu	cookie 0, milk 0, poker 0, radish 1, rye 0, yogurt 0
+steady vessel	church 0.5, clock 1, fist 0, house 1, metronome 1, mountain 1, roar 0, rock 1, star 1, tiger 0
+stiff hill	board 1, bristle 1, corpse 1, deck 0, giant 0, house 0, plywood 1, ramrod 1, silk 0, starch 1
+still world	corpse 1, frog 0, glow 0, graveyard 1, heart 0, lake 1, shell 1, statue 1, stone 1, tomb 1
 straightforward instructions	book 0.5, cloth 0, cocktail 0, duct tape 0, entering 0, formula 1, gadget 0, trap 0.5
 straitlaced politician	bible 0.5, corncob 0, nightie 0, straightjacket 1
 strict organization	agency 0.5, bank 1, birthday party 0, country 0, guideline 0, jail 1, loan 0, prison 1, state 0, teacher 0.5
@@ -227,10 +259,12 @@ tall cone	bench 0, building 1, column 1, cow 0, donkey 0, house 0.5, lion 0, mon
 tall student	angel 0, building 1, cactus 0.5, cliff 1, corn 1, dome 0, eaves 0.5, giraffe 1, mast 1, pine 1, pole 1, steeple 1, sunflower 1, tree 1
 tall tree	adult 1, arch 1, basketball 0, building 1, camel 0, cathedral 1, cedar 0, ceiling 1, cliff 1, corn 1, flagpole 1, giant 1, giraffe 1, inch 0, ladder 1, mast 1, mess 0, metal 0, oak 1, pine 0, shoe 0, skyscraper 1, state 0, statue 1, steeple 1, stool 0, telephone 0, window 0
 tall woman	cedar 1, ceiling 0.5, chimney 1, corn 0.5, flagpole 1, footstool 0, left 0, mountain 1, poplar 1, queen 1, redwood 1, refrigerator 1, skyscraper 1, spire 1, steeple 1, tree 1
+tame career	castle 0, lamb 1, letter 0, mallard 0, pond 1, pussycat 1, shark 0, sparrow 0.5, squirrel 0, turtle 1
 tasty meal	bucket 0, butter 1, cashew 0, check 0, cheese 0, chocolate 1, coffee 1, coke 0, dish 0, flavor 0, fudge 1, jelly 0.5, juice 0, meat 0, morsel 0, mushroom 0, peach 1, pizza 0, shower 0, smell 0, spice 0, sugar 1, throat 0
 thick dictionary	book 0, cardboard 1, carpet 0.5, cloth 0, fist 1, fog 0.5, frosting 0.5, hail 0, mattress 1, rope 0, slab 1, syrup 0.5, tail 0, yogurt 0.5
 thick fog	book 0.5, feather 0, mayonnaise 1, molasses 1, paste 1, phone 0, plank 0.5, quill 0, salt 0, steak 1
 thick grass	bottle 0, custard 1, dictionary 1, jungle 1, nickel 0, paste 0.5, quill 0.5, strap 0, sweater 1, wrist 0
+thick ice	ash 0, bible 1, brick 1, cobweb 0, dictionary 1, fist 1, mattress 0.5, milk shake 0.5, paper 0, plank 1
 thick wall	custard 0, dust 0, gravy 0.5, ketchup 0, layer 0, mayonnaise 0, molasses 1, paper 0.5, plank 0.5, porridge 0, quill 0, rock 1, shovel 0, stew 0, tar 0.5
 thin air	coat 0, cucumber 0, matchstick 1, pencil 1, spaghetti 1, stick 1, toothpick 1, twig 1, water 0.5
 thin door	biscuit 1, cracker 1, crepe 1, house 0, paper 1, shell 1, skeleton 1, strand 1, string 1, twig 1, wafer 1
@@ -238,6 +272,7 @@ tight budget	bandage 1, banjo 0, bark 0, belt 1, clam 1, corset 1, door 0, drum 
 tight jeans	bark 0.5, clam 1, drum 1, fist 1, knot 1, meat 0, rubber 1, tick 1, violin 0.5, vise 1
 tired boy	adult 0.5, bunny 0.5, dog 1, donkey 0.5, honey 0.5, horse 0.5, kitten 1, teeth 0
 transparent testimony	auction 0, crystal 1, door 0, fish 0, glass 1, market 0, open door 1, window 1
+uncertain income	death 0.5, satin 0, sea 1, tide 1, war 1, weather 1
 unique outfit	fingerprint 1, instrument 0, pork belly 0, property 0, recipient 0, sandwich 0, taste 0
 uplifting news	bell 0.5, dancing 1, day 0, funeral 0, sea 0
 useful training	drug 1, fork 0, layer 0.5, oxygen 1, pair 0, spoon 0, workshop 0.5
@@ -253,4 +288,6 @@ wide ocean	abdomen 0, blade 0, cavity 0, eyes 0.5, lake 0, page 0, pencil 0, tex
 wide seat	ball 0, bed 1, boulevard 1, chasm 1, football field 1, gulf 1, lagoon 0.5, mat 0, page 0, peephole 0, pot 0, saucer 1, shoulder 0, stone 0, text 0
 wide waterway	beam 0, boulevard 1, mat 0, ocean 1, peninsula 0, saucer 0, string 0, sun 0
 wild boy	animal 1, doll 0, flower 0, highland 0, jungle 1, leopard 1, tiger 1, trail 0, turkey 0.5, weed 1, wolf 1
+wild huntsman	animal 0.5, buffalo 0.5, carnival 1, city 0, elephant 0.5, hawk 1, hound 1, jungle 0.5, waterfall 0.5, zebra 0
 wise father	brook 0.5, elder 1, elephant 0.5, king 1, owl 1, sage 1, serpent 0.5
+wonderful quality	angel 0.5, cream 1, festival 1, gem 1, hymn 1, lullaby 1, moon 0.5, poem 1, scale 0, shell 0

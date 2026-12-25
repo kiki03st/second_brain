@@ -290,8 +290,15 @@ def minute(job: tuple[str, float, tuple[str, ...]]) -> list[list[tuple[float, fl
     return out
 
 
+def nobody_asked(part: str) -> set[str]:
+    """What is left without the parts that only help is asked of the simulated people alone. Where people answered about few
+    objects, those of the blind list `unasked` are asked, too."""
+    listed = cr_data.SRC / "blind" / "unasked" / "key.json"
+    return {line["object"] for line in json.loads(listed.read_text(encoding="utf-8"))} if part == "left" else set()
+
+
 def measure_readings(pool, part: str) -> dict:
-    objects = sorted({o for _, o in counted(part)})
+    objects = sorted({o for _, o in counted(part)} | nobody_asked(part))
     share = max(r.share for r in load().circuits[ROLE].readings)
     kinds = {"whole": (0.0, ()), "fewer": (share, ()), "plainer": (0.0, ("new",))}
     table, per = {}, {}

@@ -3,6 +3,7 @@ same for everybody.
 
     python bench/creative_fair.py                      all of it on the choosing part, a rehearsal
     python bench/creative_fair.py uses thinker         some of it
+    python bench/creative_fair.py --part books         likenesses out of the half of the books that may be read, to runs/creative/fair_books.json
     python bench/creative_fair.py --part left          once, on what nobody had read, to runs/creative/fair_left.json
     python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_ninth_marked.json
     python bench/creative_fair.py --part unread        once more on what the eighth round read, to runs/creative/fair_ninth_unread.json
@@ -380,13 +381,20 @@ def measure_likes(pool, part: str) -> dict:
 # ---- likenesses people wrote one by one
 
 
+def sentences(part: str) -> list[cr_figures.Likeness]:
+    m = memory()
+    if part in ("books", "left"):
+        return cr_books.unread(m) if part == "left" else cr_books.books(m, False)
+    return cr_unread.figures(m) if part == "unread" else cr_figures.likenesses(m, part == "fresh")
+
+
 def figures(part: str) -> dict[Start, list[int]]:
     """By quality and topic what people wrote that is so. For Fig-QA four of five pairs are to choose on, the rest was fresh in
     the seventh round. What speakers of seven more languages wrote nobody had read before the eighth. There the beginnings that
     many people finished are held against the crowd together with these, every answer by itself. Out of books and exams are
     those of the ninth."""
     m, wrote = memory(), collections.defaultdict(set)
-    for x in cr_books.unread(m) if part == "left" else cr_unread.figures(m) if part == "unread" else cr_figures.likenesses(m, part == "fresh"):
+    for x in sentences(part):
         if x.so and x.topic:
             wrote[m.texts[x.quality], m.texts[x.topic]].add(x.thing)
     many = compared(part) if part == "unread" else {}
@@ -396,7 +404,7 @@ def figures(part: str) -> dict[Start, list[int]]:
 def sources(part: str) -> dict[str, set[Start]]:
     """The beginnings of books and those of exams and newer texts."""
     m, out = memory(), collections.defaultdict(set)
-    for x in cr_books.unread(m) if part == "left" else ():
+    for x in sentences(part) if part == "left" else ():
         out["exams and newer texts" if x.pair in cr_books.QUIZZES else "books"].add((m.texts[x.quality], m.texts[x.topic]))
     return dict(out)
 
@@ -432,7 +440,7 @@ def measure_figures(pool, part: str) -> dict:
         "L4 it is among the thinker's ideas, of its own beginning, of another": [mean(a for a, _ in had), mean(b for _, b in had)],
         "L4 the difference": interval([a - b for a, b in had], mean),
         "ideas": {" ".join(s): [m.texts[t] for t in ideas[s]] for s in starts},
-    }
+    } | ({"two books liken it to the same thing": cr_books.agree(sentences(part))} if part in ("books", "left") else {})
 
 
 # ---- one idea after the other, where it is known who wrote what in which order
@@ -541,6 +549,7 @@ MEASURES = {
 }
 PARTS = {  # what is measured on it, and where the numbers go
     "choosing": (tuple(MEASURES), "fair_rehearsal.json"),
+    "books": (("figures",), "fair_books.json"),
     "confirming": (tuple(k for k in MEASURES if k != "figures"), "fair_ninth_confirming.json"),
     "fresh": (tuple(k for k in MEASURES if k != "likes"), "fair_ninth_fresh.json"),
     "unread": (tuple(MEASURES), "fair_ninth_unread.json"),
@@ -558,7 +567,7 @@ def main() -> int:
     path = OUT / name
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     wanted = args.measures or there
-    if args.part != "choosing" and (done := [w for w in wanted if w in out]):
+    if args.part not in ("choosing", "books") and (done := [w for w in wanted if w in out]):
         print(f"already read once: {', '.join(done)}", file=sys.stderr)
         return 1
     if nothing := [w for w in wanted if w not in there]:

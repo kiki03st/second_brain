@@ -162,6 +162,23 @@ def unread(m: Memory) -> list[Likeness]:
     return [x for x in (*books(m, True), *quizzes(m)) if (x.quality, x.topic) not in read(m)]
 
 
+def agree(likenesses: list[Likeness]) -> dict[str, float]:
+    """How often two books that call something so liken it to the same thing: when both speak of the same topic, and when they
+    speak of two."""
+    by, pairs = collections.defaultdict(list), {True: [0, 0], False: [0, 0]}  # the same topic? the same thing, all pairs
+    for x in likenesses:
+        if x.pair not in QUIZZES:
+            by[x.quality].append(x)
+    for theirs in by.values():
+        for i, x in enumerate(theirs):
+            for y in theirs[i + 1:]:
+                if x.pair != y.pair:
+                    of = pairs[x.topic == y.topic]
+                    of[0] += x.thing == y.thing
+                    of[1] += 1
+    return {name: same / max(1, every) for name, (same, every) in zip(("the same topic", "another topic"), (pairs[True], pairs[False]))}
+
+
 def main() -> int:
     if sys.argv[1:] == ["fetch"]:
         fetch()
