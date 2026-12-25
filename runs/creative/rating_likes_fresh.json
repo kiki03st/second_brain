@@ -1,0 +1,9431 @@
+{
+ "lines": 502,
+ "beginnings": 40,
+ "each rater tells people's things from the opposite": [
+  0.9,
+  0.775
+ ],
+ "between raters": {
+  "fits": 0.6533,
+  "original": 0.4559
+ },
+ "makes sense": {
+  "the opposite": [
+   40,
+   0.1625,
+   0.075,
+   0.275
+  ],
+  "simulated people": [
+   156,
+   0.4006,
+   0.3355,
+   0.4704
+  ],
+  "people's things": [
+   40,
+   0.8375,
+   0.7375,
+   0.9375
+  ],
+  "the sixth round's engine": [
+   170,
+   0.6441,
+   0.5494,
+   0.7331
+  ],
+  "engine": [
+   167,
+   0.7455,
+   0.6707,
+   0.8099
+  ]
+ },
+ "by rater": {
+  "the opposite": [
+   0.075,
+   0.25
+  ],
+  "simulated people": [
+   0.3974,
+   0.4038
+  ],
+  "people's things": [
+   0.875,
+   0.8
+  ],
+  "the sixth round's engine": [
+   0.6529,
+   0.6353
+  ],
+  "engine": [
+   0.7665,
+   0.7246
+  ]
+ },
+ "the engine minus": {
+  "the opposite": [
+   0.5927,
+   0.4707,
+   0.7007
+  ],
+  "simulated people": [
+   0.3241,
+   0.2466,
+   0.4026
+  ],
+  "people's things": [
+   -0.1156,
+   -0.2318,
+   0.0174
+  ],
+  "the sixth round's engine": [
+   0.0948,
+   0.0213,
+   0.1729
+  ]
+ },
+ "how sure the engine is of its ideas, minus how many make sense": [
+  -0.0037,
+  -0.066,
+  0.0682
+ ],
+ "marks": [
+  [
+   "The busy farmer is...",
+   "sloth",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "muscle",
+   [
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The religious child is...",
+   "priest",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "hotel",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "computer",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "seeing",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "stew",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "navy",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "thor",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "hardware",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "candle",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "dinner",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "shrimp",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "pail",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "jury",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "ferret",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "nightgown",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "novel",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "dust",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "maze",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "book",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The flat road is...",
+   "rug",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "war",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "beehive",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "beaver",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "seatbelt",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The classic song is...",
+   "ice cream",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "fire",
+   [
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The joyful place is...",
+   "party",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "churchyard",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The classic song is...",
+   "carol",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "shoes",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "test",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The smart child is...",
+   "elephant",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "egg",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "bark",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "equation",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "dew",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "elves",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The flat road is...",
+   "comb",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The classic song is...",
+   "denim",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "paper",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "beer",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "ketchup",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "brain",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "boat",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "ruler",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "spire",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "novel",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "lotus",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "dog",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "sea",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "charcoal",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "pants",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "pipe",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "saucer",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "radio",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "fur",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "cliff",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "clay",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "porridge",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "art",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "restaurant",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "suit",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "cape",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "pig",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "game",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "armchair",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "insect",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "molasses",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "hill",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fast email is...",
+   "dolphin",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The joyful place is...",
+   "dirt",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "sneaker",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "car",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "donkey",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "glass",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "tool",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "crypt",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "bandage",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "skin",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "aluminum",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "lagoon",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "bench",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "ball",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "shorthand",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "skyscraper",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "tortilla",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "snow",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "desktop",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The far city is...",
+   "letter",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "peephole",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "tan",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "library",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The small chance is...",
+   "ornament",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "tomb",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The small chance is...",
+   "cap",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "capital",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "furniture",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "fox",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "megaphone",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "kingdom",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "brick",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "kitten",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "refrigerator",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "rocker",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "scissors",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "exam",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "chimney",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The available job is...",
+   "monthly",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "drug",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "star",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "yacht",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "marble",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "whisky",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    4.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "cherry",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "leader",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "astronomer",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "cat",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "thimble",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "site",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "concert",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "bed",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "soap",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "person",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "weasel",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "rose",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "rattle",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "president",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The smart child is...",
+   "dolphin",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "graveyard",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "pearl",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "anatomy",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "bowl",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "lecture",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "continent",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "class",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "processor",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "suit",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "garlic",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "sponge",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The joyful place is...",
+   "mixture",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "bloom",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "puppy",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "tick",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "wolf",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "emerald",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "butterfly",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "tortoise",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "card",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "nova",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "steeple",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The scared people is...",
+   "gun",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "interior",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "bee",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The scared people is...",
+   "bird",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "racehorse",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "corn",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The religious child is...",
+   "course",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "chimp",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "rocket",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "brandy",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "honey",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "cathedral",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "claw",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "dessert",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "watching",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "clam",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The small chance is...",
+   "pebble",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "spandex",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "cedar",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "cave",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "microwave",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "hallway",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The available job is...",
+   "tool",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "road",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "rifle",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The classic song is...",
+   "martini",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "asbestos",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    4.0
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "crutch",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "turtle",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "tray",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The classic song is...",
+   "stone",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "station",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "cloud",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The scared people is...",
+   "lion",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "mirror",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "clown",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "bathroom",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "quill",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The religious child is...",
+   "medicine",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "corset",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "saber",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "plant",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "baby",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "mountain",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "adult",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "stadium",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "ceiling",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "rope",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "flannel",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "shovel",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "mansion",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "beach",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The scared people is...",
+   "rabbit",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "winner",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "crystal",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "hammer",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "ape",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "gun",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "mayonnaise",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "brownie",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "flash",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "city",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "couch",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "apple",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "office",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "corpse",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.5
+   ]
+  ],
+  [
+   "The fast email is...",
+   "sled",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "shrub",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "left",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "forest",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "elephant",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "shark",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "shorts",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "oak",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "cashmere",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "lamb",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "cotton",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "motorcycle",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "tee",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "porcelain",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "dam",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "perfume",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "song",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The religious child is...",
+   "camp",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "roller coaster",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "cabinet",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "pot",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "governor",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "beam",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "bang",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "tree",
+   [
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "bubble",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "pea",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "box",
+   [
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "thorn",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "cannon",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The joyful place is...",
+   "funeral",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "drum",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "belt",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "missile",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "tire",
+   [
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "limousine",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "seafood",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "hut",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "collision",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The far city is...",
+   "moon",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "flower",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "steel",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "plane",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "article",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "horse",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "dolphin",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "simulated people",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "boulevard",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "trumpet",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "nectarine",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "redwood",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The available job is...",
+   "cake",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "bunny",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The classic song is...",
+   "jacket",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "petrol",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The flat road is...",
+   "saucer",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "hawk",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "date",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "tangerine",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "emerald",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "chihuahua",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.5
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "post",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "layer",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "lime",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "bride",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "stone",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "cheetah",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "orange",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "juice",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "toy",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "lens",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "downtown",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "door",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "dance",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "magazine",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The small chance is...",
+   "twig",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "ape",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "physics",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "meat",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "fluff",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "gem",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "core",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "earth",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "chimp",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "south",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "patty",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The available job is...",
+   "man",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "wing",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "poetry",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "text",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "text",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "tomato",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "teeth",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "crypt",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "oak",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "motorcycle",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "custard",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "ship",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The scared people is...",
+   "chicken",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "trophy",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "rock",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "mouse",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "party",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The smart child is...",
+   "encyclopedia",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "dinner",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "spoon",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "queen",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "tar",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The classic song is...",
+   "dress",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The available job is...",
+   "table",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "swan",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "hotel",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "desert",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "steak",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "wedding",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "tree",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "blueberry",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "house",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "fold",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "iron",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The far city is...",
+   "neighbor",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The funny comedian is...",
+   "joker",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "sheet",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "treaty",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The scared people is...",
+   "tickle",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fast email is...",
+   "car",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "airport",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "buffalo",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "gift",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "grape",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "speed",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "carnival",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "slipper",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "disc",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "chain",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "newspaper",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The available job is...",
+   "bachelor",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "wafer",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The scared people is...",
+   "left",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "army",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "text",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The smart child is...",
+   "skirt",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "poplar",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "bus",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The joyful place is...",
+   "treasure",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "explosion",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The joyful place is...",
+   "flag",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "group",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "flower",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "nylon",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "shoulder",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The small chance is...",
+   "gem",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "queen",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "alcohol",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The far city is...",
+   "cannon",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "coal",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "meeting",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "sleeping bag",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "banjo",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.5
+   ]
+  ],
+  [
+   "The intelligent girl is...",
+   "chimpanzee",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "squid",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "leather",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "fire",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The classic song is...",
+   "cookie",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "stroller",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "funeral",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "ball",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "flagpole",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fast email is...",
+   "hare",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "ant",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "car",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "block",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "pair",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "engine",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The flat road is...",
+   "ribbon",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "gloss",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "knife",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "slice",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The tired boy is...",
+   "dog",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "product",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "chapel",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "building",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "ink",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "fist",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "truck",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "razor",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "exercise",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "earth",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "peacock",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "hotel",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "gulf",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "sleigh",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.5
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "mat",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "brochure",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "eggshell",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The religious child is...",
+   "sinner",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "chasm",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "flea",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The fragile chair is...",
+   "orchid",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "sidewalk",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "chair",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "clothing",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The classic song is...",
+   "movie",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "shoe",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "cemetery",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "knight",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "salt",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "route",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "page",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "textbook",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "freeway",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "river",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The flat road is...",
+   "pancake",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "cot",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "molasses",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "dog",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "mahogany",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "horse",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The far city is...",
+   "ocean",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "oven",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "wheat",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "pad",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "teacher",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "procession",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "cupcake",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "apartment",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "mainframe",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "sand",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The dark night is...",
+   "heat",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "hurricane",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "towel",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sturdy branch is...",
+   "twig",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The dark night is...",
+   "soot",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "knife",
+   [
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "plank",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "dancing",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "hive",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "cottage",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "plug",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The meaningful friendship is...",
+   "contract",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The dangerous snake is...",
+   "speeding",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "movement",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "sword",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "stomach",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "glass",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The smart child is...",
+   "pot",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "microbe",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "gold",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "water",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "queen",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The tall woman is...",
+   "footstool",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The strong morals are...",
+   "piece",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "milk",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The religious child is...",
+   "funeral",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "holding",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The flat road is...",
+   "spatula",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The confusing book is...",
+   "labyrinth",
+   [
+    [
+     "the sixth round's engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "bullet",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The small chance is...",
+   "walnut",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "siren",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "park",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast email is...",
+   "railroad",
+   [
+    [
+     "the sixth round's engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The moist bread is...",
+   "pudding",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The juicy conversation is...",
+   "pear",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "cheddar",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    5.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful painting is...",
+   "fruit",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The luxurious bed is...",
+   "palace",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The satisfying ending is...",
+   "cracker",
+   [
+    [
+     "the opposite",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "metal",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "swimsuit",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The shiny coin is...",
+   "lamp",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The powerful villain is...",
+   "god",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The big pimple is...",
+   "van",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The lively meeting is...",
+   "cricket",
+   [
+    [
+     "the sixth round's engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The comfortable bed is...",
+   "cushion",
+   [
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The tight budget is...",
+   "hose",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the sixth round's engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The wide seat is...",
+   "football field",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The fun conference is...",
+   "festival",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The sharp scissors are...",
+   "sword",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The quiet voice is...",
+   "pond",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The informative tutorial is...",
+   "landscape",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The thick wall is...",
+   "gravy",
+   [
+    [
+     "the sixth round's engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The small chance is...",
+   "raisin",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The important fundraiser is...",
+   "camera",
+   [
+    [
+     "the sixth round's engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The busy farmer is...",
+   "mall",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ]
+ ]
+}

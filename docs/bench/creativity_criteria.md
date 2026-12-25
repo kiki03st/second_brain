@@ -983,3 +983,55 @@ although it was built for that; B2, that its ideas are new at the price of worki
 
 Reported without a mark: U4, the crowd's list against the popular one, the engine of the sixth round by the same
 yardsticks and in the same blind lists, single sets of answers, and what the raters say of the other sources.
+
+**Measured, read once** (`runs/creative/fair_fresh.json`, `fair_marked.json`, `fair_again.json`, `rating_strangers.json`,
+`rating_judged.json`, `rating_likes_fresh.json`). 16 of the 20 criteria are met and four are missed: U5, L1, L2 and O2. That is
+no more than in the sixth round, and fewer than the 18 or 19 expected. Of the four sore points of the sixth round U2, B2 and B3
+are met on answers nobody had read, U5 is missed again. Nothing was changed in the engine afterwards.
+
+| | pass | measured | | as expected? | the sixth round's engine on the same |
+|---|---|---|---|---|---|
+| U1 | above 0 | +0.180 [0.148, 0.211] (14 of 14 objects above 0; 25.3% of the answers to its own object, 7.3% of those to others) | passes | better | +0.141 [0.104, 0.179] |
+| U2 | 0.50 | 0.597 [0.518, 0.674] (14 cells of 13 objects; crowd 0.171, half of the people 0.287) | passes | a little less | 0.452 [0.358, 0.546] |
+| U3 | above 0 | +0.134 [0.094, 0.174] (16.1% to 29.5%, 14 objects) | passes | better | +0.094 [0.059, 0.135] |
+| U5 | above 0, on the six fresh cells the estimate | all marked cells +0.110 [0.030, 0.189] (394 ideas for 108 objects); the six alone -0.010 [-0.207, 0.112] (29 ideas for 5 objects, as high by chance in 52 of 100 draws) | **misses** | no, +0.2 was expected on the six | all +0.034 [-0.057, 0.121], the six -0.176 [-0.445, 0.048] |
+| S1 | above 0 | 0.066 [0.055, 0.077]; fresh 0.147 [0.109, 0.188] | passes | yes | |
+| S2 | above 0 | 0.035 [0.031, 0.039]; fresh 0.077 [0.057, 0.096] | passes | yes | |
+| S3 | above 0 | 0.019 [0.014, 0.025] (94 objects); fresh 0.032 [0.014, 0.050] | passes | yes | |
+| S4 | above 0 | 0.039 [0.018, 0.062] (88 objects); fresh 0.074 [0.027, 0.116] | passes | yes | |
+| K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.753; 0.991; 0.019 | passes, the last barely | yes | |
+| K2 | interval below 1; 0.97 to 1.03 | 0.975 [0.964, 0.985]; 1.010 | passes | yes | |
+| L1 | four intervals above 0 | +0.05 [0.03, 0.07], +0.06 [0.03, 0.09], +0.07 [0.04, 0.10], and against what texts call so 0.003 [-0.034, 0.035] (crowd 0.080 [0.053, 0.113]; 141 beginnings) | **misses** | no, a pass was called 0.95 | +0.03, +0.04, +0.06, -0.01 [-0.05, 0.03] |
+| L2 | above 0 | +0.014 [-0.012, 0.042] (38 beginnings, the second reading) | **misses** | it was the weakest | +0.032 [0.004, 0.072] |
+| L3 | above 0 | +0.074 [0.013, 0.142] (1,024 answers, the third reading) | passes | yes | the same, the value of a likeness did not change |
+| L4 | above 0 | +0.119 [0.069, 0.175] | passes | better | +0.053 [0.017, 0.095] |
+| O1 | inside, above 0 where people are | +0.022, people +0.021 [0.009, 0.036]; over lists people [0.016, 0.026], crowd [0.021, 0.024] (9 objects, 729 lists) | passes | the rise is three times what was expected, in both | |
+| O2 | the same | +0.013, people +0.040 [0.026, 0.053]; over lists people [0.031, 0.051], crowd [0.012, 0.015] (9 objects, 610 lists) | **misses** | no, people's was expected at +0.012 | |
+| B1 | 0.70 | 0.743 [0.66, 0.82] (200 ideas for 25 objects) | passes | less, 0.79 was expected | 0.847 [0.79, 0.90] |
+| B2 | 0 or more, twice | +0.86 [0.68, 1.05]; +0.14 [0.05, 0.23] (55% work and are more original than people's mean, of people's answers 41%) | passes | yes | +0.91; +0.22 [0.14, 0.29] |
+| B3 | 0.50 | 0.746 [0.671, 0.810] (167 likenesses for 40 beginnings; things people found so 0.838, the opposite 0.163) | passes | yes | 0.644 [0.549, 0.733] |
+| B4 | within 0.10, twice | uses -0.016 [-0.090, 0.065], likenesses -0.004 [-0.066, 0.068] | passes | yes | uses -0.141 |
+
+What was confirmed on in the sixth round, once more and with nothing at stake: U1 +0.110 [0.098, 0.123], U2 0.538 [0.384,
+0.731], U3 +0.048 [0.033, 0.063], U5 +0.119 [0.039, 0.200], L1 all four above 0 (crowd 0.450, the best table 0.253), L4
++0.181 [0.122, 0.244], O1 and O2 inside.
+
+What the numbers do not say:
+
+- **The thinker's uses work less often than those of the sixth round's engine**, by 0.110 [0.047, 0.178] in the list of 25 objects. Both
+  raters say so. The reason was looked for afterwards in both lists of uses. The older engine said few things for many objects: 164
+  different ones of 350, planter for 20 objects, paintbrush for 14, birdhouse for 14. What it said for four objects and more works in
+  92 of 100 cases, what it said for one or two in 75 of 100. The engine now says 204 different ones, and those for one or two objects
+  work in 75 of 100 cases, too. So ideas that belong to the object work as often as before, and what is lost is the general ones,
+  which were made to count less. The rest are words that the larger table of texts brought and that no body can stand in for, or that
+  are said in another sense: hotspot (0 of 4 work), springboard, filter, streamer, playlist.
+- **U5 on the six fresh cells says little.** 29 ideas for five objects with the marks of one or two raters: the belt +0.39, the book -0.70,
+  the can -0.03, the brick -0.04, the paperclip +0.10. It had been written before that neither outcome would be sure there. It is a miss all
+  the same.
+- **L1 was asked of too few beginnings, and the crowd is worse there.** On the 334 beginnings read before it had 0.143, on these 141 it has
+  0.080, while the table of the texts stays at 0.08.
+- **O2: people's neighbouring ideas are three times as alike as had been known.** In the ten lists read before it was 0.012, in the lists of
+  these students 0.040. How strongly one idea pulls the next was fitted to lists of ten words that are meant to be as different as possible.
+- The crowd's own list beats the popular one for the first time, by +0.092 [0.050, 0.134]. On the 127 objects read before it does not,
+  -0.028 [-0.047, -0.008].
+- The topic adds nothing to a likeness on Fig-QA, +0.001 [-0.006, 0.008].

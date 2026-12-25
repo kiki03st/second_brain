@@ -1004,5 +1004,599 @@
     ]
    }
   }
+ },
+ "seventh round, fresh part": {
+  "uses": {
+   "U1 the difference": {
+    "9cb62e4": [
+     0.1413,
+     0.1043,
+     0.1789,
+     14,
+     14
+    ],
+    "in use": [
+     0.1801,
+     0.1485,
+     0.2115,
+     14,
+     14
+    ]
+   },
+   "U2 crowd, half of the people": {
+    "9cb62e4": [
+     0.1298,
+     0.2871
+    ],
+    "in use": [
+     0.1713,
+     0.2871
+    ]
+   },
+   "U2 part": {
+    "9cb62e4": [
+     0.4521,
+     0.3576,
+     0.5459
+    ],
+    "in use": [
+     0.5965,
+     0.5181,
+     0.6736
+    ]
+   },
+   "covers": {
+    "9cb62e4": {
+     "crowd": 0.233,
+     "popular": 0.1612,
+     "both": 0.2554
+    },
+    "in use": {
+     "crowd": 0.2528,
+     "popular": 0.1612,
+     "both": 0.2949
+    }
+   },
+   "U3 both, more than the popular alone": {
+    "9cb62e4": [
+     0.0942,
+     0.0591,
+     0.1346
+    ],
+    "in use": [
+     0.1337,
+     0.0937,
+     0.1745
+    ]
+   },
+   "the crowd, more than the popular": {
+    "9cb62e4": [
+     0.0718,
+     0.0346,
+     0.1079
+    ],
+    "in use": [
+     0.0916,
+     0.0497,
+     0.1341
+    ]
+   },
+   "U4 likeness": {
+    "9cb62e4": [
+     0.5315,
+     0.4666,
+     0.6017
+    ],
+    "in use": [
+     0.5361,
+     0.4446,
+     0.635
+    ]
+   },
+   "the same thing is said by the crowd and a person, by two people, by two of the crowd": {
+    "9cb62e4": [
+     0.0084,
+     0.0175,
+     0.0142
+    ],
+    "in use": [
+     0.0149,
+     0.0175,
+     0.0445
+    ]
+   }
+  },
+  "thinker": {
+   "share of the ideas": {
+    "9cb62e4": 0.3,
+    "in use": 0.2417
+   },
+   "U5 above any thing people named": {
+    "9cb62e4": [
+     -0.1756,
+     -0.4449,
+     0.0477
+    ],
+    "in use": [
+     -0.01,
+     -0.2065,
+     0.1115
+    ]
+   }
+  },
+  "figures": {
+   "the crowd says it, two of the crowd agree": {
+    "9cb62e4": [
+     0.0109,
+     0.0264
+    ],
+    "in use": [
+     0.0112,
+     0.0196
+    ]
+   },
+   "L1 likeness": {
+    "9cb62e4": {
+     "crowd": [
+      0.0668,
+      0.0367,
+      0.1057
+     ],
+     "with another topic": [
+      0.0648,
+      0.0336,
+      0.1027
+     ],
+     "makes": [
+      0.032,
+      0.0099,
+      0.0597
+     ],
+     "recalls": [
+      0.0244,
+      0.0082,
+      0.0506
+     ],
+     "known": [
+      0.0107,
+      0.0056,
+      0.0179
+     ],
+     "texts": [
+      0.0771,
+      0.0466,
+      0.1146
+     ]
+    },
+    "in use": {
+     "crowd": [
+      0.0804,
+      0.0529,
+      0.1125
+     ],
+     "with another topic": [
+      0.0797,
+      0.0513,
+      0.1117
+     ],
+     "makes": [
+      0.032,
+      0.0099,
+      0.0597
+     ],
+     "recalls": [
+      0.0244,
+      0.0082,
+      0.0506
+     ],
+     "known": [
+      0.0107,
+      0.0056,
+      0.0179
+     ],
+     "texts": [
+      0.0771,
+      0.0466,
+      0.1146
+     ]
+    }
+   },
+   "L1 the crowd, more than": {
+    "9cb62e4": {
+     "with another topic": [
+      0.002,
+      -0.0053,
+      0.0092
+     ],
+     "makes": [
+      0.0348,
+      0.0198,
+      0.0514
+     ],
+     "recalls": [
+      0.0424,
+      0.0048,
+      0.0825
+     ],
+     "known": [
+      0.0562,
+      0.0268,
+      0.0922
+     ],
+     "texts": [
+      -0.0103,
+      -0.0506,
+      0.0278
+     ]
+    },
+    "in use": {
+     "with another topic": [
+      0.0007,
+      -0.0059,
+      0.0078
+     ],
+     "makes": [
+      0.0484,
+      0.0308,
+      0.0683
+     ],
+     "recalls": [
+      0.056,
+      0.025,
+      0.0883
+     ],
+     "known": [
+      0.0697,
+      0.0438,
+      0.099
+     ],
+     "texts": [
+      0.0033,
+      -0.0338,
+      0.0353
+     ]
+    }
+   },
+   "L4 it is among the thinker's ideas, of its own beginning, of another": {
+    "9cb62e4": [
+     0.0567,
+     0.0038
+    ],
+    "in use": [
+     0.1206,
+     0.0019
+    ]
+   },
+   "L4 the difference": {
+    "9cb62e4": [
+     0.053,
+     0.0174,
+     0.0953
+    ],
+    "in use": [
+     0.1187,
+     0.0687,
+     0.1753
+    ]
+   }
+  }
+ },
+ "seventh round, marked part": {
+  "thinker": {
+   "share of the ideas": {
+    "9cb62e4": 0.1728,
+    "in use": 0.135
+   },
+   "U5 above any thing people named": {
+    "9cb62e4": [
+     0.0336,
+     -0.0568,
+     0.1214
+    ],
+    "in use": [
+     0.1097,
+     0.0303,
+     0.1893
+    ]
+   }
+  }
+ },
+ "seventh round, confirming part": {
+  "uses": {
+   "U1 the difference": {
+    "9cb62e4": [
+     0.0857,
+     0.072,
+     0.1005,
+     112,
+     127
+    ],
+    "in use": [
+     0.1104,
+     0.0977,
+     0.123,
+     118,
+     127
+    ]
+   },
+   "U2 crowd, half of the people": {
+    "9cb62e4": [
+     0.11,
+     0.222
+    ],
+    "in use": [
+     0.1195,
+     0.222
+    ]
+   },
+   "U2 part": {
+    "9cb62e4": [
+     0.4956,
+     0.3214,
+     0.6862
+    ],
+    "in use": [
+     0.5383,
+     0.3836,
+     0.7305
+    ]
+   },
+   "covers": {
+    "9cb62e4": {
+     "crowd": 0.1679,
+     "popular": 0.2031,
+     "both": 0.2374
+    },
+    "in use": {
+     "crowd": 0.1752,
+     "popular": 0.2031,
+     "both": 0.2506
+    }
+   },
+   "U3 both, more than the popular alone": {
+    "9cb62e4": [
+     0.0343,
+     0.02,
+     0.0486
+    ],
+    "in use": [
+     0.0476,
+     0.0326,
+     0.0627
+    ]
+   },
+   "the crowd, more than the popular": {
+    "9cb62e4": [
+     -0.0352,
+     -0.0524,
+     -0.0174
+    ],
+    "in use": [
+     -0.0278,
+     -0.0474,
+     -0.0084
+    ]
+   },
+   "U4 likeness": {
+    "9cb62e4": [
+     0.3835,
+     0.3489,
+     0.4218
+    ],
+    "in use": [
+     0.3445,
+     0.3052,
+     0.3876
+    ]
+   },
+   "the same thing is said by the crowd and a person, by two people, by two of the crowd": {
+    "9cb62e4": [
+     0.0049,
+     0.0118,
+     0.0139
+    ],
+    "in use": [
+     0.0072,
+     0.0118,
+     0.0368
+    ]
+   }
+  },
+  "thinker": {
+   "share of the ideas": {
+    "9cb62e4": 0.1675,
+    "in use": 0.1305
+   },
+   "U5 above any thing people named": {
+    "9cb62e4": [
+     0.0503,
+     -0.0439,
+     0.1434
+    ],
+    "in use": [
+     0.1193,
+     0.0386,
+     0.2003
+    ]
+   }
+  },
+  "likes": {
+   "L1 likeness": {
+    "9cb62e4": {
+     "crowd": [
+      0.4459,
+      0.2849,
+      0.5874
+     ],
+     "with another topic": [
+      0.4135,
+      0.2591,
+      0.5579
+     ],
+     "without a topic": [
+      0.4002,
+      0.2452,
+      0.5444
+     ],
+     "makes": [
+      0.235,
+      0.1352,
+      0.3425
+     ],
+     "recalls": [
+      0.1759,
+      0.084,
+      0.2941
+     ],
+     "known": [
+      0.1419,
+      0.0794,
+      0.2255
+     ],
+     "texts": [
+      0.2527,
+      0.154,
+      0.359
+     ]
+    },
+    "in use": {
+     "crowd": [
+      0.4498,
+      0.289,
+      0.5954
+     ],
+     "with another topic": [
+      0.4361,
+      0.2815,
+      0.5754
+     ],
+     "without a topic": [
+      0.428,
+      0.2678,
+      0.5728
+     ],
+     "makes": [
+      0.235,
+      0.1352,
+      0.3425
+     ],
+     "recalls": [
+      0.1759,
+      0.084,
+      0.2941
+     ],
+     "known": [
+      0.1419,
+      0.0794,
+      0.2255
+     ],
+     "texts": [
+      0.2527,
+      0.154,
+      0.359
+     ]
+    }
+   },
+   "L1 the crowd, more than": {
+    "9cb62e4": {
+     "with another topic": [
+      0.0324,
+      0.004,
+      0.072
+     ],
+     "without a topic": [
+      0.0458,
+      0.0096,
+      0.0916
+     ],
+     "makes": [
+      0.2109,
+      0.1353,
+      0.285
+     ],
+     "recalls": [
+      0.27,
+      0.1732,
+      0.3629
+     ],
+     "known": [
+      0.304,
+      0.1909,
+      0.4008
+     ],
+     "texts": [
+      0.1932,
+      0.0944,
+      0.2834
+     ]
+    },
+    "in use": {
+     "with another topic": [
+      0.0137,
+      -0.0119,
+      0.0418
+     ],
+     "without a topic": [
+      0.0218,
+      -0.0032,
+      0.05
+     ],
+     "makes": [
+      0.2148,
+      0.1377,
+      0.2871
+     ],
+     "recalls": [
+      0.2739,
+      0.1809,
+      0.3549
+     ],
+     "known": [
+      0.3079,
+      0.1979,
+      0.3987
+     ],
+     "texts": [
+      0.1971,
+      0.1045,
+      0.2811
+     ]
+    }
+   },
+   "the same thing is said by the crowd and a person, by two people, by two of the crowd": {
+    "9cb62e4": [
+     0.0246,
+     0.0561,
+     0.0542
+    ],
+    "in use": [
+     0.0195,
+     0.0561,
+     0.0335
+    ]
+   },
+   "L4 the thinker's ideas that people had, of its own beginning, of another": {
+    "9cb62e4": [
+     0.1455,
+     0.0277
+    ],
+    "in use": [
+     0.2049,
+     0.0238
+    ]
+   },
+   "L4 the difference": {
+    "9cb62e4": [
+     0.1178,
+     0.069,
+     0.1691
+    ],
+    "in use": [
+     0.1811,
+     0.1218,
+     0.2438
+    ]
+   }
+  }
  }
 }
