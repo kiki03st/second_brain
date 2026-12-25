@@ -1035,3 +1035,152 @@ What the numbers do not say:
 - The crowd's own list beats the popular one for the first time, by +0.092 [0.050, 0.134]. On the 127 objects read before it does not,
   -0.028 [-0.047, -0.008].
 - The topic adds nothing to a likeness on Fig-QA, +0.001 [-0.006, 0.008].
+
+## Eighth round: what was missed is repaired again, and asked of people nobody had read
+
+Written before anything of the parts to confirm on was read, except where it says so.
+
+**Why once more.** The seventh round met 16 of its 20 criteria and missed U5, L1, L2 and O2. That record stays as it is, and
+nothing below turns one of its misses into a pass. This round looks for what was wrong in the engine, repairs it and asks
+again. The yardsticks and the marks stay the same, but L1 has become harder: the engine reads one more table, and the crowd
+has to beat that, too. This is the third try after a miss, and each is another chance to pass by luck. So all twenty are
+asked, not only the four, and of people nobody had read.
+
+**What was wrong**, found on the choosing part and on what the rounds before had read.
+
+| | seventh round | what was wrong | what was done |
+|---|---|---|---|
+| U5 the thinker's ideas are marked higher than any thing people named | all marked cells +0.110 [0.030, 0.189], the six fresh ones -0.010 | It says the most original of all that it holds for good enough. That picks out what it is wrong about: in a blind list made on the way it had expected 77 of 100 ideas to work, and 66 did. And its judge was a sum, so what speaks for a thing spoke for it with every object | The judge learns which side of the object's meaning goes with which side of the thing's. It is taught by 3,826 blind marks for 193 objects (3,427 for 121 before), those of two such lists among them. An idea needs a chance of 0.75 to be said (0.65 before), and it is worth a little less the more easily any object does as it |
+| L1 the crowd is more like people than each table | against what texts call so 0.003 [-0.034, 0.035] | All counts grew into strength alike, and the memory did not know what a topic is likened to | The same 1,024 files were read for what they liken 9,525 topics to, 353,819 pairs. What people liken anything to at all, a dog or a knife, was counted in 35,992 sentences from Reddit (SCOPE, Chakrabarty and others 2020). How much each count says was learned from what people had said to the beginnings read before |
+| L2 and more than with another beginning's topic | +0.014 [-0.012, 0.042] | The topic had a say only at the end, where what is far from it is preferred | It is a second way to search: what it is likened to, and what is near it |
+| O2 neighbouring ideas are as alike as people's | +0.013, people +0.040 [0.026, 0.053] | How strongly an idea pulls the next was fitted to lists of ten words that are meant to be as different as possible | Among uses the pull is 80, no longer 30. That was fitted to all lists of uses read so far, where people's own value lies between +0.010 and +0.040 from study to study |
+
+**How much the thinker overrates its ideas.** Two lists of 360 lines each were made to learn from, thirty objects in each that no
+idea had been rated for. In the first 0.665 [0.598, 0.733] of its ideas worked, and it had expected 0.773. After learning from these, and stricter,
+it was 0.742 [0.685, 0.794] of 0.817 in the second. By now it has learned from both. What looks best out of hundreds looks
+better than it is. When marks are drawn from the judge itself, and a judge is taught by those and picks, it overrates its
+uses by 0.04, by 0.25 in odds. In the two lists it was 0.54 and 0.44 in odds. So of a use that it picked the engine now says
+0.4 less in odds than its judge finds. For likenesses the same simulation gives 0.007, because they are picked by their
+distance, and these are said as the judge finds them.
+
+**Tried and left out.** For whether an idea works: less trust where little was learned (the spread of a Gaussian process); how
+large things are (Scott and others 2019, 10.3758/s13428-018-1099-3); how original the idea is; the sum of both meanings beside
+their product; fewer sides of meaning. For what an idea is worth: chance times originality. For likenesses: what is said of
+similar qualities; quality and topic working together along both ways; a third way for set phrases; one direction of meaning
+from a quality to its things; people's own likenesses as a second teacher of the judge; the topic as a sign of sense. A
+smaller step in two strengths looked better in a simplified copy of the engine and was no better in the engine itself. The
+likenesses of Fig-QA themselves as one more source brought nothing at any strength, and the popular things did harm when they
+counted more than now, because the crowd then says them whatever the topic. No fixed list of shares, however mixed from the
+tables, came as close to what people write as the process does.
+
+On the choosing part, both engines by the same yardsticks:
+
+| | the seventh round's engine | now |
+|---|---|---|
+| U1 | +0.121 [0.094, 0.151] | +0.127 [0.101, 0.156] |
+| U2 | 0.559 [0.456, 0.652] | 0.584 [0.487, 0.669] |
+| U3 | +0.087 [0.070, 0.102] | +0.094 [0.074, 0.111] |
+| U5 | +0.399 [0.262, 0.490] | +0.321 [0.151, 0.491] |
+| L1, how like people, 23 beginnings that many finished | 0.520 | 0.610 |
+| L1, 490 sentences | 0.132 | 0.137 |
+| L2 | +0.076 [0.009, 0.143] | +0.138 [0.065, 0.217] |
+| L4, 23 beginnings | +0.159 [0.101, 0.218] | +0.118 [0.082, 0.156] |
+| L4, 490 sentences | +0.085 [0.061, 0.110] | +0.089 [0.065, 0.116] |
+
+The crowd's likenesses gained, those for beginnings that many finished by much and those for single sentences by little. Its
+uses gained a little. The thinker gained nothing here, U5 and one half of L4 are even lower. What it gained shows in the blind lists,
+and in what the sixth and the seventh round had read: U5 there is +0.33 for +0.29 in English and +0.21 for +0.21 in the other languages.
+
+**Data to confirm on** (`bench/cr_unread.py`). 16,815 answers in English to twelve objects and 8,718 in Dutch to four, two of which are among the twelve; 13,938 of
+them name a thing. 2,360 people's endings of ten sentences, 1,490 of which name a thing, and 134 more sentences. Only names, numbers and
+counts were looked at before this was written.
+
+- *Uses in English.* 109 people and a tire, a button, a key, a pencil and a shoe
+  ([files](https://github.com/cssai-research/MuseScorer), Bangash and others 2025). 241 people and a brick, a bucket, a knife, a pencil and a sock
+  ([files](https://github.com/rebeaty/simulacrea)). 279 people and a book, a fork and a tin can
+  ([files](https://github.com/SilasKal/CreativityofLLMs)), by their names and objects the answers of Stevenson and others 2022.
+- *Uses in Dutch*, put into English: a brick, a fork, a paperclip and a towel, 8,718 answers of three studies, each marked
+  by two raters ([files](https://github.com/surabhisnath/Creative_Process)).
+- *Likenesses.* 236 people finish ten sentences like "The strong wind is" (simulacrea). Speakers of Hindi, Indonesian, Javanese,
+  Kannada, Sundanese, Swahili and Yoruba wrote sentences like "The house is as cold as a cave", which were put into English
+  ([files](https://github.com/simran-khanuja/Multilingual-Fig-QA), Kabra and others 2023). 134 beginnings of these can be read.
+- *The people are new, the objects and the ten sentences are not.* What others say of them had been read, and the engine was
+  made while looking at such answers. How much the popular things count was even chosen by what others had said to these very
+  ten sentences and to 48 more. No judge learned from marks for these fourteen objects or for the ten qualities. For
+  about half of the Dutch answers somebody else had given the same one before.
+- *Lists in the order they were written:* 5,451 for 13 objects. Of a belt, a stick, a can and two more Dutch studies the answers had
+  been read, but not their order.
+- *Two faults of the files.* In one Dutch file the dots of twenty numbers are lost, in another the answers were sorted apart from
+  the numbers beside them. Both were found by comparing numbers, and the two raters' marks are now joined by the number
+  of the answer. Where one number stands for several answers these get no mark: two numbers in the second of these files, three in
+  that of the can.
+- *Three blind lists*, two raters each, two different language models. `unrated`: 25 objects no idea had been rated for. `unread`: eight of the
+  fourteen objects. `likes unread`: 40 beginnings of the sentences out of seven languages. In all of them stand the first ideas of
+  the thinker and those of the seventh round's engine, eight or for likenesses six each, beside ideas of simulated people, things of a
+  fixed list and what people said, as in the seventh round.
+
+**What is measured otherwise than in the seventh round.**
+
+- *L1* faces five tables for four. What texts liken the topic to is the new one. What people liken anything to at all is
+  no table of its own there, because the engine uses it as a hint in both ways of searching, as it does how easily a word comes to mind. By
+  itself it reaches 0.012 on the sentences of the choosing part, where the tables have 0.013 to 0.064, and 0.08 on the beginnings that many
+  had finished, where they have 0.19 to 0.33.
+- *L1 and L4* are asked of all 144 beginnings in one, the sentences and the ten that many finished, by the measure the seventh round had
+  for single sentences: the chance that somebody of the crowd says what a person wrote, against the root of the chance that two
+  of the crowd agree. The ten alone would be too few. In redraws of ten beginnings read before, all five tables lay below for sure in one
+  case of two.
+- *Sentences meant the other way round* count now. Who writes that a train is as slow as a rocket takes a rocket for something
+  fast, and where the ending that follows says "it is fast", that is a likeness, too. On 208 such beginnings read before
+  the crowd stands above every table (0.09 against 0.01 to 0.05), as it does with the others. On the choosing part both engines are
+  measured with them.
+- *L2* is asked of the ten, and each topic is held against all nine others, a ninth of the crowd for each. The seventh round took one
+  other topic for each beginning.
+- *L3* has no new marks. The value of a likeness is its distance from the topic, as in the sixth round, so on the same marks it
+  can only come out as it did there. It is listed because the twenty are, and shows nothing new.
+- *U5, S3 and S4* rest on marks and are decided on all marked cells, and U5 also by its estimate on the four Dutch cells nobody
+  had read. That is the rule of the seventh round.
+- *B4* goes by how sure the engine says it is. For uses that is less than its judge finds, as told above. This was changed with B4
+  in sight, after two lists had shown that it expected too much.
+- *The judge of sense* had seen marks for some of the qualities in the 134 sentences, though for none of the ten. That does not
+  decide L1: with a judge that never saw a mark for the quality the crowd reaches 0.136 for 0.137 on the sentences of the choosing part.
+- *How hard the marks are for people* was tried on the lists read before. When half of the people take the place of the
+  crowd, they pass O1 in 99 and O2 in 97 of 100 ways to halve. So a miss there is no fault of the yardstick.
+
+| | pass | choosing part | expected, and how likely a pass is |
+|---|---|---|---|
+| U1 the crowd covers its own object's answers more than others' | interval above 0 | +0.127 [0.101, 0.156] | +0.17, 0.99 |
+| U2 as a part of what half of the people cover, cells of 100 answers and more | 0.50 | 0.584 [0.487, 0.669]; read before, English 0.78, other languages 0.52 | 0.70, 0.97 |
+| U3 crowd and popular list together more than the popular alone | above 0 | +0.094 [0.074, 0.111] | +0.10, 0.98 |
+| U5 the thinker's ideas marked higher than any thing people named | above 0, on the four unread cells the estimate | +0.321 [0.151, 0.491] | +0.22, on the four +0.3, 0.93 |
+| S1 covered less without three of four ways to search | above 0 | 0.078 [0.053, 0.106] | 0.12, 0.99 |
+| S2 fewer ideas that people had without the judge | above 0 | 0.046 [0.036, 0.056] | 0.06, 0.98 |
+| S3 marked lower without the value | above 0 | 0.028 [0.018, 0.040] | 0.02, 0.97 |
+| S4 marked lower without the switch | above 0 | 0.049 [0.024, 0.072] | 0.04, 0.97 |
+| K1 `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.757; 0.993; 0.013 | the same, 0.96 |
+| K2 `originality`: distance left; ideas left | interval below 1; 0.97 to 1.03 | 0.982 [0.977, 0.988]; 1.024 (on the nine objects that are among the fourteen, too, 1.016) | the same, 0.95 |
+| L1 the crowd more like people than each of five tables | five intervals above 0 | sentences +0.07 [0.05, 0.09], +0.10, +0.10, +0.07 [0.05, 0.10], +0.12 | the smallest lead +0.06, 0.70 |
+| L2 and more than with another beginning's topic | above 0 | +0.138 [0.065, 0.217]; the ten, by what others had said of them, +0.105 [0.025, 0.207] | +0.10, 0.93 |
+| L3 marks go with what the engine goes by | above 0 | +0.234 [0.103, 0.351] | +0.074 as before, certain |
+| L4 the thinker's likenesses are ones people had for this beginning rather than another | above 0 | sentences +0.089 [0.065, 0.116] | +0.09, 0.98 |
+| O1 rise of originality with every idea: the crowd inside people's interval, and above 0 where people are | as said | -0.001, people -0.001 [-0.014, 0.011] | +0.015, 0.90 |
+| O2 likeness of neighbouring ideas: the same | as said | +0.023, people +0.001 [-0.021, 0.033]; in all lists read before people +0.026 | +0.02, 0.80 |
+| B1 blind: the thinker's uses work | 0.70 | 0.742 in the second list on the way | 0.78, 0.93 |
+| B2 as original as people's answers by the published judge; and more that work and are more original than people's mean | both differences 0 or more | seventh round +0.86; +0.14 | the same, 0.95 |
+| B3 blind: the thinker's likenesses make sense | 0.50 | 0.746 in the seventh round | 0.75, 0.99 |
+| B4 how sure the engine is, less the share found good, uses and likenesses | both within 0.10 | second lists on the way, +0.075 before the change and +0.011 | +0.02 and +0.01, 0.96 |
+
+Taken together I expect 19 of the 20 to pass. That all twenty do has a chance of a little more than one in four. The weakest are L1 and
+O2. L1 would pass in 94 of 100 redraws if the new sentences are like all those read before, and in half of them if they are like
+those the seventh round had read.
+
+The whole reading was run once on scrambled answers, dealt out anew over the objects and the beginnings, to see that the code gets
+through. It did not: the measure of the order broke where only some answers to an object are marked. That is repaired, and nothing
+in the engine was changed since the choosing part was measured.
+
+What a miss would mean is as in the rounds before. For the four that had been missed: U5, that its sense of what is original does not
+carry over to people it has not heard; L1, that the process adds nothing to the best of the lists it reads; L2, that it does not listen
+to the topic; O2, that its thoughts do not follow each other as people's do.
+
+Reported without a mark: U4, the crowd's list against the popular one, the seventh round's engine by the same yardsticks and in the
+same blind lists, what the sixth and the seventh round had confirmed on once more, single sets of answers, and what the raters
+say of the other sources.
