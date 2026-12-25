@@ -1,0 +1,7760 @@
+{
+ "lines": 451,
+ "beginnings": 40,
+ "each rater tells people's things from those of another beginning": [
+  0.7125,
+  0.65
+ ],
+ "between raters": {
+  "fits": 0.6796,
+  "original": 0.6088
+ },
+ "makes sense": {
+  "engine": [
+   182,
+   0.7692,
+   0.7,
+   0.8388
+  ],
+  "the engine before": [
+   166,
+   0.747,
+   0.6609,
+   0.8286
+  ],
+  "simulated people": [
+   154,
+   0.5584,
+   0.4903,
+   0.6284
+  ],
+  "a thing from another beginning": [
+   40,
+   0.2125,
+   0.1125,
+   0.325
+  ],
+  "people's things": [
+   40,
+   0.575,
+   0.425,
+   0.725
+  ]
+ },
+ "by rater": {
+  "engine": [
+   0.7582,
+   0.7802
+  ],
+  "the engine before": [
+   0.753,
+   0.741
+  ],
+  "simulated people": [
+   0.5455,
+   0.5714
+  ],
+  "a thing from another beginning": [
+   0.175,
+   0.25
+  ],
+  "people's things": [
+   0.6,
+   0.55
+  ]
+ },
+ "the engine minus": {
+  "the engine before": [
+   0.024,
+   -0.03,
+   0.0773
+  ],
+  "simulated people": [
+   0.2021,
+   0.1038,
+   0.2922
+  ],
+  "a thing from another beginning": [
+   0.5407,
+   0.3825,
+   0.6893
+  ],
+  "people's things": [
+   0.1264,
+   -0.0314,
+   0.2751
+  ]
+ },
+ "how sure the engine is of its ideas, minus how many make sense": [
+  -0.0036,
+  -0.073,
+  0.0636
+ ],
+ "lines left out of the marks below, their words are not free": 51,
+ "marks": [
+  [
+   "The good construction is...",
+   "gold",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "nitroglycerin",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The light matter is...",
+   "feather",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "mineral",
+   [
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "kaleidoscope",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    4.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The fast door is...",
+   "buffalo",
+   [
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "butterfly",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "gold",
+   [
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "light",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "steak",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "latte",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "igloo",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "bamboo",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "war",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "runner",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The baseless dream is...",
+   "owl",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The clear position is...",
+   "bell",
+   [
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "day",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "festival",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "award",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "reed",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "diamond",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "speed",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "drug",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "zoo",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "night",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "treasure",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "simulated people",
+     3
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "cry",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "monarch",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "lullaby",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "wine",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "soldier",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "weather vane",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "head",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "roller coaster",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intolerant religion is...",
+   "wine",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "treasure",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "pair",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The silent court is...",
+   "mouse",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "kitty",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "knife",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The baseless dream is...",
+   "city",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "apple",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "star",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "castle",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "nation",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "essay",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "pillow",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "bedbug",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "pair",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "fighter",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The good construction is...",
+   "cake",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "cliff",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "lamp",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "water",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "doll",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "country",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "branch",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "idol",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "diamond",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intolerant religion is...",
+   "blood",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "bone",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "pipe",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "brick",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The good construction is...",
+   "angel",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "bird",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "butterfly",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The light matter is...",
+   "lantern",
+   [
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "car",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The light matter is...",
+   "lampshade",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "moonlight",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "night",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "bedbug",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "baby",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "stone",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "mousse",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "poem",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "idol",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "linen",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "mountain",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The clear position is...",
+   "daylight",
+   [
+    [
+     "the engine before",
+     4
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The compatible theory is...",
+   "car",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "purr",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "cell",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "chocolate",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "puppy",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "opera",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "whisky",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "brook",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "battle",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The big building is...",
+   "house",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The silent court is...",
+   "clock",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "snowman",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "butterfly",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "ice",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "worm",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "pendulum",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fast door is...",
+   "boat",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "rock",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "wine",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "angel",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The silent court is...",
+   "glade",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "wine",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The light matter is...",
+   "gas",
+   [
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "rabbit",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "dawn",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "knot",
+   [
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "murder",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The baseless dream is...",
+   "egg",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "blossom",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "brandy",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "neck",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "scrubber",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "rum",
+   [
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "dinosaur",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The intolerant religion is...",
+   "country",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "strawberry",
+   [
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "clay",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "tank",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "pillow",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "neck",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The clear position is...",
+   "glass",
+   [
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "sea",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "day",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "rabbit",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "pain",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "concert",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "butterfly",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "balloon",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "kitten",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "washer",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "ocean",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "blizzard",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "leaf",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "light",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "ostrich",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "angel",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "skiing",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The intolerant religion is...",
+   "light",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "cheetah",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "leader",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "chameleon",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    4.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "photo",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "sea",
+   [
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "moon",
+   [
+    [
+     "simulated people",
+     3
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "butterfly",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "perfume",
+   [
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "day",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "city",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The indispensable grace is...",
+   "water",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "lighthouse",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "treasure",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "suit",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "poetry",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "doll",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "knight",
+   [
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The compatible theory is...",
+   "party",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "ruby",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "king",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "ballet",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "joker",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "vault",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "loon",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "gun",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "space",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "ballet",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The baseless dream is...",
+   "kite",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "moonshine",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "thunder",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "indigo",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "kitten",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "electricity",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The intolerant religion is...",
+   "smell",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "knight",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "biscuit",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "jewel",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "breakfast",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "lipstick",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The light matter is...",
+   "moth",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "rabbit",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "water",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "catnip",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    5.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "galaxy",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "drum",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The big building is...",
+   "tiger",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "bull",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "wallpaper",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "city",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "trip",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The compatible theory is...",
+   "fire",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "fire",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The indispensable grace is...",
+   "napkin",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "speed",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "dinosaur",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "pillar",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "cellar",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "tulip",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "washcloth",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The indispensable grace is...",
+   "wound",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "table",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "speed",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The clear position is...",
+   "ocean",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "riches",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The big building is...",
+   "elephant",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "violet",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "ivy",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "song",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "letter",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "fighting",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "hyperlink",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "glass",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "leaf",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "fire",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The good construction is...",
+   "napkin",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "head",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The clear position is...",
+   "water",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "cow",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "pearl",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "diamond",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "silk",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "buffalo",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "car",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "statue",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The indispensable grace is...",
+   "backbone",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "gourd",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "room",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The fast door is...",
+   "hare",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "queen",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "glove",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "heat",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The cowardly actor is...",
+   "statue",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The compatible theory is...",
+   "driver",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "tongue",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "stiff",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "doll",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "brooch",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "fireplace",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The fast door is...",
+   "rocket",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "tire",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "roller coaster",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "bedbug",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "lagoon",
+   [
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "word",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "lamp",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "bird",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "leather",
+   [
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "room",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "oxygen",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "tooth",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "diamond",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "ham",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "teacher",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "kid",
+   [
+    [
+     "simulated people",
+     0
+    ],
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The indispensable grace is...",
+   "air",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "mug",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "bone",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "circus",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The silent court is...",
+   "cat",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "rock",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "dove",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "puppy",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "cocoa",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "fish",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "baby",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The compatible theory is...",
+   "rabbit",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The good construction is...",
+   "state",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "knight",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The silent court is...",
+   "spider",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "pair",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "chandelier",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The chilly friend is...",
+   "cliff",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "movie",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "moon",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "boot",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "dawn",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The silent court is...",
+   "stock",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The compatible theory is...",
+   "cigarette",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "pendulum",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "water",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "cat",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "city",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "submarine",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "glow",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "universe",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "fox",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "wildfire",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "lullaby",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "cutlery",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "breath",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "giant",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "stock",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "jazz",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "ceremony",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "sponge",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "song",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "war",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "jewel",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "cow",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "bee",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "ship",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "wine",
+   [
+    [
+     "simulated people",
+     1
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "mill",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "breath",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "dog",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The baseless dream is...",
+   "jab",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "tripod",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The clear position is...",
+   "vodka",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "pizza",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "ant",
+   [
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The light matter is...",
+   "breeze",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intolerant religion is...",
+   "diamond",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "navy",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "baby",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "cliff",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The big building is...",
+   "whale",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "carrot",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "mountain",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "rabbit",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "air",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     1
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "festival",
+   [
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "rabbit",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "word",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "money",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The clear position is...",
+   "lake",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The baseless dream is...",
+   "poison",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "fighter",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "dawn",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "bluebird",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The light matter is...",
+   "day",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "shock",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "cornerstone",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "wine",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "jewel",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "starfish",
+   [
+    [
+     "engine",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "tiger",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The fast door is...",
+   "dolphin",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "mouse",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "rock",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "peacock",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The clean character is...",
+   "cleanser",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "pebble",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The undeniable endurance is...",
+   "lightning",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "stone",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "star",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "room",
+   [
+    [
+     "simulated people",
+     3
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The beautiful wealth is...",
+   "vase",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The valuable arm is...",
+   "metal",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "whipped cream",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "peach",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The necessary seclusion is...",
+   "speed",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "fragrance",
+   [
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "tummy",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "marijuana",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "terrain",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "stone",
+   [
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  [
+   "The big building is...",
+   "shark",
+   [
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "armor",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "massage",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "feast",
+   [
+    [
+     "engine",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "day",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The clean character is...",
+   "toothbrush",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "statue",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "cloud",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "pacific",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     4
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "tiger",
+   [
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "baby",
+   [
+    [
+     "the engine before",
+     4
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The indispensable grace is...",
+   "suit",
+   [
+    [
+     "a thing from another beginning",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The big building is...",
+   "city",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "cinema",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    0.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The big building is...",
+   "van",
+   [
+    [
+     "engine",
+     4
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The steady ringing is...",
+   "knight",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The stupid decorator is...",
+   "game",
+   [
+    [
+     "simulated people",
+     2
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "cobalt",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The good construction is...",
+   "tower",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The large balcony is...",
+   "pea",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The varied fruit is...",
+   "literature",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The exhilarating morning is...",
+   "cocktail",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The firm fabric is...",
+   "rock",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     0
+    ],
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    1.5
+   ],
+   [
+    1.0,
+    1.5
+   ]
+  ],
+  [
+   "The smooth ground is...",
+   "milkshake",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The unstable continent is...",
+   "cloud",
+   [
+    [
+     "people's things",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "carnival",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The fast door is...",
+   "ninja",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "worm",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "sheep",
+   [
+    [
+     "simulated people",
+     0
+    ]
+   ],
+   [
+    0.0,
+    2.5
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "pawn",
+   [
+    [
+     "engine",
+     0
+    ]
+   ],
+   [
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The weak loin is...",
+   "water",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "tube",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The tough meat is...",
+   "soldier",
+   [
+    [
+     "engine",
+     3
+    ],
+    [
+     "the engine before",
+     1
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "cloud",
+   [
+    [
+     "engine",
+     5
+    ]
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  [
+   "The happy warbler is...",
+   "wedding",
+   [
+    [
+     "engine",
+     1
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The hollow rogue is...",
+   "box",
+   [
+    [
+     "the engine before",
+     5
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "lamb",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "simulated people",
+     2
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The intoxicating air is...",
+   "strawberry",
+   [
+    [
+     "simulated people",
+     1
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  [
+   "The silent court is...",
+   "crypt",
+   [
+    [
+     "engine",
+     2
+    ],
+    [
+     "the engine before",
+     2
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ],
+  [
+   "The blue nose is...",
+   "cornflower",
+   [
+    [
+     "engine",
+     0
+    ],
+    [
+     "the engine before",
+     0
+    ]
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  [
+   "The genuine prayer is...",
+   "poem",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "pillow",
+   [
+    [
+     "engine",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   "The comforting enigma is...",
+   "blanket",
+   [
+    [
+     "engine",
+     5
+    ],
+    [
+     "the engine before",
+     3
+    ]
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.5
+   ]
+  ],
+  [
+   "The innocent text is...",
+   "word",
+   [
+    [
+     "simulated people",
+     3
+    ]
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   "The crazy uncle is...",
+   "hamster",
+   [
+    [
+     "engine",
+     4
+    ]
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    1.0,
+    3.5
+   ]
+  ]
+ ]
+}

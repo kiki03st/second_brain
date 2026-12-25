@@ -400,14 +400,28 @@ def test_people_are_heard_on_the_objects_of_the_judge_when_nobody_had_read_them(
     assert blind_rating.told_by_people() == {"sock": ["a puppet"]}
 
 
-def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind):
+def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind, monkeypatch):
     key = [line("The slow train is...", "a snail", "engine", blind_likes.THEIRS, thing="snail", sure=0.9), line("The slow train is...", "a hat", "engine", thing="hat", sure=0.7),
            line("The slow train is...", "a rocket", blind_likes.STRANGE, thing="rocket", sure=0.1)]
     blind("likes books", key, [(1, 2), (0, 2), (0, 1)], [(1, 1), (1, 3), (0, 1)])
+    monkeypatch.setattr(blind_likes, "in_books", lambda part: ({"The slow train is..."}, {"snail"}))
     got = blind_likes.read("likes books")
     assert got["makes sense"]["engine"][:2] == [2, 0.75] and got["the engine minus"][blind_likes.STRANGE][0] == 0.75
     assert got["each rater tells people's things from those of another beginning"] == [1, 1]
     assert got["how sure the engine is of its ideas, minus how many make sense"][0] == pytest.approx(0.05)
+
+
+def test_words_from_tables_without_a_licence_are_counted_and_not_written_down(blind, monkeypatch):
+    """A beginning that no book holds is left out with all its lines, and so is a thing that only people said and no book holds."""
+    key = [line("The slow train is...", "a snail", blind_likes.THEIRS, thing="snail", sure=0.9), line("The slow train is...", "a rocket", blind_likes.STRANGE, thing="rocket", sure=0.1),
+           line("The slow train is...", "a hat", "engine", blind_likes.THEIRS, thing="hat", sure=0.7), line("The new shoe is...", "a snail", "engine", thing="snail", sure=0.8)]
+    blind("likes books", key, [(1, 2)] * 4, [(1, 1)] * 4)
+    monkeypatch.setattr(blind_likes, "memory", lambda: SimpleNamespace(texts={1: "slow", 2: "train", 3: "snail", 4: "new", 5: "shoe", 6: "rocket"}, ids={}))
+    told = [cr_figures.Likeness("a book", 2, 1, 3, True), cr_figures.Likeness("similes_exams.csv", 5, 4, 6, True)]
+    monkeypatch.setitem(blind_likes.PARTS, "likes books", lambda m: told)
+    got = blind_likes.read("likes books")
+    assert [row[1] for row in got["marks"]] == ["snail", "hat"] and got["lines left out of the marks below, their words are not free"] == 2
+    assert got["lines"] == 4 and got["makes sense"]["engine"][:2] == [2, 1]
 
 
 def test_raters_get_beginnings_of_different_qualities_that_are_about_no_person_and_were_not_rated(monkeypatch, tmp_path):

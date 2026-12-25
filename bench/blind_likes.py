@@ -128,6 +128,14 @@ def make(part: str, before: Path | None) -> None:
     write_down(part, lines, (folder("likes confirm") / "anchors.tsv").read_text(encoding="utf-8"), rng)
 
 
+def in_books(part: str) -> tuple[set[str], set[str]]:
+    """The beginnings and the things that stand in the books, which are older than any copyright. The two tables of exams and newer
+    texts state no licence, so what only they hold is counted and not passed on."""
+    m = memory()
+    told = [x for x in PARTS[part](m) if x.pair not in cr_books.QUIZZES]
+    return {opening((m.texts[x.quality], m.texts[x.topic])) for x in told}, {m.texts[x.thing] for x in told}
+
+
 def read(part: str) -> dict:
     """The share that makes sense by who said it. A rater counts who tells people's things from those of another beginning."""
     key, raters = marked(part)
@@ -144,6 +152,8 @@ def read(part: str) -> dict:
             surer[k["object"]].append(k["sure"] - fits[i])
     flat = lambda c: mean(x for g in c for x in g)
     ahead = lambda c: flat([a for a, _ in c]) - flat([b for _, b in c])
+    starts, things = in_books(part)
+    open_to_all = lambda k: k["object"] in starts and (k["thing"] in things or not {s for s, _ in k["from"]} <= {THEIRS, STRANGE})
     return {
         "lines": len(key), "beginnings": len({k["object"] for k in key}),
         "each rater tells people's things from those of another beginning": [(mean(by[THEIRS]) + 1 - mean(by[STRANGE])) / 2 for by in alone],
@@ -152,7 +162,8 @@ def read(part: str) -> dict:
         "by rater": {s: [mean(by[s]) for by in alone] for s in groups},
         "the engine minus": {s: interval([(x, groups[s][o]) for o, x in groups["engine"].items() if o in groups[s]], ahead) for s in groups if s != "engine"},
         "how sure the engine is of its ideas, minus how many make sense": interval(list(surer.values()), flat),
-        "marks": [[k["object"], k["thing"], k["from"], *(r[i] for r in raters)] for i, k in enumerate(key)],
+        "lines left out of the marks below, their words are not free": sum(not open_to_all(k) for k in key),
+        "marks": [[k["object"], k["thing"], k["from"], *(r[i] for r in raters)] for i, k in enumerate(key) if open_to_all(k)],
     }
 
 
