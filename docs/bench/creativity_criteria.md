@@ -997,8 +997,8 @@ are met on answers nobody had read, U5 is missed again. Nothing was changed in t
 | U5 | above 0, on the six fresh cells the estimate | all marked cells +0.110 [0.030, 0.189] (394 ideas for 108 objects); the six alone -0.010 [-0.207, 0.112] (29 ideas for 5 objects, as high by chance in 52 of 100 draws) | **misses** | no, +0.2 was expected on the six | all +0.034 [-0.057, 0.121], the six -0.176 [-0.445, 0.048] |
 | S1 | above 0 | 0.066 [0.055, 0.077]; fresh 0.147 [0.109, 0.188] | passes | yes | |
 | S2 | above 0 | 0.035 [0.031, 0.039]; fresh 0.077 [0.057, 0.096] | passes | yes | |
-| S3 | above 0 | 0.019 [0.014, 0.025] (94 objects); fresh 0.032 [0.014, 0.050] | passes | yes | |
-| S4 | above 0 | 0.039 [0.018, 0.062] (88 objects); fresh 0.074 [0.027, 0.116] | passes | yes | |
+| S3 | above 0 | 0.019 [0.014, 0.025] (132 objects, above 0 for 94); fresh 0.032 [0.014, 0.050] | passes | yes | |
+| S4 | above 0 | 0.039 [0.018, 0.062] (132 objects, above 0 for 88); fresh 0.074 [0.027, 0.116] | passes | yes | |
 | K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.753; 0.991; 0.019 | passes, the last barely | yes | |
 | K2 | interval below 1; 0.97 to 1.03 | 0.975 [0.964, 0.985]; 1.010 | passes | yes | |
 | L1 | four intervals above 0 | +0.05 [0.03, 0.07], +0.06 [0.03, 0.09], +0.07 [0.04, 0.10], and against what texts call so 0.003 [-0.034, 0.035] (crowd 0.080 [0.053, 0.113]; 141 beginnings) | **misses** | no, a pass was called 0.95 | +0.03, +0.04, +0.06, -0.01 [-0.05, 0.03] |
@@ -1198,8 +1198,8 @@ missed for the third time and L2 for the second. O1 had been met twice and is mi
 | U5 | above 0, on the four unread cells the estimate | all marked cells +0.137 [0.043, 0.224] (459 ideas for 123 objects); the four alone -0.006 [-0.240, 0.134] (29 ideas, as high by chance in 51 of 100 draws) | **misses** | no, +0.3 was expected on the four | all +0.115 [0.039, 0.190], the four +0.196 [0.073, 0.313] |
 | S1 | above 0 | 0.190 [0.156, 0.233] | passes | better | |
 | S2 | above 0 | 0.073 [0.054, 0.090] | passes | yes | |
-| S3 | above 0 | 0.015 [0.008, 0.022] (86 objects); the four alone 0.042 | passes | yes | |
-| S4 | above 0 | 0.054 [0.032, 0.078] (92 objects); the four alone 0.074 | passes | yes | |
+| S3 | above 0 | 0.015 [0.008, 0.022] (133 objects, above 0 for 86); the four alone 0.042 | passes | yes | |
+| S4 | above 0 | 0.054 [0.032, 0.078] (133 objects, above 0 for 92); the four alone 0.074 | passes | yes | |
 | K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.760; 0.993; 0.011 | passes | yes | |
 | K2 | interval below 1; 0.97 to 1.03 | 0.984 [0.976, 0.991]; 1.020 | passes | yes | |
 | L1 | five intervals above 0 | +0.09 [0.05, 0.12], +0.12 [0.08, 0.16], +0.12 [0.08, 0.16], +0.08 [0.04, 0.12], +0.12 [0.07, 0.17] (crowd 0.151; 144 beginnings) | passes | better, +0.06 was expected for the smallest | +0.08, +0.11, +0.11, +0.07 [0.03, 0.11], +0.11 |
@@ -1236,3 +1236,155 @@ What the numbers do not say:
   from what people write.
 - **K1 is met by a margin that is not wide.** Fewer ideas in the same time also means that search has widened less, and so the ideas are a
   little less original. The faster it widens the more.
+
+
+## Ninth round: a memory of one's own, and a judge that has heard more
+
+Written before anything of the parts to confirm on was read, except where it says so.
+
+**Why once more.** The eighth round met 17 of its 20 criteria and missed U5, L2 and O1. That record stays as it is, and nothing
+below turns one of its misses into a pass. This round looks for what was wrong in the engine, repairs it and asks again. The
+yardsticks and the marks stay the same. This is the fourth try after a miss, and each is another chance to pass by luck. So all
+twenty are asked, not only the three, and of answers nobody had read.
+
+**What was wrong**, found on the choosing part and on what the rounds before had read.
+
+| | eighth round | what was wrong | what was done |
+|---|---|---|---|
+| U5 the thinker's ideas are marked higher than any thing people named | all marked cells +0.137 [0.043, 0.224], the four unread ones -0.006 | Its judge of originality had learned from people's marks for nine objects. What the raters of the blind lists found original was not used, because their marks agree with people's by 0.45 only | Now it learns from both, 3,781 marks of raters for 215 objects among them, each weighed by how many raters gave it. The more often people had marked a thing the more it counts |
+| L2 the crowd is more like people with the beginning's own topic than with another | +0.056 [-0.010, 0.116] | Along the way that starts at the quality nothing was heard of the topic. With another topic in its place the crowd's likenesses stayed 0.83 alike, people's 0.61 | What the topic is likened to, by itself and by the hundred topics most like it, and what goes with both weighs along both ways. How much each count says was learned once more |
+| O1 the rise of originality with every idea | crowd +0.0259, people +0.0167 [0.0034, 0.0257] | Many people have the same first idea and few the same second one. Two people say the same thing at the first place in 4.8 of 100 pairs, at the second in 2.0, at the third in 1.5, two of the crowd in 8.9, 4.8 and 2.3. All simulated people shared one memory, so they said the commonest things for longer and got to the rarer ones all at once | Everybody has a memory of their own: how easily each thing comes to mind is drawn once for every person, one spread is a factor of e. How long they stay with a thought and how far they reach was fitted again to the lists of ten words, which come out as before (off by 2.25 for 2.2) |
+
+That everybody has a memory of their own was found in the lists. Afterwards I looked whether others had seen it. Morais and others
+2013 (10.1111/cogs.12013, abstract only) mapped the associations of single people over six weeks and found properties in them that
+the sum over many does not show.
+
+**Tried and left out.** For the rise of originality: other ways for the search to widen, a stronger pull from one use to the next
+(110 for 100), personal memories that differ less or more (a spread of 0.7 or of 1.2). For the judge of originality: what people
+and texts name for the object as further signs; the raters' marks at half and at twice their weight; only the marks of ideas that
+work. For likenesses: other mixtures of the strengths. For what an idea is worth: how much less it is for being something that any
+object does as. With 0.1 for 0.15 there the thinker's ideas would be marked a little higher (+0.17 for +0.16 on all cells with
+marks read so far). But it comes to say the same few things of nearly every object, a wreath for nine of 21 and a chandelier for
+eight. Of its first eight ideas for each of these objects 0.57 are different ones there and 0.64 now. Of the eight ideas that
+people were marked highest for 0.86 are, of the eight that most people have 0.61.
+
+**A trial of likenesses out of books.** Two raters marked 376 lines for forty beginnings of the half of the books that may be
+read. Of the thinker's likenesses 0.744 [0.673, 0.810] make sense, and it had expected 0.764. Of what the books themselves said
+0.49 makes sense outside its sentence, of what they said of something else 0.18. The judge of sense has learned from these marks
+since, 3,058 for 292 questions now.
+
+On the choosing part, both engines by the same yardsticks:
+
+| | eighth engine | ninth engine |
+|---|---|---|
+| U1 the crowd covers its own object's answers more | +0.127 [0.101, 0.156] | +0.128 [0.100, 0.159] |
+| U2 as a part of what half of the people cover | 0.584 [0.487, 0.669] | 0.585 [0.483, 0.678] |
+| U3 crowd and popular list more than the list alone | +0.094 [0.074, 0.111] | +0.088 [0.067, 0.106] |
+| U5 marked higher than any thing people named | +0.321 [0.151, 0.491] | +0.261 [0.128, 0.385] |
+| L1 likeness to people, 23 beginnings that many finished | 0.610 | 0.651 |
+| L1 the same, 490 sentences one by one | 0.137 | 0.120 |
+| L2 more than with another topic, the 23 | +0.138 [0.065, 0.217] | +0.195 [0.094, 0.322] |
+| the same for the 490 | +0.0034 [-0.0019, 0.0086] | +0.0008 [-0.0075, 0.0094] |
+| L4 the thinker's likenesses, the 23 | +0.118 [0.082, 0.156] | +0.109 [0.070, 0.150] |
+| L4 the same, the 490 | +0.089 [0.065, 0.116] | +0.085 [0.062, 0.110] |
+| O1 rise of originality | -0.0005, people -0.0007 [-0.0136, 0.0112] | +0.0102, people +0.0007 [-0.0205, 0.0185] |
+| O2 likeness of neighbours | +0.0229, people +0.0012 [-0.0208, 0.0333] | +0.0252, people +0.0012 [-0.0208, 0.0333] |
+
+**Data to confirm on** (`bench/cr_left.py`, `bench/cr_books.py`). Only names, numbers and counts were looked at before this was
+written.
+
+- *Uses.* 3,660 answers to a box and a rope out of MuCE
+  ([files](https://huggingface.co/datasets/CNCL-Penn-State/MuCE-ORACL-Gemma-Full)), whose words stand in no collection read
+  before, and the lists of 42 of the 114 people of Hass 2017 for a bottle and a brick, 354 answers that share less than half
+  with any list read before. All of them are marked, and 1,612 name a thing.
+- *They are the rarer uses.* MuCE holds every text once, and the commonest had been read elsewhere. When the same was done to
+  answers that had been read, U2 went from 0.67 to 0.44, from 0.76 to 0.49 and from 0.82 to 0.72 for three sets of bricks, from
+  0.58 to 0.51 for a box, from 0.62 to 0.57 and from 0.61 to 0.79 for two of knives and from 1.09 to 1.12 for a rope. U1 stayed
+  above 0 everywhere. By the published judge the rarer answers are as original as all different ones (0.00 spreads apart for 21
+  objects).
+- *The people are new, the four objects are not.* The engine was made while looking at what others say of them. No judge learned
+  from marks for them.
+- *Lists in the order they were written:* 3,420 for ten objects, five studies that somebody put into one file
+  ([file](https://github.com/jordanleewei/open-aut-data-analysis-jl)) and four Polish ones of a brick, a can and a rope
+  ([files](https://zenodo.org/records/12574141), Zielińska and others 2023). The answers of most of them had been read, in what
+  order they came had not. In the first round it was asked of many of these lists whether marks rise with the place. That the
+  engine's own estimate rises, or that neighbours are alike, was not.
+- *Likenesses out of books and exams.* Every "is as so as" in the 28,752 books of PG-19
+  ([files](https://huggingface.co/datasets/emozilla/pg19)), all printed before 1919, half of the books to choose on and half to
+  confirm. And two tables of similes, one out of questions people had made for exercises and one out of newer texts
+  ([files](https://github.com/Abbey4799/PLMs-Interpret-Simile), He and others 2022). Beginnings that anybody had read are left
+  out. 2,449 are left, with 694 qualities and 1,284 topics, for which people wrote 2,613 likenesses.
+- *Three blind lists*, two raters each, two different language models. `unasked`: 25 objects no idea had been rated for. `left`:
+  the four objects. `likes books`: 40 beginnings of the books and exams. In all of them stand the first ideas of the thinker and
+  those of the eighth round's engine beside ideas of simulated people, things of a fixed list and what people said.
+
+**What is measured otherwise than in the eighth round.**
+
+- *L1, L2 and L4* are asked of 2,449 sentences, by the measure for single sentences. No beginning that many people had finished
+  was left that nobody had read. In the eighth round L1 and L4 were asked of 144 beginnings, L2 of ten that many had finished.
+  For so many beginnings 300 simulated people have to do, not 1,000.
+- *For L2 this is another question.* Ten beginnings with many endings show how much the topic counts, thousands of sentences by
+  one writer each show whether it counts at all. On the choosing half of the books the crowd is as like people as 0.149 with the
+  beginning's own topic and as 0.129 with others'. People's own choice hangs on it by far more: two books that say how cold one
+  and the same thing is liken it to the same in 23 of 100 pairs, two that speak of two things in 9. On the beginnings that many
+  had finished the own topic adds +0.195 [0.094, 0.322] (choosing), +0.070 [-0.003, 0.157] (sixth round's) and +0.269 [0.055,
+  0.504] (eighth round's), on the sentences of Fig-QA nothing (+0.001 and +0.009). The numbers of the earlier rounds' parts are
+  from before the last marks were learned. If L2 is met, the crowd listens to the topic in sentences like these. It does not
+  follow that it does so as much as people, or everywhere.
+- *K1 and K2* need no answers of people. They are asked of 29 objects, the four and the 25 of the list `unasked`, which was made
+  for that before this was pushed. Nobody had marked it. With the four alone chance would decide K1: of 3,000 draws of four
+  objects read before 8 in 100 would miss it, of 25 none.
+- *U1, U3, S1 and S2* rest on four objects, *U2* on two, because fewer than 100 answers to the bottle and to the brick name a
+  thing. Of 1,000 draws of four English objects read before all would pass U1 and S1, 948 U3 and 961 S2. Two would pass U2 in 83
+  of 100 draws.
+- *U5, S3 and S4* rest on marks and are decided on all marked cells, U5 also by its estimate on the four cells nobody had read,
+  as in the eighth round.
+- *L3* has no new marks and shows nothing new. It is listed because the twenty are.
+- *O1 and O2* are asked of 3,420 lists for ten objects.
+- *B2* has four objects for eight, and 24 ideas and 48 answers for each, not 8 and 16.
+- *B3*: what books say of something else takes the place of what somebody took for the opposite. It shows whether a rater can
+  tell sense from nonsense.
+- *How hard O1 and O2 are for people.* The lists read so far fall into four parts, by other people about other objects. Were the
+  people of one part put in the crowd's place against those of another, they would pass O1 in 7 of 12 cases and O2 in 4. The
+  crowd, asked about each part's own objects, passes both in all four.
+- *A slip in the tables above.* Beside S3 and S4 the seventh and the eighth round's tables named 94, 88, 86 and 92 objects.
+  Those are the ones where something was lost. Measured were 132 and 133. The tables say both now, and the values stay as they
+  were.
+
+| | pass | choosing part | expected, and how likely a pass is |
+|---|---|---|---|
+| U1 the crowd covers its own object's answers more than others' | interval above 0 | +0.128 [0.100, 0.159] | +0.15, 0.99 |
+| U2 as a part of what half of the people cover, cells of 100 answers and more | 0.50 | 0.585 [0.483, 0.678]; objects like the two, thinned out as they are, 0.5 to 1.1 | 0.75, 0.90 |
+| U3 crowd and popular list together more than the popular alone | above 0 | +0.088 [0.067, 0.106] | +0.12, 0.93 |
+| U5 the thinker's ideas marked higher than any thing people named | above 0, on the four unread cells the estimate | +0.261 [0.128, 0.385]; all cells read so far +0.161 [0.073, 0.234] | +0.16, on the four +0.2, 0.90 |
+| S1 covered less without three of four ways to search | above 0 | 0.076 [0.051, 0.105] | 0.13, 0.99 |
+| S2 fewer ideas that people had without the judge | above 0 | 0.049 [0.039, 0.060] | 0.06, 0.96 |
+| S3 marked lower without the value | above 0 | 0.035 [0.022, 0.048]; all cells read so far 0.014 [0.008, 0.021] | 0.015, 0.98 |
+| S4 marked lower without the switch | above 0 | 0.041 [0.017, 0.065]; all cells read so far 0.043 [0.020, 0.068] | 0.045, 0.98 |
+| K1 `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.757; 0.993; 0.012 | 0.755; 0.992; 0.014, 0.98 |
+| K2 `originality`: distance left; ideas left | interval below 1; 0.97 to 1.03 | 0.984 [0.979, 0.988]; 1.018 | 0.983; 1.015, 0.98 |
+| L1 the crowd more like people than each of five tables | five intervals above 0 | books +0.10 [0.09, 0.10], +0.12 [0.11, 0.13], +0.13 [0.12, 0.14], +0.04 [0.03, 0.05], +0.12 [0.11, 0.13] | the smallest lead +0.04, 0.99 |
+| L2 and more than with another beginning's topic | above 0 | books +0.0195 [0.0137, 0.0254]; the 23 that many finished +0.195 [0.094, 0.322] | +0.02, 0.98 |
+| L3 marks go with what the engine goes by | above 0 | +0.234 [0.103, 0.351] | +0.074 as before, certain |
+| L4 the thinker's likenesses are ones people had for this beginning rather than another | above 0 | books +0.094 [0.084, 0.105] | +0.09, 0.99 |
+| O1 rise of originality with every idea: the crowd inside people's interval, and above 0 where people are | as said | +0.0102, people +0.0007 [-0.0205, 0.0185]; what the eighth round read +0.022, people +0.018 | +0.02, 0.93 |
+| O2 likeness of neighbouring ideas: the same | as said | +0.0252, people +0.0012 [-0.0208, 0.0333]; what the eighth round read +0.024, people +0.023 | +0.025, 0.90 |
+| B1 blind: the thinker's uses work | 0.70 | 0.765 for the 25 objects of the eighth round, by the engine before | 0.75, 0.97 |
+| B2 as original as people's answers by the published judge; and more that work and are more original than people's mean | both differences 0 or more | against answers read before +0.55; with how sure the engine is in place of the raters, +0.10 | the same, 0.92 |
+| B3 blind: the thinker's likenesses make sense | 0.50 | 0.744 in the trial on books | 0.74, 0.99 |
+| B4 how sure the engine is, less the share found good, uses and likenesses | both within 0.10 | eighth round, uses -0.005; trial on books, likenesses +0.020 | +0.01 and +0.02, 0.96 |
+
+Taken together I expect 19 of the 20 to pass. That all twenty do has a chance of 0.45 if they hang together no more than by
+accident. The weakest are U2, U5, O2 and B2.
+
+The whole reading was run on scrambled answers first, dealt out anew over the objects and the beginnings, to see that the code
+gets through. It did. Nothing in the engine was changed since the choosing part was measured.
+
+What a miss would mean is as in the rounds before. For the three that had been missed: U5, that its sense of what is original does
+not carry over to people it has not heard; L2, that it does not listen to the topic; O1, that its search does not get to the
+original as people's does. A fourth miss of U5 or a third of L2 would say that the way this engine does it does not work.
+
+Reported without a mark: U4; the crowd's list against the popular one; how different the thinker's ideas are from object to
+object, beside people's; the engine of the eighth round by the same yardsticks and in the same blind lists; everything the sixth,
+the seventh and the eighth round had confirmed on, once more; books and exams each by themselves; and what the raters say of the
+other sources.
