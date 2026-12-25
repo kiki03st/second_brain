@@ -4653,5 +4653,55 @@
    ],
    "objects": 86
   }
+ },
+ "readings": {
+  "objects": 127,
+  "table": {
+   "whole": {
+    "ideas": 22.3479,
+    "distance": 0.7001,
+    "originality": -0.2196
+   },
+   "fewer": {
+    "ideas": 16.9043,
+    "distance": 0.6941,
+    "originality": -0.2366
+   },
+   "plainer": {
+    "ideas": 22.7423,
+    "distance": 0.6862,
+    "originality": -0.2758
+   }
+  },
+  "K fewer, ideas left": [
+   0.7564,
+   0.7539,
+   0.7591
+  ],
+  "K fewer, distance left": [
+   0.9914,
+   0.9905,
+   0.9923
+  ],
+  "K fewer, originality lost": [
+   0.017,
+   0.0149,
+   0.0192
+  ],
+  "K plainer, ideas left": [
+   1.0176,
+   1.0142,
+   1.0213
+  ],
+  "K plainer, distance left": [
+   0.9801,
+   0.9774,
+   0.9827
+  ],
+  "K plainer, originality lost": [
+   0.0562,
+   0.0508,
+   0.062
+  ]
  }
 }
