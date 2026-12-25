@@ -404,6 +404,16 @@ def test_simulated_people_write_as_much_for_every_object_as_people_do(monkeypatc
     assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 60]}
 
 
+def test_the_marks_of_a_list_tell_whether_ideas_get_better_when_others_wrote_without_marks(monkeypatch):
+    """Two studies asked about the brick, and only one of them had raters, who gave every answer one more than the last."""
+    monkeypatch.setattr(creative_fair, "memory", lambda: SimpleNamespace(ids={"a": 1}, find=lambda name: name, near=lambda a, b: 0.0))
+    monkeypatch.setattr(creative_fair, "written", lambda part: {("brick", "marked"): [(1, 1, 1.0), (2, 2, 2.0), (3, 3, None), (4, 4, 4.0)], ("brick", "not"): [(1, 1, None), (2, 2, None), (3, 3, None)]})
+    monkeypatch.setattr(creative_fair.uses, "new", lambda m, object, thing: 0.0)
+    monkeypatch.setattr(creative_fair.uses, "imagine", lambda m, object, mind, time, rng, enough: [SimpleNamespace(thing="a", new=0.0)] * enough)
+    got = creative_fair.measure_order(SimpleNamespace(map=map), "made up")["O1 change with every idea"]["people, marks"]
+    assert got["objects, lists"] == [1, 1] and got["over lists"][0] == pytest.approx(1 / statistics.stdev([1, 2, 4]))
+
+
 class Nouns:
     """A memory of sixty made-up nouns, each of which reminds of the next."""
 

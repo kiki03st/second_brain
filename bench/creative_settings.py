@@ -198,7 +198,7 @@ def learn_sure(pool) -> None:
 
 # ---- uses and likenesses
 
-LAST: tuple[str, ...] = ()  # the blind lists that confirm the numbers; nothing is learned from them
+LAST = ("rating_unrated", "rating_unread", "rating_likes_unread")  # the blind lists that confirm the numbers; nothing is learned from them
 FOLDS = 10
 NOTICE = "# Marks of blind raters, two language models, from runs/creative: the share of them who say that {}.\n"
 SURE = 0.75  # share of the raters from which on an idea counts as one that works

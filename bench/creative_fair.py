@@ -463,12 +463,13 @@ def one_after_another(line: Line, m) -> float | None:
     return mean(near) - mean(far) if near and far else None
 
 
-def rising(line: Sequence[tuple[int, float]]) -> list[tuple[float, float]]:
-    """Places and values as differences from the list's own means, so that who writes more or better does not count."""
+def rising(line: Sequence[tuple[int, float]]) -> tuple[float, float] | None:
+    """What a list brings to the slope of the values on the places: the products and the squares, both of differences from the
+    list's own means, so that who writes more or better does not count."""
     if len(line) < 3:
-        return []
+        return None
     x, y = mean(k for k, _ in line), mean(v for _, v in line)
-    return [(k - x, v - y) for k, v in line]
+    return math.fsum((k - x) * (v - y) for k, v in line), math.fsum((k - x) ** 2 for k, _ in line)
 
 
 def anew(objects: Sequence[Sequence], f) -> list[float]:
@@ -497,24 +498,24 @@ def measure_order(pool, part: str) -> dict:
     m, lines = memory(), written(part)
     objects = sorted({o for o, _ in lines})
     of = {o: [l for (q, _), l in lines.items() if q == o] for o in objects}
-    marks = {o: [y for l in of[o] for *_, y in l if y is not None] for o in objects}
+    wide = {o: statistics.stdev(marks) for o in objects if (marks := [y for l in of[o] for *_, y in l if y is not None])}  # nobody marked the others
     lengths = {o: tuple(n for l in of[o] if (n := sum(t is not None for _, t, _ in l)) >= 3) for o in objects}
     ours = dict(zip(objects, pool.map(wrote, lengths.items())))
     fresh = lambda o, t: uses.new(m, m.find(o), t)
-    over = lambda groups: slope([p for g in groups for p in g])
-    each = lambda row, among: [rows for o in objects if (rows := [r for l in among[o] if (r := row(o, l))])]  # by object, those lists that tell something
+    over = lambda lists: math.fsum(up for up, _ in lists) / math.fsum(down for _, down in lists)
+    each = lambda row, among: [rows for o in objects if (rows := [r for l in among[o] if (r := row(o, l)) is not None])]  # by object, those lists that tell something
     climbs = {
-        "people, marks": each(lambda o, l: rising([(k, y / statistics.stdev(marks[o])) for k, _, y in l] if marks[o] else []), of),
+        "people, marks": each(lambda o, l: rising([(k, y / wide[o]) for k, _, y in l if y is not None]), of),
         "people, the engine's estimate": each(lambda o, l: rising([(k, fresh(o, t)) for k, t, _ in l if t]), of),
         "simulated people, the engine's estimate": each(lambda o, l: rising([(k, x) for k, _, x in l]), ours),
     }
-    apart = lambda o, l: [] if (x := one_after_another(l, m)) is None else [x]
+    apart = lambda o, l: one_after_another(l, m)
     chains = {"people": each(apart, of), "simulated people": each(apart, ours)}
     both = lambda groups, f: {"over objects": anew(groups, f), "over lists": interval([r for g in groups for r in g], f), "objects, lists": [len(groups), sum(map(len, groups))]}
     return {
         "lists by object": {o: len(of[o]) for o in objects}, "answers, those that name a thing": [sum(map(len, lines.values())), sum(t is not None for l in lines.values() for _, t, _ in l)],
         "O1 change with every idea": {k: both(v, over) for k, v in climbs.items() if v},
-        "O2 next to each other, more alike than farther apart": {k: both(v, lambda rows: mean(x for r in rows for x in r)) for k, v in chains.items() if v},
+        "O2 next to each other, more alike than farther apart": {k: both(v, mean) for k, v in chains.items() if v},
     }
 
 
