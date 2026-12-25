@@ -47,7 +47,7 @@ RUDE = re.compile(r"sex|masturb|penis|dildo|vagin|porn|butt ?plug|anal\b|anus|su
 TOLD, FEW = 8, 4  # ideas of the thinker per object; lines of the other sources
 HANDLED = {"instrumentality", "covering", "commodity"}  # WordNet's things to use, to wear and to buy, not its buildings and places
 UNASKED, TRIAL = 25, 30  # objects of B1, and of each list to learn from
-OURS, THEIRS = 16, 32  # ideas of the thinker and answers of people for each object of B2, which has only four
+OURS, THEIRS = 24, 48  # ideas of the thinker and answers of people for each object of B2, which has only four
 WORDED = {"": 843, "as": 43, "a": 31, "use it as": 14, "make": 11, "use as": 10}  # how often people put this before the thing, of the fifteen objects
 MASS = frozenset("art decor clothing furniture wood paper fire jewelry yarn artwork armor music firewood jewellery".split())
 

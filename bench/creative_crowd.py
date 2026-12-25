@@ -207,7 +207,7 @@ def measure_stages(pool, part: str) -> dict:
     out = {"objects": len(objects), "objects with marks": len(table["nothing"]["mark"]), "table": {cut: {k: mean(v) for k, v in row.items()} for cut, row in table.items()}}
     for cut, k in GIVES.items():
         lost = [a - b for a, b in zip(table["nothing"][k], table[cut][k])]
-        out[f"I3 {k} lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects": sum(x > 0 for x in lost)}
+        out[f"I3 {k} lost without {cut}"] = {"mean": mean(lost), "95%": spread(lost, mean), "objects, above 0": [len(lost), sum(x > 0 for x in lost)]}
     return out
 
 
