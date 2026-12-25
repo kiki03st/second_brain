@@ -1388,3 +1388,72 @@ Reported without a mark: U4; the crowd's list against the popular one; how diffe
 object, beside people's; the engine of the eighth round by the same yardsticks and in the same blind lists; everything the sixth,
 the seventh and the eighth round had confirmed on, once more; books and exams each by themselves; and what the raters say of the
 other sources.
+
+**Measured, read once** (`runs/creative/fair_left.json`, `fair_ninth_marked.json`, `rating_unasked.json`, `rating_left.json`,
+`rating_likes_books.json`). 19 of the 20 criteria are met and one is missed: O1. That is what was expected in number, and it is
+the most of any round, but O1 is not one of the four that were thought the weakest. U5 is met for the first time after three
+misses, L2 for the first time after two. O1 is missed for the second time. Nothing was changed in the engine afterwards.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| U1 | above 0 | +0.194 [0.123, 0.269] (4 of 4 objects above 0; 28.5% of the answers to its own object, 9.1% of those to others) | passes | better |
+| U2 | 0.50 | 0.802 [0.801, 0.803] (2 cells of 2 objects; crowd 0.143, half of the people 0.179) | passes | yes |
+| U3 | above 0 | +0.113 [0.105, 0.122] (21.3% to 32.7%, 4 objects) | passes | yes |
+| U5 | above 0, on the four unread cells the estimate | all marked cells +0.166 [0.079, 0.242] (526 ideas for 125 objects, as high by chance in none of 100 draws); the four alone +0.345 [0.106, 1.299] (15 ideas for 3 objects) | passes | yes |
+| S1 | above 0 | 0.153 [0.066, 0.248] | passes | yes |
+| S2 | above 0 | 0.038 [0.014, 0.069] | passes | less, 0.06 was expected |
+| S3 | above 0 | 0.015 [0.008, 0.021] (136 objects, above 0 for 91); the four alone 0.030 | passes | yes |
+| S4 | above 0 | 0.041 [0.020, 0.065] (136 objects, above 0 for 88); the four alone 0.021 [-0.062, 0.104] | passes | yes |
+| K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.752; 0.992; 0.013 (29 objects) | passes | yes |
+| K2 | interval below 1; 0.97 to 1.03 | 0.987 [0.983, 0.990]; 1.001 | passes | yes |
+| L1 | five intervals above 0 | +0.10 [0.09, 0.11], +0.14 [0.13, 0.15], +0.14 [0.13, 0.15], +0.04 [0.03, 0.05], +0.14 [0.13, 0.15] (crowd 0.168; 2,449 beginnings) | passes | yes |
+| L2 | above 0 | +0.0181 [0.0120, 0.0251] (the same beginnings) | passes | yes |
+| L3 | above 0 | +0.074 [0.013, 0.142] (1,024 answers, the marks of the sixth round) | passes, shows nothing new | yes |
+| L4 | above 0 | +0.128 [0.115, 0.141] | passes | better |
+| O1 | inside, above 0 where people are | +0.0327, people +0.0152 [-0.0040, 0.0284]; over lists people [0.011, 0.020], crowd [0.032, 0.034] (10 objects, 1,751 lists) | **misses** | no, +0.02 was expected |
+| O2 | the same | +0.0232, people +0.0277 [0.0204, 0.0372]; over lists people [0.022, 0.034], crowd [0.022, 0.024] (10 objects, 1,426 lists) | passes | yes |
+| B1 | 0.70 | 0.808 [0.760, 0.853] (200 ideas for 25 objects) | passes | better |
+| B2 | 0 or more, twice | +0.93 [0.63, 1.35]; +0.24 [0.14, 0.31] (68% work and are more original than people's mean, of people's answers 44%) | passes | better |
+| B3 | 0.50 | 0.769 [0.700, 0.839] (182 likenesses for 40 beginnings; what the books said themselves 0.575, what they said of something else 0.213) | passes | yes |
+| B4 | within 0.10, twice | uses -0.056 [-0.106, -0.005], likenesses -0.004 [-0.073, 0.064] | passes | yes |
+
+The eighth round's engine stood in the same blind lists. 0.755 [0.690, 0.815] of its uses work, 0.747 of its likenesses make
+sense, and by the published judge its uses are above people's answers by +1.02, with +0.23 more that work and are more original
+than people's mean. What it does by the yardsticks against people is being measured and will be added below.
+
+What was confirmed on before, once more and with nothing at stake (`fair_ninth_unread.json`, `fair_ninth_fresh.json`,
+`fair_ninth_confirming.json`). On the parts that the eighth, the seventh and the sixth round had read all criteria are met but for
+four cases where few answers speak: U5 on the four marked objects of the eighth round's part, +0.166 [-0.011, 0.448], and on the
+six of the seventh's, +0.211 [-0.136, 0.501], and L2 on the 38 beginnings of the sixth's, +0.077 [-0.001, 0.174], and on the 193
+sentences of the seventh's, +0.010 [-0.008, 0.032]. O1 is met on all three (crowd +0.022, +0.024 and +0.007, people +0.018, +0.021
+and +0.001) and so is O2. For the 127 objects of the sixth round the crowd's list is still no better than the popular one, -0.018
+[-0.038, 0.001].
+
+What the numbers do not say:
+
+- **Why O1 is missed.** The crowd's originality rises twice as fast with the place as people's. The reason was looked for
+  afterwards, on the lists of all five parts. Every simulated person takes the four ways to search in one and the same order and
+  begins with what the object serves as in texts. People do not. By an estimate from how likely each way brings each thing their
+  first ideas come by that way in 32 of 100 cases, by what people have turned such things into in 23, by things of the same make
+  in 6 and by what people turn anything into in 30, and over whole lists it is much the same. That everybody begins with uses
+  known before goes back to Gilhooly and others 2007 (10.1111/j.2044-8295.2007.tb00467.x, abstract only), who listened to 40
+  people thinking aloud. Lists of thousands do not bear it out for these four ways.
+- **The yardstick of O1 is not even.** Many of people's answers name no thing ("hit somebody with it"), and they leave gaps in
+  the numbers of a list. The lists of the crowd have none. So the same rise counts as a smaller one per place with people. Put
+  at the places where people named a thing the crowd's would be +0.023 here, inside people's interval. That was found after the
+  miss, by 400 simulated people for each object, and does not turn it into a pass. The next round has to ask both.
+- **By object the crowd does not follow people.** Of ten objects people's ideas get more original with a bottle (+0.067) and the
+  crowd's do not (-0.030). With a book it is the other way round (-0.007 and +0.023). Over half of the lists are about a brick.
+- **What the crowd says of a book and a knife is odd.** Among the first three things for a book 18 of 100 of the crowd have a
+  guide, 16 a journal, 14 paper and 12 a gift. People have a paperweight (16), a doorstop (16), a weight (9) and a weapon (8).
+  For a knife 55 of 100 of the crowd have a weapon there, and of people 6. People's commonest is a mirror (13).
+- **L2 is met by little.** The crowd is nearer to what people wrote with the beginning's own topic than with others', by 0.018
+  of a likeness of 0.168. For the writers of books the topic counts for far more. Two who say how something is of one and the
+  same topic liken it to the same thing in 36 of 100 pairs, of two topics in 6.
+- **The four objects lend U2 little weight.** It rests on a box and a rope, and the commonest of their uses are missing from the
+  answers, as was said above.
+- **The thinker is now less sure than it might be of its uses**, by 0.056. The correction for looking best out of hundreds had
+  been taken from two trials of the engine before.
+- **The thinker repeats itself.** Of its first eight ideas for each of the 25 objects 0.64 are different ones, of the engine's
+  before 0.65. A musical instrument comes for eight of the objects, a chime for seven, a flowerpot for six. Of the eight ideas
+  that people were marked highest for 0.86 are different ones, for 21 objects.
