@@ -28,7 +28,7 @@ from brain.calc.creative.think import TASTE, Mind, Task, soft, strength, think
 SHOWN = {"text": ("text", "like"), "people": ("told", "people"), "traits": ("made", "part", "prop")}  # the kinds of reason a way goes by
 WIDE = 300  # things a way brings to mind at most
 NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of people, so that a thing only one of them knows comes to mind, too
-WORKS = {"start": 2.94, "told": 0.34, "own": 1.93, "served": 0.57, "alike": 0.26, "turned": 0.37, "fits": 1.12, "common": -0.78}  # learned by bench/creative_settings.py
+WORKS = {"start": 2.85, "told": 0.35, "own": 1.77, "served": 0.59, "alike": 0.26, "turned": 0.38, "fits": 0.99, "common": -0.78}  # learned by bench/creative_settings.py
 NEWER = 5.0  # how much more an idea is worth the more original it is
 GENERAL = 0.6  # and how much less original it counts when it is what people turn anything into, on the same scale
 

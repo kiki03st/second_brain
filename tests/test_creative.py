@@ -90,6 +90,12 @@ def test_people_start_alike_and_spread_out_with_every_switch():
     assert rank(whole, 5) > 1.4 * rank(stuck, 5)  # the strong ones are used up in both
 
 
+def test_who_has_found_nothing_yet_keeps_to_the_strongest_links():
+    ways = task({"a": {w: 1 / w for w in range(1, 101)}}, lambda w: 0.0)
+    came = lambda **k: [[f.word for f in think(ways, Mind(gain=2, reach=1), 6, random.Random(n), **k)] for n in range(50)]
+    assert came() == came(cut=["switch"])
+
+
 def test_a_way_can_be_cut():
     assert said(think(task({"a": {1: 1}, "b": {2: 1}}), IDEAL, cut=["a"])) == [2]
 

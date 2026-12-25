@@ -84,7 +84,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("commit", nargs="?", default=SIXTH)
     parser.add_argument("--memory", type=Path, required=True, help="the memory file of that commit")
-    parser.add_argument("--part", choices=["choosing", "confirming", "fresh"], default="choosing")
+    parser.add_argument("--part", choices=["choosing", "confirming", "fresh", "marked"], default="choosing")
     parser.add_argument("--speak", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.speak:
@@ -107,7 +107,7 @@ def main() -> int:
     liked = lambda start: ("liked", list(start), 1, 0, FEW)
     likes = lambda job: ("likes", [list(job[0]), job[1]], fair.CROWD, fair.MINUTE, 1)
     objects = sorted({o for _, o in fair.counted(args.part)})
-    jobs = [f(o) for f in (crowd, best) for o in objects]
+    jobs = [f(o) for kind, f in (("uses", crowd), ("thinker", best)) if kind in there for o in objects]
     for kind, beginnings, others in (("likes", fair.compared, (None,)), ("figures", fair.figures, ())):
         starts = list(beginnings(args.part)) if kind in there else []
         jobs += [liked(s) for s in starts] + [likes((s, t)) for s, topic in fair.other_topics(starts).items() for t in (s[1], topic, *others)]

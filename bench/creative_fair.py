@@ -429,11 +429,11 @@ def anew(objects: Sequence[Sequence], f) -> list[float]:
 
 
 def wrote(job: tuple[str, tuple[int, ...]]) -> list[list[tuple[int, int, float]]]:
-    """Five lists of simulated people for each of people's, as long as it: place, thing, the engine's own estimate of how
-    original it is."""
+    """Twenty lists of simulated people for each of people's, as long as it: place, thing, the engine's own estimate of how
+    original it is. With five the draw alone moved O2 from 0.004 to 0.011."""
     object, lengths = job
     m, out = memory(), []
-    for n, length in enumerate(lengths * 5):
+    for n, length in enumerate(lengths * 20):
         rng = random.Random(f"list {object} {n}")
         found = uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, length)
         out.append([(k, m.ids[x.thing], x.new) for k, x in enumerate(found, 1)])

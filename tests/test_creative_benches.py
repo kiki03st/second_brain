@@ -76,6 +76,18 @@ def test_who_only_says_what_one_does_names_no_thing(monkeypatch, answer, named):
     assert cr_fresh.names(answer, "fork", m) == ((things[named],) if named else ())
 
 
+def test_an_object_the_memory_has_no_such_thing_for_goes_by_the_word_the_command_finds():
+    class Small:
+        ids = {"sandal": 1, "sandals": 2, "pants": 3, "pant": 4}
+        texts = {i: word for word, i in ids.items()}
+        things = frozenset((1, 3))
+        find = staticmethod(ids.get)
+        served = staticmethod(lambda source, thing: {1: 1.0})
+        vector = staticmethod(lambda i: None)
+
+    assert [cr_fresh.called(object, Small()) for object in ("sandals", "sandal", "pants")] == ["sandal", "sandal", "pants"]
+
+
 def test_a_workbook_is_read_by_the_names_in_its_first_row(tmp_path):
     book = tmp_path / "book.xlsx"
     cell = lambda at, value, kind="s": f'<c r="{at}" t="{kind}">' + (f"<is><t>{value}</t></is>" if kind == "inlineStr" else f"<v>{value}</v>") + "</c>"
@@ -211,7 +223,7 @@ def test_simulated_people_write_as_much_for_every_object_as_people_do(monkeypatc
     assert got["lists by object"] == {"brick": 2, "hat": 2}
     o1 = got["O1 change with every idea"]
     assert o1["people, the engine's estimate"] == {"over objects": [0, 0, 0], "over lists": [0, 0, 0], "objects, lists": [2, 3]}
-    assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 15]}
+    assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 60]}
 
 
 class Nouns:

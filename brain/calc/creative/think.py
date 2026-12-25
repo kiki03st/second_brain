@@ -8,7 +8,8 @@
 The rule for switching is how people leave a patch of their memory (marginal value theorem; Hills, Jones and Todd 2012).
 With every switch search spreads out from the strongest links, as the brain looks farther afield when a task pays less
 (Aston-Jones and Cohen 2005). That is why people's first ideas are much alike and later ones are more original, in those
-who shift well (Wang et al. 2017).
+who shift well (Wang et al. 2017). Before anything was found nothing pays less, so there search keeps to the strongest
+links, as people do who look for the one word that goes with three others (docs/bench/creativity.md).
 
 Two things carry over from one turn to the next. What is like something already said counts less, and what just
 came to mind pulls what goes with it: in people's lists a word brings the very next one five times as often as
@@ -27,7 +28,7 @@ from dataclasses import dataclass
 
 Field = Mapping[int, float]  # things and how strongly they come to mind
 PULL = 30.0  # how much more easily something comes to mind when everyone says it after the thing before
-WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch
+WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch once something was found
 ROOT = 0.75  # how fast strength grows with the counts, 1 being as fast as they do
 NEAR = 6.0  # how much more easily something comes to mind that is neither the same nor unrelated
 TASTE = 1.0  # how far people are apart in what they think of a thing, on the scale of `soft` (docs/bench/creativity.md)
@@ -102,7 +103,7 @@ def think(
     weighed: dict[int, tuple[float, float]] = {}  # how well it works, what it is worth
     out: list[Find] = []
     last: int | None = None
-    now, turn = 0, 0
+    now, turn, wide = 0, 0, 0
     paid = 0.0  # what all turns brought together
     while names and now < time and (enough is None or len(said) < enough):
         name = names[turn % len(names)]
@@ -118,7 +119,7 @@ def think(
                     pull[w] = pull.get(w, 0.0) + share
             field = field | {w: field[w] * (1.0 + PULL * p) for w, p in pull.items() if w in field}
         now += 1
-        batch = draw(field, mind.reach, mind.gain * (1 + turn) ** -WIDER, rng)
+        batch = draw(field, mind.reach, mind.gain * (1 + wide) ** -WIDER, rng)
         for w in batch:
             if w not in weighed:
                 own = rng.gauss(0.0, task.taste) if rng is not None and task.taste else 0.0
@@ -142,6 +143,7 @@ def think(
         paid += got
         if "switch" not in cut and got <= paid / now:
             turn += 1
+            wide += paid > 0
     return out
 
 

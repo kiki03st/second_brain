@@ -119,7 +119,7 @@ note = "Of what came to mind the best is said. Without it the first that passes 
 step = 5
 does = "switch"
 source = "design"
-note = "The next round searches another way and what is like something already said counts less. Without it the search stays on one way."
+note = "The next round searches another way, from the first find on farther and farther from the strongest links, and what is like something already said counts less. Without it the search stays on one way."
 
 [[reading]]
 id = "number"

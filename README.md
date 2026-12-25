@@ -230,7 +230,7 @@ that the committed files match.
 
 ```
 python tools/fetch_creative.py         # reads 15 GB, keeps 1.3 GB of word norms, vectors and dictionaries in .cache/creative/src/
-python tools/build_creative.py         # .cache/creative/memory.sqlite, 4 minutes, 238 MB
+python tools/build_creative.py         # .cache/creative/memory.sqlite, 4 minutes, 241 MB
 python tools/fetch_creative.py --tests # the data of people that the benches check against
 python tools/count_served.py           # makes served.tsv again: reads 1,024 files of C4 as a stream, hours, needs a C compiler
 python tools/count_similes.py          # makes similes.tsv again, the same way

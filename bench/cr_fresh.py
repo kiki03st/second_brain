@@ -34,6 +34,7 @@ from creative_answers import AS, LEAD, MAKE, lexicon, ratings, singular, thing
 
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR
+from brain.create import spelled, subject
 
 SEEN = {("students", "fork")}  # it is only there as one of the other objects
 DUTCH = {"belt": ("belt",), "book": ("book",), "stick": ("stick",), "can": ("can", "cans")}  # an object's files
@@ -120,8 +121,12 @@ def names(answer: str, object: str, m: Memory) -> tuple[int, ...]:
     return () if got in doings() else (m.ids[got],)
 
 
+@lru_cache(maxsize=None)
 def called(object: str, m: Memory) -> str:
-    return m.texts[m.find(object)]
+    """The thing that was asked about, by the word it has in all rounds. Where the memory knows no such thing it goes by the
+    word the command finds, so "sandals" by the sandal."""
+    i = m.find(object)
+    return m.texts[i if i in m.things else spelled(m, object, subject(m, "uses"))]
 
 
 def fresh(m: Memory) -> dict[Cell, list[Answer]]:

@@ -299,7 +299,7 @@ def write(part: str, items: dict[tuple[str, str], dict], anchors: str, rng: rand
     (path / "list.tsv").write_text("".join(f"{n}\t{o}\t{items[o, t].get('text', t)}\n" for n, (o, t) in enumerate(order, 1)), encoding="utf-8")
     (path / "anchors.tsv").write_text(anchors, encoding="utf-8")
     (path / "key.json").write_text(json.dumps([{"object": o, "text": t, **items[o, t]} for o, t in order], ensure_ascii=False), encoding="utf-8")
-    print(path, len(order), "lines,", sum("people" in items[k] for k in order), "answers of people")
+    print(path, len(order), "lines:", dict(collections.Counter(source for k in order for source in {s for s, _ in items[k]["from"]})))
 
 
 def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
