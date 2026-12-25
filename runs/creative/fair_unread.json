@@ -1,0 +1,2612 @@
+{
+ "uses": {
+  "cells, objects, answers": [
+   16,
+   14,
+   13938
+  ],
+  "covers of its object, of the others": [
+   0.2705,
+   0.081
+  ],
+  "U1 the difference": [
+   0.1895,
+   0.1492,
+   0.2361,
+   14,
+   14
+  ],
+  "U2 large cells, objects": [
+   16,
+   14
+  ],
+  "U2 crowd, half of the people": [
+   0.1912,
+   0.3227
+  ],
+  "U2 part": [
+   0.5925,
+   0.4911,
+   0.7068
+  ],
+  "U2 by object": {
+   "brick": [
+    0.2652,
+    0.3506
+   ],
+   "fork": [
+    0.1571,
+    0.309
+   ],
+   "paperclip": [
+    0.1807,
+    0.3936
+   ],
+   "towel": [
+    0.1886,
+    0.34
+   ],
+   "book": [
+    0.0903,
+    0.303
+   ],
+   "bucket": [
+    0.3729,
+    0.3754
+   ],
+   "button": [
+    0.0604,
+    0.273
+   ],
+   "key": [
+    0.1145,
+    0.3057
+   ],
+   "knife": [
+    0.1999,
+    0.2487
+   ],
+   "pencil": [
+    0.1394,
+    0.2796
+   ],
+   "shoe": [
+    0.165,
+    0.2474
+   ],
+   "sock": [
+    0.3004,
+    0.3917
+   ],
+   "tin can": [
+    0.256,
+    0.3868
+   ],
+   "tire": [
+    0.1861,
+    0.3129
+   ]
+  },
+  "U3 cells, objects": [
+   16,
+   14
+  ],
+  "covers": {
+   "crowd": 0.2705,
+   "popular": 0.1937,
+   "both": 0.3179
+  },
+  "U3 both, more than the popular alone": [
+   0.1243,
+   0.0809,
+   0.1693
+  ],
+  "the crowd, more than the popular": [
+   0.0769,
+   0.0218,
+   0.1342
+  ],
+  "U4 likeness": [
+   0.5832,
+   0.4723,
+   0.6925
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.015,
+   0.0174,
+   0.0378
+  ],
+  "by language": {
+   "dutch": [
+    0.2669,
+    0.069,
+    4
+   ],
+   "english": [
+    0.2758,
+    0.0856,
+    12
+   ]
+  },
+  "ideas": {
+   "book": [
+    "guide",
+    "paper",
+    "journal",
+    "money",
+    "gift",
+    "movie",
+    "note",
+    "film",
+    "album",
+    "text",
+    "script",
+    "tool",
+    "art",
+    "weapon",
+    "picture",
+    "stand",
+    "decoration",
+    "doorstop",
+    "list",
+    "page"
+   ],
+   "brick": [
+    "wall",
+    "house",
+    "weapon",
+    "rock",
+    "walkway",
+    "fire pit",
+    "building",
+    "fort",
+    "paperweight",
+    "doorstop",
+    "weight",
+    "floor",
+    "garden",
+    "table",
+    "tower",
+    "bridge",
+    "roof",
+    "castle",
+    "structure",
+    "art"
+   ],
+   "bucket": [
+    "basket",
+    "drum",
+    "hat",
+    "stool",
+    "helmet",
+    "pot",
+    "bin",
+    "container",
+    "seat",
+    "planter",
+    "toilet",
+    "box",
+    "holder",
+    "mold",
+    "vase",
+    "chair",
+    "bowl",
+    "table",
+    "bag",
+    "step stool"
+   ],
+   "button": [
+    "tool",
+    "box",
+    "call",
+    "window",
+    "table",
+    "sound",
+    "key",
+    "image",
+    "file",
+    "ring",
+    "keyboard",
+    "earring",
+    "jewelry",
+    "pad",
+    "ball",
+    "necklace",
+    "mirror",
+    "picture",
+    "weapon",
+    "buzzer"
+   ],
+   "fork": [
+    "weapon",
+    "knife",
+    "tool",
+    "spoon",
+    "shovel",
+    "screwdriver",
+    "hook",
+    "instrument",
+    "chopstick",
+    "marker",
+    "sword",
+    "handle",
+    "lever",
+    "holder",
+    "gift",
+    "necklace",
+    "musical instrument",
+    "bracelet",
+    "drum",
+    "bowl"
+   ],
+   "key": [
+    "tool",
+    "weapon",
+    "jewelry",
+    "guide",
+    "chain",
+    "base",
+    "password",
+    "table",
+    "copy",
+    "pendant",
+    "necklace",
+    "plug",
+    "sound",
+    "box",
+    "ring",
+    "string",
+    "card",
+    "button",
+    "file",
+    "ornament"
+   ],
+   "knife": [
+    "weapon",
+    "lever",
+    "cutter",
+    "sword",
+    "screwdriver",
+    "hammer",
+    "gift",
+    "slice",
+    "marker",
+    "shield",
+    "tool",
+    "handle",
+    "gun",
+    "portion",
+    "mirror",
+    "hook",
+    "anchor",
+    "spear",
+    "tree",
+    "motion"
+   ],
+   "paperclip": [
+    "hanger",
+    "tool",
+    "necklace",
+    "hook",
+    "jewelry",
+    "chain",
+    "bookmark",
+    "weapon",
+    "ring",
+    "earring",
+    "pin",
+    "magnet",
+    "screwdriver",
+    "paperweight",
+    "marker",
+    "slingshot",
+    "holder",
+    "bookmarker",
+    "ornament",
+    "staple"
+   ],
+   "pencil": [
+    "weapon",
+    "sword",
+    "knife",
+    "candle",
+    "chopstick",
+    "handle",
+    "drawing",
+    "stick",
+    "lipstick",
+    "sculpture",
+    "tool",
+    "marker",
+    "gift",
+    "paint",
+    "base",
+    "eyeliner",
+    "house",
+    "outline",
+    "arrow",
+    "mark"
+   ],
+   "shoe": [
+    "toy",
+    "weapon",
+    "planter",
+    "hammer",
+    "holder",
+    "gift",
+    "pair",
+    "boot",
+    "hat",
+    "glove",
+    "decoration",
+    "football",
+    "stamp",
+    "mirror",
+    "slip",
+    "costume",
+    "skate",
+    "accessory",
+    "prop",
+    "canvas"
+   ],
+   "sock": [
+    "glove",
+    "toy",
+    "puppet",
+    "mitten",
+    "hat",
+    "blanket",
+    "doll",
+    "sweater",
+    "ball",
+    "scarf",
+    "dress",
+    "string",
+    "barrier",
+    "pillow",
+    "mitt",
+    "cover",
+    "clothes",
+    "pattern",
+    "bag",
+    "sachet"
+   ],
+   "tin can": [
+    "holder",
+    "planter",
+    "drum",
+    "pot",
+    "container",
+    "candle",
+    "lantern",
+    "gift",
+    "toy",
+    "piggy bank",
+    "box",
+    "vase",
+    "cake",
+    "cup",
+    "template",
+    "mask",
+    "lamp",
+    "jewelry",
+    "pan",
+    "decoration"
+   ],
+   "tire": [
+    "swing",
+    "planter",
+    "toy",
+    "barrier",
+    "sandal",
+    "shoe",
+    "car",
+    "fuel",
+    "wall",
+    "chair",
+    "decoration",
+    "sled",
+    "table",
+    "mat",
+    "surface",
+    "tool",
+    "oil",
+    "belt",
+    "platform",
+    "seat"
+   ],
+   "towel": [
+    "pillow",
+    "cape",
+    "blanket",
+    "rug",
+    "curtain",
+    "napkin",
+    "tablecloth",
+    "rag",
+    "rope",
+    "mat",
+    "bag",
+    "apron",
+    "paper",
+    "costume",
+    "cover",
+    "wrap",
+    "underwear",
+    "diaper",
+    "skirt",
+    "bed"
+   ]
+  }
+ },
+ "thinker": {
+  "ideas people had, objects": [
+   29,
+   4
+  ],
+  "share of the ideas": 0.3625,
+  "U5 above any thing people named": [
+   -0.0061,
+   -0.2397,
+   0.1335
+  ],
+  "U5 as high by chance": 0.5073,
+  "by object": {
+   "brick": [
+    5,
+    -0.3317
+   ],
+   "fork": [
+    3,
+    0.2202
+   ],
+   "paperclip": [
+    13,
+    0.1135
+   ],
+   "towel": [
+    8,
+    -0.0818
+   ]
+  }
+ },
+ "likes": {
+  "beginnings, answers": [
+   10,
+   1490
+  ],
+  "answers that name a thing": 0.6314,
+  "L1 likeness": {
+   "crowd": [
+    0.4298,
+    0.2074,
+    0.6704
+   ],
+   "with another topic": [
+    0.3742,
+    0.1161,
+    0.6328
+   ],
+   "without a topic": [
+    0.36,
+    0.1075,
+    0.6459
+   ],
+   "makes": [
+    0.1499,
+    0.0367,
+    0.3197
+   ],
+   "recalls": [
+    0.1056,
+    0.0401,
+    0.2003
+   ],
+   "known": [
+    0.13,
+    0.0394,
+    0.2906
+   ],
+   "texts": [
+    0.227,
+    0.1171,
+    0.4087
+   ],
+   "likened": [
+    0.1545,
+    0.075,
+    0.2556
+   ]
+  },
+  "L1 the crowd, more than": {
+   "with another topic": [
+    0.0556,
+    -0.0101,
+    0.1161
+   ],
+   "without a topic": [
+    0.0698,
+    0.0082,
+    0.1244
+   ],
+   "makes": [
+    0.2799,
+    0.1308,
+    0.3999
+   ],
+   "recalls": [
+    0.3242,
+    0.146,
+    0.4973
+   ],
+   "known": [
+    0.2998,
+    0.1469,
+    0.4423
+   ],
+   "texts": [
+    0.2028,
+    0.0545,
+    0.3285
+   ],
+   "likened": [
+    0.2753,
+    0.0084,
+    0.5453
+   ]
+  },
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.0195,
+   0.045,
+   0.0456
+  ],
+  "beginnings where its own is above the others": [
+   10,
+   10
+  ],
+  "L4 the thinker's ideas that people had, of its own beginning, of another": [
+   0.1511,
+   0.0522
+  ],
+  "L4 the difference": [
+   0.0989,
+   0.0533,
+   0.1422
+  ],
+  "ideas": {
+   "bright light": [
+    "venus",
+    "sunflower",
+    "daffodil",
+    "supernova",
+    "jewel",
+    "mars",
+    "firefly",
+    "maple",
+    "star",
+    "comet"
+   ],
+   "clean window": [
+    "cleanser",
+    "crystal",
+    "washcloth",
+    "cutlery",
+    "toothpaste",
+    "sponge",
+    "candle",
+    "queen",
+    "shampoo",
+    "soap"
+   ],
+   "dark night": [
+    "walnut",
+    "ink",
+    "cola",
+    "molasses",
+    "asphalt",
+    "tunnel",
+    "coal",
+    "lullaby",
+    "lava",
+    "poem"
+   ],
+   "fresh fruit": [
+    "dawn",
+    "rose",
+    "daisy",
+    "dew",
+    "flower",
+    "peppermint",
+    "mint"
+   ],
+   "heavy rain": [
+    "ax",
+    "statue",
+    "porter",
+    "anchor",
+    "giant",
+    "anvil",
+    "rifle",
+    "whale",
+    "foundation",
+    "brick"
+   ],
+   "hot tea": [
+    "inferno",
+    "star",
+    "magma",
+    "pistol",
+    "asphalt",
+    "blaze",
+    "campfire",
+    "propane",
+    "summer",
+    "venus"
+   ],
+   "shiny coin": [
+    "moonlight",
+    "star",
+    "gel",
+    "tinsel",
+    "balloon",
+    "strawberry",
+    "lamp",
+    "gloss",
+    "mirror",
+    "jelly"
+   ],
+   "soft pillow": [
+    "putty",
+    "cloud",
+    "custard",
+    "sheep",
+    "avocado",
+    "icing",
+    "pear",
+    "bread",
+    "mushroom",
+    "banana"
+   ],
+   "strong wind": [
+    "gorilla",
+    "death",
+    "enamel",
+    "garlic",
+    "vodka",
+    "iron",
+    "ox",
+    "angel",
+    "diamond",
+    "dragon"
+   ],
+   "young child": [
+    "colt",
+    "knight",
+    "cub",
+    "rainbow",
+    "stage",
+    "baby",
+    "teens",
+    "kindergarten"
+   ]
+  },
+  "ideas of the crowd": {
+   "bright light": [
+    "sun",
+    "star",
+    "candle",
+    "diamond",
+    "lamp",
+    "moon",
+    "dawn",
+    "flame",
+    "flash",
+    "sunshine",
+    "bulb",
+    "lightning"
+   ],
+   "clean window": [
+    "soap",
+    "shower",
+    "bath",
+    "day",
+    "shampoo",
+    "bathroom",
+    "washer",
+    "water",
+    "teeth",
+    "picture",
+    "car",
+    "mirror"
+   ],
+   "dark night": [
+    "cave",
+    "dusk",
+    "light",
+    "tan",
+    "chocolate",
+    "cellar",
+    "day",
+    "death",
+    "shadow",
+    "baby",
+    "movie",
+    "sky"
+   ],
+   "fresh fruit": [
+    "day",
+    "daisy",
+    "apple",
+    "berry",
+    "mint",
+    "flower",
+    "strawberry",
+    "lemon",
+    "air",
+    "peach",
+    "banana",
+    "garden"
+   ],
+   "heavy rain": [
+    "stone",
+    "rock",
+    "metal",
+    "ton",
+    "brick",
+    "mist",
+    "truck",
+    "hammer",
+    "load",
+    "iron",
+    "monsoon",
+    "water"
+   ],
+   "hot tea": [
+    "fire",
+    "sun",
+    "oven",
+    "lava",
+    "summer",
+    "stove",
+    "flame",
+    "coffee",
+    "heat",
+    "drink",
+    "star",
+    "water"
+   ],
+   "shiny coin": [
+    "mirror",
+    "metal",
+    "gold",
+    "diamond",
+    "gloss",
+    "penny",
+    "jewel",
+    "glass",
+    "medal",
+    "light",
+    "silver",
+    "car"
+   ],
+   "soft pillow": [
+    "cotton",
+    "silk",
+    "fur",
+    "bed",
+    "blanket",
+    "cloud",
+    "feather",
+    "cushion",
+    "wool",
+    "skin",
+    "velvet",
+    "baby"
+   ],
+   "strong wind": [
+    "steel",
+    "hurricane",
+    "iron",
+    "tornado",
+    "horse",
+    "metal",
+    "muscle",
+    "knife",
+    "leader",
+    "gale",
+    "rope",
+    "storm"
+   ],
+   "young child": [
+    "baby",
+    "school",
+    "kid",
+    "month",
+    "stage",
+    "angel",
+    "king",
+    "kindergarten",
+    "star",
+    "adult",
+    "dog",
+    "day"
+   ]
+  }
+ },
+ "figures": {
+  "beginnings, those whose thing the engine could say": [
+   144,
+   122
+  ],
+  "the crowd says it, two of the crowd agree": [
+   0.0316,
+   0.0435
+  ],
+  "L1 likeness": {
+   "crowd": [
+    0.1513,
+    0.105,
+    0.2025
+   ],
+   "with another topic": [
+    0.1375,
+    0.0911,
+    0.1902
+   ],
+   "makes": [
+    0.065,
+    0.0372,
+    0.0988
+   ],
+   "recalls": [
+    0.034,
+    0.0193,
+    0.0541
+   ],
+   "known": [
+    0.0316,
+    0.0189,
+    0.047
+   ],
+   "texts": [
+    0.0715,
+    0.0422,
+    0.1129
+   ],
+   "likened": [
+    0.0316,
+    0.0208,
+    0.0455
+   ]
+  },
+  "L1 the crowd, more than": {
+   "with another topic": [
+    0.0139,
+    0.0005,
+    0.0273
+   ],
+   "makes": [
+    0.0863,
+    0.0489,
+    0.1229
+   ],
+   "recalls": [
+    0.1173,
+    0.0771,
+    0.1617
+   ],
+   "known": [
+    0.1197,
+    0.079,
+    0.1638
+   ],
+   "texts": [
+    0.0798,
+    0.0394,
+    0.1192
+   ],
+   "likened": [
+    0.1197,
+    0.0731,
+    0.1697
+   ]
+  },
+  "L4 it is among the thinker's ideas, of its own beginning, of another": [
+   0.0401,
+   0.0064
+  ],
+  "L4 the difference": [
+   0.0337,
+   0.0073,
+   0.0663
+  ],
+  "ideas": {
+   "angry dog": [
+    "hornet",
+    "fighter",
+    "mob",
+    "king",
+    "spider",
+    "tiger",
+    "wasp",
+    "wolf",
+    "bee",
+    "bull"
+   ],
+   "angry uncle": [
+    "hornet",
+    "spider",
+    "bee",
+    "bull",
+    "wasp",
+    "wolf",
+    "fighter",
+    "tiger",
+    "mob",
+    "cat"
+   ],
+   "basic letters": [
+    "calculator"
+   ],
+   "beautiful handwriting": [
+    "island",
+    "queen",
+    "lagoon",
+    "sunset",
+    "meadow",
+    "diamond",
+    "reef",
+    "fragrance",
+    "castle",
+    "dawn"
+   ],
+   "big area": [
+    "fist",
+    "ship",
+    "dinosaur",
+    "van",
+    "universe",
+    "moon",
+    "shark",
+    "tiger",
+    "giant",
+    "airplane"
+   ],
+   "big game": [
+    "van",
+    "asteroid",
+    "elephant",
+    "billboard",
+    "whale",
+    "bus",
+    "ocean",
+    "truck",
+    "globe",
+    "ship"
+   ],
+   "big glass": [
+    "continent",
+    "universe",
+    "arena",
+    "galaxy",
+    "bus",
+    "lion",
+    "dinosaur",
+    "ship",
+    "zoo",
+    "planet"
+   ],
+   "big house": [
+    "continent",
+    "tiger",
+    "whale",
+    "globe",
+    "ship",
+    "dinosaur",
+    "universe",
+    "explosion",
+    "billboard",
+    "giant"
+   ],
+   "big problem": [
+    "mansion",
+    "domino",
+    "festival",
+    "castle",
+    "whale",
+    "sea",
+    "zoo",
+    "lion",
+    "buffalo",
+    "boat"
+   ],
+   "big sister": [
+    "arena",
+    "sea",
+    "globe",
+    "billboard",
+    "buffalo",
+    "continent",
+    "shark",
+    "van",
+    "sky",
+    "universe"
+   ],
+   "big size": [
+    "van",
+    "cathedral",
+    "festival",
+    "mansion",
+    "billboard",
+    "whale",
+    "zoo",
+    "earth",
+    "castle",
+    "dinosaur"
+   ],
+   "big tv": [
+    "continent",
+    "ship",
+    "elephant",
+    "kingdom",
+    "whale",
+    "castle",
+    "mansion",
+    "sea",
+    "fist",
+    "boat"
+   ],
+   "blue eyes": [
+    "pacific",
+    "petal",
+    "blueberry",
+    "lagoon",
+    "ice",
+    "cornflower",
+    "cobalt",
+    "topaz",
+    "jewel",
+    "robin"
+   ],
+   "brave child": [
+    "bulldog",
+    "lioness",
+    "fighter",
+    "knight",
+    "peter",
+    "eagle",
+    "robin",
+    "tiger",
+    "dragon",
+    "wolf"
+   ],
+   "bright light": [
+    "venus",
+    "sunflower",
+    "daffodil",
+    "supernova",
+    "jewel",
+    "mars",
+    "firefly",
+    "maple",
+    "star",
+    "comet"
+   ],
+   "calm atmosphere": [
+    "kitten",
+    "tomb",
+    "swan",
+    "cucumber",
+    "sage",
+    "mirror",
+    "angel",
+    "statue",
+    "shrine",
+    "bathtub"
+   ],
+   "cheap car": [
+    "hemp",
+    "penny",
+    "chips",
+    "tin",
+    "coal",
+    "motel"
+   ],
+   "cheap metal": [
+    "motel",
+    "coal",
+    "hemp",
+    "penny",
+    "tin",
+    "chips"
+   ],
+   "cheap price": [
+    "hemp",
+    "penny",
+    "tin",
+    "motel",
+    "coal",
+    "chips"
+   ],
+   "clean dish": [
+    "broom",
+    "candle",
+    "queen",
+    "toothbrush",
+    "vacuum",
+    "crystal",
+    "soap",
+    "washcloth",
+    "cleanser",
+    "bath"
+   ],
+   "clean office": [
+    "washcloth",
+    "panther",
+    "sponge",
+    "queen",
+    "cleanser",
+    "toothpaste",
+    "cutlery",
+    "bath",
+    "crystal",
+    "soap"
+   ],
+   "clean window": [
+    "cleanser",
+    "crystal",
+    "washcloth",
+    "cutlery",
+    "toothpaste",
+    "sponge",
+    "candle",
+    "queen",
+    "shampoo",
+    "soap"
+   ],
+   "clear car": [
+    "gin",
+    "bell",
+    "crystal",
+    "water",
+    "dawn",
+    "daylight",
+    "glass",
+    "ice",
+    "sky",
+    "vodka"
+   ],
+   "clear explanation": [
+    "gin",
+    "glass",
+    "bell",
+    "water",
+    "daylight",
+    "sky",
+    "ice",
+    "dawn",
+    "crystal",
+    "vodka"
+   ],
+   "clear water": [
+    "bell",
+    "gin",
+    "dawn",
+    "crystal",
+    "daylight",
+    "sky",
+    "vodka",
+    "glass",
+    "ice"
+   ],
+   "cold food": [
+    "icicle",
+    "stone",
+    "tomb",
+    "moonlight",
+    "icebox",
+    "coffin",
+    "mountain",
+    "mars",
+    "igloo",
+    "heart"
+   ],
+   "cold hands": [
+    "igloo",
+    "icicle",
+    "tundra",
+    "icebox",
+    "mars",
+    "lizard",
+    "glacier",
+    "mountain",
+    "iceberg",
+    "snow"
+   ],
+   "cold house": [
+    "tundra",
+    "statue",
+    "iceberg",
+    "icicle",
+    "glacier",
+    "mars",
+    "icebox",
+    "fortress",
+    "penguin",
+    "igloo"
+   ],
+   "cold winter": [
+    "mars",
+    "stone",
+    "icebox",
+    "coffin",
+    "death",
+    "tomb",
+    "slab",
+    "tile",
+    "heart",
+    "reptile"
+   ],
+   "confusing work": [
+    "labyrinth",
+    "equation",
+    "maze"
+   ],
+   "cool weather": [
+    "knight",
+    "king",
+    "poster",
+    "ice",
+    "cucumber",
+    "dragon",
+    "fan",
+    "moon"
+   ],
+   "creative man": [
+    "photography",
+    "poem",
+    "arts",
+    "painter",
+    "art"
+   ],
+   "cruel husband": [
+    "wolf",
+    "tiger",
+    "war",
+    "king",
+    "grave",
+    "soldier",
+    "death"
+   ],
+   "cruel woman": [
+    "king",
+    "tiger",
+    "war",
+    "wolf",
+    "grave",
+    "death",
+    "soldier"
+   ],
+   "dark darkness": [
+    "walnut",
+    "ink",
+    "cola",
+    "berry",
+    "firefly",
+    "cocoa",
+    "movie",
+    "porter",
+    "coke",
+    "coal"
+   ],
+   "dark night": [
+    "walnut",
+    "ink",
+    "cola",
+    "molasses",
+    "asphalt",
+    "tunnel",
+    "coal",
+    "lullaby",
+    "lava",
+    "poem"
+   ],
+   "deep knowledge": [
+    "trench",
+    "angel",
+    "canyon",
+    "submarine",
+    "sea",
+    "tomb",
+    "death",
+    "cavern",
+    "scar",
+    "tattoo"
+   ],
+   "deep storyline": [
+    "trench",
+    "sea",
+    "canyon",
+    "submarine",
+    "angel",
+    "cavern",
+    "knight",
+    "tattoo",
+    "death",
+    "pit"
+   ],
+   "delicate material": [
+    "magnolia",
+    "cake",
+    "dandelion",
+    "daffodil",
+    "daisy",
+    "mousse",
+    "lily",
+    "moonlight",
+    "egg",
+    "scallop"
+   ],
+   "difficult bicycle": [
+    "exam",
+    "war",
+    "dungeon",
+    "chemistry",
+    "poetry",
+    "angel",
+    "combat",
+    "cancer",
+    "murder",
+    "knight"
+   ],
+   "difficult living": [
+    "exam",
+    "angel",
+    "ballet",
+    "battle",
+    "chess",
+    "cancer",
+    "chemistry",
+    "war",
+    "dungeon",
+    "poetry"
+   ],
+   "dirty water": [
+    "sty",
+    "rat",
+    "cockroach",
+    "giant",
+    "slum",
+    "ashtray",
+    "pillow",
+    "carpet",
+    "shack",
+    "chocolate milk"
+   ],
+   "dull teeth": [
+    "dishwater",
+    "death"
+   ],
+   "easy job": [
+    "breeze",
+    "candy",
+    "pie"
+   ],
+   "easy test": [
+    "pie",
+    "breeze",
+    "candy"
+   ],
+   "easy work": [
+    "pie",
+    "breeze",
+    "candy"
+   ],
+   "empty room": [
+    "wasteland",
+    "balloon",
+    "shell",
+    "canvas",
+    "jar",
+    "tomb",
+    "tin",
+    "death",
+    "desert",
+    "cell"
+   ],
+   "expensive price": [
+    "ruby",
+    "precious metal",
+    "yacht",
+    "funeral",
+    "jewel",
+    "diamond",
+    "crown",
+    "caviar",
+    "lobster",
+    "silk"
+   ],
+   "fast animal": [
+    "fleet",
+    "gazelle",
+    "charger",
+    "missile",
+    "lightening",
+    "microwave",
+    "bolt",
+    "subway",
+    "germ",
+    "jet"
+   ],
+   "fast vehicle": [
+    "hare",
+    "sleigh",
+    "leopard",
+    "dolphin",
+    "wolf",
+    "subway",
+    "thunder",
+    "squirrel",
+    "skateboard",
+    "buffalo"
+   ],
+   "fresh fruit": [
+    "dawn",
+    "rose",
+    "daisy",
+    "dew",
+    "flower",
+    "peppermint",
+    "mint"
+   ],
+   "fun celebration": [
+    "tickle",
+    "toy",
+    "playground",
+    "park",
+    "circus",
+    "dance",
+    "summer",
+    "party",
+    "concert",
+    "carnival"
+   ],
+   "fun experience": [
+    "tickle",
+    "toy",
+    "carnival",
+    "concert",
+    "festival",
+    "park",
+    "playground",
+    "party",
+    "circus",
+    "dance"
+   ],
+   "grand mosque": [
+    "piano",
+    "wedding",
+    "opera",
+    "olympics",
+    "sunset",
+    "canyon",
+    "castle",
+    "pageant",
+    "fort",
+    "ballroom"
+   ],
+   "great dog": [
+    "concert",
+    "angel",
+    "knight"
+   ],
+   "happy uncle": [
+    "glow",
+    "butterfly",
+    "dolphin",
+    "bee",
+    "clam",
+    "puppy",
+    "rainbow",
+    "lark",
+    "flea",
+    "carnival"
+   ],
+   "hard carpet": [
+    "death",
+    "battle",
+    "cracker",
+    "puck",
+    "soldier",
+    "bullet",
+    "hammer",
+    "armor",
+    "rock",
+    "helmet"
+   ],
+   "hard material": [
+    "cracker",
+    "ice",
+    "walnut",
+    "soldier",
+    "puck",
+    "battle",
+    "marble",
+    "baseball",
+    "teeth",
+    "coconut"
+   ],
+   "hard mattress": [
+    "chemistry",
+    "death",
+    "cracker",
+    "fighting",
+    "flint",
+    "hammer",
+    "puck",
+    "soldier",
+    "enamel",
+    "rock"
+   ],
+   "hard spirit": [
+    "walnut",
+    "steel",
+    "cracker",
+    "asphalt",
+    "granite",
+    "diamond",
+    "puck",
+    "giant",
+    "flint",
+    "hammer"
+   ],
+   "heavy rain": [
+    "ax",
+    "statue",
+    "porter",
+    "anchor",
+    "giant",
+    "anvil",
+    "rifle",
+    "whale",
+    "foundation",
+    "brick"
+   ],
+   "high place": [
+    "soprano",
+    "cloud",
+    "mast",
+    "steeple",
+    "king",
+    "skyscraper",
+    "kite",
+    "statue",
+    "eagle",
+    "airplane"
+   ],
+   "historic building": [],
+   "honest cat": [
+    "angel"
+   ],
+   "hot heat": [
+    "venus",
+    "star",
+    "radish",
+    "angel",
+    "inferno",
+    "pistol",
+    "blowtorch",
+    "volcano",
+    "candle",
+    "mug"
+   ],
+   "hot tea": [
+    "inferno",
+    "star",
+    "magma",
+    "pistol",
+    "asphalt",
+    "blaze",
+    "campfire",
+    "propane",
+    "summer",
+    "venus"
+   ],
+   "hot weather": [
+    "jalapeno",
+    "candle",
+    "skillet",
+    "toaster",
+    "pistol",
+    "star",
+    "inferno",
+    "magma",
+    "furnace",
+    "charcoal"
+   ],
+   "huge creature": [
+    "concert",
+    "war",
+    "billboard",
+    "earthquake",
+    "ocean",
+    "dome",
+    "arena",
+    "statue",
+    "palace",
+    "whale"
+   ],
+   "ineffective technique": [
+    "rocket"
+   ],
+   "kind lady": [
+    "maze",
+    "lion",
+    "dragon",
+    "angel",
+    "queen"
+   ],
+   "light box": [
+    "dawn",
+    "balloon",
+    "daytime",
+    "moth",
+    "mist",
+    "rainbow",
+    "flame",
+    "lantern",
+    "helium",
+    "mousse"
+   ],
+   "light responsibility": [
+    "aluminum",
+    "balloon",
+    "moth",
+    "mist",
+    "chandelier",
+    "butterfly",
+    "mousse",
+    "lantern",
+    "rainbow",
+    "candle"
+   ],
+   "long conversation": [
+    "tunic",
+    "rat",
+    "cape",
+    "ruler",
+    "worm",
+    "rod",
+    "sleeve",
+    "wand",
+    "sword",
+    "wax"
+   ],
+   "long journey": [
+    "tunic",
+    "rat",
+    "rifle",
+    "sleeve",
+    "inferno",
+    "rod",
+    "worm",
+    "pencil",
+    "wand",
+    "tortoise"
+   ],
+   "long neck": [
+    "essay",
+    "movie",
+    "novel",
+    "book",
+    "limousine",
+    "stork",
+    "bus",
+    "queen",
+    "hall",
+    "banana"
+   ],
+   "loud sound": [
+    "balloon",
+    "motorcycle",
+    "parade",
+    "tractor",
+    "dishwasher",
+    "pistol",
+    "elephant",
+    "subway",
+    "freight train",
+    "thunderclap"
+   ],
+   "lovely tune": [
+    "tulip",
+    "flower",
+    "rhubarb",
+    "vase",
+    "lobster",
+    "candle",
+    "lilac",
+    "portrait",
+    "gift",
+    "gown"
+   ],
+   "near school": [
+    "pier",
+    "shrine",
+    "backyard"
+   ],
+   "neat handwriting": [
+    "wax"
+   ],
+   "new book": [
+    "rocket",
+    "fleet"
+   ],
+   "new house": [
+    "fleet",
+    "rocket"
+   ],
+   "noisy place": [
+    "parrot",
+    "circus",
+    "monkey",
+    "jungle",
+    "furnace",
+    "restaurant",
+    "airplane",
+    "bull",
+    "metal",
+    "carnival"
+   ],
+   "normal food": [
+    "sunrise",
+    "truck",
+    "death"
+   ],
+   "nutritious food": [
+    "oat",
+    "berry",
+    "cauliflower",
+    "apple",
+    "carrot",
+    "milk"
+   ],
+   "old house": [
+    "wrinkle",
+    "tomb",
+    "prune",
+    "fossil",
+    "dinosaur",
+    "memorial",
+    "universe",
+    "shrine",
+    "bible",
+    "castle"
+   ],
+   "predictable humans": [
+    "sunset",
+    "moon",
+    "death"
+   ],
+   "quiet place": [
+    "owl",
+    "morgue",
+    "crypt",
+    "churchyard",
+    "lair",
+    "mist",
+    "queen",
+    "mausoleum",
+    "statue",
+    "mouse"
+   ],
+   "red color": [
+    "ember",
+    "coal",
+    "stoplight",
+    "rhubarb",
+    "meat",
+    "pimple",
+    "lava",
+    "radish",
+    "spaghetti",
+    "mars"
+   ],
+   "rich winner": [
+    "balm",
+    "angel",
+    "cathedral",
+    "truffle",
+    "velvet",
+    "kingdom",
+    "raspberry",
+    "cognac",
+    "rose",
+    "bible"
+   ],
+   "scientific subject": [],
+   "shallow mindset": [],
+   "sharp mind": [
+    "icicle",
+    "needle",
+    "talon",
+    "bayonet",
+    "shears",
+    "stiletto",
+    "clipper",
+    "sharpener",
+    "shark",
+    "flint"
+   ],
+   "sharp teeth": [
+    "canon",
+    "icicle",
+    "ax",
+    "harpoon",
+    "guillotine",
+    "scythe",
+    "stiletto",
+    "thorn",
+    "cliff",
+    "lance"
+   ],
+   "shiny coin": [
+    "moonlight",
+    "star",
+    "gel",
+    "tinsel",
+    "balloon",
+    "strawberry",
+    "lamp",
+    "gloss",
+    "mirror",
+    "jelly"
+   ],
+   "short flood": [
+    "blouse",
+    "poem",
+    "elf",
+    "pixie",
+    "paragraph",
+    "haiku",
+    "sentence"
+   ],
+   "short hair": [
+    "haiku",
+    "pixie",
+    "paragraph",
+    "sentence",
+    "poem",
+    "elf",
+    "shorts"
+   ],
+   "short height": [
+    "haiku",
+    "pixie",
+    "sentence",
+    "elf",
+    "blouse",
+    "poem",
+    "paragraph"
+   ],
+   "short student": [
+    "pixie",
+    "elf",
+    "blouse",
+    "poem",
+    "haiku",
+    "sentence",
+    "paragraph"
+   ],
+   "slippery living room": [
+    "teflon",
+    "needle",
+    "lubricant",
+    "eel",
+    "snake",
+    "slug",
+    "frog",
+    "spaghetti",
+    "satin",
+    "pig"
+   ],
+   "slow mind": [
+    "molasses",
+    "donkey",
+    "tortoise",
+    "glacier",
+    "candle",
+    "slug",
+    "lava",
+    "snail",
+    "elephant",
+    "bus"
+   ],
+   "slow speed": [
+    "honey",
+    "tortoise",
+    "donkey",
+    "molasses",
+    "elephant",
+    "cow",
+    "lava",
+    "glacier",
+    "knight",
+    "queen"
+   ],
+   "small creature": [
+    "raisin",
+    "cell",
+    "lime",
+    "cherry",
+    "pill",
+    "thimble",
+    "chip",
+    "ounce",
+    "grain",
+    "flea"
+   ],
+   "small glass": [
+    "rodent",
+    "mouse",
+    "sparrow",
+    "mole",
+    "ant",
+    "hamster",
+    "worm",
+    "spider",
+    "mosquito",
+    "staple"
+   ],
+   "small problem": [
+    "thimble",
+    "lyric",
+    "ounce",
+    "pebble",
+    "cottage",
+    "sparrow",
+    "rock",
+    "candle",
+    "hut",
+    "twig"
+   ],
+   "small size": [
+    "splinter",
+    "raisin",
+    "twig",
+    "robin",
+    "hut",
+    "elf",
+    "village",
+    "rat",
+    "flea",
+    "pebble"
+   ],
+   "small thing": [
+    "thimble",
+    "pond",
+    "splinter",
+    "pebble",
+    "ounce",
+    "chip",
+    "sparrow",
+    "raisin",
+    "marble",
+    "rodent"
+   ],
+   "small tv": [
+    "ounce",
+    "rat",
+    "thimble",
+    "grain",
+    "moth",
+    "penny",
+    "bead",
+    "pea",
+    "bee",
+    "mustard seed"
+   ],
+   "soft carpet": [
+    "fudge",
+    "cloud",
+    "mousse",
+    "angel",
+    "pear",
+    "sheep",
+    "jelly",
+    "butterfly",
+    "mushroom",
+    "rabbit"
+   ],
+   "soft clothes": [
+    "mousse",
+    "cloud",
+    "marshmallow",
+    "pear",
+    "sheet",
+    "mushroom",
+    "avocado",
+    "cheese",
+    "petal",
+    "butterfly"
+   ],
+   "soft mattress": [
+    "pear",
+    "sheep",
+    "fudge",
+    "cloud",
+    "cheese",
+    "mushroom",
+    "banana",
+    "putty",
+    "angel",
+    "cardigan"
+   ],
+   "soft pillow": [
+    "putty",
+    "cloud",
+    "custard",
+    "sheep",
+    "avocado",
+    "icing",
+    "pear",
+    "bread",
+    "mushroom",
+    "banana"
+   ],
+   "soft sheet": [
+    "mink",
+    "rabbit",
+    "kitten",
+    "pear",
+    "sock",
+    "cardigan",
+    "slipper",
+    "robe",
+    "corduroy",
+    "lipstick"
+   ],
+   "special food": [
+    "gown",
+    "cake",
+    "jewel",
+    "bond",
+    "honeymoon",
+    "concert",
+    "wedding ring",
+    "treasure",
+    "champagne",
+    "birthday party"
+   ],
+   "strong commitment": [
+    "ox",
+    "rock",
+    "garlic",
+    "thunder",
+    "dragon",
+    "whiskey",
+    "horse",
+    "gorilla",
+    "diamond",
+    "metal"
+   ],
+   "strong faith": [
+    "gorilla",
+    "diamond",
+    "enamel",
+    "vodka",
+    "steel",
+    "rope",
+    "garlic",
+    "oak",
+    "dragon",
+    "whisky"
+   ],
+   "strong kinship": [
+    "steel",
+    "diamond",
+    "garlic",
+    "vodka",
+    "rope",
+    "enamel",
+    "fighter",
+    "rock",
+    "oak",
+    "knight"
+   ],
+   "strong mind": [
+    "enamel",
+    "iron",
+    "ox",
+    "oak",
+    "garlic",
+    "diamond",
+    "whisky",
+    "elephant",
+    "pillar",
+    "army"
+   ],
+   "strong wind": [
+    "gorilla",
+    "death",
+    "enamel",
+    "garlic",
+    "vodka",
+    "iron",
+    "ox",
+    "angel",
+    "diamond",
+    "dragon"
+   ],
+   "sweet speech": [
+    "pastry",
+    "honey",
+    "lollipop",
+    "tangerine",
+    "rum",
+    "coconut",
+    "shortcake",
+    "yam",
+    "brownie",
+    "honeydew"
+   ],
+   "sympathetic music": [
+    "angel",
+    "lullaby"
+   ],
+   "tall brother": [
+    "eaves",
+    "streetlight",
+    "redwood",
+    "spaceship",
+    "flagpole",
+    "spire",
+    "sunflower",
+    "skyscraper",
+    "building",
+    "cactus"
+   ],
+   "tall student": [
+    "steeple",
+    "tree",
+    "cactus",
+    "sunflower",
+    "eaves",
+    "dome",
+    "elves",
+    "redwood",
+    "mountain",
+    "mast"
+   ],
+   "thick dictionary": [
+    "frosting",
+    "fog",
+    "carpet",
+    "cardboard",
+    "hail",
+    "fist",
+    "milkshake",
+    "brick",
+    "slab",
+    "rope"
+   ],
+   "thick fabric": [
+    "milkshake",
+    "brick",
+    "hail",
+    "dictionary",
+    "tar",
+    "fist",
+    "ketchup",
+    "jam",
+    "stew",
+    "rope"
+   ],
+   "thin fabric": [
+    "flute",
+    "stick",
+    "cracker",
+    "matchstick",
+    "sword",
+    "toothpick",
+    "wallpaper",
+    "wafer",
+    "rope",
+    "rail"
+   ],
+   "thin hair": [
+    "cracker",
+    "spaghetti",
+    "wafer",
+    "matchstick",
+    "rail",
+    "twig",
+    "flute",
+    "string",
+    "eggshell",
+    "paper"
+   ],
+   "thin snack": [
+    "eyelash",
+    "twig",
+    "reed",
+    "eggshell",
+    "sword",
+    "handkerchief",
+    "paper",
+    "skeleton",
+    "matchstick",
+    "crepe"
+   ],
+   "tough test": [
+    "gorilla",
+    "soldier",
+    "granite",
+    "leather",
+    "knight",
+    "diamond",
+    "knot",
+    "rock",
+    "tiger",
+    "battle"
+   ],
+   "unique jewel": [
+    "fingerprint",
+    "thumbprint",
+    "snowflake"
+   ],
+   "urgent disease": [
+    "ambulance"
+   ],
+   "valuable metal": [
+    "treasure",
+    "jewel",
+    "diamond",
+    "gold"
+   ],
+   "vast experience": [
+    "cathedral",
+    "war",
+    "galaxy",
+    "pacific",
+    "prairie",
+    "labyrinth",
+    "sea",
+    "kingdom",
+    "wilderness",
+    "outback"
+   ],
+   "violent area": [
+    "gorilla",
+    "movie",
+    "tiger",
+    "war",
+    "eruption",
+    "tornado",
+    "gunshot",
+    "murder",
+    "crash",
+    "gun"
+   ],
+   "warm house": [
+    "mitten",
+    "blanket",
+    "parka",
+    "tropics",
+    "igloo",
+    "mink",
+    "duvet",
+    "sock",
+    "cocoa",
+    "coat"
+   ],
+   "weak faith": [
+    "worm",
+    "puppy",
+    "marble",
+    "ant",
+    "baby",
+    "clay",
+    "kitten"
+   ],
+   "weak kinship": [
+    "marble",
+    "worm",
+    "clay",
+    "kitten",
+    "ant",
+    "coffin",
+    "baby"
+   ],
+   "weak mind": [
+    "marble",
+    "sponge",
+    "worm",
+    "clay",
+    "ant",
+    "kitten",
+    "baby"
+   ],
+   "white teeth": [
+    "envelope",
+    "icicle",
+    "seagull",
+    "canvas",
+    "alabaster",
+    "cheese",
+    "vanilla",
+    "cloud",
+    "pearl",
+    "piano"
+   ],
+   "wide area": [
+    "universe",
+    "sky",
+    "earth",
+    "sea",
+    "gulf",
+    "avenue"
+   ],
+   "wide experience": [
+    "avenue",
+    "sea",
+    "sky",
+    "gulf",
+    "earth",
+    "universe"
+   ],
+   "wide gate": [
+    "universe",
+    "ocean",
+    "gulf",
+    "sky",
+    "avenue",
+    "earth"
+   ],
+   "wide heart": [
+    "gulf",
+    "universe",
+    "horizon",
+    "sea",
+    "avenue",
+    "earth"
+   ],
+   "wide pond": [
+    "universe",
+    "sky",
+    "avenue",
+    "earth",
+    "sea",
+    "gulf"
+   ],
+   "young child": [
+    "colt",
+    "knight",
+    "cub",
+    "rainbow",
+    "stage",
+    "baby",
+    "teens",
+    "kindergarten"
+   ]
+  }
+ },
+ "order": {
+  "lists by object": {
+   "belt": 34,
+   "book": 304,
+   "brick": 1361,
+   "bucket": 237,
+   "can": 338,
+   "fork": 999,
+   "knife": 238,
+   "paperclip": 881,
+   "pencil": 239,
+   "sock": 240,
+   "stick": 34,
+   "tin can": 271,
+   "towel": 275
+  },
+  "answers, those that name a thing": [
+   42335,
+   21670
+  ],
+  "O1 change with every idea": {
+   "people, marks": {
+    "over objects": [
+     0.0528,
+     0.0458,
+     0.0653
+    ],
+    "over lists": [
+     0.0528,
+     0.0493,
+     0.0563
+    ],
+    "objects, lists": [
+     8,
+     3269
+    ]
+   },
+   "people, the engine's estimate": {
+    "over objects": [
+     0.0167,
+     0.0034,
+     0.0257
+    ],
+    "over lists": [
+     0.0167,
+     0.0148,
+     0.0186
+    ],
+    "objects, lists": [
+     13,
+     3371
+    ]
+   },
+   "simulated people, the engine's estimate": {
+    "over objects": [
+     0.0259,
+     0.0051,
+     0.0385
+    ],
+    "over lists": [
+     0.0259,
+     0.0253,
+     0.0265
+    ],
+    "objects, lists": [
+     13,
+     67420
+    ]
+   }
+  },
+  "O2 next to each other, more alike than farther apart": {
+   "people": {
+    "over objects": [
+     0.0225,
+     0.015,
+     0.0313
+    ],
+    "over lists": [
+     0.0225,
+     0.0185,
+     0.0264
+    ],
+    "objects, lists": [
+     13,
+     2885
+    ]
+   },
+   "simulated people": {
+    "over objects": [
+     0.0214,
+     0.0182,
+     0.0278
+    ],
+    "over lists": [
+     0.0214,
+     0.0206,
+     0.0223
+    ],
+    "objects, lists": [
+     13,
+     51540
+    ]
+   }
+  }
+ },
+ "stages": {
+  "objects": 14,
+  "objects with marks": 4,
+  "table": {
+   "nothing": {
+    "overlap": 0.3438,
+    "had": 0.4883,
+    "mark": 0.3949
+   },
+   "search": {
+    "overlap": 0.1539,
+    "had": 0.3777,
+    "mark": 0.2969
+   },
+   "judge": {
+    "overlap": 0.3136,
+    "had": 0.4153,
+    "mark": 0.3694
+   },
+   "value": {
+    "overlap": 0.3554,
+    "had": 0.5234,
+    "mark": 0.3531
+   },
+   "switch": {
+    "overlap": 0.3251,
+    "had": 0.522,
+    "mark": 0.3212
+   }
+  },
+  "I3 overlap lost without search": {
+   "mean": 0.19,
+   "95%": [
+    0.1558,
+    0.2325
+   ],
+   "objects": 14
+  },
+  "I3 had lost without judge": {
+   "mean": 0.073,
+   "95%": [
+    0.0544,
+    0.0902
+   ],
+   "objects": 14
+  },
+  "I3 mark lost without value": {
+   "mean": 0.0418,
+   "95%": [
+    0.0322,
+    0.0514
+   ],
+   "objects": 4
+  },
+  "I3 mark lost without switch": {
+   "mean": 0.0737,
+   "95%": [
+    0.0272,
+    0.1203
+   ],
+   "objects": 4
+  }
+ },
+ "readings": {
+  "objects": 14,
+  "table": {
+   "whole": {
+    "ideas": 25.1369,
+    "distance": 0.693,
+    "originality": -0.2305
+   },
+   "fewer": {
+    "ideas": 19.1155,
+    "distance": 0.6882,
+    "originality": -0.2412
+   },
+   "plainer": {
+    "ideas": 25.6286,
+    "distance": 0.6818,
+    "originality": -0.2785
+   }
+  },
+  "K fewer, ideas left": [
+   0.7605,
+   0.7551,
+   0.7661
+  ],
+  "K fewer, distance left": [
+   0.9931,
+   0.991,
+   0.9954
+  ],
+  "K fewer, originality lost": [
+   0.0107,
+   0.0069,
+   0.0148
+  ],
+  "K plainer, ideas left": [
+   1.0196,
+   1.0123,
+   1.0265
+  ],
+  "K plainer, distance left": [
+   0.9839,
+   0.976,
+   0.991
+  ],
+  "K plainer, originality lost": [
+   0.048,
+   0.0337,
+   0.0665
+  ]
+ }
+}
