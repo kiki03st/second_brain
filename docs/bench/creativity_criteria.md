@@ -1472,3 +1472,155 @@ What the numbers do not say:
 - **The thinker repeats itself.** Of its first eight ideas for each of the 25 objects 0.64 are different ones, of the engine's
   before 0.65. A musical instrument comes for eight of the objects, a chime for seven, a flowerpot for six. Of the eight ideas
   that people were marked highest for 0.86 are different ones, for 21 objects.
+
+## Tenth round: simulated people go the ways that people go
+
+Written before anything of the parts to confirm on was read, except where it says so. The engine is that of commit f9bb02c.
+
+**Why once more.** The ninth round met 19 of its 20 criteria and missed O1, for the second time. That record stays as it is, and
+nothing below turns the miss into a pass. A miss of O1 was said beforehand to mean that the engine's search does not get to the
+original as people's does. So this round looks at the search. This is the fifth try after a miss, and each is another chance to
+pass by luck.
+
+**What was wrong**, found on 6,411 lists for 27 objects that the rounds before had read.
+
+- *Everybody in the crowd went the four ways to a use in one and the same order.* The first idea of 91 in 100 came out of what
+  the object served as in texts, the second of 91 in 100 out of what people have turned such things into. In people's lists all
+  ways stand at every place. Which way an idea came by cannot be seen, but it can be worked out from how likely each way brings
+  each thing (`python bench/creative_settings.py ways`, a hidden Markov model). By that estimate people's first ideas come by
+  the four in 32, 23, 6 and 30 of 100 cases, those of the crowd in 82, 15, 1 and 2. (The ways are what the object served as in
+  texts, what people have turned such things into, things of the same make, and what people turn anything into.) Over whole
+  lists it is 27, 20, 8 and 31 with people and 28, 31, 20 and 21 with the crowd. 14 of 100 things that people name come by none
+  of them.
+- *People go on along one way more often.* Two ideas in a row came by the same one in 40 of 100 cases, where 23 would be chance.
+  In the crowd it was 28, where 25 would be.
+- *That made the crowd's rise too steep.* The way it began with brings the least original uses.
+- *With the ways drawn by chance the switch was worth nothing.* Then a simulated person who cannot switch stays on whichever way
+  came first and says as original things as the others: S4 was +0.009 [-0.001, 0.019] on the choosing part, and with search that
+  starts closer to the strongest links +0.003 [-0.007, 0.013] on all cells with marks. So S4 passed in the fifth to the ninth
+  round in good part because everybody began with the least original way and those without the switch never got off it. Those
+  passes stand as they were read, but they said less than I took them to say.
+- *No way ever ran dry.* The rule for leaving a way is the one for a patch whose yield falls. People who named animals for three
+  minutes left a patch of their memory once it was depleted (Hills, Jones and Todd 2012, 10.1037/a0027373, abstract only). In
+  the engine the yield never fell. What had been said was taken out of memory, and the next best came up as fast. In people the
+  pace does fall. 220 people who had ten minutes for each of two objects wrote 2.5 uses in the first half minute, 1.2 in the
+  fifth and 0.6 in the tenth (answers with times, Nath, Dayan and Stevenson 2024, read in the ninth round). Those who were still
+  writing after eight minutes wrote 2.0, 1.0 and 0.65, so it is not only that some stop. What people recall freely, from
+  episodes or from what they know, adds up ever more slowly towards a limit (Wixted and Rohrer 1994, 10.3758/BF03200763,
+  abstract only). Drawing again and again from the same things, those drawn before among them, gives such a curve.
+
+**What was done.** Three things, all of them for uses and all of them only where chance has a part.
+
+| | before | now | why this |
+|---|---|---|---|
+| which way comes next | the four in turn, the same order for everybody | drawn, 0.33, 0.15, 0.11 and 0.41 for the four, and it may be the same again | with these the uses of simulated people come by the four ways in 33, 21, 9 and 37 of 100 cases, people's in 32, 23, 9 and 36 when the things that come by none are left out. The same way comes twice in a row in 45 of 100 cases, where 30 would be chance |
+| what was said or thrown out | gone from every way | it keeps coming to mind and takes its turn for nothing | so a way runs dry, and who cannot leave it soon says little |
+| the pull of one use on the next | 100 | 130 | two uses in a row are as much more alike than others as in people's lists: over the 5,790 lists read before it is +0.025 with people. With the crowd it is, one after another and at people's places, +0.024 and +0.022 with 115, +0.026 and +0.024 with 130, +0.028 and +0.025 with 145. With 130 the two lie most evenly about people's value |
+
+**What did not change.** The thinker works without chance and looks at all there is, so its uses are the same to the last digit.
+Likenesses, the word that goes with three others, ten words apart and first words take no part in this either. All of them were
+compared, 64 likenesses and 64 uses of the thinker and what forty simulated people each say to eight beginnings, five problems and
+so on. On the choosing part `thinker`, `likes` and `figures` of the bench give the numbers of the ninth round to the last digit.
+So L1 to L4 and B1 to B4 stand as the ninth round read them and are not asked again. The memory is the same file. Twenty-one
+Korean names of things were mended on the way, a cardinal had been the churchman and not the bird. They are only printed.
+
+**Tried and left out.**
+
+- Search that starts closer to the strongest links and leaves them faster (1.8 for 1.6, and 0.30 for 0.22). Without ways that
+  run dry the rise of originality came out right only in that way. With them the numbers of the ten words, which were there
+  before, fit best.
+- That the first idea of all is special, or that one only says what is better than what one has said so far. Both made the lists
+  less like people's.
+- How much each count weighs, learned from the lists themselves. It brought nothing.
+- That one stays longer along a way after a good idea. People do not: +0.0006 [-0.0025, 0.0042] by their own marks.
+
+**Rehearsed on what had been read** (`python bench/creative_fair.py`, then with `--part` and `confirming`, `fresh`, `unread`,
+`left` and `control`). Bold is a miss. This shows only that the engine fits what it was fitted to: the chances of the ways, the
+running dry and the pull were chosen on these very lists. All of it was measured twice. The first time the pull was 115. It had
+been set on a rough sample of simulated lists, and by the bench's own measure it was too weak. So it was set to 130 and everything
+was measured again. With 115 the same criterion missed on the same part, O2 on the seventh round's, and in both ways.
+
+| | the choosing part | the sixth round's | the seventh's | the eighth's | the ninth's | the 92 people |
+|---|---|---|---|---|---|---|
+| U1 | +0.128 [0.096, 0.160] | +0.114 [0.102, 0.127] | +0.178 [0.133, 0.226] | +0.190 [0.151, 0.236] | +0.186 [0.127, 0.260] | +0.263 [0.221, 0.300] |
+| U2 | 0.583 [0.464, 0.676] | 0.571 [0.427, 0.747] | 0.571 [0.473, 0.665] | 0.596 [0.493, 0.706] | 0.810 [0.776, 0.868] | 0.736 [0.623, 0.844] |
+| U3 | +0.086 [0.063, 0.107] | +0.057 [0.043, 0.070] | +0.133 [0.093, 0.175] | +0.130 [0.091, 0.174] | +0.115 [0.105, 0.124] | +0.135 [0.096, 0.173] |
+| O1, one after another | +0.0108, people +0.0007 [-0.0205, 0.0185] | +0.0055, people +0.0012 [-0.0059, 0.0246] | +0.0168, people +0.0211 [0.0083, 0.0362] | +0.0168, people +0.0176 [0.0033, 0.0262] | +0.0245, people +0.0152 [-0.0040, 0.0284] | +0.0136, people +0.0123 [0.0018, 0.0242] |
+| O1, at people's places | +0.0071 [0.0037, 0.0105] | +0.0047 [0.0038, 0.0056] | +0.0126 [0.0115, 0.0138] | +0.0113 [0.0109, 0.0117] | +0.0192 [0.0183, 0.0201] | +0.0115 [0.0098, 0.0133] |
+| O2, one after another | +0.0262, people +0.0012 [-0.0208, 0.0333] | +0.0217, people +0.0153 [-0.0002, 0.0283] | +0.0275, people +0.0403 [0.0260, 0.0534] | +0.0279, people +0.0225 [0.0150, 0.0313] | +0.0275, people +0.0277 [0.0204, 0.0372] | +0.0267, people +0.0318 [0.0179, 0.0457] |
+| O2, at people's places | +0.0295 [0.0243, 0.0351] | +0.0202 [0.0179, 0.0227] | **+0.0241 [0.0221, 0.0262]** | +0.0245 [0.0236, 0.0254] | +0.0255 [0.0241, 0.0269] | +0.0247 [0.0223, 0.0273] |
+
+On the choosing part S1 is 0.076 [0.050, 0.106], S2 0.047 [0.037, 0.058], S3 0.020 [0.009, 0.030], S4 0.041 [0.019, 0.062], K1
+0.761; 0.994; 0.010, K2 0.983 [0.977, 0.988]; 0.980 [0.972, 0.988]. On the 92 S1 is 0.142 [0.130, 0.154] and S2 0.066 [0.048,
+0.082]. On all cells with marks that had been read S1 is 0.070 [0.059, 0.082], S2 0.037 [0.033, 0.042], S3 0.017 [0.011, 0.024]
+(136 objects, above 0 for 92) and S4 0.030 [0.018, 0.044] (136 objects, above 0 for 93).
+
+**Data to confirm on** (`bench/cr_tenth.py`). Only names, numbers and counts were looked at before this was written.
+
+- *English:* 100 students of acting and 104 professional actors, ten objects each, one use after the other (Dumas, Doherty and
+  Organisciak 2020, 10.1371/journal.pone.0240728; [data](https://zenodo.org/records/3899579)). 16,849 answers, 7,177 of which
+  name a thing. Nobody marked single answers. The 92 people of the same study who do not act had been read in the first rounds.
+  They serve to rehearse (`control`).
+- *Chinese:* 214 people, three minutes for each of five objects (Liu, Li, Zhou, Teng and Hao 2026;
+  [data](https://zenodo.org/records/23674034)). 6,675 answers, 2,539 of which name a thing, all of them with the marks of five
+  raters.
+- *How new they are.* The people are new, and most of the objects are not: others had been read on all of them. No judge learned
+  from marks for these answers. Of the Chinese answers many are short, and the same words stand in what was read before, a
+  balloon's in 117 of 628 different ones, a bottle's in 453 of 854. Of those of five signs and more hardly any.
+- *Is the order of the Chinese answers the order they were written in?* The file does not say so. It numbers them through,
+  person after person. They are not sorted by text, by length or by what they were counted as.
+
+**What is measured otherwise than in the ninth round.**
+
+- *O1 and O2 have to be met in two ways.* Every idea of the crowd is a thing. Many answers of people are none ("hit somebody
+  with it"), and they leave gaps in the numbers of a list, so the same rise counts as a smaller one per place with people. That
+  was found after the ninth round's miss. So the simulated lists are now held against people's in both ways: as many ideas as
+  the person named things, one after another, as in the rounds before, and the ideas at the very places where the person named a
+  thing. A criterion counts as met only if both are.
+- *How hard that is.* Of 1,500 draws of 14 objects out of the lists read before, some hundred lists each, the engine as it is
+  now would meet O1 in both ways in 94 of 100 and O2 in 89 of 100, both of them in 84. But ten of the 14 objects come from the
+  study of the actors, and in the 92 of its people who had been read two ideas in a row are more alike (+0.032) than in all
+  lists together (+0.025). If the others are as these were, it is 93, 82 and 76 of 100. *For O1 the test is not sharp.* The
+  engine of the ninth round, whose rise is known to be too steep, would meet it in 67 of 100 draws of the first kind and in 76
+  of the second. So the ninth round's engine writes lists for the same people, too, and the record will say which of the two
+  comes nearer (`bench/creative_before.py`).
+- *U5* rests on the thinker, which is the one of the ninth round. So the cells that nobody had read before it was made are now
+  nine, four of the ninth round's and the five Chinese ones. It is met if the interval over all marked cells is above 0 and the
+  estimate over these nine is, too. The five alone are reported.
+- *S3 and S4* are decided on all marked cells, as before, 163 cells of 137 objects now. Only adhesive tape is a new object, the
+  other four Chinese cells add answers to objects that had marks.
+- *K1 and K2* need no answers. They are asked of the 14 objects of this round and of the 25 of the list `unasked`, as in the
+  ninth.
+
+**What is asked, what counts as a pass and what is expected.** The marks are those of the ninth round.
+
+| | pass | read before | expected, and how likely a pass is |
+|---|---|---|---|
+| U1 the crowd covers its own object's answers more than others' | interval above 0 | +0.128 [0.096, 0.160]; the 92 +0.263 [0.221, 0.300] | +0.21, 0.99 |
+| U2 as a part of what half of the people cover, cells of 100 answers and more | 0.50 | 0.583 [0.464, 0.676]; the 92 0.736 [0.623, 0.844]; the sixth round's part, most of it Chinese, 0.571 [0.427, 0.747] | 0.68, 0.96 |
+| U3 crowd and popular list together more than the popular alone | above 0 | +0.086 [0.063, 0.107]; the 92 +0.135 [0.096, 0.173] | +0.11, 0.98 |
+| U5 the thinker's ideas marked higher than any thing people named | above 0, on the nine cells unread when it was made the estimate | as in the ninth round, all marked cells +0.166 [0.079, 0.242], its four unread ones +0.345 | +0.16, on the nine +0.2, 0.93 |
+| S1 covered less without three of four ways to search | above 0 | 0.076 [0.050, 0.106]; the 92 0.142 [0.130, 0.154] | 0.12, 0.99 |
+| S2 fewer ideas that people had without the judge | above 0 | 0.047 [0.037, 0.058]; the 92 0.066 [0.048, 0.082] | 0.06, 0.99 |
+| S3 marked lower without the value | above 0 | 0.020 [0.009, 0.030]; all cells read so far 0.017 [0.011, 0.024] | 0.017, 0.98 |
+| S4 marked lower without the switch | above 0 | 0.041 [0.019, 0.062]; all cells read so far 0.030 [0.018, 0.044] | 0.030, 0.98 |
+| K1 `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.761; 0.994; 0.010; the 25 of `unasked` 0.756; 0.994; 0.009 | the same, 0.98 |
+| K2 `originality`: distance left; ideas left | interval below 1; 0.97 to 1.03 | 0.983 [0.977, 0.988]; 0.980 [0.972, 0.988]; the 25 of `unasked` 0.986 [0.982, 0.989]; 0.995 [0.987, 1.003] | 0.985; 0.99, 0.97 |
+| O1 rise of originality with every idea: the crowd inside people's interval, and above 0 where people are, in both ways | as said, twice | +0.0108, people +0.0007 [-0.0205, 0.0185], at people's places +0.0071; the 92 +0.0136, people +0.0123 [0.0018, 0.0242], at people's places +0.0115 | +0.013, people +0.011, 0.93 |
+| O2 likeness of neighbouring ideas: the same | as said, twice | +0.0262, people +0.0012 [-0.0208, 0.0333], at people's places +0.0295; the 92 +0.0267, people +0.0318 [0.0179, 0.0457], at people's places +0.0247 | +0.026, people +0.028, 0.82 |
+
+L1 to L4 and B1 to B4 are not in the table. For these eight the ninth round's reading counts, for the reason given above, and all
+of them were met there.
+
+The last number of a row is my guess of how likely a pass is, for O1 and O2 taken from the draws above. If the twelve had nothing
+to do with each other, all would be met in 59 of 100 cases, and 11.5 of them on the average. The likeliest miss is O2, then O1 and
+U5.
+
+The whole reading was run on scrambled answers first, dealt out anew over the objects of a language, to see that the code gets
+through. It did.
+
+What a miss would mean is as in the rounds before. For O1 and O2: that ways drawn as people take them and running dry are not what
+makes people's later ideas more original and neighbouring ones alike, or not all of it.
+
+Reported without a mark: U4; the crowd's list against the popular one; O1 and O2 by language; the ninth round's engine on the same
+lists; what the rounds before had confirmed on, once more.
