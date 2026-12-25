@@ -6,21 +6,21 @@
     python bench/creative_settings.py new        how original people find an idea, from their marks
     python bench/creative_settings.py sure       from fit to the chance that a word is the answer
     python bench/creative_settings.py uses       does an object do as a thing, from the blind raters' marks
-    python bench/creative_settings.py like       does it make sense that a thing has a quality, from the same and from Fig-QA
+    python bench/creative_settings.py like       does it make sense that a thing has a quality, from the same
 
 Needs numpy, which the brain itself does not.
 """
 
 import argparse
 import collections
-import hashlib
 import json
 import math
 import random
 import statistics
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
@@ -29,13 +29,13 @@ import numpy as np
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
-from build_creative import marked, original
-from cr_figures import likenesses
-from creative_answers import thing
+from build_creative import RATED, RATED_LIKES, marked, original, rated, yes
+from creative_answers import KEPT, thing
 from creative_crowd import twice
 from run_creative import OUT, correlation, life, memory, questions, three, under_curve
 
 from brain.calc.creative import apart, judge, liken, link, people, think, uses
+from brain.calc.creative.memory import Memory
 
 
 def logistic(x: np.ndarray, y: np.ndarray, small: float = 1.0, much: np.ndarray | float = 1.0) -> np.ndarray:
@@ -196,15 +196,18 @@ def learn_sure(pool) -> None:
     print("   learned:", tuple(round(float(v), 2) for v in b))
 
 
-# ---- uses
+# ---- uses and likenesses
 
-SMALL = 10.0  # keeps the weights small, in marks
-LAST = ("rating_strangers", "rating_judged", "rating_likes_fresh")  # the blind lists that confirm the numbers in the code; nothing is learned from them
+LAST: tuple[str, ...] = ()  # the blind lists that confirm the numbers; nothing is learned from them
+FOLDS = 10
+NOTICE = "# Marks of blind raters, two language models, from runs/creative: the share of them who say that {}.\n"
+SURE = 0.75  # share of the raters from which on an idea counts as one that works
+Marks = dict[tuple[str, str], float]  # what was asked and the name of a thing, and the share of the raters who say yes
 
 
-def judged() -> dict[tuple[str, int], float]:
-    """Would the object do as the thing, 0 to 1: the mean of the blind raters, for every idea of an engine and of the lists it
-    was held against, in all rounds."""
+def judged() -> Marks:
+    """Would the object do as the thing: the mean of the blind raters, for every idea of an engine and of the lists it was held
+    against, in all rounds. Nothing about the objects that are kept to check it."""
     m, got = memory(), collections.defaultdict(list)
     rows = [(o, t, works) for o, t, works, _ in json.loads((OUT / "marks.json").read_text(encoding="utf-8"))]
     for path in sorted(OUT.glob("rating_*.json")):
@@ -212,78 +215,78 @@ def judged() -> dict[tuple[str, int], float]:
             for o, text, _, *raters in json.loads(path.read_text(encoding="utf-8"))["marks"]:
                 rows.append((o, text if text in m.ids else thing(text, m.ids), statistics.fmean(works for works, _ in raters)))
     for o, t, works in rows:
-        if m.ids.get(t) in m.things:
-            got[o, m.ids[t]].append(works)
+        if m.ids.get(t) in m.things and m.find(o) and m.texts[m.find(o)] not in KEPT:
+            got[m.texts[m.find(o)], t].append(works)
     return {k: statistics.fmean(v) for k, v in got.items()}
 
 
-def learn_uses(pool) -> None:
-    m, marks = memory(), judged()
-    names = list(uses.WORKS)[1:]
-    x = np.array([[uses.clues(m, m.find(o), t)[k] for k in names] for o, t in marks])
-    owner, y = np.array([o for o, _ in marks]), np.array([float(w >= 0.75) for w in marks.values()])
-    middle, wide = x.mean(0), x.std(0)
-    z = (x - middle) / wide
-    chance, areas = np.zeros(len(y)), []
-    for o in sorted(set(owner)):
-        here = owner == o
-        *b, start = logistic(z[~here], y[~here], SMALL)
-        chance[here] = 1 / (1 + np.exp(-(z[here] @ np.array(b) + start)))
-        if 2 < y[here].sum() < here.sum() - 2:
-            areas.append(under_curve(list(chance[here & (y == 1)]), list(chance[here & (y == 0)])))
-    *b, start = logistic(z, y, SMALL)
-    b = np.array(b) / wide
-    print("works in the code:", uses.WORKS)
-    print("   learned:", {"start": round(float(start - b @ middle), 2)} | {k: round(float(v), 2) for k, v in zip(names, b)}, f"from {len(y)} ideas for {len(set(owner))} objects")
-    print(f"   area on objects left out {under_curve(list(chance[y == 1]), list(chance[y == 0])):.3f}, within an object {statistics.fmean(areas):.3f}")
-    print("   works, of those it finds so sure:", {c: (round(float(y[chance >= c].mean()), 2), int((chance >= c).sum())) for c in (0.5, 0.6, 0.7, 0.8, 0.9)})
-
-
-# ---- like
-
-LITTLE = 2.0  # keeps the weights small, in marks
-FAR = 0.3  # what a likeness out of Fig-QA counts, a mark being one: they are easier, the thing has the quality or its opposite
-
-
-def likes() -> list[tuple[str, str, str, float]]:
-    """A quality, what has it, a thing, and whether it makes sense that it is a likeness, 0 to 1: the mean of the blind raters,
-    for all that an engine or people came up with."""
-    rows = [tuple(r) for r in json.loads((OUT / "marks_likes.json").read_text(encoding="utf-8"))]
+def liked() -> Marks:
+    """Does it make sense that what has the quality ("slow train") is like the thing, for all that an engine or people came up with."""
+    m, got = memory(), collections.defaultdict(list)
+    rows = [(f"{quality} {topic}".strip(), t, fits) for quality, topic, t, fits in json.loads((OUT / "marks_likes.json").read_text(encoding="utf-8"))]
     for path in sorted(OUT.glob("rating_likes_*.json")):
         if "choosing" not in path.name and path.stem not in LAST:  # the choosing ones are in the first file
-            for beginning, name, _, *raters in json.loads(path.read_text(encoding="utf-8"))["marks"]:
-                quality, _, topic = beginning.removeprefix("The ").rpartition(" ")[0].partition(" ")
-                rows.append((quality, topic, name, statistics.fmean(fits for fits, _ in raters)))
-    return rows
+            for beginning, t, _, *raters in json.loads(path.read_text(encoding="utf-8"))["marks"]:
+                rows.append((beginning.removeprefix("The ").rpartition(" ")[0], t, statistics.fmean(fits for fits, _ in raters)))
+    for question, t, fits in rows:
+        if m.ids.get(t) in m.things and m.find(question.partition(" ")[0]):
+            got[question, t].append(fits)
+    return {k: statistics.fmean(v) for k, v in got.items()}
+
+
+@dataclass(frozen=True)
+class Taught:
+    path: Path  # the table the build learns from
+    says: str  # what a rater says yes to
+    marks: Callable[[], Marks]
+    works: Callable[[Memory, int, int], float]
+
+
+TAUGHT = {
+    "works": Taught(RATED, "the object would do as the thing", judged, uses.works),
+    "sense": Taught(RATED_LIKES, "it makes sense to liken the one to the other", liked, liken.works),
+}
+
+
+def by_the_rest(job: tuple[str, int]) -> list[tuple[tuple[int, int, str], float]]:
+    """The chances of the ideas for a tenth of the questions, by what the marks for the others teach."""
+    (name, part), m = job, memory()
+    taught, marks = TAUGHT[name], rated(m, TAUGHT[name].path)
+    asked = sorted({question for *_, question in marks})
+    fold = {q: n % FOLDS for n, q in enumerate(random.Random(0).sample(asked, len(asked)))}
+    m.about[name] = yes(m, {k: y for k, y in marks.items() if fold[k[2]] != part}, name)
+    judge.mark.cache_clear()
+    uses.works.cache_clear()
+    return [((about, t, q), taught.works(m, about, t)) for about, t, q in marks if fold[q] == part]
+
+
+def learn_marks(name: str, pool) -> None:
+    m, taught, ideas = memory(), TAUGHT[name], collections.defaultdict(list)
+    for (question, t), share in taught.marks().items():
+        ideas[question].append(f"{t} {share:.3g}")
+    table = NOTICE.format(taught.says) + "".join(f"{q}\t{', '.join(sorted(ideas[q]))}\n" for q in sorted(ideas))
+    same = taught.path.exists() and taught.path.read_text(encoding="utf-8") == table
+    print(f"{taught.path.name} is", "up to date" if same else "written anew: build the memory again")
+    taught.path.write_text(table, encoding="utf-8")
+    marks = rated(m, taught.path)
+    chance = {k: p for part in pool.map(by_the_rest, [(name, n) for n in range(FOLDS)]) for k, p in part}
+    area = lambda keys: under_curve([chance[k] for k in keys if marks[k] >= SURE], [chance[k] for k in keys if marks[k] < SURE])
+    of = collections.defaultdict(list)
+    for k in marks:
+        of[k[2]].append(k)
+    within = [area(keys) for keys in of.values() if 1 < sum(marks[k] >= SURE for k in keys) < len(keys) - 1]
+    if name in m.about:
+        print(f"{name} in the memory:", {k: round(x, 2) for k, x in m.about[name]["signs"].items()}, "start", round(m.about[name]["start"], 2))
+    print(f"   {len(marks)} ideas for {len(of)} questions, on questions left out: area {area(list(marks)):.3f}, within a question {statistics.fmean(within):.3f}")
+    print("   yes, of those it finds so sure:", {c: (round(statistics.fmean(sure), 2), len(sure)) for c in (0.5, 0.6, 0.7, 0.8, 0.9) if (sure := [marks[k] for k, p in chance.items() if p >= c])})
+
+
+def learn_uses(pool) -> None:
+    learn_marks("works", pool)
 
 
 def learn_like(pool) -> None:
-    m, marks, others = memory(), likes(), likenesses(memory(), False)
-    names = list(liken.WORKS)[1:]
-    clues = lambda quality, thing: [liken.clues(m, quality, thing)[k] for k in names]
-    x, far = np.array([clues(m.find(q), m.ids[t]) for q, _, t, _ in marks]), np.array([clues(f.quality, f.thing) for f in others])
-    y, told = np.array([r[3] for r in marks]), np.array([float(f.so) for f in others])
-    middle, wide = (both := np.vstack([x, far])).mean(0), both.std(0)
-    z, far = (x - middle) / wide, (far - middle) / wide
-    counts = lambda n, k: np.r_[np.ones(n), np.full(k, FAR)]
-
-    def without(owner: np.ndarray, rows: np.ndarray, learn) -> np.ndarray:
-        out = np.zeros(len(rows))
-        for one in sorted(set(owner)):
-            *b, start = learn(owner != one)
-            out[owner == one] = 1 / (1 + np.exp(-(rows[owner == one] @ np.array(b) + start)))
-        return out
-
-    beginning, fold = np.array([" ".join(r[:2]) for r in marks]), np.array([int(hashlib.sha256(f.pair.encode()).hexdigest(), 16) // 5 % 5 for f in others])
-    chance = without(beginning, z, lambda keep: logistic(np.vstack([z[keep], far]), np.r_[y[keep], told], LITTLE, counts(keep.sum(), len(far))))
-    theirs = without(fold, far, lambda keep: logistic(np.vstack([z, far[keep]]), np.r_[y, told[keep]], LITTLE, counts(len(z), keep.sum())))
-    *b, start = logistic(np.vstack([z, far]), np.r_[y, told], LITTLE, counts(len(z), len(far)))
-    b = np.array(b) / wide
-    area = lambda p, y: under_curve(list(p[y > 0.5]), list(p[y <= 0.5]))
-    print("like in the code:", liken.WORKS)
-    print("   learned:", {"start": round(float(start - b @ middle), 2)} | {k: round(float(v), 2) for k, v in zip(names, b)}, f"from {len(y)} marks and {len(told)} likenesses of Fig-QA")
-    print(f"   area on beginnings left out {area(chance, y):.3f}, on Fig-QA, pairs left out, {area(theirs, told):.3f}")
-    print("   makes sense, of those it finds so sure:", {c: (round(float(y[chance >= c].mean()), 2), int((chance >= c).sum())) for c in (0.5, 0.6, 0.7, 0.8, 0.9)})
+    learn_marks("sense", pool)
 
 
 LEARN = {"people": learn_people, "shared": learn_shared, "new": learn_new, "sure": learn_sure, "uses": learn_uses, "like": learn_like}

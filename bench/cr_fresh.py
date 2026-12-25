@@ -47,7 +47,7 @@ class Given:
     asked: str
     object: str
     person: str
-    place: int | None  # the person's first answer for the object is 1; only the students' order is known
+    place: int | None  # the person's first answer for the object is 1; None where nobody knows
     answer: str
     mark: float | None = None  # originality, in spreads of the rater's marks, mean of the raters
     useful: float | None = None  # how useful the raters found it, 0 to 5
@@ -68,7 +68,12 @@ def students() -> Iterator[Given]:
 
 
 def scored(asked: str, *files: str) -> Iterator[Given]:
-    """A study's answers. Its files hold the same rows, each with the marks of one rater. A zero says that it is no use."""
+    """A study's answers. Each file holds all of them with the marks of one rater, where a zero says that it is no use. The
+    answers were numbered as they came in, and the parts of one that was split once more after a dot: "817", "817.1".
+
+    What belongs together is told by the numbers and not by the rows: in the second file for one brick the column with the
+    English text was sorted apart from the rest. So the text is that of the first file. One file for a towel lost the dots.
+    Where several answers have one number nobody can tell whose marks are whose, and they get none."""
     tables = []
     for n, name in enumerate(files, 1):
         with open(SRC / name, encoding="utf-8", errors="replace", newline="") as f:
@@ -80,12 +85,21 @@ def scored(asked: str, *files: str) -> Iterator[Given]:
             if mark:
                 marks[r["object"]].append(mark)
         spreads.append({o: (statistics.fmean(v), statistics.stdev(v)) for o, v in marks.items()})
-    for both in zip(*tables):
-        r = both[0][0]
-        if any(other["response_id"] != r["response_id"] for other, *_ in both):
-            raise ValueError(f"{files}: not the same rows")
-        marks = [(mark - s[r["object"]][0]) / s[r["object"]][1] for (_, mark, _), s in zip(both, spreads) if mark]
-        yield Given(asked, r["object"], r["respondent_id"], None, r["translated_response"], statistics.fmean(marks) if marks else None, statistics.fmean(u for *_, u in both))
+    digits = lambda r: r["response_id"].replace(".", "")
+    dotted = {digits(r): r["response_id"] for rows in tables for r, *_ in rows if "." in r["response_id"]}
+    given = [{digits(r): (mark, useful) for r, mark, useful in rows} for rows in tables]
+    if any(marked.keys() != given[0].keys() for marked in given):
+        raise ValueError(f"{files}: not the same answers")
+    rows, place, wrote = [r for r, *_ in tables[0]], {}, collections.Counter()
+    many = collections.Counter(map(digits, rows))
+    for n in sorted(range(len(rows)), key=lambda n: tuple(map(int, dotted.get(digits(rows[n]), rows[n]["response_id"]).split(".")))):
+        wrote[who := (rows[n]["respondent_id"], rows[n]["object"])] += 1
+        place[n] = wrote[who]
+    for n, r in enumerate(rows):
+        both = [marked[digits(r)] for marked in given] if many[digits(r)] == 1 else []
+        marks = [(mark - s[r["object"]][0]) / s[r["object"]][1] for (mark, _), s in zip(both, spreads) if mark]
+        useful = statistics.fmean(u for _, u in both) if both else None
+        yield Given(asked, r["object"], r["respondent_id"], place[n], r["translated_response"], statistics.fmean(marks) if marks else None, useful)
 
 
 @lru_cache(maxsize=1)

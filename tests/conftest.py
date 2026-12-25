@@ -8,7 +8,6 @@ import pytest
 
 from brain import DATA_DIR
 from brain.__main__ import main
-from brain.calc.creative import liken, uses
 from brain.calc.creative.memory import INDEX, LAYOUT, SCHEMA, blob, unit
 
 
@@ -73,6 +72,7 @@ MORE = {  # what "a slow train" needs on top. text: share as a noun, WordNet's f
 LIKE = [  # kind, from, to, strength
     ("assoc", "slow", "tram", 0.3), ("assoc", "tram", "slow", 0.5), ("prop", "tram", "slow", 0.6), ("as", "slow", "tram", 80), ("assoc", "slow", "snail", 0.05),
     ("as", "slow", "snail", 80), ("as", "slow", "devil", 900), ("as", "hard", "stone", 80), ("as", "hard", "devil", 80), ("as", "hardened", "anvil", 9000), ("as", "hardened", "devil", 5000),
+    ("sim", "train", "anvil", 200), ("sim", "train", "stone", 20), ("sim", "house", "stone", 5000), ("sim", "train", "snail", 12),  # "the train looked like an anvil", "the house looked like a stone"
     *((kind, *(pair if kind == "assoc" else pair[::-1]), 0.9) for kind in ("assoc", "prop") for pair in (("slow", w) for w in ("speed", "granny", "wetter", "night train"))),
 ]
 QUALITIES = [  # Korean, part of speech, which sense of the entry, English, what it means
@@ -96,15 +96,17 @@ def alter():
     return run
 
 
-USES = {"start": 3.0, "told": 0.3, "own": 2.0, "served": 0.6, "alike": 0.3, "turned": 0.4, "fits": 1.0, "common": -0.8}  # what the judges go by here, whatever
-LIKENESSES = {"start": 1.0, "known": 0.3, "said": 0.3, "rather": 0.3, "nearer": 2.5, "close": -7.5}  # they last learned from people
+JUDGES = {  # what they go by here, whatever they last learned from people
+    "new": {"start": -1.0, "signs": {"goes": -0.1, "common": -0.1, "solid": 0.1, "near": -0.6, "known": -1.2, "fits": -0.7, "much": 0.8}, "meaning": [0.0] * 5},
+    "works": {"start": 3.3, "signs": {"told": 0.3, "own": 2.0, "served": 0.6, "alike": 0.3, "turned": 0.4, "fits": 1.0, "common": -0.8}, "pairs": [[0.0] * 5] * 5},
+    "sense": {"start": 1.0, "signs": {"known": 0.3, "said": 0.3, "rather": 0.3, "nearer": 2.5, "close": -7.5}, "pairs": [[0.0] * 5] * 5},
+}
+EASY = {"anvil": 2.0, "doorstop": 1.0}  # what anything does as here, standard deviations above the average thing
 
 
 @pytest.fixture
-def memory_file(tmp_path, monkeypatch):
+def memory_file(tmp_path):
     """A memory for creative thinking that is small enough to check by hand."""
-    monkeypatch.setattr(uses, "WORKS", USES)
-    monkeypatch.setattr(liken, "WORKS", LIKENESSES)
     path = tmp_path / "memory.sqlite"
     db = sqlite3.connect(path)
     db.executescript(SCHEMA + INDEX)
@@ -120,11 +122,10 @@ def memory_file(tmp_path, monkeypatch):
     db.executemany("insert into served values (?, ?, ?, ?)", [(who, ids[a], ids[b], n) for who, a, b, n in SERVED])
     told = [(a, b, n) for who, a, b, n in SERVED if who == "text"]
     rare = lambda t: math.log(40 / (1 + sum(b == t for _, b, _ in told)))  # as if forty things had served as something
-    db.executemany("insert into thing values (?, ?, ?, ?)", [
-        (ids[t], math.hypot(*profile(vectors[t])), rare(t), math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == t))) for t in THINGS
+    db.executemany("insert into thing values (?, ?, ?, ?, ?)", [
+        (ids[t], math.hypot(*profile(vectors[t])), rare(t), math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == t)), EASY.get(t, 0.0)) for t in THINGS
     ])
-    marks = {"start": -1.0, "signs": {"goes": -0.1, "common": -0.1, "solid": 0.1, "near": -0.6, "known": -1.2, "fits": -0.7, "much": 0.8}, "meaning": [0.0] * 5}
-    db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in {"layout": LAYOUT, "middle": middle, "new": marks}.items()])
+    db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in {"layout": LAYOUT, "middle": middle, **JUDGES}.items()])
     db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in KOREAN.items()])
     db.executemany("insert into ko values (?, '명사', ?, ?, ?, '', ?, ?)", [(ko, level, sense, en, gloss, en) for ko, level, sense, en, gloss in SENSES])
     nouns = {ko: n for n, ko in enumerate(("김치", "된장", "배추", "부대", "찌개"), len(ids) + 1)}
@@ -144,7 +145,7 @@ def likeness_file(memory_file):
         (n, w, noun, cat, blob(unit(list(map(float, v))))) for n, (w, (noun, cat, v)) in enumerate(MORE.items(), first)
     ])
     ids = dict(db.execute("select text, id from word"))
-    db.executemany("insert into thing values (?, 1, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
+    db.executemany("insert into thing values (?, 1, 0, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
     db.executemany("insert into edge values (?, ?, ?, ?)", [(kind, ids[a], ids[b], w) for kind, a, b, w in LIKE])
     db.execute("insert into name values (?, '기차')", (ids["train"],))
     db.executemany("insert into ko values (?, ?, 1, ?, ?, '', ?, ?)", [(ko, pos, sense, en, gloss, en) for ko, pos, sense, en, gloss in QUALITIES])

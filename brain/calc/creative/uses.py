@@ -28,9 +28,9 @@ from brain.calc.creative.think import TASTE, Mind, Task, soft, strength, think
 SHOWN = {"text": ("text", "like"), "people": ("told", "people"), "traits": ("made", "part", "prop")}  # the kinds of reason a way goes by
 WIDE = 300  # things a way brings to mind at most
 NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of people, so that a thing only one of them knows comes to mind, too
-WORKS = {"start": 2.85, "told": 0.35, "own": 1.77, "served": 0.59, "alike": 0.26, "turned": 0.38, "fits": 0.99, "common": -0.78}  # learned by bench/creative_settings.py
 NEWER = 5.0  # how much more an idea is worth the more original it is
-GENERAL = 0.6  # and how much less original it counts when it is what people turn anything into, on the same scale
+PULL = 80.0  # one use brings the next to mind, more than one word does the next where all are to differ
+EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
 
 
 @dataclass(frozen=True)
@@ -117,10 +117,15 @@ def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
     }
 
 
+def odds(memory: Memory, object: int, thing: int) -> float:
+    """For the object doing as the thing against its not doing so, a natural logarithm."""
+    return judge.scored(judge.mark(memory, "works", object), clues(memory, object, thing), memory.vector(thing))
+
+
 @lru_cache(maxsize=1 << 18)
 def works(memory: Memory, object: int, thing: int) -> float:
     """Chance that the object would do as the thing."""
-    return soft(WORKS["start"] + sum(WORKS[k] * x for k, x in clues(memory, object, thing).items()))
+    return soft(odds(memory, object, thing))
 
 
 def new(memory: Memory, object: int, thing: int) -> float:
@@ -128,15 +133,10 @@ def new(memory: Memory, object: int, thing: int) -> float:
     return judge.new(memory, object, memory.texts[thing])
 
 
-def general(memory: Memory, thing: int) -> float:
-    """0 for an idea nobody has for any object, 1 for the one people have for the most objects."""
-    return math.log1p(memory.turned.get(thing, 0)) / math.log1p(memory.most)
-
-
 def worth(memory: Memory, object: int, thing: int, noticed: bool = True) -> float:
-    """What the thing is worth as a use of the object, 0 to 1: the more original the more, and the less the more general it
-    is. Where nobody notices that, what works best is worth most."""
-    return soft(NEWER * (new(memory, object, thing) - GENERAL * general(memory, thing))) if noticed else works(memory, object, thing)
+    """What the thing is worth as a use of the object, 0 to 1: the more original the more, and the less the more easily any
+    other object does as it. Where nobody notices that, what works best is worth most."""
+    return soft(NEWER * (new(memory, object, thing) - EASY * memory.easy[thing])) if noticed else works(memory, object, thing)
 
 
 def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
@@ -169,7 +169,7 @@ def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng
     """Ideas in the order they are said. Besides what `think` knows, "new" can be cut: that an idea is new counts for nothing."""
     task = Task(
         fields(memory, object), lambda t: worth(memory, object, t, "new" not in cut), lambda a, b: like(memory, a, b),
-        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t), TASTE,
+        lambda t: memory.out("assoc", t), lambda t: works(memory, object, t), TASTE, PULL,
     )
     found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, new(memory, object, f.word)) for f in found if f.said]

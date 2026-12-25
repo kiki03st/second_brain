@@ -27,7 +27,7 @@ from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 Field = Mapping[int, float]  # things and how strongly they come to mind
-PULL = 30.0  # how much more easily something comes to mind when everyone says it after the thing before
+PULL = 30.0  # how much more easily something comes to mind when everyone says it after the thing before, one word after another
 WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch once something was found
 ROOT = 0.75  # how fast strength grows with the counts, 1 being as fast as they do
 NEAR = 6.0  # how much more easily something comes to mind that is neither the same nor unrelated
@@ -50,6 +50,7 @@ class Task:
     leads: Callable[[int], Field] = lambda thing: {}  # what a thing makes people think of, shares of people
     works: Callable[[int], float] | None = None  # how well a thing works, 0 to 1, where that is not all it is worth
     taste: float = 0.0  # how far people are apart in both; 0 where one thing is right for everybody
+    pull: float | None = None  # how strongly what just came to mind pulls what goes with it, where that is not PULL
 
 
 @dataclass(frozen=True)
@@ -61,11 +62,12 @@ class Find:
     said: bool
 
 
-def strength(counts: Sequence[float], near: float) -> float:
+def strength(counts: Sequence[float], near: float, weights: Sequence[float] = (), pull: float = NEAR) -> float:
     """How strongly something comes to mind. Every cue multiplies what the others say (Hills, Jones and Todd 2012). The counts
-    do so by their geometric mean, less and less the larger they are, and nearness of meaning the most half way between
-    unrelated and the same."""
-    return math.prod(counts) ** (ROOT / len(counts)) * math.exp(NEAR * near * (1.0 - near))
+    do so by their geometric mean, or each by the power given for it, less and less the larger they are, and nearness of
+    meaning the most half way between unrelated and the same."""
+    counted = math.prod(n**w for n, w in zip(counts, weights, strict=True)) if weights else math.prod(counts) ** (ROOT / len(counts))
+    return counted * math.exp(pull * near * (1.0 - near))
 
 
 def draw(field: Field, n: int, gain: float, rng: random.Random | None) -> list[int]:
@@ -117,7 +119,7 @@ def think(
             for thing in ((last,) if last else ()) + tuple(stuck):
                 for w, share in task.leads(thing).items():
                     pull[w] = pull.get(w, 0.0) + share
-            field = field | {w: field[w] * (1.0 + PULL * p) for w, p in pull.items() if w in field}
+            field = field | {w: field[w] * (1.0 + (PULL if task.pull is None else task.pull) * p) for w, p in pull.items() if w in field}
         now += 1
         batch = draw(field, mind.reach, mind.gain * (1 + wide) ** -WIDER, rng)
         for w in batch:

@@ -19,7 +19,7 @@ create table edge (kind text, a integer, b integer, w real, primary key (kind, a
 create table use (word integer, text text, source text);
 create table ko (text text, pos text, level integer, sense integer, en text, gloss_en text, gloss_ko text, english text);
 create table name (word integer primary key, ko text);
-create table thing (word integer primary key, size real, rare real, jobs real);
+create table thing (word integer primary key, size real, rare real, jobs real, easy real);
 create table served (source text, thing integer, use integer, n integer, primary key (source, thing, use)) without rowid;
 create table skill (action text primary key, vec blob, spread real);
 create table about (key text primary key, value text);
@@ -32,7 +32,7 @@ create index ko_text on ko (text);
 create index ko_en on ko (en);
 """
 
-LAYOUT = 7  # goes up when the tables or what stands in them change, so that an older file is told from a new one
+LAYOUT = 8  # goes up when the tables or what stands in them change, so that an older file is told from a new one
 Vector = list[float]
 SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
 MADE, ATTRIBUTE, PERSON = 6, 7, 18  # WordNet's fields of nouns for things people made, for colours, sizes and the like, and for people
@@ -70,8 +70,9 @@ class Memory:
         self.things: dict[int, float] = {}  # what an object could stand in for, with the size of what one can do with it
         self.rare: dict[int, float] = {}  # the fewer things served as it the more it tells
         self.length: dict[int, float] = {}  # of the row of what it served as itself
-        for i, *known in self.db.execute("select word, size, rare, jobs from thing"):
-            self.things[i], self.rare[i], self.length[i] = known
+        self.easy: dict[int, float] = {}  # how easily anything does as it: 0 is the average thing, 1 a standard deviation above it
+        for i, *known in self.db.execute("select word, size, rare, jobs, easy from thing"):
+            self.things[i], self.rare[i], self.length[i], self.easy[i] = known
         self.skills: dict[str, Vector] = {}
         self.spread: dict[str, float] = {}
         for action, v, spread in self.db.execute("select action, vec, spread from skill order by action"):
@@ -177,11 +178,6 @@ class Memory:
     def turned(self) -> dict[int, int]:
         """Answers of people that turn anything at all into the thing."""
         return dict(self.db.execute("select use, sum(n) from served where source = 'people' group by use"))
-
-    @cached_property
-    def most(self) -> int:
-        """The same of the thing people turn the most into."""
-        return max(self.turned.values(), default=1)
 
     @cached_property
     def compared(self) -> float:

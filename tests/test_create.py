@@ -194,7 +194,7 @@ def test_a_likeness_shows_how_well_it_goes_how_far_it_is_and_who_says_so(ask):
     code, out, err = ask("like", "느린", "기차")
     assert (code, err) == (0, "")
     assert out.startswith("물음  느린(slow) 기차(train)의 비유\n  뜻  slow  움직임이 빠르지 않다.\n  뜻  train  선로 위를 달리는 차.\n역할  ")
-    assert "  1  snail  어울릴 확률 0.87  거리 1.00  웹 글이 그렇게 견준 횟수 80, 그 성질에서 이것을 떠올린 사람 5%\n" in out
+    assert "  1  snail  어울릴 확률 0.87  거리 1.00  웹 글이 그렇게 견준 횟수 80, 웹 글이 이것에 빗댄 횟수 12\n" in out
     assert "  2  tram  어울릴 확률 0.89  거리 0.30  웹 글이 그렇게 견준 횟수 80, 그렇다고 설명한 사람 60%\n" in out
 
 
@@ -204,7 +204,8 @@ def test_as_many_likenesses_as_were_asked_for(ask):
 
 def test_a_reason_too_weak_to_print_is_none(cli, likeness_file, alter):
     weak = "update edge set w = 0.004 where kind = 'assoc' and a = (select id from word where text = 'slow') and b = (select id from word where text = 'snail')"
-    out = cli("create", "--memory", str(alter(likeness_file, weak)), "like", "느린", "기차")[1]
+    unlikened = "delete from edge where kind = 'sim' and b = (select id from word where text = 'snail')"
+    out = cli("create", "--memory", str(alter(likeness_file, weak, unlikened)), "like", "느린", "기차")[1]
     assert "  1  snail  어울릴 확률 0.87  거리 1.00  웹 글이 그렇게 견준 횟수 80, 뜻이 가까움 0.30\n" in out
 
 

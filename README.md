@@ -97,7 +97,10 @@ brain/data/
   roles/<role>.toml              every other file: one circuit role (sensory_processing.toml first)
   creative/served.tsv            generated: what served as what in web text, out of C4 (ODC-BY 1.0)
   creative/similes.tsv           generated: what is said to be as something as what in web text, out of C4 (ODC-BY 1.0)
+  creative/likened.tsv           generated: what is likened to what in web text, out of C4 (ODC-BY 1.0)
   creative/turned.tsv            generated: what people would turn a thing into, out of ATOMIC 2020 (CC-BY)
+  creative/rated.tsv             generated: how many blind raters, two language models, say that an object would do as a thing
+  creative/rated_likes.tsv       generated: how many of them say that it makes sense to liken one thing to another
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
   creative/unsaid.txt            words that are never said, chosen by hand (unsaid_ko.txt: Korean names that are not given)
   creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand (persons_ko.txt: Korean)
@@ -230,15 +233,17 @@ that the committed files match.
 
 ```
 python tools/fetch_creative.py         # reads 15 GB, keeps 1.3 GB of word norms, vectors and dictionaries in .cache/creative/src/
-python tools/build_creative.py         # .cache/creative/memory.sqlite, 4 minutes, 241 MB
+python tools/build_creative.py         # .cache/creative/memory.sqlite, 10 minutes, 254 MB
 python tools/fetch_creative.py --tests # the data of people that the benches check against
 python tools/count_served.py           # makes served.tsv again: reads 1,024 files of C4 as a stream, hours, needs a C compiler
 python tools/count_similes.py          # makes similes.tsv again, the same way
+python tools/count_likened.py          # makes likened.tsv again, the same way
 python tools/count_turned.py           # makes turned.tsv again, needs pyarrow
+python bench/creative_settings.py uses like # makes rated.tsv and rated_likes.tsv again out of runs/creative/
 ```
 
 The memory is built from public data, some of it under licences that forbid passing it on, so it
-stays out of the repository. `served.tsv` and `similes.tsv` hold counts of word pairs only. They contain
+stays out of the repository. `served.tsv`, `similes.tsv` and `likened.tsv` hold counts of word pairs only. They contain
 information from [C4](https://huggingface.co/datasets/allenai/c4), which is made available under the
 [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). `turned.tsv` holds counts out of
 [ATOMIC 2020](https://github.com/allenai/comet-atomic-2020), which is licensed under CC-BY. How well the

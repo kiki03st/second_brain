@@ -105,6 +105,58 @@ TESTS += (
     ("ocsai_judge.onnx", JUDGE + "onnx/model.onnx", "5b79e4d1a95f4626a6a7aae5f7c85e06c298328be6f85398f47a2459027a649f", "a judge of originality that learned from people's marks, Organisciak 2023, Apache-2.0"),
     ("ocsai_tokenizer.json", JUDGE + "tokenizer.json", "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66", "how it takes words apart"),
 )
+MUSE = RAW + "cssai-research/MuseScorer/ce4f6999872a8eeb9d7f632dfecf6be8e6c621f4/1_MuseRAG_annotation_generation/input_files/ideas_"
+PROLIFIC = RAW + "rebeaty/simulacrea/b0ca550bc3fab7b0a2cb31df4f428fa783ca0e53/human_data/"
+TONGUES = RAW + "simran-khanuja/Multilingual-Fig-QA/faeb20b9a00ba8f002f22b4cf1930de8b1a255ad/translate-test/"
+TESTS += (  # nobody had read these before the eighth round
+    *((f"muse_{name}.csv", f"{MUSE}{file}.csv", sha, "uses of five objects, 109 people, in the files of Bangash 2025, no licence stated") for name, file, sha in (
+        ("tire", "automobile_tire", "8bf0a1377bf78be020baca00fc898c81cab95dc2f01c6a40e693ab1193556974"),
+        ("button", "button", "736536e96de32bc1e7645abee7796ad05311012459a3e8e4ab8a67bbcbb199df"),
+        ("key", "key", "2534b36629a72a6b05cce44d19462d4ff51c1a4618ad9add162365777d802b18"),
+        ("shoe", "shoe", "5bf9f4dc55250fc1140cef67784cf7c9deec8af87cf706b8b345340fc2b5dfa2"),
+        ("pencil", "wooden_pencil", "1fbb23836efef90c544992b9a02ff88d36fb84ab78f62be208e99436980ca940"),
+    )),
+    ("prolific_uses.csv", PROLIFIC + "aut-scored-ai-cap.csv", "f317be83f915c7908cc5d34dd9a7c551dc9e4ebaf11262876855ada0df0b81c8", "uses of five objects, 241 people, simulacrea, its card: MIT"),
+    ("prolific_likes.csv", PROLIFIC + "metaphor-scored-ai.csv", "571e4bda1e1b849e5f167bcf737918c1e39aa3ff12133f8478d86e7c38a2f5c0", "how 236 people finish ten sentences like \"The strong wind is\", the same"),
+    ("benchmark_uses.csv", RAW + "SilasKal/CreativityofLLMs/92fe7d7899516e19361333bd16a31c6841cd30cd/AUT_data_humans/Put_GPT_to_Test_book_fork_tin_can.csv", "0105a9ba4c4dc0e43eea9a9254d54345fb7280d11f54885024f2a0134181184b", "uses of a book, a fork and a tin can, by the name of the file of Stevenson 2022, no licence stated"),
+    *((f"figqa_{tongue}.csv", f"{TONGUES}{tongue}_{tongue}.csv", sha, "likenesses people wrote in seven more languages, put into English, Kabra 2023, MIT") for tongue, sha in (
+        ("hi", "6f763c92d7a16dd919e103336641c24d94220da56dc3fd9bc2da04e5a358a684"),
+        ("id", "f1a46f9447a50ed661e38a4ae3ea7d9e87e3aec1a4d9d0ca034bcb31932289e1"),
+        ("jv", "220c2e219cda09c0cba3f03b13eaad9945813428c0813171fdd8017b966b2da7"),
+        ("kn", "4f15cc82d95e0817d12d2ed1f5f3586535391c9011c60b8724ef8b073a6c1adb"),
+        ("su", "56b58eeaa3bf083bbfcbf363c8a8dae86c4ed4fe0e5c70fa0ec06e8f62b93304"),
+        ("sw", "d0c52cc0ce2abfd39a2b3dcbcc047198729267458c3380f6cc54b090231e0eb4"),
+        ("yo", "7ccccdb03eb73ed5cc5184e613b55f0acba7e6f36ee7183704c272b94ce31fea"),
+    )),
+    *((f"dutch_{study}_{name}_{n}.csv", f"{THEIRS}Stevenson-2020-human/CES_{study}_{name}_scored_rater0{n}.csv", sha, "rated uses in Dutch and English, Stevenson 2020, no licence stated") for study, name, n, sha in (
+        ("bp2016", "brick", 1, "fcb8ce8323e878ef43b9398220eee7c59cb9b7ac4069c6903a2f6d91be087273"),
+        ("bp2016", "brick", 2, "2e6ac42d77947eb165e1eef246a04021ea91f0bd5fea829bf197e804dfddbf77"),
+        ("bp2016", "fork", 1, "10ac4d4cffdecd866179eaafdd838349be73ee66b039d5f2c381b521b82ddc43"),
+        ("bp2016", "fork", 2, "397e4ec3fe9b8736e074604bda1abf495031e595f305cff8aa5435f656df97b1"),
+        ("bp2016", "paperclip", 1, "a60b0d68cf0c8cb6dcf44e13d3c5501730de58fe5b970d6a15f5bd33c1976405"),
+        ("bp2016", "paperclip", 2, "84ab6e1f14a52cdcbd04ae771b7b0f124f421e7608de729d4be54fbdaa4cbcfa"),
+        ("bp2016", "towel", 1, "f1b051ca071f7a88e86bddfd2b02ec452e8db2e5a6daeab3d4d5dbbda44c3a09"),
+        ("bp2016", "towel", 2, "87ffd39074ba67cca6afd92bdb081f3703cda9267f4698449c6d7c2b114786dd"),
+        ("bp2017", "brick", 1, "2d9f0fafe4b2c56836c808ff8711d8fc27e0fc385508d037e6a41f257ff1a602"),
+        ("bp2017", "brick", 2, "e43d397482a7cc896f59b158748677195514c710b4f698214c0ace5d2bfa4e83"),
+        ("bp2017", "fork", 1, "f8144998445aeafe1567e34f770ac5e9e6297f88b5a6d7c34c69e385383498dd"),
+        ("bp2017", "fork", 2, "6ceaf893235ecb1c1a841c7dc75489fde56cace0058f5708ead192a4256b7178"),
+        ("bp2017", "paperclip", 1, "348dd9f06cc0dda115695b4b2a94b075a2bfc03d7d5b16aeb0f7dccb917fb5b6"),
+        ("bp2017", "paperclip", 2, "4747cfa491e8d7cda63dcdaa67907c34ee99298ac7f4c4884a068f6105968c62"),
+        ("bp2017", "towel", 1, "6e3614b1ae841c31feb59f7dad0d1136d081ffac582c361cec70848360b0af42"),
+        ("bp2017", "towel", 2, "bd3f9b301256fffb3aabbc2d486ee507a50672fe39ff3b9d96e38a83e54bb6d9"),
+        ("tz2019", "brick", 1, "2bc37aefa001ef3d0ac6b348d67c529791946532d2945aae00a80a971948124b"),
+        ("tz2019", "brick", 2, "426608c8434c8462cd06810859f897b7383461d5b9fae9510885a91aa9602bbe"),
+        ("tz2019", "paperclip", 1, "ab1e1b4140135ff6d134e59b1e0188b2654d1a259eb95d7428a64943d014a6a0"),
+        ("tz2019", "paperclip", 2, "761ac203d6987348280fe782278437aaa795c06f66cf76a68f8a1e1f5ff1bbe0"),
+        ("tz2016", "brick", 1, "977931bf97fbc535ecad2a469e9798a77d8a7450db0bb536cf9c8238a29f361d"),
+        ("tz2016", "fork", 1, "06fda1ad3c71ba0a7f871a013d57369cb2a608ec8036ba0c02f4d0224b795c6c"),
+        ("tz2016", "paperclip", 1, "600807cdcfc4186265bf4dcac045565b57024a77b2a6cf1ed2f5caadae86aece"),
+        ("tz2016", "towel", 1, "9ed4db5ce3e530580212d7564e4c484a9aaa39df6e779d83ddfb1ea4757c1f74"),
+        ("tz2017", "brick", 1, "6060f9b74bd36dfac504908036635aeda4e579c6415d545790a0edced84d94a3"),
+        ("tz2017", "paperclip", 1, "ad669496c65b37c7bf548f517d3ff2a451c3b1af0ee0745ff8ce120ce168ad79"),
+    )),
+)
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)

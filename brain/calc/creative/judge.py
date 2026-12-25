@@ -1,8 +1,12 @@
-"""How original would people find an idea for an object?
+"""How original would people find an idea for an object, and does it work?
 
-On the scale of people's marks: 0 is an average answer to the object, 1 a standard deviation above it. What the signs are
-worth and the kind of meaning people find original belong together. `tools/build_creative.py` learns both at once from
-people's marks and puts them into the memory.
+How original it is, is told on the scale of people's marks: 0 is an average answer to the object, 1 a standard deviation above
+it. What the signs are worth and the kind of meaning people find original belong together. `tools/build_creative.py` learns
+both at once from people's marks and puts them into the memory.
+
+Whether an object does as a thing (`uses.works`) and whether it makes sense that a thing is so (`liken.works`) is told by clues
+and by what is asked about and the thing together: something small and hard does as a paperweight and not as a tent. That is a
+table of which side of the one meaning goes with which side of the other. The tool learns it from blind raters.
 """
 
 import math
@@ -50,6 +54,13 @@ def signs(memory: Memory, object: int, idea: str) -> tuple[dict[str, float], Vec
 def scored(mark: dict, found: dict[str, float], v: Vector | None) -> float:
     """What the signs and the meaning are worth by the marks that were learned from."""
     return mark["start"] + math.fsum(mark["signs"][k] * x for k, x in found.items()) + (math.sumprod(mark["meaning"], v) if v else 0.0)
+
+
+@lru_cache(maxsize=1024)
+def mark(memory: Memory, key: str, asked: int) -> dict:
+    """What was learned under the key, for one object or quality: which meanings of a thing go with its own."""
+    learned, v = memory.about[key], memory.vector(asked)
+    return learned | {"meaning": [math.sumprod(side, v) for side in learned["pairs"]] if v else [0.0] * len(learned["pairs"])}
 
 
 @lru_cache(maxsize=1 << 18)

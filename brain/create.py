@@ -28,7 +28,7 @@ from brain.model import STAGES, Brain, Circuit, Reading
 ROLE = "creative_thinking"
 MEMORY = Path(__file__).resolve().parents[1] / ".cache" / "creative" / "memory.sqlite"
 IDEAL = {  # all the time in the world and everything weighed; how sure one must be differs with what is judged
-    "uses": Mind(reach=10**9, strict=0.65, hold=0.5),
+    "uses": Mind(reach=10**9, strict=0.75, hold=0.5),
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
     "like": Mind(reach=10**9, strict=0.65, hold=0.5),
@@ -354,11 +354,11 @@ def print_like(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
     ideas = distinct(memory, liken.imagine(memory, quality, topic, mind, time, rng, args.n + SPARE, cut), (topic_name, topic and korean(memory, topic)))[: args.n]
     print(many(ideas))
     say = {"texts": "웹 글이 그렇게 견준 횟수 {:.0f}", "known": "그렇다고 설명한 사람 {:.0%}", "recalls": "듣고 그 성질을 떠올린 사람 {:.0%}",
-           "makes": "그 성질에서 이것을 떠올린 사람 {:.0%}", "near": "뜻이 가까움 {:.2f}"}
+           "likened": "웹 글이 이것에 빗댄 횟수 {:.0f}", "near": "뜻이 가까움 {:.2f}"}
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
         far = f"  거리 {liken.far(memory, topic, thing):.2f}" if topic else ""
-        reasons = [say[k].format(x) for k, x in liken.why(memory, quality, thing).items() if x >= 0.01]
+        reasons = [say[k].format(x) for k, x in liken.why(memory, quality, topic, thing).items() if x >= 0.01]
         print(f"  {n}  {named(memory, thing)}  어울릴 확률 {liken.works(memory, quality, thing):.2f}{far}  {', '.join(reasons[:2])}")
 
 

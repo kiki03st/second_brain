@@ -5,6 +5,8 @@ import importlib
 import json
 import math
 import shutil
+import sqlite3
+import statistics
 import subprocess
 import sys
 import zipfile
@@ -17,13 +19,16 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 
 import build_creative
+import count_likened
 import count_served
 import count_similes
 import count_turned
 import creative_answers
+import ridge
 
-from brain.calc.creative import judge, liken
+from brain.calc.creative import judge, liken, uses
 from brain.calc.creative.memory import Memory, blob, unit
+from brain.calc.creative.think import soft
 from brain.calc.creative.words import GRAMMAR, UNSAID
 
 THINGS = {n: w for n, w in enumerate(("tire", "planter", "brick", "doorstop", "pallet", "coffee table", "table", "jar", "vase", "scarf", "belt"), 1)}
@@ -60,6 +65,16 @@ def compared(tmp_path_factory):
     forms = "".join(f"Q\t{n}\t{w}\n" if n <= 6 else "".join(f"T\t{n}\t{form}\n" for form in (w, *count_served.plurals(w))) for n, w in words.items())
     hear = reader("similes", tmp_path_factory.mktemp("similes"), forms)
     return lambda *sentences: {(words[quality], words[thing]): n for quality, thing, n in hear(*sentences)}
+
+
+@pytest.fixture(scope="module")
+def likened(tmp_path_factory):
+    """What is likened to what in sentences, and which way of saying it that is."""
+    words = dict(enumerate(("moon", "coin", "hair", "curtain", "eye", "star", "car", "tank", "child", "voice", "cake", "door", "cat", "steam engine", "engine"), 1))
+    forms = [(kind, n, form) for n, w in words.items() for kind, form in (("N", w), *(("M", p) for p in count_served.plurals(w)), *(("T", f) for f in (w, *count_served.plurals(w))))]
+    forms = [f for f in forms if f[0] == "T" or " " not in f[2]] + [("N", 16, "drive"), ("M", 16, "drives"), ("V", 16, "drives")]
+    hear = reader("likened", tmp_path_factory.mktemp("likened"), "".join(f"{kind}\t{n}\t{form}\n" for kind, n, form in forms))
+    return lambda *sentences: {(way, words.get(noun, "drive"), words[thing]): n for way, noun, thing, n in hear(*sentences)}
 
 
 @pytest.mark.parametrize("sentence, way, thing, use", [
@@ -124,6 +139,45 @@ def test_a_comparison_counts_once_in_a_document(compared):
     assert compared(twice, twice, "It is as slow as the river") == {("slow", "snail"): 2, ("slow", "river"): 1}
 
 
+@pytest.mark.parametrize("sentence, way, noun, thing", [
+    ("That night the moon looked like a coin", 1, "moon", "coin"),
+    ("The moon is round like a coin", 1, "moon", "coin"),
+    ("Her hair fell softly like a curtain", 1, "hair", "curtain"),
+    ("His eyes were like stars", 1, "eye", "star"),
+    ("The old car drives like a tank", 1, "car", "tank"),
+    ("The car sounded like an old steam engine", 1, "car", "steam engine"),
+    ("We saw a coin-like moon", 2, "moon", "coin"),
+    ("She has a child-like voice", 2, "voice", "child"),
+])
+def test_the_reader_hears_what_is_likened_to_what(likened, sentence, way, noun, thing):
+    assert likened(sentence) == {(way, noun, thing): 1}
+
+
+def test_who_likes_what_and_what_goes_somewhere_like_something_is_no_likeness(likened):
+    assert likened(
+        "The children like cake", "Does the child like cake", "I would like a cake", "She went through the door like a cat", "The moon rose. Like a coin it shone",
+        "The moon looks like it is a coin", "It is like a coin",
+    ) == {}
+
+
+def test_a_likeness_counts_once_in_a_document(likened):
+    twice = "The moon looked like a coin. The moon is like coins"
+    assert likened(twice) == {(1, "moon", "coin"): 1}
+    assert likened(twice, "The moon is like a cake", twice) == {(1, "moon", "coin"): 2, (1, "moon", "cake"): 1}
+
+
+def test_what_is_likened_is_looked_for_by_its_nouns(memory_file, tmp_path):
+    """The verb "house" makes "houses" what something does, too."""
+    with zipfile.ZipFile(tmp_path / "wordnet.zip", "w") as z:
+        z.writestr("wordnet/index.verb", "  1 a notice\nhouse v 1 0 1 0 00000001  \n")
+    m = Memory(memory_file)
+    m.noun[m.find("swiss")] = 0.1
+    lines = [line.split("\t") for line in count_likened.nouns(m, tmp_path / "wordnet.zip").splitlines()]
+    of = lambda kind: {form: m.texts[int(n)] for k, n, form in lines if k == kind}
+    assert of("N")["cake"] == "cake" and "swiss" not in of("N") and of("M")["houses"] == "house" and of("M")["cakes"] == "cake"
+    assert of("V") == {"houses": "house"}
+
+
 def test_what_is_compared_too_seldom_or_never_said_does_not_get_into_the_table(likeness_file):
     m = Memory(likeness_file)
     counts = {("slow", "snail"): 7, ("slow", "tram"): 9, ("slow", "devil"): 1, ("slow", "granny"): 50, ("hard", "stone"): 2, ("slow", "slow"): 9}
@@ -137,11 +191,23 @@ def table(path):
     return notice, {name: {word: int(n) for word, _, n in (pair.rpartition(" ") for pair in rest.split(", "))} for name, rest in (line.split("\t") for line in lines)}
 
 
-def test_the_comparisons_in_the_repository_follow_the_rules_of_the_tool():
-    notice, found = table(count_similes.TABLE)
-    assert "ODC Attribution License" in notice and found["slow"]["snail"] > 100 and found["white"]["snow"] > 1000
-    assert min(n for things in found.values() for n in things.values()) >= 2
+@pytest.mark.parametrize("tool, least, word, thing, often", [(count_similes, 2, "slow", "snail", 100), (count_similes, 2, "white", "snow", 1000), (count_likened, 3, "skin", "silk", 100)])
+def test_the_comparisons_in_the_repository_follow_the_rules_of_the_tool(tool, least, word, thing, often):
+    notice, found = table(tool.TABLE)
+    assert "ODC Attribution License" in notice and found[word][thing] > often
+    assert min(n for things in found.values() for n in things.values()) >= least
     assert not GRAMMAR & found.keys() and not (UNSAID | liken.UNFIT | GRAMMAR) & {thing for things in found.values() for thing in things}
+
+
+@pytest.mark.parametrize("path, says", [(build_creative.RATED, "the object would do as the thing"), (build_creative.RATED_LIKES, "it makes sense to liken the one to the other")])
+def test_what_the_judges_learn_from_says_whose_marks_they_are(path, says):
+    notice, *lines = path.read_text(encoding="utf-8").splitlines()
+    assert "blind raters" in notice and says in notice
+    rows = {question: [idea.rpartition(" ") for idea in ideas.split(", ")] for question, ideas in (line.split("\t") for line in lines)}
+    assert len(rows) > 100 and all(0 <= float(share) <= 1 for ideas in rows.values() for _, _, share in ideas)
+    assert all(len({thing for thing, _, _ in ideas}) == len(ideas) for ideas in rows.values())  # every idea once
+    if path == build_creative.RATED:
+        assert not creative_answers.KEPT & rows.keys()  # they check the judge, so it does not learn from them
 
 
 def test_what_people_turn_things_into_follows_the_rules_of_the_tool():
@@ -176,7 +242,7 @@ def draft(tmp_path):
     # meaning as (heavy, hollow, soft)
     for word, v in {"brick": (9, 0, 0), "stone": (8, 1, 0), "book": (6, 0, 1), "jar": (1, 9, 0), "cup": (0, 9, 1), "scarf": (0, 0, 9), "iron": (9, 1, 1), "doorstop": (5, 0, 1), "vase": (1, 7, 0)}.items():
         m.word(word, vec=blob(unit(list(map(float, v)))), conc=5.0, noun=1.0)
-        m.db.execute("insert into thing values (?, 1, 0, 0)", (m.ids[word],))
+        m.db.execute("insert into thing values (?, 1, 0, 0, 0)", (m.ids[word],))
     return m
 
 
@@ -185,7 +251,7 @@ def tables(tmp_path, monkeypatch):
     """The tables of the repository, with these lines."""
 
     def write(**lines):
-        for name in ("SERVED", "TURNED", "SIMILES"):
+        for name in ("SERVED", "TURNED", "SIMILES", "LIKENED"):
             path = tmp_path / f"{name}.tsv"
             path.write_text("# where it comes from\n" + lines.get(name.lower(), ""), encoding="utf-8")
             monkeypatch.setattr(build_creative, name, path)
@@ -206,10 +272,10 @@ def test_the_tables_of_the_repository_are_read_without_their_notice(draft, tmp_p
     assert jobs == pytest.approx((math.log(3) * math.log(6 / 4), 0, math.log(2) * math.log(6 / 2), 0))
 
 
-def test_what_texts_compare_is_never_the_quality_itself(draft, tmp_path, tables):
-    tables(similes="stone\tbrick 3, unknown 8, jar 2\nunknown\tbrick 7\n")
+def test_what_texts_compare_and_liken_is_read_for_the_words_the_memory_knows(draft, tmp_path, tables):
+    tables(similes="stone\tbrick 3, unknown 8, jar 2\nunknown\tbrick 7\n", likened="brick\tstone 5, unknown 4\n")
     build_creative.similes(draft, tmp_path)
-    assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 3, ("as", draft.ids["stone"], draft.ids["jar"]): 2}
+    assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 3, ("as", draft.ids["stone"], draft.ids["jar"]): 2, ("sim", draft.ids["brick"], draft.ids["stone"]): 5}
 
 
 ADJECTIVES = """\
@@ -294,6 +360,62 @@ def test_what_people_find_original_is_learned_from_their_marks(memory_file, monk
     assert abs(math.fsum(marks) / len(marks)) < 0.2  # an average answer stands at nought
     without = build_creative.original(m, left="bread")  # to try it on an object it never saw
     assert without != learned and without["signs"]["near"] < 0
+
+
+def test_the_odds_are_learned_from_how_often_something_came_true():
+    rows = [[float(a), float(b)] for a in range(-3, 4) for b in range(-3, 4)]
+    true = lambda r: 1 / (1 + math.exp(-(0.5 + 1.2 * r[0] - 0.7 * r[1])))
+    common = lambda freely: [[freely * (1 + math.sumprod(r, s)) for s in rows] for r in rows]  # with a sign more that is always 1
+    weights = lambda freely: [freely * math.sumprod(ridge.odds(common(freely), [true(r) for r in rows]), column) for column in zip(*[[1.0, *r] for r in rows])]
+    assert weights(1e4) == pytest.approx([0.5, 1.2, -0.7], abs=1e-3)
+    _, first, second = weights(0.05)
+    assert 0 < first < 1.2 and -0.7 < second < 0
+
+
+def test_what_works_and_what_makes_sense_is_learned_from_marks_with_what_goes_together(likeness_file):
+    """Raters here say yes when an object is to be the kind of thing it is, and to animals, whatever the quality."""
+    m = Memory(likeness_file)
+    things = [m.find(w) for w in ("doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "bread", "anvil", "shelf", "rack", "block", "snail", "tram")]
+    marks = {(m.find(o), t, o): max(0.0, m.near(m.find(o), t)) ** 2 for o in ("brick", "cake", "cap", "hammer") for t in things if t != m.find(o)}
+    m.about["works"] = works = build_creative.yes(m, marks, "works")
+    assert works["signs"].keys() == uses.clues(m, things[0], things[1]).keys() and [len(side) for side in works["pairs"]] == [5] * 5
+    judge.mark.cache_clear()
+    say = lambda o, t: uses.odds(m, m.find(o), m.find(t))
+    assert say("brick", "wall") > say("brick", "bread") and say("cake", "bread") > say("cake", "wall") and say("stone", "wall") > say("stone", "bread")
+    assert statistics.fmean((soft(uses.odds(m, o, t)) - share) ** 2 for (o, t, _), share in marks.items()) < 0.01
+    m.about["sense"] = sense = build_creative.yes(m, {(m.find(q), t, q): m.vector(t)[4] ** 2 for q in ("slow", "hard", "hardened") for t in things}, "sense")
+    assert sense["signs"].keys() == liken.clues(m, m.find("slow"), things[0]).keys()
+    judge.mark.cache_clear()
+    assert all(liken.works(m, m.find(q), m.find("tram")) > liken.works(m, m.find(q), m.find("cake")) for q in ("slow", "hard"))
+
+
+def test_the_marks_are_read_for_the_words_the_memory_knows(likeness_file, tmp_path, monkeypatch):
+    m = Memory(likeness_file)
+    monkeypatch.setattr(build_creative, "RATED", tmp_path / "rated.tsv")
+    monkeypatch.setattr(build_creative, "RATED_LIKES", tmp_path / "rated_likes.tsv")
+    build_creative.RATED.write_text("# marks\nbrick\tdoorstop 1, unknown 1, wall 0.75\nunknown\twall 1\n", encoding="utf-8")
+    build_creative.RATED_LIKES.write_text("# marks\nslow train\tsnail 1, tram 0.25\nslow\tsnail 0.5\nunknown train\tsnail 1\n", encoding="utf-8")
+    find = m.find
+    assert build_creative.rated(m, build_creative.RATED) == {(find("brick"), find("doorstop"), "brick"): 1, (find("brick"), find("wall"), "brick"): 0.75}
+    assert build_creative.rated(m, build_creative.RATED_LIKES) == {
+        (find("slow"), find("snail"), "slow train"): 1, (find("slow"), find("tram"), "slow train"): 0.25, (find("slow"), find("snail"), "slow"): 0.5}
+
+
+def test_how_easily_anything_does_as_a_thing_is_its_mean_over_the_objects_with_marks(likeness_file, monkeypatch):
+    m, asked = Memory(likeness_file), ("brick", "stone")
+    monkeypatch.setattr(build_creative, "rated", lambda memory, path: {(m.find(o), m.find(t), o): share for o in asked for t, share in (("wall", 1.0), ("cake", 0.0), ("hat", 0.5))})
+    building = 2 / sum(m.vector(m.find(o))[0] for o in asked)  # so that on average it counts once
+    likes = {"start": 0.0, "signs": dict.fromkeys(uses.clues(m, m.find("brick"), m.find("wall")), 0.0), "pairs": [[building, 0, 0, 0, 0]] + [[0.0] * 5] * 4}  # buildings do well as buildings
+    monkeypatch.setattr(build_creative, "yes", lambda memory, marks, key: likes)
+    db = sqlite3.connect(likeness_file)
+    db.execute("delete from about where key in ('works', 'sense')")
+    db.commit()
+    build_creative.usefulness(SimpleNamespace(path=likeness_file, db=db))
+    db.commit()
+    easy = Memory(likeness_file).easy
+    mean = [m.vector(t)[0] for t in m.things]
+    middle, wide = statistics.fmean(mean), statistics.pstdev(mean)
+    assert all(easy[t] == pytest.approx((x - middle) / wide, abs=1e-3) for t, x in zip(m.things, mean)) and easy[m.find("wall")] > 1 > 0 > easy[m.find("cake")]
 
 
 def test_a_name_of_two_words_is_as_frequent_as_books_say(tmp_path):

@@ -59,6 +59,41 @@ def less(whole, part):
     return tuple(add(x, y, -1.0) for x, y in zip(whole, part))
 
 
+def settle(table: Sequence[Sequence[float]], extra: Sequence[float], goal: Sequence[float], x: list[float]) -> list[float]:
+    """What the table with `extra` added to its diagonal turns into the goal, by conjugate gradients from `x`."""
+    times = lambda v: [math.sumprod(row, v) + e * a for row, e, a in zip(table, extra, v)]
+    ease = [1 / (row[i] + e) for i, (row, e) in enumerate(zip(table, extra))]
+    end = 1e-8 * math.sumprod([b * b for b in goal], ease)
+    rest = [b - a for b, a in zip(goal, times(x))]
+    step = [s * r for s, r in zip(ease, rest)]
+    size = math.sumprod(rest, step)
+    while size > end:
+        out = times(step)
+        far = size / math.sumprod(step, out)
+        x = [a + far * s for a, s in zip(x, step)]
+        rest = [r - far * o for r, o in zip(rest, out)]
+        eased = [s * r for s, r in zip(ease, rest)]
+        size, before = math.sumprod(rest, eased), size
+        step = [e + size / before * s for e, s in zip(eased, step)]
+    return x
+
+
+def odds(table: Sequence[Sequence[float]], shares: Sequence[float]) -> list[float]:
+    """How much every row of the table speaks for the logarithm of the odds, from how often it came true, 0 to 1. The table says
+    how much two rows have in common, the sum of the products of their signs. So there can be more signs than rows. Each step
+    is a weighted ridge regression on the step before."""
+    counts = [0.0] * len(shares)
+    for _ in range(30):
+        score = [math.sumprod(row, counts) for row in table]
+        chance = [1 / (1 + math.exp(-s)) for s in score]
+        sure = [max(p * (1 - p), 1e-4) for p in chance]
+        before = counts
+        counts = settle(table, [1 / v for v in sure], [s + (y - p) / v for s, y, p, v in zip(score, shares, chance, sure)], before)
+        if max(abs(a - b) for a, b in zip(counts, before)) < 1e-3:
+            break
+    return counts
+
+
 def fit(parts, lam: float) -> tuple[list[list[float]], list[float]]:
     """From `sums`: one list of weights per target, and one constant per target."""
     n, x, y, xx, xy = parts

@@ -1,11 +1,11 @@
 """An engine of an earlier commit by the yardsticks of `creative_fair`, next to the one in use.
 
-    python bench/creative_before.py --memory old.sqlite                 the engine of the sixth round, on the choosing part
-    python bench/creative_before.py --memory old.sqlite --part fresh    on another part, after creative_fair has read it
+    python bench/creative_before.py --memory old.sqlite                  the engine of the seventh round, on the choosing part
+    python bench/creative_before.py --memory old.sqlite --part unread    on another part, after creative_fair has read it
 
 The older engine runs in a process of its own, on the memory that `tools/build_creative.py` of its commit made, and with the
 same luck. It only has to say what comes to mind, the measuring is that of `creative_fair`. Written to
-runs/creative/fair_before.json, where the parts of the sixth round are what it had said of the engine before that.
+runs/creative/fair_before.json, where every round has what was said then of the engine before.
 """
 
 import argparse
@@ -21,7 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SIXTH = "9cb62e4"  # the commit of the engine that the sixth round confirmed
+BEFORE = "3ccdf11"  # the commit of the engine that the seventh round confirmed
 KEPT = {  # what is held side by side
     "uses": ("U1 the difference", "U2 crowd, half of the people", "U2 part", "covers", "U3 both, more than the popular alone", "the crowd, more than the popular", "U4 likeness",
              "the same thing is said by the crowd and a person, by two people, by two of the crowd"),
@@ -82,9 +82,9 @@ class Here:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("commit", nargs="?", default=SIXTH)
+    parser.add_argument("commit", nargs="?", default=BEFORE)
     parser.add_argument("--memory", type=Path, required=True, help="the memory file of that commit")
-    parser.add_argument("--part", choices=["choosing", "confirming", "fresh", "marked"], default="choosing")
+    parser.add_argument("--part", choices=["choosing", "confirming", "fresh", "unread", "marked"], default="choosing")
     parser.add_argument("--speak", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.speak:
@@ -105,12 +105,12 @@ def main() -> int:
     crowd = lambda o: ("crowd", o, fair.CROWD, 10 * fair.MINUTE, fair.IDEAS)
     best = lambda o: ("best", o, 1, 0, TOP)
     liked = lambda start: ("liked", list(start), 1, 0, FEW)
-    likes = lambda job: ("likes", [list(job[0]), job[1]], fair.CROWD, fair.MINUTE, 1)
+    likes = lambda job: ("likes", [list(job[0]), job[1]], job[2], fair.MINUTE, 1)
     objects = sorted({o for _, o in fair.counted(args.part)})
     jobs = [f(o) for kind, f in (("uses", crowd), ("thinker", best)) if kind in there for o in objects]
-    for kind, beginnings, others in (("likes", fair.compared, (None,)), ("figures", fair.figures, ())):
+    for kind, beginnings in (("likes", fair.compared), ("figures", fair.figures)):
         starts = list(beginnings(args.part)) if kind in there else []
-        jobs += [liked(s) for s in starts] + [likes((s, t)) for s, topic in fair.other_topics(starts).items() for t in (s[1], topic, *others)]
+        jobs += [liked(s) for s in starts] + [likes(job) for of in fair.asking(starts, kind == "likes").values() for each in of.values() for job in each]
     said, ids = older(args.commit, args.memory.resolve(), jobs), memory().ids
     fair.crowd = lambda o: collections.Counter({ids[t]: n for t, n in said[json.dumps(crowd(o))]})
     fair.likes = lambda job: collections.Counter({ids[t]: n for t, n in said[json.dumps(likes(job))]})
@@ -119,14 +119,14 @@ def main() -> int:
     path = OUT / "fair_before.json"
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     now = json.loads((OUT / name).read_text(encoding="utf-8"))
-    part = out.setdefault(f"seventh round, {args.part} part", {})
+    part = out.setdefault(f"eighth round, {args.part} part", {})
     for name, keep in KEPT.items():
         if name in there:
             got = rounded(fair.MEASURES[name](Here, args.part))
             for k in keep:
                 part.setdefault(name, {})[k] = {args.commit: got[k], "in use": now[name][k]}
                 print(k, json.dumps(part[name][k], ensure_ascii=False))
-    if args.commit == SIXTH:
+    if args.commit == BEFORE:
         path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 

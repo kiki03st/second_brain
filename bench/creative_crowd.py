@@ -7,7 +7,8 @@
 What the crowd turns an object into is what 300 simulated people say, three ideas each. People are those of `cr_abroad`:
 answers in ten languages. The choosing part holds objects whose English answers were read in the rounds before, the
 confirming part all others. Nobody had read an answer about these, except for "book", which had been read in English.
-`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, too, the fresh part of the seventh round.
+`bench/creative_fair.py` measures some of this on the answers of `cr_fresh` and `cr_unread`, too, which nobody had read before
+the seventh and the eighth round.
 
 Whether later ideas get more original (I5) is asked by `bench/creative_fair.py` now, on lists of known writers.
 """
@@ -28,6 +29,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 
 import cr_abroad
 import cr_fresh
+import cr_unread
 from cr_abroad import LEAST, Answer
 from run_creative import CROWD, IDEAL, OUT, commonest, correlation, measure_free, measure_life, memory, named, own_and_other, rounded, spread, things_in
 
@@ -45,6 +47,7 @@ MINUTE = 32  # turns
 LARGE = 100  # answers from which people's own twenty commonest things say something: of fifty people's things most were said once
 SEEN = 400  # cues the fill by meaning was fitted to
 CUTS = {"nothing": (), "search": ("text", "people", "broad"), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
+NEW = {"fresh": cr_fresh, "unread": cr_unread}  # what nobody had read before the seventh round and before the eighth
 Cell = tuple[str, str]  # a language and an object
 Things = tuple[int, ...]  # what an answer names, in up to three meanings
 mean = statistics.fmean
@@ -67,14 +70,14 @@ def top(count: collections.Counter) -> list[int]:
     return sorted(count, key=lambda t: (-count[t], t))[:TOP]
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def said(part: str) -> dict[Cell, list[Answer]]:
-    """The marked part is every answer with a mark that nothing was learned from: those of the fresh part and those of the
+    """The marked part is every answer with a mark that nothing was learned from: those nobody had read and those of the
     confirming part, which had been read and looked at while the engine was repaired."""
     if part == "marked":
-        new = {c: said("fresh")[c] for c in counted("fresh")}
-        return said("confirming") | {(f"{asked}, new", o): a for (asked, o), a in new.items() if any(x.mark is not None for x in a)}
-    return cr_fresh.said(memory()) if part == "fresh" else cr_abroad.said(memory(), part == "confirming")
+        new = {(f"{asked}, {name}", o): said(name)[asked, o] for name in NEW for asked, o in counted(name)}
+        return said("confirming") | {c: a for c, a in new.items() if any(x.mark is not None for x in a)}
+    return NEW[part].said(memory()) if part in NEW else cr_abroad.said(memory(), part == "confirming")
 
 
 def naming(part: str) -> dict[Cell, list[Things]]:
@@ -84,8 +87,8 @@ def naming(part: str) -> dict[Cell, list[Things]]:
 
 
 def counted(part: str) -> list[Cell]:
-    """The cells to measure on. Of the fresh part those nobody had read, the others only stand beside them."""
-    return [c for c in naming(part) if part != "fresh" or cr_fresh.unread(c, memory())]
+    """The cells to measure on. Of the new parts those nobody had read, the others only stand beside them."""
+    return [c for c in naming(part) if part not in NEW or NEW[part].unread(c, memory())]
 
 
 def first(answers: Sequence[Things]) -> list[int]:

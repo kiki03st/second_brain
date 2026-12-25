@@ -57,18 +57,23 @@ def topic(m: Memory, subject: str) -> int | None:
     return None
 
 
+def taken(m: Memory, row: dict[str, str]) -> Likeness | None:
+    """The likeness of one row, where its words tell which quality is meant, what is likened, and which ending says that it is so."""
+    if not (found := FORM.fullmatch(plain(row["startphrase"].strip().rstrip(".")))) or not (quality := m.find(found[2])):
+        return None
+    about, first, second = topic(m, found[1]), *(says(row[k], m.texts[quality]) for k in ("ending1", "ending2"))
+    thing = vehicle(m, f"as {found[2]} as {found[3]}", m.texts[quality], m.texts.get(about, ""))
+    if not thing or first == second:
+        return None
+    return Likeness(f"{row['ending1']}|{row['ending2']}", about, quality, thing, (int(row["labels"]) == 0) == (first > second))
+
+
+def rows(name: str) -> list[dict[str, str]]:
+    with open(SRC / f"figqa_{name}.csv", encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def likenesses(m: Memory, confirm: bool) -> list[Likeness]:
-    out = []
-    for name in ("train_xl", "dev") if confirm else ("train_xl",):
-        with open(SRC / f"figqa_{name}.csv", encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                pair = f"{row['ending1']}|{row['ending2']}"
-                if name == "train_xl" and (int(hashlib.sha256(pair.encode()).hexdigest(), 16) % 5 == 0) != confirm:
-                    continue
-                if not (found := FORM.fullmatch(plain(row["startphrase"].strip().rstrip(".")))) or not (quality := m.find(found[2])):
-                    continue
-                about, first, second = topic(m, found[1]), *(says(row[k], m.texts[quality]) for k in ("ending1", "ending2"))
-                thing = vehicle(m, f"as {found[2]} as {found[3]}", m.texts[quality], m.texts.get(about, ""))
-                if thing and first != second:
-                    out.append(Likeness(pair, about, quality, thing, (int(row["labels"]) == 0) == (first > second)))
-    return out
+    kept = lambda x: (int(hashlib.sha256(x.pair.encode()).hexdigest(), 16) % 5 == 0) == confirm
+    out = [x for row in rows("train_xl") if (x := taken(m, row)) and kept(x)]
+    return out + [x for row in rows("dev") if (x := taken(m, row))] if confirm else out
