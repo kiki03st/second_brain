@@ -1222,8 +1222,8 @@ texts (+0.03 [0.00, 0.05]), and K1 at 0.752; 0.989; 0.020, where below 0.02 is a
 What the numbers do not say:
 
 - **The sense of what is original carries over in part.** Thing by thing within an object the engine's estimate goes with people's marks
-  by 0.49 on the four unread cells and by 0.27 on all 199 read ones. Where one group of answers names a thing twice, about 0.65 of the
-  spread of the marks belongs to the thing. What the thinker says comes from the top of a long list, though, and there two things pull the other
+  by 0.49 on the four unread cells and by 0.27 on all 199 read ones. Of the spread of the marks 0.60 to 0.81 belongs to the
+  thing, by answers of one group that name the same one. What the thinker says comes from the top of a long list, though, and there two things pull the other
   way: ideas that surely work are the less original ones, and what an idea is worth goes down the more easily anything does as it. So on
   the ideas that people had, too, it gained little.
 - **The topic tells, but little.** Over the 144 single sentences the crowd is nearer to people with its own topic than with another by +0.014

@@ -157,6 +157,20 @@ TESTS += (  # nobody had read these before the eighth round
         ("tz2017", "paperclip", 1, "ad669496c65b37c7bf548f517d3ff2a451c3b1af0ee0745ff8ce120ce168ad79"),
     )),
 )
+SIMILES = RAW + "Abbey4799/PLMs-Interpret-Simile/f2e8e0b1792a1efe30ad435fcc9c97057487af9b/Datasets/"
+ZIELINSKA = "https://zenodo.org/api/records/12574141/files/{}/content"
+TESTS += (  # nor these before the ninth; the likenesses in books are fetched by bench/cr_books.py
+    ("similes_exams.csv", SIMILES + "Quizzes.csv", "eca29367cb431fd2d1decca02c0df4823bd7eb24266e333bc32b1a1b8eb4c077", "similes out of English exercises, He 2022, no licence stated"),
+    ("similes_corpus.csv", SIMILES + "General_Corpus.csv", "9788291a56eacab171ae4f0adc38c99b3405da19ee5c2278cea0725e7e4f2e02", "similes out of a corpus, the same"),
+    ("similes_books.tsv", SIMILES + "SPGC_parsed.txt", "8c41c239af134695d41cd9d83ca868c92d0b7804e7c4304a4a34d11d9b8ff567", "similes out of books, read in the seventh round, the same"),
+    ("in_order.csv", RAW + "jordanleewei/open-aut-data-analysis-jl/0b46c8e6f7c5bb771c6ab0558073bc23ed298257/Merged_AUT_Human_Rating.csv", "0c68d0fbb48e38d0da7ee03f95e937e7a79c819cea69a695eead9a2dacf72a39", "rated uses of five studies with the place of every answer, no licence stated"),
+    *((f"polish_{name}.sav", ZIELINSKA.format(file), sha, "uses of a thing in Polish, in order, rated, Zielińska 2023, CC BY 4.0") for name, file, sha in (
+        ("brick", "Agnozja_USE1_new.sav", "504bdbda74ad2849f7309281fb784477bb282618ded3026b777e47bfd6667df7"),
+        ("can", "Agnozja_USE2_new.sav", "b12564565c39d639722efaa7f68ef8cf28a9def261c723d11a5fc6f5bd6a37c8"),
+        ("rope", "Agnozja_USE3_new.sav", "9c66dca13963b578f94a1f45002b1da7d76a8ffba56cbf338f53fe624a21c82c"),
+        ("brick_long", "Prolific-long-new.sav", "eb7a20c93713023f92863ce1e302f55e0045438d84b83b715265e13e75783c03"),
+    )),
+)
 GLOVE = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip"
 BOOKS = "https://storage.googleapis.com/books/ngrams/books/googlebooks-eng-1M-2gram-20090715-{}.csv.zip"
 RECENT = re.compile(rb"^([A-Za-z]+ [A-Za-z]+)\t(?:19[89]|20)\d+\t(\d+)", re.M)

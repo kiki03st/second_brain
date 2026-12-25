@@ -399,12 +399,12 @@ def print_apart(memory: Memory, args, asked: list[Asked], cut: Collection[str]) 
 
 def print_free(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -> None:
     (word, name), = asked
-    pace, rng = 1.0, random.Random("person 0")
+    pace, own, rng = 1.0, None, random.Random("person 0")
     if args.person is not None:
         mind, _, rng = thinker(args)
-        pace = mind.gain / GAIN  # how much more closely than the middle person this one follows the strongest links
+        pace, own = mind.gain / GAIN, mind.own  # how much more closely than the middle person this one follows the strongest links
     for side, gain in FREE:
-        said = dict.fromkeys(memory.ids[free.say(memory, word, Mind(gain=gain * pace), rng)] for _ in range(6))
+        said = dict.fromkeys(memory.ids[free.say(memory, word, Mind(gain=gain * pace, own=own), rng)] for _ in range(6))
         print(f"생각  {side}  " + ", ".join(named(memory, w) for w in said if memory.texts[w] not in UNSAID and (not name or korean(memory, w) != name)))
 
 

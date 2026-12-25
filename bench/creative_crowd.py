@@ -7,8 +7,8 @@
 What the crowd turns an object into is what 300 simulated people say, three ideas each. People are those of `cr_abroad`:
 answers in ten languages. The choosing part holds objects whose English answers were read in the rounds before, the
 confirming part all others. Nobody had read an answer about these, except for "book", which had been read in English.
-`bench/creative_fair.py` measures some of this on the answers of `cr_fresh` and `cr_unread`, too, which nobody had read before
-the seventh and the eighth round.
+`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, `cr_unread` and `cr_left`, too, which nobody had read
+before the seventh, the eighth and the ninth round.
 
 Whether later ideas get more original (I5) is asked by `bench/creative_fair.py` now, on lists of known writers.
 """
@@ -29,6 +29,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 
 import cr_abroad
 import cr_fresh
+import cr_left
 import cr_unread
 from cr_abroad import LEAST, Answer
 from run_creative import CROWD, IDEAL, OUT, commonest, correlation, measure_free, measure_life, memory, named, own_and_other, rounded, spread, things_in
@@ -47,7 +48,7 @@ MINUTE = 32  # turns
 LARGE = 100  # answers from which people's own twenty commonest things say something: of fifty people's things most were said once
 SEEN = 400  # cues the fill by meaning was fitted to
 CUTS = {"nothing": (), "search": ("text", "people", "broad"), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
-NEW = {"fresh": cr_fresh, "unread": cr_unread}  # what nobody had read before the seventh round and before the eighth
+NEW = {"fresh": cr_fresh, "unread": cr_unread, "left": cr_left}  # what nobody had read before the seventh, the eighth and the ninth round
 Cell = tuple[str, str]  # a language and an object
 Things = tuple[int, ...]  # what an answer names, in up to three meanings
 mean = statistics.fmean
@@ -70,7 +71,7 @@ def top(count: collections.Counter) -> list[int]:
     return sorted(count, key=lambda t: (-count[t], t))[:TOP]
 
 
-@lru_cache(maxsize=5)
+@lru_cache(maxsize=6)
 def said(part: str) -> dict[Cell, list[Answer]]:
     """The marked part is every answer with a mark that nothing was learned from: those nobody had read and those of the
     confirming part, which had been read and looked at while the engine was repaired."""

@@ -40,6 +40,7 @@ import statistics
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
 
@@ -73,6 +74,7 @@ SERVED, TURNED, SIMILES, LIKENED, POPULAR, RATED, RATED_LIKES = (
     for name in ("served", "turned", "similes", "likened", "popular", "rated", "rated_likes")
 )
 SMALL = 10.0  # keeps the weights of originality small
+RATERS = 2  # who marked every idea
 # Whether an idea works and whether a likeness makes sense: the clues to it, and how freely the two meanings tell it, a clue being 1.
 YES = {"works": (uses.clues, 2.0), "sense": (liken.clues, 1.5)}
 ANY = 100.0  # lets the start be anything
@@ -494,7 +496,7 @@ def popular(m: Draft, src: Path) -> None:
 
 
 def newness(m: Draft) -> None:
-    """How original people find an idea, learned from their marks for the answers to twelve objects."""
+    """How original people find an idea, learned from their marks for the answers to nine objects and from blind raters' marks."""
     m.db.execute("insert into about values ('new', ?)", (json.dumps(original(Memory(m.path))),))
     m.db.commit()
 
@@ -514,17 +516,18 @@ def usefulness(m: Draft) -> None:
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
 
 
-def rated(memory: Memory, path: Path) -> dict[tuple[int, int, str], float]:
-    """What was asked about, a thing, and the whole question, with the share of the raters who said yes, from a table of the
-    repository. A question is an object, or a quality and what has it ("slow train")."""
+def rated(memory: Memory, path: Path, mark: int = 0) -> dict[tuple[int, int, str], float]:
+    """What was asked about, a thing, and the whole question, with the marks of the raters, from a table of the repository: the
+    share of them who said yes, or mark 1, how original they found it where they were asked, 1 to 5. A question is an object,
+    or a quality and what has it ("slow train")."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         question, _, ideas = line.partition("\t")
         if ideas and (about := memory.find(question if path == RATED else question.partition(" ")[0])):
             for idea in ideas.split(", "):
-                word, _, share = idea.rpartition(" ")
-                if memory.ids.get(word) in memory.things:
-                    out[about, memory.ids[word], question] = float(share)
+                word, _, marks = idea.rpartition(" ")
+                if memory.ids.get(word) in memory.things and len(said := marks.split("/")) > mark:
+                    out[about, memory.ids[word], question] = float(said[mark])
     return out
 
 
@@ -572,30 +575,46 @@ def marked(memory: Memory) -> dict[str, list[Answer]]:
     return out
 
 
-def things_named(memory: Memory, object: str) -> tuple[list[list[float]], list[float], list[float]]:
-    """For every thing people named: its signs and its meaning in one row, the mean mark of the answers that name it, and what
-    it weighs, the more the more of them there are."""
+Named = tuple[list[list[float]], list[float], list[float]]  # for every thing its signs and its meaning in one row, its mark, what it weighs
+
+
+def named(memory: Memory, object: int, marks: Mapping[str, tuple[float, int]]) -> Named:
+    """From the mark of every thing and how many gave it. It weighs the more the more of them there are."""
+    found = [judge.signs(memory, object, name) for name in marks]
+    rows = [[x for k, x in signs.items() if k != "much"] + v for signs, v in found]
+    return rows, [mark for mark, _ in marks.values()], [n / (n + 2) for _, n in marks.values()]
+
+
+def by_people(memory: Memory, object: str) -> Named:
+    """Every thing people named, with the mean mark of the answers that name it."""
     marks = collections.defaultdict(list)
     for _, _, mark, name in marked(memory)[object]:
         if name:
             marks[name].append(mark)
-    found = [judge.signs(memory, memory.find(object), name) for name in marks]
-    rows = [[x for k, x in signs.items() if k != "much"] + v for signs, v in found]
-    return rows, [statistics.fmean(x) for x in marks.values()], [len(x) / (len(x) + 2) for x in marks.values()]
+    return named(memory, memory.find(object), {name: (statistics.fmean(x), len(x)) for name, x in marks.items()})
+
+
+def by_raters(memory: Memory) -> dict[str, Named]:
+    """Every idea the blind raters were shown, by its object."""
+    marks = collections.defaultdict(dict)
+    for (_, t, object), mark in rated(memory, RATED, 1).items():
+        marks[object][memory.texts[t]] = mark, RATERS
+    return {object: named(memory, memory.find(object), theirs) for object, theirs in marks.items()}
 
 
 def original(memory: Memory, left: str | None = None) -> dict:
-    """What tells the marks best, from the answers to all rated objects but those that are kept to check it, or to all but one more.
+    """What tells the marks best, from all rated objects but those that are kept to check it, or from all but one more.
 
-    What the signs weigh and the direction of meaning come from the things people named, by one ridge regression within the
-    objects. Things do not differ in how much is said, whole answers do: its weight and the start come from those.
+    What the signs weigh and the direction of meaning come from the things people named, with people's marks, and from the ideas
+    blind raters were shown, with theirs, by one ridge regression within the objects. People marked few objects, raters many.
+    Things do not differ in how much is said, whole answers do: its weight and the start come from those.
     """
     objects = [o for o in marked(memory) if o != left and o not in KEPT]
     signs = [k for k in marked(memory)[objects[0]][0][0] if k != "much"]
-    tables = {o: things_named(memory, o) for o in objects}
-    spread = [statistics.pstdev(column) or 1.0 for column in zip(*(row[: len(signs)] for rows, _, _ in tables.values() for row in rows))]
+    tables = [by_people(memory, o) for o in objects] + [found for o, found in by_raters(memory).items() if o != left]
+    spread = [statistics.pstdev(column) or 1.0 for column in zip(*(row[: len(signs)] for rows, _, _ in tables for row in rows))]
     sums = []
-    for rows, marks, weights in tables.values():
+    for rows, marks, weights in tables:
         whole = math.fsum(weights)
         middle = [math.sumprod(column, weights) / whole for column in zip(*rows)]
         mean = math.sumprod(marks, weights) / whole

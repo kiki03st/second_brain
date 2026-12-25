@@ -28,9 +28,9 @@ from brain.calc.creative.think import TASTE, Mind, Task, soft, strength, think
 SHOWN = {"text": ("text", "like"), "people": ("told", "people"), "traits": ("made", "part", "prop")}  # the kinds of reason a way goes by
 WIDE = 300  # things a way brings to mind at most
 NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of people, so that a thing only one of them knows comes to mind, too
-NEWER = 5.0  # how much more an idea is worth the more original it is
-PULL = 80.0  # one use brings the next to mind, more than one word does the next where all are to differ
-EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
+NEWER = 4.0  # how much more an idea is worth the more original it is
+PULL = 100.0  # one use brings the next to mind, more than one word does the next where all are to differ
+EASY = 0.1  # and how much less original it counts the more easily anything does as it, on the same scale
 OVERRATED = 0.4  # what looks best out of hundreds looks better than it is: by so much, in odds, when raters judged the ideas (docs/bench/creativity.md)
 
 

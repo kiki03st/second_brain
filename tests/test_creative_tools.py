@@ -205,7 +205,9 @@ def test_what_the_judges_learn_from_says_whose_marks_they_are(path, says):
     notice, *lines = path.read_text(encoding="utf-8").splitlines()
     assert "blind raters" in notice and says in notice
     rows = {question: [idea.rpartition(" ") for idea in ideas.split(", ")] for question, ideas in (line.split("\t") for line in lines)}
-    assert len(rows) > 100 and all(0 <= float(share) <= 1 for ideas in rows.values() for _, _, share in ideas)
+    marks = [[float(x) for x in both.split("/")] for ideas in rows.values() for _, _, both in ideas]
+    assert len(rows) > 100 and all(0 <= share <= 1 and all(1 <= original <= 5 for original in rest) for share, *rest in marks)
+    assert any(rest for _, *rest in marks) == ("how original" in notice) == (path == build_creative.RATED)
     assert all(len({thing for thing, _, _ in ideas}) == len(ideas) for ideas in rows.values())  # every idea once
     kept = creative_answers.KEPT if path == build_creative.RATED else creative_answers.KEPT_QUALITIES
     assert not kept & {question.split()[0] for question in rows}  # they check the judge, so it does not learn from them
@@ -372,9 +374,12 @@ def test_nothing_stands_in_for_what_is_no_thing_to_make(draft, tmp_path, tables)
     assert draft.db.execute("select count(*) from thing where word = ?", (ids["cup"],)).fetchone() == (0,)
 
 
-def test_what_people_find_original_is_learned_from_their_marks(memory_file, monkeypatch):
-    """People here find an answer the better the farther it is from the object and the more it says, whatever the object."""
+def test_what_people_find_original_is_learned_from_their_marks_and_those_of_raters(memory_file, tmp_path, monkeypatch):
+    """People here find an answer the better the farther it is from the object and the more it says, whatever the object. Raters say
+    the same of things and marvel at every animal."""
     m = Memory(memory_file)
+    monkeypatch.setattr(build_creative, "RATED", tmp_path / "rated.tsv")
+    build_creative.RATED.write_text("# marks\n", encoding="utf-8")
     things = ("doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "dog", "bread", "anvil", "shelf", "rack", "block")
     told = [(o, answer, mark) for o in ("brick", "stone", "bread", "hammer") for t in things if t != o
             for answer, mark in ((f"a {t}", 3 - m.near(m.ids[o], m.ids[t])), (f"a very big old funny {t}", 3.5 - m.near(m.ids[o], m.ids[t])))]
@@ -388,6 +393,10 @@ def test_what_people_find_original_is_learned_from_their_marks(memory_file, monk
     assert abs(math.fsum(marks) / len(marks)) < 0.2  # an average answer stands at nought
     without = build_creative.original(m, left="bread")  # to try it on an object it never saw
     assert without != learned and without["signs"]["near"] < 0
+    build_creative.RATED.write_text("# marks\nhat\t" + ", ".join(f"{t} 1/{3 + 2 * m.vector(m.ids[t])[4]:.3g}" for t in things if t != "hat") + "\n", encoding="utf-8")
+    both = build_creative.original(m)
+    assert both["meaning"][4] > learned["meaning"][4] + 0.1 and both["signs"]["near"] < 0
+    assert build_creative.original(m, left="hat") == learned  # nobody else was asked about a hat
 
 
 def test_the_odds_are_learned_from_how_often_something_came_true():
@@ -421,10 +430,11 @@ def test_the_marks_are_read_for_the_words_the_memory_knows(likeness_file, tmp_pa
     m = Memory(likeness_file)
     monkeypatch.setattr(build_creative, "RATED", tmp_path / "rated.tsv")
     monkeypatch.setattr(build_creative, "RATED_LIKES", tmp_path / "rated_likes.tsv")
-    build_creative.RATED.write_text("# marks\nbrick\tdoorstop 1, unknown 1, wall 0.75\nunknown\twall 1\n", encoding="utf-8")
+    build_creative.RATED.write_text("# marks\nbrick\tdoorstop 1/3.5, unknown 1/2, wall 0.75\nunknown\twall 1/4\n", encoding="utf-8")
     build_creative.RATED_LIKES.write_text("# marks\nslow train\tsnail 1, tram 0.25\nslow\tsnail 0.5\nunknown train\tsnail 1\n", encoding="utf-8")
     find = m.find
     assert build_creative.rated(m, build_creative.RATED) == {(find("brick"), find("doorstop"), "brick"): 1, (find("brick"), find("wall"), "brick"): 0.75}
+    assert build_creative.rated(m, build_creative.RATED, 1) == {(find("brick"), find("doorstop"), "brick"): 3.5}  # how original, where they were asked
     assert build_creative.rated(m, build_creative.RATED_LIKES) == {
         (find("slow"), find("snail"), "slow train"): 1, (find("slow"), find("tram"), "slow train"): 0.25, (find("slow"), find("snail"), "slow"): 0.5}
 

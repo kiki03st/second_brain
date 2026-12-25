@@ -99,7 +99,8 @@ class Memory:
         return dict(self.db.execute("select b, w from edge where kind = ? and a = ?", (kind, a)))
 
     def _into(self, kind: str, b: int) -> dict[int, float]:
-        return dict(self.db.execute("select a, w from edge where kind = ? and b = ?", (kind, b)))
+        # named, since the planner would rather read every edge of the kind, some 200 times as slow
+        return dict(self.db.execute("select a, w from edge indexed by edge_b where kind = ? and b = ?", (kind, b)))
 
     def _vector(self, i: int) -> Vector | None:
         """The word's meaning as a unit vector, or None when it has none."""
@@ -153,6 +154,11 @@ class Memory:
             rows = self.db.execute("select distinct thing from served where source = ? order by thing", (source,))
             out[source] = tuple(i for i, in rows if self.vector(i))
         return out
+
+    @cached_property
+    def topics(self) -> tuple[int, ...]:
+        """Everything texts liken to something."""
+        return tuple(i for i, in self.db.execute("select distinct a from edge where kind = 'sim' order by a") if self.vector(i))
 
     def _served(self, source: str, thing: int) -> dict[int, int]:
         """What the thing served as, with the number of texts or of people's answers that say so."""

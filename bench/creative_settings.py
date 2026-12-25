@@ -78,9 +78,9 @@ def leads(word: int) -> tuple[list[int], np.ndarray]:
 def ten_words(job: tuple[Setting, int]) -> list[int]:
     """`apart.name` for one simulated person, by numpy and so some forty times as fast."""
     (people.GAIN, people.GAIN_SPREAD, people.REACH, people.REACH_SPREAD, wider, pull), n = job
-    mind, rng = people.person(random.Random(f"ten {n}")), np.random.default_rng([7, n])
+    mind, rng, own = people.person(random.Random(f"ten {n}")), np.random.default_rng([7, n]), np.random.default_rng([8, n])
     words, easy, meaning, _ = nouns()
-    easy, said, last, now, turn, paid = easy.copy(), [], None, 0, 0, 0.0
+    easy, said, last, now, turn, paid = easy + people.OWN * own.standard_normal(len(easy)), [], None, 0, 0, 0.0
     while len(said) < 10 and (many := min(mind.reach, int(np.isfinite(easy).sum()))):
         now, strong = now + 1, easy
         if last is not None:
@@ -198,26 +198,28 @@ def learn_sure(pool) -> None:
 
 # ---- uses and likenesses
 
-LAST = ("rating_unrated", "rating_unread", "rating_likes_unread")  # the blind lists that confirm the numbers; nothing is learned from them
+LAST = ("rating_unasked", "rating_left", "rating_likes_books")  # the blind lists that confirm the numbers; nothing is learned from them
 FOLDS = 10
-NOTICE = "# Marks of blind raters, two language models, from runs/creative: the share of them who say that {}.\n"
+NOTICE = "# Marks of blind raters, two language models, from runs/creative: the share of them who say that {}{}.\n"
 SURE = 0.75  # share of the raters from which on an idea counts as one that works
-Marks = dict[tuple[str, str], float]  # what was asked and the name of a thing, and the share of the raters who say yes
+Marks = dict[tuple[str, str], list[float]]  # what was asked and the name of a thing, and the raters' marks for it: the share who say yes, how original they find it
 
 
 def judged() -> Marks:
-    """Would the object do as the thing: the mean of the blind raters, for every idea of an engine and of the lists it was held
-    against, in all rounds. Nothing about the objects that are kept to check it."""
-    m, got = memory(), collections.defaultdict(list)
-    rows = [(o, t, works) for o, t, works, _ in json.loads((OUT / "marks.json").read_text(encoding="utf-8"))]
+    """Would the object do as the thing, and how original is that: the means of the blind raters, for every idea of an engine and
+    of the lists it was held against, in all rounds. In the first ones originality was marked on another scale and is left out.
+    Nothing about the objects that are kept to check it."""
+    m, got = memory(), collections.defaultdict(lambda: ([], []))
+    rows = [(o, t, [works]) for o, t, works, _ in json.loads((OUT / "marks.json").read_text(encoding="utf-8"))]
     for path in sorted(OUT.glob("rating_*.json")):
         if "likes" not in path.name and path.stem not in LAST:
             for o, text, _, *raters in json.loads(path.read_text(encoding="utf-8"))["marks"]:
-                rows.append((o, text if text in m.ids else thing(text, m.ids), statistics.fmean(works for works, _ in raters)))
-    for o, t, works in rows:
+                rows.append((o, text if text in m.ids else thing(text, m.ids), [statistics.fmean(marks) for marks in zip(*raters)]))
+    for o, t, marks in rows:
         if m.ids.get(t) in m.things and m.find(o) and m.texts[m.find(o)] not in KEPT:
-            got[m.texts[m.find(o)], t].append(works)
-    return {k: statistics.fmean(v) for k, v in got.items()}
+            for all_of_them, mark in zip(got[m.texts[m.find(o)], t], marks):
+                all_of_them.append(mark)
+    return {k: [statistics.fmean(v) for v in both if v] for k, both in got.items()}
 
 
 def liked() -> Marks:
@@ -232,20 +234,21 @@ def liked() -> Marks:
     for question, t, fits in rows:
         if m.ids.get(t) in m.things and m.find(quality := question.partition(" ")[0]) and quality not in KEPT_QUALITIES:
             got[question, t].append(fits)
-    return {k: statistics.fmean(v) for k, v in got.items()}
+    return {k: [statistics.fmean(v)] for k, v in got.items()}
 
 
 @dataclass(frozen=True)
 class Taught:
     path: Path  # the table the build learns from
     says: str  # what a rater says yes to
+    beside: str  # what the table tells besides
     marks: Callable[[], Marks]
     works: Callable[[Memory, int, int], float]
 
 
 TAUGHT = {
-    "works": Taught(RATED, "the object would do as the thing", judged, uses.works),
-    "sense": Taught(RATED_LIKES, "it makes sense to liken the one to the other", liked, liken.works),
+    "works": Taught(RATED, "the object would do as the thing", " and, after a slash, how original they find it, 1 to 5", judged, uses.works),
+    "sense": Taught(RATED_LIKES, "it makes sense to liken the one to the other", "", liked, liken.works),
 }
 
 
@@ -263,9 +266,9 @@ def by_the_rest(job: tuple[str, int]) -> list[tuple[tuple[int, int, str], float]
 
 def learn_marks(name: str, pool) -> None:
     m, taught, ideas = memory(), TAUGHT[name], collections.defaultdict(list)
-    for (question, t), share in taught.marks().items():
-        ideas[question].append(f"{t} {share:.3g}")
-    table = NOTICE.format(taught.says) + "".join(f"{q}\t{', '.join(sorted(ideas[q]))}\n" for q in sorted(ideas))
+    for (question, t), marks in taught.marks().items():
+        ideas[question].append(f"{t} {'/'.join(f'{mark:.3g}' for mark in marks)}")
+    table = NOTICE.format(taught.says, taught.beside) + "".join(f"{q}\t{', '.join(sorted(ideas[q]))}\n" for q in sorted(ideas))
     same = taught.path.exists() and taught.path.read_text(encoding="utf-8") == table
     print(f"{taught.path.name} is", "up to date" if same else "written anew: build the memory again")
     taught.path.write_text(table, encoding="utf-8")

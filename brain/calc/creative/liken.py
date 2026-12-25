@@ -4,9 +4,10 @@ Two ways to come up with something:
 
     quality   it has to do with the quality: texts say so of it, "as slow as a snail", people describe it so, or it makes them
               think of the quality
-    topic     it has to do with the topic: texts liken the topic to it, "the train crept along like a snake"
+    topic     it has to do with the topic: texts liken the topic to it, "the train crept along like a snake", or topics like it
 
-How much each of these counts was learned from what people say (docs/bench/creativity.md).
+Who follows the one still has the other in mind, though it counts less. How much each of these counts was learned from what
+people say (docs/bench/creativity.md).
 
 The judge asks whether it makes sense that the thing is so. People who describe it so speak for it, and texts that call it so
 oftener than chance and oftener than the opposite, and that it is the kind of thing people see such a quality in. What merely goes
@@ -20,17 +21,17 @@ from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 
-from brain.calc.creative import judge, uses
+from brain.calc.creative import judge, served, uses
 from brain.calc.creative.memory import ATTRIBUTE, Memory
 from brain.calc.creative.think import Mind, Task, soft, strength, think
 from brain.calc.creative.words import GRAMMAR, UNSAID
 
 WIDE = 300  # things a way brings to mind at most
 COMES = {  # the power of each count that brings a thing to mind along a way
-    "quality": {"texts": 0.5, "known": 0.18, "recalls": 0.2, "ease": 0.25, "popular": 0.08},
-    "topic": {"likened": 0.57, "ease": 0.2, "popular": 0.25},
+    "quality": {"texts": 0.6, "known": 0.12, "recalls": 0.18, "likened": 0.25, "ease": 0.22, "popular": 0.08},
+    "topic": {"likened": 0.67, "texts": 0.09, "known": 0.02, "recalls": 0.03, "ease": 0.16, "popular": 0.3},
 }
-NEAR = {"quality": 10.5, "topic": 4.0}  # and how much nearness of meaning to the way's word does
+NEAR = {"quality": 10.5, "topic": 0.0}  # and how much nearness of meaning to the way's word does; what topics like it are likened to does it for the topic
 NEVER = {"texts": 0.05, "known": 0.01, "recalls": 0.003, "likened": 0.02, "ease": 0.01, "popular": 1.0}  # added to every count, so that a thing only some of them know comes to mind, too
 TASTE = 2.0  # people are farther apart in what they think of a likeness than of a use
 ANYWAY = 20  # texts every thing is taken to stand in, so that a rare thing with a single one does not win
@@ -64,18 +65,25 @@ def texts(memory: Memory, thing: int, kind: str = "as") -> float:
     return math.fsum(memory.into(kind, thing).values())
 
 
+def rare(memory: Memory, kind: str, counts: Mapping[int, float]) -> dict[int, float]:
+    """A thing that stands for everything counts less."""
+    return {t: n / math.sqrt(ANYWAY + texts(memory, t, kind)) for t, n in counts.items()}
+
+
 @lru_cache(maxsize=512)
-def told(memory: Memory, word: int) -> dict[str, Mapping[int, float]]:
-    """What people and texts tie to a quality or a topic. A thing that stands for everything counts less."""
-    rare = lambda kind: {t: n / math.sqrt(ANYWAY + texts(memory, t, kind)) for t, n in memory.out(kind, word).items()}
+def told(memory: Memory, quality: int) -> dict[str, Mapping[int, float]]:
+    """What people and texts tie to the quality."""
     return {
-        "texts": rare("as"),  # they say that it is so
-        "known": memory.into("prop", word),  # people describe it so
-        "recalls": memory.into("assoc", word),  # it makes them think of the quality
-        "likened": rare("sim"),  # texts liken the topic to it
-        "ease": memory.reminders,  # it comes to mind easily, whatever the question
-        "popular": memory.popular,  # people liken all kinds of things to it
+        "texts": rare(memory, "as", memory.out("as", quality)),  # they say that it is so
+        "known": memory.into("prop", quality),  # people describe it so
+        "recalls": memory.into("assoc", quality),  # it makes them think of the quality
     }
+
+
+@lru_cache(maxsize=512)
+def likened(memory: Memory, topic: int) -> dict[int, float]:
+    """What texts liken the topic to, and topics like it."""
+    return rare(memory, "sim", served.likened(memory, topic))
 
 
 @lru_cache(maxsize=512)
@@ -83,10 +91,15 @@ def fields(memory: Memory, quality: int, topic: int | None = None) -> dict[str, 
     """Per way the things that come to mind most easily, and how strongly."""
     skip = {memory.texts[i] for i in (quality, topic) if i}
     fits = [t for t in nameable(memory) if not skip & {memory.texts[t], *memory.texts[t].split()} and not (topic and uses.itself(memory, topic, t))]
+    cues = told(memory, quality) | {
+        "likened": likened(memory, topic) if topic else {},
+        "ease": memory.reminders,  # it comes to mind easily, whatever the question
+        "popular": memory.popular,  # people liken all kinds of things to it
+    }
     out = {}
     for way, word in (("quality", quality), ("topic", topic)):
         if word:
-            counts, powers = [(told(memory, word)[k], NEVER[k]) for k in COMES[way]], tuple(COMES[way].values())
+            counts, powers = [(cues[k], NEVER[k]) for k in COMES[way]], tuple(COMES[way].values())
             strong = {t: strength([never + of.get(t, 0.0) for of, never in counts], memory.near(word, t), powers, NEAR[way]) for t in fits}
             out[way] = {t: strong[t] for t in sorted(strong, key=lambda t: (-strong[t], t))[:WIDE]}
     return out

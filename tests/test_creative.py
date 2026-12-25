@@ -9,7 +9,7 @@ import pytest
 
 from brain.calc.creative import apart, free, judge, liken, link, served, uses
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.people import MOST, SHARED, nature, person
+from brain.calc.creative.people import MOST, OWN, SHARED, nature, person
 from brain.calc.creative.think import PULL, Mind, Task, filled, moved, soft, strength, think
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, participles
 
@@ -88,6 +88,13 @@ def test_people_start_alike_and_spread_out_with_every_switch():
     whole, stuck = lists(), lists(cut=["switch"])
     assert rank(whole, 0) == rank(stuck, 0) < rank(whole, 5) / 4
     assert rank(whole, 5) > 1.4 * rank(stuck, 5)  # the strong ones are used up in both
+
+
+def test_what_comes_easily_to_one_mind_does_so_along_every_way():
+    ways = task({"a": {1: 2, 2: 1}, "b": {2: 1, 3: 2}}, lambda w: float(w == 2))
+    came = lambda own: [(f.way, f.word) for f in think(ways, Mind(reach=1, own=own), enough=1)]
+    assert came(None) == [("a", 1), ("b", 3), ("a", 2)]
+    assert came({1: 1, 2: 3, 3: 1}) == [("a", 2)] and came({1: 9, 2: 3, 3: 1}) == [("a", 1), ("b", 2)]
 
 
 def test_who_has_found_nothing_yet_keeps_to_the_strongest_links():
@@ -471,15 +478,19 @@ def test_a_way_to_a_likeness_brings_only_so_many_things_to_mind(memory_of_trains
     assert [len(field) for field in ways.values()] == [3, 3]
 
 
-@pytest.mark.parametrize("way, kind, ends, w", [
-    ("quality", "assoc", ("hat", "slow"), 0.4), ("quality", "prop", ("hat", "slow"), 0.4), ("quality", "as", ("slow", "hat"), 40), ("topic", "sim", ("train", "hat"), 40),
+TIE = "insert or replace into edge select ?, a.id, b.id, ? from word a, word b where a.text = ? and b.text = ?"
+
+
+@pytest.mark.parametrize("cue, kind, ends, w, count", [
+    ("recalls", "assoc", ("hat", "slow"), 0.4, 0.4), ("known", "prop", ("hat", "slow"), 0.4, 0.4),
+    ("texts", "as", ("slow", "hat"), 40, 40 / math.sqrt(liken.ANYWAY + 40)), ("likened", "sim", ("train", "hat"), 40, 40 / math.sqrt(liken.ANYWAY + 40)),
 ])
-def test_whatever_ties_a_thing_to_the_quality_or_the_topic_brings_it_to_mind(likeness_file, alter, way, kind, ends, w):
-    tie = "insert or replace into edge select ?, a.id, b.id, ? from word a, word b where a.text = ? and b.text = ?"
+def test_whatever_ties_a_thing_to_the_quality_or_the_topic_brings_it_to_mind_along_both_ways(likeness_file, alter, cue, kind, ends, w, count):
     same = "update word set vec = (select vec from word where text = 'cap') where text = 'hat'"
-    memory = Memory(alter(likeness_file, same, "delete from edge where kind = 'assoc'", (tie, (kind, w, *ends))))
+    memory = Memory(alter(likeness_file, same, "delete from edge where kind = 'assoc'", (TIE, (kind, w, *ends))))
     ways = {name: field[memory.find("hat")] / field[memory.find("cap")] for name, field in liken.fields(memory, memory.find("slow"), memory.find("train")).items()}
-    assert ways.pop(way) > 1.2 and set(ways.values()) == {1}  # they mean the same, and only the one way knows of the tie
+    # they mean the same, and only the tie sets them apart
+    assert ways == pytest.approx({way: (1 + count / liken.NEVER[cue]) ** liken.COMES[way][cue] for way in ("quality", "topic")}) and min(ways.values()) > 1.05
 
 
 def test_what_people_liken_all_kinds_of_things_to_comes_to_mind_the_sooner_along_both_ways(likeness_file, alter):
@@ -491,19 +502,21 @@ def test_what_people_liken_all_kinds_of_things_to_comes_to_mind_the_sooner_along
     assert ways == pytest.approx({way: 501 ** liken.COMES[way]["popular"] for way in ("quality", "topic")})
 
 
-def test_what_is_likened_to_the_topic_counts_and_not_what_is_likened_to_something_else(memory_of_trains):
-    train, anvil, stone = (memory_of_trains.find(w) for w in ("train", "anvil", "stone"))
-    likened = liken.told(memory_of_trains, train)["likened"]
-    assert likened[anvil] == pytest.approx(200 / math.sqrt(liken.ANYWAY + 200)) and likened[stone] == pytest.approx(20 / math.sqrt(liken.ANYWAY + 5020))
-    topic = liken.fields(memory_of_trains, memory_of_trains.find("slow"), train)["topic"]
-    assert topic[anvil] > 2 * topic[stone]
+def test_what_texts_liken_the_topic_to_counts_and_what_they_liken_topics_much_like_it_to(likeness_file, alter):
+    """A tram is much like a train, a cake and a house are not."""
+    memory = Memory(alter(likeness_file, (TIE, ("sim", 50, "tram", "hat")), (TIE, ("sim", 50, "tram", "anvil")), (TIE, ("sim", 50, "cake", "cap"))))
+    train = memory.find("train")
+    likened = {memory.texts[t]: n * math.sqrt(liken.ANYWAY + liken.texts(memory, t, "sim")) for t, n in liken.likened(memory, train).items()}
+    assert likened["stone"] == pytest.approx(20, rel=1e-3) and likened["hat"] == pytest.approx(50, rel=1e-3) and likened["cap"] < 0.01  # the house is likened to a stone 5,000 times
+    assert likened["anvil"] == pytest.approx(201 * 51 - 1, rel=1e-3)  # both say so
+    topic = liken.fields(memory, memory.find("slow"), train)["topic"]
+    assert topic[memory.find("anvil")] > topic[memory.find("hat")] > 2 * topic[memory.find("stone")]
 
 
 def test_what_is_a_little_near_or_often_reminded_of_comes_to_mind_the_sooner(memory_of_trains):
     ways = liken.fields(memory_of_trains, memory_of_trains.find("slow"), memory_of_trains.find("train"))
     quality, topic = ({memory_of_trains.texts[t]: x for t, x in ways[way].items()} for way in ("quality", "topic"))
-    assert quality["snail mail"] > 2 * quality["cake"] and topic["snail mail"] == topic["devil"]  # the one is a little near to "slow", neither to "train"
-    assert topic["brick"] > 1.5 * topic["paperweight"]  # means nearly the same as "train"
+    assert quality["snail mail"] > 2 * quality["cake"] and topic["snail mail"] == topic["cake"]  # the one is a little near to "slow", and only the way from the quality goes by that
     assert quality["cap"] > quality["hat"] and topic["cap"] > topic["hat"]  # more words remind of a cap
 
 
@@ -625,6 +638,18 @@ def test_only_the_nearest_words_come_to_mind_by_meaning(memory, monkeypatch):
     free.by_meaning.cache_clear()
 
 
+def test_everybody_has_a_memory_of_their_own_and_takes_it_along():
+    """One thing is twice as strong as the other, and who follows the strongest says it unless their own memory turns it round."""
+    ways, crowd = task({"a": {1: 2, 2: 1}}), [person(random.Random(n)) for n in range(3000)]
+    first = [said(think(ways, replace(p, gain=1.0), 1))[0] for p in crowd]
+    apart = statistics.NormalDist(0, math.sqrt(2) * OWN)  # by how much two things of one person differ
+    assert first.count(2) / 3000 == pytest.approx(apart.cdf(-math.log(2)), abs=0.02)
+    assert first == [said(think(ways, replace(p, gain=1.0), 1))[0] for p in crowd]
+    known = nature(random.Random(1))
+    one, two = (person(random.Random(n), known) for n in (2, 3))
+    assert one.own[7] == two.own[7] != person(random.Random(2)).own[7] and one.gain != two.gain
+
+
 def test_somebody_met_twice_is_a_little_like_before():
     rng, pairs = random.Random(0), []
     for _ in range(4000):
@@ -639,7 +664,7 @@ def test_people_stay_within_reason_and_a_seed_is_a_person():
     crowd = [person(random.Random(n)) for n in range(500)]
     assert all(1 <= p.reach <= MOST and 0.1 <= p.strict <= 0.9 and 0 <= p.hold <= 1 and p.gain > 0 for p in crowd)
     assert person(random.Random(3)) == crowd[3]
-    assert len(set(crowd)) == 500
+    assert len({(p.gain, p.reach, p.strict, p.hold) for p in crowd}) == 500 == len({p.own[1] for p in crowd})
 
 
 # ---- the memory

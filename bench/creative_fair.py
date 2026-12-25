@@ -1,12 +1,13 @@
-"""The yardsticks of the sixth, seventh and eighth round of docs/bench/creativity_criteria.md: against people, on terms that
-are the same for everybody.
+"""The yardsticks of the sixth to the ninth round of docs/bench/creativity_criteria.md: against people, on terms that are the
+same for everybody.
 
     python bench/creative_fair.py                      all of it on the choosing part, a rehearsal
     python bench/creative_fair.py uses thinker         some of it
-    python bench/creative_fair.py --part unread        once, on what nobody had read, to runs/creative/fair_unread.json
-    python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_marks.json
-    python bench/creative_fair.py --part fresh         once more on what the seventh round read, to runs/creative/fair_fresh_again.json
-    python bench/creative_fair.py --part confirming    and on what the sixth round read, to runs/creative/fair_confirm_again.json
+    python bench/creative_fair.py --part left          once, on what nobody had read, to runs/creative/fair_left.json
+    python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_ninth_marked.json
+    python bench/creative_fair.py --part unread        once more on what the eighth round read, to runs/creative/fair_ninth_unread.json
+    python bench/creative_fair.py --part fresh         on what the seventh read, to runs/creative/fair_ninth_fresh.json
+    python bench/creative_fair.py --part confirming    and on what the sixth read, to runs/creative/fair_ninth_confirming.json
 
 A list of twenty things is worth the share of people's answers that name one of them. That share does not hang on how many
 answers there are, so small and large groups of people can be held side by side, and a list that knows nothing of the object
@@ -15,9 +16,10 @@ people of the same language name most for other objects; and, for likenesses, ea
 
 The sixth round confirmed on the 127 objects of the fourth, read a second time; on 53 beginnings nobody had read, 50 of them
 Spanish; and on what people wrote down in turn, 166 of them for a brick and a newspaper, 123 for tin cans and 101 for
-cardboard boxes. The seventh read the answers of `cr_fresh` and the last part of `cr_figures`, the eighth reads those of
-`cr_unread`. What the rounds before measured stays as it is: fair_confirm.json is the record of the sixth, fair_fresh.json,
-fair_marked.json and fair_again.json are those of the seventh.
+cardboard boxes. The seventh read the answers of `cr_fresh` and the last part of `cr_figures`, the eighth those of `cr_unread`,
+the ninth reads those of `cr_left` and `cr_books`. What the rounds before measured stays as it is: fair_confirm.json is the
+record of the sixth, fair_fresh.json, fair_marked.json and fair_again.json are those of the seventh, fair_unread.json,
+fair_marks.json, fair_fresh_again.json and fair_confirm_again.json those of the eighth.
 """
 
 import argparse
@@ -37,8 +39,10 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 
 import cr_abroad
+import cr_books
 import cr_figures
 import cr_fresh
+import cr_left
 import cr_unread
 import creative_like
 from cr_unread import Line
@@ -56,6 +60,7 @@ CROWD = 1000  # simulated people
 PICKS = 10_000  # sets of things picked at random
 OTHERS = 3  # objects of the same language that a list of what is popular there needs at least
 TOPICS = 9  # other topics that a likeness is held against at most
+MANY, FEWER = 1000, 300  # with more beginnings than that, each is put to so many simulated people only
 mean = statistics.fmean
 flat = lambda groups: mean(map(mean, groups))  # every object counts once
 middle = lambda rows: tuple(map(mean, zip(*rows)))  # the mean of every column
@@ -303,9 +308,9 @@ def as_people(ours: Mapping[int, float], answers: Sequence[Things]) -> Alike:
 
 def asking(starts: Sequence[Start], alone: bool) -> dict[str, dict[Start, list[Asking]]]:
     """The crowd is asked every beginning, then shared out among the topics of others, and at last asked for the quality alone."""
-    topics = other_topics(starts)
-    jobs = {"crowd": {s: [(s, s[1], CROWD)] for s in starts}, "with another topic": {s: [(s, t, CROWD // len(topics[s])) for t in topics[s]] for s in starts}}
-    return jobs | ({"without a topic": {s: [(s, None, CROWD)] for s in starts}} if alone else {})
+    topics, people = other_topics(starts), FEWER if len(starts) > MANY else CROWD
+    jobs = {"crowd": {s: [(s, s[1], people)] for s in starts}, "with another topic": {s: [(s, t, people // len(topics[s])) for t in topics[s]] for s in starts}}
+    return jobs | ({"without a topic": {s: [(s, None, people)] for s in starts}} if alone else {})
 
 
 def answered(pool, jobs: Mapping[str, Mapping[Start, Sequence[Asking]]]) -> dict[str, dict[Start, list[collections.Counter]]]:
@@ -323,8 +328,8 @@ def tables(quality: str, topic: str) -> dict[str, Mapping[int, float]]:
     makes people think of, what makes them think of it, what they describe so, what texts call so, and what texts liken the
     topic to."""
     m = memory()
-    about, of = (liken.told(m, m.find(word)) for word in (quality, topic))
-    return dict(zip(TABLES, (m.out("assoc", m.find(quality)), about["recalls"], about["known"], about["texts"], of["likened"])))
+    about = liken.told(m, m.find(quality))
+    return dict(zip(TABLES, (m.out("assoc", m.find(quality)), about["recalls"], about["known"], about["texts"], liken.likened(m, m.find(topic)))))
 
 
 def marks_follow(part: str, starts: Sequence[Start]) -> dict:
@@ -378,13 +383,22 @@ def measure_likes(pool, part: str) -> dict:
 def figures(part: str) -> dict[Start, list[int]]:
     """By quality and topic what people wrote that is so. For Fig-QA four of five pairs are to choose on, the rest was fresh in
     the seventh round. What speakers of seven more languages wrote nobody had read before the eighth. There the beginnings that
-    many people finished are held against the crowd together with these, every answer by itself."""
+    many people finished are held against the crowd together with these, every answer by itself. Out of books and exams are
+    those of the ninth."""
     m, wrote = memory(), collections.defaultdict(set)
-    for x in cr_unread.figures(m) if part == "unread" else cr_figures.likenesses(m, part == "fresh"):
+    for x in cr_books.unread(m) if part == "left" else cr_unread.figures(m) if part == "unread" else cr_figures.likenesses(m, part == "fresh"):
         if x.so and x.topic:
             wrote[m.texts[x.quality], m.texts[x.topic]].add(x.thing)
     many = compared(part) if part == "unread" else {}
     return {s: sorted(wrote.get(s, ())) + [things[0] for things in many.get(s, ())] for s in sorted(wrote.keys() | many.keys())}
+
+
+def sources(part: str) -> dict[str, set[Start]]:
+    """The beginnings of books and those of exams and newer texts."""
+    m, out = memory(), collections.defaultdict(set)
+    for x in cr_books.unread(m) if part == "left" else ():
+        out["exams and newer texts" if x.pair in cr_books.QUIZZES else "books"].add((m.texts[x.quality], m.texts[x.topic]))
+    return dict(out)
 
 
 def measure_figures(pool, part: str) -> dict:
@@ -403,6 +417,7 @@ def measure_figures(pool, part: str) -> dict:
     rows = {k: [middle([agree(c, s) for c in of[s]]) for s in starts] for k, of in answered(pool, asking(starts, False)).items()}
     rows |= {k: [agree({t: x for t, x in tables(*s)[k].items() if t in can}, s) for s in starts] for k in TABLES}
     near = lambda c: mean(a for a, _ in c) / math.sqrt(mean(b for _, b in c))
+    ahead = lambda c: near([a for a, _ in c]) - near([b for _, b in c])
     ideas = dict(zip(starts, pool.map(liked, starts)))
     hit = lambda s, o: mean(float(t in ideas[s]) for t in written[o])
     had = [(hit(s, s), mean(hit(s, o) for o in starts if o[0] != s[0] and o[1] != s[1])) for s in starts]
@@ -410,8 +425,9 @@ def measure_figures(pool, part: str) -> dict:
         "beginnings, those whose thing the engine could say": [len(starts), sum(not can.isdisjoint(written[s]) for s in starts)],
         "the crowd says it, two of the crowd agree": [mean(r[k] for r in rows["crowd"]) for k in (0, 1)],
         "L1 likeness": {k: interval(r, near) for k, r in rows.items()},
-        "L1 the crowd, more than": {
-            k: interval(list(zip(rows["crowd"], rows[k])), lambda c: near([a for a, _ in c]) - near([b for _, b in c])) for k in list(rows)[1:]
+        "L1 the crowd, more than": {k: interval(list(zip(rows["crowd"], rows[k])), ahead) for k in list(rows)[1:]},
+        "by source, beginnings and how much more than with another topic": {
+            k: [len(theirs), *interval([x for x, s in zip(zip(rows["crowd"], rows["with another topic"]), starts) if s in theirs], ahead)] for k, theirs in sources(part).items()
         },
         "L4 it is among the thinker's ideas, of its own beginning, of another": [mean(a for a, _ in had), mean(b for _, b in had)],
         "L4 the difference": interval([a - b for a, b in had], mean),
@@ -428,8 +444,8 @@ def written(part: str) -> dict[tuple[str, str], Line]:
     """By object and person. The marks of the Spanish set are two experts'. Those of the cans and boxes are no marks: a program
     counted how far every answer is from the one before. Nobody marked what the students of the fresh part wrote."""
     m, out = memory(), collections.defaultdict(list)
-    if part == "unread":
-        return cr_unread.lists(m)
+    if part in ("unread", "left"):
+        return {"unread": cr_unread, "left": cr_left}[part].lists(m)
     english = lambda answer, object: i if (t := thing(answer, m.ids)) and t != object and (i := m.ids[t]) in m.things else None
     if part == "fresh":
         for x in cr_fresh.students():
@@ -525,10 +541,11 @@ MEASURES = {
 }
 PARTS = {  # what is measured on it, and where the numbers go
     "choosing": (tuple(MEASURES), "fair_rehearsal.json"),
-    "confirming": (tuple(k for k in MEASURES if k != "figures"), "fair_confirm_again.json"),
-    "fresh": (tuple(k for k in MEASURES if k != "likes"), "fair_fresh_again.json"),
-    "unread": (tuple(MEASURES), "fair_unread.json"),
-    "marked": (("thinker", "stages"), "fair_marks.json"),
+    "confirming": (tuple(k for k in MEASURES if k != "figures"), "fair_ninth_confirming.json"),
+    "fresh": (tuple(k for k in MEASURES if k != "likes"), "fair_ninth_fresh.json"),
+    "unread": (tuple(MEASURES), "fair_ninth_unread.json"),
+    "left": (tuple(k for k in MEASURES if k != "likes"), "fair_left.json"),
+    "marked": (("thinker", "stages"), "fair_ninth_marked.json"),
 }
 
 

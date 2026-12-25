@@ -1,6 +1,7 @@
 """The benches of creative thinking on made-up answers of people: how these are read, and that the sums are right."""
 
 import collections
+import gzip
 import json
 import math
 import random
@@ -17,10 +18,12 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / part) for part in ("to
 import blind_likes
 import blind_rating
 import cr_abroad
+import cr_books
 import cr_data
 import cr_figures
 import cr_fresh
 import cr_judge
+import cr_left
 import cr_unread
 import creative_crowd
 import creative_fair
@@ -170,6 +173,108 @@ def test_the_unread_likenesses_are_held_against_the_crowd_as_one(unread_files, l
     creative_fair.likened.cache_clear()
     assert {start: [m.texts[t] for t in things] for start, things in creative_fair.figures("unread").items()} == {("hard", "bread"): ["stone", "stone"], ("slow", "train"): ["snail", "snail", "anvil"]}
     creative_fair.likened.cache_clear()
+
+
+@pytest.fixture
+def left_files(tmp_path, monkeypatch):
+    """The answers of the ninth round, but made up. What had been read is a list of a bottle and one text for a box."""
+    caches = (cr_left.merged, cr_left.in_order, cr_left.read, cr_left.new_lists, cr_left.given)
+
+    def write(in_order, polish="", muce=()):
+        (tmp_path / "in_order.csv").write_text("type,src,prompt,participant,response_num,response,target\n" + in_order, encoding="utf-8")
+        (tmp_path / "polish_lists.tsv").write_text("study\tobject\tperson\tplace\tanswer\tmark\n" + polish, encoding="utf-8")
+        with gzip.open(tmp_path / "muce_1.jsonl.gz", "wt", encoding="utf-8") as f:
+            for prompt, text, mark in muce:
+                f.write(json.dumps({"Language": "English", "TasksNamesFull": "Alternate Uses of Objects Task", "Prompt": prompt, "facsco_grm_scaled": mark, "messages": [{}, {"content": text}]}) + "\n")
+
+    monkeypatch.setattr(cr_left, "SRC", tmp_path)
+    for f in caches:
+        f.cache_clear()
+    before = {"bottle": ([collections.Counter(("a hat", "a boat", "a wall"))], {"a hat", "a boat", "a wall"}), "box": ([], {"a house"}), "rope": ([], set())}
+    monkeypatch.setattr(cr_left, "read", lambda: before)
+    words = {w: n for n, w in enumerate("hat boat dog cap wall house".split(), 1)}
+    monkeypatch.setattr(cr_left, "called", lambda object, m: object)
+    monkeypatch.setattr(cr_left, "names", lambda x, object, m: tuple(words[w] for w in x.answer.lower().split() if w in words))
+    yield write
+    for f in caches:
+        f.cache_clear()
+
+
+def test_a_list_that_shares_half_of_its_answers_with_one_that_had_been_read_is_none_that_nobody_had_read(left_files):
+    """The first two people wrote what had been read, the second one more besides. The third shares one answer of three."""
+    rows = [("1", "A hat!"), ("1", "a boat"), ("2", "a boat"), ("2", "a wall"), ("2", "a dog"), ("2", "a cap"), ("3", "a hat"), ("3", "a dog"), ("3", "a cap")]
+    left_files("".join(f"uses,hass17,bottle,{person},{n},{text},{n}\n" for n, (person, text) in enumerate(rows, 1)) + "names,hass17,bottle,4,1,a dog,1\n")
+    assert cr_left.new_lists() == {("bottle", "hass17 3")}
+    assert [x.answer for x in cr_left.given()] == ["a hat", "a dog", "a cap"]
+
+
+def test_of_a_large_collection_only_what_stands_nowhere_else_is_new(left_files):
+    left_files("", muce=[("box", "A house.", 1.0), ("box", "a boat", 2.0), ("box", "a dog", 4.0), ("knife", "a dog", 4.0)])
+    boat, dog = cr_left.given()
+    assert (boat.object, boat.answer, dog.answer) == ("box", "a boat", "a dog") and boat.person == dog.person
+    assert dog.mark == -boat.mark == pytest.approx(0.5**0.5)  # in spreads of those that are left
+    assert {cell: [a.things for a in answers] for cell, answers in cr_left.fresh(None).items()} == {("english", "box"): [(2,), (3,)]}
+    assert cr_left.unread(("english", "box"), None) and not cr_left.unread(("english", "knife"), None)
+
+
+def test_the_lists_come_in_the_order_they_were_written_and_without_those_whose_order_had_been_read(left_files):
+    left_files(
+        "uses,s,Fork,1,2,a dog,5\nuses,s,Fork,1,1,nothing,1\nuses,s,fork,2,1,a cap,3\nuses,hass17,bottle,3,1,a dog,1\nuses,hass17,bottle,4,1,a hat,1\nuses,s,shovel,1,1,a dog,1\nuses,s,table,1,1,a dog,1\n",
+        "polish_can\tcan\tx\t2\ta cap\t\npolish_can\tcan\tx\t1\ta boat\t2\n",
+    )
+    got = {who: [(place, thing) for place, thing, _ in line] for who, line in cr_left.lists(None).items()}
+    assert got == {("fork", "english s 1"): [(1, None), (2, 3)], ("fork", "english s 2"): [(1, 4)], ("bottle", "english hass17 3"): [(1, 3)], ("can", "polish polish_can x"): [(1, 2), (2, 4)]}
+    marks = [mark for who, line in cr_left.lists(None).items() if who[0] == "fork" for *_, mark in line]
+    assert marks == pytest.approx([-1, 1, 0]) and cr_left.lists(None)["can", "polish polish_can x"][1][2] is None
+
+
+@pytest.mark.parametrize("text, said", [
+    ("Her hand was as cold as a stone in the snow. He ran as fast as a hare.", [("Her hand was", "cold", "a stone in the snow")]),
+    ("It was late; the night was almost as dark\n as pitch! She is as good as gold.", [("the night was almost", "dark", "pitch"), ("She is", "good", "gold")]),
+    ("as soon as he came", []),
+])
+def test_a_book_is_read_for_what_is_as_so_as_something(text, said):
+    assert list(cr_books.sentences(text)) == said
+
+
+@pytest.mark.parametrize("before, noun", [
+    ("The train was", "train"), ("and the old slow train was almost", "train"), ("Train was", "train"), ("he laughed, when that train was", "train"), ("There stood a house, and train was", "train"),
+    ("the speed of the train was", None), ("at that train was", None), ("he saw a tall old grey stone hat was", None), ("She was", None), ("the nothing was", None),
+])
+def test_a_clause_is_about_the_noun_before_the_verb_and_not_about_what_it_belongs_to(likeness_file, before, noun):
+    m = Memory(likeness_file)
+    assert cr_books.about(m, before) == (noun and m.find(noun))
+
+
+@pytest.fixture
+def book_files(tmp_path, monkeypatch):
+    """Books of both halves, exams, and what had been read elsewhere, each beginning of these also in a book of the confirming half."""
+    lines = [  # an even number is a book to confirm on
+        ("10", "The train was", "slow", "a snail in the rain"), ("12", "The train was", "slow", "a snail in the rain"), ("10", "The slow train was", "slow", "a tram"),
+        ("10", "Her bread was", "hard", "a stone"), ("11", "His bread was", "hard", "an anvil"), ("10", "The house was", "hard", "a brick"), ("10", "The wall was", "hard", "a brick"),
+        ("10", "The hat was", "hard", "a hat of"), ("10", "The hat was", "hard", "Stone the lawyer"), ("10", "The hat was", "slow", "yours"), ("10", "The speed of the hat was", "slow", "a snail"),
+    ]
+    files = {
+        "books.tsv": "".join("\t".join(line) + "\n" for line in lines), "similes_books.tsv": "x\thouse\thard\tstone\n",
+        "similes_exams.csv": "topic,vehicle,option0,option1,option2,option3,ans_idx\ncake,hammer,slow,hard,big,old,1\ncake,cake,slow,hard,big,old,1\ntrain,snail,slow,hard,big,old,\n",
+        "similes_corpus.csv": "topic,vehicle,option0,option1,option2,option3,ans_idx\nold hat,snail,slow,hard,big,old,0.0\nbread,stone,slow,hard,big,old,1\n",
+        **{f"figqa_{name}.csv": "startphrase,ending1,ending2,labels\n" for name in ("train_xl", "dev")},
+        "figqa_hi.csv": "startphrase,ending1,ending2,labels\nThe wall is as hard as a stone.,The wall is hard.,The wall is soft.,0\n",
+    }
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    monkeypatch.setattr(cr_books, "SRC", tmp_path), monkeypatch.setattr(cr_figures, "SRC", tmp_path)
+    monkeypatch.setattr(cr_books, "BOOKS", tmp_path / "books.tsv"), monkeypatch.setattr(cr_books, "TONGUES", ("hi",))
+
+
+def test_a_likeness_out_of_a_book_or_an_exam_is_new_when_nobody_had_read_its_beginning(book_files, likeness_file):
+    m, why = Memory(likeness_file), collections.Counter()
+    names = lambda found: [(m.texts[x.quality], m.texts[x.topic], m.texts[x.thing]) for x in found]
+    assert names(cr_books.books(m, True, why)) == [("slow", "train", "snail"), ("slow", "train", "tram"), ("hard", "bread", "stone"), ("hard", "house", "brick"), ("hard", "wall", "brick")]
+    assert why == {"a likeness": 5, "no thing": 2, "a name": 1, "no topic": 1}  # "yours" is no thing, and a hat is none that a hat is like
+    assert names(cr_books.books(m, False)) == [("hard", "bread", "anvil")]
+    assert names(cr_books.quizzes(m)) == [("hard", "cake", "hammer"), ("slow", "hat", "snail"), ("hard", "bread", "stone")]
+    assert names(cr_books.unread(m)) == [("slow", "train", "snail"), ("slow", "train", "tram"), ("hard", "cake", "hammer"), ("slow", "hat", "snail")]
 
 
 @pytest.mark.parametrize("ending, behind", [
@@ -323,6 +428,8 @@ def test_a_beginning_is_held_against_the_topics_of_up_to_nine_others():
     asked = creative_fair.asking(starts, True)
     assert {k: {(len(jobs), sum(people for *_, people in jobs)) for jobs in of.values()} for k, of in asked.items()} == {
         "crowd": {(1, creative_fair.CROWD)}, "with another topic": {(9, creative_fair.CROWD // 9 * 9)}, "without a topic": {(1, creative_fair.CROWD)}}
+    many = creative_fair.asking([("slow", f"topic {n}") for n in range(creative_fair.MANY + 1)], False)
+    assert {people for of in many.values() for jobs in of.values() for *_, people in jobs} == {creative_fair.FEWER, creative_fair.FEWER // 9}
 
 
 def test_likenesses_without_marks_are_measured_by_what_people_said(monkeypatch):
@@ -372,13 +479,15 @@ def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_
     monkeypatch.setattr(cr_fresh, "unread", lambda cell, m: cell[1] != "brick")
     monkeypatch.setattr(cr_unread, "said", lambda m: {("dutch", "can"): answers(1.0), ("dutch", "brick"): answers(3.0), ("english", "brick"): answers(None)})
     monkeypatch.setattr(cr_unread, "unread", lambda cell, m: cell[1] == "brick")
+    monkeypatch.setattr(cr_left, "said", lambda m: {("english", "brick"): answers(4.0), ("english", "belt"): answers(5.0)})
+    monkeypatch.setattr(cr_left, "unread", lambda cell, m: cell[1] == "brick")
     monkeypatch.setattr(cr_abroad, "said", lambda m, confirming: {("dutch", "can"): answers(2.0)} if confirming else {})
     creative_crowd.said.cache_clear()
     try:
         got = creative_crowd.said("marked")
     finally:
         creative_crowd.said.cache_clear()
-    assert {cell: a[0].mark for cell, a in got.items()} == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0}
+    assert {cell: a[0].mark for cell, a in got.items()} == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0, ("english, left", "brick"): 4.0}
 
 
 def test_the_interval_over_objects_is_as_wide_as_the_objects_differ():

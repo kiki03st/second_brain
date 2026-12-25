@@ -1,6 +1,7 @@
 """The command `create` on the small memory and the real structure."""
 
 import argparse
+import collections
 import random
 import re
 import sqlite3
@@ -339,6 +340,12 @@ def test_a_person_who_follows_the_strongest_links_says_them_on_every_side(create
     assert [line.split("  ", 2)[2] for line in create("--person", "1", "free", "벽돌")[1].splitlines() if line.startswith("생각  ")] == ["벽(wall)"] * 3
 
 
+def test_one_person_has_one_memory_however_often_they_are_asked(create, memory, monkeypatch):
+    house = memory.find("house")
+    monkeypatch.setattr("brain.create.person", lambda rng: Mind(gain=50.0, own=collections.defaultdict(lambda: 1.0, {house: 100.0})))
+    assert [line.split("  ", 2)[2] for line in create("--person", "1", "free", "벽돌")[1].splitlines() if line.startswith("생각  ")] == ["집(house)"] * 3
+
+
 def test_a_simulated_person_is_the_same_one_every_time_and_not_the_ideal_thinker(create):
     said = {seed: ideas(create("--person", str(seed), "uses", "벽돌")[1]) for seed in range(6)}
     assert said[3] == ideas(create("--person", "3", "uses", "벽돌")[1])
@@ -559,6 +566,12 @@ def test_what_only_may_be_somebody_is_used_like_a_thing_but_never_likened(cli, l
     assert cli("create", "--memory", file, "uses", "snail")[0] == 0
     code, out, err = cli("create", "--memory", file, "like", "slow", "snail")
     assert (code, out) == (2, "") and err.startswith("'snail': 사람을 무엇에 빗대면")
+
+
+def test_a_word_is_a_quality_when_somebody_or_some_text_says_that_something_is_so(likeness_file):
+    m = Memory(likeness_file)
+    known = subject(m, "quality")
+    assert known(m.find("slow")) > known(m.find("hard")) > 0 and known(m.find("mason")) is None  # that masons come to mind easily makes nothing so
 
 
 def test_a_quality_that_is_seldom_a_person_can_be_asked_about(ask, monkeypatch):

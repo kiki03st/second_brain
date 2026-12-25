@@ -13,7 +13,7 @@ from emit import CACHE
 
 SRC = CACHE.parent / "creative" / "src"
 UNSEEN = ("paperclip", "bottle", "pants", "spoon", "shovel")  # kept from the judge for the final check; the memory of what people turned things into has them since the repair
-KEPT = frozenset("book brick bucket button can fork key knife paperclip pencil shoe sock tire towel".split())  # neither judge learns from marks for ideas about these: with them the two are checked
+KEPT = frozenset("book bottle box brick bucket button can fork key knife paperclip pencil rope shoe sock tire towel".split())  # neither judge learns from marks for ideas about these: with them the two are checked
 KEPT_QUALITIES = frozenset("bright clean dark fresh heavy hot shiny soft strong young".split())  # nor from marks for what is so
 LIGHT = frozenset(  # nouns that name no thing one could turn an object into
     "use take piece place way hole object device material stuff part someone thing item model people person man woman body "

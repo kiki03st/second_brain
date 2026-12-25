@@ -15,10 +15,11 @@ Two things carry over from one turn to the next. What is like something already 
 came to mind pulls what goes with it: in people's lists a word brings the very next one five times as often as
 chance and has no hold on the one after (4,286 people naming ten words).
 
-The four numbers of `Mind` are what differs between two people or two moods. Where to look and what an idea is worth
-comes from the task (`uses`, `like`, `link`, `apart`, `free`). Where worth is a matter of taste nobody judges quite like
-the next: chance moves everyone's opinion of a thing, once and for good. Time is counted in turns, and a turn takes
-everybody equally long: a mind with more reach gets more to choose from in the same time.
+The four numbers of `Mind` are what differs between two people or two moods, and people have memories of their own: what one
+thinks of at once comes late to the next. Where to look and what an idea is worth comes from the task (`uses`, `like`, `link`,
+`apart`, `free`). Where worth is a matter of taste nobody judges quite like the next: chance moves everyone's opinion of a
+thing, once and for good. Time is counted in turns, and a turn takes everybody equally long: a mind with more reach gets more
+to choose from in the same time.
 """
 
 import math
@@ -27,7 +28,7 @@ from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 Field = Mapping[int, float]  # things and how strongly they come to mind
-PULL = 30.0  # how much more easily something comes to mind when everyone says it after the thing before, one word after another
+PULL = 38.0  # how much more easily something comes to mind when everyone says it after the thing before, one word after another
 WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch once something was found
 ROOT = 0.75  # how fast strength grows with the counts, 1 being as fast as they do
 NEAR = 6.0  # how much more easily something comes to mind that is neither the same nor unrelated
@@ -40,6 +41,7 @@ class Mind:
     reach: int = 5  # how many things come to mind in one turn
     strict: float = 0.5  # how well an idea has to work to be said, 0 to 1
     hold: float = 0.5  # how much less something counts when it is just like what was said
+    own: Field | None = None  # how much more easily each thing comes to this mind than to others, along every way
 
 
 @dataclass(frozen=True)
@@ -97,6 +99,8 @@ def think(
     no good.
     """
     left = {name: {w: s for w, s in field.items() if s > 0} for name, field in task.ways.items() if name not in cut}
+    if mind.own is not None:
+        left = {name: {w: s * mind.own[w] for w, s in field.items()} for name, field in left.items()}
     names = list(left)
     hold = 0.0 if "switch" in cut else mind.hold
     works = task.works or task.worth
