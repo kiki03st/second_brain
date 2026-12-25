@@ -134,7 +134,7 @@ class Lines(dict):
             line = next((k for (o, _), k in self.items() if o == object and k.get("thing") == thing), None)
             if line is None:
                 line = self.setdefault((object, worded(thing, self.rng)), {"from": []})
-                line |= {"thing": thing, "sure": uses.works(m, m.find(object), m.ids[thing])}
+                line |= {"thing": thing, "sure": uses.sure(m, m.find(object), m.ids[thing])}
             line["from"].append([source, place])
 
     def answer(self, object: str, text: str) -> None:

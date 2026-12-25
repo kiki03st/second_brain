@@ -122,7 +122,7 @@ def memory_file(tmp_path):
     db.executemany("insert into served values (?, ?, ?, ?)", [(who, ids[a], ids[b], n) for who, a, b, n in SERVED])
     told = [(a, b, n) for who, a, b, n in SERVED if who == "text"]
     rare = lambda t: math.log(40 / (1 + sum(b == t for _, b, _ in told)))  # as if forty things had served as something
-    db.executemany("insert into thing values (?, ?, ?, ?, ?)", [
+    db.executemany("insert into thing values (?, ?, ?, ?, ?, 0)", [
         (ids[t], math.hypot(*profile(vectors[t])), rare(t), math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == t)), EASY.get(t, 0.0)) for t in THINGS
     ])
     db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in {"layout": LAYOUT, "middle": middle, **JUDGES}.items()])
@@ -145,7 +145,7 @@ def likeness_file(memory_file):
         (n, w, noun, cat, blob(unit(list(map(float, v))))) for n, (w, (noun, cat, v)) in enumerate(MORE.items(), first)
     ])
     ids = dict(db.execute("select text, id from word"))
-    db.executemany("insert into thing values (?, 1, 0, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
+    db.executemany("insert into thing values (?, 1, 0, 0, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
     db.executemany("insert into edge values (?, ?, ?, ?)", [(kind, ids[a], ids[b], w) for kind, a, b, w in LIKE])
     db.execute("insert into name values (?, '기차')", (ids["train"],))
     db.executemany("insert into ko values (?, ?, 1, ?, ?, '', ?, ?)", [(ko, pos, sense, en, gloss, en) for ko, pos, sense, en, gloss in QUALITIES])

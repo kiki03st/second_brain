@@ -344,7 +344,7 @@ def print_uses(memory: Memory, args, asked: list[Asked], cut: Collection[str], b
     print(many(ideas))
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
-        print(f"  {n}  {named(memory, thing)}  될 확률 {uses.works(memory, object, thing):.2f}  독창성 {idea.new:+.1f}  {because(memory, object, name, idea)}")
+        print(f"  {n}  {named(memory, thing)}  될 확률 {uses.sure(memory, object, thing):.2f}  독창성 {idea.new:+.1f}  {because(memory, object, name, idea)}")
 
 
 def print_like(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -> None:

@@ -10,9 +10,10 @@ committed. Tables:
     use     word, text, source                        what a thing is for, as a phrase
     ko      text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
     name    word, ko                                  the Korean noun or adjective that dictionary and ConceptNet agree on most
-    thing   word, size, rare, jobs, easy              what an object could be turned into; size of what one can do with it; the
+    thing   word, size, rare, jobs, easy, popular     what an object could be turned into; size of what one can do with it; the
                                                       fewer things served as it the more that tells; length of the row of what
-                                                      it served as itself; how easily anything does as it
+                                                      it served as itself; how easily anything does as it; in how many
+                                                      sentences of people anything is likened to it
     served  source, thing, use, n                     what the thing serves as or is turned into: in n answers of people who
                                                       were asked what one can use it for, or in n texts on the web
     skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
@@ -67,8 +68,9 @@ KINDS = {
     "anti": "the quality a is the opposite of the quality b",
 }
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, TURNED, SIMILES, LIKENED, RATED, RATED_LIKES = (
-    Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv" for name in ("served", "turned", "similes", "likened", "rated", "rated_likes")
+SERVED, TURNED, SIMILES, LIKENED, POPULAR, RATED, RATED_LIKES = (
+    Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv"
+    for name in ("served", "turned", "similes", "likened", "popular", "rated", "rated_likes")
 )
 SMALL = 10.0  # keeps the weights of originality small
 # Whether an idea works and whether a likeness makes sense: the clues to it, and how freely the two meanings tell it, a clue being 1.
@@ -454,7 +456,7 @@ def skills(m: Draft, src: Path) -> None:
         shifted = [a - b for a, b in zip(vec[i], middle)]
         profile = [math.sumprod(w, shifted) for w in directions]
         squares = [s + x * x for s, x in zip(squares, profile)]
-        m.db.execute("insert into thing values (?, ?, 0, 0, 0)", (i, math.hypot(*profile)))
+        m.db.execute("insert into thing values (?, ?, 0, 0, 0, 0)", (i, math.hypot(*profile)))
     m.db.executemany("insert into skill values (?, ?, ?)", (
         (text[b], blob(w), math.sqrt(s / len(named))) for b, w, s in zip(actions, directions, squares)
     ))
@@ -483,6 +485,12 @@ def served(m: Draft, src: Path) -> None:
     m.db.executemany("update thing set rare = ?, jobs = ? where word = ?", (
         (rare.get(x, 0.0), math.hypot(*(math.log1p(n) * rare[y] for y, n in text.get(x, {}).items())), x) for x in things.values()
     ))
+
+
+def popular(m: Draft, src: Path) -> None:
+    """What people liken anything to, from the table `count_popular.py` made."""
+    lines = (line.partition("\t") for line in POPULAR.read_text(encoding="utf-8").splitlines())
+    m.db.executemany("update thing set popular = ? where word = ?", ((int(n), m.ids[name]) for name, _, n in lines if name in m.ids))
 
 
 def newness(m: Draft) -> None:
@@ -617,7 +625,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, skills, served):
+    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, skills, served, popular):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

@@ -172,6 +172,18 @@ def test_the_unread_likenesses_are_held_against_the_crowd_as_one(unread_files, l
     creative_fair.likened.cache_clear()
 
 
+@pytest.mark.parametrize("ending, behind", [
+    ("The train is hard.", ("hard", "train", "snail")), ("The train was really very hard!", ("hard", "train", "snail")), ("It is not hard.", None), ("The train is slow.", None), ("The train went home.", None),
+])
+def test_who_means_it_the_other_way_round_likens_the_thing_to_what_follows(likeness_file, ending, behind):
+    """"As strong as a snail" is no likeness of what is strong. It tells what its writer takes for weak."""
+    m = Memory(likeness_file)
+    row = {"startphrase": "The train is as slow as a snail.", "ending1": "The train is slow.", "ending2": ending, "labels": "1"}
+    got = cr_figures.behind(m, row)
+    assert (got and (m.texts[got.quality], m.texts[got.topic], m.texts[got.thing])) == behind and (not got or got.so)
+    assert cr_figures.behind(m, row | {"labels": "0"}) is None  # it is meant as it is said
+
+
 @pytest.mark.parametrize("answer, named", [
     ("eating", None), ("popping balloons", None), ("eating with it", None), ("eating utensil", "utensil"), ("use it as a hat", "hat"), ("making a hat", "hat"), ("hat", "hat"),
 ])

@@ -99,6 +99,7 @@ brain/data/
   creative/similes.tsv           generated: what is said to be as something as what in web text, out of C4 (ODC-BY 1.0)
   creative/likened.tsv           generated: what is likened to what in web text, out of C4 (ODC-BY 1.0)
   creative/turned.tsv            generated: what people would turn a thing into, out of ATOMIC 2020 (CC-BY)
+  creative/popular.tsv           generated: what people liken anything to, out of SCOPE (CC BY 2.0)
   creative/rated.tsv             generated: how many blind raters, two language models, say that an object would do as a thing
   creative/rated_likes.tsv       generated: how many of them say that it makes sense to liken one thing to another
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
@@ -239,6 +240,7 @@ python tools/count_served.py           # makes served.tsv again: reads 1,024 fil
 python tools/count_similes.py          # makes similes.tsv again, the same way
 python tools/count_likened.py          # makes likened.tsv again, the same way
 python tools/count_turned.py           # makes turned.tsv again, needs pyarrow
+python tools/count_popular.py          # makes popular.tsv again: reads 7 MB
 python bench/creative_settings.py uses like # makes rated.tsv and rated_likes.tsv again out of runs/creative/
 ```
 
@@ -246,5 +248,7 @@ The memory is built from public data, some of it under licences that forbid pass
 stays out of the repository. `served.tsv`, `similes.tsv` and `likened.tsv` hold counts of word pairs only. They contain
 information from [C4](https://huggingface.co/datasets/allenai/c4), which is made available under the
 [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). `turned.tsv` holds counts out of
-[ATOMIC 2020](https://github.com/allenai/comet-atomic-2020), which is licensed under CC-BY. How well the
+[ATOMIC 2020](https://github.com/allenai/comet-atomic-2020), which is licensed under CC-BY. `popular.tsv` holds counts out of
+[SCOPE](https://huggingface.co/datasets/CreativeLang/scope_simile_generation) (Chakrabarty, Muresan and Peng 2020), which is
+licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). How well the
 calculation does against people is in `docs/bench/creativity.md`.

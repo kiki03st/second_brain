@@ -20,6 +20,7 @@ sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 
 import build_creative
 import count_likened
+import count_popular
 import count_served
 import count_similes
 import count_turned
@@ -236,13 +237,34 @@ def test_what_conceptnet_says_word_for_word_is_left_out(memory_file):
     assert count_turned.count(rows, m) == {"brick": {"doorstop": 2, "hat": 1}, "wall": {"hat": 1}}
 
 
+def test_what_people_liken_anything_to_follows_the_rules_of_the_tool():
+    notice, *lines = count_popular.TABLE.read_text(encoding="utf-8").splitlines()
+    found = {thing: int(n) for thing, n in (line.split("\t") for line in lines)}
+    assert "SCOPE" in notice and "CC BY 2.0" in notice and found["dog"] > 500 and len(found) == len(lines)
+    assert list(found.values()) == sorted(found.values(), reverse=True) and min(found.values()) >= 1
+    assert not (GRAMMAR | UNSAID | liken.UNFIT | count_similes.NO_THINGS) & found.keys()
+
+
+@pytest.mark.parametrize("sentence, thing", [
+    ("He eats like a dog.", "dog"), ("She sings like a dog, and he moves like an old goose!", "goose"), ("They ran like a dog with a hat", "dog"),
+    ("It hit me like a sack of flour", None), ("I would like a word", None), ("Dogs like hats", None), ("He is like that", None),
+])
+def test_a_sentence_tells_what_something_is_likened_to(sentence, thing):
+    assert count_popular.vehicle(sentence, {"dog", "goose", "hat", "sack", "flour"}) == thing
+
+
+def test_every_sentence_that_likens_something_to_a_thing_counts(likeness_file):
+    said = ["It hit him like a stone", "she froze like a stone", "slow like a snail", "he drinks like a devil", "it works like a mine"]
+    assert count_popular.count(said, Memory(likeness_file)) == {"stone": 2, "snail": 1, "devil": 1}
+
+
 @pytest.fixture
 def draft(tmp_path):
     m = build_creative.Draft(tmp_path / "memory.sqlite")
     # meaning as (heavy, hollow, soft)
     for word, v in {"brick": (9, 0, 0), "stone": (8, 1, 0), "book": (6, 0, 1), "jar": (1, 9, 0), "cup": (0, 9, 1), "scarf": (0, 0, 9), "iron": (9, 1, 1), "doorstop": (5, 0, 1), "vase": (1, 7, 0)}.items():
         m.word(word, vec=blob(unit(list(map(float, v)))), conc=5.0, noun=1.0)
-        m.db.execute("insert into thing values (?, 1, 0, 0, 0)", (m.ids[word],))
+        m.db.execute("insert into thing values (?, 1, 0, 0, 0, 0)", (m.ids[word],))
     return m
 
 
@@ -251,7 +273,7 @@ def tables(tmp_path, monkeypatch):
     """The tables of the repository, with these lines."""
 
     def write(**lines):
-        for name in ("SERVED", "TURNED", "SIMILES", "LIKENED"):
+        for name in ("SERVED", "TURNED", "SIMILES", "LIKENED", "POPULAR"):
             path = tmp_path / f"{name}.tsv"
             path.write_text("# where it comes from\n" + lines.get(name.lower(), ""), encoding="utf-8")
             monkeypatch.setattr(build_creative, name, path)
@@ -276,6 +298,12 @@ def test_what_texts_compare_and_liken_is_read_for_the_words_the_memory_knows(dra
     tables(similes="stone\tbrick 3, unknown 8, jar 2\nunknown\tbrick 7\n", likened="brick\tstone 5, unknown 4\n")
     build_creative.similes(draft, tmp_path)
     assert draft.edges == {("as", draft.ids["stone"], draft.ids["brick"]): 3, ("as", draft.ids["stone"], draft.ids["jar"]): 2, ("sim", draft.ids["brick"], draft.ids["stone"]): 5}
+
+
+def test_how_popular_a_likeness_is_is_read_for_the_words_the_memory_knows(draft, tmp_path, tables):
+    tables(popular="stone\t30\nunknown\t9\njar\t2\n")
+    build_creative.popular(draft, tmp_path)
+    assert dict(draft.db.execute("select text, popular from thing join word on word.id = thing.word where popular > 0")) == {"stone": 30, "jar": 2}
 
 
 ADJECTIVES = """\

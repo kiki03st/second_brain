@@ -1,0 +1,3444 @@
+# Derived from SCOPE (https://huggingface.co/datasets/CreativeLang/scope_simile_generation, Chakrabarty, Muresan and Peng 2020), which is licensed under CC BY 2.0: what its sentences liken something to, counted.
+boss	1816
+dog	731
+baby	452
+cat	439
+movie	350
+kid	347
+day	315
+fish	306
+word	299
+knife	254
+ball	232
+book	225
+animal	216
+snake	193
+bird	191
+game	191
+pig	189
+horse	182
+blanket	177
+puppy	175
+truck	171
+king	158
+scene	153
+party	149
+balloon	147
+song	146
+tree	145
+rock	144
+name	143
+wave	138
+monster	134
+deer	131
+thumb	131
+star	127
+statue	126
+chicken	121
+leaf	119
+machine	118
+light	114
+robot	114
+stone	113
+train	113
+wall	110
+car	106
+brick	102
+doll	101
+night	100
+toy	100
+shadow	99
+zombie	99
+beast	97
+turtle	97
+drum	93
+fire	93
+hammer	91
+rat	91
+river	91
+head	90
+bullet	89
+cloud	88
+drug	88
+painting	87
+waterfall	87
+dragon	86
+monkey	86
+corpse	85
+freight train	85
+trap	84
+video game	84
+gun	83
+video	83
+novel	81
+storm	80
+house	79
+lion	77
+giant	76
+hurricane	76
+ninja	76
+puppet	76
+candle	75
+glove	75
+mirror	75
+room	74
+wolf	74
+bell	73
+hawk	73
+potato	72
+drink	71
+breeze	70
+heart	70
+bug	69
+mouse	69
+rag doll	68
+door	65
+christmas tree	64
+cow	64
+rabbit	64
+post	63
+shark	63
+shot	63
+sword	63
+twig	63
+beacon	62
+bull	62
+pirate	62
+kitten	61
+mess	61
+heartbeat	60
+month	60
+spider	60
+spot	60
+fiddle	59
+pet	58
+sun	57
+tool	57
+dinosaur	55
+fog	55
+gift	55
+banana	54
+film	54
+flower	54
+gunshot	54
+prison	54
+box	53
+sign	52
+tidal wave	52
+tiger	52
+bag	51
+mask	51
+rocket	51
+sandwich	51
+cartoon	50
+flame	50
+wind	50
+worm	50
+doctor	49
+goat	49
+poem	49
+snack	49
+trip	49
+turkey	49
+whale	49
+frog	48
+meal	48
+ship	48
+squirrel	48
+moth	47
+record	47
+soldier	47
+club	46
+siren	46
+weapon	46
+ad	45
+castle	45
+gorilla	45
+city	44
+dagger	44
+doe	44
+magnet	44
+mountain	44
+computer	43
+date	43
+hospital	43
+picture	43
+switch	43
+blast	42
+dance	42
+butterfly	41
+creature	41
+predator	41
+sailor	41
+bolt	40
+queen	40
+shield	40
+sponge	40
+tank	40
+wildfire	40
+cancer	39
+cry	39
+tornado	39
+diamond	38
+hyena	38
+skit	38
+tsunami	38
+blow	37
+penguin	37
+seal	37
+skeleton	37
+chair	36
+fountain	36
+wine	36
+angel	35
+bar	35
+pizza	35
+test	35
+clock	34
+fox	34
+tattoo	34
+watermelon	34
+blade	33
+bubble	33
+skin	33
+sting	33
+bed	32
+black hole	32
+cookie	32
+giraffe	32
+hat	32
+log	32
+moon	32
+needle	32
+photo	32
+sledgehammer	32
+beer	31
+map	31
+sketch	31
+thunderclap	31
+adult	30
+battle	30
+bee	30
+button	30
+fan	30
+flood	30
+parrot	30
+phone	30
+pie	30
+rainbow	30
+stick	30
+suit	30
+teacher	30
+teddy bear	30
+troll	30
+dummy	29
+egg	29
+fist	29
+goldfish	29
+shower	29
+skull	29
+slug	29
+bottle	28
+card	28
+cave	28
+company	28
+lamp	28
+message	28
+sitcom	28
+spring	28
+stream	28
+window	28
+cape	27
+cloak	27
+engine	27
+knight	27
+lizard	27
+spotlight	27
+tomato	27
+cage	26
+crown	26
+dollar	26
+dolphin	26
+mannequin	26
+missile	26
+school	26
+band	25
+cup	25
+dress	25
+furnace	25
+helicopter	25
+mushroom	25
+phoenix	25
+pillow	25
+recipe	25
+rose	25
+sack	25
+seat	25
+shirt	25
+web	25
+bean	24
+brain	24
+bunny	24
+crab	24
+desert	24
+jackhammer	24
+loon	24
+nut	24
+pain	24
+table	24
+thunderstorm	24
+town	24
+article	23
+bus	23
+feather	23
+football	23
+forest	23
+lullaby	23
+muscle	23
+parasite	23
+poster	23
+roar	23
+script	23
+sentence	23
+sheep	23
+sky	23
+spaceship	23
+wound	23
+cake	22
+cannon	22
+faucet	22
+flash	22
+ghost town	22
+letter	22
+panda	22
+pen	22
+plant	22
+sea	22
+tail	22
+toilet	22
+volcano	22
+baseball bat	21
+boat	21
+carrot	21
+cigarette	21
+class	21
+coffee	21
+curtain	21
+donkey	21
+driver	21
+flag	21
+lamb	21
+leader	21
+massage	21
+mule	21
+mummy	21
+pendulum	21
+shotgun	21
+symphony	21
+tide	21
+bath	20
+burrito	20
+costume	20
+flashlight	20
+grape	20
+hamster	20
+hangover	20
+helmet	20
+key	20
+lake	20
+library	20
+marionette	20
+planet	20
+pug	20
+rain	20
+store	20
+vulture	20
+wiener	20
+battery	19
+boot	19
+brat	19
+building	19
+circle	19
+heart attack	19
+hotel	19
+hound	19
+lab	19
+lantern	19
+machine gun	19
+poison	19
+pumpkin	19
+report	19
+roller coaster	19
+setup	19
+shell	19
+snail	19
+vacuum	19
+walrus	19
+worker	19
+agent	18
+camera	18
+campfire	18
+chameleon	18
+chick	18
+chore	18
+crash	18
+dinner	18
+figure	18
+floor	18
+graveyard	18
+investment	18
+necklace	18
+office	18
+pancake	18
+plug	18
+portal	18
+rapper	18
+receipt	18
+screen	18
+serpent	18
+steak	18
+tv	18
+basement	17
+burger	17
+claw	17
+cube	17
+documentary	17
+fighter	17
+headache	17
+kitchen	17
+lighthouse	17
+loop	17
+maze	17
+melon	17
+mist	17
+ocean	17
+opening	17
+park	17
+photograph	17
+pipe	17
+pretzel	17
+restaurant	17
+seizure	17
+short story	17
+tongue	17
+towel	17
+bathroom	16
+boulder	16
+canvas	16
+centaur	16
+coffin	16
+coin	16
+country	16
+farm	16
+hologram	16
+marathon	16
+pencil	16
+plastic bag	16
+pony	16
+prey	16
+product	16
+rag	16
+site	16
+sunset	16
+team	16
+toad	16
+trailer	16
+water	16
+weed	16
+wheel	16
+attack	15
+breath	15
+caterpillar	15
+coat	15
+crow	15
+desk	15
+diaper	15
+earthquake	15
+glass	15
+hazard	15
+jack	15
+kangaroo	15
+mile	15
+noodle	15
+orange	15
+radio	15
+rattle	15
+sheet	15
+snowflake	15
+sticker	15
+string	15
+tin	15
+toaster	15
+torch	15
+tower	15
+tunnel	15
+van	15
+viper	15
+bloodhound	14
+board	14
+branch	14
+bulb	14
+bulldog	14
+capsule	14
+chainsaw	14
+death	14
+dove	14
+drawing	14
+dungeon	14
+factory	14
+fetus	14
+flick	14
+haze	14
+horn	14
+hot dog	14
+jewel	14
+light bulb	14
+marble	14
+melody	14
+meteor	14
+metronome	14
+museum	14
+penny	14
+racehorse	14
+road	14
+sauna	14
+sausage	14
+scarf	14
+sneeze	14
+soda	14
+tampon	14
+thread	14
+trampoline	14
+war	14
+zoo	14
+apple	13
+bone	13
+camel	13
+cellphone	13
+chihuahua	13
+chip	13
+chipmunk	13
+church	13
+cockroach	13
+cocoon	13
+competition	13
+cycle	13
+diary	13
+elephant	13
+entry	13
+flu	13
+goose	13
+hallway	13
+kite	13
+laser	13
+liquid	13
+nap	13
+nest	13
+noise	13
+page	13
+picnic	13
+pit	13
+plane	13
+pocket	13
+rifle	13
+robbery	13
+scar	13
+sock	13
+street	13
+supernova	13
+swan	13
+tooth	13
+triangle	13
+tv show	13
+warehouse	13
+wing	13
+arm	12
+assignment	12
+bang	12
+barrel	12
+beard	12
+bedroom	12
+bowl	12
+breakfast	12
+choir	12
+cigar	12
+cobra	12
+dam	12
+explosion	12
+flare	12
+fruit	12
+guard	12
+headline	12
+hospital room	12
+hummingbird	12
+jellyfish	12
+linebacker	12
+llama	12
+marshmallow	12
+mustache	12
+newspaper	12
+pad	12
+peach	12
+pill	12
+pineapple	12
+pond	12
+president	12
+screenplay	12
+sunrise	12
+target	12
+thunderbolt	12
+tick	12
+trash	12
+trumpet	12
+uniform	12
+vehicle	12
+wasteland	12
+weekend	12
+whirlwind	12
+writing desk	12
+arrow	11
+beak	11
+block	11
+bow	11
+bowling ball	11
+bridge	11
+brook	11
+bunker	11
+cane	11
+carpet	11
+cell	11
+classroom	11
+comet	11
+couch	11
+cupcake	11
+demonstration	11
+donut	11
+drone	11
+elf	11
+fridge	11
+frisbee	11
+galaxy	11
+gas	11
+gate	11
+gong	11
+guitar	11
+hall	11
+hippo	11
+hotdog	11
+individual	11
+insect	11
+iron	11
+jet	11
+jungle	11
+kitty	11
+koala	11
+nail	11
+neighborhood	11
+octopus	11
+paper	11
+pattern	11
+plate	11
+polar bear	11
+prize	11
+purr	11
+raisin	11
+robe	11
+salad	11
+screaming	11
+shoe	11
+soup	11
+sphere	11
+spinner	11
+strawberry	11
+stroke	11
+taco	11
+text	11
+toe	11
+treadmill	11
+tumor	11
+unit	11
+universe	11
+vine	11
+vise	11
+waiting room	11
+washing machine	11
+wedding	11
+wrapper	11
+zebra	11
+afternoon	10
+backpack	10
+beetle	10
+blizzard	10
+blob	10
+boxer	10
+bra	10
+bracelet	10
+bunch	10
+camp	10
+chain	10
+chamber	10
+chime	10
+chimney	10
+chimp	10
+clone	10
+contract	10
+dead end	10
+dispenser	10
+eagle	10
+exercise	10
+firefly	10
+fortress	10
+funeral	10
+gargoyle	10
+globe	10
+haircut	10
+hill	10
+hose	10
+host	10
+joint	10
+lightbulb	10
+list	10
+living room	10
+lobster	10
+logo	10
+motorcycle	10
+palace	10
+pear	10
+pebble	10
+pigeon	10
+portrait	10
+pot	10
+pup	10
+rattlesnake	10
+razor	10
+record player	10
+rope	10
+shop	10
+signal	10
+soap opera	10
+space	10
+spoon	10
+stampede	10
+starfish	10
+sweater	10
+taste	10
+temple	10
+tent	10
+village	10
+air	9
+baboon	9
+belt	9
+bill	9
+calculator	9
+candy	9
+cheese	9
+chorus	9
+coke	9
+coma	9
+comic book	9
+community	9
+crowd	9
+dealer	9
+doughnut	9
+dragonfly	9
+falcon	9
+flute	9
+gazelle	9
+gem	9
+hedgehog	9
+hunter	9
+image	9
+journal	9
+laboratory	9
+lump	9
+lyric	9
+market	9
+milkshake	9
+moose	9
+mug	9
+murder	9
+mutt	9
+phone number	9
+pillar	9
+poodle	9
+pool	9
+poop	9
+pulse	9
+python	9
+raccoon	9
+ray	9
+reaper	9
+reel	9
+ribbon	9
+riot	9
+rod	9
+round	9
+runner	9
+samurai	9
+shock	9
+skunk	9
+slate	9
+snowman	9
+square	9
+squid	9
+stage	9
+suitcase	9
+tablet	9
+tea	9
+tennis ball	9
+textbook	9
+thunder	9
+time machine	9
+tissue	9
+track	9
+treasure	9
+trophy	9
+website	9
+ape	8
+army	8
+avalanche	8
+banana peel	8
+basketball	8
+battlefield	8
+beverage	8
+biscuit	8
+brewery	8
+bucket	8
+cabbage	8
+cherry	8
+chessboard	8
+church bell	8
+coconut	8
+cog	8
+concert	8
+conductor	8
+cone	8
+crystal	8
+decoration	8
+environment	8
+festival	8
+frame	8
+garden	8
+generator	8
+gopher	8
+ground	8
+hoe	8
+hotel room	8
+inferno	8
+jet engine	8
+joker	8
+kaleidoscope	8
+lance	8
+lottery	8
+lumberjack	8
+mall	8
+mint	8
+mosquito	8
+net	8
+paper bag	8
+platform	8
+porcupine	8
+pterodactyl	8
+question mark	8
+race car	8
+raptor	8
+recording	8
+rooster	8
+rug	8
+sculpture	8
+scythe	8
+shawl	8
+shooter	8
+shrimp	8
+slaughterhouse	8
+smoke	8
+smoker	8
+spider web	8
+sucker	8
+sunburn	8
+swimming pool	8
+terrier	8
+ticket	8
+tip	8
+tomb	8
+toothpick	8
+tortoise	8
+tuning fork	8
+tweet	8
+vegetable	8
+violin	8
+wand	8
+wasp	8
+wire	8
+wood	8
+workout	8
+zipper	8
+album	7
+ant	7
+apartment	7
+ballet	7
+baseball	7
+baton	7
+beach	7
+beaver	7
+bicycle	7
+bike	7
+billboard	7
+blender	7
+breaking	7
+bumblebee	7
+burp	7
+butter	7
+canary	7
+cap	7
+carcass	7
+cheeseburger	7
+cheetah	7
+chimpanzee	7
+chocolate bar	7
+clip	7
+coach	7
+coal	7
+comma	7
+compass	7
+container	7
+court	7
+crocodile	7
+cylinder	7
+dot	7
+ember	7
+feast	7
+firing	7
+flamethrower	7
+flavor	7
+flesh	7
+flight	7
+gal	7
+gale	7
+garage	7
+garbage	7
+gavel	7
+handshake	7
+hiccup	7
+holding	7
+husk	7
+island	7
+kebab	7
+labyrinth	7
+land	7
+landslide	7
+lemon	7
+leopard	7
+lid	7
+limb	7
+locomotive	7
+manatee	7
+mate	7
+metal	7
+microphone	7
+muffin	7
+napkin	7
+passage	7
+pickle	7
+pinball	7
+piston	7
+pod	7
+popsicle	7
+pound	7
+praying mantis	7
+printer	7
+puck	7
+purse	7
+race horse	7
+raft	7
+ruler	7
+saber	7
+seahorse	7
+seed	7
+shack	7
+shovel	7
+sitting	7
+smell	7
+smog	7
+smudge	7
+steam engine	7
+step	7
+sunflower	7
+surface	7
+tea party	7
+throne	7
+tie	7
+trout	7
+trunk	7
+tube	7
+tumbleweed	7
+tune	7
+badge	6
+bark	6
+beehive	6
+bible	6
+birdcall	6
+bonfire	6
+booger	6
+briefcase	6
+bruise	6
+bun	6
+bush	6
+carp	6
+cemetery	6
+center	6
+centipede	6
+chandelier	6
+check	6
+choking	6
+circus	6
+clearing	6
+cliff	6
+cloth	6
+colony	6
+contest	6
+copy	6
+crater	6
+cucumber	6
+cushion	6
+cutting	6
+dancing	6
+dealership	6
+destination	6
+dish	6
+dome	6
+domino	6
+dumpster	6
+easter bunny	6
+eel	6
+email	6
+fingerprint	6
+fire alarm	6
+flea	6
+foghorn	6
+fork	6
+fungus	6
+gag	6
+glacier	6
+gnat	6
+gnome	6
+grocery store	6
+guillotine	6
+gym	6
+harp	6
+infection	6
+instrument	6
+job interview	6
+ladder	6
+leak	6
+leech	6
+left	6
+lever	6
+lobby	6
+lollipop	6
+mace	6
+mane	6
+mansion	6
+marker	6
+mattress	6
+meat	6
+meerkat	6
+memorial	6
+menu	6
+microwave	6
+middle finger	6
+morgue	6
+mortar	6
+oven	6
+path	6
+paw	6
+peanut	6
+pearl	6
+piano	6
+piggy	6
+pilot	6
+plaything	6
+pole	6
+port	6
+potion	6
+pouch	6
+prism	6
+prison cell	6
+puma	6
+rash	6
+reading	6
+rectangle	6
+remote control	6
+reptile	6
+ringing	6
+ripple	6
+rockslide	6
+rodent	6
+running	6
+sauce	6
+scale	6
+seagull	6
+secretary	6
+sewer	6
+shrine	6
+skirt	6
+sneer	6
+spark	6
+specimen	6
+splinter	6
+spray	6
+stallion	6
+straw	6
+strobe	6
+subway	6
+talisman	6
+talking	6
+teardrop	6
+torpedo	6
+trail	6
+typo	6
+vase	6
+vault	6
+vest	6
+whiskey	6
+wolverine	6
+wormhole	6
+airplane	5
+alarm	5
+alcohol	5
+angle	5
+anvil	5
+bacon	5
+banner	5
+barrier	5
+bay	5
+beam	5
+beanstalk	5
+berry	5
+blood	5
+butterball	5
+cactus	5
+calf	5
+campus	5
+cart	5
+catcher	5
+cathedral	5
+cauldron	5
+cavern	5
+cellar	5
+chest	5
+circuit	5
+closet	5
+cork	5
+coyote	5
+crook	5
+crutch	5
+cyanide	5
+cyclone	5
+dawn	5
+developer	5
+dictionary	5
+disco	5
+distillery	5
+drumstick	5
+duster	5
+eclipse	5
+elevator	5
+facility	5
+fence	5
+field	5
+fishhook	5
+flamingo	5
+force field	5
+frost	5
+frying pan	5
+gecko	5
+gimp	5
+golden retriever	5
+grater	5
+grill	5
+grip	5
+ham	5
+hamburger	5
+hanging	5
+harpoon	5
+hen	5
+highway	5
+honeymoon	5
+horseshoe	5
+ice cream	5
+kettle	5
+keyboard	5
+lair	5
+landing	5
+laser beam	5
+latte	5
+layer	5
+loudspeaker	5
+maker	5
+martini	5
+mechanism	5
+medal	5
+mob	5
+mole	5
+moustache	5
+mouthful	5
+mutant	5
+neck	5
+neighbor	5
+nugget	5
+organism	5
+outfit	5
+outline	5
+owl	5
+pansy	5
+panther	5
+parade	5
+pasta	5
+pigsty	5
+pimple	5
+pinwheel	5
+pistol	5
+pixie	5
+platypus	5
+possum	5
+prop	5
+prune	5
+ramp	5
+razorblade	5
+rhino	5
+roach	5
+ruby	5
+sample	5
+sandstorm	5
+satellite	5
+scalpel	5
+scarecrow	5
+scent	5
+scooter	5
+scroll	5
+shoulder	5
+sickle	5
+sieve	5
+skateboard	5
+slice	5
+small town	5
+snapshot	5
+snowball	5
+snowstorm	5
+sonic boom	5
+speaking	5
+sprinkler	5
+steakhouse	5
+syringe	5
+tag	5
+tan	5
+teakettle	5
+television	5
+theater	5
+tickle	5
+timer	5
+titan	5
+tom	5
+transformer	5
+tree trunk	5
+trigger	5
+twister	5
+typewriter	5
+university	5
+urinal	5
+vaccine	5
+vending machine	5
+vessel	5
+walker	5
+walnut	5
+whirlpool	5
+works	5
+writing	5
+xylophone	5
+ankle	4
+appendage	4
+audience	4
+axe	4
+bagel	4
+bank	4
+barnacle	4
+bathrobe	4
+beach ball	4
+belly	4
+bib	4
+bikini	4
+birth	4
+blimp	4
+blossom	4
+boar	4
+boiling	4
+bombshell	4
+bong	4
+bread	4
+brontosaurus	4
+brush	4
+bud	4
+bullet hole	4
+bullfrog	4
+burglary	4
+burning	4
+cable	4
+camera lens	4
+cannonball	4
+canoe	4
+carnival	4
+carrier	4
+catfish	4
+cereal	4
+channel	4
+cleaner	4
+clover	4
+cocktail	4
+collection	4
+cologne	4
+computer program	4
+computer screen	4
+corkscrew	4
+corset	4
+cracking	4
+cradle	4
+cutout	4
+daisy	4
+dandelion	4
+delivery	4
+destroyer	4
+diagram	4
+diorama	4
+dirt bike	4
+downpour	4
+dozen	4
+droplet	4
+drumbeat	4
+earth	4
+eater	4
+emoticon	4
+entrance	4
+ferret	4
+filling	4
+fire hydrant	4
+flask	4
+flytrap	4
+foal	4
+font	4
+footprint	4
+fort	4
+full moon	4
+gas station	4
+grapefruit	4
+grasshopper	4
+grave	4
+greeting	4
+grid	4
+grizzly bear	4
+guest	4
+guppy	4
+hairball	4
+hammock	4
+handgun	4
+headlight	4
+hike	4
+hinge	4
+homicide	4
+honey	4
+hoop	4
+hot potato	4
+howl	4
+howling	4
+jacket	4
+jaguar	4
+jail	4
+jar	4
+javelin	4
+joystick	4
+knee	4
+knot	4
+landfill	4
+laptop	4
+leash	4
+lego	4
+lens	4
+load	4
+lunch	4
+magazine	4
+manual	4
+mat	4
+megaphone	4
+milk	4
+mitten	4
+mosquito bite	4
+motor	4
+motorboat	4
+mousepad	4
+movement	4
+mug shot	4
+mugshot	4
+mullet	4
+nightgown	4
+notebook	4
+nursery	4
+paintbrush	4
+pair	4
+paperweight	4
+parachute	4
+paragraph	4
+peacock	4
+pee	4
+peter	4
+petri dish	4
+picture book	4
+picture frame	4
+piglet	4
+playground	4
+powder	4
+punching bag	4
+pussycat	4
+quack	4
+racket	4
+racoon	4
+raindrop	4
+rainstorm	4
+reindeer	4
+restroom	4
+roof	4
+route	4
+salt shaker	4
+saxophone	4
+scanner	4
+seashell	4
+server	4
+shard	4
+sharpie	4
+shelf	4
+shelter	4
+shredder	4
+simulator	4
+singing	4
+sleeping bag	4
+smoothie	4
+snow	4
+sombrero	4
+songbird	4
+spa	4
+spaniel	4
+sparrow	4
+speaker	4
+spike	4
+stadium	4
+station	4
+steamer	4
+stinger	4
+strip	4
+stun gun	4
+summer	4
+tape	4
+tarantula	4
+teapot	4
+template	4
+tennis match	4
+thumbnail	4
+tire	4
+trainer	4
+treasure hunt	4
+turban	4
+typhoon	4
+uterus	4
+vacuum cleaner	4
+volleyball	4
+walking stick	4
+wallpaper	4
+washcloth	4
+washer	4
+watching	4
+winter	4
+woodpecker	4
+wrist	4
+yell	4
+zit	4
+advertisement	3
+alarm clock	3
+amp	3
+anchor	3
+android	3
+anime	3
+anthill	3
+armpit	3
+art	3
+avocado	3
+balm	3
+bank vault	3
+barn	3
+basket	3
+beagle	3
+beanbag	3
+beep	3
+beer bottle	3
+bench	3
+big toe	3
+birthday party	3
+black sheep	3
+blood cell	3
+bloodbath	3
+bloom	3
+boa constrictor	3
+bodyguard	3
+bog	3
+bookmark	3
+bouquet	3
+bowler hat	3
+bowstring	3
+breathalyzer	3
+broom	3
+buffalo	3
+builder	3
+bulldozer	3
+business card	3
+cabin	3
+cafe	3
+candy cane	3
+cantaloupe	3
+capacitor	3
+car horn	3
+caravan	3
+card game	3
+carnivore	3
+carousel	3
+cartridge	3
+casket	3
+cast	3
+catalogue	3
+cauliflower	3
+chalkboard	3
+checkpoint	3
+chisel	3
+chord	3
+clam	3
+coaster	3
+coil	3
+collar	3
+collector	3
+column	3
+comic strip	3
+conference	3
+controller	3
+corridor	3
+course	3
+cramp	3
+crate	3
+crayon	3
+crest	3
+cricket	3
+crock	3
+croissant	3
+cub	3
+cutter	3
+dachshund	3
+daycare	3
+debit card	3
+decal	3
+deck	3
+den	3
+dessert	3
+diner	3
+disc	3
+disk	3
+document	3
+dollhouse	3
+doodle	3
+doorframe	3
+drinking	3
+drizzle	3
+duet	3
+duo	3
+dust	3
+easter egg	3
+edge	3
+emerald	3
+essay	3
+execution	3
+extinguisher	3
+fabric	3
+fedora	3
+fin	3
+fire hose	3
+fire truck	3
+firearm	3
+fireball	3
+fireplace	3
+firing squad	3
+fish tank	3
+flap	3
+flasher	3
+ford	3
+fowl	3
+freezer	3
+fruitcake	3
+fungi	3
+fur	3
+gang	3
+gasp	3
+gauntlet	3
+gerbil	3
+ginger	3
+glow	3
+gold	3
+grass	3
+greenhouse	3
+greyhound	3
+grinder	3
+guinea pig	3
+gust	3
+haiku	3
+hailstorm	3
+handbag	3
+handwriting	3
+hatchling	3
+hay	3
+headset	3
+hearse	3
+hearth	3
+heat wave	3
+heater	3
+herd	3
+hive	3
+hood	3
+hoof	3
+horizon	3
+hornet	3
+hospital ward	3
+hugging	3
+hut	3
+iceberg	3
+inch	3
+ingredient	3
+invasion	3
+ivy	3
+jab	3
+jackal	3
+jeep	3
+joust	3
+jumper	3
+jumpsuit	3
+kazoo	3
+kit	3
+knob	3
+label	3
+lark	3
+larva	3
+laughter	3
+lawn mower	3
+license	3
+lighter	3
+lightning	3
+lime	3
+lioness	3
+locker room	3
+love song	3
+lung	3
+mailbox	3
+mallard	3
+mango	3
+mantle	3
+manuscript	3
+margarita	3
+marinade	3
+maul	3
+meadow	3
+medic	3
+meow	3
+meteorite	3
+mime	3
+minefield	3
+mixer	3
+monarch	3
+mosaic	3
+mud	3
+mudslide	3
+music box	3
+musical instrument	3
+muzzle	3
+nebula	3
+nightclub	3
+nightingale	3
+nursery rhyme	3
+ornament	3
+ostrich	3
+ox	3
+package	3
+paper towel	3
+parking space	3
+passport	3
+pawn	3
+pea	3
+peak	3
+peanut butter	3
+pelican	3
+perfume	3
+pest	3
+pike	3
+pincushion	3
+piranha	3
+plaque	3
+pocket watch	3
+poker	3
+pomegranate	3
+potty	3
+pump	3
+pupil	3
+pus	3
+quilt	3
+radar	3
+rail	3
+reactor	3
+reader	3
+recorder	3
+red carpet	3
+red flag	3
+reed	3
+refrigerator	3
+relic	3
+revolver	3
+rib	3
+riding	3
+road map	3
+root	3
+rumble	3
+salamander	3
+salmon	3
+sardine	3
+savings account	3
+scoreboard	3
+shaking	3
+shoelace	3
+shopping cart	3
+shriek	3
+signature	3
+skyscraper	3
+sled	3
+slot machine	3
+snapper	3
+solar panel	3
+spatula	3
+spectator	3
+speed	3
+spiral	3
+spire	3
+staff	3
+staircase	3
+stake	3
+stew	3
+stingray	3
+stomach	3
+stove	3
+straightjacket	3
+streak	3
+stroll	3
+studio	3
+sunglasses	3
+supermarket	3
+suppository	3
+surfboard	3
+swamp	3
+tablecloth	3
+talon	3
+tape recorder	3
+tapeworm	3
+tarp	3
+taxi	3
+teacup	3
+telegraph	3
+telephone	3
+teleprompter	3
+terminal	3
+theme park	3
+thundercloud	3
+tic	3
+timeline	3
+toilet bowl	3
+ton	3
+torso	3
+touchscreen	3
+toupee	3
+tourniquet	3
+tractor	3
+tremor	3
+tub	3
+tuba	3
+tundra	3
+tv set	3
+vent	3
+voicemail	3
+waffle	3
+wagon	3
+warthog	3
+water bottle	3
+water fountain	3
+watercolor	3
+weasel	3
+wedding dress	3
+wick	3
+wig	3
+witness	3
+woods	3
+wreath	3
+address	2
+albatross	2
+alphabet	2
+amphibian	2
+apple pie	2
+armor	2
+artifact	2
+attic	2
+award	2
+babbling	2
+ballpoint pen	2
+bandage	2
+bangle	2
+bar code	2
+barge	2
+barnyard	2
+battering ram	2
+battleship	2
+batwing	2
+bayonet	2
+bazooka	2
+beating	2
+bedpan	2
+bee sting	2
+beef	2
+bell pepper	2
+bin	2
+bison	2
+black eye	2
+blaze	2
+blocker	2
+blog	2
+blooming	2
+blotter	2
+blower	2
+blowfish	2
+body part	2
+boiled egg	2
+bomb shelter	2
+bottle opener	2
+bouncing	2
+brake	2
+brawl	2
+brochure	2
+bronco	2
+brownie	2
+bulge	2
+burner	2
+butcher knife	2
+buzzer	2
+cabinet	2
+cadaver	2
+cafeteria	2
+calfskin	2
+campsite	2
+canal	2
+candle flame	2
+candlewick	2
+candy bar	2
+canopy	2
+canyon	2
+car seat	2
+carnation	2
+catalog	2
+cataract	2
+ceiling	2
+cement	2
+cement mixer	2
+chardonnay	2
+chart	2
+chatroom	2
+cheesecake	2
+chinchilla	2
+chocolate	2
+chocolate cake	2
+chuck	2
+cider	2
+cigar box	2
+cinder	2
+cinema	2
+clapping	2
+client	2
+climate	2
+clinic	2
+clipboard	2
+clothes	2
+cockatiel	2
+coffee shop	2
+coffee table	2
+college	2
+collie	2
+comb	2
+common cold	2
+computer game	2
+contact lens	2
+contractor	2
+convertible	2
+conveyor belt	2
+cookie sheet	2
+cooking	2
+cord	2
+core	2
+corncob	2
+cottage	2
+counter	2
+coupon	2
+courtroom	2
+cracker	2
+crawfish	2
+cream	2
+credit card	2
+creek	2
+crescent	2
+crew	2
+crib	2
+critter	2
+crucifix	2
+cruise ship	2
+cruiser	2
+crystal ball	2
+cubicle	2
+cymbal	2
+daiquiri	2
+dalmatian	2
+deli	2
+depot	2
+dewdrop	2
+dice	2
+dime	2
+dining room	2
+dirt	2
+dishwasher	2
+diver	2
+doggy	2
+dolly	2
+doorhandle	2
+doorstop	2
+doorway	2
+dorm room	2
+dough	2
+drake	2
+dried fruit	2
+driveway	2
+duel	2
+dune	2
+eating	2
+eggplant	2
+eggshell	2
+electric shock	2
+emperor	2
+enema	2
+equation	2
+eruption	2
+estate	2
+explorer	2
+eyebrow	2
+fang	2
+feedbag	2
+feeding	2
+femur	2
+ferris wheel	2
+fighting	2
+fire drill	2
+firestorm	2
+fishing boat	2
+fishing line	2
+fissure	2
+flash flood	2
+flock	2
+fluid	2
+fold	2
+folder	2
+football field	2
+football team	2
+footnote	2
+footstep	2
+forehead	2
+forum	2
+fossil	2
+foundation	2
+front	2
+front yard	2
+funnel	2
+garden hose	2
+garment	2
+garnish	2
+gasmask	2
+gateway	2
+gel	2
+gemstone	2
+germ	2
+gin	2
+gliding	2
+gold mine	2
+goo	2
+gown	2
+grad	2
+graduation	2
+grapevine	2
+grate	2
+groundhog	2
+grub	2
+gyroscope	2
+handkerchief	2
+hangar	2
+hanger	2
+harbor	2
+harmonica	2
+harvester	2
+heat	2
+heel	2
+hideaway	2
+holder	2
+holly	2
+holy water	2
+horsefly	2
+horseradish	2
+hospice	2
+hostel	2
+hound dog	2
+household	2
+hovercraft	2
+hummer	2
+humming	2
+hump	2
+hunchback	2
+hymn	2
+icicle	2
+illustration	2
+infestation	2
+infomercial	2
+ink	2
+invitation	2
+jelly bean	2
+jigsaw	2
+jockstrap	2
+junk	2
+jury	2
+keg	2
+kennel	2
+kidney	2
+kingdom	2
+kiwi	2
+knuckle	2
+lab coat	2
+labrador	2
+lamppost	2
+lane	2
+launcher	2
+laxative	2
+laying	2
+leather	2
+lecture	2
+ledger	2
+license plate	2
+lie detector	2
+life jacket	2
+lineup	2
+lining	2
+liquor store	2
+loaf	2
+lotus	2
+lynx	2
+machete	2
+mafia	2
+makeup	2
+mallet	2
+march	2
+mare	2
+marsh	2
+mastiff	2
+matchstick	2
+mausoleum	2
+meat loaf	2
+meatloaf	2
+medicine	2
+mercury	2
+meter	2
+mike	2
+millstone	2
+mimosa	2
+mine field	2
+minivan	2
+mobile home	2
+modem	2
+mongrel	2
+motion	2
+motion picture	2
+mousetrap	2
+muffler	2
+nectar	2
+nervous system	2
+newt	2
+nook	2
+nursing home	2
+nymph	2
+oak	2
+oil	2
+onion	2
+ooze	2
+opossum	2
+orb	2
+orchestra	2
+organ	2
+outlet	2
+oval	2
+overcoat	2
+oyster	2
+packhorse	2
+painkiller	2
+painter	2
+palm	2
+pamphlet	2
+panic attack	2
+pantry	2
+paper cup	2
+parakeet	2
+parcel	2
+parking lot	2
+parking ticket	2
+parlor	2
+particle	2
+paste	2
+patchwork	2
+patty	2
+pavement	2
+peace pipe	2
+pencil eraser	2
+penknife	2
+pentagram	2
+periscope	2
+phone call	2
+pickaxe	2
+picket fence	2
+pileup	2
+pinky	2
+pitchfork	2
+pixel	2
+pizzeria	2
+planetarium	2
+plaster	2
+plume	2
+pogo stick	2
+poking	2
+polaroid	2
+police car	2
+porcelain	2
+poser	2
+post office	2
+postcard	2
+pounding	2
+prairie	2
+pregnancy	2
+primate	2
+processor	2
+projector	2
+pub	2
+pulley	2
+quiz	2
+racer	2
+rack	2
+radiator	2
+raincoat	2
+rainfall	2
+rainforest	2
+rainy day	2
+raspberry	2
+receiver	2
+recliner	2
+replica	2
+retriever	2
+rhinoceros	2
+rib cage	2
+rider	2
+roadblock	2
+robin	2
+rock band	2
+rocket launcher	2
+roller	2
+rouge	2
+roulette	2
+runway	2
+sand	2
+sandal	2
+sandbox	2
+sapling	2
+sarcophagus	2
+saucer	2
+scaffold	2
+school bell	2
+school bus	2
+scone	2
+scorpion	2
+screeching	2
+screw	2
+screwdriver	2
+sea turtle	2
+searchlight	2
+seasoning	2
+seat belt	2
+serum	2
+sewing machine	2
+shamrock	2
+shank	2
+shanty	2
+sheepdog	2
+shoehorn	2
+shooting	2
+shopping bag	2
+shower curtain	2
+showerhead	2
+shrew	2
+shrub	2
+shutter	2
+silhouette	2
+slab	2
+slaughter	2
+sleeve	2
+slope	2
+slot	2
+smokestack	2
+smoking	2
+sneaker	2
+snoring	2
+snowmobile	2
+soaker	2
+soap	2
+sofa	2
+software	2
+soil	2
+solid	2
+somebody	2
+sonata	2
+sonnet	2
+south	2
+souvenir	2
+spacecraft	2
+spacesuit	2
+spaghetti	2
+spice	2
+spine	2
+spinning wheel	2
+splashing	2
+sports car	2
+stair	2
+standing	2
+statuette	2
+steel	2
+stem	2
+stereo	2
+stethoscope	2
+stool	2
+stoplight	2
+storybook	2
+straitjacket	2
+street lamp	2
+stretcher	2
+structure	2
+stump	2
+sundial	2
+sunroof	2
+supercharger	2
+supervisor	2
+sweat	2
+sweatshop	2
+swimming	2
+syrup	2
+tabby	2
+tadpole	2
+tamale	2
+tangerine	2
+tasting	2
+tavern	2
+telephone pole	2
+tennis court	2
+thermometer	2
+thermos	2
+thigh	2
+thorn	2
+throat	2
+thumbprint	2
+till	2
+timepiece	2
+toilet paper	2
+token	2
+tonic	2
+toothpaste	2
+tortilla	2
+totem	2
+toucan	2
+tow	2
+trace	2
+traffic	2
+traffic jam	2
+train set	2
+translator	2
+tray	2
+treasure trove	2
+tree stump	2
+trilogy	2
+trio	2
+trough	2
+truffle	2
+tulip	2
+tuna	2
+turbine	2
+turnip	2
+turret	2
+twitter	2
+umbrella	2
+vaccination	2
+valve	2
+vapor	2
+vasectomy	2
+vermin	2
+vial	2
+vinyl	2
+violet	2
+vodka	2
+waist	2
+ward	2
+wart	2
+wedding cake	2
+wedge	2
+wheeze	2
+wildcat	2
+willow	2
+windmill	2
+windshield	2
+wineglass	2
+wishbone	2
+womb	2
+workforce	2
+workplace	2
+workshop	2
+yacht	2
+yard	2
+yelling	2
+yolk	2
+accessory	1
+advertising	1
+aerobics	1
+agency	1
+aircraft	1
+airliner	1
+airport	1
+ale	1
+allergy	1
+alley	1
+aloe	1
+altar	1
+amethyst	1
+amoeba	1
+amphitheater	1
+amplifier	1
+amusement park	1
+aneurism	1
+angler	1
+anteater	1
+antelope	1
+apartment building	1
+apricot	1
+apron	1
+arachnid	1
+arc	1
+arcade	1
+archer	1
+arena	1
+ark	1
+armadillo	1
+arms	1
+arrowhead	1
+artery	1
+artwork	1
+arugula	1
+ashtray	1
+assassination	1
+asteroid	1
+asylum	1
+attendant	1
+ax	1
+azalea	1
+back door	1
+backdrop	1
+bacteria	1
+baguette	1
+bait	1
+bakery	1
+bale	1
+ballad	1
+ballgame	1
+banana split	1
+bank card	1
+bank statement	1
+barb	1
+baritone	1
+barker	1
+barometer	1
+barracuda	1
+barricade	1
+baseball cap	1
+basin	1
+bassinet	1
+bath mat	1
+bath towel	1
+bathhouse	1
+bathtub	1
+battalion	1
+batter	1
+battle cry	1
+bead	1
+beanie	1
+bearskin	1
+beater	1
+beefburger	1
+beet	1
+bell tower	1
+best seller	1
+bibliography	1
+birdbath	1
+birthday card	1
+bistro	1
+black box	1
+blackboard	1
+blackout	1
+blacksnake	1
+bladder	1
+blank check	1
+blindfold	1
+blood clot	1
+blood test	1
+bloomer	1
+blow dryer	1
+blowhole	1
+blowing	1
+blowtorch	1
+bludgeon	1
+blueberry	1
+boa	1
+boarding school	1
+boardroom	1
+bobcat	1
+bobtail	1
+boiler	1
+bond	1
+bonsai	1
+bookstore	1
+booth	1
+booze	1
+borough	1
+bourbon	1
+boutique	1
+bowel	1
+bowel movement	1
+bowler	1
+bowtie	1
+boxing match	1
+boxing ring	1
+bracket	1
+brandy	1
+bratwurst	1
+breadstick	1
+breaker	1
+breast implant	1
+breathing	1
+bridle	1
+broadcaster	1
+broadcasting	1
+broiler	1
+brooch	1
+broomstick	1
+browser	1
+bubble bath	1
+buggy	1
+bugle	1
+bulletin board	1
+bullhorn	1
+bumper	1
+bungalow	1
+bur	1
+burglar alarm	1
+burial	1
+bus lane	1
+butcher shop	1
+buttercup	1
+butternut squash	1
+buttonhook	1
+buzzard	1
+caesar salad	1
+calico	1
+call center	1
+camper	1
+candlelight	1
+canine	1
+canister	1
+canon	1
+cappuccino	1
+car door	1
+caramel	1
+carbon copy	1
+cardinal	1
+carol	1
+carriage	1
+carton	1
+cartwheel	1
+carving	1
+casino	1
+casserole	1
+cassette	1
+catnap	1
+caulk	1
+cavity	1
+cedar	1
+cello	1
+centerpiece	1
+ceremony	1
+certificate	1
+cervix	1
+chalk	1
+chapel	1
+chateau	1
+checker	1
+checklist	1
+cheering	1
+chess game	1
+chess match	1
+chess piece	1
+chicken leg	1
+chickpea	1
+chili pepper	1
+china	1
+choker	1
+chopper	1
+chopstick	1
+christmas card	1
+christmas day	1
+christmas gift	1
+chunk	1
+church service	1
+chute	1
+cigarette butt	1
+citation	1
+citrus fruit	1
+city hall	1
+civil war	1
+clay	1
+cleaning	1
+cleaver	1
+clementine	1
+clot	1
+clothespin	1
+clothing	1
+cluster	1
+coal mine	1
+coast	1
+cobbler	1
+cobweb	1
+cockatoo	1
+cocker spaniel	1
+cod	1
+coffee bean	1
+coffee cup	1
+cold sore	1
+coliseum	1
+collage	1
+collard	1
+collision	1
+colonoscopy	1
+combat zone	1
+comforter	1
+commissary	1
+committee	1
+commode	1
+compressor	1
+computer virus	1
+conch	1
+conditioner	1
+conduit	1
+confetti	1
+connector	1
+constellation	1
+contact	1
+control panel	1
+convenience store	1
+convoy	1
+cooker	1
+cookie jar	1
+cooler	1
+coop	1
+coral reef	1
+corn	1
+corner	1
+cornfield	1
+countryside	1
+courthouse	1
+crackerjack	1
+cranberry	1
+crawlspace	1
+crematorium	1
+crop	1
+crossbow	1
+crowbar	1
+crumb	1
+crust	1
+crustacean	1
+crypt	1
+cuisine	1
+cupboard	1
+curb	1
+curd	1
+cursor	1
+curtsy	1
+curve	1
+cyst	1
+darkness	1
+darkroom	1
+dart board	1
+dartboard	1
+daybed	1
+daylight	1
+decimal	1
+deed	1
+deformity	1
+department store	1
+detector	1
+detergent	1
+detour	1
+dew	1
+diamondback	1
+dike	1
+dinner party	1
+dinner plate	1
+diploma	1
+disaster area	1
+dish towel	1
+dishrag	1
+disinfectant	1
+distress signal	1
+ditch	1
+diving board	1
+doc	1
+dock	1
+dogfight	1
+doily	1
+dollar sign	1
+doorknob	1
+doormat	1
+doornail	1
+dorm	1
+dormitory	1
+double date	1
+drainage ditch	1
+drawer	1
+dresser	1
+dressing room	1
+dripping	1
+drool	1
+drought	1
+drum roll	1
+drumming	1
+dryer	1
+duckbill	1
+duckling	1
+duct	1
+dumbbell	1
+dumpling	1
+dusk	1
+dutch oven	1
+dwelling	1
+earring	1
+editor	1
+effigy	1
+elastic band	1
+elbow	1
+elder	1
+electricity	1
+elk	1
+emporium	1
+encyclopedia	1
+ensemble	1
+examination	1
+exhalation	1
+exoskeleton	1
+extractor	1
+eyeball	1
+eyeliner	1
+eyepiece	1
+face mask	1
+facial	1
+family room	1
+fauna	1
+featherbed	1
+fee	1
+felony	1
+fern	1
+fiesta	1
+fig	1
+fillet	1
+filth	1
+fingernail	1
+fire department	1
+fireman	1
+fireplug	1
+firewall	1
+firm	1
+fishbone	1
+fishbowl	1
+fishing license	1
+fistfight	1
+fixture	1
+flagpole	1
+flail	1
+flaming	1
+flapjack	1
+flashbulb	1
+flatworm	1
+flight simulator	1
+flint	1
+floodgate	1
+floodlight	1
+floorboard	1
+flow	1
+flyer	1
+flying saucer	1
+flyover	1
+foliage	1
+football game	1
+forklift	1
+formula	1
+fragment	1
+fragrance	1
+freeway	1
+freighter	1
+french fries	1
+french kiss	1
+freshener	1
+fritter	1
+fruit salad	1
+full house	1
+fundraiser	1
+fur coat	1
+furniture	1
+fuzz	1
+gadget	1
+gala	1
+gallbladder	1
+gallery	1
+gallon	1
+gangway	1
+garage sale	1
+garbage truck	1
+gargle	1
+garter snake	1
+gazette	1
+gearbox	1
+geode	1
+gizmo	1
+glen	1
+glider	1
+goalkeeper	1
+gobbler	1
+gold rush	1
+goldmine	1
+golf cart	1
+golf club	1
+golf course	1
+gondola	1
+gosling	1
+gospel	1
+gourd	1
+gramophone	1
+granite	1
+graph	1
+gravel pit	1
+gravestone	1
+grime	1
+grinding	1
+grindstone	1
+grocery list	1
+guesthouse	1
+guideline	1
+guidepost	1
+gulf	1
+gusher	1
+gut	1
+gutter	1
+gymnasium	1
+hairdo	1
+hairpin	1
+hairstyle	1
+hand towel	1
+handcuff	1
+handout	1
+hang glider	1
+hardware store	1
+harpsichord	1
+harvest	1
+hatchback	1
+hatchet	1
+haymaker	1
+headphone	1
+heirloom	1
+helpdesk	1
+hem	1
+hemorrhage	1
+hemorrhoid	1
+hickey	1
+high tide	1
+highlighter	1
+hillside	1
+hippopotamus	1
+hissing	1
+hollow	1
+holograph	1
+holster	1
+home office	1
+honeybee	1
+honeycomb	1
+hooter	1
+hoover	1
+hopper	1
+horde	1
+horse race	1
+hot sauce	1
+hot tub	1
+hotcake	1
+house party	1
+housecoat	1
+housefly	1
+hub	1
+hubcap	1
+humpback	1
+hunting	1
+hurdle	1
+hydrant	1
+ice cube	1
+icecream	1
+icepick	1
+idol	1
+igloo	1
+iguana	1
+imprint	1
+inauguration	1
+incense	1
+inn	1
+insecticide	1
+intercom	1
+internet	1
+interpreter	1
+iris	1
+jackrabbit	1
+jam	1
+japan	1
+jaw	1
+jawbone	1
+jawbreaker	1
+jazz	1
+jean	1
+jelly	1
+jetliner	1
+jewelry	1
+jewelry store	1
+jigsaw puzzle	1
+jock	1
+jug	1
+juice	1
+jukebox	1
+jumbo jet	1
+jump rope	1
+junkyard	1
+kabob	1
+karaoke	1
+kindergarten	1
+kingfish	1
+kingfisher	1
+kiosk	1
+kissing	1
+kitchen cabinet	1
+kleenex	1
+kneecap	1
+knife blade	1
+knocking	1
+knockout	1
+knoll	1
+knuckleball	1
+ladybird	1
+ladybug	1
+lager	1
+lamplight	1
+landline	1
+landscape	1
+lap	1
+lasagna	1
+lasso	1
+last name	1
+lawn	1
+leek	1
+leftover	1
+leotard	1
+lesion	1
+letter opener	1
+library card	1
+lifeboat	1
+lifesaver	1
+lightning rod	1
+lima	1
+limerick	1
+liner	1
+lip	1
+liqueur	1
+literature	1
+loan	1
+locker	1
+locust	1
+loft	1
+log cabin	1
+loincloth	1
+loveseat	1
+lozenge	1
+lubricant	1
+lunar eclipse	1
+luncheon	1
+lunchroom	1
+machinery	1
+mackerel	1
+makeover	1
+mammal	1
+mandolin	1
+manhole	1
+mantis	1
+marking	1
+marlin	1
+master bedroom	1
+maternity ward	1
+mating	1
+matter	1
+mealworm	1
+medusa	1
+merlot	1
+metropolis	1
+microbe	1
+microscope	1
+microwave oven	1
+middle	1
+migration	1
+militia	1
+milk shake	1
+mill	1
+miller	1
+mineral	1
+mineshaft	1
+miniskirt	1
+mistletoe	1
+mite	1
+mitt	1
+mobile phone	1
+mocha	1
+moderator	1
+module	1
+molehill	1
+mollusk	1
+monocle	1
+monsoon	1
+monument	1
+moonbeam	1
+morse code	1
+morsel	1
+moss	1
+motel	1
+motel room	1
+motorbike	1
+mound	1
+mouthwash	1
+mover	1
+movie theater	1
+mucus	1
+music	1
+musket	1
+mussel	1
+mustang	1
+mustard	1
+mutation	1
+mystery novel	1
+nailfile	1
+name tag	1
+nameplate	1
+nation	1
+natural resource	1
+navy	1
+necktie	1
+nectarine	1
+neuron	1
+new moon	1
+news bulletin	1
+newsletter	1
+newsreel	1
+nightfall	1
+nightshirt	1
+nightstick	1
+notepad	1
+nova	1
+nozzle	1
+nub	1
+nuclear reactor	1
+nutcracker	1
+oatmeal	1
+obituary	1
+octagon	1
+omelette	1
+opal	1
+opera	1
+operator	1
+orphanage	1
+outhouse	1
+ovary	1
+pacemaker	1
+pacer	1
+packet	1
+pageant	1
+pager	1
+palate	1
+palm tree	1
+pane	1
+panel	1
+panting	1
+pantomime	1
+paper plate	1
+paperback	1
+paperwork	1
+paralysis	1
+parfait	1
+parsnip	1
+password	1
+pastry	1
+pathogen	1
+patrol	1
+pawnshop	1
+payment	1
+pedestal	1
+pedicure	1
+peg	1
+pellet	1
+penlight	1
+perm	1
+petal	1
+petition	1
+petunia	1
+pharmacy	1
+pheasant	1
+phone book	1
+phonograph	1
+photocopy	1
+pickup	1
+pickup truck	1
+piggy bank	1
+pigment	1
+pigskin	1
+pile	1
+pincer	1
+pine	1
+pinhead	1
+pinhole	1
+pinprick	1
+pint	1
+piping	1
+pisser	1
+pita	1
+pitcher	1
+plank	1
+plankton	1
+planner	1
+plantain	1
+plantation	1
+plastic	1
+plateau	1
+playlist	1
+playroom	1
+plaza	1
+pocket knife	1
+pocketbook	1
+podium	1
+pointer	1
+poker game	1
+police station	1
+pollen	1
+polygraph	1
+pompadour	1
+poncho	1
+pool table	1
+popgun	1
+poppy	1
+porter	1
+porthole	1
+posse	1
+postscript	1
+pothole	1
+potpie	1
+power line	1
+power plant	1
+pox	1
+precious stone	1
+preschool	1
+press conference	1
+press release	1
+primer	1
+printout	1
+production line	1
+projectile	1
+prom	1
+prong	1
+propeller	1
+psalm	1
+public school	1
+pudding	1
+puffball	1
+pulpit	1
+pusher	1
+quadriceps	1
+quake	1
+quarter	1
+quarterback	1
+quicksand	1
+quill pen	1
+racetrack	1
+racing	1
+racquetball	1
+railroad	1
+rainbow trout	1
+rap music	1
+ratchet	1
+rattling	1
+rattrap	1
+reaching	1
+rear end	1
+reception desk	1
+redeye	1
+redwood	1
+refinery	1
+residence	1
+respirator	1
+rest stop	1
+retainer	1
+rice	1
+rig	1
+rind	1
+riptide	1
+riser	1
+rising tide	1
+roadhouse	1
+roaster	1
+roasting	1
+rock concert	1
+rocking chair	1
+rodeo	1
+rosebush	1
+rot	1
+rotisserie	1
+roulette wheel	1
+router	1
+rubber	1
+rucksack	1
+rum	1
+sable	1
+saddle	1
+safari	1
+sailboat	1
+sailing ship	1
+salad bar	1
+salary	1
+saloon	1
+salve	1
+sampler	1
+sandbar	1
+sandpaper	1
+sandstone	1
+saucepan	1
+savannah	1
+sawmill	1
+scavenger	1
+school district	1
+schoolhouse	1
+schoolmaster	1
+scissors	1
+scotch	1
+scrap	1
+scraping	1
+screen saver	1
+sea bass	1
+sea horse	1
+seabird	1
+seam	1
+search engine	1
+secret police	1
+sedan	1
+seedbed	1
+seedling	1
+seismograph	1
+semicircle	1
+sensor	1
+septic tank	1
+shackle	1
+shaker	1
+shampoo	1
+sharpshooter	1
+shaving	1
+sheath	1
+shedding	1
+shifter	1
+shingle	1
+shipper	1
+shipwreck	1
+shoebox	1
+shoestring	1
+shootout	1
+shopping mall	1
+shore	1
+shouting	1
+shred	1
+shutdown	1
+shutting	1
+silencer	1
+silk	1
+silver	1
+singlet	1
+sirloin	1
+six pack	1
+skating rink	1
+skewer	1
+ski resort	1
+sledge	1
+sleeping	1
+slicer	1
+slider	1
+slingshot	1
+slipknot	1
+slit	1
+sludge	1
+slush	1
+smelling	1
+smiling	1
+snack food	1
+snakebite	1
+snakehead	1
+snout	1
+snowfall	1
+snowplow	1
+soaking	1
+soccer	1
+soccer ball	1
+socket	1
+soft drink	1
+somersault	1
+soprano	1
+souffle	1
+sound system	1
+soundtrack	1
+spar	1
+sparkler	1
+speakeasy	1
+speedboat	1
+speeding ticket	1
+speedway	1
+spelling	1
+sphinx	1
+spinning	1
+splatter	1
+sponge cake	1
+springboard	1
+sprouting	1
+spyglass	1
+squad	1
+squatting	1
+squeegee	1
+stall	1
+stamen	1
+stapler	1
+starch	1
+starship	1
+state	1
+station wagon	1
+stealth bomber	1
+steed	1
+steering wheel	1
+stegosaurus	1
+steps	1
+still life	1
+stock	1
+stock market	1
+stocker	1
+stopper	1
+stopwatch	1
+stork	1
+stovepipe	1
+strait	1
+strap	1
+streamer	1
+stride	1
+striker	1
+string cheese	1
+stripe	1
+striper	1
+stuffing	1
+sturgeon	1
+submarine	1
+suburb	1
+subwoofer	1
+sucking	1
+suckling pig	1
+suction	1
+sudoku	1
+sugar	1
+suite	1
+summer camp	1
+sumo	1
+sunbeam	1
+sundae	1
+sunspot	1
+supergiant	1
+supper	1
+survey	1
+swine	1
+switchblade	1
+switchboard	1
+synthesizer	1
+tablespoon	1
+tabloid	1
+taillight	1
+tanker	1
+tanner	1
+tape measure	1
+tarot card	1
+tassel	1
+tax	1
+tea bag	1
+teddy	1
+tee	1
+tee shirt	1
+teens	1
+teepee	1
+television channel	1
+television set	1
+television show	1
+tenderloin	1
+tennis racket	1
+terrarium	1
+tester	1
+tetherball	1
+thesis	1
+thimble	1
+throbbing	1
+thumping	1
+tiara	1
+ticker	1
+ticking	1
+tier	1
+timekeeper	1
+tinder	1
+tinderbox	1
+toast	1
+toaster oven	1
+toboggan	1
+toggle switch	1
+tombstone	1
+tommy gun	1
+toolbox	1
+toolshed	1
+topper	1
+tostada	1
+totem pole	1
+tournament	1
+toxin	1
+traffic light	1
+train station	1
+transcript	1
+transistor	1
+transmission	1
+transport	1
+trapezoid	1
+trench coat	1
+trident	1
+trinket	1
+triple	1
+tripod	1
+trojan horse	1
+trombone	1
+troupe	1
+truck stop	1
+tuft	1
+tunic	1
+turnstile	1
+turtledove	1
+turtlehead	1
+tusk	1
+tux	1
+tuxedo	1
+tyrannosaurus	1
+umbilical cord	1
+vagabond	1
+valley	1
+ventilator	1
+veranda	1
+vibration	1
+videotape	1
+viewer	1
+villa	1
+viola	1
+visor	1
+vitamin	1
+vomiting	1
+waffle iron	1
+waistband	1
+waistcoat	1
+walkman	1
+wallet	1
+waltz	1
+wanted poster	1
+wardrobe	1
+washboard	1
+water bed	1
+water faucet	1
+waving	1
+wax	1
+waxwork	1
+wearing	1
+web browser	1
+wedding gown	1
+weenie	1
+weeping	1
+welt	1
+whaler	1
+wheat	1
+wheelbarrow	1
+whiplash	1
+white flag	1
+white sauce	1
+wildflower	1
+willow tree	1
+wind tunnel	1
+windbreaker	1
+wine cooler	1
+woodcut	1
+woof	1
+workbench	1
+workhorse	1
+workstation	1
+world war	1
+wrapping	1
+wrecker	1
+wrestling	1
+wrist watch	1
+wristband	1
+wristwatch	1
+yarn	1
+yogurt	1
+zeppelin	1
+zucchini	1

@@ -12,7 +12,7 @@
 
 These people are new, the objects are not: what others say of them had been read, and of the ten sentences, too. So this tells
 whether the engine matches people and not only those it was made after. Neither what works nor what is original was learned
-from marks for these fourteen objects (`creative_answers.KEPT`).
+from marks for these fourteen objects (`creative_answers.KEPT`), nor what makes sense from marks for the ten qualities.
 
 In which order somebody wrote is told by the numbers of the answers. SocialMuse is left out there, because its people may have
 seen what others wrote. Of some studies the answers had been read, but not in which order they came: `ORDER_ONLY` and those
@@ -109,7 +109,7 @@ def likened(m: Memory) -> dict[Start, list[tuple[tuple[int, ...], str]]]:
 
 
 def figures(m: Memory) -> list[cr_figures.Likeness]:
-    return [x for tongue in TONGUES for row in cr_figures.rows(tongue) if (x := cr_figures.taken(m, row))]
+    return [x for tongue in TONGUES for x in cr_figures.told(m, cr_figures.rows(tongue))]
 
 
 def main() -> int:
@@ -124,7 +124,7 @@ def main() -> int:
     for (quality, topic), answers in likened(m).items():
         print(f"The {quality} {topic} is: {len(answers)} answers, {sum(bool(things) for things, _ in answers)} name a thing")
     found = figures(m)
-    print(f"sentences like \"as cold as\": {len(found)}, {sum(x.so for x in found)} say that it is so, {sum(x.so and x.topic is not None for x in found)} with a topic")
+    print(f"likenesses of sentences like \"as cold as\": {len(found)}, {sum(x.so for x in found)} of something that is so, {len({(x.quality, x.topic) for x in found if x.so and x.topic})} beginnings")
     return 0
 
 

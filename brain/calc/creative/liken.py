@@ -27,11 +27,11 @@ from brain.calc.creative.words import GRAMMAR, UNSAID
 
 WIDE = 300  # things a way brings to mind at most
 COMES = {  # the power of each count that brings a thing to mind along a way
-    "quality": {"texts": 0.5, "known": 0.14, "recalls": 0.2, "ease": 0.25},
-    "topic": {"likened": 0.57, "ease": 0.2},
+    "quality": {"texts": 0.5, "known": 0.18, "recalls": 0.2, "ease": 0.25, "popular": 0.08},
+    "topic": {"likened": 0.57, "ease": 0.2, "popular": 0.25},
 }
-NEAR = {"quality": 10.5, "topic": 2.0}  # and how much nearness of meaning to the way's word does
-NEVER = {"texts": 0.05, "known": 0.01, "recalls": 0.003, "likened": 0.02, "ease": 0.01}  # added to every count, so that a thing only some of them know comes to mind, too
+NEAR = {"quality": 10.5, "topic": 4.0}  # and how much nearness of meaning to the way's word does
+NEVER = {"texts": 0.05, "known": 0.01, "recalls": 0.003, "likened": 0.02, "ease": 0.01, "popular": 1.0}  # added to every count, so that a thing only some of them know comes to mind, too
 TASTE = 2.0  # people are farther apart in what they think of a likeness than of a use
 ANYWAY = 20  # texts every thing is taken to stand in, so that a rare thing with a single one does not win
 HALF = 0.5  # a text more on both sides of a ratio, so that few texts tell little
@@ -74,6 +74,7 @@ def told(memory: Memory, word: int) -> dict[str, Mapping[int, float]]:
         "recalls": memory.into("assoc", word),  # it makes them think of the quality
         "likened": rare("sim"),  # texts liken the topic to it
         "ease": memory.reminders,  # it comes to mind easily, whatever the question
+        "popular": memory.popular,  # people liken all kinds of things to it
     }
 
 

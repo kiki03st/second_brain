@@ -56,9 +56,9 @@ def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory)
     out, brick = create("uses", "벽돌")[1], memory.find("brick")
     things = [memory.find(re.sub(r".*\((.*)\)", r"\1", name)) for name in ideas(out)]
     assert len(things) == 5
-    assert numbers(out, "될 확률") == [round(uses.works(memory, brick, t), 2) for t in things]
+    assert numbers(out, "될 확률") == [round(uses.sure(memory, brick, t), 2) for t in things]
     assert numbers(out, "독창성") == [round(uses.new(memory, brick, t), 1) for t in things]
-    assert min(numbers(out, "될 확률")) >= IDEAL["uses"].strict > 0
+    assert min(uses.works(memory, brick, t) for t in things) >= IDEAL["uses"].strict > 0
 
 
 def test_the_same_question_in_english_gets_the_same_ideas(create):

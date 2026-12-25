@@ -302,6 +302,15 @@ def test_a_kind_of_the_object_is_no_new_use(memory):
     assert not itself("hat", "chat") and not itself("sandbox", "sand") and not itself("bulb", "box")
 
 
+def test_an_idea_that_was_picked_is_said_with_less_certainty_than_the_judge_has(memory):
+    brick, stated, found = memory.find("brick"), [], []
+    for idea in uses.imagine(memory, brick, IDEAL):
+        stated.append(uses.sure(memory, brick, memory.ids[idea.thing]))
+        found.append(uses.works(memory, brick, memory.ids[idea.thing]))
+    odds = lambda p: math.log(p / (1 - p))
+    assert [odds(a) - odds(b) for a, b in zip(found, stated)] == pytest.approx([uses.OVERRATED] * len(found)) and uses.OVERRATED > 0
+
+
 def test_a_thing_with_a_common_word_needs_more_to_speak_for_it(memory):
     brick, doorstop = memory.find("brick"), memory.find("doorstop")
     rare = uses.works(memory, brick, doorstop)
@@ -442,7 +451,7 @@ def test_what_is_a_kind_of_the_topic_or_not_to_be_said_is_no_likeness(memory_of_
 
 def test_the_topic_in_one_word_with_another_is_a_kind_of_it(likeness_file, alter):
     row = "insert into word select max(id) + 1, ?, 1, 6, 3, 4.5, (select vec from word where text = 'cake') from word"
-    memory = Memory(alter(likeness_file, (row, ("night",)), (row, ("nighttrain",)), "insert into thing select id, 1, 0, 0, 0 from word where text = 'nighttrain'"))
+    memory = Memory(alter(likeness_file, (row, ("night",)), (row, ("nighttrain",)), "insert into thing select id, 1, 0, 0, 0, 0 from word where text = 'nighttrain'"))
     assert "nighttrain" in come(memory, "slow") and "nighttrain" not in come(memory, "slow", "train")
 
 
@@ -471,6 +480,15 @@ def test_whatever_ties_a_thing_to_the_quality_or_the_topic_brings_it_to_mind(lik
     memory = Memory(alter(likeness_file, same, "delete from edge where kind = 'assoc'", (tie, (kind, w, *ends))))
     ways = {name: field[memory.find("hat")] / field[memory.find("cap")] for name, field in liken.fields(memory, memory.find("slow"), memory.find("train")).items()}
     assert ways.pop(way) > 1.2 and set(ways.values()) == {1}  # they mean the same, and only the one way knows of the tie
+
+
+def test_what_people_liken_all_kinds_of_things_to_comes_to_mind_the_sooner_along_both_ways(likeness_file, alter):
+    same = "update word set vec = (select vec from word where text = 'cap') where text = 'hat'"
+    often = "update thing set popular = 500 where word = (select id from word where text = 'hat')"
+    memory = Memory(alter(likeness_file, same, "delete from edge where kind = 'assoc'", often))
+    hat, cap = memory.find("hat"), memory.find("cap")
+    ways = {way: field[hat] / field[cap] for way, field in liken.fields(memory, memory.find("slow"), memory.find("train")).items()}
+    assert ways == pytest.approx({way: 501 ** liken.COMES[way]["popular"] for way in ("quality", "topic")})
 
 
 def test_what_is_likened_to_the_topic_counts_and_not_what_is_likened_to_something_else(memory_of_trains):

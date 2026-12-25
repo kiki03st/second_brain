@@ -31,6 +31,7 @@ NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of p
 NEWER = 5.0  # how much more an idea is worth the more original it is
 PULL = 80.0  # one use brings the next to mind, more than one word does the next where all are to differ
 EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
+OVERRATED = 0.4  # what looks best out of hundreds looks better than it is: by so much, in odds, when raters judged the ideas (docs/bench/creativity.md)
 
 
 @dataclass(frozen=True)
@@ -126,6 +127,11 @@ def odds(memory: Memory, object: int, thing: int) -> float:
 def works(memory: Memory, object: int, thing: int) -> float:
     """Chance that the object would do as the thing."""
     return soft(odds(memory, object, thing))
+
+
+def sure(memory: Memory, object: int, thing: int) -> float:
+    """Chance that the object would do as the thing, for a thing that was picked as an idea."""
+    return soft(odds(memory, object, thing) - OVERRATED)
 
 
 def new(memory: Memory, object: int, thing: int) -> float:
