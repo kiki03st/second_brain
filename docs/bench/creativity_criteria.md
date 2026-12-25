@@ -1419,7 +1419,22 @@ misses, L2 for the first time after two. O1 is missed for the second time. Nothi
 
 The eighth round's engine stood in the same blind lists. 0.755 [0.690, 0.815] of its uses work, 0.747 of its likenesses make
 sense, and by the published judge its uses are above people's answers by +1.02, with +0.23 more that work and are more original
-than people's mean. What it does by the yardsticks against people is being measured and will be added below.
+than people's mean. By the yardsticks against people, on the same answers (`fair_before.json`, added later the same day):
+
+| | the engine of the eighth round | the engine of this round |
+|---|---|---|
+| U1 | +0.222 [0.123, 0.345] | +0.194 [0.123, 0.269] |
+| U2 | 0.814 [0.780, 0.833] | 0.802 [0.801, 0.803] |
+| U3 | +0.134 [0.092, 0.198] | +0.113 [0.105, 0.122] |
+| U5, all marked cells; the four unread ones alone | +0.151 [0.053, 0.244]; +0.740 [0.424, 0.995] | +0.166 [0.079, 0.242]; +0.345 [0.106, 1.299] |
+| L1, the smallest of the five leads | +0.033 [0.018, 0.046] | +0.039 [0.026, 0.052] |
+| L2 | +0.007 [0.002, 0.012] | +0.018 [0.012, 0.025] |
+| L4 | +0.123 [0.111, 0.136] | +0.128 [0.115, 0.141] |
+
+**On these answers the engine before would have met U5 and L2, too.** That they are met now is owed to other and more answers at
+least as much as to the repairs. L2 had been asked of 144 beginnings in the eighth round and is asked of 2,449 here. The topic does
+count for more than before, 0.018 for 0.007. By U5 the two engines cannot be told apart. The crowd's uses cover a little less of
+people's answers than those of the engine before.
 
 What was confirmed on before, once more and with nothing at stake (`fair_ninth_unread.json`, `fair_ninth_fresh.json`,
 `fair_ninth_confirming.json`). On the parts that the eighth, the seventh and the sixth round had read all criteria are met but for
