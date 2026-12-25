@@ -9,7 +9,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 
 import pytest
 
@@ -69,20 +69,34 @@ def compared(tmp_path_factory):
     ("The brick doubles as a doorstop", 4, "brick", "doorstop"),
     ("He made a coffee table out of an old pallet", 5, "pallet", "coffee table"),
     ("I used a scarf instead of a belt", 6, "scarf", "belt"),
-    ("A jar makes a lovely vase", 7, "jar", "vase"),
+    ("He swung the scarf like a belt", 7, "scarf", "belt"),
+    ("Use old bricks as doorstops", 1, "brick", "doorstop"),
+    ("Pallets are often used as tables", 2, "pallet", "table"),
+    ("She made a vase from an empty jar", 5, "jar", "vase"),
+    ("He used bricks instead of doorstops", 6, "brick", "doorstop"),
 ])
 def test_the_reader_hears_every_way_to_say_what_served_as_what(heard, sentence, way, thing, use):
     assert heard(sentence) == [(way, thing, use)]
 
 
 def test_the_reader_does_not_hear_what_is_not_said(heard):
-    assert heard("Use the brick, as a doorstop is missing", "The tire turned planter", "As a planter he was a tire", "We use bricks") == []
+    assert heard("Use the brick, as a doorstop is missing", "The tire turned planter", "As a planter he was a tire", "We use bricks", "A jar makes a lovely vase",
+                 "We use bricks as well", "The scarf looks like a belt") == []
 
 
 def test_a_pair_counts_once_in_a_document(heard):
     twice = "Use a brick as a doorstop. We always use a brick as a doorstop"
     assert heard(twice) == [(1, "brick", "doorstop")]
     assert heard(twice, twice) == [(1, "brick", "doorstop")] * 2
+
+
+def test_a_name_is_heard_when_it_is_written_as_two_words():
+    """But not when one half only joins, and not where the two words are a name of their own."""
+    names = ("doorstop", "teapot", "overcoat", "tea", "pot", "door", "stop", "coat", "over", "teacup", "cup", "tea cup")
+    memory = SimpleNamespace(ids={w: n for n, w in enumerate(names)}, texts=dict(enumerate(names)))
+    known = {w: memory.ids[w] for w in ("doorstop", "teapot", "overcoat", "teacup", "tea cup")}
+    got = count_served.halves(memory, known)
+    assert {form: names[n] for form, n in got.items()} == {"door stop": "doorstop", "door stops": "doorstop", "tea pot": "teapot", "tea pots": "teapot", "tea cups": "teacup"}
 
 
 @pytest.mark.parametrize("sentence, quality, thing", [

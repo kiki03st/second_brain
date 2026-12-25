@@ -31,7 +31,7 @@ IDEAL = {  # all the time in the world and everything weighed; how sure one must
     "uses": Mind(reach=10**9, strict=0.65, hold=0.5),
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
-    "like": Mind(reach=10**9, strict=0.7, hold=0.5),
+    "like": Mind(reach=10**9, strict=0.65, hold=0.5),
 }
 TURNS = 60  # what a simulated person gets: 8 turns are 15 seconds, so about two minutes
 STAGE_NAMES = {"search": "떠올리기", "judge": "쓸모 평가", "value": "가치 매기기", "switch": "방향 바꾸기"}

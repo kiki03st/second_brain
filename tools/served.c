@@ -6,13 +6,13 @@
    plurals get the number of their singular). The text is JSON lines. Every pair found is one line of the output: the
    pattern, the number of the thing that served, the number of what it served as.
 
-       1  use X as a Y              5  make a Y out of X, a Y made from old X
+       1  use X as a Y              5  make a Y out of X, make a Y from X, a Y made from old X
        2  X can be used as a Y      6  use X instead of a Y
-       3  turn X into Y             7  X makes a great Y
+       3  turn X into Y             7  hold X like a Y
        4  X serves as a Y
 
-   A pattern sees the last words only and needs them to stand side by side, without a comma or a full stop between
-   them. The same pair counts once in a document. */
+   Y needs no article: "use bricks as bookends", "used as decoration". A pattern sees the last words only and needs them to
+   stand side by side, without a comma or a full stop between them. The same pair counts once in a document. */
 
 #include <stdint.h>
 #include <stdio.h>
@@ -22,7 +22,7 @@
 /* ---- words and what they are */
 
 enum {
-    USE = 1, INTO = 2, MAKE = 4, SERVE = 8, AUX = 16, DET = 32, STOP = 64, NICE = 128, MAKES = 256, OLD = 512, ADV = 1024, PAST = 2048
+    USE = 1, INTO = 2, MAKE = 4, SERVE = 8, AUX = 16, DET = 32, STOP = 64, HOLD = 128, FIXED = 256, OLD = 512, ADV = 1024, PAST = 2048, MIDDLE = 4096
 };
 
 static const struct { int kind; const char *words; } KINDS[] = {
@@ -36,12 +36,13 @@ static const struct { int kind; const char *words; } KINDS[] = {
     {AUX, "can could may might will would should must is are was were be been being has have had get gets got to also it that which they"},
     {DET, "a an the your my his her our their its this that these those some any one two three"},
     {PAST, "used reused repurposed upcycled employed turned transformed converted made recycled"},
-    {NICE, "great good perfect excellent nice wonderful handy fine decent lovely cute beautiful fun super ideal terrific fantastic useful "
-           "unique brilliant charming clever"},
-    {MAKES, "make makes made"},
+    {HOLD, "use uses used using hold holds held holding wield wields wielded wielding swing swings swung swinging wear wears wore worn wearing "
+           "throw throws threw thrown throwing carry carries carried brandish brandished brandishing wave waved waving hurl hurled"},
     {OLD, "old recycled used empty discarded leftover broken worn unused reclaimed vintage"},
     {ADV, "also easily even well simply just often sometimes nicely perfectly quickly actually later effectively then only always usually "
           "conveniently"},
+    {FIXED, "well part soon long far usual normal needed one opposed regards per such possible standard default follows proof evidence"},  /* after "as" */
+    {MIDDLE, "as into out from instead like"},  /* where a pattern can have its middle */
     {STOP, "for to in on at of with by and or but when where while if so because as than then from which who that is are was were be been has "
            "have had do does did can could will would may might should must not no it i you he she we they them him me us there here what how "
            "why into onto over under about after before during until through between against without within around up down off out very too "
@@ -52,12 +53,18 @@ static const struct { int kind; const char *words; } KINDS[] = {
 typedef struct { char *word; int value; } Slot;
 typedef struct { Slot *slots; uint32_t mask; } Table;
 
-static Slot *at(Table t, const char *word) {  /* the word's slot, or the empty one where it belongs */
+static uint32_t hash(const char *word) {
     uint32_t h = 2166136261u;
     for (const char *s = word; *s; s++) h = (h ^ (unsigned char)*s) * 16777619u;
+    return h;
+}
+
+static Slot *with(Table t, const char *word, uint32_t h) {  /* the word's slot, or the empty one where it belongs */
     for (h &= t.mask; t.slots[h].word && strcmp(t.slots[h].word, word); h = (h + 1) & t.mask) {}
     return &t.slots[h];
 }
+
+static Slot *at(Table t, const char *word) { return with(t, word, hash(word)); }
 
 static Table table(int bits) { return (Table){calloc((size_t)1 << bits, sizeof(Slot)), (1u << bits) - 1}; }
 
@@ -150,7 +157,8 @@ static int verb(long i, int kind) {  /* is there one in the six words up to i? -
 }
 
 static void as_or_into(long i, long last, int as) {
-    if (W(i + 1)->apart || (as && !is(i + 1, "a") && !is(i + 1, "an"))) return;
+    if (W(i + 1)->apart) return;
+    if (as && !is(i + 1, "a") && !is(i + 1, "an") && W(i + 1)->kind & (STOP | DET | AUX | FIXED)) return;
     int thing = phrase(i + 1, last);
     if (thing < 0) return;
     long k = i - 1;
@@ -171,26 +179,20 @@ static void as_or_into(long i, long last, int as) {
     }
 }
 
-static void look(long i, long last) {  /* does a pattern have its middle at word i? */
-    if (W(i)->apart) return;
+static void look(long i, long last) {  /* the patterns with their middle at word i */
+    if (W(i)->apart || W(i + 1)->apart) return;
     if (is(i, "as") || is(i, "into")) {
         as_or_into(i, last, is(i, "as"));
-    } else if (is(i, "out") && is(i + 1, "of") && !W(i + 1)->apart) {
+    } else if (is(i, "out") && is(i + 1, "of")) {
         if (verb(i - 2, MAKE) > 0) tell(5, phrase(i + 2, last), before(i - 1));
-    } else if (is(i, "from") && (W(i + 1)->kind & OLD) && !W(i + 1)->apart) {
+    } else if (is(i, "from")) {
         int made = verb(i - 2, MAKE);
         if (made > 0) tell(5, phrase(i + 1, last), before(i - 1));
-        else if (!made && (is(i - 1, "made") || is(i - 1, "crafted"))) tell(5, phrase(i + 1, last), before(i - 2));
-    } else if (is(i, "instead") && is(i + 1, "of") && !W(i + 1)->apart) {
-        if (verb(i - 2, USE) > 0 && (is(i + 2, "a") || is(i + 2, "an"))) tell(6, before(i - 1), phrase(i + 2, last));
-    } else if (W(i)->kind & MAKES) {
-        long j = i + 1, k = i - 1;
-        if (is(j, "for")) j++;
-        if (is(j, "a") || is(j, "an")) j++;
-        for (long n = i + 1; n <= j; n++) if (W(n)->apart) return;
-        if (!(W(j)->kind & NICE)) return;
-        while (k > i - 5 && (W(k)->kind & (AUX | ADV)) && !W(k)->apart) k--;
-        if (!W(k + 1)->apart) tell(7, before(k), phrase(j + 1, last));
+        else if (!made && (W(i + 1)->kind & OLD) && (is(i - 1, "made") || is(i - 1, "crafted"))) tell(5, phrase(i + 1, last), before(i - 2));
+    } else if (is(i, "instead") && is(i + 1, "of")) {
+        if (verb(i - 2, USE) > 0) tell(6, before(i - 1), phrase(i + 2, last));
+    } else if (is(i, "like") && (is(i + 1, "a") || is(i + 1, "an"))) {
+        if (verb(i - 2, HOLD) > 0) tell(7, before(i - 1), phrase(i + 1, last));
     }
 }
 
@@ -205,13 +207,14 @@ static void take(void) {  /* a word has ended */
     word[length] = 0;
     struct Word *w = W(nwords);
     memcpy(w->text, word, length + 1);
-    w->kind = at(kinds, word)->value;
-    Slot *s = at(things, word);
+    uint32_t h = hash(word);
+    w->kind = with(kinds, word, h)->value;
+    Slot *s = with(things, word, h);
     w->thing = s->word ? s->value : -1;
     w->apart = apart;
     nwords++;
     length = apart = 0;
-    if (nwords > 10) look(nwords - 10, nwords - 1);  /* nine words after the middle are known */
+    if (nwords > 10 && W(nwords - 10)->kind & MIDDLE) look(nwords - 10, nwords - 1);  /* nine words after the middle are known */
 }
 
 int main(int argc, char **argv) {

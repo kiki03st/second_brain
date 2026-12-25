@@ -10,8 +10,9 @@ for.
 The table is committed, because it takes 327 GB to stream. After the comment one line per thing: the thing, a tab, and what
 it served as, each with the number of texts that say so, the most first.
 
-The committed table was made when `served.c` knew an eighth way, "X turned Y". Blind raters found that only a fifth of
-what it alone gave would work, against two thirds and more for the others, so its pairs were dropped afterwards.
+Two more ways were in earlier tables. "X turned Y": blind raters found that only a fifth of what it alone gave would work,
+against two thirds and more for the others. "X makes a great Y": every fourth of these said "gift", whatever X was, so that
+simulated people named a gift twenty times as often as people do.
 """
 
 import argparse
@@ -28,11 +29,16 @@ from build_creative import nameable
 from emit import CACHE
 
 from brain.calc.creative.memory import Memory
+from brain.calc.creative.words import GRAMMAR
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = "https://huggingface.co/datasets/allenai/c4/resolve/main/en/c4-train.{:05}-of-01024.json.gz"
 NOTICE = "# Contains information from C4 (https://huggingface.co/datasets/allenai/c4) which is made available under the ODC Attribution License.\n"
-TURNED = "8"  # the way that is no longer used
+JOINS = GRAMMAR | frozenset(  # words that are no half of a name
+    "about after against all also although any around because before between both down during each even every get got instead into just many more "
+    "most much no off one only onto other out over own rather same since some still such though three through too two under unless until up very "
+    "whether while within without".split()
+)
 
 
 def plurals(word: str) -> list[str]:
@@ -50,6 +56,19 @@ def forms(memory: Memory) -> dict[str, int]:
     """How each thing looks in text. A form that two things share belongs to the one whose plain name it is."""
     names = {memory.texts[t]: t for t in nameable(memory.db) if "-" not in memory.texts[t]}
     return names | {p: t for w, t in reversed(names.items()) for p in plurals(w) if p not in names}
+
+
+def halves(memory: Memory, known: dict[str, int]) -> dict[str, int]:
+    """The names of one word that people write as two, too: "flower pot" for "flowerpot"."""
+    out: dict[str, int] = {}
+    for name, thing in ((memory.texts[t], t) for t in dict.fromkeys(known.values())):
+        for k in range(3, len(name) - 2) if " " not in name else ():
+            first, last = name[:k], name[k:]
+            if {first, last} <= memory.ids.keys() and not {first, last} & JOINS:
+                for form in (f"{first} {x}" for x in (last, *plurals(last))):
+                    if form not in known:
+                        out.setdefault(form, thing)
+    return out
 
 
 def count(number: int, things: Path, program: Path, out: Path) -> Path:
@@ -81,7 +100,8 @@ def main() -> int:
     work.mkdir(parents=True, exist_ok=True)
     program, things = work / "served", work / "things.tsv"
     subprocess.run(["cc", "-O2", "-o", program, ROOT / "tools/served.c"], check=True)
-    names = "".join(f"{t}\t{form}\n" for form, t in forms(memory).items())
+    known = forms(memory)
+    names = "".join(f"{t}\t{form}\n" for form, t in (known | halves(memory, known)).items())
     if any(work.glob("*.pairs")) and things.read_text(encoding="utf-8") != names:
         raise SystemExit(f"{work}: made with other things than the memory has now, remove it to count again")
     things.write_text(names, encoding="utf-8")
@@ -89,9 +109,8 @@ def main() -> int:
     with ThreadPoolExecutor(args.jobs) as pool:
         for n, path in enumerate(pool.map(lambda i: count(i, things, program, work), range(args.files)), 1):
             for line in path.read_text().splitlines():
-                way, served, use = line.split("\t")
-                if way != TURNED:
-                    counts[memory.texts[int(served)], memory.texts[int(use)]] += 1
+                _, served, use = map(int, line.split("\t"))
+                counts[memory.texts[served], memory.texts[use]] += 1
             print(f"served    {n}/{args.files}", flush=True)
     rows: dict[str, list[str]] = collections.defaultdict(list)
     for (served, use), n in sorted(counts.items(), key=lambda x: (x[0][0], -x[1], x[0][1])):

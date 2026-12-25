@@ -36,7 +36,7 @@ UNFIT = frozenset(  # "as strong as a man" says what is thought of men, not what
     "servant orphan police ghetto dug eats meshed sat shook spat tore wetter".split()
 )
 CLOSE = 0.4  # nearer to the quality than that is what merely goes with it, or its opposite
-WORKS = {"start": 0.38, "known": 0.29, "said": 0.27, "rather": 0.23, "nearer": 1.24, "close": -4.56}  # learned by bench/creative_settings.py
+WORKS = {"start": 0.58, "known": 0.35, "said": 0.24, "rather": 0.24, "nearer": 1.2, "close": -3.61}  # learned by bench/creative_settings.py
 
 
 @dataclass(frozen=True)
