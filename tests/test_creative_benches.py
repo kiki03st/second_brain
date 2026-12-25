@@ -16,6 +16,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / part) for part in ("to
 
 import blind_likes
 import blind_rating
+import cr_abroad
 import cr_data
 import cr_fresh
 import cr_judge
@@ -174,6 +175,43 @@ def test_what_people_wrote_is_found_by_the_crowd_and_not_for_another_topic(monke
     assert got["the crowd says it, two of the crowd agree"][0] == 0.5
     assert got["L4 the difference"][0] == 1.0 and set(got["L1 the crowd, more than"]) == {"with another topic", *creative_fair.liken.NEVER}
     assert all(ahead[0] > 0.5 for ahead in got["L1 the crowd, more than"].values())
+
+
+def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_read(monkeypatch):
+    answers = lambda mark: [creative_crowd.Answer((n,), mark, None) for n in range(cr_abroad.LEAST)]
+    monkeypatch.setattr(creative_crowd, "memory", lambda: None)
+    monkeypatch.setattr(cr_fresh, "said", lambda m: {("dutch", "can"): answers(1.0), ("students", "can"): answers(None), ("dutch", "brick"): answers(1.0)})
+    monkeypatch.setattr(cr_fresh, "unread", lambda cell, m: cell[1] != "brick")
+    monkeypatch.setattr(cr_abroad, "said", lambda m, confirming: {("dutch", "can"): answers(2.0)} if confirming else {})
+    creative_crowd.said.cache_clear()
+    try:
+        got = creative_crowd.said("marked")
+    finally:
+        creative_crowd.said.cache_clear()
+    assert {cell: a[0].mark for cell, a in got.items()} == {("dutch", "can"): 2.0, ("dutch, new", "can"): 1.0}
+
+
+def test_the_interval_over_objects_is_as_wide_as_the_objects_differ():
+    """Fifty lists each, alike within an object. Over lists the interval is narrow, over objects it reaches from one to the other."""
+    brick, hat = [1.0] * 50, [0.0] * 50
+    assert creative_fair.anew([brick, hat], statistics.fmean) == [0.5, 0.0, 1.0]
+    low, high = creative_fair.interval(brick + hat, statistics.fmean)[1:]
+    assert 0.35 < low < 0.5 < high < 0.65
+
+
+def test_simulated_people_write_as_much_for_every_object_as_people_do(monkeypatch):
+    """People's ideas get no more original, those of simulated people do so by 1 each."""
+    m = SimpleNamespace(ids={"a": 1, "b": 2, "c": 3}, find=lambda name: name, near=lambda a, b: 0.0)
+    line = lambda *things: [(k, t, None) for k, t in enumerate(things, 1)]
+    monkeypatch.setattr(creative_fair, "memory", lambda: m)
+    monkeypatch.setattr(creative_fair, "written", lambda part: {("brick", "x"): line(1, 2, 3), ("brick", "y"): line(1, 2, 3), ("hat", "x"): line(1, 2, 3), ("hat", "y"): line(1, None)})
+    monkeypatch.setattr(creative_fair.uses, "new", lambda m, object, thing: 0.0)
+    monkeypatch.setattr(creative_fair.uses, "imagine", lambda m, object, mind, time, rng, enough: [SimpleNamespace(thing=t, new=k) for k, t in enumerate("abc"[:enough])])
+    got = creative_fair.measure_order(SimpleNamespace(map=map), "made up")
+    assert got["lists by object"] == {"brick": 2, "hat": 2}
+    o1 = got["O1 change with every idea"]
+    assert o1["people, the engine's estimate"] == {"over objects": [0, 0, 0], "over lists": [0, 0, 0], "objects, lists": [2, 3]}
+    assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 15]}
 
 
 class Nouns:

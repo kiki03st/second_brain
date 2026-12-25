@@ -3,13 +3,14 @@
     python bench/blind_likes.py make fresh --before old.sqlite    writes list.tsv, anchors.tsv and key.json
     python bench/blind_likes.py read fresh                        reads rater1.tsv and rater2.tsv, writes runs/creative/
     python bench/blind_likes.py make trial                        the same for sixty beginnings that were read, to learn from
+    python bench/blind_likes.py make second                       and for all the others, once the engine had learned from those
     python bench/blind_likes.py marks                             the older lists as marks to learn from, runs/creative/marks_likes.json
 
 For every beginning ("The slow train is...") the list mixes, in random order and without saying which is which, the first
 ideas of the engine, those of simulated people and, with `--before`, those of the sixth round's engine, and two things out of
 Fig-QA: what somebody found as slow as the train, and what somebody took for the opposite. The last kind shows whether a
 rater can tell sense from nonsense. All of them are worded alike. The forty beginnings of `fresh` are ones nobody had read. The
-trial has things the engine is less sure of in the place of the simulated people.
+two trials have things the engine is less sure of in the place of the simulated people.
 
 The lists of the rounds before were made and read by the code of commit 9cb62e4.
 """
@@ -39,7 +40,7 @@ from brain.create import IDEAL
 
 mean = statistics.fmean
 FIRST = 6  # ideas of the engine
-TRIAL, FRESH = 60, 40  # beginnings of the seventh round, to learn from and to confirm on
+PARTS = {"trial": (False, slice(60)), "second": (False, slice(60, None)), "fresh": (True, slice(40))}  # nobody had read it, and which beginnings
 WORDED = {"": 324, "a": 260, "like": 181, "as": 25}  # how often people put this before the thing, of the choosing half
 MASS = frozenset(  # said without "a"
     "blood brine butter charcoal cheddar cheese chocolate chrome cream dew dirt drool dusk evidence filth fudge garlic gas gloss gold heat ink ivory jelly laundry light mahogany "
@@ -98,7 +99,7 @@ class Lines(dict):
                 self.name(start, thing, source.replace("_", " "), place)
 
 
-def beginnings(confirm: bool, n: int) -> list[tuple[Start, str, str]]:
+def beginnings(confirm: bool, some: slice) -> list[tuple[Start, str, str]]:
     """Each with another quality, with what somebody found so and what somebody took for the opposite."""
     m, by = memory(), collections.defaultdict(lambda: (set(), set()))
     for x in likenesses(m, confirm):
@@ -108,13 +109,13 @@ def beginnings(confirm: bool, n: int) -> list[tuple[Start, str, str]]:
     for start in rng.sample(order, len(order)):
         not_so, so = by[start]
         out.setdefault(start[0], (start, rng.choice(sorted(so - not_so)), rng.choice(sorted(not_so - so))))
-    return list(out.values())[:n]
+    return list(out.values())[some]
 
 
 def make(part: str, before: Path | None) -> None:
     rng, lines = random.Random(f"blind likes {part}"), Lines(random.Random(f"blind likes {part}, how they are worded"))
     others = {"simulated_people": simulated} if part == "fresh" else {"less_sure": less_sure}
-    chosen = beginnings(part == "fresh", FRESH if part == "fresh" else TRIAL)
+    chosen = beginnings(*PARTS[part])
     if before:
         jobs = [("liked", list(start), 1, 0, FIRST) for start, _, _ in chosen]
         then = {tuple(job[1]): said for job, said in zip(jobs, older(SIXTH, before.resolve(), jobs).values())}
@@ -167,7 +168,7 @@ def marks() -> list[tuple[str, str, str, float]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read", "marks"])
-    parser.add_argument("part", nargs="?", choices=["trial", "fresh"], default="fresh")
+    parser.add_argument("part", nargs="?", choices=PARTS, default="fresh")
     parser.add_argument("--before", type=Path, help="the memory file of the sixth round's engine")
     args = parser.parse_args()
     if args.step == "make":

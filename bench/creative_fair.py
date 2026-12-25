@@ -5,6 +5,7 @@ same for everybody.
     python bench/creative_fair.py uses thinker         some of it
     python bench/creative_fair.py --part fresh         once, on what nobody had read, to runs/creative/fair_fresh.json
     python bench/creative_fair.py --part confirming    once more on what the sixth round read, to runs/creative/fair_again.json
+    python bench/creative_fair.py --part marked        what takes people's marks, on the marked answers of both, to runs/creative/fair_marked.json
 
 A list of twenty things is worth the share of people's answers that name one of them. That share does not hang on how many
 answers there are, so small and large groups of people can be held side by side, and a list that knows nothing of the object
@@ -40,7 +41,7 @@ import creative_like
 from creative_answers import thing
 from creative_crowd import IDEAS, LARGE, MINUTE, Cell, Things, best, by_object, counted, first, measure_readings, measure_stages, naming, said, top, twice
 from creative_like import SHORT, Start, asked
-from run_creative import OUT, correlation, memory, rounded, slope, spread
+from run_creative import DRAWS, OUT, correlation, memory, rounded, slope, spread
 
 import cr_data
 
@@ -419,36 +420,50 @@ def rising(line: Sequence[tuple[int, float]]) -> list[tuple[float, float]]:
     return [(k - x, v - y) for k, v in line]
 
 
+def anew(objects: Sequence[Sequence], f) -> list[float]:
+    """The value for the lists of all objects, and the middle 95% when objects are drawn anew and lists within each."""
+    over, rng = lambda groups: f([line for lines in groups for line in lines]), random.Random(0)
+    drawn = (over([rng.choices(lines, k=len(lines)) for lines in rng.choices(objects, k=len(objects))]) for _ in range(DRAWS))
+    got = sorted(v for v in drawn if v is not None)
+    return [over(objects), *(round(got[int(len(got) * q)], 4) for q in (0.025, 0.975))]
+
+
 def wrote(job: tuple[str, tuple[int, ...]]) -> list[list[tuple[int, int, float]]]:
-    """Lists of simulated people, as long as people's: place, thing, the engine's own estimate of how original it is."""
+    """Five lists of simulated people for each of people's, as long as it: place, thing, the engine's own estimate of how
+    original it is."""
     object, lengths = job
     m, out = memory(), []
-    for n in range(300):
+    for n, length in enumerate(lengths * 5):
         rng = random.Random(f"list {object} {n}")
-        found = uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, rng.choice(lengths))
+        found = uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, length)
         out.append([(k, m.ids[x.thing], x.new) for k, x in enumerate(found, 1)])
     return out
 
 
 def measure_order(pool, part: str) -> dict:
+    """Do later ideas get more original, and does one idea bring the next? In people's lists and in those of simulated people,
+    who write as many of the same length for every object."""
     m, lines = memory(), written(part)
     objects = sorted({o for o, _ in lines})
-    marks = {o: [y for (q, _), l in lines.items() if q == o for *_, y in l if y is not None] for o in objects}
-    lengths = {o: tuple(n for (q, _), l in lines.items() if q == o and (n := sum(t is not None for _, t, _ in l)) >= 3) for o in objects}
-    ours = [l for lists in pool.map(wrote, [(o, n) for o, n in lengths.items() if n]) for l in lists]
+    of = {o: [l for (q, _), l in lines.items() if q == o] for o in objects}
+    marks = {o: [y for l in of[o] for *_, y in l if y is not None] for o in objects}
+    lengths = {o: tuple(n for l in of[o] if (n := sum(t is not None for _, t, _ in l)) >= 3) for o in objects}
+    ours = dict(zip(objects, pool.map(wrote, lengths.items())))
     fresh = lambda o, t: uses.new(m, m.find(o), t)
     over = lambda groups: slope([p for g in groups for p in g])
-    keep = lambda rows: [r for r in rows if r]
+    each = lambda row, among: [rows for o in objects if (rows := [r for l in among[o] if (r := row(o, l))])]  # by object, those lists that tell something
     climbs = {
-        "people, marks": keep(rising([(k, y / statistics.stdev(marks[o])) for k, _, y in l]) for (o, _), l in lines.items() if marks[o]),
-        "people, the engine's estimate": keep(rising([(k, fresh(o, t)) for k, t, _ in l if t]) for (o, _), l in lines.items()),
-        "simulated people, the engine's estimate": keep(rising([(k, x) for k, _, x in l]) for l in ours),
+        "people, marks": each(lambda o, l: rising([(k, y / statistics.stdev(marks[o])) for k, _, y in l] if marks[o] else []), of),
+        "people, the engine's estimate": each(lambda o, l: rising([(k, fresh(o, t)) for k, t, _ in l if t]), of),
+        "simulated people, the engine's estimate": each(lambda o, l: rising([(k, x) for k, _, x in l]), ours),
     }
-    chains = {name: [x for l in ls if (x := one_after_another(l, m)) is not None] for name, ls in (("people", lines.values()), ("simulated people", ours))}
+    apart = lambda o, l: [] if (x := one_after_another(l, m)) is None else [x]
+    chains = {"people": each(apart, of), "simulated people": each(apart, ours)}
+    both = lambda groups, f: {"over objects": anew(groups, f), "over lists": interval([r for g in groups for r in g], f), "objects, lists": [len(groups), sum(map(len, groups))]}
     return {
-        "lists by object": dict(sorted(collections.Counter(o for o, _ in lines).items())), "answers, those that name a thing": [sum(map(len, lines.values())), sum(t is not None for l in lines.values() for _, t, _ in l)],
-        "O1 change with every idea": {k: [*interval(v, over), len(v)] for k, v in climbs.items() if v},
-        "O2 next to each other, more alike than farther apart": {k: [*interval(v, mean), len(v)] for k, v in chains.items()},
+        "lists by object": {o: len(of[o]) for o in objects}, "answers, those that name a thing": [sum(map(len, lines.values())), sum(t is not None for l in lines.values() for _, t, _ in l)],
+        "O1 change with every idea": {k: both(v, over) for k, v in climbs.items() if v},
+        "O2 next to each other, more alike than farther apart": {k: both(v, lambda rows: mean(x for r in rows for x in r)) for k, v in chains.items() if v},
     }
 
 
@@ -460,6 +475,7 @@ PARTS = {  # what is measured on it, and where the numbers go
     "choosing": (tuple(MEASURES), "fair_rehearsal.json"),
     "confirming": (tuple(k for k in MEASURES if k != "figures"), "fair_again.json"),
     "fresh": (tuple(k for k in MEASURES if k != "likes"), "fair_fresh.json"),
+    "marked": (("thinker", "stages"), "fair_marked.json"),
 }
 
 

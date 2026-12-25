@@ -67,8 +67,12 @@ def top(count: collections.Counter) -> list[int]:
     return sorted(count, key=lambda t: (-count[t], t))[:TOP]
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def said(part: str) -> dict[Cell, list[Answer]]:
+    """The marked part is every answer with a mark that nothing was chosen by: those of the fresh and of the confirming part."""
+    if part == "marked":
+        new = {c: said("fresh")[c] for c in counted("fresh")}
+        return said("confirming") | {(f"{asked}, new", o): a for (asked, o), a in new.items() if any(x.mark is not None for x in a)}
     return cr_fresh.said(memory()) if part == "fresh" else cr_abroad.said(memory(), part == "confirming")
 
 
