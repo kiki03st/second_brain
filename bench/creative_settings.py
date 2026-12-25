@@ -30,7 +30,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
 from build_creative import RATED, RATED_LIKES, marked, original, rated, yes
-from creative_answers import KEPT, thing
+from creative_answers import KEPT, KEPT_QUALITIES, thing
 from creative_crowd import twice
 from run_creative import OUT, correlation, life, memory, questions, three, under_curve
 
@@ -221,7 +221,8 @@ def judged() -> Marks:
 
 
 def liked() -> Marks:
-    """Does it make sense that what has the quality ("slow train") is like the thing, for all that an engine or people came up with."""
+    """Does it make sense that what has the quality ("slow train") is like the thing, for all that an engine or people came up with.
+    Nothing about the qualities that are kept to check it."""
     m, got = memory(), collections.defaultdict(list)
     rows = [(f"{quality} {topic}".strip(), t, fits) for quality, topic, t, fits in json.loads((OUT / "marks_likes.json").read_text(encoding="utf-8"))]
     for path in sorted(OUT.glob("rating_likes_*.json")):
@@ -229,7 +230,7 @@ def liked() -> Marks:
             for beginning, t, _, *raters in json.loads(path.read_text(encoding="utf-8"))["marks"]:
                 rows.append((beginning.removeprefix("The ").rpartition(" ")[0], t, statistics.fmean(fits for fits, _ in raters)))
     for question, t, fits in rows:
-        if m.ids.get(t) in m.things and m.find(question.partition(" ")[0]):
+        if m.ids.get(t) in m.things and m.find(quality := question.partition(" ")[0]) and quality not in KEPT_QUALITIES:
             got[question, t].append(fits)
     return {k: statistics.fmean(v) for k, v in got.items()}
 

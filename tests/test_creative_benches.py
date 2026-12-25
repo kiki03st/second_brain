@@ -159,6 +159,19 @@ def test_a_likeness_of_two_endings_is_so_when_the_right_one_says_it(unread_files
     assert [(m.texts[x.quality], m.texts[x.topic], m.texts[x.thing], x.so) for x in cr_unread.figures(m)] == [("slow", "train", "snail", True), ("slow", "train", "tram", False)]
 
 
+def test_the_unread_likenesses_are_held_against_the_crowd_as_one(unread_files, likeness_file, monkeypatch):
+    """One sentence somebody wrote, and two beginnings that many finished. Of these every answer counts."""
+    unread_files(
+        figqa_hi="startphrase,ending1,ending2,labels\nThe train is as slow as a snail.,The train is slow.,The train is fast.,0\nThe train is as slow as a tram.,The train is slow.,The train is fast.,1\n",
+        prolific_likes="Prompt,Response\nThe slow train is,a snail\nThe slow train is,an anvil\nThe slow train is,very late\nThe hard bread is,a stone\nThe hard bread is,a stone\n",
+    )
+    m = Memory(likeness_file)
+    monkeypatch.setattr(creative_fair, "memory", lambda: m), monkeypatch.setattr(cr_abroad, "LEAST", 2)
+    creative_fair.likened.cache_clear()
+    assert {start: [m.texts[t] for t in things] for start, things in creative_fair.figures("unread").items()} == {("hard", "bread"): ["stone", "stone"], ("slow", "train"): ["snail", "snail", "anvil"]}
+    creative_fair.likened.cache_clear()
+
+
 @pytest.mark.parametrize("answer, named", [
     ("eating", None), ("popping balloons", None), ("eating with it", None), ("eating utensil", "utensil"), ("use it as a hat", "hat"), ("making a hat", "hat"), ("hat", "hat"),
 ])
@@ -277,7 +290,7 @@ def test_what_people_wrote_is_found_by_the_crowd_and_not_for_another_topic(monke
     """One person's thing per beginning. The crowd says it half of the time, with the topic of another beginning never."""
     things = {"snail": 1, "rock": 2, "hat": 3}
     m = SimpleNamespace(texts={v: k for k, v in things.items()}, find=things.get)
-    theirs = {("slow", "train"): {1}, ("hard", "bread"): {2}}
+    theirs = {("slow", "train"): [1], ("hard", "bread"): [2, 2]}
     monkeypatch.setattr(creative_fair, "memory", lambda: m)
     monkeypatch.setattr(creative_fair, "figures", lambda part: theirs)
     monkeypatch.setattr(creative_fair, "liked", lambda start: list(theirs[start]))
@@ -377,8 +390,6 @@ def test_simulated_people_write_as_much_for_every_object_as_people_do(monkeypatc
     o1 = got["O1 change with every idea"]
     assert o1["people, the engine's estimate"] == {"over objects": [0, 0, 0], "over lists": [0, 0, 0], "objects, lists": [2, 3]}
     assert o1["simulated people, the engine's estimate"] == {"over objects": [1, 1, 1], "over lists": [1, 1, 1], "objects, lists": [2, 60]}
-    monkeypatch.setattr(creative_fair, "LISTS", 10)  # where people wrote many lists the crowd need not write twenty for each
-    assert [len(creative_fair.wrote(("brick", (3,) * lists))) for lists in (1, 4, 30)] == [11, 12, 30]
 
 
 class Nouns:

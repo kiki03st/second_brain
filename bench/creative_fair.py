@@ -375,14 +375,16 @@ def measure_likes(pool, part: str) -> dict:
 # ---- likenesses people wrote one by one
 
 
-def figures(part: str) -> dict[Start, set[int]]:
+def figures(part: str) -> dict[Start, list[int]]:
     """By quality and topic what people wrote that is so. For Fig-QA four of five pairs are to choose on, the rest was fresh in
-    the seventh round, and what speakers of seven more languages wrote nobody had read before the eighth."""
-    m, out = memory(), collections.defaultdict(set)
+    the seventh round. What speakers of seven more languages wrote nobody had read before the eighth. There the beginnings that
+    many people finished are held against the crowd together with these, every answer by itself."""
+    m, wrote = memory(), collections.defaultdict(set)
     for x in cr_unread.figures(m) if part == "unread" else cr_figures.likenesses(m, part == "fresh"):
         if x.so and x.topic:
-            out[m.texts[x.quality], m.texts[x.topic]].add(x.thing)
-    return dict(sorted(out.items()))
+            wrote[m.texts[x.quality], m.texts[x.topic]].add(x.thing)
+    many = compared(part) if part == "unread" else {}
+    return {s: sorted(wrote.get(s, ())) + [things[0] for things in many.get(s, ())] for s in sorted(wrote.keys() | many.keys())}
 
 
 def measure_figures(pool, part: str) -> dict:
@@ -405,7 +407,7 @@ def measure_figures(pool, part: str) -> dict:
     hit = lambda s, o: mean(float(t in ideas[s]) for t in written[o])
     had = [(hit(s, s), mean(hit(s, o) for o in starts if o[0] != s[0] and o[1] != s[1])) for s in starts]
     return {
-        "beginnings, those whose thing the engine could say": [len(starts), sum(not written[s].isdisjoint(can) for s in starts)],
+        "beginnings, those whose thing the engine could say": [len(starts), sum(not can.isdisjoint(written[s]) for s in starts)],
         "the crowd says it, two of the crowd agree": [mean(r[k] for r in rows["crowd"]) for k in (0, 1)],
         "L1 likeness": {k: interval(r, near) for k, r in rows.items()},
         "L1 the crowd, more than": {
@@ -420,7 +422,6 @@ def measure_figures(pool, part: str) -> dict:
 # ---- one idea after the other, where it is known who wrote what in which order
 
 ASKED = {"can": "Tin Cans", "box": "Cardboard Boxes"}
-LISTS = 2000  # lists of simulated people for an object, or twenty for each of people's where that is less
 
 
 def written(part: str) -> dict[tuple[str, str], Line]:
@@ -479,11 +480,11 @@ def anew(objects: Sequence[Sequence], f) -> list[float]:
 
 
 def wrote(job: tuple[str, tuple[int, ...]]) -> list[list[tuple[int, int, float]]]:
-    """Lists of simulated people as long as people's, up to twenty for each of these: place, thing, the engine's own estimate
-    of how original it is. With five the draw alone moved O2 from 0.004 to 0.011."""
+    """Twenty lists of simulated people for each of people's, as long as it: place, thing, the engine's own estimate of how
+    original it is. With five the draw alone moved O2 from 0.004 to 0.011."""
     object, lengths = job
     m, out = memory(), []
-    for n, length in enumerate(lengths * min(20, 1 + LISTS // max(1, len(lengths)))):
+    for n, length in enumerate(lengths * 20):
         rng = random.Random(f"list {object} {n}")
         found = uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, length)
         out.append([(k, m.ids[x.thing], x.new) for k, x in enumerate(found, 1)])

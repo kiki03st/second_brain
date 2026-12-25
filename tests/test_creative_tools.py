@@ -206,8 +206,8 @@ def test_what_the_judges_learn_from_says_whose_marks_they_are(path, says):
     rows = {question: [idea.rpartition(" ") for idea in ideas.split(", ")] for question, ideas in (line.split("\t") for line in lines)}
     assert len(rows) > 100 and all(0 <= float(share) <= 1 for ideas in rows.values() for _, _, share in ideas)
     assert all(len({thing for thing, _, _ in ideas}) == len(ideas) for ideas in rows.values())  # every idea once
-    if path == build_creative.RATED:
-        assert not creative_answers.KEPT & rows.keys()  # they check the judge, so it does not learn from them
+    kept = creative_answers.KEPT if path == build_creative.RATED else creative_answers.KEPT_QUALITIES
+    assert not kept & {question.split()[0] for question in rows}  # they check the judge, so it does not learn from them
 
 
 def test_what_people_turn_things_into_follows_the_rules_of_the_tool():
