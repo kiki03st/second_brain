@@ -1,7 +1,7 @@
 """An engine of an earlier commit by the yardsticks of `creative_fair`, next to the one in use.
 
-    python bench/creative_before.py --memory old.sqlite                  the engine of the seventh round, on the choosing part
-    python bench/creative_before.py --memory old.sqlite --part unread    on another part, after creative_fair has read it
+    python bench/creative_before.py --memory old.sqlite                the engine of the eighth round, on the choosing part
+    python bench/creative_before.py --memory old.sqlite --part left    on another part, after creative_fair has read it
 
 The older engine runs in a process of its own, on the memory that `tools/build_creative.py` of its commit made, and with the
 same luck. It only has to say what comes to mind, the measuring is that of `creative_fair`. Written to
@@ -21,7 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BEFORE = "3ccdf11"  # the commit of the engine that the seventh round confirmed
+BEFORE = "d22c81c"  # the commit of the engine that the eighth round confirmed
 KEPT = {  # what is held side by side
     "uses": ("U1 the difference", "U2 crowd, half of the people", "U2 part", "covers", "U3 both, more than the popular alone", "the crowd, more than the popular", "U4 likeness",
              "the same thing is said by the crowd and a person, by two people, by two of the crowd"),
@@ -84,7 +84,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("commit", nargs="?", default=BEFORE)
     parser.add_argument("--memory", type=Path, required=True, help="the memory file of that commit")
-    parser.add_argument("--part", choices=["choosing", "confirming", "fresh", "unread", "marked"], default="choosing")
+    parser.add_argument("--part", choices=["choosing", "confirming", "fresh", "unread", "left", "marked"], default="choosing")
     parser.add_argument("--speak", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.speak:
@@ -119,7 +119,7 @@ def main() -> int:
     path = OUT / "fair_before.json"
     out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     now = json.loads((OUT / name).read_text(encoding="utf-8"))
-    part = out.setdefault(f"eighth round, {args.part} part", {})
+    part = out.setdefault(f"ninth round, {args.part} part", {})
     for name, keep in KEPT.items():
         if name in there:
             got = rounded(fair.MEASURES[name](Here, args.part))

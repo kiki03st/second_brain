@@ -6,11 +6,13 @@
 
 For every beginning ("The slow train is...") the list mixes, in random order and without saying which is which, the first
 ideas of the engine, those of simulated people and, with `--before`, those of the engine of the round before, and two things
-people wrote: what somebody found as slow as the train, and what somebody took for the opposite. The last kind shows whether
-a rater can tell sense from nonsense. All of them are worded alike. The forty beginnings are out of the sentences of
-`cr_unread`, which nobody had read and for which no idea had been rated.
+people wrote: what somebody found as slow as the train, and what somebody wrote for another beginning. The last kind shows
+whether a rater can tell sense from nonsense. All of them are worded alike. The forty beginnings are out of the sentences of
+`cr_books`, which nobody had read and for which no idea had been rated. None is about a person, because the command does not
+liken people to anything.
 
-The lists of the rounds before were made and read by the code of the commits 9cb62e4 and, in the seventh round, 3ccdf11.
+The lists of the rounds before were made and read by the code of the commits 9cb62e4, 3ccdf11 (the seventh round) and d22c81c
+(the eighth), where the last kind was what somebody took for the opposite.
 """
 
 import argparse
@@ -23,10 +25,10 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+import cr_books
 from blind_rating import FEW, RUDE, folder, marked
 from blind_rating import write as write_down
 from build_creative import RATED_LIKES
-from cr_unread import figures
 from creative_before import BEFORE, older
 from creative_fair import interval
 from creative_like import Start, asked, metaphors
@@ -34,12 +36,13 @@ from run_creative import OUT, correlation, memory, rounded
 
 from brain.calc.creative import liken
 from brain.calc.creative.people import person
-from brain.calc.creative.words import singulars
+from brain.calc.creative.words import PERSONS, singulars
 from brain.create import IDEAL
 
 mean = statistics.fmean
 FIRST, BEGINNINGS = 6, 40  # ideas of the engine for each beginning
-PART = "likes unread"
+PART = "likes books"
+THEIRS, STRANGE = "people's things", "a thing from another beginning"
 WORDED = {"": 324, "a": 260, "like": 181, "as": 25}  # how often people put this before the thing, of the choosing half
 MASS = frozenset(  # said without "a"
     "blood brine butter charcoal cheddar cheese chocolate chrome cream dew dirt drool dusk evidence filth fudge garlic gas gloss gold heat ink ivory jelly laundry light mahogany "
@@ -91,34 +94,34 @@ class Lines(dict):
                 self.name(start, thing, source.replace("_", " "), place)
 
 
-def beginnings() -> list[tuple[Start, str, str]]:
-    """Each with another quality, with what somebody found so and what somebody took for the opposite."""
-    m, by = memory(), collections.defaultdict(lambda: (set(), set()))
-    for x in figures(m):
-        if x.topic is not None:
-            by[m.texts[x.quality], m.texts[x.topic]][x.so].add(m.texts[x.thing])
-    rng, out, asked_before = random.Random("unread beginnings"), {}, {line.partition("\t")[0] for line in RATED_LIKES.read_text(encoding="utf-8").splitlines()}
-    order = sorted(s for s, (not_so, so) in by.items() if so - not_so and not_so - so and " ".join(s) not in asked_before and not RUDE.search(" ".join([*s, *so, *not_so])))
+def beginnings() -> dict[Start, tuple[str, str]]:
+    """Each with another quality, with what somebody wrote for it and what somebody wrote for another of them."""
+    m, by, chosen = memory(), collections.defaultdict(set), {}
+    for x in cr_books.unread(m):
+        by[m.texts[x.quality], m.texts[x.topic]].add(m.texts[x.thing])
+    rng, asked_before = random.Random(f"beginnings of {PART}"), {line.partition("\t")[0] for line in RATED_LIKES.read_text(encoding="utf-8").splitlines()}
+    order = sorted(s for s, things in by.items() if s[1] not in PERSONS and " ".join(s) not in asked_before and not RUDE.search(" ".join([*s, *things])))
     for start in rng.sample(order, len(order)):
-        not_so, so = by[start]
-        out.setdefault(start[0], (start, rng.choice(sorted(so - not_so)), rng.choice(sorted(not_so - so))))
-    return list(out.values())[:BEGINNINGS]
+        if len(chosen) < BEGINNINGS:
+            chosen.setdefault(start[0], start)
+    strange = lambda start: sorted({t for other in chosen.values() if other != start for t in by[other]} - by[start])
+    return {start: (rng.choice(sorted(by[start])), rng.choice(strange(start))) for start in chosen.values()}
 
 
 def make(before: Path | None) -> None:
     rng, lines, chosen, then = random.Random(PART), Lines(random.Random(f"{PART}, how they are worded")), beginnings(), {}
     if before:
-        jobs = [("liked", list(start), 1, 0, FIRST) for start, _, _ in chosen]
+        jobs = [("liked", list(start), 1, 0, FIRST) for start in chosen]
         then = {tuple(job[1]): said for job, said in zip(jobs, older(BEFORE, before.resolve(), jobs).values())}
-    for start, right, wrong in chosen:
+    for start, (right, strange) in chosen.items():
         lines.speak(start, engine=engine, simulated_people=simulated, the_engine_before=lambda s: then.get(s, []))
-        lines.name(start, right, "people's things")
-        lines.name(start, wrong, "the opposite")
+        lines.name(start, right, THEIRS)
+        lines.name(start, strange, STRANGE)
     write_down(PART, lines, (folder("likes confirm") / "anchors.tsv").read_text(encoding="utf-8"), rng)
 
 
 def read(part: str) -> dict:
-    """The share that makes sense by who said it. A rater counts who tells people's things from the opposite."""
+    """The share that makes sense by who said it. A rater counts who tells people's things from those of another beginning."""
     key, raters = marked(part)
     fits = [mean(r[i][0] for r in raters) for i in range(len(key))]
     groups = collections.defaultdict(lambda: collections.defaultdict(list))  # source, beginning: does it make sense
@@ -135,7 +138,7 @@ def read(part: str) -> dict:
     ahead = lambda c: flat([a for a, _ in c]) - flat([b for _, b in c])
     return {
         "lines": len(key), "beginnings": len({k["object"] for k in key}),
-        "each rater tells people's things from the opposite": [(mean(by["people's things"]) + 1 - mean(by["the opposite"])) / 2 for by in alone],
+        "each rater tells people's things from those of another beginning": [(mean(by[THEIRS]) + 1 - mean(by[STRANGE])) / 2 for by in alone],
         "between raters": {"fits": correlation([(a[0], b[0]) for a, b in zip(*raters)]), "original": correlation([(a[1], b[1]) for a, b in zip(*raters)])},
         "makes sense": {s: [sum(map(len, by.values())), *interval(list(by.values()), flat)] for s, by in groups.items()},
         "by rater": {s: [mean(by[s]) for by in alone] for s in groups},
@@ -151,7 +154,7 @@ def marks() -> list[tuple[str, str, str, float]]:
     starts, out = {opening(s): s for s in metaphors(False)}, []
     for part in ("likes choosing", "likes drawn"):
         key, raters = marked(part)
-        out += [(*starts[k["object"]], k["thing"], mean(r[i][0] for r in raters)) for i, k in enumerate(key) if any(f != "people's things" for f, _ in k.get("from", ()))]
+        out += [(*starts[k["object"]], k["thing"], mean(r[i][0] for r in raters)) for i, k in enumerate(key) if any(f != THEIRS for f, _ in k.get("from", ()))]
     return sorted(out)
 
 
@@ -167,7 +170,7 @@ def main() -> int:
         (OUT / "marks_likes.json").write_text("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in marks()) + "\n]\n", encoding="utf-8")
         return 0
     got = rounded(read(PART))
-    (OUT / "rating_likes_unread.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (OUT / "rating_likes_books.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
         if k != "marks":
             print(f"{k}: {json.dumps(v)}")

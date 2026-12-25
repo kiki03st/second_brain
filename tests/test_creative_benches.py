@@ -354,8 +354,8 @@ def line(object, text, *sources, **known):
 def test_the_share_that_works_is_taken_by_source(blind):
     key = [line("brick", "a hat", "thinker", "the fixed list", thing="hat", sure=0.9), line("brick", "a boat", "the fixed list", thing="boat", sure=0.5),
            line("brick", "hit it", "people"), line("jar", "a drum", "thinker", thing="drum", sure=0.7)]
-    blind("unrated", key, [(1, 3), (0, 2), (1, 1), (1, 5)], [(1, 4), (0, 3), (1, 1), (0, 4)])
-    got = blind_rating.works_by("unrated")
+    blind("unasked", key, [(1, 3), (0, 2), (1, 1), (1, 5)], [(1, 4), (0, 3), (1, 1), (0, 4)])
+    got = blind_rating.works_by("unasked")
     assert got["works"]["thinker"][:2] == [2, 0.75] and got["works"]["the fixed list"][:2] == [2, 0.5] and got["works"]["people"][:2] == [1, 1.0]
     assert got["by rater"]["thinker"] == [1.0, 0.5]
     assert got["how sure the engine is of its ideas, minus how many work"]["thinker"][0] == pytest.approx(0.05)
@@ -364,9 +364,9 @@ def test_the_share_that_works_is_taken_by_source(blind):
 
 
 def test_a_list_with_a_line_nobody_marked_is_refused(blind):
-    blind("unrated", [line("brick", "a hat", "thinker"), line("brick", "a boat", "thinker")], [(1, 3)])
+    blind("unasked", [line("brick", "a hat", "thinker"), line("brick", "a boat", "thinker")], [(1, 3)])
     with pytest.raises(SystemExit, match="1 marks for 2 lines"):
-        blind_rating.works_by("unrated")
+        blind_rating.works_by("unasked")
 
 
 def test_the_thinker_stands_against_people_on_the_scale_of_the_published_judge(blind, monkeypatch):
@@ -376,8 +376,8 @@ def test_the_thinker_stands_against_people_on_the_scale_of_the_published_judge(b
     monkeypatch.setattr(cr_judge, "scores", lambda pairs: {(o, a): marks[a] for o, a in pairs})
     monkeypatch.setattr(cr_judge, "checked", dict)
     key = [line("brick", "a drum", "thinker", thing="drum"), line("brick", "a lamp", "thinker", thing="lamp"), line("brick", "stone", "people"), line("brick", "hat", "people")]
-    blind("unread", key, [(1, 5), (1, 2), (1, 1), (0, 3)], [(1, 4), (1, 2), (1, 2), (0, 3)])
-    got = blind_rating.read_unread()
+    blind("left", key, [(1, 5), (1, 2), (1, 1), (0, 3)], [(1, 4), (1, 2), (1, 2), (0, 3)])
+    got = blind_rating.read_left()
     assert got["by source"]["thinker"]["original"][0] == pytest.approx((3 - 0.5) / 2) and got["by source"]["people"]["original"][0] == 0
     ahead = got["minus people"]["thinker"]
     assert ahead["works"][0] == 0.5 and ahead["original"][0] == pytest.approx(1.25) and ahead["works and more original than people's mean"][0] == 0.5
@@ -385,22 +385,38 @@ def test_the_thinker_stands_against_people_on_the_scale_of_the_published_judge(b
 
 
 def test_people_are_heard_on_the_objects_of_the_judge_when_nobody_had_read_them(monkeypatch):
-    """In English and in full: not the Dutch, whose words are a translator's, and nothing about an object the judge does not know."""
+    """In English and in full: not what a translator put into words, and nothing about an object the judge does not know."""
     given = [cr_fresh.Given("english", "sock", "1", 1, " a  puppet "), cr_fresh.Given("english", "sock", "2", 1, "a puppet"), cr_fresh.Given("english", "sock", "2", 2, "?"),
              cr_fresh.Given("dutch", "sock", "3", 1, "a glove"), cr_fresh.Given("english", "bucket", "4", 1, "a hat")]
-    monkeypatch.setattr(blind_rating.cr_unread, "given", lambda: given)
+    monkeypatch.setattr(blind_rating.cr_left, "given", lambda: given)
     monkeypatch.setattr(cr_judge, "answers", lambda *parts: [("sock", "a ball", 2.0)])
     assert blind_rating.told_by_people() == {"sock": ["a puppet"]}
 
 
 def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind):
-    key = [line("The slow train is...", "a snail", "engine", "people's things", thing="snail", sure=0.9), line("The slow train is...", "a hat", "engine", thing="hat", sure=0.7),
-           line("The slow train is...", "a rocket", "the opposite", thing="rocket", sure=0.1)]
-    blind("likes unread", key, [(1, 2), (0, 2), (0, 1)], [(1, 1), (1, 3), (0, 1)])
+    key = [line("The slow train is...", "a snail", "engine", blind_likes.THEIRS, thing="snail", sure=0.9), line("The slow train is...", "a hat", "engine", thing="hat", sure=0.7),
+           line("The slow train is...", "a rocket", blind_likes.STRANGE, thing="rocket", sure=0.1)]
+    blind(blind_likes.PART, key, [(1, 2), (0, 2), (0, 1)], [(1, 1), (1, 3), (0, 1)])
     got = blind_likes.read(blind_likes.PART)
-    assert got["makes sense"]["engine"][:2] == [2, 0.75] and got["the engine minus"]["the opposite"][0] == 0.75
-    assert got["each rater tells people's things from the opposite"] == [1, 1]
+    assert got["makes sense"]["engine"][:2] == [2, 0.75] and got["the engine minus"][blind_likes.STRANGE][0] == 0.75
+    assert got["each rater tells people's things from those of another beginning"] == [1, 1]
     assert got["how sure the engine is of its ideas, minus how many make sense"][0] == pytest.approx(0.05)
+
+
+def test_raters_get_beginnings_of_different_qualities_that_are_about_no_person_and_were_not_rated(monkeypatch, tmp_path):
+    """With each stands a thing somebody wrote for it and one that is out of another of the beginnings."""
+    things = ["slow", "cold", "brave", "white", "train", "hand", "foot", "man", "snow", "snail", "stone", "ice", "lion", "milk", "turtle"]
+    m = SimpleNamespace(texts=dict(enumerate(things)))
+    wrote = [("slow", "train", "snail"), ("slow", "train", "turtle"), ("cold", "hand", "stone"), ("cold", "foot", "stone"), ("brave", "man", "lion"), ("white", "snow", "milk")]
+    ids = {t: i for i, t in enumerate(things)}
+    (tmp_path / "rated_likes.tsv").write_text("# marks\nwhite snow\tmilk 1\n", encoding="utf-8")
+    monkeypatch.setattr(blind_likes, "RATED_LIKES", tmp_path / "rated_likes.tsv")
+    monkeypatch.setattr(blind_likes, "memory", lambda: m)
+    monkeypatch.setattr(blind_likes.cr_books, "unread", lambda m: [cr_figures.Likeness("", ids[topic], ids[quality], ids[thing], True) for quality, topic, thing in wrote])
+    got = blind_likes.beginnings()
+    assert {quality for quality, _ in got} == {"slow", "cold"} and len(got) == 2  # nobody likens the man to a lion, and the snow had been rated
+    for (quality, _), (right, strange) in got.items():
+        assert (right in {"snail", "turtle"}, strange in {"snail", "turtle"}) == ((True, False) if quality == "slow" else (False, True))
 
 
 def test_what_people_wrote_is_found_by_the_crowd_and_not_for_another_topic(monkeypatch):
