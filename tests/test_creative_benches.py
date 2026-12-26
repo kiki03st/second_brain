@@ -404,6 +404,21 @@ def test_people_are_heard_on_the_objects_of_the_judge_when_nobody_had_read_them(
     assert blind_rating.told_by_people("left") == {"sock": ["a puppet"]}
 
 
+def test_objects_of_two_words_are_drawn_where_too_few_of_one_are_left(monkeypatch):
+    """Not the light bulb: people's answers for it had been read under "lightbulb". Nor what the engine was told uses of."""
+    texts = dict(enumerate(["canteen", "piggy bank", "light bulb", "quill", "sock", "harp"], 1))
+    known = SimpleNamespace(texts=texts, things=texts, cat=dict.fromkeys(texts, 6), conc=dict.fromkeys(texts, 5.0), noun=dict.fromkeys(texts, 1.0),
+                            find=lambda name: next((i for i, t in texts.items() if t == name), None))
+    monkeypatch.setattr(blind_rating, "memory", lambda: known)
+    monkeypatch.setattr(blind_rating, "handled", lambda: set(texts.values()))
+    monkeypatch.setattr(blind_rating, "read_before", lambda part: {"lightbulb", "sock"})
+    monkeypatch.setattr(blind_rating.count_turned, "uses", lambda part: [(name, []) for name in texts.values() if name != "harp"])
+    monkeypatch.setattr(blind_rating, "UNASKED", 2)
+    assert blind_rating.objects("unasked") == ["canteen", "quill"]
+    monkeypatch.setattr(blind_rating, "UNASKED", 3)
+    assert blind_rating.objects("unasked_again") == ["canteen", "piggy bank", "quill"]
+
+
 def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind, monkeypatch):
     key = [line("The slow train is...", "a snail", "engine", blind_likes.THEIRS, thing="snail", sure=0.9), line("The slow train is...", "a hat", "engine", thing="hat", sure=0.7),
            line("The slow train is...", "a rocket", blind_likes.STRANGE, thing="rocket", sure=0.1)]

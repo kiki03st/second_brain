@@ -113,12 +113,14 @@ def handled() -> set[str]:
 
 def objects(part: str) -> list[str]:
     """Solid made things whose uses nobody had read or rated. Those of B1 out of the two parts of ATOMIC that the engine does not
-    know, the others out of those it was not told any use of by people either, and of which it has read as much."""
-    m, confirms = memory(), part.startswith("unasked")
+    know, the others out of those it was not told any use of by people either, and of which it has read as much. Their names are
+    one word. Of these only sixteen were left for `unasked_again`, so it takes names of two, too."""
+    m, read, confirms = memory(), read_before(part) | KEPT, part.startswith("unasked")
     held = {i for name in ("validation", "test") for thing, _ in count_turned.uses(name) if (i := m.find(count_turned.plain(thing)))}
     fits = lambda i: i in held if confirms else i not in held and i not in m.served_by["people"] and len(m.served("text", i)) >= 30
-    good = {m.texts[i] for i in m.things if solid(i) and fits(i)} & handled() - read_before(part) - KEPT - UNSAID - PERSONS
-    names = sorted(o for o in good if " " not in o and not RUDE.search(o))
+    good = {m.texts[i] for i in m.things if solid(i) and fits(i)} & handled() - read - UNSAID - PERSONS
+    named = lambda o: " " not in o or part == "unasked_again" and o.replace(" ", "") not in read
+    names = sorted(o for o in good if named(o) and not RUDE.search(o))
     return sorted(random.Random(part).sample(names, UNASKED if confirms else TRIAL))
 
 

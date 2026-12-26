@@ -1871,3 +1871,10 @@ all of it.
 Reported without a mark: U4; the crowd's list against the popular one; the tenth round's engine on the same answers and in the
 same blind lists; U1 to U3 on what the rounds before had confirmed on, once more; O1 and O2 by language and for the two new
 objects alone.
+
+**Changed after this was written, before the list for B1 was made.** I had written 25 objects without counting how many were left.
+The rule takes things people made that everybody can picture, out of the parts of ATOMIC that the engine does not know, with a
+name of one word. Only 16 of them had no rated idea. So names of two words are admitted, such as bottle opener and piggy bank.
+That makes 44 names, "light bulb" left out, since people's answers for it had been read under lightbulb. 25 of the 44 are drawn by
+chance. When the rule was changed nobody had seen an idea or a mark for any of them. The rows U1 to K2, O1 and O2 had been read by
+then (commit b766a76). They have nothing to do with it.
