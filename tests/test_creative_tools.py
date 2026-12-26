@@ -215,6 +215,14 @@ def test_what_the_judges_learn_from_says_whose_marks_they_are(path, says):
     assert not kept & {question.split()[0] for question in rows}  # they check the judge, so it does not learn from them
 
 
+@pytest.fixture
+def nouns(monkeypatch):
+    """A few nouns in the place of WordNet, which the repository does not hold."""
+    known = "band brick coffee table devil dog door doorstop flour goose hat head hold house mine pallet rubber band sack snail stone table tire wall word"
+    entries = {*known.split(), "coffee table", "rubber band"}
+    monkeypatch.setattr(creative_answers, "lexicon", lambda: ({(n, "1"): 9 for n in entries}, {"geese": "goose"}))
+
+
 def test_what_people_turn_things_into_follows_the_rules_of_the_tool():
     notice, found = table(count_turned.TABLE)
     assert "ATOMIC 2020" in notice and "CC-BY" in notice and found["tire"]["swing"] >= 1
@@ -225,17 +233,17 @@ def test_what_people_turn_things_into_follows_the_rules_of_the_tool():
     ("use as a doorstop", "doorstop"), ("wear it like a hat", "hat"), ("turn into a makeshift hat", "hat"), ("cut up and sew into some hats", "hat"),
     ("make a birdhouse", None), ("make a hat with", "hat"), ("wear on head", None), ("hold the door", None), ("use as unknown", None),
 ])
-def test_a_phrase_tells_what_people_turn_the_thing_into(phrase, use):
+def test_a_phrase_tells_what_people_turn_the_thing_into(nouns, phrase, use):
     assert count_turned.becomes(phrase, {"doorstop", "hat", "head", "door"}) == use
 
 
-def test_people_are_asked_about_a_thing_by_more_than_its_name():
+def test_people_are_asked_about_a_thing_by_more_than_its_name(nouns):
     asked = lambda name: count_turned.asked(name, {"tire", "coffee table", "table", "doorstop"}, {"rubber band", "tires"})
     assert [asked(x) for x in ("tire", "old tires", "PersonX's coffee table", "door stop", "very old and quite rusty tire", "idea", "strong rubber bands", "band")] == [
         "tire", "tire", "coffee table", "doorstop", None, None, "rubber band", None]
 
 
-def test_what_conceptnet_says_word_for_word_is_left_out(memory_file):
+def test_what_conceptnet_says_word_for_word_is_left_out(nouns, memory_file):
     m = Memory(memory_file)  # where ConceptNet says that a brick is used to "build a wall"
     rows = [("old bricks", ["use as a doorstop", "as a doorstop", "As a doorstop.", "build a wall", "turn into a hat", "as a brick"]), ("wall", ["build a wall", "make a hat"])]
     assert count_turned.count(rows, m) == {"brick": {"doorstop": 2, "hat": 1}, "wall": {"hat": 1}}
@@ -253,11 +261,11 @@ def test_what_people_liken_anything_to_follows_the_rules_of_the_tool():
     ("He eats like a dog.", "dog"), ("She sings like a dog, and he moves like an old goose!", "goose"), ("They ran like a dog with a hat", "dog"),
     ("It hit me like a sack of flour", None), ("I would like a word", None), ("Dogs like hats", None), ("He is like that", None),
 ])
-def test_a_sentence_tells_what_something_is_likened_to(sentence, thing):
+def test_a_sentence_tells_what_something_is_likened_to(nouns, sentence, thing):
     assert count_popular.vehicle(sentence, {"dog", "goose", "hat", "sack", "flour"}) == thing
 
 
-def test_every_sentence_that_likens_something_to_a_thing_counts(likeness_file):
+def test_every_sentence_that_likens_something_to_a_thing_counts(nouns, likeness_file):
     said = ["It hit him like a stone", "she froze like a stone", "slow like a snail", "he drinks like a devil", "it works like a mine"]
     assert count_popular.count(said, Memory(likeness_file)) == {"stone": 2, "snail": 1, "devil": 1}
 
