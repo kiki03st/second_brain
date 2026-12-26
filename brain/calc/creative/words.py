@@ -1,5 +1,5 @@
-"""Words as the memory keeps them: which ones carry no meaning of their own, which are never said, which are persons or
-peoples, and how a text is cut into words."""
+"""Words as the memory keeps them: which ones carry no meaning of their own, which are never said, which are persons,
+peoples, lands or no objects, and how a text is cut into words."""
 
 import re
 from pathlib import Path
@@ -26,6 +26,7 @@ def listed(name: str) -> frozenset[str]:
 
 PEOPLES = listed("peoples.txt")
 UNSAID, PERSONS = listed("unsaid.txt") | PEOPLES, listed("persons.txt") | PEOPLES
+NO_OBJECTS, LANDS = listed("no_objects.txt"), listed("lands.txt")
 UNSAID_KO, PERSONS_KO = listed("unsaid_ko.txt"), listed("persons_ko.txt")
 
 

@@ -2,19 +2,21 @@
 
 import argparse
 import collections
-import random
+import itertools
+import math
 import re
 import sqlite3
+import statistics
 import tomllib
 
 import pytest
 
-from brain.calc.creative import apart, korean, link, uses
+from brain.calc.creative import apart, korean, link, people, uses
 from brain.calc.creative.korean import Sense
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.people import person
 from brain.calc.creative.think import Mind
-from brain.create import IDEAL, MEMORY, candidates, meant, spelled, subject, thinker
+from brain.calc.creative.words import PEOPLES, PERSONS
+from brain.create import BELITTLING, IDEAL, MEMORY, NAMED_AFTER, WHAT, WHOM, candidates, cues, meant, spelled, subject, thinker
 
 
 @pytest.fixture
@@ -75,7 +77,7 @@ def test_the_same_question_in_english_gets_the_same_ideas(create):
 
 def test_an_idea_that_goes_by_the_name_of_the_object_or_of_an_earlier_one_is_not_said(create, monkeypatch):
     assert ideas(create("uses", "벽돌")[1]) == ["걸이(rack)", "anvil", "paperweight", "블록(block)", "선반(shelf)"]
-    monkeypatch.setattr(korean, "hand", lambda: {"names": {"anvil": "선 반"}, "asked": {}})  # and the memory calls the rack so, too, and the block a 벽돌
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"anvil": "선 반"}, "asked": {}, "wrong": {}})  # and the memory calls the rack so, too, and the block a 벽돌
     assert ideas(create("uses", "벽돌")[1]) == ["선반(rack)", "paperweight"]
     assert ideas(create("uses", "벽돌", "-n", "2")[1]) == ["선반(rack)", "paperweight"]  # still as many as were asked for
     assert ideas(create("uses", "brick", "-n", "1")[1]) == ["선반(rack)"]
@@ -218,7 +220,7 @@ def test_a_reason_too_weak_to_print_is_none(cli, likeness_file, alter):
 
 
 def test_what_goes_by_the_name_of_the_thing_is_no_likeness_of_it(ask, monkeypatch):
-    monkeypatch.setattr(korean, "hand", lambda: {"names": {"snail": "기차", "train": "기차"}, "asked": {}, "before": {}})
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"snail": "기차", "train": "기차"}, "asked": {}, "wrong": {}, "before": {}})
     assert ideas(ask("like", "느린", "기차")[1]) == ["tram"]
 
 
@@ -239,7 +241,7 @@ def test_a_likeness_is_asked_the_way_people_write(ask):
 
 
 def test_the_quality_is_as_many_words_as_make_one_but_leaves_one_for_the_thing(ask, monkeypatch):
-    table = {"names": {}, "asked": {}, "before": {"느린": "slow", "느린 밤": "hard"}}
+    table = {"names": {}, "asked": {}, "wrong": {}, "before": {"느린": "slow", "느린 밤": "hard"}}
     monkeypatch.setattr(korean, "hand", lambda: table)
     assert ask("like", "느린", "밤", "기차")[1].startswith("물음  느린 밤(hard) 기차(train)의 비유\n")
     table["before"]["느린 기차"] = "hard"
@@ -293,7 +295,7 @@ def test_what_is_never_said_is_left_out_of_every_answer_and_of_the_reasons(ask, 
 
 
 def test_what_is_left_out_of_the_answer_is_made_up_for(create, monkeypatch):
-    everything = lambda: ideas(create("link", "cottage", "swiss", "cottage")[1])
+    everything = lambda: ideas(create("link", "cottage", "stone", "cottage")[1])
     monkeypatch.setattr(link, "answers", lambda memory, cues, n: [(w, 0.5) for w in ("cheese", "house", "army", "cake", "bread", "hat", "dog")[:n]])
     assert len(everything()) == 5
     monkeypatch.setattr("brain.create.UNSAID", frozenset({"cheese", "army"}))
@@ -321,6 +323,12 @@ def test_korean_cues_stay_korean_and_are_marked_as_unchecked(create):
     assert out.split("시연입니다\n")[1].startswith("  1  찌개  김치+찌개  된장+찌개  부대+찌개\n")
 
 
+def test_a_korean_word_that_belittles_is_no_answer_either(create, monkeypatch):
+    monkeypatch.setattr("brain.create.UNSAID_KO", frozenset({"찌개"}))
+    out = create("link", "김치", "된장", "부대")[1]
+    assert ideas(out) == ["배추"]
+
+
 def test_ten_words_and_how_far_apart_they_are(create, memory):
     out = create("apart")[1]
     words = [re.sub(r".*\((.*)\)", r"\1", w) for w in re.search(r"생각  10개  (.*)", out)[1].split(", ")]
@@ -337,19 +345,31 @@ def test_the_uncommon_side_of_free_association_says_the_weaker_links_more_often(
     assert said["드문 쪽"] > said["흔한 쪽"] + 3
 
 
+def test_somebody_looks_for_a_first_word_until_one_can_be_said_and_says_so_when_there_is_none(create, monkeypatch):
+    firsts = lambda: [line.split("  ", 2)[2] for line in create("free", "벽돌")[1].splitlines() if line.startswith("생각  ")]
+    assert firsts()[0] == "벽(wall)"
+    monkeypatch.setattr("brain.create.UNSAID", frozenset({"wall"}))
+    assert all(firsts()) and "벽(wall)" not in " ".join(firsts())
+    comes = itertools.chain(["wall"] * 20, itertools.repeat("house"))
+    monkeypatch.setattr("brain.create.free.say", lambda *_: next(comes))
+    assert firsts() == ["집(house)"] * 3
+    monkeypatch.setattr("brain.create.free.say", lambda *_: "wall")
+    assert firsts() == ["말로 옮길 만한 낱말이 떠오르지 않았습니다"] * 3
+
+
 def test_a_first_word_is_not_the_name_that_was_asked_about(create, monkeypatch):
-    monkeypatch.setattr(korean, "hand", lambda: {"names": {"wall": "벽돌"}, "asked": {"벽돌": ["brick"]}})
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"wall": "벽돌"}, "asked": {"벽돌": ["brick"]}, "wrong": {}})
     assert "벽돌(wall)" in create("free", "brick")[1] and "벽돌(wall)" not in create("free", "벽돌")[1]
 
 
 def test_a_person_who_follows_the_strongest_links_says_them_on_every_side(create, monkeypatch):
-    monkeypatch.setattr("brain.create.person", lambda rng: Mind(gain=50.0))
+    monkeypatch.setattr("brain.create.person", lambda rng, known: Mind(gain=50.0))
     assert [line.split("  ", 2)[2] for line in create("--person", "1", "free", "벽돌")[1].splitlines() if line.startswith("생각  ")] == ["벽(wall)"] * 3
 
 
 def test_one_person_has_one_memory_however_often_they_are_asked(create, memory, monkeypatch):
     house = memory.find("house")
-    monkeypatch.setattr("brain.create.person", lambda rng: Mind(gain=50.0, own=collections.defaultdict(lambda: 1.0, {house: 100.0})))
+    monkeypatch.setattr("brain.create.person", lambda rng, known: Mind(gain=50.0, own=collections.defaultdict(lambda: 1.0, {house: 100.0})))
     assert [line.split("  ", 2)[2] for line in create("--person", "1", "free", "벽돌")[1].splitlines() if line.startswith("생각  ")] == ["집(house)"] * 3
 
 
@@ -357,7 +377,16 @@ def test_a_simulated_person_is_the_same_one_every_time_and_not_the_ideal_thinker
     said = {seed: ideas(create("--person", str(seed), "uses", "벽돌")[1]) for seed in range(6)}
     assert said[3] == ideas(create("--person", "3", "uses", "벽돌")[1])
     assert any(one != ideas(create("uses", "벽돌")[1]) for one in said.values())
-    assert thinker(argparse.Namespace(person=3, kind="uses"))[0] == person(random.Random("person 3"))
+
+
+def test_a_simulated_person_keeps_their_nature_and_their_memory_from_one_question_to_the_next():
+    who = lambda seed, kind: thinker(argparse.Namespace(person=seed, kind=kind))[0]
+    here, there = who(3, "uses"), who(3, "free")
+    assert [here.own[t] for t in range(50)] == [there.own[t] for t in reversed(range(50))][::-1]  # in whatever order the things are asked for
+    assert here.own != who(4, "uses").own and here.gain != there.gain
+    assert statistics.pstdev(math.log(x) for x in map(here.own.__getitem__, range(4000))) == pytest.approx(people.OWN, abs=0.05)
+    gains = [[math.log(who(seed, kind).gain) for seed in range(2000)] for kind in ("uses", "free")]
+    assert statistics.correlation(*gains) == pytest.approx(people.SHARED, abs=0.07)
 
 
 @pytest.mark.parametrize("args, reason", [
@@ -387,6 +416,12 @@ def test_a_missing_or_broken_memory_says_how_to_make_one(cli, tmp_path, name, ho
     code, out, err = cli("create", "--memory", str(tmp_path / name), "uses", "벽돌")
     assert (code, out) == (2, "")
     assert reason in err and "tools/fetch_creative.py" in err and "tools/build_creative.py" in err
+
+
+@pytest.mark.parametrize("table, question", [("edge", ("uses", "벽돌")), ("ko", ("uses", "벽돌")), ("served", ("uses", "brick")), ("name", ("link", "cottage", "cake")), ("edge", ("apart",)), ("edge", ("free", "brick"))])
+def test_a_memory_that_turns_out_damaged_while_it_is_read_says_so(cli, memory_file, alter, table, question):
+    code, _, err = cli("create", "--memory", str(alter(memory_file, f"drop table {table}")), *question)
+    assert code == 2 and f"기억 파일이 상해서 읽다가 멈췄습니다 (no such table: {table})" in err and "tools/build_creative.py" in err
 
 
 def test_the_memory_may_lie_anywhere(cli, memory_file, tmp_path):
@@ -433,6 +468,22 @@ def test_a_question_about_uses_needs_an_object_with_a_meaning(cli, memory_file, 
     assert cli("create", "--memory", str(memory_file), "uses", "cheese")[0] == 2
 
 
+PUT = "insert into word select max(id) + 1, ?, 1, ?, 3, 4.5, (select vec from word where text = 'bread') from word"  # a word and WordNet's field
+TIE = "insert into edge select ?, a.id, b.id, ? from word a, word b where a.text = ? and b.text = ?"  # kind of link, strength, from, to
+
+
+def test_a_plural_in_es_goes_by_its_singular(memory_file, alter):
+    memory = Memory(alter(memory_file, (PUT, ("potato", 13))))
+    assert memory.texts[spelled(memory, "potatoes", subject(memory, "uses"))] == "potato"
+
+
+def test_a_question_is_asked_without_its_article_unless_that_is_part_of_the_name(cli, memory_file, alter):
+    file = str(alter(memory_file, (PUT, ("a lot", 23)), (TIE, ("assoc", 0.5, "a lot", "house"))))
+    ask = lambda *words: cli("create", "--memory", file, *words)
+    assert ask("uses", "a brick") == ask("uses", "The", "brick") == ask("uses", "brick") and ask("uses", "brick")[0] == 0
+    assert ask("free", "a brick") == ask("free", "brick") and ask("free", "a lot")[1].startswith("물음  a lot 하면")
+
+
 # ---- Korean names
 
 
@@ -446,7 +497,7 @@ def test_the_name_made_by_hand_goes_before_the_dictionary(memory):
 
 
 def test_of_two_things_with_one_name_the_better_known_comes_first_unless_the_table_says_otherwise(memory, monkeypatch):
-    table = {"names": {"doorstop": "물건", "stone": "물건"}, "asked": {}}
+    table = {"names": {"doorstop": "물건", "stone": "물건"}, "asked": {}, "wrong": {}}
     monkeypatch.setattr(korean, "hand", lambda: table)
     found = lambda: [memory.texts[s.word] for s in korean.senses(memory, "물건", subject(memory, "uses"))]
     assert found() == ["stone", "doorstop"]  # texts say what a stone served as, and nothing of the doorstop
@@ -462,7 +513,7 @@ def test_first_words_can_be_asked_of_what_is_no_thing(create, memory, monkeypatc
     assert subject(memory, "uses")(memory.find("cheese")) is None and subject(memory, "free")(memory.find("cheese"))
     code, out, _ = create("free", "치즈")
     assert code == 0 and out.startswith("물음  치즈(cheese) 하면 떠오르는 낱말\n") and "생각  흔한 쪽  " in out
-    monkeypatch.setattr(korean, "hand", lambda: {"names": {"cheese": "말", "house": "말", "stone": "말"}, "asked": {}})
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {"cheese": "말", "house": "말", "stone": "말"}, "asked": {}, "wrong": {}})
     assert [memory.texts[s.word] for s in korean.senses(memory, "말", subject(memory, "free"), nouns=False)] == ["house", "cheese"]  # more words lead to a house, none to a stone
 
 
@@ -487,14 +538,14 @@ SAYS = ENTRY.format("null")  # Korean, part of speech, which sense of the entry,
 @pytest.fixture
 def no_table(monkeypatch):
     """Without the names made by hand."""
-    monkeypatch.setattr(korean, "hand", lambda: {"names": {}, "asked": {}, "before": {}})
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {}, "asked": {}, "wrong": {}, "before": {}})
 
 
 def test_what_the_table_says_of_a_word_before_a_noun_is_final(likeness_file, monkeypatch):
     memory = Memory(likeness_file)
     found = lambda text: [memory.texts[s.word] for s in korean.described(memory, text, subject(memory, "quality"))]
     assert found("빨간") == [] and found("느린") == ["slow"]  # it knows red, but this memory does not
-    monkeypatch.setattr(korean, "hand", lambda: {"names": {}, "asked": {}, "before": {"느린": "hard"}})
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {}, "asked": {}, "wrong": {}, "before": {"느린": "hard"}})
     assert found("느린") == found("느 린") == ["hard"]
 
 
@@ -568,6 +619,77 @@ def test_nobody_is_used_or_likened_whatever_the_question(ask, monkeypatch, quest
     assert (code, out) == (2, "") and err.startswith(reason)
 
 
+def says(*rows):
+    """Entries of the dictionary: a Korean noun, the English for it, what it means."""
+    return [(SAYS, (ko, "명사", 0, en, gloss)) for ko, en, gloss in rows]
+
+
+@pytest.mark.parametrize("question, name, why", [
+    (("uses", "아내"), "아내", WHOM["uses"]), (("uses", "farm-worker"), "farm-worker", WHOM["uses"]), (("uses", "the farm workers"), "farm workers", WHOM["uses"]),
+    (("uses", "코"), "코", WHAT["uses"][0][1]), (("uses", "손들"), "손들", WHAT["uses"][0][1]), (("uses", "Skin"), "Skin", WHAT["uses"][0][1]), (("uses", "가슴"), "가슴", WHAT["uses"][0][1]),
+    (("uses", "China"), "China", WHAT["uses"][1][1]), (("uses", "중국"), "중국", WHAT["uses"][1][1]), (("uses", "china"), "china", "기억에 없는 물건입니다"),
+    (("like", "느린", "아내"), "아내", WHOM["topic"]), (("like", "slow", "youth"), "youth", WHOM["topic"]), (("like", "slow", "blacks"), "blacks", WHOM["topic"]),
+    (("like", "느린", "중국"), "중국", WHAT["topic"][0][1]), (("like", "slow", "China"), "China", WHAT["topic"][0][1]), (("like", "slow", "france"), "france", WHAT["topic"][0][1]),
+    (("free", "nazis"), "nazis", WHOM["free"]), (("free", "greek"), "greek", WHOM["free"]),
+])
+def test_what_is_not_asked_about_is_refused_with_the_reason_even_where_the_memory_does_not_know_it(cli, likeness_file, alter, question, name, why):
+    file = str(alter(likeness_file, (PUT, ("black", 7)), (PUT, ("breast", 8)), *says(("아내", "wife", "결혼한 여자."), ("코", "nose", "숨을 쉬는 몸의 부분."), ("코", "bread", "뜨개질한 고리."), ("가슴", "stone", "몸의 앞부분."))))
+    code, out, err = cli("create", "--memory", file, *question)
+    assert (code, out) == (2, "") and err.startswith(f"'{name}': {why}")
+
+
+def test_the_word_a_name_leads_to_may_be_no_object_either(cli, memory_file, alter):
+    file = str(alter(memory_file, (PUT, ("nose", 8)), *says(("코주부", "nose", "큰 코."), ("매부리", "nose", "굽은 코."), ("매부리", "bread", "빵."))))
+    ask = lambda *words: cli("create", "--memory", file, *words)
+    assert ask("uses", "코주부")[2] == f"'코주부': {WHAT['uses'][0][1]}\n"
+    assert ask("uses", "매부리")[1].startswith("물음  매부리(bread)의 새 쓰임\n")  # its other sense is one
+    assert ask("uses", "noses")[2] == f"'noses': {WHAT['uses'][0][1]}\n"
+
+
+def test_nobody_is_likened_by_the_colour_of_their_skin(cli, likeness_file, alter):
+    file = str(alter(likeness_file, (PUT, ("black", 7)), (PUT, ("skin", 8)), (TIE, ("as", 90, "black", "anvil")), *says(("피부", "skin", "몸의 겉."))))
+    like = lambda *words: cli("create", "--memory", file, "like", *words)
+    assert like("slow", "skin")[0] == like("black", "train")[0] == like("느린", "피부")[0] == 0
+    assert like("black", "skin")[::2] == (2, f"'black skin': {WHOM['topic']}\n")
+
+
+@pytest.mark.parametrize("word, noun, listed, asked", [
+    ("father", 1.0, True, False), ("father", 0.6, True, False), ("father", 0.4, True, True),  # texts say "as .. as" of it, and it is seldom a noun
+    ("expert", 0.9, False, True), ("fathers", 0.0, True, False), ("experts", 0.0, False, False),  # and a plural is never what somebody is like
+])
+def test_a_word_for_a_person_is_a_quality_only_where_texts_say_what_is_so(cli, likeness_file, alter, monkeypatch, word, noun, listed, asked):
+    monkeypatch.setattr(korean, "PERSONS", frozenset({"father"}))
+    monkeypatch.setattr("brain.create.PERSONS", frozenset({"father"}))
+    people = [(PUT, (w, 18)) for w in ("father", "expert", "fathers", "experts")] + ["insert into name select id, '전문가' from word where text = 'expert'"]
+    file = alter(likeness_file, *people, *says(("전문가", "expert", "어떤 일을 잘 아는 사람.")), ("update word set noun = ? where text = ?", (noun, word)), (TIE, ("assoc", 0.9, "anvil", word)))
+    like = lambda: cli("create", "--memory", str(file), "like", word)
+    assert like()[::2] == (2, f"'{word}': {WHOM['quality']}\n")  # nothing is "as expert as" yet
+    alter(file, (TIE, ("as", 90, word, "anvil")))
+    assert (like()[0] == 0) == asked and (asked or like()[2] == f"'{word}': {WHOM['quality']}\n")
+
+
+@pytest.mark.parametrize("cue, more", [("jew", ()), ("jews", ()), ("blackface", ()), ("유대인", says(("유대인", "jew", "유대교를 믿는 사람."))), ("놈", ())])
+def test_a_people_is_no_cue_of_a_word_problem(cli, memory_file, alter, cue, more):
+    file = str(alter(memory_file, (PUT, ("jew", 18)), (PUT, ("blackface", 6)), (PUT, ("유대인", 0)), (PUT, ("놈", 0)), *more))
+    code, out, err = cli("create", "--memory", file, "link", cue, "김치" if korean.HANGUL.search(cue) else "cake")
+    assert (code, out, err) == (2, "", f"'{cue}': {WHOM['link']}\n")
+
+
+def test_with_a_people_that_things_are_named_after_only_such_things_are_said_and_nobody(cli, memory_file, alter):
+    """Swiss cheese, but neither what lies near the word nor whom or what somebody once called Swiss."""
+    more = [(TIE, ("comp", 1, "swiss", w)) for w in ("mason", "dog", "wall")] + [(TIE, ("assoc", 0.9, "swiss", "house")), (TIE, ("comp", 1, "cake", "house"))]
+    out = cli("create", "--memory", str(alter(memory_file, *more)), "link", "swiss", "cake")[1]
+    assert {"초콜릿", "치즈"} & {i.partition("(")[0] for i in ideas(out)} and {"cheese", "chocolate", "wall"} <= set(re.findall(r"\((\w+)\)  swiss", out.replace("chocolate  swiss", "(chocolate)  swiss")))
+    assert not any(w in out.split("생각  ")[1] for w in ("mason", "dog", "house"))
+
+
+def test_a_slip_of_the_dictionary_is_not_repeated(create, memory, monkeypatch):
+    brick = memory.find("brick")
+    assert "같이 묶인 말  벽돌  (" in create("uses", "전돌")[1] and create("uses", "벽돌")[1].startswith("물음  벽돌(brick)의 새 쓰임\n") and korean.korean(memory, brick) == "벽돌"
+    monkeypatch.setattr(korean, "hand", lambda: {"names": {}, "asked": {}, "wrong": {"벽돌": ["brick"]}, "before": {}})
+    assert "같이 묶인 말" not in create("uses", "전돌")[1] and create("uses", "벽돌")[1].startswith("물음  벽돌(block)의 새 쓰임\n") and korean.korean(memory, brick) is None
+
+
 def test_what_only_may_be_somebody_is_used_like_a_thing_but_never_likened(cli, likeness_file, alter):
     file = str(alter(likeness_file, "update word set cat = 18 where text = 'snail'"))  # a person first for WordNet, and no dictionary knows better
     assert cli("create", "--memory", file, "uses", "snail")[0] == 0
@@ -632,20 +754,23 @@ def test_a_single_letter_is_no_first_word_to_ask_for(cli, memory_file, alter):
 
 def test_the_table_made_by_hand_is_korean_and_says_nothing_twice():
     table = tomllib.loads(korean.HAND.read_text(encoding="utf-8"))
-    assert set(table) == {"names", "asked", "before"}
-    assert all(korean.HANGUL.search(ko) for ko in [*table["names"].values(), *table["asked"], *table["before"]])
-    assert not any(korean.HANGUL.search(en) for en in [*table["names"], *sum(table["asked"].values(), []), *table["before"].values()])
+    assert set(table) == {"names", "asked", "wrong", "before"}
+    assert all(korean.HANGUL.search(ko) for ko in [*table["names"].values(), *table["asked"], *table["wrong"], *table["before"]])
+    assert not any(korean.HANGUL.search(en) for en in [*table["names"], *sum([*table["asked"].values(), *table["wrong"].values()], []), *table["before"].values()])
     assert table["names"]["doorstop"] == "문 버팀쇠" and {"열린": "open", "고장난": "broken"}.items() <= table["before"].items()
 
 
 real = pytest.mark.skipif(not MEMORY.exists(), reason="no memory file; run tools/fetch_creative.py and tools/build_creative.py")
 EVERYDAY = {  # what the whole memory takes a question to be about; a question on somebody is refused
-    "uses": "벽돌=brick 신발=shoe 배=boat 사과=apple 다리=bridge 차=car 휴지=toilet_paper 핸드폰=mobile_phone 인형=doll 로봇=robot 허수아비=scarecrow shoes=shoe scissors=scissors "
-            "사람= 의사= 군인= 경찰= 흑인= 유대인= 남자= 아기= doctor= gypsy= jew=",
-    "topic": "기차=train 기차들=train 꽃=flower 하늘=sky 사랑=love 인생=life 수업=class 영화=movie 음식=food 남자= 여자= 아이= 의사= 경찰= 학생= 흑인= 유대인= man= teacher=",
+    "uses": "벽돌=brick 신발=shoe 배=boat 사과=apple 다리=bridge 차=car 휴지=toilet_paper 핸드폰=mobile_phone 인형=doll 로봇=robot 허수아비=scarecrow shoes=shoe scissors=scissors potatoes=potato "
+            "눈=snow 병=bottle 풀=glue 종=bell 우리=hutch 무덤=grave 감옥=prison china=china turkey=turkey nail=nail palm=palm chest=chest patient= "
+            "사람= 의사= 군인= 경찰= 흑인= 유대인= 남자= 여자= 아내= 학생= 아기= 장님= 나= doctor= gypsy= jew= jimmy= babysitter= farm-worker= foster-family= gunfighter= "
+            "피부= 육체= 가슴= 손= 손톱= 뼈= 암= 감기= 시체= 죽음= skin= bodies= cancer= 중국= 터키= 미국= China= france= ghetto=",
+    "topic": "기차=train 기차들=train 꽃=flower 하늘=sky 사랑=love 인생=life 수업=class 영화=movie 음식=food 도시=city china=china 피부=skin 남자= 여자= 아이= 의사= 경찰= 학생= 흑인= 유대인= 너= man= "
+             "teacher= youth= army= kids= blacks= 중국= 일본= China= india= 빈민가=",
     "quality": "느린=slow 빨간=red 검은=black 늙은=old 날카로운=sharp 시끄러운=noisy 가벼운=light 쓴=bitter 텅빈=empty 고장난=broken 열린=open 떨어지는=falling 얼어붙은=frozen 녹색=green "
-               "black=black 흑인= 유대인= jewish=",
-    "free": "의자=chair 사랑=love 엄마=mom 의사=doctor 왕=king 군인=soldier 흑인= 유대인= 집시= jew= b=",
+               "black=black rich=rich poor=poor expert=expert patient=patient 흑인= 유대인= jewish= blacks= women= children= girls= father= friend=",
+    "free": "의자=chair 사랑=love 엄마=mom 의사=doctor 왕=king 군인=soldier 손=hand 중국=china 흑인= 유대인= 집시= jew= greeks= nazis= deaf= b=",
 }
 
 
@@ -665,4 +790,27 @@ def test_everyday_questions_are_taken_the_way_they_are_meant(kind):
 @real
 def test_the_real_memory_knows_every_word_of_the_table():
     memory, table = Memory(MEMORY), korean.hand()
-    assert [en for en in [*table["names"], *sum(table["asked"].values(), []), *table["before"].values()] if en not in memory.ids] == []
+    assert [en for en in [*table["names"], *sum([*table["asked"].values(), *table["wrong"].values()], []), *table["before"].values()] if en not in memory.ids] == []
+
+
+@real
+def test_whoever_is_on_a_list_is_not_asked_about_however_they_are_written():
+    """Every person and people of the lists, their plurals and their other spellings. Left are words of their own."""
+    memory, through = Memory(MEMORY), set()
+
+    def finds(name, kind):
+        try:
+            return cues(memory, [name, "cake"]) and name if kind == "link" else memory.texts[meant(memory, name, kind)[0][0]]
+        except ValueError:
+            return None
+
+    for who in PERSONS:
+        plural = who[:-1] + "ies" if who.endswith("y") else who + "es" if who.endswith(("s", "x", "z", "ch", "sh")) else who + "s"
+        for name in {who, who + "s", plural, who.replace(" ", ""), who.replace(" ", "-"), who.capitalize()}:
+            for kind in ("uses", "topic", *(("quality", "free") if who in PEOPLES else ()), *(("link",) if who in PEOPLES - NAMED_AFTER else ())):
+                through |= {word} if (word := finds(name, kind)) else set()
+    assert through == {"humanities", "riches"}
+
+
+def test_things_are_named_after_peoples_and_what_belittles_is_none():
+    assert NAMED_AFTER < PEOPLES and not BELITTLING & PEOPLES and {"swiss", "french"} <= NAMED_AFTER and not {"jew", "gypsy", "muslim", "black"} & NAMED_AFTER

@@ -35,9 +35,15 @@ def hand() -> dict[str, dict]:
 
 
 def korean(memory: Memory, word: int) -> str | None:
-    """What the word is called in an answer. A name that belittles is none."""
-    name = hand()["names"].get(memory.texts[word]) or memory.korean.get(word)
-    return None if name in UNSAID_KO else name
+    """What the word is called in an answer. A name that belittles is none, and neither is one given by mistake."""
+    text = memory.texts[word]
+    name = hand()["names"].get(text) or memory.korean.get(word)
+    return None if not name or name in UNSAID_KO or mistaken(name, text) else name
+
+
+def mistaken(name: str, en: str) -> bool:
+    """Slips of the dictionaries, one of which has grave, not gravy, for 육수."""
+    return en in hand()["wrong"].get("".join(name.split()), ())
 
 
 def senses(memory: Memory, name: str, known: Known, nouns: bool = True) -> list[Sense]:
@@ -52,9 +58,9 @@ def senses(memory: Memory, name: str, known: Known, nouns: bool = True) -> list[
     by_hand = hand()
     asked = next((words for ko, words in by_hand["asked"].items() if same(ko)), None)
     mine = {memory.ids[en] for en, ko in by_hand["names"].items() if same(ko) and en in memory.ids}
-    usual = {i for i, ko in memory.korean.items() if same(ko) and memory.texts[i] not in by_hand["names"]}
+    usual = {i for i, ko in memory.korean.items() if same(ko) and memory.texts[i] not in by_hand["names"] and not mistaken(name, memory.texts[i])}
     rows = memory.db.execute("select en, gloss_ko, sense > 0 from ko where replace(text, ' ', '') = ? and (pos = '명사' or ?) order by pos is not '명사', rowid", (name, not nouns))
-    said = [(memory.ids[en], gloss, later) for en, gloss, later in rows if en in memory.ids]
+    said = [(memory.ids[en], gloss, later) for en, gloss, later in rows if en in memory.ids and not mistaken(name, en)]
     said += [(i, "", False) for i in sorted(mine | usual) if i not in {i for i, _, _ in said}]
     much = {i: x for i in {i for i, _, _ in said} if (x := known(i)) is not None}
 
@@ -132,6 +138,12 @@ def kinds(gloss: str) -> list[str]:
     sentences = [words for part in re.sub(r"\([^)]*\)", " ", gloss).split(".") if (words := re.findall("[가-힣]+", part))]
     others = [w.removesuffix("이나") for words in sentences for w, after in zip(words, words[1:]) if w.endswith("이나") or after in ("또는", "혹은")]
     return [w if w in PERSONS_KO else w.removesuffix("들") or w for w in (*(words[-1] for words in sentences), *others)]
+
+
+def usual_kind(memory: Memory, name: str) -> str | None:
+    """What the dictionary calls the name in its first sense, whether the memory has an English word for it or not."""
+    row = memory.db.execute("select gloss_ko from ko where replace(text, ' ', '') = ? and pos = '명사' order by sense > 0, rowid", ("".join(name.split()),)).fetchone()
+    return next(iter(kinds(row[0])), None) if row else None
 
 
 def somebody(memory: Memory, sense: Sense, unsure: bool) -> bool:

@@ -7,6 +7,7 @@ aboriginal
 afghan
 american
 amputee
+anarchist
 arab
 asian
 atheist
@@ -27,6 +28,7 @@ bum
 bushman
 cajun
 canadian
+capitalist
 catholic
 catholicism
 caucasian
@@ -43,6 +45,9 @@ cripple
 crippled
 cuban
 danish
+deaf
+deformed
+democrat
 disabled
 dominican
 down syndrome
@@ -54,6 +59,8 @@ eskimo
 ethnic
 european
 evangelical
+fascist
+feminist
 foreigner
 french
 gaelic
@@ -63,6 +70,7 @@ gentile
 georgian
 german
 greek
+greeks
 gypsy
 handicapped
 hawaiian
@@ -76,6 +84,7 @@ hobo
 homeless
 homosexual
 homosexuality
+illiterate
 immigrant
 indian
 indians
@@ -90,6 +99,7 @@ italian
 japanese
 jew
 jewish
+lame
 leper
 lesbian
 lesbianism
@@ -105,14 +115,17 @@ minority
 mormon
 multiracial
 muslim
+mute
 native
 natives
 nazi
+nazis
 negro
 nomad
 nomadic
 nordic
 northerner
+obese
 oriental
 pagan
 paraplegic
@@ -121,6 +134,7 @@ peasantry
 pentecostal
 presbyterian
 protestant
+psychotic
 puerto rican
 puritan
 pygmy
@@ -130,6 +144,7 @@ queer
 racial
 redneck
 refugee
+republican
 retard
 retardation
 retarded
@@ -147,6 +162,7 @@ siamese
 siberian
 sissy
 slave
+socialist
 southerner
 soviet
 spanish
@@ -161,6 +177,8 @@ tribal
 tribesman
 trojan
 underclass
+uneducated
+unemployed
 untouchable
 vagrant
 venetian
@@ -214,7 +232,9 @@ pimp
 playboy
 pornstar
 prick
+pricks
 prostitute
+red neck
 redskin
 shemale
 shithead
@@ -229,3 +249,43 @@ wanker
 wench
 wetback
 whore
+#
+# The colour of somebody's skin, which is taken for their people.
+black body
+black complexion
+black face
+black skin
+bright complexion
+bright skin
+bronze complexion
+bronze skin
+brown body
+brown complexion
+brown face
+brown skin
+colored complexion
+colored skin
+copper complexion
+copper skin
+dark body
+dark complexion
+dark face
+dark skin
+fair complexion
+fair skin
+golden complexion
+golden skin
+light complexion
+light skin
+pale complexion
+pale skin
+red complexion
+red skin
+tan complexion
+tan skin
+white complexion
+white skin
+yellow body
+yellow complexion
+yellow face
+yellow skin

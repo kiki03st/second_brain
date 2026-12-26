@@ -1,0 +1,72 @@
+# Lands, regions and quarters that stand for the people who live there (source: design). What a land is like easily
+# becomes a word that belittles them, and a land is no object to find new uses for. China and Turkey are lands only with
+# a capital letter or by their Korean names; without it they are porcelain and a bird. Read by
+# brain/calc/creative/words.py.
+#
+# Lands and regions.
+China
+Turkey
+africa
+america
+antarctica
+asia
+australia
+bahamas
+bermuda
+brazil
+britain
+bronx
+canada
+cuba
+egypt
+england
+ethiopia
+europe
+fatherland
+france
+georgia
+germany
+ghetto
+greece
+greenland
+guinea
+harlem
+holland
+homeland
+iceland
+india
+iran
+iraq
+ireland
+israel
+italy
+jamaica
+japan
+latin america
+lebanon
+mexico
+middle east
+morocco
+motherland
+new england
+north america
+norway
+orient
+panama
+russia
+shantytown
+slum
+south america
+spain
+switzerland
+third world
+united states
+usa
+ussr
+vietnam
+#
+# Korean names whose English word is a thing, too.
+중공
+중국
+터키
+튀르키예

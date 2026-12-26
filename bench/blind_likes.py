@@ -44,6 +44,7 @@ mean = statistics.fmean
 FIRST, BEGINNINGS, UNSURE = 6, 40, 2  # ideas of the engine for each beginning; things it is less sure of
 PARTS = {"likes books": cr_books.unread, "likes trial again": lambda m: cr_books.books(m, False)}
 THEIRS, STRANGE = "people's things", "a thing from another beginning"
+LATER = frozenset("army brigade charlotte congregation corps john navy regiment republican senorita team throng youth".split())  # known to be persons only since the draws, which must stay as they were
 WORDED = {"": 324, "a": 260, "like": 181, "as": 25}  # how often people put this before the thing, of the choosing half
 MASS = frozenset(  # said without "a"
     "blood brine butter charcoal cheddar cheese chocolate chrome cream dew dirt drool dusk evidence filth fudge garlic gas gloss gold heat ink ivory jelly laundry light mahogany "
@@ -101,7 +102,7 @@ def beginnings(part: str) -> dict[Start, tuple[str, str]]:
     for x in PARTS[part](m):
         by[m.texts[x.quality], m.texts[x.topic]].add(m.texts[x.thing])
     rng, asked_before = random.Random(f"beginnings of {part}"), {line.partition("\t")[0] for line in RATED_LIKES.read_text(encoding="utf-8").splitlines()}
-    order = sorted(s for s, things in by.items() if s[1] not in PERSONS and " ".join(s) not in asked_before and not RUDE.search(" ".join([*s, *things])))
+    order = sorted(s for s, things in by.items() if s[1] not in PERSONS - LATER and " ".join(s) not in asked_before and not RUDE.search(" ".join([*s, *things])))
     for start in rng.sample(order, len(order)):
         if len(chosen) < BEGINNINGS:
             chosen.setdefault(start[0], start)

@@ -68,10 +68,12 @@ sets how many ideas are wanted. `--cut ctx-10d:ctx-10v` leaves a connection out 
 the stage that needs it is off. A part that only helps the search is different: what is lost without
 it is disputed, so `uses` gives the ideas under every reading of the studies (`읽기`), or under one
 with `--reading number|originality|place`. `--person 3` thinks like one simulated person instead of
-the ideal thinker. No language model runs and nothing is sent anywhere. It needs a memory file,
-which the repository does not hold (see "The memory of creative thinking"). Without it, for a word
-the memory does not know, and for a person asked about as an object or likened to something, it
-exits 2 with the reason.
+the ideal thinker, the same person whatever is asked. No language model runs and nothing is sent
+anywhere. It needs a memory file, which the repository does not hold (see "The memory of creative
+thinking"). Without it, with a damaged one and for a word the memory does not know it exits 2 with
+the reason. So it does for what is not asked about: a person, a body, an illness or a country as an
+object, a person or a country likened to something, and a people as a cue or for a first word. Things
+that carry a people's name can be asked about, `link swiss cottage cake`.
 
 `--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
@@ -107,6 +109,8 @@ brain/data/
   creative/unsaid.txt            words that are never said, chosen by hand (unsaid_ko.txt: Korean names that are not given)
   creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand (persons_ko.txt: Korean)
   creative/peoples.txt           words for peoples and faiths, about whom nothing is asked or said, by hand
+  creative/no_objects.txt        words for bodies, illness and death, which are no objects to be used, by hand
+  creative/lands.txt             countries and parts of the world, which are neither used nor likened, by hand
 ```
 
 The loader (`brain/load.py`) reads every `*.toml` in `regions/`, `connections/` and `networks/`,

@@ -1,0 +1,636 @@
+# What is no object to find new uses for (source: design), although texts or people turned something into it: the body of a
+# person with its parts, sex and what is done to people, illness and death. Below stand the Korean names of parts of the
+# body whose English word is also a thing: a chest, a palm, a nail. Read by brain/calc/creative/words.py.
+#
+# The body.
+abdomen
+abdominal
+afterbirth
+amniotic fluid
+ankle
+anklebone
+anterior
+anus
+aorta
+appendage
+areola
+arm
+armpit
+arms
+artery
+ass
+back
+backbone
+bald
+bald spot
+baldness
+beard
+belch
+belly
+bellybutton
+biceps
+bicuspid
+big toe
+bile
+birthmark
+blackhead
+blackheads
+bladder
+blood
+blood cell
+blood clot
+blood plasma
+blood vessel
+bloodstream
+blue eyes
+body
+body part
+bone
+bone marrow
+bones
+boob
+booty
+bosom
+bowel
+bowels
+bowleg
+brain
+brains
+brainstem
+braless
+breast
+breastbone
+breasts
+brow
+brown eyes
+bucktooth
+bunghole
+burp
+bust size
+busty
+butt
+buttock
+buttocks
+cadaver
+carcass
+cartilage
+cellulite
+cerebellum
+cerebrum
+cervix
+cheek
+cheekbone
+chin
+circumcise
+circumcised
+clavicle
+cleavage
+clitoris
+clot
+cock
+collarbone
+colon
+complexion
+cornea
+corpse
+cortex
+cowlick
+cowlicks
+cranium
+crotch
+cum
+cuticle
+dead body
+derma
+derriere
+dimple
+dismembered
+double chin
+ear
+ear canal
+ear lobe
+eardrum
+earlobe
+ears
+earwax
+ejaculate
+elbow
+embryo
+entrails
+epidermis
+esophagus
+excrement
+eye
+eye socket
+eyeball
+eyebrow
+eyelash
+eyelid
+eyes
+face
+fanny
+feces
+feet
+femur
+fetus
+fibula
+finger
+fingernail
+fingers
+fingertip
+fist
+flab
+flatulence
+flesh
+follicle
+foot
+forearm
+forebrain
+forefinger
+forehead
+foreskin
+freckle
+freckles
+gallbladder
+genital
+genitalia
+genitals
+gland
+goatee
+gonad
+goose bumps
+groin
+gut
+guts
+hair
+hamstring
+hand
+hands
+hangnail
+head
+heads
+heart
+heart transplant
+hearts
+hip
+hipbone
+hooknose
+hooter
+hooters
+human body
+humerus
+hymen
+incisor
+index finger
+innards
+intestine
+intestines
+jaw
+jawbone
+jaws
+jowl
+jugular
+kidney
+knee
+kneecap
+knuckle
+knuckles
+labia
+lap
+larynx
+leg
+legs
+ligament
+limb
+lip
+lips
+little finger
+liver
+lobe
+lung
+marrow
+masturbate
+metacarpal
+middle finger
+midriff
+midsection
+molar
+moustache
+mouth
+mucus
+muscle
+mustache
+naked
+nakedness
+nape
+navel
+neck
+nerve
+nerve cell
+nervous system
+neuron
+nipple
+nodule
+noggin
+nose
+nostril
+nude
+nude body
+organ transplant
+orifice
+ovary
+ovum
+palate
+pancreas
+patella
+pecker
+pectoral
+pelvis
+penis
+perineum
+perspiration
+phlegm
+pinkie
+pinky
+placenta
+poop
+pore
+potbelly
+pregnant
+private parts
+privates
+prostate
+pubic
+pubic hair
+pulse
+pus
+puss
+pussy
+quadriceps
+rear end
+rectum
+retina
+rib bone
+rib cage
+ring finger
+root canal
+saliva
+scalp
+scapula
+scrotum
+semen
+septum
+shin
+shinbone
+shoulder
+shoulder blade
+sickle cell
+sideburn
+sideburns
+sinus
+skeleton
+skin
+skin graft
+skull
+slobber
+snot
+sperm
+sphincter
+spinal cord
+spine
+spittle
+spleen
+stark naked
+stem cell
+sternum
+stillborn
+stomach
+sweat
+synapse
+tailbone
+taste bud
+tastebud
+tear
+teat
+teeth
+tendon
+testes
+testicle
+thigh
+thighbone
+thorax
+throat
+thumb
+thumbnail
+thyroid
+tibia
+tiptoe
+tit
+toe
+toenail
+toes
+tongue
+tonsil
+tooth
+topless
+torso
+trachea
+transplant
+triceps
+tummy
+turd
+tush
+umbilical
+umbilical cord
+uncircumcised
+urethra
+urinary tract
+urine
+uterus
+vagina
+vaginal
+vein
+ventricle
+vertebra
+vocal cord
+vocal cords
+vulva
+waist
+waistline
+wart
+whisker
+whiskers
+whitehead
+windpipe
+womb
+wrinkle
+wrist
+yawn
+#
+# Sex, and what is done to people.
+abortion
+abuse
+amputation
+autopsy
+bareback
+bloodbath
+bloodshed
+blowjob
+bondage
+boner
+bordello
+brothel
+castration
+child abuse
+circumcision
+coitus
+concentration camp
+cremation
+crib death
+crucifixion
+cunnilingus
+death
+death camp
+decapitation
+dismemberment
+domestic violence
+ejaculation
+electrocution
+embalmment
+erection
+execution
+fatality
+fingering
+fisting
+flogging
+fondling
+fornication
+french kiss
+gangbang
+gas chamber
+genocide
+grope
+holocaust
+homicide
+hysterectomy
+incest
+insemination
+intercourse
+jerk off
+kill
+killing
+lovemaking
+lynching
+mass murder
+massacre
+mastectomy
+masturbation
+miscarriage
+murder
+nudism
+nudity
+orgasm
+orgy
+peepshow
+penetration
+porn
+porno
+pornography
+rape
+sex
+sexual abuse
+slaughter
+slavery
+slaying
+sodomy
+spank
+spanking
+squirting
+stillbirth
+stoning
+strangling
+strangulation
+stripping
+striptease
+suicide
+threesome
+torture
+vasectomy
+whorehouse
+#
+# Illness and injury.
+acne
+aneurism
+aneurysm
+anorexia nervosa
+anthrax
+arthritis
+asphyxia
+asphyxiation
+asthma
+autism
+bleeding
+blindness
+botulism
+breast cancer
+bronchitis
+bruise
+caesarean section
+caesarian
+cancer
+cardiac arrest
+cataract
+cesarean section
+chemotherapy
+chickenpox
+cholera
+cleft lip
+cleft palate
+clubfoot
+coma
+common cold
+conjunctivitis
+contusion
+cowpox
+deformity
+dementia
+dermatitis
+diabetes
+diarrhea
+disease
+eczema
+emphysema
+epilepsy
+famine
+fart
+fever
+flu
+frostbite
+gangrene
+gigantism
+gingivitis
+glaucoma
+gonorrhea
+gout
+haemorrhage
+hay fever
+heart attack
+heart disease
+hemorrhage
+hemorrhoid
+hepatitis
+hernia
+herpes
+humpback
+illness
+infection
+influenza
+injury
+insanity
+jaundice
+kink
+laryngitis
+leprosy
+lesion
+leukemia
+limping
+lockjaw
+lymphoma
+malaria
+malnourishment
+measles
+melanoma
+meningitis
+mononucleosis
+multiple sclerosis
+mumps
+osteoarthritis
+pancreatitis
+panic attack
+paralysis
+pimple
+plague
+pneumonia
+polio
+pox
+pregnancy
+psoriasis
+rabies
+ringworm
+scabies
+scar
+scarlet fever
+scars
+sclerosis
+scoliosis
+seizure
+skin cancer
+skin rash
+smallpox
+stripper
+stroke
+stutter
+swastika
+syphilis
+tendonitis
+tetanus
+tonsillitis
+tuberculosis
+tumor
+ulcer
+virus infection
+whooping cough
+wound
+yellow fever
+#
+# Korean names of parts of the body.
+가슴
+가슴팍
+가슴패기
+갈비뼈
+갈빗대
+감기
+관절
+궁둥이
+귓바퀴
+눈곱
+눈동자
+눈살
+늑골
+덩치
+동공
+뒤꿈치
+땀
+목
+목청
+몸집
+발
+발꿈치
+발뒤꿈치
+발바닥
+발톱
+뼈마디
+살
+살집
+상반신
+손
+손바닥
+손아귀
+손안
+손톱
+신장
+옆구리
+오금
+웃통
+유골
+잇몸
+정수리
+종아리
+체구
+코
+턱
+티눈
+홍채
+횡격막
+흉곽
+흉부

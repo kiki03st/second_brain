@@ -41,6 +41,18 @@ class Own(dict[int, float]):
         return much
 
 
+class Kept(Own):
+    """The memory of somebody who is met more than once. It is the same in whatever order the things are asked for."""
+
+    def __init__(self, who: str) -> None:
+        super().__init__(random.Random(who))
+        self.who = who
+
+    def __missing__(self, thing: int) -> float:
+        self[thing] = much = math.exp(random.Random(f"{self.who} {thing}").gauss(0.0, OWN))
+        return much
+
+
 @dataclass(frozen=True)
 class Nature:
     """What goes with a person into every task."""

@@ -11,7 +11,7 @@ from brain.calc.creative import apart, free, judge, liken, link, served, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import MOST, OWN, SHARED, nature, person
 from brain.calc.creative.think import PULL, Mind, Task, filled, moved, soft, strength, think
-from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, participles
+from brain.calc.creative.words import GRAMMAR, LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, participles
 
 IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)
 
@@ -236,8 +236,24 @@ def test_the_word_that_goes_with_all_cues_comes_first(memory):
     assert all(chance < sure for _, chance in rest)
 
 
-def test_a_cue_is_never_its_own_answer(memory):
+def test_a_cue_is_never_the_answer_even_where_it_goes_with_another_cue(memory):
     assert not {"cottage", "swiss", "cake"} & {w for w, _ in link.answers(memory, ("cottage", "swiss", "cake"), 50)}
+    cues = ("cottage", "cheese", "cake")  # cottage cheese, cheesecake
+    assert "chocolate" in dict(link.answers(memory, cues, 50)) and not {*cues} & dict(link.answers(memory, cues, 50)).keys()
+    assert not {memory.find(c) for c in cues} & {w for way in link.problem(memory, cues).ways.values() for w in way}
+
+
+def test_the_answer_is_one_word(likeness_file, alter):
+    memory = Memory(alter(likeness_file, "insert into edge select 'assoc', a.id, b.id, 0.5 from word a, word b where a.text = 'brick' and b.text in ('snail mail', 'snail')"))
+    assert {"snail", "wall"} <= {memory.texts[w] for w in link.goes_with(memory, "brick")} >= {"house"} and not any(" " in memory.texts[w] for w in link.goes_with(memory, "brick"))
+
+
+def test_of_two_words_that_go_with_a_cue_the_one_that_comes_to_mind_more_easily_is_ahead(memory):
+    """Swiss chocolate, Swiss cheese and Swiss Army are said alike, but cakes remind people of chocolate, and nothing of an army."""
+    words = link.problem(memory, ("swiss", "house")).ways["with swiss"]
+    chocolate, cheese, army = (memory.find(w) for w in ("chocolate", "cheese", "army"))
+    assert list(words) == [chocolate, cheese, army]
+    assert words[chocolate] / words[army] == pytest.approx((0.35 / 0.05) ** link.EASE) and words[army] == pytest.approx(0.05**link.EASE)
 
 
 def test_a_cue_may_be_called_like_a_stage(memory_file, alter):
@@ -344,6 +360,14 @@ def test_things_are_alike_when_they_mean_the_same_or_did_the_same_jobs(memory):
     assert weight[bread] / weight[hat] == pytest.approx(math.exp(served.LIKE * (memory.near(brick, bread) + jobs[bread] - memory.near(brick, hat))))
     assert math.fsum(weight.values()) == pytest.approx(1.0)
     assert memory.jobs(memory.find("swiss")) == {}
+
+
+def test_a_job_that_few_things_did_tells_more_and_what_few_texts_speak_of_is_alike_to_nothing(memory):
+    rare = lambda things: math.log(40 / (1 + things))  # of the forty that did anything
+    length = lambda *told: math.hypot(*(math.log1p(texts) * rare(things) for texts, things in told))
+    brick, bread = length((7, 3), (4, 1), (40, 2), (40, 2), (40, 2), (4, 1)), length((3, 3), (2, 1))
+    same = math.log1p(7) * math.log1p(3) * rare(3) ** 2  # both held a door open, and so did the stone
+    assert memory.jobs(memory.find("brick"))[memory.find("bread")] == pytest.approx(same / (5 + brick) / (5 + bread))
 
 
 def test_things_that_look_alike_are_alike(memory, seen):
@@ -758,10 +782,14 @@ def test_words_are_found_in_their_other_spellings(memory):
 
 
 def test_the_lists_made_by_hand_hold_words_and_no_remarks():
+    english, in_korean = lambda w: w == w.strip() and not set(w.lower()) - set("abcdefghijklmnopqrstuvwxyz -'"), lambda w: all("가" <= letter <= "힣" for letter in w)
     for words in (UNSAID, PERSONS, PEOPLES):
-        assert words and all(w == w.lower().strip() and not set(w) - set("abcdefghijklmnopqrstuvwxyz -'") for w in words)
+        assert words and all(english(w) and w == w.lower() for w in words)
     for words in (UNSAID_KO, PERSONS_KO):
-        assert words and all("가" <= letter <= "힣" for w in words for letter in w)
+        assert words and all(map(in_korean, words))
+    for words in (NO_OBJECTS, LANDS):  # by their names in both languages, because the English word may be a thing as well
+        assert any(map(english, words)) and any(map(in_korean, words)) and all(english(w) or in_korean(w) for w in words)
+    assert {"skin", "corpse", "cancer", "손"} <= NO_OBJECTS and {"China", "france", "중국"} <= LANDS and "china" not in LANDS and {w for w in LANDS if w != w.lower()} == {"China", "Turkey"}
     assert PEOPLES <= UNSAID and PEOPLES <= PERSONS and {"crew", "crowd"} <= PERSONS - UNSAID and "사람" in PERSONS_KO
     assert {"shit", "suicide", "holocaust"} <= UNSAID - PERSONS
 
