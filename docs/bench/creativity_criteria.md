@@ -1399,7 +1399,7 @@ misses, L2 for the first time after two. O1 is missed for the second time. Nothi
 | U1 | above 0 | +0.194 [0.123, 0.269] (4 of 4 objects above 0; 28.5% of the answers to its own object, 9.1% of those to others) | passes | better |
 | U2 | 0.50 | 0.802 [0.801, 0.803] (2 cells of 2 objects; crowd 0.143, half of the people 0.179) | passes | yes |
 | U3 | above 0 | +0.113 [0.105, 0.122] (21.3% to 32.7%, 4 objects) | passes | yes |
-| U5 | above 0, on the four unread cells the estimate | all marked cells +0.166 [0.079, 0.242] (526 ideas for 125 objects, as high by chance in none of 100 draws); the four alone +0.345 [0.106, 1.299] (15 ideas for 3 objects) | passes | yes |
+| U5 | above 0, on the four unread cells the estimate | all marked cells +0.166 [0.079, 0.242] (526 ideas for 125 objects, as high by chance in none of 10,000 draws); the four alone +0.345 [0.106, 1.299] (15 ideas for 3 objects) | passes | yes |
 | S1 | above 0 | 0.153 [0.066, 0.248] | passes | yes |
 | S2 | above 0 | 0.038 [0.014, 0.069] | passes | less, 0.06 was expected |
 | S3 | above 0 | 0.015 [0.008, 0.021] (136 objects, above 0 for 91); the four alone 0.030 | passes | yes |
@@ -1624,3 +1624,79 @@ makes people's later ideas more original and neighbouring ones alike, or not all
 
 Reported without a mark: U4; the crowd's list against the popular one; O1 and O2 by language; the ninth round's engine on the same
 lists; what the rounds before had confirmed on, once more.
+
+**Measured, read once** (`runs/creative/fair_tenth.json`, `fair_tenth_marked.json`, `fair_tenth_unheard.json`). Eleven of the
+twelve criteria are met and one is missed: U2, by 0.013. L1 to L4 and B1 to B4 stand as the ninth round read them. So it is 19 of
+20 again, and again one is missed, another one this time. O1, missed twice before, is met in both ways. U2 had been met in the
+seventh, the eighth and the ninth round and missed in the sixth. That it would be met was put at 0.96, so that guess was wrong.
+Nothing was changed in the engine afterwards.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| U1 | above 0 | +0.158 [0.123, 0.194] (14 of 14 objects above 0; 25.7% of the answers to its own object, 9.9% of those to others) | passes | less, 0.21 was expected |
+| U2 | 0.50 | 0.487 [0.377, 0.602] (15 cells of 14 objects; crowd 0.159, half of the people 0.326) | **misses** | no, 0.68 was expected |
+| U3 | above 0 | +0.093 [0.051, 0.136] (20.8% to 30.1%, 14 objects) | passes | yes |
+| U5 | above 0, on the nine cells unread when the thinker was made the estimate | all marked cells +0.175 [0.090, 0.255] (546 ideas for 126 objects, as high by chance in none of 10,000 draws); the nine +0.386 [0.093, 0.655] (35 ideas for 7 objects); the five Chinese ones alone +0.416 [0.081, 0.604] | passes | yes |
+| S1 | above 0 | 0.163 [0.136, 0.189] | passes | better |
+| S2 | above 0 | 0.055 [0.038, 0.074] | passes | yes |
+| S3 | above 0 | 0.017 [0.011, 0.023] (137 objects, above 0 for 94); the five alone 0.051 [0.042, 0.060] | passes | yes |
+| S4 | above 0 | 0.030 [0.017, 0.043] (137 objects, above 0 for 94); the five alone 0.054 [-0.010, 0.120] | passes | yes |
+| K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.756; 0.994; 0.010 (39 objects) | passes | yes |
+| K2 | interval below 1; 0.97 to 1.03 | 0.984 [0.981, 0.988]; 0.991 | passes | yes |
+| O1 | inside, above 0 where people are, in both ways | +0.0120, at people's places +0.0093, people +0.0135 [0.0044, 0.0236]; over lists people [0.010, 0.017], crowd [0.011, 0.013] and [0.009, 0.010] (14 objects, 1,579 lists) | passes | yes |
+| O2 | the same | +0.0274, at people's places +0.0233, people +0.0235 [0.0137, 0.0316]; over lists people [0.018, 0.029], crowd [0.026, 0.029] and [0.022, 0.025] (14 objects, 1,311 lists) | passes | yes |
+
+The ninth round's engine on the same answers (`fair_before.json`):
+
+| | the engine of the ninth round | the engine of this round | people |
+|---|---|---|---|
+| U1 | +0.175 [0.137, 0.215] | +0.158 [0.123, 0.194] | |
+| U2 | 0.538 [0.416, 0.660] | 0.487 [0.377, 0.602] | |
+| U3 | +0.090 [0.046, 0.134] | +0.093 [0.051, 0.136] | |
+| O1, one after another | +0.0167 | +0.0120 | +0.0135 |
+| O1, at people's places | +0.0120 | +0.0093 | +0.0135 |
+| O2, one after another | +0.0239 | +0.0274 | +0.0235 |
+| O2, at people's places | +0.0201 | +0.0233 | +0.0235 |
+
+**On these answers the engine before would have met U2 as well as O1 and O2.** U5 is the same with both, since the thinker is.
+What S and K ask was not measured for the engine before. The change was made for O1. It brought the crowd nearer to people when
+the ideas are taken one after another, and farther from them at people's places. With O2 it is the other way round. So the repair
+cannot be said to have made simulated people more like people in this respect, though it mended a fault that could be seen:
+everybody took the ways in one order. And it cost U2 0.05, since a way that brings what people turn anything into brings less that
+belongs to the object.
+
+By language, without a mark:
+
+| | people | crowd, one after another | crowd, at people's places |
+|---|---|---|---|
+| U2, English, 10 cells | | 0.596 [0.491, 0.695] | |
+| U2, Chinese, 5 cells | | 0.253 [0.180, 0.333] | |
+| O1, English, 1,140 lists | +0.0155 [0.0051, 0.0272] | +0.0114 | +0.0093 |
+| O1, Chinese, 439 lists | +0.0031 [-0.0051, 0.0119] | +0.0137, outside | +0.0105 |
+| O2, English, 981 lists | +0.0318 [0.0246, 0.0391] | +0.0263 | +0.0213, outside |
+| O2, Chinese, 330 lists | -0.0010 [-0.0221, 0.0137] | +0.0302, outside | +0.0279, outside |
+
+What the numbers do not say:
+
+- **Why U2 is missed.** The crowd knows what English-speaking people do with things and much less what Chinese students do. Over
+  all 99 cells of 100 answers and more that the rounds have read, U2 is 0.65 for English answers (36 cells) and 0.68 for Italian
+  ones (18), but 0.37 for Chinese (11), 0.34 for Russian (2) and 0.29 for Polish ones (4). The memory was made of English texts
+  and of what English-speaking people said. It is not how the Chinese answers are read. Among the 1,198 that say "as" or "make"
+  in so many words U2 is no higher, 0.23. This was found after the miss and does not turn it into a pass.
+- **What the crowd says is partly the thing's office.** For a credit card Chinese students have a ruler (16 of 100), a bookmark
+  (8), an opener for doors (4), a dart and a fan. The crowd has a payment, money, cash, a deposit and a ticket. That is what
+  texts say a card serves as. It is not what a piece of plastic could be turned into. It is much the same with a chopstick, for
+  which people have a hairpin and the crowd a knife, a spoon and a fork, and with a book, for which people have a paperweight
+  and the crowd a guide, a journal and a film.
+- **Another weighting of what the engine knows does not mend it.** A model of choice with some twenty properties of a thing (how
+  strongly each way brings it, how near it is to the object, whether it would work, how original it is, how often it is written,
+  of what kind it is) was fitted on the 249 cells read so far, objects left out in tens. It picked out of the 60 or the 150
+  commonest ideas of the crowd, or out of everything. U2 over all cells came to 0.54 to 0.60 where the crowd as it is has 0.59,
+  and to 0.46 to 0.48 where it picked out of everything without being told what the crowd says. So it is knowledge that is
+  missing, not a better use of it.
+- **O2 is met by the mixture.** Neighbouring ideas are more alike than others in the English lists and not in the Chinese ones.
+  The crowd stands between the two. In what order the Chinese file has the answers of one person is not said there, so it may be
+  the file and not the people.
+- **Some Chinese answers are read wrongly.** The rule takes the noun an answer ends in, and that can be what something is done
+  to: "dust" for a tape that takes up dust, "typo" for one that covers it.
+- **O1 is still no sharp test**, as was said beforehand. Both engines meet it here.
