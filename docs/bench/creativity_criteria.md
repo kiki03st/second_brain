@@ -1700,3 +1700,174 @@ What the numbers do not say:
 - **Some Chinese answers are read wrongly.** The rule takes the noun an answer ends in, and that can be what something is done
   to: "dust" for a tape that takes up dust, "typo" for one that covers it.
 - **O1 is still no sharp test**, as was said beforehand. Both engines meet it here.
+
+## Eleventh round: what things look like
+
+Written before anything of the answers to confirm on was read, except where it says so. The engine is that of commit cffcb31.
+
+**Why once more.** The tenth round met eleven of its twelve criteria and missed U2, by 0.013. That record stays as it is, and
+nothing below turns the miss into a pass. The miss was said to mean that knowledge is missing and not a better use of it. So this
+round adds knowledge. It is the sixth try after a miss, and each is another chance to pass by luck.
+
+**What was missing**, found on the 249 sets of answers that the rounds before had read.
+
+- *What a thing looks like.* The memory knew an object by the company its word keeps in texts. By that a frisbee is near croquet
+  and badminton. By its looks it is near a disc, a saucer and a paper plate. What an object could be turned into hangs on its
+  shape and its stuff at least as much as on what is said of it. In 24 people asked for an uncommon use of an object
+  occipito-temporal cortex was active, and when they were asked for its common use lateral prefrontal cortex (Chrysikou and
+  Thompson-Schill 2011, 10.1002/hbm.21056, abstract only).
+- *Many names one can ask about had no uses at all.* The command takes any word for something solid that people make, 11,927
+  words. Uses had been counted for 8,864 of them. 399 more are names of two words or things made by people of which nobody had
+  told how concrete they are, such as rubber band and bubble wrap. I found this when I looked up what the memory knew of the
+  four objects of this round, so their names were known when it was mended. Their answers were not. All 399 names were counted
+  and not only the one asked here.
+
+**What was done.** All of it is for uses.
+
+| | before | now | why this |
+|---|---|---|---|
+| what looks how | not known | 128 numbers for each of the 11,927 words, out of the text half of CLIP ViT-L/14 (Radford and others 2021), which was trained on two billion pictures and their captions (LAION-2B, Cherti and others 2023, MIT license) | the table was made once (`tools/embed_looks.py`) and lies in the repository. No model runs when the command does. With 128 numbers of one byte each uses are foretold as well as with all 768 |
+| which other objects lend an object their uses | those alike in meaning | those alike in meaning and in looks, half and half, and a little fewer of them (10 for 16) | an object's own uses, left out, are foretold better: of what people would turn it into 0.375 are among the first twenty for 0.341, of what texts say it served as 0.185 for 0.179. This was measured on the memory alone, no answer of a test was used |
+| how easily a thing comes to mind | by how often texts and people say it, and by its nearness to the object in meaning | by how often they say it, and by its likeness to the object in looks. Nearness in meaning no longer counts here | see below |
+| whether an idea works | learned from the raters' marks by seven clues and by the meaning of the object and of the thing | the same marks, with the likeness in looks for an eighth clue, and the looks of both beside their meaning | of 4,086 marks for 215 objects, a tenth of the objects left out at a time: the loss is 0.432, with the other lending alone 0.472, with the engine before 0.482. The correlation is 0.66, 0.60 and 0.58, and of the third of an object's ideas it believes in most 0.91, 0.89 and 0.89 work |
+| how original an idea is | learned from people's and raters' marks by its signs and its meaning | the same marks, with the likeness in looks for one more sign, and its looks beside its meaning | one object left out at a time: the correlation with people's marks is 0.52 for 0.49, with those of the raters 0.71 for 0.64 |
+| the chances of the four ways | 0.33, 0.15, 0.11 and 0.41 | 0.30, 0.14, 0.10 and 0.46 | estimated again in the same way on the same lists, since what each way brings has changed |
+
+*How strongly looks count for what comes to mind* was chosen on answers that had been read. First looks came beside nearness in
+meaning, with a weight of 5 for its 6. That raised U2, but the crowd then named what looks like the object first and got away from
+it too fast. How much people's ideas look like the object falls from 0.23 at the first place to 0.17 at the eighth, the crowd's
+fell from 0.29 to 0.24. With looks alone, at a weight of 3, U2 is higher still and the crowd's fall from 0.25 to 0.18. So nearness
+in meaning went out. The weights 2 and 4 give nearly the same (U2 0.636 and 0.644 for 0.649), so 3 is no lucky peak. The weight
+was held against the order of people's ideas on the lists read before the tenth round only. How the crowd now does on the order of
+the tenth's lists was not looked at, since O1 and O2 are asked there.
+
+The pull of one use on the next was looked at again on the same lists and stays at 130.
+
+**What did not change.** Likenesses, the word that goes with three others, ten words apart and first words take no part in this.
+All of them were compared with the engine before: 64 likenesses of the thinker, what forty simulated people each say to eight
+beginnings and to five problems, 25 lists of ten words and 300 lists of first words are the same to the last digit, although the
+memory is a new file. What makes sense was learned again with it, from the same marks, and moved in the fifth digit. Of the
+numbers the bench gives for likenesses on the choosing part six moved, by 0.0001 each. So L1 to L4 and B3 stand as the ninth round
+read them and are not asked again.
+
+**The steps, one by one** (U1 to U3 over the 99 cells of 100 answers and more that had been read, those of the tenth round among
+them).
+
+| | U1 | U2 | U3 |
+|---|---|---|---|
+| the engine of the tenth round | +0.126 | 0.577 | +0.068 |
+| objects that look alike lend each other their uses | +0.122 | 0.594 | +0.066 |
+| looks as a cue beside nearness in meaning, at 5 | +0.139 | 0.630 | +0.075 |
+| what works learned again on the new lending, still without looks | +0.138 | 0.610 | +0.077 |
+| both judges see looks | +0.141 | 0.622 | +0.078 |
+| uses counted for 399 more names | +0.141 | 0.618 | +0.078 |
+| nearness in meaning out of it, looks at 3 | +0.140 | 0.646 | +0.082 |
+| the chances of the four ways estimated again: the engine of this round | +0.141 | 0.649 | +0.082 |
+
+**Tried and left out.**
+
+- Other shares and numbers for the lending: looks alone (U2 0.600 where half and half gives 0.594), 200 nearest objects for 300
+  (0.603). By the memory's own knowledge they are no better, so the half stands.
+- The weight of looks beside nearness in meaning, 0, 3, 5, 6 and 9: U2 0.607, 0.626, 0.631, 0.630 and 0.607.
+- Looks also as a part of what "of the same make" means: 0.628 for 0.631.
+- A better use of what the engine knew before. A choice by some twenty properties of a thing, learned from all answers read,
+  objects left out in tens, gives 0.46 to 0.60 where the crowd gave 0.59. That was the reason for looking for knowledge.
+
+**Rehearsed on what had been read** (`python bench/creative_fair.py`, then with `--part` and `confirming`, `fresh`, `unread`,
+`left`, `control` and, for U1 to U3 only, `tenth`). Bold is a miss. This shows only that the engine fits what it was fitted to:
+how much looks count was chosen on these very answers.
+
+| | the choosing part | the sixth round's | the seventh's | the eighth's | the ninth's | the 92 people | the tenth's |
+|---|---|---|---|---|---|---|---|
+| U1 | +0.139 [0.110, 0.171] | +0.129 [0.116, 0.142] | +0.201 [0.158, 0.249] | +0.208 [0.174, 0.244] | +0.242 [0.136, 0.346] | +0.307 [0.275, 0.338] | +0.179 [0.140, 0.218] |
+| U2 | 0.628 [0.532, 0.719] | 0.648 [0.517, 0.812] | 0.659 [0.560, 0.744] | 0.648 [0.563, 0.741] | 0.886 [0.866, 0.920] | 0.863 [0.770, 0.942] | 0.548 [0.418, 0.677] |
+| U3 | +0.096 [0.077, 0.114] | +0.072 [0.059, 0.086] | +0.134 [0.096, 0.175] | +0.137 [0.105, 0.172] | +0.116 [0.108, 0.124] | +0.134 [0.090, 0.176] | +0.106 [0.057, 0.153] |
+| O1, one after another | +0.0068, people -0.0002 [-0.0249, 0.0233] | +0.0056, people -0.0013 [-0.0093, 0.0191] | +0.0157, people +0.0221 [0.0092, 0.0386] | +0.0166, people +0.0186 [0.0053, 0.0265] | +0.0254, people +0.0163 [-0.0012, 0.0283] | +0.0148, people +0.0162 [0.0062, 0.0274] |  |
+| O1, at people's places | +0.0023 [-0.0017, 0.0061] | +0.0042 [0.0032, 0.0052] | +0.0112 [0.0100, 0.0124] | +0.0113 [0.0108, 0.0117] | +0.0197 [0.0188, 0.0208] | +0.0123 [0.0104, 0.0141] |  |
+| O2, one after another | **+0.0335, people +0.0012 [-0.0208, 0.0333]** | +0.0232, people +0.0153 [-0.0002, 0.0283] | +0.0266, people +0.0403 [0.0260, 0.0534] | +0.0294, people +0.0225 [0.0150, 0.0313] | +0.0269, people +0.0277 [0.0204, 0.0372] | +0.0276, people +0.0318 [0.0179, 0.0457] |  |
+| O2, at people's places | +0.0307 [0.0250, 0.0361] | +0.0217 [0.0192, 0.0243] | **+0.0252 [0.0229, 0.0274]** | +0.0263 [0.0254, 0.0271] | +0.0253 [0.0239, 0.0266] | +0.0252 [0.0226, 0.0279] |  |
+
+On the choosing part S1 is 0.081 [0.054, 0.113], S2 0.062 [0.049, 0.077], S3 0.022 [0.011, 0.034], S4 0.038 [0.015, 0.059], K1
+0.764; 0.994; 0.012, K2 0.983 [0.978, 0.988]; 0.977 [0.969, 0.984]. On the 92 S1 is 0.150 [0.138, 0.165] and S2 0.080 [0.058,
+0.101]. On all cells with marks that had been read, 163 of 137 objects, S1 is 0.077 [0.064, 0.090], S2 0.045 [0.041, 0.051], S3
+0.016 [0.011, 0.021], S4 0.027 [0.015, 0.038] and U5 +0.157 [0.092, 0.234], on the nine unread when the thinker was made +0.277
+[-0.017, 0.511].
+
+**Data to confirm on** (`bench/cr_eleventh.py`). Only names, numbers and counts were looked at before this was written. All of it
+is under CC BY 4.0 and stays out of the repository.
+
+| | answers | name a thing | marked | who |
+|---|---|---|---|---|
+| a frisbee, English | 4,012 | 2,978 | 4,012 | 150 pairs of people and 85 groups of two or four (Brucks and Levav 2022, 10.1038/s41586-022-04643-y; [data](https://zenodo.org/records/21931454)). Two judges, 1 to 7 |
+| bubble wrap, English | 2,505 | 1,615 | 2,498 | 151 pairs of the same article ([ideas](https://zenodo.org/records/15032727)). Two judges |
+| a hanger, English | 2,803 | 1,317 | none | 571 people in three studies (Olivier Toubia and Jonah Berger; [data](https://zenodo.org/records/15041059)) |
+| a can, Polish | 64,840 | 48,042 | none | some 3,300 children of seven to eleven, most of them asked twice, in a study of a training by their teachers (Zielińska, Karwowski and others 2026, 10.1016/j.cedpsych.2026.102512; [data](https://zenodo.org/records/24889322)) |
+
+- *How new they are.* None of these answers had been read in any round, and neither a frisbee nor bubble wrap is among the 162
+  objects read before. A hanger had been read in Italian, Hebrew and Chinese and a can in English, Dutch and from a few Polish
+  adults. No judge learned from marks for these answers. It is all I found that can be had without asking for access: what else
+  lies on osf.io and data.mendeley.com cannot be reached from here.
+- *Pairs and groups* made their lists together. Their answers count for what people say of an object and how they mark it, not
+  for the order of one person's ideas.
+
+**What is measured otherwise than in the tenth round.**
+
+- *U1 to U3* are asked of these four objects. What people of the same language said of other objects comes from what had been
+  read, for English and Polish.
+- *U5* is met if the interval over all marked cells is above 0 and the estimate over the cells that nobody had read when the
+  thinker was first made is, too. These are now eleven, two new ones among them. The marks of the two judges were put in spreads
+  of each judge and averaged.
+- *S3 and S4* are decided on all marked cells as before, 165 sets of answers to 139 objects now.
+- *O1 and O2* are asked of all lists that nobody had read when the crowd got the shape of its search, in the tenth engine: those
+  of the tenth round, 3,081 lists for 14 objects, and the new ones of single people, 571 for the hanger and as many drawn from
+  the children's. 687 of the new ones name three things and more. What the tenth's people did is known, and what the crowd of
+  the tenth's engine did on them, too. How this engine does on them was not looked at. But the 92 people of the rehearsal named
+  uses for the same ten English objects, so what the crowd says of these is known from there. The two new objects alone are
+  reported.
+- *K1 and K2* are asked of the four objects and of the 25 of the list `unasked`.
+- *B1 and B4* are asked of 25 objects drawn anew out of those that no idea had been rated for (`unasked_again`), 8 ideas each.
+- *B2* is asked of ten objects for the ninth round's four: all English objects of the actors' study belong to the 21 for which
+  the published judge counts. Their answers were read in the tenth round for what they name and in what order. No rater and no
+  judge had marked them. 10 ideas of the thinker and 20 answers of people for each.
+- B4 is asked of uses only, since the likenesses are the same.
+
+**What is asked, what counts as a pass and what is expected.** The marks are those of the rounds before.
+
+| | pass | read before | expected, and how likely a pass is |
+|---|---|---|---|
+| U1 the crowd covers its own object's answers more than others' | interval above 0 | +0.139 [0.110, 0.171]; the 92 +0.307 [0.275, 0.338]; the tenth's +0.179 [0.140, 0.218] | +0.2, 0.98 |
+| U2 as a part of what half of the people cover, cells of 100 answers and more | 0.50 | 0.628 [0.532, 0.719]; the 92 0.863 [0.770, 0.942]; the tenth's 0.548 [0.418, 0.677]. English cells together 0.75, Polish 0.38 | 0.63, 0.90 |
+| U3 crowd and popular list together more than the popular alone | above 0 | +0.096 [0.077, 0.114]; the 92 +0.134 [0.090, 0.176]; the tenth's +0.106 [0.057, 0.153] | +0.11, 0.97 |
+| U5 the thinker's ideas marked higher than any thing people named | above 0, on the eleven cells unread when it was made the estimate | all marked cells so far +0.157 [0.092, 0.234], the nine unread +0.277 [-0.017, 0.511] | +0.16, on the eleven +0.2, 0.93 |
+| S1 covered less without three of four ways to search | above 0 | 0.081 [0.054, 0.113]; the 92 0.150 [0.138, 0.165] | 0.15, 0.98 |
+| S2 fewer ideas that people had without the judge | above 0 | 0.062 [0.049, 0.077]; the 92 0.080 [0.058, 0.101] | 0.07, 0.96 |
+| S3 marked lower without the value | above 0 | 0.022 [0.011, 0.034]; all cells read so far 0.016 [0.011, 0.021] | 0.016, 0.98 |
+| S4 marked lower without the switch | above 0 | 0.038 [0.015, 0.059]; all cells read so far 0.027 [0.015, 0.038] | 0.027, 0.98 |
+| K1 `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.764; 0.994; 0.012; the 92 0.761; 0.993; 0.015 | the same, 0.97 |
+| K2 `originality`: distance left; ideas left | interval below 1; 0.97 to 1.03 | 0.983 [0.978, 0.988]; 0.977 [0.969, 0.984]; the 92 0.977 [0.965, 0.987]; 0.980 [0.967, 0.991] | 0.985; 0.985, 0.93 |
+| O1 rise of originality with every idea: the crowd inside people's interval, and above 0 where people are, in both ways | as said, twice | the 92 +0.0148, people +0.0162 [0.0062, 0.0274], at people's places +0.0123; the ninth's +0.0254, people +0.0163 [-0.0012, 0.0283], +0.0197 | +0.014, people +0.014, 0.92 |
+| O2 likeness of neighbouring ideas: the same | as said, twice | the 92 +0.0276, people +0.0318 [0.0179, 0.0457], at people's places +0.0252; the ninth's +0.0269, people +0.0277 [0.0204, 0.0372], +0.0253 | +0.028, people +0.024, 0.85 |
+| B1 blind: the thinker's uses work | 0.70 | the ninth round 0.808 [0.760, 0.853] | 0.83, 0.97 |
+| B2 blind: as original as people's answers by the published judge; more of them work and are more original than people's mean | 0 or more, twice | the ninth round, four objects, +0.93 [0.63, 1.35]; 0.68 for 0.44 | +0.6; 0.60 for 0.45, 0.92 |
+| B4 how sure it is of its uses, less the share found good | within 0.10 | the ninth round -0.056 | -0.03, 0.93 |
+
+L1 to L4 and B3 are not in the table. For these five the ninth round's reading counts, for the reason given above, and all of them
+were met there.
+
+The last number of a row is my guess of how likely a pass is. It leans on draws from what had been read. Of 6,000 draws of three
+English sets of answers and a Polish one U1 and U3 are met in all and U2 in 97 of 100, of 4,000 draws S1 and S2 are met in all. I
+put U2 at 0.90 all the same. The tenth round's guess, 0.96, was made in the same way and was wrong, and less is told of a frisbee
+or of bubble wrap than of a brick. For the order it is draws of 14 objects out of the lists read before the tenth round, some
+hundred lists each: the engine would meet O1 in both ways in 90 of 100 and O2 in 87, both of them in 79, and if all came from the
+actors' study in 91, 87 and 79. If the fifteen had nothing to do with each other, all would be met in 42 of 100 cases, and 14.2 of
+them on the average. The likeliest miss is O2, then U2.
+
+The whole reading was run on scrambled answers first, dealt out anew over the objects of a language, to see that the code gets
+through. It did.
+
+What a miss would mean is as in the rounds before. For U2: that what things look like is not what the crowd was missing, or not
+all of it.
+
+Reported without a mark: U4; the crowd's list against the popular one; the tenth round's engine on the same answers and in the
+same blind lists; U1 to U3 on what the rounds before had confirmed on, once more; O1 and O2 by language and for the two new
+objects alone.
