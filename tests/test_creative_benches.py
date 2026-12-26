@@ -31,6 +31,7 @@ import cr_unread
 import creative_before
 import creative_crowd
 import creative_fair
+import creative_useful
 
 from brain.calc.creative import apart, people, think
 from brain.calc.creative.memory import Memory
@@ -53,16 +54,20 @@ def test_what_one_person_wrote_is_parted_into_answers(text, answers):
 
 def test_the_marks_of_two_raters_are_put_on_one_scale_and_no_use_has_none(tmp_path, monkeypatch):
     monkeypatch.setattr(cr_fresh, "SRC", tmp_path)
-    rows = [("1", "a hat", (1, 4), (2, 3)), ("2", "a boat", (3, 5), (4, 5)), ("3", "nonsense", (0, 0), (0, 0)), ("4", "a drum", (2, 0), (0, 2))]
+    rows = [
+        ("1", "a hat", (1, 4), (2, 3)), ("2", "a boat", (3, 5), (4, 5)), ("3", "nonsense", (0, 0), (0, 0)), ("4", "a drum", (2, 0), (0, 2)),
+        ("5", "a cap", (0, 9), (0, 4)), ("6", "a bell", (0, ""), (0, 9)),
+    ]
     for n in (1, 2):
         lines = [f"{id},p{id},can,{text},{marks[n - 1][0]},{marks[n - 1][1]}" for id, text, *marks in rows]
         head = f"response_id,respondent_id,object,translated_response,originality_rater0{n},utility_rater0{n}"
         (tmp_path / f"can_{n}.csv").write_text("\n".join([head, *lines]) + "\n", encoding="utf-8")
-    hat, boat, nonsense, drum = cr_fresh.scored("dutch", "can_1.csv", "can_2.csv")
+    hat, boat, nonsense, drum, cap, bell = cr_fresh.scored("dutch", "can_1.csv", "can_2.csv")
     assert (hat.asked, hat.object, hat.person, hat.answer) == ("dutch", "can", "p1", "a hat")
     assert hat.mark == pytest.approx((-1 - 0.5**0.5) / 2) and boat.mark == pytest.approx((1 + 0.5**0.5) / 2)  # 1, 3, 2 and 2, 4
     assert nonsense.mark is None and drum.mark == 0  # the second rater found no use in it
-    assert (hat.useful, boat.useful, drum.useful) == (3.5, 5, 1)
+    assert (hat.useful, boat.useful, nonsense.useful, drum.useful) == (3.5, 5, 0, 1)
+    assert (cap.useful, bell.useful) == (4, None)  # an empty field is no mark, nor is a 9 where the scale ends at 5
 
 
 @pytest.fixture
@@ -824,3 +829,94 @@ def test_the_fast_twin_that_learns_the_population_says_what_the_brain_says(monke
     ]
     assert [show(twin) for show in shows] == pytest.approx([show(brain) for show in shows], rel=0.08)
     assert shows[0](brain) > 1.5 * shows[1](brain)
+
+
+@pytest.fixture
+def useful(monkeypatch):
+    """Four things by number that a made-up memory knows. What works and what is new the engine is told here."""
+    words = {w: n for n, w in enumerate("hat boat drum brick frisbee".split(), 1)}
+    works, worth = {1: 0.9, 2: 0.2, 3: 0.8}, {1: 0.3, 2: 0.9, 3: 0.6}
+    m = SimpleNamespace(find=words.get, texts={n: w for w, n in words.items()}, freq=dict.fromkeys(words.values(), 1.0), near=lambda a, b: 0.0)
+    monkeypatch.setattr(creative_useful, "memory", lambda: m)
+    monkeypatch.setattr(creative_useful, "called", lambda object, m: object)
+    monkeypatch.setattr(cr_fresh, "names", lambda answer, object, m: tuple(words[w] for w in answer.split() if w in words))
+    monkeypatch.setattr(creative_useful.uses, "itself", lambda m, object, thing: object == thing)
+    monkeypatch.setattr(creative_useful.uses, "works", lambda m, object, thing: works[thing])
+    monkeypatch.setattr(creative_useful.uses, "worth", lambda m, object, thing, noticed: worth[thing] if noticed else works[thing])
+    return words
+
+
+def marked(things, useful, new, good):
+    return creative_useful.Marked(things, useful, new, good, good)
+
+
+@pytest.mark.parametrize("object, good", [("brick", [True, False, False, False]), ("frisbee", [False, False, False, False])])
+def test_an_answer_is_good_when_it_has_the_middle_of_the_scale_for_use_and_is_more_original_than_the_mean(useful, object, good):
+    """Useful and original, useful and not original, original and of little use, and no use at all. Of the last one nobody knows how
+    original it is. The marks for a frisbee go up to 7, so that 3 is below their middle."""
+    given = [("a hat", 1.0, 3.0), ("a boat", -1.0, 5.0), ("a brick or a hat", 1.0, 2.0), ("nonsense", None, 0.0), ("a drum", None, 4.5)]
+    got = creative_useful.on_one_scale(("english", object), [cr_fresh.Given("english", object, "p", n, *x) for n, x in enumerate(given, 1)])
+    assert [a.good for a in got] == good and [a.above for a in got] == [True, False, False, False]
+    assert [a.things for a in got] == [(1,), (2,), (1,) if object == "brick" else (4, 1), ()]  # the brick itself is no use of a brick
+    assert got[3].new is None and got[0].new == pytest.approx(0.5**0.5) and got[1].useful == pytest.approx(2.1 / statistics.pstdev([3, 5, 2, 0, 4.5]))
+
+
+def test_every_thing_counts_the_same_however_many_name_it(useful):
+    named = creative_useful.by_thing([marked((1,), 0.0, 1.0, True), marked((1,), 0.0, None, False), marked((1, 2), 1.0, 2.0, True)])
+    assert {t: len(got) for t, got in named.items()} == {1: 3, 2: 1}
+    assert creative_useful.over(named, named, "good") == pytest.approx((2 / 3 + 1) / 2) and creative_useful.over([1], named, "new") == 1.5
+
+
+def test_the_thinker_picks_from_what_people_named_and_either_question_can_be_left_out(useful):
+    assert creative_useful.pick(("brick", (1, 2, 3))) == {
+        "the thinker": [3, 1], "without asking whether it works": [2, 3, 1], "without asking whether it is new": [1, 3],
+    }
+
+
+def test_what_the_thinker_picks_and_what_it_says_itself_is_held_against_all_that_people_named(useful, monkeypatch):
+    """The drum is good, the hat in one answer of two, the boat is not. The thinker says a drum and something nobody said."""
+    given = {("english", "brick"): [marked((3,), 1.0, 1.0, True), marked((1,), 0.0, 1.0, True), marked((1,), 0.0, -1.0, False), marked((2,), -1.0, -1.0, False)]}
+    where = {c: creative_useful.by_thing(theirs) for c, theirs in given.items()}
+    pool = SimpleNamespace(map=map)
+    ahead = creative_useful.measure_picks(pool, where, given)["W2 the thinker's picks are good more often than"]
+    assert {k: v[0] for k, v in ahead.items()} == pytest.approx({"without asking whether it works": 0.25, "without asking whether it is new": 0, "all things people named": 0.25, "a person's answer": 0.25})
+    monkeypatch.setattr(creative_useful, "best", lambda object: [3, 5])
+    own = creative_useful.measure_own(pool, where, given)
+    assert own["ideas people had, objects"] == [1, 1] and own["W3 good more often than what people named"][0] == own["than a person's answer"][0] == 0.5
+    assert own["ideas"] == {"english brick": [["drum", 1, 1.0, 1.0, 1.0]]}
+
+
+def test_the_judge_agrees_with_people_within_every_object(useful):
+    """That one object is more useful than another tells nothing."""
+    where = {
+        ("english", "brick"): {1: [marked((1,), 5.0, 0.0, False)], 3: [marked((3,), 4.0, 0.0, False)], 2: [marked((2,), 3.0, 0.0, False)]},
+        ("dutch", "brick"): {1: [marked((1,), -5.0, 0.0, False)], 3: [marked((3,), -4.0, 0.0, False)], 2: [marked((2,), -3.0, 0.0, False)]},
+    }
+    assert creative_useful.measure_judge({c: where[c] for c in list(where)[:1]})["W1 agreement with people about use"]["the engine"][0] > 0.7
+    assert creative_useful.measure_judge(where)["W1 agreement with people about use"]["the engine"][0] == pytest.approx(0)
+
+
+def test_what_two_raters_say_of_a_thing_is_taken_from_all_lists_but_those_of_likenesses(useful, blind, monkeypatch):
+    blind("one", [line("brick", "a hat", "thinker"), line("brick", "a boat", "people")], [(1, 3), (0, 2)], [(1, 4), (1, 3)])
+    blind("two", [line("brick", "make a hat", "thinker")], [(0, 3)], [(0, 3)])
+    blind("likes one", [line("brick", "a drum", "thinker")], [(1, 3)], [(1, 3)])
+    assert creative_useful.heard() == {("brick", 1): 0.5, ("brick", 2): 0.5}
+
+
+def test_the_eleven_objects_are_read_once(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(creative_useful, "OUT", tmp_path)
+    monkeypatch.setattr(creative_useful, "answers", lambda confirm: pytest.fail("read again"))
+    (tmp_path / "useful.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["creative_useful.py", "--confirm"])
+    assert creative_useful.main() == 1 and "already read once" in capsys.readouterr().err
+
+
+def test_marks_for_use_are_read_from_every_set_and_the_first_four_objects_stay_apart(useful, monkeypatch):
+    one = lambda asked, object, useful: [cr_fresh.Given(asked, object, "p", n, "a hat", n, useful) for n in (1, 2)]
+    monkeypatch.setattr(cr_fresh, "given", lambda: (*one("dutch", "hat", 4.0), *one("students", "drum", None)))
+    monkeypatch.setattr(cr_unread, "given", lambda: one("dutch", "brick", 4.0))
+    monkeypatch.setattr(cr_tenth, "chinese", lambda: one("chinese", "boat", 4.0)), monkeypatch.setattr(cr_eleventh, "wrap", lambda: one("english", "drum", 4.0))
+    monkeypatch.setattr(cr_eleventh, "pairs", lambda: one("english", "frisbee", 4.0)), monkeypatch.setattr(cr_eleventh, "groups", lambda: one("english", "frisbee", 4.0))
+    monkeypatch.setattr(creative_useful, "on_one_scale", lambda cell, given: len(given))
+    assert creative_useful.answers(False) == {("dutch", "brick"): 2}
+    assert creative_useful.answers(True) == {("chinese", "boat"): 2, ("dutch", "hat"): 2, ("english", "drum"): 2, ("english", "frisbee"): 4}

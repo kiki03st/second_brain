@@ -1987,3 +1987,93 @@ not be read without what follows.
 Asked afterwards, without a mark (`--part scale`, `runs/creative/fair_eleventh_scale.json`): U5 over all marked cells is +0.22
 [0.12, 0.32] for the Chinese answers and +0.04 [-0.04, 0.15] for those of the eight other languages. A person's answer lies 0.18
 below the zero on the average, so the thinker's ideas stand 0.39 [0.32, 0.48] above that.
+
+## Twelfth reading: what people find useful
+
+Written before people's marks for use on the objects to confirm on were held against anything the engine says, except where it
+says so. The engine is that of commit cffcb31, the one of the eleventh round. Nothing in it was changed for this reading.
+
+**Why.** An idea is creative when it is new and does its job. How new the thinker's ideas are had been asked of people's marks.
+Whether they do their job only the two raters had said, and both are language models. They taught the engine's judge, too. The
+report said that this was never tested on people. It could have been. Most of the marked answers at hand carry two marks of
+people, one for how original they are and one for how useful, and the second had lain unused since the seventh round. I saw that
+only after the reviews of the eleventh. So it is asked now. No criterion that was missed is asked again by this, and the twenty
+results stay as they are.
+
+**The data** (`bench/creative_useful.py`). The answers are those of the seventh, eighth, tenth and eleventh round, from the same
+files. Things are the different things that the answers name.
+
+| | answers marked for use | of them name a thing | things | whose marks |
+|---|---|---|---|---|
+| looked at first: a brick, a fork, a paperclip, a towel, in Dutch | 3,376; 1,339; 2,701; 1,294 | 1,874; 506; 967; 564 | 375; 186; 252; 192 | two raters, 1 to 5, or 0 for what is no use at all |
+| a brick, a paperclip, in English | 3,312; 3,337 | 2,016; 1,329 | 410; 326 | one rater, 0 to 5 |
+| to confirm on: a belt, a book, a can, a stick, in Dutch | 227; 256; 2,897; 274 | 97; 126; 1,608; 120 | 57; 67; 377; 80 | two raters, as above |
+| a balloon, a bottle, a chopstick, a credit card, tape, in Chinese | 1,291; 1,579; 1,370; 1,187; 1,248 | 465; 728; 528; 433; 380 | 241; 297; 284; 202; 239 | five raters, 1 to 5; 3 stands for "it can be used this way" |
+| bubble wrap, a frisbee, in English | 2,499; 4,012 | 1,588; 2,978 | 396; 487 | two judges, 1 for "not at all useful, effective, implementable" to 7 |
+
+Where the Dutch files have no mark for use a 0 had been read. Now it is no mark, and neither is a 9, since the scale ends at 5.
+Among the 8,718 Dutch answers to the first four objects that is eight.
+
+**What had been seen.**
+
+- *Of the first four objects everything.* How the measures are made was chosen on them.
+- *Of the eleven others the answers, and how original people found them.* They were read in rounds seven, ten and eleven, and how
+  original the thinker's own ideas for them are is known from U5. The engines after the seventh round were made with that in view.
+  So the half that asks for originality is not fresh. The half that asks for use is.
+- *Of their marks for use* how many there are and the lowest and the highest, nothing else. The only time that such marks had been
+  held against anything was the seventh round, with 24 answers about a brick and a paperclip. Both belong to the first four. While
+  I looked up how the Chinese raters were asked, I came upon the five examples that this study gives a language model for the
+  balloon, one for every mark. One of the reviewers had printed some two dozen ideas for the frisbee with all their marks, to see
+  that the files are read right.
+- *No raters on the eleven.* I had meant to ask as well whether people find useful what the two raters say works. Of 81 things
+  that both had marked the raters had turned down two. That is too few to compare, so it is shown for the first four only.
+- *Of three objects the judge had learned the raters' marks*, belt, stick and tape. Marks of people for use it never learned.
+
+**What counts as a good answer.** It is useful and original at once: its mean mark for use is at the middle of the scale or above,
+3 or 4, and it is more original than the mean answer to the object. An answer that both raters gave no use has no mark for
+originality. It counts, and it is not good. What a thing is worth to people is the share of good answers among those that name it.
+
+This is what the thinker is built to look for. An idea must work, and of those that do it says the newest first. There is another
+way to count: more useful than the mean answer and more original than it. That asks for more, because people find useful what is
+common. On the first four objects the two marks go against each other, with correlations from -0.63 to -0.12. I tried both ways on
+these four, and by the second the thinker does less well there. It is reported beside the first, without a mark.
+
+**What the first four objects show**, six sets of answers. With four objects the intervals are narrower than they should be.
+
+| | |
+|---|---|
+| the engine's chance that an idea works, with how useful people find the things: correlation within an object, mean over objects | +0.310 [0.284, 0.364]; for things named three times or more +0.361 |
+| simpler judges in its place: how often people name a thing; how near it is to the object in meaning; how common the word is | +0.197; +0.088; -0.105 |
+| share of good ones: a person's answer; the things people named, each counted once | 0.373; 0.423 |
+| what the thinker picks from these things | 0.649 |
+| what it picks when it does not ask whether an idea works; when it does not notice how new it is | 0.382; 0.474 |
+| its own ideas, those that somebody had, too: 30 of 120 | +0.261 [0.229, 0.328] above the things people named, +0.320 above a person's answer |
+| the same by the second way to count: its picks; its own ideas | +0.116 [0.037, 0.207]; -0.012 [-0.141, 0.029] |
+| its own ideas against a person's answer, in spreads: use; originality | -0.32 [-0.59, -0.09]; +0.73 [0.57, 1.27] |
+| things that the raters say work against those they say do not, 202 things: how much more useful to people, in spreads | +0.80 [0.09, 1.10]; brick +0.87 and +1.31, fork +0.63, paperclip -0.07 and +0.17 |
+
+So the ideas are less useful to people than what they say themselves, more original by more than that, and more often good at once.
+
+**What is asked, what counts as a pass and what is expected.** All intervals are drawn over objects, as in the rounds before.
+
+| | pass | first four objects | expected, and how likely a pass is |
+|---|---|---|---|
+| W1 the engine's chance that an idea works goes with how useful people find it: correlation over the things named for an object, mean over the objects | interval above 0 | +0.310 | +0.25, 0.97 |
+| W2 the thinker is given all things that people named for an object, each as easy to come by as the others, and says up to twenty by its usual rules. These are more often good than all things named, than what it says without asking whether an idea works, and than what it says without noticing how new it is | three intervals above 0 | +0.226; +0.267; +0.175 | +0.15; +0.20; +0.10; all three 0.80 |
+| W3 of its own first twenty ideas those that somebody had, too, are more often good than what people named, each thing counted once | interval above 0 | +0.261 | +0.12, 0.60 |
+
+For W3 people had 69 of the 220 ideas, for ten of the eleven objects. With marks drawn by chance the interval is some 0.17 wide.
+So a difference half as large as the one on the first four can be seen, and that is why the interval is asked for and not the
+estimate alone. That all three are met I put at 0.5.
+
+The whole reading was run on marks drawn by chance first. It got through, and W1 was -0.013, W2 -0.022, -0.031 and -0.030, W3
+-0.014.
+
+**What a miss would mean.** For W1: the judge has learned a taste of language models that people do not share, and B1, B2 and B4
+say nothing about people. For W2: the two questions the thinker asks of an idea, or one of them, are not those that make an idea
+good to people. For W3: what comes to its own mind is no better than what comes to people's.
+
+**What it cannot show.** The 151 ideas that nobody had stay without a mark of people. They may be newer and less useful.
+
+Reported without a mark: the simpler judges; W1 without belt, stick and tape; use and originality by themselves; the second way to
+count; a person's answer in place of the things named; every object by itself.

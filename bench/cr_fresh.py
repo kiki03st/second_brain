@@ -73,11 +73,12 @@ def scored(asked: str, *files: str) -> Iterator[Given]:
 
     What belongs together is told by the numbers and not by the rows: in the second file for one brick the column with the
     English text was sorted apart from the rest. So the text is that of the first file. One file for a towel lost the dots.
-    Where several answers have one number nobody can tell whose marks are whose, and they get none."""
-    tables = []
+    Where several answers have one number nobody can tell whose marks are whose, and they get none. A field without a mark for
+    use is no mark, and neither is a 9, which stands in two of them where the scale ends at 5."""
+    tables, use = [], lambda text: float(text) if text and float(text) <= 5 else None
     for n, name in enumerate(files, 1):
         with open(SRC / name, encoding="utf-8", errors="replace", newline="") as f:
-            tables.append([(r, float(r[f"originality_rater0{n}"] or 0), float(r[f"utility_rater0{n}"] or 0)) for r in csv.DictReader(f)])
+            tables.append([(r, float(r[f"originality_rater0{n}"] or 0), use(r[f"utility_rater0{n}"])) for r in csv.DictReader(f)])
     spreads = []
     for rows in tables:
         marks = collections.defaultdict(list)
@@ -98,8 +99,8 @@ def scored(asked: str, *files: str) -> Iterator[Given]:
     for n, r in enumerate(rows):
         both = [marked[digits(r)] for marked in given] if many[digits(r)] == 1 else []
         marks = [(mark - s[r["object"]][0]) / s[r["object"]][1] for (mark, _), s in zip(both, spreads) if mark]
-        useful = statistics.fmean(u for _, u in both) if both else None
-        yield Given(asked, r["object"], r["respondent_id"], place[n], r["translated_response"], statistics.fmean(marks) if marks else None, useful)
+        useful = [u for _, u in both if u is not None]
+        yield Given(asked, r["object"], r["respondent_id"], place[n], r["translated_response"], statistics.fmean(marks) if marks else None, statistics.fmean(useful) if useful else None)
 
 
 @lru_cache(maxsize=1)
