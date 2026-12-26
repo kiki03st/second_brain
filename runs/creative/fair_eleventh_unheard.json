@@ -1,0 +1,53 @@
+{
+ "thinker": {
+  "ideas people had, objects": [
+   73,
+   9
+  ],
+  "share of the ideas": 0.3318,
+  "U5 above any thing people named": [
+   0.0865,
+   -0.1409,
+   0.3631
+  ],
+  "U5 as high by chance": 0.2095,
+  "by object": {
+   "balloon": [
+    5,
+    0.7112
+   ],
+   "bottle": [
+    13,
+    0.3858
+   ],
+   "chopstick": [
+    7,
+    0.5481
+   ],
+   "credit card": [
+    8,
+    -0.3159
+   ],
+   "tape": [
+    2,
+    0.592
+   ],
+   "bubble wrap": [
+    11,
+    -0.2771
+   ],
+   "frisbee": [
+    16,
+    -0.2113
+   ],
+   "box": [
+    6,
+    0.1687
+   ],
+   "rope": [
+    5,
+    0.1328
+   ]
+  }
+ }
+}

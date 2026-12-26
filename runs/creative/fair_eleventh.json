@@ -1,0 +1,330 @@
+{
+ "thinker": {
+  "ideas people had, objects": [
+   27,
+   2
+  ],
+  "share of the ideas": 0.675,
+  "U5 above any thing people named": [
+   -0.2381,
+   -0.2771,
+   -0.2113
+  ],
+  "U5 as high by chance": 0.9155,
+  "by object": {
+   "bubble wrap": [
+    11,
+    -0.2771
+   ],
+   "frisbee": [
+    16,
+    -0.2113
+   ]
+  }
+ },
+ "uses": {
+  "cells, objects, answers": [
+   4,
+   4,
+   53952
+  ],
+  "covers of its object, of the others": [
+   0.2549,
+   0.1171
+  ],
+  "U1 the difference": [
+   0.1378,
+   0.0706,
+   0.1815,
+   4,
+   4
+  ],
+  "U2 large cells, objects": [
+   4,
+   4
+  ],
+  "U2 crowd, half of the people": [
+   0.1364,
+   0.2718
+  ],
+  "U2 part": [
+   0.5017,
+   0.2761,
+   0.681
+  ],
+  "U2 by object": {
+   "bubble wrap": [
+    0.1899,
+    0.2776
+   ],
+   "frisbee": [
+    0.1523,
+    0.3141
+   ],
+   "hanger": [
+    0.1683,
+    0.2484
+   ],
+   "can": [
+    0.035,
+    0.247
+   ]
+  },
+  "U3 cells, objects": [
+   4,
+   4
+  ],
+  "covers": {
+   "crowd": 0.2549,
+   "popular": 0.1616,
+   "both": 0.2557
+  },
+  "U3 both, more than the popular alone": [
+   0.0941,
+   0.0594,
+   0.1287
+  ],
+  "the crowd, more than the popular": [
+   0.0933,
+   0.053,
+   0.1336
+  ],
+  "U4 likeness": [
+   0.5964,
+   0.4113,
+   0.7348
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.0089,
+   0.0124,
+   0.0181
+  ],
+  "by language": {
+   "english": [
+    0.285,
+    0.1137,
+    3
+   ],
+   "polish": [
+    0.1646,
+    0.1272,
+    1
+   ]
+  },
+  "ideas": {
+   "bubble wrap": [
+    "dress",
+    "pillow",
+    "bag",
+    "cushion",
+    "blanket",
+    "padding",
+    "insulation",
+    "cover",
+    "paper",
+    "costume",
+    "curtain",
+    "hat",
+    "rug",
+    "bed",
+    "barrier",
+    "wallpaper",
+    "cape",
+    "mat",
+    "tablecloth",
+    "ball"
+   ],
+   "can": [
+    "drum",
+    "pot",
+    "planter",
+    "holder",
+    "container",
+    "vase",
+    "sculpture",
+    "candle",
+    "art",
+    "gift",
+    "box",
+    "toy",
+    "robot",
+    "cup",
+    "jewelry",
+    "stove",
+    "tin",
+    "lantern",
+    "hat",
+    "decoration"
+   ],
+   "frisbee": [
+    "plate",
+    "dish",
+    "ball",
+    "bowl",
+    "shield",
+    "toy",
+    "hat",
+    "pillow",
+    "fan",
+    "game",
+    "gift",
+    "necklace",
+    "basket",
+    "coaster",
+    "decoration",
+    "weapon",
+    "tool",
+    "holder",
+    "football",
+    "prop"
+   ],
+   "hanger": [
+    "hook",
+    "antenna",
+    "slingshot",
+    "holder",
+    "tool",
+    "stand",
+    "weapon",
+    "wreath",
+    "frame",
+    "decoration",
+    "art",
+    "sculpture",
+    "decor",
+    "wire",
+    "gift",
+    "airplane",
+    "tree",
+    "bag",
+    "bracelet",
+    "necklace"
+   ]
+  }
+ },
+ "stages": {
+  "objects": 4,
+  "objects with marks": 2,
+  "table": {
+   "nothing": {
+    "overlap": 0.3835,
+    "had": 0.6599,
+    "mark": 0.0989
+   },
+   "search": {
+    "overlap": 0.0837,
+    "had": 0.2939,
+    "mark": 0.0
+   },
+   "judge": {
+    "overlap": 0.3595,
+    "had": 0.5814,
+    "mark": 0.1759
+   },
+   "value": {
+    "overlap": 0.3893,
+    "had": 0.681,
+    "mark": 0.0695
+   },
+   "switch": {
+    "overlap": 0.406,
+    "had": 0.723,
+    "mark": 0.0088
+   }
+  },
+  "I3 overlap lost without search": {
+   "mean": 0.2998,
+   "95%": [
+    0.1806,
+    0.4191
+   ],
+   "objects, above 0": [
+    4,
+    4
+   ]
+  },
+  "I3 had lost without judge": {
+   "mean": 0.0785,
+   "95%": [
+    0.0281,
+    0.1156
+   ],
+   "objects, above 0": [
+    4,
+    4
+   ]
+  },
+  "I3 mark lost without value": {
+   "mean": 0.0294,
+   "95%": [
+    0.0203,
+    0.0386
+   ],
+   "objects, above 0": [
+    2,
+    2
+   ]
+  },
+  "I3 mark lost without switch": {
+   "mean": 0.0901,
+   "95%": [
+    0.0763,
+    0.1039
+   ],
+   "objects, above 0": [
+    2,
+    2
+   ]
+  }
+ },
+ "readings": {
+  "objects": 29,
+  "table": {
+   "whole": {
+    "ideas": 18.4678,
+    "distance": 0.7835,
+    "originality": -0.019
+   },
+   "fewer": {
+    "ideas": 14.0466,
+    "distance": 0.7806,
+    "originality": -0.0266
+   },
+   "plainer": {
+    "ideas": 18.1879,
+    "distance": 0.7754,
+    "originality": -0.0926
+   }
+  },
+  "K fewer, ideas left": [
+   0.7606,
+   0.7553,
+   0.7659
+  ],
+  "K fewer, distance left": [
+   0.9963,
+   0.9948,
+   0.9976
+  ],
+  "K fewer, originality lost": [
+   0.0076,
+   0.0038,
+   0.0114
+  ],
+  "K plainer, ideas left": [
+   0.9848,
+   0.9795,
+   0.9906
+  ],
+  "K plainer, distance left": [
+   0.9897,
+   0.986,
+   0.9931
+  ],
+  "K plainer, originality lost": [
+   0.0736,
+   0.0635,
+   0.0836
+  ]
+ }
+}
