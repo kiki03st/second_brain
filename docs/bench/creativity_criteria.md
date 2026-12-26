@@ -1878,3 +1878,91 @@ name of one word. Only 16 of them had no rated idea. So names of two words are a
 That makes 44 names, "light bulb" left out, since people's answers for it had been read under lightbulb. 25 of the 44 are drawn by
 chance. When the rule was changed nobody had seen an idea or a mark for any of them. The rows U1 to K2, O1 and O2 had been read by
 then (commit b766a76). They have nothing to do with it.
+
+
+**Measured, read once** (`runs/creative/fair_eleventh.json`, `fair_eleventh_lists.json`, `fair_eleventh_marked.json`,
+`fair_eleventh_unheard.json`, `rating_unasked_again.json`, `rating_actors.json`). All fifteen criteria are met. With L1 to L4 and
+B3, which stand as the ninth round read them, it is 20 of 20 for the first time. U2 is met by 0.002 only. That all fifteen would
+be met was put at 0.42. Nothing was changed in the engine afterwards.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| U1 | above 0 | +0.138 [0.071, 0.181] (4 of 4 objects above 0; 25.5% of the answers to its own object, 11.7% of those to others) | passes | less, 0.2 was expected |
+| U2 | 0.50 | 0.502 [0.276, 0.681] (4 cells of 4 objects; crowd 0.136, half of the people 0.272) | passes | less, 0.63 was expected |
+| U3 | above 0 | +0.094 [0.059, 0.129] (16.2% to 25.6%, 4 objects) | passes | yes |
+| U5 | above 0, on the eleven cells unread when the thinker was made the estimate | all marked cells +0.136 [0.068, 0.213] (501 ideas for 129 objects, as high by chance in 6 of 10,000 draws); the eleven +0.086 [-0.141, 0.363] (73 ideas for 9 objects); **the two new ones alone -0.238 [-0.277, -0.211]** (27 ideas) | passes | less, and not for the two new ones |
+| S1 | above 0 | 0.300 [0.181, 0.419] | passes | better |
+| S2 | above 0 | 0.079 [0.028, 0.116] | passes | yes |
+| S3 | above 0 | 0.016 [0.011, 0.021] (139 objects, above 0 for 97); the two alone 0.029 [0.020, 0.039] | passes | yes |
+| S4 | above 0 | 0.028 [0.016, 0.039] (139 objects, above 0 for 98); the two alone 0.090 [0.076, 0.104] | passes | yes |
+| K1 | 0.66 to 0.81; above 0.98; below 0.02 | 0.761; 0.996; 0.008 (29 objects) | passes | yes |
+| K2 | interval below 1; 0.97 to 1.03 | 0.990 [0.986, 0.993]; 0.985 | passes | yes |
+| O1 | inside, above 0 where people are, in both ways | +0.0062, at people's places +0.0064, people +0.0084 [0.0038, 0.0206]; over lists people [0.006, 0.011], crowd [0.005, 0.007] and [0.006, 0.007] (16 objects, 2,266 lists) | passes | less of both, 0.014 was expected |
+| O2 | the same | +0.0235, at people's places +0.0204, people +0.0212 [0.0141, 0.0285]; over lists people [0.017, 0.026], crowd [0.023, 0.025] and [0.019, 0.022] (16 objects, 1,912 lists) | passes | yes |
+| B1 | 0.70 | 0.793 [0.743, 0.843] (200 ideas for 25 objects; the raters agree by 0.52) | passes | a little less, 0.83 was expected |
+| B2 | 0 or more, twice | +1.01 [0.81, 1.19]; 0.64 for people's 0.415, +0.225 [0.14, 0.32] (100 ideas and 200 answers for 10 objects) | passes | better |
+| B4 | within 0.10 | -0.021 [-0.069, 0.028] | passes | yes |
+
+The tenth round's engine on the same answers and in the same blind lists (`fair_before.json`):
+
+| | the engine of the tenth round | the engine of this round | people |
+|---|---|---|---|
+| U1 | +0.103 [0.076, 0.130] | +0.138 [0.071, 0.181] | |
+| U2 | 0.380 [0.292, 0.462] | 0.502 [0.276, 0.681] | |
+| U3 | +0.065 [0.054, 0.079] | +0.094 [0.059, 0.129] | |
+| U4 likeness of what crowd and people say | 0.486 | 0.596 | |
+| the crowd's list, more than the popular one | +0.047 [0.006, 0.087] | +0.093 [0.053, 0.134] | |
+| U5, all marked cells | +0.162 [0.078, 0.241] | +0.136 [0.068, 0.213] | |
+| U5, the two new objects | -0.112 [-0.125, -0.101] | -0.238 [-0.277, -0.211] | |
+| O1, one after another and at people's places | +0.0065, +0.0058 | +0.0062, +0.0064 | +0.0084 |
+| O2, one after another and at people's places | +0.0239, +0.0206 | +0.0235, +0.0204 | +0.0212 |
+| B1 | 0.755 [0.683, 0.828] | 0.793 [0.743, 0.843] | |
+| B2 more original, in people's spreads | +0.91 [0.72, 1.09] | +1.01 [0.81, 1.19] | 0 |
+| B2 works and more original than people's mean | 0.68 [0.60, 0.76] | 0.64 [0.54, 0.73] | 0.415 [0.36, 0.465] |
+
+**The crowd knows more of an object than before. The thinker is no better than before.** What was changed was meant for U2, and
+there it is 0.12 more on the same answers. Of what the thinker says more works for the 25 objects, by 0.038 [-0.020, 0.098], which
+chance could give as well. By people's marks its ideas are not more original than before, and against people's answers a few less
+of them are both.
+
+In the list of B1 the things most often said of any object work in 0.695 of the cases and the first ideas of simulated people in
+0.702.
+
+By who wrote the lists, without a mark. Bold is outside people's interval.
+
+| | people | crowd, one after another | crowd, at people's places |
+|---|---|---|---|
+| O1, ten English objects of the tenth round, 1,140 lists | +0.0164 [0.0071, 0.0271] | +0.0129 | +0.0103 |
+| O1, five Chinese ones, 439 lists | +0.0059 [-0.0036, 0.0154] | **+0.0196** | +0.0150 |
+| O1, hanger, 211 lists | +0.0096 [-0.0022, 0.0212] | +0.0172 | +0.0119 |
+| O1, can, 476 lists | +0.0025 [0.0000, 0.0051] | +0.0013 | +0.0018 |
+| O2, ten English objects of the tenth round, 981 lists | +0.0318 [0.0246, 0.0391] | +0.0262 | **+0.0227** |
+| O2, five Chinese ones, 330 lists | -0.0010 [-0.0221, 0.0137] | **+0.0289** | **+0.0252** |
+| O2, hanger, 161 lists | +0.0099 [-0.0072, 0.0277] | +0.0173 | +0.0151 |
+| O2, can, 440 lists | +0.0185 [0.0118, 0.0251] | +0.0169 | +0.0160 |
+
+What the numbers do not say:
+
+- **U2 is met by a hair.** It is 0.48 for the frisbee, 0.68 for bubble wrap, 0.68 for the hanger and 0.14 for the Polish
+  children's can. The four differ so much that the interval reaches from 0.28 to 0.68.
+- **It hangs on the draw of the simulated people as well.** They are a thousand, drawn by chance and always the same. I asked
+  ten other thousands afterwards. They give U2 from 0.457 to 0.576, 0.528 on the average, and eight of the ten reach 0.50. The
+  same done with the tenth's engine on the tenth's answers gives 0.491 to 0.529, 0.509 on the average, and eight of ten as well.
+  So neither that miss, by 0.013, nor this pass, by 0.002, is sharper than the draw. Both stay as they were read. The difference
+  between the engines does not hang on it. With ten such thousands the tenth's engine has 0.322 to 0.401 on the answers of this
+  round, and the two never meet.
+- **A part of the low can is the reading.** The Polish words are named through ConceptNet, and that gives mug, flowerpot and
+  receptacle where the crowd says cup, planter and container. Taken for one word each, the can has 0.42 for 0.14 and U2 would be
+  0.56. The rest is that children of seven to eleven make a car, a castle, a telephone or a rocket out of a can, and the crowd
+  does not. This was found after the reading.
+- **For a frisbee and for bubble wrap the thinker's ideas are marked lower than what people named is on the average.** U5 asks
+  for all marked cells, and so it is met, but for these two objects alone it would be missed. The zero is the mean over all the
+  different things, 487 for the frisbee and 397 for bubble wrap. Two thirds of them were said once or twice, and what is rare is
+  marked high. So the zero lies 0.50 and 0.37 spreads above the mean answer, and against that the thinker has +0.29 and +0.10.
+  It is no excuse for the hat. The thinker offers it for a frisbee, 134 of 4,012 answers say it, only the plate is said more
+  often, and the judges marked it among the lowest. The memory did not know that people think of it so easily.
+- **O1 and O2 are met by the mixture of all lists**, as in the tenth round. The ten English objects and the five Chinese ones
+  have been read before for what people do. New are the hanger and the can, and for these two the crowd is inside in both ways.
+- **Twenty of twenty is a sum over rounds.** Fifteen were asked now. Five were asked in the ninth round, and what the engine
+  says there is the same to the last digit. This was the sixth try after a miss. Each engine was made with the misses of the one
+  before in view, and with every try a pass by luck gets likelier, too.

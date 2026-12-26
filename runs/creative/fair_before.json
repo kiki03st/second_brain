@@ -3486,5 +3486,615 @@
     }
    }
   }
+ },
+ "eleventh round, eleventh part": {
+  "uses": {
+   "U1 the difference": {
+    "f9bb02c": [
+     0.1031,
+     0.0761,
+     0.13,
+     4,
+     4
+    ],
+    "in use": [
+     0.1378,
+     0.0706,
+     0.1815,
+     4,
+     4
+    ]
+   },
+   "U2 crowd, half of the people": {
+    "f9bb02c": [
+     0.1032,
+     0.2718
+    ],
+    "in use": [
+     0.1364,
+     0.2718
+    ]
+   },
+   "U2 part": {
+    "f9bb02c": [
+     0.3797,
+     0.2917,
+     0.4618
+    ],
+    "in use": [
+     0.5017,
+     0.2761,
+     0.681
+    ]
+   },
+   "covers": {
+    "f9bb02c": {
+     "crowd": 0.2081,
+     "popular": 0.1616,
+     "both": 0.2265
+    },
+    "in use": {
+     "crowd": 0.2549,
+     "popular": 0.1616,
+     "both": 0.2557
+    }
+   },
+   "U3 both, more than the popular alone": {
+    "f9bb02c": [
+     0.0649,
+     0.0541,
+     0.0793
+    ],
+    "in use": [
+     0.0941,
+     0.0594,
+     0.1287
+    ]
+   },
+   "the crowd, more than the popular": {
+    "f9bb02c": [
+     0.0465,
+     0.0059,
+     0.0871
+    ],
+    "in use": [
+     0.0933,
+     0.053,
+     0.1336
+    ]
+   },
+   "U4 likeness": {
+    "f9bb02c": [
+     0.4859,
+     0.3593,
+     0.592
+    ],
+    "in use": [
+     0.5964,
+     0.4113,
+     0.7348
+    ]
+   },
+   "the same thing is said by the crowd and a person, by two people, by two of the crowd": {
+    "f9bb02c": [
+     0.0068,
+     0.0124,
+     0.0159
+    ],
+    "in use": [
+     0.0089,
+     0.0124,
+     0.0181
+    ]
+   }
+  },
+  "thinker": {
+   "share of the ideas": {
+    "f9bb02c": 0.675,
+    "in use": 0.675
+   },
+   "U5 above any thing people named": {
+    "f9bb02c": [
+     -0.1124,
+     -0.1248,
+     -0.1009
+    ],
+    "in use": [
+     -0.2381,
+     -0.2771,
+     -0.2113
+    ]
+   }
+  }
+ },
+ "eleventh round, lists part": {
+  "order": {
+   "O1 change with every idea": {
+    "f9bb02c": {
+     "people, marks": {
+      "over objects": [
+       0.0158,
+       0.0031,
+       0.0282
+      ],
+      "over lists": [
+       0.0158,
+       0.0052,
+       0.0263
+      ],
+      "objects, lists": [
+       5,
+       984
+      ],
+      "by object": {
+       "balloon": 0.0169,
+       "bottle": 0.0167,
+       "chopstick": 0.0216,
+       "credit card": 0.0238,
+       "tape": -0.0016
+      }
+     },
+     "people, the engine's estimate": {
+      "over objects": [
+       0.0084,
+       0.0038,
+       0.0206
+      ],
+      "over lists": [
+       0.0084,
+       0.0061,
+       0.0107
+      ],
+      "objects, lists": [
+       16,
+       2266
+      ],
+      "by object": {
+       "balloon": 0.0152,
+       "book": -0.0009,
+       "bottle": 0.0051,
+       "brick": 0.0447,
+       "can": 0.0025,
+       "chopstick": 0.0111,
+       "credit card": -0.0043,
+       "fork": 0.0081,
+       "hanger": 0.0096,
+       "pants": 0.0259,
+       "rope": 0.0271,
+       "shoe": 0.0117,
+       "shovel": 0.0068,
+       "table": 0.0107,
+       "tape": 0.0049,
+       "tire": 0.028
+      }
+     },
+     "simulated people, the engine's estimate": {
+      "over objects": [
+       0.0065,
+       0.0035,
+       0.0186
+      ],
+      "over lists": [
+       0.0065,
+       0.0058,
+       0.0071
+      ],
+      "objects, lists": [
+       16,
+       45320
+      ],
+      "by object": {
+       "balloon": 0.0125,
+       "book": 0.0148,
+       "bottle": -0.0014,
+       "brick": 0.0384,
+       "can": 0.0026,
+       "chopstick": 0.0104,
+       "credit card": 0.0997,
+       "fork": 0.0155,
+       "hanger": 0.0156,
+       "pants": 0.002,
+       "rope": 0.005,
+       "shoe": 0.0011,
+       "shovel": 0.0072,
+       "table": 0.0237,
+       "tape": 0.0085,
+       "tire": 0.0037
+      }
+     },
+     "simulated people at people's places, the engine's estimate": {
+      "over objects": [
+       0.0058,
+       0.0034,
+       0.0136
+      ],
+      "over lists": [
+       0.0058,
+       0.0053,
+       0.0063
+      ],
+      "objects, lists": [
+       16,
+       45320
+      ],
+      "by object": {
+       "balloon": 0.0068,
+       "book": 0.011,
+       "bottle": 0.0009,
+       "brick": 0.0247,
+       "can": 0.0022,
+       "chopstick": 0.009,
+       "credit card": 0.0564,
+       "fork": 0.0115,
+       "hanger": 0.0106,
+       "pants": 0.0061,
+       "rope": 0.005,
+       "shoe": 0.0023,
+       "shovel": 0.005,
+       "table": 0.0178,
+       "tape": -0.001,
+       "tire": 0.0039
+      }
+     }
+    },
+    "in use": {
+     "people, marks": {
+      "over objects": [
+       0.0158,
+       0.0031,
+       0.0282
+      ],
+      "over lists": [
+       0.0158,
+       0.0052,
+       0.0263
+      ],
+      "objects, lists": [
+       5,
+       984
+      ],
+      "by object": {
+       "balloon": 0.0169,
+       "bottle": 0.0167,
+       "chopstick": 0.0216,
+       "credit card": 0.0238,
+       "tape": -0.0016
+      }
+     },
+     "people, the engine's estimate": {
+      "over objects": [
+       0.0084,
+       0.0038,
+       0.0206
+      ],
+      "over lists": [
+       0.0084,
+       0.0061,
+       0.0107
+      ],
+      "objects, lists": [
+       16,
+       2266
+      ],
+      "by object": {
+       "balloon": 0.0152,
+       "book": -0.0009,
+       "bottle": 0.0051,
+       "brick": 0.0447,
+       "can": 0.0025,
+       "chopstick": 0.0111,
+       "credit card": -0.0043,
+       "fork": 0.0081,
+       "hanger": 0.0096,
+       "pants": 0.0259,
+       "rope": 0.0271,
+       "shoe": 0.0117,
+       "shovel": 0.0068,
+       "table": 0.0107,
+       "tape": 0.0049,
+       "tire": 0.028
+      }
+     },
+     "simulated people, the engine's estimate": {
+      "over objects": [
+       0.0062,
+       0.0028,
+       0.02
+      ],
+      "over lists": [
+       0.0062,
+       0.0054,
+       0.0069
+      ],
+      "objects, lists": [
+       16,
+       45320
+      ],
+      "by object": {
+       "balloon": 0.0206,
+       "book": 0.0216,
+       "bottle": -0.0001,
+       "brick": 0.0383,
+       "can": 0.0013,
+       "chopstick": 0.0056,
+       "credit card": 0.1298,
+       "fork": 0.0123,
+       "hanger": 0.0172,
+       "pants": 0.0094,
+       "rope": 0.0075,
+       "shoe": 0.0015,
+       "shovel": 0.0128,
+       "table": 0.0149,
+       "tape": 0.0001,
+       "tire": -0.0032
+      }
+     },
+     "simulated people at people's places, the engine's estimate": {
+      "over objects": [
+       0.0064,
+       0.0034,
+       0.0155
+      ],
+      "over lists": [
+       0.0064,
+       0.0059,
+       0.007
+      ],
+      "objects, lists": [
+       16,
+       45320
+      ],
+      "by object": {
+       "balloon": 0.0133,
+       "book": 0.0138,
+       "bottle": 0.0028,
+       "brick": 0.0275,
+       "can": 0.0018,
+       "chopstick": 0.0081,
+       "credit card": 0.0763,
+       "fork": 0.0144,
+       "hanger": 0.0119,
+       "pants": 0.0109,
+       "rope": 0.0063,
+       "shoe": 0.0035,
+       "shovel": 0.0091,
+       "table": 0.0121,
+       "tape": 0.0028,
+       "tire": -0.0033
+      }
+     }
+    }
+   },
+   "O2 next to each other, more alike than farther apart": {
+    "f9bb02c": {
+     "people": {
+      "over objects": [
+       0.0212,
+       0.0141,
+       0.0285
+      ],
+      "over lists": [
+       0.0212,
+       0.0167,
+       0.0258
+      ],
+      "objects, lists": [
+       16,
+       1912
+      ],
+      "by object": {
+       "balloon": 0.0034,
+       "book": 0.0279,
+       "bottle": 0.0235,
+       "brick": 0.0344,
+       "can": 0.0185,
+       "chopstick": 0.0053,
+       "credit card": 0.0003,
+       "fork": 0.0356,
+       "hanger": 0.0099,
+       "pants": 0.032,
+       "rope": 0.0339,
+       "shoe": 0.036,
+       "shovel": 0.0335,
+       "table": 0.0234,
+       "tape": -0.0433,
+       "tire": 0.0221
+      }
+     },
+     "simulated people": {
+      "over objects": [
+       0.0239,
+       0.0203,
+       0.0287
+      ],
+      "over lists": [
+       0.0239,
+       0.0228,
+       0.0249
+      ],
+      "objects, lists": [
+       16,
+       33540
+      ],
+      "by object": {
+       "balloon": 0.0239,
+       "book": 0.0298,
+       "bottle": 0.0229,
+       "brick": 0.0277,
+       "can": 0.0173,
+       "chopstick": 0.0414,
+       "credit card": 0.0432,
+       "fork": 0.0291,
+       "hanger": 0.0144,
+       "pants": 0.0339,
+       "rope": 0.0213,
+       "shoe": 0.015,
+       "shovel": 0.0291,
+       "table": 0.0258,
+       "tape": 0.0303,
+       "tire": 0.0283
+      }
+     },
+     "simulated people at people's places": {
+      "over objects": [
+       0.0206,
+       0.0175,
+       0.0247
+      ],
+      "over lists": [
+       0.0206,
+       0.0195,
+       0.0216
+      ],
+      "objects, lists": [
+       16,
+       38460
+      ],
+      "by object": {
+       "balloon": 0.0242,
+       "book": 0.0221,
+       "bottle": 0.0211,
+       "brick": 0.0255,
+       "can": 0.0154,
+       "chopstick": 0.0386,
+       "credit card": 0.0312,
+       "fork": 0.0217,
+       "hanger": 0.0123,
+       "pants": 0.0304,
+       "rope": 0.016,
+       "shoe": 0.0117,
+       "shovel": 0.0204,
+       "table": 0.0221,
+       "tape": 0.0229,
+       "tire": 0.0268
+      }
+     }
+    },
+    "in use": {
+     "people": {
+      "over objects": [
+       0.0212,
+       0.0141,
+       0.0285
+      ],
+      "over lists": [
+       0.0212,
+       0.0167,
+       0.0258
+      ],
+      "objects, lists": [
+       16,
+       1912
+      ],
+      "by object": {
+       "balloon": 0.0034,
+       "book": 0.0279,
+       "bottle": 0.0235,
+       "brick": 0.0344,
+       "can": 0.0185,
+       "chopstick": 0.0053,
+       "credit card": 0.0003,
+       "fork": 0.0356,
+       "hanger": 0.0099,
+       "pants": 0.032,
+       "rope": 0.0339,
+       "shoe": 0.036,
+       "shovel": 0.0335,
+       "table": 0.0234,
+       "tape": -0.0433,
+       "tire": 0.0221
+      }
+     },
+     "simulated people": {
+      "over objects": [
+       0.0235,
+       0.0199,
+       0.0289
+      ],
+      "over lists": [
+       0.0235,
+       0.0225,
+       0.0246
+      ],
+      "objects, lists": [
+       16,
+       33540
+      ],
+      "by object": {
+       "balloon": 0.0199,
+       "book": 0.0268,
+       "bottle": 0.0213,
+       "brick": 0.0256,
+       "can": 0.0169,
+       "chopstick": 0.0426,
+       "credit card": 0.0475,
+       "fork": 0.0329,
+       "hanger": 0.0173,
+       "pants": 0.0333,
+       "rope": 0.0256,
+       "shoe": 0.0113,
+       "shovel": 0.0314,
+       "table": 0.0229,
+       "tape": 0.0244,
+       "tire": 0.0288
+      }
+     },
+     "simulated people at people's places": {
+      "over objects": [
+       0.0204,
+       0.0178,
+       0.0244
+      ],
+      "over lists": [
+       0.0204,
+       0.0193,
+       0.0215
+      ],
+      "objects, lists": [
+       16,
+       38460
+      ],
+      "by object": {
+       "balloon": 0.0205,
+       "book": 0.0248,
+       "bottle": 0.0162,
+       "brick": 0.0262,
+       "can": 0.016,
+       "chopstick": 0.0311,
+       "credit card": 0.0263,
+       "fork": 0.0268,
+       "hanger": 0.0151,
+       "pants": 0.0311,
+       "rope": 0.0179,
+       "shoe": 0.0118,
+       "shovel": 0.0214,
+       "table": 0.0198,
+       "tape": 0.0332,
+       "tire": 0.024
+      }
+     }
+    }
+   }
+  }
+ },
+ "eleventh round, marked part": {
+  "thinker": {
+   "share of the ideas": {
+    "f9bb02c": 0.1789,
+    "in use": 0.1519
+   },
+   "U5 above any thing people named": {
+    "f9bb02c": [
+     0.1617,
+     0.0776,
+     0.2407
+    ],
+    "in use": [
+     0.1361,
+     0.0684,
+     0.2129
+    ]
+   }
+  }
  }
 }
