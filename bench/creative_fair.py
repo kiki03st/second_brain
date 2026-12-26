@@ -1,15 +1,16 @@
-"""The yardsticks of the sixth to the tenth round of docs/bench/creativity_criteria.md: against people, on terms that are the
-same for everybody.
+"""The yardsticks of the sixth to the eleventh round of docs/bench/creativity_criteria.md: against people, on terms that are
+the same for everybody.
 
     python bench/creative_fair.py                      all of it on the choosing part, a rehearsal
     python bench/creative_fair.py uses thinker         some of it
     python bench/creative_fair.py --part books         likenesses out of the half of the books that may be read, to runs/creative/fair_books.json
     python bench/creative_fair.py --part control       people of the study that the tenth round reads, who had been read, to runs/creative/fair_control.json
-    python bench/creative_fair.py --part tenth         once, on what nobody had read, to runs/creative/fair_tenth.json
-    python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_tenth_marked.json
-    python bench/creative_fair.py --part unheard       what takes people's marks, on those that nobody had read when the thinker got its shape, to runs/creative/fair_tenth_unheard.json
-    python bench/creative_fair.py --part left          what simulated people say, once more on what the ninth round read, to runs/creative/fair_tenth_left.json,
-                                                       and in the same way --part unread, fresh and confirming on what the rounds before it read
+    python bench/creative_fair.py --part eleventh      once, on what nobody had read, to runs/creative/fair_eleventh.json
+    python bench/creative_fair.py --part lists         the order of ideas, in the lists of this round and of the tenth, to runs/creative/fair_eleventh_lists.json
+    python bench/creative_fair.py --part marked        what takes people's marks, on every answer that has one, to runs/creative/fair_eleventh_marked.json
+    python bench/creative_fair.py --part unheard       what takes people's marks, on those that nobody had read when the thinker got its shape, to runs/creative/fair_eleventh_unheard.json
+    python bench/creative_fair.py --part tenth         what simulated people say, once more on what the tenth round read, to runs/creative/fair_eleventh_tenth.json,
+                                                       and in the same way --part left, unread, fresh and confirming on what the rounds before it read
 
 A list of twenty things is worth the share of people's answers that name one of them. That share does not hang on how many
 answers there are, so small and large groups of people can be held side by side, and a list that knows nothing of the object
@@ -19,10 +20,10 @@ people of the same language name most for other objects; and, for likenesses, ea
 The sixth round confirmed on the 127 objects of the fourth, read a second time; on 53 beginnings nobody had read, 50 of them
 Spanish; and on what people wrote down in turn, 166 of them for a brick and a newspaper, 123 for tin cans and 101 for
 cardboard boxes. The seventh read the answers of `cr_fresh` and the last part of `cr_figures`, the eighth those of `cr_unread`,
-the ninth those of `cr_left` and `cr_books`, the tenth reads those of `cr_tenth`. What the rounds before measured stays as it
-is: fair_confirm.json is the record of the sixth, fair_fresh.json, fair_marked.json and fair_again.json are those of the
+the ninth those of `cr_left` and `cr_books`, the tenth those of `cr_tenth`, the eleventh reads those of `cr_eleventh`. What the
+rounds before measured stays as it is: fair_confirm.json is the record of the sixth, fair_fresh.json, fair_marked.json and fair_again.json are those of the
 seventh, fair_unread.json, fair_marks.json, fair_fresh_again.json and fair_confirm_again.json those of the eighth,
-fair_left.json and the fair_ninth_*.json those of the ninth.
+fair_left.json and the fair_ninth_*.json those of the ninth, fair_tenth.json and the fair_tenth_*.json those of the tenth.
 """
 
 import argparse
@@ -453,6 +454,8 @@ def written(part: str) -> dict[tuple[str, str], Line]:
     """By object and person. The marks of the Spanish set are two experts'. Those of the cans and boxes are no marks: a program
     counted how far every answer is from the one before. Nobody marked what the students of the fresh part wrote."""
     m, out = memory(), collections.defaultdict(list)
+    if part == "lists":  # those nobody had read when the ways to a use were first drawn by chance, in the tenth round
+        return NEW["tenth"].lists(m) | NEW["eleventh"].lists(m)
     if part in NEW and part != "fresh":
         return NEW[part].lists(m)
     english = lambda answer, object: i if (t := thing(answer, m.ids)) and t != object and (i := m.ids[t]) in m.things else None
@@ -574,13 +577,15 @@ PARTS = {  # what is measured on it, and where the numbers go
     "choosing": (tuple(MEASURES), "fair_rehearsal.json"),
     "books": (("figures",), "fair_books.json"),
     "control": (PEOPLE, "fair_control.json"),
-    "tenth": (("thinker", *PEOPLE), "fair_tenth.json"),
-    "confirming": (("uses", "order"), "fair_tenth_confirming.json"),
-    "fresh": (("uses", "order"), "fair_tenth_fresh.json"),
-    "unread": (("uses", "order"), "fair_tenth_unread.json"),
-    "left": (("uses", "order"), "fair_tenth_left.json"),
-    "marked": (("thinker", "stages"), "fair_tenth_marked.json"),
-    "unheard": (("thinker",), "fair_tenth_unheard.json"),
+    "eleventh": (("thinker", "uses", "stages", "readings"), "fair_eleventh.json"),
+    "lists": (("order",), "fair_eleventh_lists.json"),
+    "confirming": (("uses", "order"), "fair_eleventh_confirming.json"),
+    "fresh": (("uses", "order"), "fair_eleventh_fresh.json"),
+    "unread": (("uses", "order"), "fair_eleventh_unread.json"),
+    "left": (("uses", "order"), "fair_eleventh_left.json"),
+    "tenth": (("uses",), "fair_eleventh_tenth.json"),
+    "marked": (("thinker", "stages"), "fair_eleventh_marked.json"),
+    "unheard": (("thinker",), "fair_eleventh_unheard.json"),
 }
 AGAIN = ("choosing", "books", "control")  # these may be measured as often as one likes
 

@@ -8,8 +8,8 @@
 The rule for switching is how people leave a patch of their memory (marginal value theorem; Hills, Jones and Todd 2012).
 A patch runs dry: what one has said or thrown out keeps coming to mind and takes its turn for nothing (`Task.dry`). Who
 cannot leave it soon says little, and nothing that is hard to think of. Where it is known how often people take each way,
-chance picks the next one, be it the same again (`Task.often`). In people's lists two uses in a row came by one way in 40 of
-100 cases, where 23 would be chance; with the ways in turn it is 28 and 25 (docs/bench/creativity.md).
+chance picks the next one, be it the same again (`Task.often`). In people's lists two uses in a row came by one way in 39 of
+100 cases, where 24 would be chance; with the ways in turn it is 29 and 25 (docs/bench/creativity.md).
 With every switch search spreads out from the strongest links, as the brain looks farther afield when a task pays less
 (Aston-Jones and Cohen 2005). That is why people's first ideas are much alike and later ones are more original, in those
 who shift well (Wang et al. 2017). Before anything was found nothing pays less, so there search keeps to the strongest
@@ -35,7 +35,6 @@ Field = Mapping[int, float]  # things and how strongly they come to mind
 PULL = 38.0  # how much more easily something comes to mind when everyone says it after the thing before, one word after another
 WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch once something was found
 ROOT = 0.75  # how fast strength grows with the counts, 1 being as fast as they do
-NEAR = 6.0  # how much more easily something comes to mind that is neither the same nor unrelated
 TASTE = 1.0  # how far people are apart in what they think of a thing, on the scale of `soft` (docs/bench/creativity.md)
 
 
@@ -70,12 +69,12 @@ class Find:
     said: bool
 
 
-def strength(counts: Sequence[float], near: float, weights: Sequence[float] = (), pull: float = NEAR) -> float:
+def strength(counts: Sequence[float], alike: float, pull: float, weights: Sequence[float] = ()) -> float:
     """How strongly something comes to mind. Every cue multiplies what the others say (Hills, Jones and Todd 2012). The counts
-    do so by their geometric mean, or each by the power given for it, less and less the larger they are, and nearness of
-    meaning the most half way between unrelated and the same."""
+    do so by their geometric mean, or each by the power given for it, less and less the larger they are. How alike it is to
+    what one thinks about, in meaning or in looks, does so by its pull, the most half way between unrelated and the same."""
     counted = math.prod(n**w for n, w in zip(counts, weights, strict=True)) if weights else math.prod(counts) ** (ROOT / len(counts))
-    return counted * math.exp(pull * near * (1.0 - near))
+    return counted * math.exp(pull * alike * (1.0 - alike))
 
 
 def draw(field: Field, n: int, gain: float, rng: random.Random | None) -> list[int]:

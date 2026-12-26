@@ -1,6 +1,8 @@
 """The tools that make the memory of creative thinking, on a few words and sentences, and the benches that measure it."""
 
+import array
 import ast
+import base64
 import importlib
 import json
 import math
@@ -28,7 +30,7 @@ import creative_answers
 import ridge
 
 from brain.calc.creative import judge, liken, uses
-from brain.calc.creative.memory import Memory, blob, unit
+from brain.calc.creative.memory import Memory, blob, numbers, unit
 from brain.calc.creative.think import soft
 from brain.calc.creative.words import GRAMMAR, UNSAID
 
@@ -228,9 +230,9 @@ def test_a_phrase_tells_what_people_turn_the_thing_into(phrase, use):
 
 
 def test_people_are_asked_about_a_thing_by_more_than_its_name():
-    asked = lambda name: count_turned.asked(name, {"tire", "coffee table", "table", "doorstop"})
-    assert [asked(x) for x in ("tire", "old tires", "PersonX's coffee table", "door stop", "very old and quite rusty tire", "idea")] == [
-        "tire", "tire", "coffee table", "doorstop", None, None]
+    asked = lambda name: count_turned.asked(name, {"tire", "coffee table", "table", "doorstop"}, {"rubber band", "tires"})
+    assert [asked(x) for x in ("tire", "old tires", "PersonX's coffee table", "door stop", "very old and quite rusty tire", "idea", "strong rubber bands", "band")] == [
+        "tire", "tire", "coffee table", "doorstop", None, None, "rubber band", None]
 
 
 def test_what_conceptnet_says_word_for_word_is_left_out(memory_file):
@@ -266,7 +268,7 @@ def draft(tmp_path):
     # meaning as (heavy, hollow, soft)
     for word, v in {"brick": (9, 0, 0), "stone": (8, 1, 0), "book": (6, 0, 1), "jar": (1, 9, 0), "cup": (0, 9, 1), "scarf": (0, 0, 9), "iron": (9, 1, 1), "doorstop": (5, 0, 1), "vase": (1, 7, 0)}.items():
         m.word(word, vec=blob(unit(list(map(float, v)))), conc=5.0, noun=1.0)
-        m.db.execute("insert into thing values (?, 1, 0, 0, 0, 0)", (m.ids[word],))
+        m.db.execute("insert into thing values (?, 1, 0, 0, 0)", (m.ids[word],))
     return m
 
 
@@ -275,7 +277,7 @@ def tables(tmp_path, monkeypatch):
     """The tables of the repository, with these lines."""
 
     def write(**lines):
-        for name in ("SERVED", "TURNED", "SIMILES", "LIKENED", "POPULAR"):
+        for name in ("SERVED", "TURNED", "SIMILES", "LIKENED", "POPULAR", "LOOKS"):
             path = tmp_path / f"{name}.tsv"
             path.write_text("# where it comes from\n" + lines.get(name.lower(), ""), encoding="utf-8")
             monkeypatch.setattr(build_creative, name, path)
@@ -291,9 +293,34 @@ def test_the_tables_of_the_repository_are_read_without_their_notice(draft, tmp_p
     assert set(draft.db.execute("select thing, use, n from served where source = 'text' and thing in (?, ?)", (ids["brick"], ids["jar"]))) == {
         (ids["brick"], ids["doorstop"], 4), (ids["brick"], ids["vase"], 1), (ids["jar"], ids["vase"], 6)}
     assert draft.db.execute("select * from served where source = 'people'").fetchall() == [("people", ids["brick"], ids["vase"], 3)]
-    rare, jobs = zip(*(draft.db.execute("select rare, jobs from thing where word = ?", (ids[w],)).fetchone() for w in ("cup", "vase", "scarf", "iron")))
+    rare = [draft.db.execute("select rare from thing where word = ?", (ids[w],)).fetchone()[0] for w in ("cup", "vase", "scarf", "iron")]
     assert rare == pytest.approx((math.log(6 / 2), math.log(6 / 4), 0, 0))  # six things served as something, one as a cup and three as a vase
-    assert jobs == pytest.approx((math.log(3) * math.log(6 / 4), 0, math.log(2) * math.log(6 / 2), 0))
+    length = dict(draft.db.execute("select text, length from job join word on word.id = job.word"))
+    assert length.keys() == {"brick", "jar", "cup", "book", "stone", "scarf"}
+    assert (length["cup"], length["scarf"]) == pytest.approx((math.log(3) * math.log(6 / 4), math.log(2) * math.log(6 / 2)))
+
+
+def test_other_names_one_can_ask_about_are_heard_but_a_thing_keeps_every_way_to_write_it(draft):
+    here = dict(vec=blob([1.0, 0.0, 0.0]))
+    for word, known in {"bubble wrap": dict(conc=5.0), "teapot": dict(conc=5.0, noun=1.0), "tea pot": dict(conc=5.0), "tea": {}, "pot": {}, "shade": dict(conc=4.0, noun=1.0),
+                        "shades": dict(cat=6), "mend": dict(conc=4.0), "good idea": dict(conc=2.0)}.items():
+        draft.word(word, **here | known)
+    draft.db.commit()
+    memory = Memory(draft.path)
+    heard = {form: memory.texts[i] for form, i in count_served.forms(memory).items()}
+    want = {"bubble wrap": "bubble wrap", "bubble wraps": "bubble wrap", "teapot": "teapot", "tea pot": "teapot", "tea pots": "teapot", "shades": "shade", "bricks": "brick"}
+    assert heard | want == heard and not {"mend", "good idea", "tea", "pot"} & heard.keys()
+
+
+def test_what_is_no_thing_can_serve_as_one(draft, tmp_path, tables):
+    """One can ask about a rubber band, but nothing is turned into one."""
+    draft.word("rubber band", conc=0.0)
+    tables(served="rubber band\tscarf 3\nbrick\trubber band 9, vase 2\n", turned="rubber band\tscarf 1\n")
+    build_creative.served(draft, tmp_path)
+    ids = draft.ids
+    assert set(draft.db.execute("select * from served")) == {
+        ("people", ids["rubber band"], ids["scarf"], 1), ("text", ids["rubber band"], ids["scarf"], 3), ("text", ids["brick"], ids["vase"], 2)}
+    assert {i for i, in draft.db.execute("select word from job")} == {ids["rubber band"], ids["brick"]}
 
 
 def test_what_texts_compare_and_liken_is_read_for_the_words_the_memory_knows(draft, tmp_path, tables):
@@ -306,6 +333,40 @@ def test_how_popular_a_likeness_is_is_read_for_the_words_the_memory_knows(draft,
     tables(popular="stone\t30\nunknown\t9\njar\t2\n")
     build_creative.popular(draft, tmp_path)
     assert dict(draft.db.execute("select text, popular from thing join word on word.id = thing.word where popular > 0")) == {"stone": 30, "jar": 2}
+
+
+def test_what_things_look_like_is_read_for_the_words_the_memory_knows(draft, tmp_path, tables):
+    sides = lambda *numbers: base64.b64encode(array.array("b", numbers).tobytes()).decode()
+    tables(looks=f"jar\t{sides(-127, 0)}\nunknown\t{sides(127, 1)}\nvase\t{sides(-30, 40)}\n")
+    build_creative.looks(draft, tmp_path)
+    draft.db.commit()
+    assert {text: numbers(v) for text, v in draft.db.execute("select text, look.vec from look join word on word.id = look.word")} == {
+        "jar": pytest.approx([-1, 0]), "vase": pytest.approx([-0.6, 0.8])}
+
+
+def test_how_things_look_is_told_in_fewer_numbers():
+    np, embed_looks = pytest.importorskip("numpy"), importlib.import_module("embed_looks")
+    here = np.random.default_rng(1)
+    names = embed_looks.unit(here.normal(size=(40, 3)) @ here.normal(size=(3, 12)) + 5.0)  # they differ in three directions and share a fourth
+    shared = embed_looks.unit(names - names.mean(0))
+    told = embed_looks.shorter(names, 4)
+    assert told.dtype == np.int8 and told.shape == (40, 4) and (np.abs(told).max(1) == 127).all()
+    assert embed_looks.unit(told.astype(float)) @ embed_looks.unit(told.astype(float)).T == pytest.approx(shared @ shared.T, abs=0.02)
+
+
+def test_a_sentence_is_read_the_same_whatever_is_read_with_it():
+    np, embed_looks = pytest.importorskip("numpy"), importlib.import_module("embed_looks")
+    here, wide = np.random.default_rng(1), 24
+    some = lambda *shape: here.normal(size=shape).astype(np.float32) / 5
+    t = {"text_model.embeddings.token_embedding.weight": some(30, wide), "text_model.embeddings.position_embedding.weight": some(9, wide), "text_projection.weight": some(5, wide)}
+    layers = [f"text_model.encoder.layers.{k}." for k in range(embed_looks.LAYERS)]
+    sizes = {"layer_norm1": (wide,), "layer_norm2": (wide,), "mlp.fc1": (2 * wide, wide), "mlp.fc2": (wide, 2 * wide)} | {f"self_attn.{w}_proj": (wide, wide) for w in ("q", "k", "v", "out")}
+    for name, shape in {"text_model.final_layer_norm": (wide,)}.items() | {(at + part, shape) for at in layers for part, shape in sizes.items()}:
+        t |= {name + ".weight": some(*shape), name + ".bias": some(shape[0])}
+    short, long = [1, 7, 3, 2], [1, 9, 9, 4, 8, 5, 2]
+    assert embed_looks.read(t, [short, long]) == pytest.approx(np.concatenate([embed_looks.read(t, [short]), embed_looks.read(t, [long])]), abs=1e-5)
+    assert np.abs(embed_looks.read(t, [short]) - embed_looks.read(t, [[1, 3, 7, 2]])).max() > 1e-3  # the order counts
+    assert embed_looks.bump(np.array([-2.0, 0.0, 0.5])) == pytest.approx([x * (1 + math.erf(x / math.sqrt(2))) / 2 for x in (-2.0, 0.0, 0.5)], abs=1e-6)
 
 
 ADJECTIVES = """\
@@ -424,6 +485,20 @@ def test_what_works_and_what_makes_sense_is_learned_from_marks_with_what_goes_to
     assert sense["signs"].keys() == liken.clues(m, m.find("slow"), things[0]).keys()
     judge.mark.cache_clear()
     assert all(liken.works(m, m.find(q), m.find("tram")) > liken.works(m, m.find(q), m.find("cake")) for q in ("slow", "hard"))
+
+
+def test_which_looks_go_together_is_learned_as_well(seen):
+    """Raters here say yes when a thing is as round as the object or as edged, whatever they mean."""
+    round, edged = [1.0, 0.0], [0.0, 1.0]
+    look = {"brick": edged, "cake": round, "hat": round, "wall": edged, "hammer": edged, "bread": round, "cap": round, "house": edged, "anvil": edged, "dog": round}
+    m = seen(**look)
+    asked = ("brick", "cake", "hat", "wall")
+    marks = {(m.find(o), m.find(t), o): float(look[o] == look[t]) for o in asked for t in look if t != o}
+    m.about["works"] = works = build_creative.yes(m, marks, "works")
+    assert [len(side) for side in works["pairs"]] == [7] * 7 and works["signs"]["looks"] > 0
+    judge.mark.cache_clear()
+    say = lambda o, t: uses.odds(m, m.find(o), m.find(t))
+    assert say("hammer", "house") > 0 > say("hammer", "dog") and say("bread", "dog") > 0 > say("bread", "house")  # nobody was asked about these two
 
 
 def test_the_marks_are_read_for_the_words_the_memory_knows(likeness_file, tmp_path, monkeypatch):

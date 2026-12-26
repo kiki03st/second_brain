@@ -100,6 +100,7 @@ brain/data/
   creative/likened.tsv           generated: what is likened to what in web text, out of C4 (ODC-BY 1.0)
   creative/turned.tsv            generated: what people would turn a thing into, out of ATOMIC 2020 (CC-BY)
   creative/popular.tsv           generated: what people liken anything to, out of SCOPE (CC BY 2.0)
+  creative/looks.tsv             generated: what things look like, by their names, out of CLIP trained on LAION-2B (MIT)
   creative/rated.tsv             generated: how many blind raters, two language models, say that an object would do as a thing
   creative/rated_likes.tsv       generated: how many of them say that it makes sense to liken one thing to another
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
@@ -234,13 +235,14 @@ that the committed files match.
 
 ```
 python tools/fetch_creative.py         # reads 15 GB, keeps 1.3 GB of word norms, vectors and dictionaries in .cache/creative/src/
-python tools/build_creative.py         # .cache/creative/memory.sqlite, 10 minutes, 254 MB
+python tools/build_creative.py         # .cache/creative/memory.sqlite, 10 minutes, 262 MB
 python tools/fetch_creative.py --tests # the data of people that the benches check against
 python tools/count_served.py           # makes served.tsv again: reads 1,024 files of C4 as a stream, hours, needs a C compiler
 python tools/count_similes.py          # makes similes.tsv again, the same way
 python tools/count_likened.py          # makes likened.tsv again, the same way
 python tools/count_turned.py           # makes turned.tsv again, needs pyarrow
 python tools/count_popular.py          # makes popular.tsv again: reads 7 MB
+python tools/embed_looks.py            # makes looks.tsv again: reads 494 MB, 40 minutes, needs numpy and tokenizers
 python bench/creative_settings.py uses like # makes rated.tsv and rated_likes.tsv again out of runs/creative/
 ```
 
@@ -250,5 +252,8 @@ information from [C4](https://huggingface.co/datasets/allenai/c4), which is made
 [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). `turned.tsv` holds counts out of
 [ATOMIC 2020](https://github.com/allenai/comet-atomic-2020), which is licensed under CC-BY. `popular.tsv` holds counts out of
 [SCOPE](https://huggingface.co/datasets/CreativeLang/scope_simile_generation) (Chakrabarty, Muresan and Peng 2020), which is
-licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). How well the
-calculation does against people is in `docs/bench/creativity.md`.
+licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). `looks.tsv` holds 128 numbers for each word, out of the
+text half of [CLIP ViT-L/14 trained on LAION-2B](https://huggingface.co/laion/CLIP-ViT-L-14-laion2B-s32B-b82K), which is under
+the MIT license ([Radford and others 2021](https://proceedings.mlr.press/v139/radford21a.html),
+[Cherti and others 2023](https://arxiv.org/abs/2212.07143)). The model itself is read once to make the table and never when the
+command runs. How well the calculation does against people is in `docs/bench/creativity.md`.

@@ -100,7 +100,7 @@ def fields(memory: Memory, quality: int, topic: int | None = None) -> dict[str, 
     for way, word in (("quality", quality), ("topic", topic)):
         if word:
             counts, powers = [(cues[k], NEVER[k]) for k in COMES[way]], tuple(COMES[way].values())
-            strong = {t: strength([never + of.get(t, 0.0) for of, never in counts], memory.near(word, t), powers, NEAR[way]) for t in fits}
+            strong = {t: strength([never + of.get(t, 0.0) for of, never in counts], memory.near(word, t), NEAR[way], powers) for t in fits}
             out[way] = {t: strong[t] for t in sorted(strong, key=lambda t: (-strong[t], t))[:WIDE]}
     return out
 

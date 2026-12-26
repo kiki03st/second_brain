@@ -5,7 +5,7 @@
 Streams C4 (allenai/c4, English, 1,024 files of 319 MB) through `served.c`, which knows seven ways to say it ("use an old
 tire as a planter"). Nothing of the text is stored. The pairs found in each file stay in .cache/creative/served/, so a
 stopped run goes on where it was. Needs a C compiler, curl and the memory of `build_creative.py`, whose things it looks
-for.
+for, and whose other names of objects one can ask about.
 
 The table is committed, because it takes 327 GB to stream. After the comment one line per thing: the thing, a tab, and what
 it served as, each with the number of texts that say so, the most first.
@@ -28,8 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from build_creative import nameable
 from emit import CACHE
 
-from brain.calc.creative.memory import Memory
+from brain.calc.creative.memory import MADE, Memory
 from brain.calc.creative.words import GRAMMAR
+from brain.create import subject
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = "https://huggingface.co/datasets/allenai/c4/resolve/main/en/c4-train.{:05}-of-01024.json.gz"
@@ -52,10 +53,11 @@ def plurals(word: str) -> list[str]:
     return [word + ("es" if word.endswith(("s", "x", "z", "ch", "sh")) else "s")]
 
 
-def forms(memory: Memory) -> dict[str, int]:
-    """How each thing looks in text. A form that two things share belongs to the one whose plain name it is."""
-    names = {memory.texts[t]: t for t in nameable(memory.db) if "-" not in memory.texts[t]}
-    return names | {p: t for w, t in reversed(names.items()) for p in plurals(w) if p not in names}
+def others(memory: Memory) -> list[int]:
+    """What one can ask about besides the things and has a name of two words or was made by people: a "bubble wrap" and a
+    "rubber band" are no things only because nobody told what part of speech or how concrete they are."""
+    known = subject(memory, "uses")
+    return [i for i in memory.texts if (" " in memory.texts[i] or memory.cat[i] == MADE) and known(i) is not None]
 
 
 def halves(memory: Memory, known: dict[str, int]) -> dict[str, int]:
@@ -68,6 +70,17 @@ def halves(memory: Memory, known: dict[str, int]) -> dict[str, int]:
                 for form in (f"{first} {x}" for x in (last, *plurals(last))):
                     if form not in known:
                         out.setdefault(form, thing)
+    return out
+
+
+def forms(memory: Memory) -> dict[str, int]:
+    """How everything looks in text that is counted. A form that two share belongs to a thing before any other name, and to
+    the one whose plain name it is."""
+    out: dict[str, int] = {}
+    for some in (nameable(memory.db), others(memory)):
+        names = {memory.texts[t]: t for t in some if "-" not in memory.texts[t]}
+        names |= {p: t for w, t in reversed(names.items()) for p in plurals(w) if p not in names}
+        out = names | halves(memory, names) | out
     return out
 
 
@@ -100,8 +113,7 @@ def main() -> int:
     work.mkdir(parents=True, exist_ok=True)
     program, things = work / "served", work / "things.tsv"
     subprocess.run(["cc", "-O2", "-o", program, ROOT / "tools/served.c"], check=True)
-    known = forms(memory)
-    names = "".join(f"{t}\t{form}\n" for form, t in (known | halves(memory, known)).items())
+    names = "".join(f"{t}\t{form}\n" for form, t in forms(memory).items())
     if any(work.glob("*.pairs")) and things.read_text(encoding="utf-8") != names:
         raise SystemExit(f"{work}: made with other things than the memory has now, remove it to count again")
     things.write_text(names, encoding="utf-8")

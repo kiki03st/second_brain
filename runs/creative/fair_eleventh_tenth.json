@@ -1,0 +1,442 @@
+{
+ "uses": {
+  "cells, objects, answers": [
+   15,
+   14,
+   9716
+  ],
+  "covers of its object, of the others": [
+   0.2755,
+   0.0961
+  ],
+  "U1 the difference": [
+   0.1794,
+   0.1403,
+   0.2184,
+   14,
+   14
+  ],
+  "U2 large cells, objects": [
+   15,
+   14
+  ],
+  "U2 crowd, half of the people": [
+   0.1787,
+   0.3262
+  ],
+  "U2 part": [
+   0.5479,
+   0.4176,
+   0.6774
+  ],
+  "U2 by object": {
+   "balloon": [
+    0.1605,
+    0.3301
+   ],
+   "bottle": [
+    0.1404,
+    0.3419
+   ],
+   "chopstick": [
+    0.0626,
+    0.28
+   ],
+   "credit card": [
+    0.1223,
+    0.4327
+   ],
+   "tape": [
+    0.0337,
+    0.3519
+   ],
+   "book": [
+    0.1574,
+    0.3468
+   ],
+   "brick": [
+    0.3217,
+    0.3873
+   ],
+   "fork": [
+    0.14,
+    0.3054
+   ],
+   "pants": [
+    0.3134,
+    0.3844
+   ],
+   "rope": [
+    0.2179,
+    0.3704
+   ],
+   "shoe": [
+    0.1621,
+    0.1791
+   ],
+   "shovel": [
+    0.221,
+    0.2498
+   ],
+   "table": [
+    0.2542,
+    0.3475
+   ],
+   "tire": [
+    0.1952,
+    0.2596
+   ]
+  },
+  "U3 cells, objects": [
+   15,
+   14
+  ],
+  "covers": {
+   "crowd": 0.2755,
+   "popular": 0.2078,
+   "both": 0.3136
+  },
+  "U3 both, more than the popular alone": [
+   0.1058,
+   0.0568,
+   0.1527
+  ],
+  "the crowd, more than the popular": [
+   0.0677,
+   0.0063,
+   0.1254
+  ],
+  "U4 likeness": [
+   0.5501,
+   0.3975,
+   0.6938
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.012,
+   0.0194,
+   0.0247
+  ],
+  "by language": {
+   "chinese": [
+    0.187,
+    0.0909,
+    5
+   ],
+   "english": [
+    0.3161,
+    0.0994,
+    10
+   ]
+  },
+  "ideas": {
+   "balloon": [
+    "decoration",
+    "decor",
+    "ball",
+    "gift",
+    "hat",
+    "prop",
+    "art",
+    "toy",
+    "pillow",
+    "weapon",
+    "ornament",
+    "sculpture",
+    "parachute",
+    "cushion",
+    "necklace",
+    "bowl",
+    "costume",
+    "game",
+    "bracelet",
+    "vase"
+   ],
+   "book": [
+    "guide",
+    "paper",
+    "gift",
+    "movie",
+    "note",
+    "decoration",
+    "weapon",
+    "pillow",
+    "doorstop",
+    "journal",
+    "money",
+    "tool",
+    "coaster",
+    "text",
+    "art",
+    "film",
+    "picture",
+    "calendar",
+    "album",
+    "paperweight"
+   ],
+   "bottle": [
+    "vase",
+    "weapon",
+    "candle",
+    "container",
+    "gift",
+    "decoration",
+    "lamp",
+    "cup",
+    "light",
+    "weight",
+    "planter",
+    "pot",
+    "drink",
+    "flower",
+    "art",
+    "box",
+    "glass",
+    "rattle",
+    "holder",
+    "paperweight"
+   ],
+   "brick": [
+    "wall",
+    "house",
+    "weapon",
+    "fort",
+    "doorstop",
+    "tower",
+    "paperweight",
+    "castle",
+    "weight",
+    "building",
+    "barrier",
+    "stone",
+    "sculpture",
+    "bed",
+    "pillow",
+    "bridge",
+    "garden",
+    "fire pit",
+    "walkway",
+    "box"
+   ],
+   "chopstick": [
+    "weapon",
+    "knife",
+    "spoon",
+    "tool",
+    "fork",
+    "stake",
+    "ornament",
+    "drumstick",
+    "wand",
+    "sword",
+    "fishing pole",
+    "instrument",
+    "baton",
+    "musical instrument",
+    "gift",
+    "flag",
+    "kindling",
+    "handle",
+    "house",
+    "marker"
+   ],
+   "credit card": [
+    "payment",
+    "money",
+    "cash",
+    "deposit",
+    "tool",
+    "gift",
+    "wallet",
+    "ticket",
+    "debit card",
+    "weapon",
+    "bookmark",
+    "debit",
+    "instrument",
+    "knife",
+    "necklace",
+    "earring",
+    "star",
+    "sword",
+    "coaster",
+    "art"
+   ],
+   "fork": [
+    "weapon",
+    "knife",
+    "spoon",
+    "tool",
+    "sword",
+    "chopstick",
+    "stick",
+    "instrument",
+    "jewelry",
+    "drumstick",
+    "holder",
+    "shovel",
+    "musical instrument",
+    "marker",
+    "screwdriver",
+    "bracelet",
+    "ring",
+    "decoration",
+    "hammer",
+    "necklace"
+   ],
+   "pants": [
+    "pillow",
+    "dress",
+    "blanket",
+    "clothes",
+    "skirt",
+    "bag",
+    "pajama",
+    "scarf",
+    "costume",
+    "quilt",
+    "rag",
+    "hat",
+    "rug",
+    "rope",
+    "clothing",
+    "cover",
+    "flag",
+    "outfit",
+    "belt",
+    "parachute"
+   ],
+   "rope": [
+    "whip",
+    "belt",
+    "bracelet",
+    "leash",
+    "necklace",
+    "hammock",
+    "tie",
+    "chain",
+    "decoration",
+    "toy",
+    "weapon",
+    "ring",
+    "basket",
+    "bow",
+    "strap",
+    "jewelry",
+    "swing",
+    "rug",
+    "fence",
+    "knot"
+   ],
+   "shoe": [
+    "weapon",
+    "toy",
+    "planter",
+    "hammer",
+    "hat",
+    "gift",
+    "decoration",
+    "glove",
+    "holder",
+    "costume",
+    "football",
+    "doorstop",
+    "mirror",
+    "pair",
+    "bookend",
+    "accessory",
+    "decor",
+    "boot",
+    "flowerpot",
+    "stamp"
+   ],
+   "shovel": [
+    "weapon",
+    "knife",
+    "tool",
+    "sword",
+    "spoon",
+    "hammer",
+    "sled",
+    "stick",
+    "instrument",
+    "castle",
+    "marker",
+    "lever",
+    "shield",
+    "doorstop",
+    "walking stick",
+    "chair",
+    "prop",
+    "measuring stick",
+    "axe",
+    "microphone"
+   ],
+   "table": [
+    "bed",
+    "desk",
+    "chair",
+    "surface",
+    "decoration",
+    "stand",
+    "bench",
+    "base",
+    "seat",
+    "decor",
+    "fort",
+    "sofa",
+    "shield",
+    "boat",
+    "house",
+    "space",
+    "stool",
+    "tray",
+    "ironing board",
+    "firewood"
+   ],
+   "tape": [
+    "belt",
+    "strap",
+    "headband",
+    "dress",
+    "bracelet",
+    "gift",
+    "paper",
+    "bow",
+    "guide",
+    "necklace",
+    "tie",
+    "mask",
+    "trim",
+    "wallet",
+    "weapon",
+    "sticker",
+    "bandage",
+    "costume",
+    "barrier",
+    "art"
+   ],
+   "tire": [
+    "planter",
+    "swing",
+    "sandal",
+    "toy",
+    "barrier",
+    "chair",
+    "jewelry",
+    "decoration",
+    "belt",
+    "shoe",
+    "bed",
+    "fuel",
+    "mat",
+    "table",
+    "sled",
+    "pot",
+    "wall",
+    "house",
+    "wheel",
+    "car"
+   ]
+  }
+ }
+}

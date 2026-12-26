@@ -8,7 +8,7 @@ import pytest
 
 from brain import DATA_DIR
 from brain.__main__ import main
-from brain.calc.creative.memory import INDEX, LAYOUT, SCHEMA, blob, unit
+from brain.calc.creative.memory import INDEX, LAYOUT, SCHEMA, Memory, blob, unit
 
 
 @pytest.fixture
@@ -97,8 +97,8 @@ def alter():
 
 
 JUDGES = {  # what they go by here, whatever they last learned from people
-    "new": {"start": -1.0, "signs": {"goes": -0.1, "common": -0.1, "solid": 0.1, "near": -0.6, "known": -1.2, "fits": -0.7, "much": 0.8}, "meaning": [0.0] * 5},
-    "works": {"start": 3.3, "signs": {"told": 0.3, "own": 2.0, "served": 0.6, "alike": 0.3, "turned": 0.4, "fits": 1.0, "common": -0.8}, "pairs": [[0.0] * 5] * 5},
+    "new": {"start": -1.0, "signs": {"goes": -0.1, "common": -0.1, "solid": 0.1, "near": -0.6, "looks": -0.3, "known": -1.2, "fits": -0.7, "much": 0.8}, "meaning": [0.0] * 5},
+    "works": {"start": 3.3, "signs": {"told": 0.3, "own": 2.0, "served": 0.6, "alike": 0.3, "turned": 0.4, "fits": 1.0, "looks": 0.5, "common": -0.8}, "pairs": [[0.0] * 5] * 5},
     "sense": {"start": 1.0, "signs": {"known": 0.3, "said": 0.3, "rather": 0.3, "nearer": 2.5, "close": -7.5}, "pairs": [[0.0] * 5] * 5},
 }
 EASY = {"anvil": 2.0, "doorstop": 1.0}  # what anything does as here, standard deviations above the average thing
@@ -122,9 +122,8 @@ def memory_file(tmp_path):
     db.executemany("insert into served values (?, ?, ?, ?)", [(who, ids[a], ids[b], n) for who, a, b, n in SERVED])
     told = [(a, b, n) for who, a, b, n in SERVED if who == "text"]
     rare = lambda t: math.log(40 / (1 + sum(b == t for _, b, _ in told)))  # as if forty things had served as something
-    db.executemany("insert into thing values (?, ?, ?, ?, ?, 0)", [
-        (ids[t], math.hypot(*profile(vectors[t])), rare(t), math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == t)), EASY.get(t, 0.0)) for t in THINGS
-    ])
+    db.executemany("insert into thing values (?, ?, ?, ?, 0)", [(ids[t], math.hypot(*profile(vectors[t])), rare(t), EASY.get(t, 0.0)) for t in THINGS])
+    db.executemany("insert into job values (?, ?)", [(ids[x], math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == x))) for x in {a for a, _, _ in told}])
     db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in {"layout": LAYOUT, "middle": middle, **JUDGES}.items()])
     db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in KOREAN.items()])
     db.executemany("insert into ko values (?, '명사', ?, ?, ?, '', ?, ?)", [(ko, level, sense, en, gloss, en) for ko, level, sense, en, gloss in SENSES])
@@ -137,6 +136,22 @@ def memory_file(tmp_path):
 
 
 @pytest.fixture
+def seen(memory_file, alter):
+    """The same memory when it knows what these look like. Its judges have not learned what a look tells yet."""
+    look, learned = "insert into look values ((select id from word where text = ?), ?)", "update about set value = ? where key = ?"
+
+    def run(**looks):
+        sides = len(next(iter(WORDS.values()))) + len(next(iter(looks.values()), ()))
+        wider = {"new": {"meaning": [0.0] * sides}, "works": {"pairs": [[0.0] * sides] * sides}}
+        return Memory(alter(
+            memory_file, *((look, (word, blob(unit(v)))) for word, v in looks.items()),
+            *((learned, (json.dumps(JUDGES[key] | more), key)) for key, more in wider.items()),
+        ))
+
+    return run
+
+
+@pytest.fixture
 def likeness_file(memory_file):
     """The small memory with what it takes to say what a slow train is like."""
     db = sqlite3.connect(memory_file)
@@ -145,7 +160,7 @@ def likeness_file(memory_file):
         (n, w, noun, cat, blob(unit(list(map(float, v))))) for n, (w, (noun, cat, v)) in enumerate(MORE.items(), first)
     ])
     ids = dict(db.execute("select text, id from word"))
-    db.executemany("insert into thing values (?, 1, 0, 0, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
+    db.executemany("insert into thing values (?, 1, 0, 0, 0)", [(ids[w],) for w, (noun, _, _) in MORE.items() if noun])
     db.executemany("insert into edge values (?, ?, ?, ?)", [(kind, ids[a], ids[b], w) for kind, a, b, w in LIKE])
     db.execute("insert into name values (?, '기차')", (ids["train"],))
     db.executemany("insert into ko values (?, ?, 1, ?, ?, '', ?, ?)", [(ko, pos, sense, en, gloss, en) for ko, pos, sense, en, gloss in QUALITIES])

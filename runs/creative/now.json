@@ -1,23 +1,23 @@
 {
  "judge": {
   "answers": 3390,
-  "B1 correlation": 0.5439,
+  "B1 correlation": 0.5534,
   "B1 95%": [
-   0.5144,
-   0.5718
+   0.5248,
+   0.5809
   ],
   "within objects": {
-   "bottle": 0.6599,
-   "pants": 0.6081,
-   "paperclip": 0.5806,
-   "shovel": 0.6376,
-   "spoon": 0.484
+   "bottle": 0.67,
+   "pants": 0.6309,
+   "paperclip": 0.5408,
+   "shovel": 0.6131,
+   "spoon": 0.5097
   },
   "bowl answers": 3379,
-  "B2 correlation": 0.3985,
+  "B2 correlation": 0.4173,
   "B2 95%": [
-   0.3724,
-   0.4235
+   0.3924,
+   0.4418
   ],
   "published judges": {
    "SemDis_MEAN": 0.1388,
@@ -162,10 +162,10 @@
    0.0504
   ],
   "simulated": 600,
-  "F1 model": 0.0047,
+  "F1 model": 0.0017,
   "F1 model 95%": [
-   0.0018,
-   0.0076
+   -0.0016,
+   0.005
   ]
  },
  "break": {
@@ -206,22 +206,22 @@
    ]
   },
   "G1 model": {
-   "uses and apart": 0.1488,
-   "apart and link": 0.1025,
-   "uses and link": 0.1834
+   "uses and apart": 0.1399,
+   "apart and link": 0.1392,
+   "uses and link": 0.176
   },
   "G1 model 95%": {
    "uses and apart": [
-    0.0884,
-    0.2101
+    0.0804,
+    0.2011
    ],
    "apart and link": [
-    0.0405,
-    0.1632
+    0.0789,
+    0.2001
    ],
    "uses and link": [
-    0.114,
-    0.2487
+    0.1132,
+    0.2399
    ]
   },
   "J3 inside": 2

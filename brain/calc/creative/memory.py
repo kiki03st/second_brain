@@ -15,11 +15,13 @@ from brain.calc.creative.words import GRAMMAR, singulars
 
 SCHEMA = """
 create table word (id integer primary key, text text unique, noun real, cat integer, freq real, conc real, vec blob);
+create table look (word integer primary key, vec blob);
 create table edge (kind text, a integer, b integer, w real, primary key (kind, a, b)) without rowid;
 create table use (word integer, text text, source text);
 create table ko (text text, pos text, level integer, sense integer, en text, gloss_en text, gloss_ko text, english text);
 create table name (word integer primary key, ko text);
-create table thing (word integer primary key, size real, rare real, jobs real, easy real, popular real);
+create table thing (word integer primary key, size real, rare real, easy real, popular real);
+create table job (word integer primary key, length real);
 create table served (source text, thing integer, use integer, n integer, primary key (source, thing, use)) without rowid;
 create table skill (action text primary key, vec blob, spread real);
 create table about (key text primary key, value text);
@@ -32,7 +34,7 @@ create index ko_text on ko (text);
 create index ko_en on ko (en);
 """
 
-LAYOUT = 9  # goes up when the tables or what stands in them change, so that an older file is told from a new one
+LAYOUT = 10  # goes up when the tables or what stands in them change, so that an older file is told from a new one
 Vector = list[float]
 SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
 MADE, ATTRIBUTE, PERSON = 6, 7, 18  # WordNet's fields of nouns for things people made, for colours, sizes and the like, and for people
@@ -69,19 +71,23 @@ class Memory:
             self.noun[i], self.cat[i], self.freq[i], self.conc[i] = known
         self.things: dict[int, float] = {}  # what an object could stand in for, with the size of what one can do with it
         self.rare: dict[int, float] = {}  # the fewer things served as it the more it tells
-        self.length: dict[int, float] = {}  # of the row of what it served as itself
         self.easy: dict[int, float] = {}  # how easily anything does as it: 0 is the average thing, 1 a standard deviation above it
         self.popular: dict[int, float] = {}  # in how many sentences of people anything at all is likened to it
-        for i, *known in self.db.execute("select word, size, rare, jobs, easy, popular from thing"):
-            self.things[i], self.rare[i], self.length[i], self.easy[i], self.popular[i] = known
+        for i, *known in self.db.execute("select word, size, rare, easy, popular from thing"):
+            self.things[i], self.rare[i], self.easy[i], self.popular[i] = known
+        self.length = dict(self.db.execute("select word, length from job"))  # of the row of what each object served as
         self.skills: dict[str, Vector] = {}
         self.spread: dict[str, float] = {}
         for action, v, spread in self.db.execute("select action, vec, spread from skill order by action"):
             self.skills[action], self.spread[action] = numbers(v), spread
         self.about = {k: json.loads(v) for k, v in self.db.execute("select key, value from about")}
+        seen = self.db.execute("select vec from look limit 1").fetchone()
+        self.nothing = [0.0] * len(self.about.get("middle", ())), [0.0] * len(numbers(seen[0]) if seen else ())  # no meaning, no looks
         self.out = lru_cache(maxsize=65536)(self._out)
         self.into = lru_cache(maxsize=65536)(self._into)
         self.vector = lru_cache(maxsize=65536)(self._vector)
+        self.look = lru_cache(maxsize=65536)(self._look)
+        self.whole = lru_cache(maxsize=65536)(self._whole)
         self.uses = lru_cache(maxsize=8192)(self._uses)
         self.served = lru_cache(maxsize=65536)(self._served)
         self.jobs = lru_cache(maxsize=256)(self._jobs)
@@ -107,6 +113,18 @@ class Memory:
         got = self.db.execute("select vec from word where id = ?", (i,)).fetchone()[0]
         return None if got is None else numbers(got)
 
+    def _look(self, i: int) -> Vector | None:
+        """What its pictures look like as a unit vector, or None when that is not known."""
+        got = self.db.execute("select vec from look where word = ?", (i,)).fetchone()
+        return numbers(got[0]) if got else None
+
+    def _whole(self, i: int) -> Vector:
+        return self.joined(self.vector(i), self.look(i))
+
+    def joined(self, meaning: Vector | None, look: Vector | None) -> Vector:
+        """What something means and, behind it, what it looks like. What is not known counts for nothing."""
+        return (meaning or self.nothing[0]) + (look or self.nothing[1])
+
     def _uses(self, i: int) -> tuple[str, ...]:
         return tuple(t for t, in self.db.execute("select distinct text from use where word = ?", (i,)))
 
@@ -115,12 +133,17 @@ class Memory:
         x, y = self.vector(a), self.vector(b)
         return 0.0 if x is None or y is None else math.sumprod(x, y)
 
-    def phrase(self, words: Iterable[str], skip: Iterable[str] = ()) -> Vector | None:
-        """The meaning of several words as one unit vector. Frequent words count less."""
-        skip = set(skip)
+    def looks(self, a: int, b: int) -> float | None:
+        """Cosine of two looks, None when one is not known."""
+        x, y = self.look(a), self.look(b)
+        return None if x is None or y is None else math.sumprod(x, y)
+
+    def phrase(self, words: Iterable[str], skip: Iterable[str] = (), known: Callable[[int], Vector | None] | None = None) -> Vector | None:
+        """The meaning of several words as one unit vector, or something else that is known of each. Frequent words count less."""
+        skip, known = set(skip), known or self.vector
         parts = []
         for w in words:
-            if w in GRAMMAR or w in skip or (i := self.find(w)) is None or (v := self.vector(i)) is None:
+            if w in GRAMMAR or w in skip or (i := self.find(w)) is None or (v := known(i)) is None:
                 continue
             share = 1 / (1 + 10 ** (self.freq[i] - 4))
             parts.append([share * x for x in v])
@@ -148,7 +171,7 @@ class Memory:
 
     @cached_property
     def served_by(self) -> dict[str, tuple[int, ...]]:
-        """The things each source knows a use of: "people" would turn them into something, "text" says what they served as."""
+        """The objects each source knows a use of: "people" would turn them into something, "text" says what they served as."""
         out: dict[str, tuple[int, ...]] = {}
         for source in ("people", "text"):
             rows = self.db.execute("select distinct thing from served where source = ? order by thing", (source,))
@@ -161,7 +184,7 @@ class Memory:
         return tuple(i for i, in self.db.execute("select distinct a from edge where kind = 'sim' order by a") if self.vector(i))
 
     def _served(self, source: str, thing: int) -> dict[int, int]:
-        """What the thing served as, with the number of texts or of people's answers that say so."""
+        """What the object served as, with the number of texts or of people's answers that say so."""
         return dict(self.db.execute("select use, n from served where source = ? and thing = ?", (source, thing)))
 
     def _jobs(self, thing: int) -> dict[int, float]:

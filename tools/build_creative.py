@@ -6,27 +6,31 @@ committed. Tables:
     word    id, text, noun, cat, freq, conc, vec      noun is the share of noun use, cat WordNet's field of the noun, freq
                                                       log10 of the count in 51 million words; Korean nouns come after the
                                                       English words and have a text only
+    look    word, vec                                 what the pictures of a thing look like
     edge    kind, a, b, w                             KINDS below
     use     word, text, source                        what a thing is for, as a phrase
     ko      text, pos, level, sense, en, gloss_en, gloss_ko, english   the Korean dictionary's senses
     name    word, ko                                  the Korean noun or adjective that dictionary and ConceptNet agree on most
-    thing   word, size, rare, jobs, easy, popular     what an object could be turned into; size of what one can do with it; the
-                                                      fewer things served as it the more that tells; length of the row of what
-                                                      it served as itself; how easily anything does as it; in how many
-                                                      sentences of people anything is likened to it
-    served  source, thing, use, n                     what the thing serves as or is turned into: in n answers of people who
-                                                      were asked what one can use it for, or in n texts on the web
+    thing   word, size, rare, easy, popular           what an object could be turned into; size of what one can do with it; the
+                                                      fewer objects served as it the more that tells; how easily anything does
+                                                      as it; in how many sentences of people anything is likened to it
+    served  source, thing, use, n                     what the object, a thing or another name one can ask about, serves as or
+                                                      is turned into: in n answers of people who were asked what one can use
+                                                      it for, or in n texts on the web
+    job     word, length                              length of the row of what the object served as in texts
     skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
                                                       far things spread along it
     about   key, value                                middle: mean meaning of the things; new: how original people find an idea,
-                                                      the start, the weight of every sign and the direction of meaning; works:
-                                                      whether an object does as a thing, the start, the weight of every sign
-                                                      and which side of the thing's meaning goes with which of the object's;
-                                                      sense: the same for whether it makes sense that a thing is so and so
+                                                      the start, the weight of every sign and the direction of meaning and of
+                                                      looks behind it; works: whether an object does as a thing, the start, the
+                                                      weight of every sign and which side of the thing's meaning and looks goes
+                                                      with which of the object's; sense: the same, without looks, for whether it
+                                                      makes sense that a thing is so and so
 """
 
 import argparse
 import array
+import base64
 import collections
 import csv
 import gzip
@@ -69,14 +73,16 @@ KINDS = {
     "anti": "the quality a is the opposite of the quality b",
 }
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, TURNED, SIMILES, LIKENED, POPULAR, RATED, RATED_LIKES = (
+SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, RATED, RATED_LIKES = (
     Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv"
-    for name in ("served", "turned", "similes", "likened", "popular", "rated", "rated_likes")
+    for name in ("served", "turned", "similes", "likened", "popular", "looks", "rated", "rated_likes")
 )
 SMALL = 10.0  # keeps the weights of originality small
 RATERS = 2  # who marked every idea
-# Whether an idea works and whether a likeness makes sense: the clues to it, and how freely the two meanings tell it, a clue being 1.
-YES = {"works": (uses.clues, 2.0), "sense": (liken.clues, 1.5)}
+# Whether an idea works and whether a likeness makes sense: the clues to it, and what tells of its two sides, `whole` being the
+# meaning and the looks.
+YES = {"works": (uses.clues, "whole"), "sense": (liken.clues, "vector")}
+FREELY = 1.5  # how freely the two sides tell it together, a clue being 1
 ANY = 100.0  # lets the start be anything
 OBJECTS = 40  # of the rated ones, by which it is told how easily anything does as a thing
 COMMON = 100  # an action needs this many normed things to get a direction
@@ -199,7 +205,7 @@ def similes(m: Draft, src: Path) -> None:
     """What is said to be as something as what, and what is likened to what, from the tables `count_similes.py` and
     `count_likened.py` made."""
     for kind, path in (("as", SIMILES), ("sim", LIKENED)):
-        for word, things in told(path, m.ids).items():
+        for word, things in told(path, m.ids, m.ids).items():
             m.edges.update(((kind, word, thing), n) for thing, n in things.items())
 
 
@@ -424,6 +430,14 @@ def store(m: Draft, got) -> None:
             m.db.execute("update word set vec = ? where id = ?", (blob(v), i))
 
 
+def looks(m: Draft, src: Path) -> None:
+    """What things look like, from the table `embed_looks.py` made."""
+    lines = (line.partition("\t") for line in LOOKS.read_text(encoding="utf-8").splitlines())
+    m.db.executemany("insert into look values (?, ?)", (
+        (m.ids[name], blob(unit(array.array("b", base64.b64decode(sides))))) for name, _, sides in lines if name in m.ids
+    ))
+
+
 def nameable(db: sqlite3.Connection) -> list[int]:
     """Nouns for what one can see or touch."""
     return [i for i, w, noun, conc in db.execute("select id, text, noun, conc from word where vec is not null order by id")
@@ -458,35 +472,35 @@ def skills(m: Draft, src: Path) -> None:
         shifted = [a - b for a, b in zip(vec[i], middle)]
         profile = [math.sumprod(w, shifted) for w in directions]
         squares = [s + x * x for s, x in zip(squares, profile)]
-        m.db.execute("insert into thing values (?, ?, 0, 0, 0, 0)", (i, math.hypot(*profile)))
+        m.db.execute("insert into thing values (?, ?, 0, 0, 0)", (i, math.hypot(*profile)))
     m.db.executemany("insert into skill values (?, ?, ?)", (
         (text[b], blob(w), math.sqrt(s / len(named))) for b, w, s in zip(actions, directions, squares)
     ))
 
 
-def told(path: Path, things: dict[str, int]) -> dict[int, dict[int, int]]:
-    """A table of the repository: what each thing serves as or is turned into, or what each quality is said of, and how many say so."""
+def told(path: Path, names: dict[str, int], things: dict[str, int]) -> dict[int, dict[int, int]]:
+    """A table of the repository: what each object serves as or is turned into, or what each quality is said of, and how many say so."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         name, _, uses = line.partition("\t")
-        if name in things:  # the notice at the top is no name
+        if name in names:  # the notice at the top is no name
             counts = (u.rpartition(" ") for u in uses.split(", "))
-            out[things[name]] = {things[use]: int(n) for use, _, n in counts if use in things}
+            out[names[name]] = {things[use]: int(n) for use, _, n in counts if use in things}
     return out
 
 
 def served(m: Draft, src: Path) -> None:
-    """What people would turn things into and what served as what in web text, from the tables `count_turned.py` and
+    """What people would turn objects into and what served as what in web text, from the tables `count_turned.py` and
     `count_served.py` made. No object stands in for a person, and nobody should be told to make a bomb, a noose or a drug."""
     m.db.executemany("delete from thing where word = ?", ((i,) for i in m.never))
+    names = {name: i for name, i in m.ids.items() if i not in m.never}
     things = {name: i for i, name in m.db.execute("select word, text from thing join word on word.id = thing.word")}
-    people, text = told(TURNED, things), told(SERVED, things)
+    people, text = (told(table, names, things) for table in (TURNED, SERVED))
     for source, rows in (("people", people), ("text", text)):
         m.db.executemany("insert into served values (?, ?, ?, ?)", ((source, x, y, n) for x, row in rows.items() for y, n in row.items()))
     rare = {y: math.log(len(text) / (1 + n)) for y, n in collections.Counter(y for row in text.values() for y in row).items()}
-    m.db.executemany("update thing set rare = ?, jobs = ? where word = ?", (
-        (rare.get(x, 0.0), math.hypot(*(math.log1p(n) * rare[y] for y, n in text.get(x, {}).items())), x) for x in things.values()
-    ))
+    m.db.executemany("update thing set rare = ? where word = ?", ((r, y) for y, r in rare.items()))
+    m.db.executemany("insert into job values (?, ?)", ((x, math.hypot(*(math.log1p(n) * rare[y] for y, n in row.items()))) for x, row in text.items()))
 
 
 def popular(m: Draft, src: Path) -> None:
@@ -508,11 +522,11 @@ def usefulness(m: Draft) -> None:
     marks = {"works": rated(memory, RATED), "sense": rated(memory, RATED_LIKES)}
     for key, shares in marks.items():
         memory.about[key] = yes(memory, shares, key)
-        m.db.execute("insert into about values (?, ?)", (key, json.dumps(memory.about[key])))
     asked = sorted({object for object, *_ in marks["works"]})
     asked = asked[:: max(1, len(asked) // OBJECTS)]
     mean = {t: math.fsum(uses.odds(memory, object, t) for object in asked) / len(asked) for t in memory.things}
     middle, wide = statistics.fmean(mean.values()), statistics.pstdev(mean.values())
+    m.db.executemany("insert into about values (?, ?)", ((key, json.dumps(memory.about[key])) for key in marks))  # only now: what is written may lock the reader out
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
 
 
@@ -532,10 +546,12 @@ def rated(memory: Memory, path: Path, mark: int = 0) -> dict[tuple[int, int, str
 
 
 def yes(memory: Memory, marks: dict[tuple[int, int, str], float], key: str) -> dict:
-    """What tells best how many raters say yes to a thing for what was asked about: the clues, and which side of the one meaning
-    goes with which side of the other. That is more numbers than marks, so it is learned by what the marks have in common."""
-    clues, freely = YES[key]
+    """What tells best how many raters say yes to a thing for what was asked about: the clues, and which side of the one goes with
+    which side of the other. That is more numbers than marks, so it is learned by what the marks have in common."""
+    clues, told = YES[key]
     asked, things = [k[0] for k in marks], [k[1] for k in marks]
+    none = [0.0] * len(memory.about["middle"])
+    sides = {i: getattr(memory, told)(i) or none for i in {*asked, *things}}
     found = [clues(memory, a, t) for a, t in zip(asked, things)]
     names, columns = list(found[0]), list(zip(*(c.values() for c in found)))
     middle, wide = [statistics.fmean(c) for c in columns], [statistics.pstdev(c) or 1.0 for c in columns]
@@ -543,21 +559,19 @@ def yes(memory: Memory, marks: dict[tuple[int, int, str], float], key: str) -> d
     table = [array.array("d", bytes(8 * len(rows))) for _ in rows]
     for i, (row, a, t) in enumerate(zip(rows, asked, things)):
         for j in range(i + 1):
-            table[i][j] = table[j][i] = ANY + math.sumprod(row, rows[j]) + freely**2 * memory.near(a, asked[j]) * memory.near(t, things[j])
+            alike = math.sumprod(sides[a], sides[asked[j]]) * math.sumprod(sides[t], sides[things[j]])
+            table[i][j] = table[j][i] = ANY + math.sumprod(row, rows[j]) + FREELY**2 * alike
     counts = ridge.odds(table, list(marks.values()))
     signs = {k: math.sumprod(counts, column) / s for k, column, s in zip(names, zip(*rows), wide)}
-    sides = len(memory.about["middle"])
-    goes = {a: [0.0] * sides for a in asked}  # for each that was asked about: the things, by how much their marks speak for it
+    goes = {a: [0.0] * len(sides[a]) for a in asked}  # for each that was asked about: the things, by how much their marks speak for it
     for a, t, n in zip(asked, things, counts):
-        if v := memory.vector(t):
-            goes[a] = [x + n * y for x, y in zip(goes[a], v)]
-    whose = {a: v for a in goes if (v := memory.vector(a))}
-    across = list(zip(*whose.values()))
-    pairs = [[round(freely**2 * math.sumprod(side, column), 5) for column in across] for side in zip(*(goes[a] for a in whose))]
+        goes[a] = [x + n * y for x, y in zip(goes[a], sides[t])]
+    across = list(zip(*(sides[a] for a in goes)))
+    pairs = [[round(FREELY**2 * math.sumprod(side, column), 5) for column in across] for side in zip(*goes.values())]
     return {"start": ANY * math.fsum(counts) - math.sumprod(signs.values(), middle), "signs": signs, "pairs": pairs}
 
 
-Answer = tuple[dict[str, float], list[float] | None, float, str | None]  # its signs, what it means, its mark, the thing it names
+Answer = tuple[dict[str, float], list[float], float, str | None]  # its signs, what it means and looks like, its mark, the thing it names
 
 
 @lru_cache(maxsize=1)
@@ -575,7 +589,7 @@ def marked(memory: Memory) -> dict[str, list[Answer]]:
     return out
 
 
-Named = tuple[list[list[float]], list[float], list[float]]  # for every thing its signs and its meaning in one row, its mark, what it weighs
+Named = tuple[list[list[float]], list[float], list[float]]  # for every thing its signs, its meaning and its looks in one row, its mark, what it weighs
 
 
 def named(memory: Memory, object: int, marks: Mapping[str, tuple[float, int]]) -> Named:
@@ -605,8 +619,8 @@ def by_raters(memory: Memory) -> dict[str, Named]:
 def original(memory: Memory, left: str | None = None) -> dict:
     """What tells the marks best, from all rated objects but those that are kept to check it, or from all but one more.
 
-    What the signs weigh and the direction of meaning come from the things people named, with people's marks, and from the ideas
-    blind raters were shown, with theirs, by one ridge regression within the objects. People marked few objects, raters many.
+    What the signs weigh and the direction of meaning and looks come from the things people named, with people's marks, and from the
+    ideas blind raters were shown, with theirs, by one ridge regression within the objects. People marked few objects, raters many.
     Things do not differ in how much is said, whole answers do: its weight and the start come from those.
     """
     objects = [o for o in marked(memory) if o != left and o not in KEPT]
@@ -627,7 +641,7 @@ def original(memory: Memory, left: str | None = None) -> dict:
     middles = []  # per object: how much is said, and what the rest foretells
     for o in objects:
         much = [found["much"] for found, _, _, _ in marked(memory)[o]]
-        rest = [math.fsum(w * found[k] for k, w in weight.items()) + (math.sumprod(meaning, v) if v else 0.0) for found, v, _, _ in marked(memory)[o]]
+        rest = [math.fsum(w * found[k] for k, w in weight.items()) + math.sumprod(meaning, v) for found, v, _, _ in marked(memory)[o]]
         middles.append((statistics.fmean(much), statistics.fmean(rest)))
         over += math.fsum((x - middles[-1][0]) * (mark - r + middles[-1][1]) for x, r, (_, _, mark, _) in zip(much, rest, marked(memory)[o]))
         across += math.fsum((x - middles[-1][0]) ** 2 for x in much)
@@ -644,7 +658,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, skills, served, popular):
+    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, looks, skills, served, popular):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

@@ -7,8 +7,8 @@
 What the crowd turns an object into is what 300 simulated people say, three ideas each. People are those of `cr_abroad`:
 answers in ten languages. The choosing part holds objects whose English answers were read in the rounds before, the
 confirming part all others. Nobody had read an answer about these, except for "book", which had been read in English.
-`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, `cr_unread`, `cr_left` and `cr_tenth`, too, which nobody had read
-before the seventh to the tenth round.
+`bench/creative_fair.py` measures some of this on the answers of `cr_fresh`, `cr_unread`, `cr_left`, `cr_tenth` and
+`cr_eleventh`, too, which nobody had read before the seventh to the eleventh round.
 
 Whether later ideas get more original (I5) is asked by `bench/creative_fair.py` now, on lists of known writers.
 """
@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 
 import cr_abroad
+import cr_eleventh
 import cr_fresh
 import cr_left
 import cr_tenth
@@ -49,8 +50,10 @@ MINUTE = 32  # turns
 LARGE = 100  # answers from which people's own twenty commonest things say something: of fifty people's things most were said once
 SEEN = 400  # cues the fill by meaning was fitted to
 CUTS = {"nothing": (), "search": ("text", "people", "broad"), "judge": ("judge",), "value": ("value",), "switch": ("switch",)}  # one way of searching is left
-NEW = {"fresh": cr_fresh, "unread": cr_unread, "left": cr_left, "tenth": cr_tenth.NEW, "control": cr_tenth.OLD}  # what nobody had read before the seventh to the tenth round, and people of the same study as the last who had been
-UNHEARD = ("left", "tenth")
+NEW = {  # what nobody had read before the seventh to the eleventh round, and people of the same study as the tenth's who had been
+    "fresh": cr_fresh, "unread": cr_unread, "left": cr_left, "tenth": cr_tenth.NEW, "eleventh": cr_eleventh.NEW, "control": cr_tenth.OLD,
+}
+UNHEARD = ("left", "tenth", "eleventh")
 Cell = tuple[str, str]  # a language and an object
 Things = tuple[int, ...]  # what an answer names, in up to three meanings
 mean = statistics.fmean
@@ -294,10 +297,10 @@ def minute(job: tuple[str, float, tuple[str, ...]]) -> list[list[tuple[float, fl
 
 
 def nobody_asked(part: str) -> set[str]:
-    """What is left without the parts that only help is asked of the simulated people alone. In the ninth and the tenth round,
-    where people answered about few objects, those of the blind list `unasked` are asked, too."""
+    """What is left without the parts that only help is asked of the simulated people alone. Since the ninth round people
+    answered about few objects, so those of the blind list `unasked` are asked, too."""
     listed = cr_data.SRC / "blind" / "unasked" / "key.json"
-    return {line["object"] for line in json.loads(listed.read_text(encoding="utf-8"))} if part in ("left", "tenth") else set()
+    return {line["object"] for line in json.loads(listed.read_text(encoding="utf-8"))} if part in UNHEARD else set()
 
 
 def measure_readings(pool, part: str) -> dict:

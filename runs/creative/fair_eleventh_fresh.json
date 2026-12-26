@@ -1,0 +1,626 @@
+{
+ "uses": {
+  "cells, objects, answers": [
+   15,
+   14,
+   10169
+  ],
+  "covers of its object, of the others": [
+   0.2825,
+   0.0815
+  ],
+  "U1 the difference": [
+   0.2009,
+   0.158,
+   0.249,
+   14,
+   14
+  ],
+  "U2 large cells, objects": [
+   14,
+   13
+  ],
+  "U2 crowd, half of the people": [
+   0.1891,
+   0.2871
+  ],
+  "U2 part": [
+   0.6587,
+   0.5602,
+   0.7444
+  ],
+  "U2 by object": {
+   "book": [
+    0.1615,
+    0.2616
+   ],
+   "can": [
+    0.2035,
+    0.2784
+   ],
+   "stick": [
+    0.0488,
+    0.1809
+   ],
+   "brick": [
+    0.1828,
+    0.2756
+   ],
+   "paperclip": [
+    0.2836,
+    0.3758
+   ],
+   "carrot": [
+    0.135,
+    0.1856
+   ],
+   "hammer": [
+    0.2021,
+    0.3091
+   ],
+   "pants": [
+    0.3577,
+    0.4193
+   ],
+   "sandal": [
+    0.1638,
+    0.2112
+   ],
+   "shovel": [
+    0.2123,
+    0.305
+   ],
+   "table": [
+    0.261,
+    0.3057
+   ],
+   "truck": [
+    0.0902,
+    0.2453
+   ],
+   "trumpet": [
+    0.1562,
+    0.3789
+   ]
+  },
+  "U3 cells, objects": [
+   15,
+   14
+  ],
+  "covers": {
+   "crowd": 0.2825,
+   "popular": 0.1612,
+   "both": 0.2949
+  },
+  "U3 both, more than the popular alone": [
+   0.1336,
+   0.0958,
+   0.1749
+  ],
+  "the crowd, more than the popular": [
+   0.1213,
+   0.0715,
+   0.1719
+  ],
+  "U4 likeness": [
+   0.6196,
+   0.5422,
+   0.7032
+  ],
+  "the same thing is said by the crowd and a person, by two people, by two of the crowd": [
+   0.0131,
+   0.0175,
+   0.0258
+  ],
+  "by language": {
+   "dutch": [
+    0.2514,
+    0.0504,
+    4
+   ],
+   "english": [
+    0.3067,
+    0.0787,
+    2
+   ],
+   "students": [
+    0.2876,
+    0.0975,
+    9
+   ]
+  },
+  "ideas": {
+   "belt": [
+    "bracelet",
+    "strap",
+    "necklace",
+    "chain",
+    "weapon",
+    "tie",
+    "tourniquet",
+    "headband",
+    "jewelry",
+    "accessory",
+    "purse",
+    "ring",
+    "dog collar",
+    "necktie",
+    "bag",
+    "gift",
+    "lasso",
+    "rope",
+    "dress",
+    "leash"
+   ],
+   "book": [
+    "guide",
+    "paper",
+    "gift",
+    "movie",
+    "note",
+    "decoration",
+    "weapon",
+    "pillow",
+    "doorstop",
+    "journal",
+    "money",
+    "tool",
+    "coaster",
+    "text",
+    "art",
+    "film",
+    "picture",
+    "calendar",
+    "album",
+    "paperweight"
+   ],
+   "brick": [
+    "wall",
+    "house",
+    "weapon",
+    "fort",
+    "doorstop",
+    "tower",
+    "paperweight",
+    "castle",
+    "weight",
+    "building",
+    "barrier",
+    "stone",
+    "sculpture",
+    "bed",
+    "pillow",
+    "bridge",
+    "garden",
+    "fire pit",
+    "walkway",
+    "box"
+   ],
+   "can": [
+    "drum",
+    "pot",
+    "planter",
+    "holder",
+    "container",
+    "vase",
+    "sculpture",
+    "candle",
+    "art",
+    "gift",
+    "box",
+    "toy",
+    "robot",
+    "cup",
+    "jewelry",
+    "stove",
+    "tin",
+    "lantern",
+    "hat",
+    "decoration"
+   ],
+   "carrot": [
+    "salad",
+    "cake",
+    "soup",
+    "side dish",
+    "snack",
+    "ingredient",
+    "juice",
+    "meal",
+    "sauce",
+    "smoothie",
+    "weapon",
+    "dessert",
+    "dish",
+    "stick",
+    "mask",
+    "strip",
+    "noodle",
+    "microphone",
+    "pie",
+    "medicine"
+   ],
+   "hammer": [
+    "weapon",
+    "tool",
+    "instrument",
+    "sword",
+    "lever",
+    "gun",
+    "paperweight",
+    "screwdriver",
+    "doorstop",
+    "gift",
+    "weight",
+    "drumstick",
+    "ruler",
+    "prop",
+    "knife",
+    "stopper",
+    "marker",
+    "ice pick",
+    "baton",
+    "handle"
+   ],
+   "pants": [
+    "pillow",
+    "dress",
+    "blanket",
+    "clothes",
+    "skirt",
+    "bag",
+    "pajama",
+    "scarf",
+    "costume",
+    "quilt",
+    "rag",
+    "hat",
+    "rug",
+    "rope",
+    "clothing",
+    "cover",
+    "flag",
+    "outfit",
+    "belt",
+    "parachute"
+   ],
+   "paperclip": [
+    "necklace",
+    "chain",
+    "hanger",
+    "jewelry",
+    "tool",
+    "hook",
+    "bookmark",
+    "ring",
+    "earring",
+    "bracelet",
+    "pin",
+    "fishhook",
+    "weapon",
+    "marker",
+    "belt",
+    "paperweight",
+    "holder",
+    "staple",
+    "house",
+    "magnet"
+   ],
+   "sandal": [
+    "shoe",
+    "toy",
+    "glove",
+    "weapon",
+    "gift",
+    "costume",
+    "hat",
+    "decoration",
+    "accessory",
+    "jewelry",
+    "pillow",
+    "planter",
+    "pair",
+    "footwear",
+    "hammer",
+    "holder",
+    "bookend",
+    "prop",
+    "slide",
+    "canvas"
+   ],
+   "shovel": [
+    "weapon",
+    "knife",
+    "tool",
+    "sword",
+    "spoon",
+    "hammer",
+    "sled",
+    "stick",
+    "instrument",
+    "castle",
+    "marker",
+    "lever",
+    "shield",
+    "doorstop",
+    "walking stick",
+    "chair",
+    "prop",
+    "measuring stick",
+    "axe",
+    "microphone"
+   ],
+   "stick": [
+    "weapon",
+    "sword",
+    "bridge",
+    "fire",
+    "baton",
+    "house",
+    "ornament",
+    "marker",
+    "picture frame",
+    "tool",
+    "bat",
+    "cane",
+    "fishing pole",
+    "teepee",
+    "prop",
+    "wand",
+    "knife",
+    "candle",
+    "gun",
+    "post"
+   ],
+   "table": [
+    "bed",
+    "desk",
+    "chair",
+    "surface",
+    "decoration",
+    "stand",
+    "bench",
+    "base",
+    "seat",
+    "decor",
+    "fort",
+    "sofa",
+    "shield",
+    "boat",
+    "house",
+    "space",
+    "stool",
+    "tray",
+    "ironing board",
+    "firewood"
+   ],
+   "truck": [
+    "weapon",
+    "car",
+    "billboard",
+    "transportation",
+    "taxi",
+    "robot",
+    "office",
+    "boat",
+    "house",
+    "prop",
+    "tool",
+    "bed",
+    "bus",
+    "transport",
+    "machine",
+    "ambulance",
+    "display",
+    "driver",
+    "room",
+    "planter"
+   ],
+   "trumpet": [
+    "instrument",
+    "lamp",
+    "horn",
+    "weapon",
+    "sound",
+    "tool",
+    "sword",
+    "musical instrument",
+    "noise",
+    "decoration",
+    "signal",
+    "hammer",
+    "drum",
+    "alarm",
+    "sculpture",
+    "gift",
+    "baton",
+    "guitar",
+    "planter",
+    "hat"
+   ]
+  }
+ },
+ "order": {
+  "lists by object": {
+   "book": 200,
+   "carrot": 199,
+   "hammer": 199,
+   "pants": 200,
+   "sandal": 198,
+   "shovel": 197,
+   "table": 201,
+   "truck": 199,
+   "trumpet": 197
+  },
+  "answers, those that name a thing": [
+   12578,
+   4804
+  ],
+  "O1 change with every idea": {
+   "people, the engine's estimate": {
+    "over objects": [
+     0.0221,
+     0.0092,
+     0.0386
+    ],
+    "over lists": [
+     0.0221,
+     0.0166,
+     0.0283
+    ],
+    "objects, lists": [
+     9,
+     729
+    ],
+    "by object": {
+     "book": -0.0031,
+     "carrot": 0.0125,
+     "hammer": 0.0263,
+     "pants": 0.0302,
+     "sandal": 0.0341,
+     "shovel": 0.019,
+     "table": 0.0071,
+     "truck": 0.0638,
+     "trumpet": 0.0599
+    }
+   },
+   "simulated people, the engine's estimate": {
+    "over objects": [
+     0.0157,
+     0.0105,
+     0.0216
+    ],
+    "over lists": [
+     0.0157,
+     0.0138,
+     0.0175
+    ],
+    "objects, lists": [
+     9,
+     14579
+    ],
+    "by object": {
+     "book": 0.0191,
+     "carrot": 0.0178,
+     "hammer": 0.0368,
+     "pants": 0.0086,
+     "sandal": 0.0086,
+     "shovel": 0.0096,
+     "table": 0.0183,
+     "truck": -0.0034,
+     "trumpet": 0.021
+    }
+   },
+   "simulated people at people's places, the engine's estimate": {
+    "over objects": [
+     0.0112,
+     0.0085,
+     0.0149
+    ],
+    "over lists": [
+     0.0112,
+     0.01,
+     0.0124
+    ],
+    "objects, lists": [
+     9,
+     14579
+    ],
+    "by object": {
+     "book": 0.0094,
+     "carrot": 0.008,
+     "hammer": 0.0224,
+     "pants": 0.0078,
+     "sandal": 0.0072,
+     "shovel": 0.0102,
+     "table": 0.0147,
+     "truck": 0.0065,
+     "trumpet": 0.0182
+    }
+   }
+  },
+  "O2 next to each other, more alike than farther apart": {
+   "people": {
+    "over objects": [
+     0.0403,
+     0.026,
+     0.0534
+    ],
+    "over lists": [
+     0.0403,
+     0.0308,
+     0.0508
+    ],
+    "objects, lists": [
+     9,
+     610
+    ],
+    "by object": {
+     "book": 0.0514,
+     "carrot": 0.0318,
+     "hammer": 0.0123,
+     "pants": 0.0473,
+     "sandal": 0.048,
+     "shovel": 0.0522,
+     "table": 0.0538,
+     "truck": 0.0368,
+     "trumpet": 0.0227
+    }
+   },
+   "simulated people": {
+    "over objects": [
+     0.0266,
+     0.0235,
+     0.0298
+    ],
+    "over lists": [
+     0.0266,
+     0.0245,
+     0.0288
+    ],
+    "objects, lists": [
+     9,
+     10420
+    ],
+    "by object": {
+     "book": 0.0276,
+     "carrot": 0.0225,
+     "hammer": 0.0197,
+     "pants": 0.0289,
+     "sandal": 0.0228,
+     "shovel": 0.0281,
+     "table": 0.0248,
+     "truck": 0.0337,
+     "trumpet": 0.0305
+    }
+   },
+   "simulated people at people's places": {
+    "over objects": [
+     0.0252,
+     0.0207,
+     0.0295
+    ],
+    "over lists": [
+     0.0252,
+     0.0229,
+     0.0274
+    ],
+    "objects, lists": [
+     9,
+     12300
+    ],
+    "by object": {
+     "book": 0.0266,
+     "carrot": 0.0172,
+     "hammer": 0.0173,
+     "pants": 0.0342,
+     "sandal": 0.0305,
+     "shovel": 0.022,
+     "table": 0.0241,
+     "truck": 0.0278,
+     "trumpet": 0.0252
+    }
+   }
+  }
+ }
+}

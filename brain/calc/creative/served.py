@@ -1,9 +1,9 @@
 """What an object served as, and what things like it did. What texts liken a topic to, and what they liken topics like it to.
 
 Texts say what served as what in earnest, people say what they would turn a thing into. Two things are alike when they mean
-much the same or did the same jobs. What one served as, the other may serve as too: the more alike they are, the more this
-counts, and what the object served as itself counts most. It is the same with likenesses, where topics are alike when they mean
-much the same.
+much the same, look much the same or did the same jobs. What one served as, the other may serve as too: the more alike they
+are, the more this counts, and what the object served as itself counts most. It is the same with likenesses, where topics are
+alike when they mean much the same.
 """
 
 import math
@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from brain.calc.creative.memory import Memory
 
-LIKE = 16  # how much more another object counts the more it is like the one asked about
+LIKE = 10  # how much more another object counts the more it is like the one asked about
 NEAREST = 400  # other objects that count at most
 LIKE_TOPIC, NEAREST_TOPICS = 30, 100  # the same for topics, of which many more are nearly the same
 Counts = Mapping[int, float]
@@ -40,11 +40,17 @@ def together(mine: Counts, others: Mapping[int, float]) -> dict[int, float]:
     return {t: math.expm1(others.get(t, 0.0) + math.log1p(mine.get(t, 0))) for t in others.keys() | mine.keys()}
 
 
+def likeness(memory: Memory, a: int, b: int) -> float:
+    """How much two things mean the same and look the same, half and half. Where no looks are known it goes by the meaning."""
+    near, looks = memory.near(a, b), memory.looks(a, b)
+    return near if looks is None else (near + looks) / 2
+
+
 @lru_cache(maxsize=512)
 def likest(memory: Memory, object: int, source: str) -> dict[int, float]:
     """The other objects the source knows a use of that are most like this one, with what each counts, all together 1."""
     jobs = memory.jobs(object)
-    return most_alike({x: memory.near(object, x) + jobs.get(x, 0.0) for x in memory.served_by[source] if x != object}, LIKE, NEAREST)
+    return most_alike({x: likeness(memory, object, x) + jobs.get(x, 0.0) for x in memory.served_by[source] if x != object}, LIKE, NEAREST)
 
 
 @lru_cache(maxsize=512)

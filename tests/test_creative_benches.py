@@ -21,6 +21,7 @@ import blind_rating
 import cr_abroad
 import cr_books
 import cr_data
+import cr_eleventh
 import cr_figures
 import cr_fresh
 import cr_judge
@@ -382,12 +383,12 @@ def test_a_list_with_a_line_nobody_marked_is_refused(blind):
 def test_the_thinker_stands_against_people_on_the_scale_of_the_published_judge(blind, monkeypatch):
     """Four answers to the brick are judged 1, 1, 3, 3: their mean is 2 and their spread 1. Two of them are in the list."""
     marks = {"stone": 1.0, "wall": 1.0, "hat": 3.0, "boat": 3.0, "a drum": 5.0, "a lamp": 1.5}
-    monkeypatch.setattr(blind_rating, "told_by_people", lambda: {"brick": ["stone", "wall", "hat", "boat"]})
+    monkeypatch.setattr(blind_rating, "told_by_people", lambda part: {"brick": ["stone", "wall", "hat", "boat"]})
     monkeypatch.setattr(cr_judge, "scores", lambda pairs: {(o, a): marks[a] for o, a in pairs})
     monkeypatch.setattr(cr_judge, "checked", dict)
     key = [line("brick", "a drum", "thinker", thing="drum"), line("brick", "a lamp", "thinker", thing="lamp"), line("brick", "stone", "people"), line("brick", "hat", "people")]
     blind("left", key, [(1, 5), (1, 2), (1, 1), (0, 3)], [(1, 4), (1, 2), (1, 2), (0, 3)])
-    got = blind_rating.read_left()
+    got = blind_rating.read_against("left")
     assert got["by source"]["thinker"]["original"][0] == pytest.approx((3 - 0.5) / 2) and got["by source"]["people"]["original"][0] == 0
     ahead = got["minus people"]["thinker"]
     assert ahead["works"][0] == 0.5 and ahead["original"][0] == pytest.approx(1.25) and ahead["works and more original than people's mean"][0] == 0.5
@@ -398,9 +399,9 @@ def test_people_are_heard_on_the_objects_of_the_judge_when_nobody_had_read_them(
     """In English and in full: not what a translator put into words, and nothing about an object the judge does not know."""
     given = [cr_fresh.Given("english", "sock", "1", 1, " a  puppet "), cr_fresh.Given("english", "sock", "2", 1, "a puppet"), cr_fresh.Given("english", "sock", "2", 2, "?"),
              cr_fresh.Given("dutch", "sock", "3", 1, "a glove"), cr_fresh.Given("english", "bucket", "4", 1, "a hat")]
-    monkeypatch.setattr(blind_rating.cr_left, "given", lambda: given)
+    monkeypatch.setitem(blind_rating.AGAINST, "left", (lambda: given, 24, 48))
     monkeypatch.setattr(cr_judge, "answers", lambda *parts: [("sock", "a ball", 2.0)])
-    assert blind_rating.told_by_people() == {"sock": ["a puppet"]}
+    assert blind_rating.told_by_people("left") == {"sock": ["a puppet"]}
 
 
 def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind, monkeypatch):
@@ -480,6 +481,7 @@ def test_likenesses_without_marks_are_measured_by_what_people_said(monkeypatch):
     own = {start: answers[0][0][0] for start, answers in told.items()}
     monkeypatch.setattr(creative_fair, "memory", lambda: m)
     monkeypatch.setattr(creative_fair, "likened", lambda part: told)
+    monkeypatch.setattr(creative_fair, "asked", lambda start: tuple(map(m.find, start)))
     monkeypatch.setattr(creative_fair, "liked", lambda start: [own[start]])
     monkeypatch.setattr(creative_fair, "likes", lambda job: collections.Counter({own[job[0]] if job[1] == job[0][1] else 3: job[2]}))
     monkeypatch.setattr(creative_fair.liken, "nameable", lambda m: set(things.values()))
@@ -523,6 +525,7 @@ def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_
     monkeypatch.setattr(cr_left, "unread", lambda cell, m: cell[1] == "brick")
     tenth = {("chinese", "tape"): answers(6.0), ("chinese", "belt"): answers(7.0)}
     monkeypatch.setitem(creative_crowd.NEW, "tenth", SimpleNamespace(said=lambda m: tenth, unread=lambda cell, m: cell[1] == "tape"))
+    monkeypatch.setitem(creative_crowd.NEW, "eleventh", SimpleNamespace(said=lambda m: {("english", "frisbee"): answers(8.0), ("english", "hanger"): answers(None)}, unread=lambda cell, m: True))
     monkeypatch.setitem(creative_crowd.NEW, "control", SimpleNamespace(said=lambda m: {("english", "tape"): answers(None)}, unread=lambda cell, m: True))
     monkeypatch.setattr(cr_abroad, "said", lambda m, confirming: {("dutch", "can"): answers(2.0)} if confirming else {})
     creative_crowd.said.cache_clear()
@@ -530,8 +533,8 @@ def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_
         marked, unheard = ({cell: a[0].mark for cell, a in creative_crowd.said(part).items()} for part in ("marked", "unheard"))
     finally:
         creative_crowd.said.cache_clear()
-    assert marked == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0, ("english, left", "brick"): 4.0, ("chinese, tenth", "tape"): 6.0}
-    assert unheard == {("english, left", "brick"): 4.0, ("chinese, tenth", "tape"): 6.0}  # since the ninth round's thinker was made
+    assert marked == {("dutch", "can"): 2.0, ("dutch, fresh", "can"): 1.0, ("dutch, unread", "brick"): 3.0, ("english, left", "brick"): 4.0, ("chinese, tenth", "tape"): 6.0, ("english, eleventh", "frisbee"): 8.0}
+    assert unheard == {("english, left", "brick"): 4.0, ("chinese, tenth", "tape"): 6.0, ("english, eleventh", "frisbee"): 8.0}  # since the ninth round's thinker was made
 
 
 def test_the_ways_of_made_up_lists_are_found_from_how_likely_each_brings_each_thing():
@@ -656,6 +659,58 @@ def test_answers_of_the_chinese_study_come_in_their_order_with_the_marks_of_thei
             z.writestr(f"Creativity_Study/data/{name}.csv", text)
     monkeypatch.setattr(cr_tenth, "SRC", tmp_path)
     assert [(x.asked, x.object, x.person, x.place, x.answer, x.mark) for x in cr_tenth.chinese()] == [("chinese", "bottle", "a", 1, "first", 1), ("chinese", "bottle", "a", 2, "second", 3), ("chinese", "bottle", "b", 1, "third", 3)]
+
+
+@pytest.fixture
+def eleventh(tmp_path, monkeypatch):
+    """A few made-up answers in each of the files of the eleventh round."""
+    monkeypatch.setattr(cr_eleventh, "SRC", tmp_path)
+    box = "ResearchBox 568/Data/"
+    files = {
+        box + "study1_judgeA.csv": "Group.Number,Idea.Number,ideas,novelA,funcA\n10,1,a hat,1,7\n2,2,2. a boat,3,?\n2,1,1) a dish,5,3\n",
+        box + "study1_judgeB.csv": "Group.Number,Idea.Number,ideas,novelB,funcB\n2,1,1) a dish,?,5\n2,2,2. a boat,4,1\n10,1,a hat,2,7\n",
+        box + "all_ideas.csv": "Group.Number,Group.Size,idea,Idea.Number\n7,2,plate,1\n7,2,\"hat, small\",2\n8,4,plate,1\n",
+        box + "judgeA.csv": 'idea,count,create_a,func_a\nplate,2,1,7\n"hat, small",1,4,2\n',
+        box + "judgeB.csv": 'idea,count,create_b,func_b\nplate,2,2,5\n"hat, small",1,7,?\n',
+        box + "study2_judgeA_novel.csv": "ideas,novelA\npillow,1\ndress,6\n",  # this judge left one out
+        box + "study2_judgeB_novel.csv": "ideas,novelB\npillow,2\ndress,5\nstamp,?\n",
+        box + "study2_judgeA_func.csv": "ideas,funcA\npillow,7\ndress,3\nstamp,4\n",
+        box + "study2_judgeB_func.csv": "ideas,funcB\npillow,6\ndress,1\nstamp,4\n,\n",
+    }
+    for archive, these in {"pairs.zip": files, "wrap.zip": {"ResearchBox 282/ Data/study2_ideas.csv": "Group.Number,idea_1,idea_2,idea_3\n31,pillow,stamp,NA\n32,dress,,NA\n"}}.items():
+        with zipfile.ZipFile(tmp_path / archive, "w") as z:
+            for name, text in these.items():
+                z.writestr(name, text)
+    (tmp_path / "children.tsv").write_text("child\tplace\tanswer\n" + "".join(f"{n} 1\t{k}\t{a}\n" for n in range(9) for k, a in ((1, "kubek"), (2, "but"))), encoding="utf-8")
+    monkeypatch.setattr(cr_data, "table", lambda path: [{"resp_ID": path.stem[-1], "1_Q9": "hook", "2_Q9": "", "3_Q9": "3. antenna"}])
+    cr_eleventh.new.cache_clear(), cr_eleventh.alone.cache_clear()
+    yield
+    cr_eleventh.new.cache_clear(), cr_eleventh.alone.cache_clear()
+
+
+def test_every_judge_of_the_pairs_ideas_counts_the_same_and_a_question_mark_is_no_mark(eleventh):
+    dish, boat, hat = cr_eleventh.pairs()
+    assert [(x.person, x.place, x.answer) for x in (dish, boat, hat)] == [("pair 2", 1, "a dish"), ("pair 2", 2, "a boat"), ("pair 10", 1, "a hat")]
+    assert dish.mark == pytest.approx(1)  # (5 - 3) / 2, the other judge gave none
+    assert boat.mark == pytest.approx((0 + 1 / math.sqrt(2)) / 2) and hat.mark == pytest.approx((-1 - 1 / math.sqrt(2)) / 2)
+    assert (dish.useful, boat.useful, hat.useful) == (4, 1, 7)
+
+
+def test_an_idea_that_several_groups_wrote_has_the_marks_it_got_once(eleventh):
+    plate, small, again = cr_eleventh.groups()
+    assert [(x.person, x.place, x.answer) for x in (plate, small, again)] == [("group 7", 1, "plate"), ("group 7", 2, "hat, small"), ("group 8", 1, "plate")]
+    assert plate.mark == again.mark < 0 < small.mark and (plate.useful, small.useful) == (6, 2)
+    pillow, stamp, dress = cr_eleventh.wrap()
+    assert [(x.object, x.person, x.place, x.answer) for x in (pillow, stamp, dress)] == [("bubble wrap", "pair 31", 1, "pillow"), ("bubble wrap", "pair 31", 2, "stamp"), ("bubble wrap", "pair 32", 1, "dress")]
+    assert pillow.mark < 0 < dress.mark and stamp.mark is None and stamp.useful == 4
+
+
+def test_only_who_wrote_alone_counts_for_the_order_and_no_more_children_than_grown_ups(eleventh):
+    assert collections.Counter(x.object for x in cr_eleventh.new()) == {"frisbee": 6, "bubble wrap": 3, "hanger": 6, "can": 18}
+    alone = cr_eleventh.alone()
+    assert [(x.person, x.place, x.answer) for x in alone if x.object == "hanger"][:2] == [("1 1", 1, "hook"), ("1 1", 3, "antenna")]
+    assert {x.object for x in alone} == {"hanger", "can"} and len({x.person for x in alone if x.object == "can"}) == len({x.person for x in alone if x.object == "hanger"}) == 3
+    assert alone == cr_eleventh.alone.__wrapped__()  # the same children every time
 
 
 def test_the_marks_of_a_list_tell_whether_ideas_get_better_when_others_wrote_without_marks(monkeypatch):

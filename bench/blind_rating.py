@@ -3,10 +3,11 @@
     python bench/blind_rating.py make unasked --before old.sqlite    writes list.tsv, anchors.tsv and key.json
     python bench/blind_rating.py read unasked                        reads rater1.tsv and rater2.tsv, writes runs/creative/
 
-`unasked` (B1) are twenty-five objects no idea had been rated for. In `left` (B2) the thinker stands against people's
-answers that nobody had read, for the objects of the published judge (`cr_judge`) that have any. `trial` and `trial_again`
-are ideas for thirty other objects each, for the engine to learn from. The lists of the rounds before were made and read by the code of the
-commits 9cb62e4, 3ccdf11 (the seventh round) and d22c81c (the eighth).
+`unasked` and `unasked_again` (B1 of the ninth and of the eleventh round) are twenty-five objects each that no idea had been
+rated for. In `left` and `actors` (B2 of the two) the thinker stands against people's answers that no rater had seen, for the
+objects of the published judge (`cr_judge`) that have any: four in the one, ten in the other. `trial` and `trial_again` are
+ideas for thirty other objects each, for the engine to learn from. The lists of the rounds before the ninth were made and read
+by the code of the commits 9cb62e4, 3ccdf11 (the seventh round) and d22c81c (the eighth), those of the ninth by that of 1fd8861.
 
 A list mixes, in random order and without saying which is which, ideas of the model, things of a simple list, and answers of
 people. The model's ideas are worded as people word theirs, so that the form of a line does not tell where it comes from. A
@@ -34,6 +35,7 @@ import cr_data
 import cr_fresh
 import cr_judge
 import cr_left
+import cr_tenth
 from build_creative import noun_senses
 from creative_answers import KEPT, ratings
 from creative_before import BEFORE, older
@@ -47,7 +49,7 @@ RUDE = re.compile(r"sex|masturb|penis|dildo|vagin|porn|butt ?plug|anal\b|anus|su
 TOLD, FEW = 8, 4  # ideas of the thinker per object; lines of the other sources
 HANDLED = {"instrumentality", "covering", "commodity"}  # WordNet's things to use, to wear and to buy, not its buildings and places
 UNASKED, TRIAL = 25, 30  # objects of B1, and of each list to learn from
-OURS, THEIRS = 24, 48  # ideas of the thinker and answers of people for each object of B2, which has only four
+AGAINST = {"left": (cr_left.given, 24, 48), "actors": (cr_tenth.NEW.given, 10, 20)}  # of B2: who answered, and how many ideas of the thinker and answers of people each object gets
 WORDED = {"": 843, "as": 43, "a": 31, "use it as": 14, "make": 11, "use as": 10}  # how often people put this before the thing, of the fifteen objects
 MASS = frozenset("art decor clothing furniture wood paper fire jewelry yarn artwork armor music firewood jewellery".split())
 
@@ -110,14 +112,14 @@ def handled() -> set[str]:
 
 
 def objects(part: str) -> list[str]:
-    """Solid made things whose uses nobody had read or rated. `unasked` out of the two parts of ATOMIC that the engine does not
+    """Solid made things whose uses nobody had read or rated. Those of B1 out of the two parts of ATOMIC that the engine does not
     know, the others out of those it was not told any use of by people either, and of which it has read as much."""
-    m = memory()
+    m, confirms = memory(), part.startswith("unasked")
     held = {i for name in ("validation", "test") for thing, _ in count_turned.uses(name) if (i := m.find(count_turned.plain(thing)))}
-    fits = lambda i: i in held if part == "unasked" else i not in held and i not in m.served_by["people"] and len(m.served("text", i)) >= 30
+    fits = lambda i: i in held if confirms else i not in held and i not in m.served_by["people"] and len(m.served("text", i)) >= 30
     good = {m.texts[i] for i in m.things if solid(i) and fits(i)} & handled() - read_before(part) - KEPT - UNSAID - PERSONS
     names = sorted(o for o in good if " " not in o and not RUDE.search(o))
-    return sorted(random.Random(part).sample(names, UNASKED if part == "unasked" else TRIAL))
+    return sorted(random.Random(part).sample(names, UNASKED if confirms else TRIAL))
 
 
 class Lines(dict):
@@ -155,8 +157,8 @@ def first(object: str, n: int = TOLD) -> list[str]:
     return [x.thing for x in uses.imagine(memory(), memory().find(object), IDEAL, enough=n)]
 
 
-def make_unasked(before: Path | None) -> None:
-    m, lines, asked = memory(), Lines("unasked"), objects("unasked")
+def make_unasked(part: str, before: Path | None) -> None:
+    m, lines, asked = memory(), Lines(part), objects(part)
     fixed, then = [m.texts[t] for t in commonest()], former(before, asked)
     for object in asked:
         i, mind = m.find(object), random.Random(f"blind {object}")
@@ -200,30 +202,30 @@ def works_by(part: str) -> dict:
     }
 
 
-def told_by_people() -> dict[str, list[str]]:
-    """What people answered whom nobody had read, for every object of the published judge that has such answers in English."""
+def told_by_people(part: str) -> dict[str, list[str]]:
+    """What people answered whom no rater had seen, for every object of the published judge that has such answers in English."""
     known, out = {object for object, *_ in cr_judge.answers("test")}, collections.defaultdict(set)
-    for x in cr_left.given():
+    for x in AGAINST[part][0]():
         if x.asked == "english" and x.object in known and readable(a := " ".join(x.answer.split())):
             out[x.object].add(a)
     return {object: sorted(theirs) for object, theirs in sorted(out.items())}
 
 
-def make_left(before: Path | None) -> None:
-    lines, told = Lines("left"), told_by_people()
-    then, judged = former(before, list(told), OURS), cr_judge.scores([(o, a) for o, theirs in told.items() for a in theirs])
+def make_against(part: str, before: Path | None) -> None:
+    (_, ours, heard), lines, told = AGAINST[part], Lines(part), told_by_people(part)
+    then, judged = former(before, list(told), ours), cr_judge.scores([(o, a) for o, theirs in told.items() for a in theirs])
     for object, theirs in told.items():
-        lines.name(object, "thinker", first(object, OURS))
+        lines.name(object, "thinker", first(object, ours))
         lines.name(object, "the engine before", then.get(object, []))
-        for text, _ in spread_out([(a, judged[object, a]) for a in theirs], THEIRS, lines.rng):
+        for text, _ in spread_out([(a, judged[object, a]) for a in theirs], heard, lines.rng):
             lines.answer(object, text)
     lines.write()
 
 
-def read_left() -> dict:
+def read_against(part: str) -> dict:
     """B2. The raters say what works, the published judge how original it is: 0 is the mean of all of people's answers to the
     object that are at hand, 1 their spread within the objects."""
-    (key, raters), told = marked("left"), told_by_people()
+    (key, raters), told = marked(part), told_by_people(part)
     judged = cr_judge.scores([(o, a) for o, theirs in told.items() for a in theirs] + [(k["object"], k["text"]) for k in key])
     middle = {o: statistics.fmean(judged[o, a] for a in theirs) for o, theirs in told.items()}
     unit = statistics.pstdev(judged[o, a] - middle[o] for o, theirs in told.items() for a in theirs)
@@ -289,13 +291,18 @@ def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read"])
-    parser.add_argument("part", choices=["unasked", "left", "trial", "trial_again"])
+    parser.add_argument("part", choices=["unasked", "unasked_again", *AGAINST, "trial", "trial_again"])
     parser.add_argument("--before", type=Path, help="the memory file of the engine of the round before")
     args = parser.parse_args()
     if args.step == "make":
-        {"unasked": lambda: make_unasked(args.before), "left": lambda: make_left(args.before)}.get(args.part, lambda: make_trial(args.part))()
+        if args.part in AGAINST:
+            make_against(args.part, args.before)
+        elif args.part.startswith("unasked"):
+            make_unasked(args.part, args.before)
+        else:
+            make_trial(args.part)
         return 0
-    got = rounded(read_left() if args.part == "left" else works_by(args.part))
+    got = rounded(read_against(args.part) if args.part in AGAINST else works_by(args.part))
     (OUT / f"rating_{args.part}.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
         if k != "marks":

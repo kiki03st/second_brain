@@ -9,8 +9,9 @@ from ConceptNet, which has another licence, so what ConceptNet says word for wor
 
 Only the part its authors made for training is read. The things of the two others are kept to check the engine on.
 
-The table is committed, so that the memory can be built without pyarrow. After the notice one line per thing: the thing, a
-tab, and what people would turn it into, each with the number of different phrases that say so, the most first.
+The table is committed, so that the memory can be built without pyarrow. After the notice one line per object, a thing or
+another name one can ask about: the object, a tab, and what people would turn it into, each with the number of different
+phrases that say so, the most first.
 """
 
 import argparse
@@ -25,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from count_served import others
 from creative_answers import head, singular
 from emit import CACHE
 
@@ -58,14 +60,14 @@ def becomes(phrase: str, ids: Collection[str]) -> str | None:
     return head(said[1], ids) if said else None
 
 
-def asked(name: str, things: Collection[str]) -> str | None:
-    """The thing that was asked about, or the one its name ends with: a tire for "old tires"."""
+def asked(name: str, things: Collection[str], others: Collection[str] = ()) -> str | None:
+    """What was asked about, or what its name ends with: a tire for "old tires". A thing goes before another name for it."""
     words = plain(name).split()
     for k in range(len(words)) if len(words) <= 4 else ():
         rest = words[k:]
-        for text in (" ".join(rest), " ".join([*rest[:-1], singular(rest[-1])]), "".join(rest)):
-            if text in things:
-                return text
+        forms = " ".join(rest), " ".join([*rest[:-1], singular(rest[-1])]), "".join(rest)
+        if found := next((text for known in (things, others) for text in forms if text in known), None):
+            return found
     return None
 
 
@@ -83,11 +85,12 @@ def uses(part: str) -> list[tuple[str, list[str]]]:
 
 
 def count(rows: Iterable[tuple[str, list[str]]], memory: Memory) -> dict[str, collections.Counter]:
-    """How many different phrases turn each thing into another one."""
+    """How many different phrases turn each object into a thing."""
     things = {memory.texts[i] for i in memory.things} - UNSAID
+    names = {memory.texts[i] for i in others(memory)} - UNSAID
     told: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
     for name, phrases in rows:
-        if thing := asked(name, things):
+        if thing := asked(name, things, names):
             theirs = set(memory.uses(memory.ids[thing]))
             for phrase in {plain(p) for p in phrases} - theirs:
                 if (use := becomes(phrase, memory.ids)) in things and use != thing:
@@ -103,7 +106,7 @@ def main() -> int:
     told = count(uses("train"), Memory(args.memory))
     lines = (f"{thing}\t{', '.join(f'{use} {n}' for use, n in sorted(uses.items(), key=lambda x: (-x[1], x[0])))}\n" for thing, uses in sorted(told.items()))
     args.out.write_text(NOTICE + "".join(lines), encoding="utf-8")
-    print(f"wrote {args.out}  {len(told)} things, {sum(map(len, told.values()))} pairs, {sum(map(collections.Counter.total, told.values()))} phrases")
+    print(f"wrote {args.out}  {len(told)} objects, {sum(map(len, told.values()))} pairs, {sum(map(collections.Counter.total, told.values()))} phrases")
     return 0
 
 

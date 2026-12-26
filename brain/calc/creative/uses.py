@@ -8,7 +8,8 @@ Four ways to come up with one:
     broad   what people turn anything into: go through the uses there are and see which this object could have
 
 It is one memory: what people would turn things into also comes to mind more easily among what texts say, and the other way
-round.
+round. And whatever looks somewhat like the object comes to mind more easily, too, along every way: a frisbee makes one think
+of a plate.
 
 The judge asks whether the object would work as the thing. Of what works, the idea that people would find most original is
 said, and rather one that belongs to this object than one that people have for any.
@@ -29,9 +30,11 @@ SHOWN = {"text": ("text", "like"), "people": ("told", "people"), "traits": ("mad
 WIDE = 300  # things a way brings to mind at most
 NEVER = {"text": 0.05, "people": 0.02}  # added to every count of texts and of people, so that a thing only one of them knows comes to mind, too
 NEWER = 4.0  # how much more an idea is worth the more original it is
+LOOKS = 3.0  # how much more easily something comes to mind that looks neither like the object nor altogether different
 PULL = 130.0  # one use brings the next to mind, more than one word does the next where all are to differ
-OFTEN = {"text": 0.33, "people": 0.15, "traits": 0.11, "broad": 0.41}  # how often people take each way: so the uses of simulated people come by them in the shares that people's do
+OFTEN = {"text": 0.30, "people": 0.14, "traits": 0.10, "broad": 0.46}  # how often people take each way: so the uses of simulated people come by them in the shares that people's do
 EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
+ALIKE = 0.35  # from here on a thing is said to look like the object: of a hundred things one does
 OVERRATED = 0.4  # what looks best out of hundreds looks better than it is: by so much, in odds, when raters judged the ideas (docs/bench/creativity.md)
 
 
@@ -48,7 +51,7 @@ class Idea:
 class Reason:
     """What brings the idea to mind."""
 
-    kind: str  # "text": the object served so, "like": the other thing did, "told": people would turn it into that, "people": the other thing, "broad": anything, or "made", "part", "prop": both have the other
+    kind: str  # "text": the object served so, "like": the other thing did, "told": people would turn it into that, "people": the other thing, "broad": anything, "looks": the thing looks like the object, or "made", "part", "prop": both have the other
     other: int | None = None
     n: int = 0  # texts, or answers of people, that say so
 
@@ -92,14 +95,14 @@ def itself(memory: Memory, object: int, thing: int) -> bool:
 
 @lru_cache(maxsize=512)
 def fields(memory: Memory, object: int) -> dict[str, dict[int, float]]:
-    """Per way the things it knows the most of, and how strongly they come to mind. What texts and people say counts
-    whatever the way, and the way's own count, too."""
+    """Per way the things it knows the most of, and how strongly they come to mind. What texts and people say and what a thing
+    looks like counts whatever the way, and the way's own count, too."""
     counts = {way: find(memory, object) for way, find in FINDERS.items()}
     out = {}
     for way, count in counts.items():
         fit = [t for t in count if t in memory.things and not itself(memory, object, t)]
         out[way] = {
-            t: strength([counts[k].get(t, 0.0) + never for k, never in NEVER.items()] + [count[t]] * (way not in NEVER), memory.near(object, t))
+            t: strength([counts[k].get(t, 0.0) + never for k, never in NEVER.items()] + [count[t]] * (way not in NEVER), memory.looks(object, t) or 0.0, LOOKS)
             for t in sorted(fit, key=lambda t: (-count[t], t))[:WIDE]
         }
     return out
@@ -115,13 +118,14 @@ def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
         "alike": math.log(0.001 + carried(memory, object, "text").get(thing, 0.0)),  # and that things like it did
         "turned": math.log1p(memory.turned.get(thing, 0)),  # people turn all kinds of objects into that
         "fits": memory.fits(object, thing),  # one can do the same with both
+        "looks": memory.looks(object, thing) or 0.0,  # they look alike
         "common": memory.freq[thing],  # a common word comes to mind because it is common, not because it would work
     }
 
 
 def odds(memory: Memory, object: int, thing: int) -> float:
     """For the object doing as the thing against its not doing so, a natural logarithm."""
-    return judge.scored(judge.mark(memory, "works", object), clues(memory, object, thing), memory.vector(thing))
+    return judge.scored(judge.mark(memory, "works", object), clues(memory, object, thing), memory.whole(thing))
 
 
 @lru_cache(maxsize=1 << 18)
@@ -147,7 +151,7 @@ def worth(memory: Memory, object: int, thing: int, noticed: bool = True) -> floa
 
 
 def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
-    """Everything that speaks for the idea. First what belongs to the way it was found, then texts, people and traits."""
+    """Everything that speaks for the idea. First what belongs to the way it was found, then texts, people, looks and traits."""
     out = [Reason("broad", None, n)] if way == "broad" and (n := broad(memory, object).get(thing)) else []
     for own, kind, source in (("text", "like", "text"), ("told", "people", "people")):
         out += [Reason(own, None, n)] if (n := memory.served(source, object).get(thing)) else []
@@ -155,6 +159,7 @@ def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
         if gave:
             best = max(gave, key=lambda x: (gave[x], -x))
             out.append(Reason(kind, best, memory.served(source, best)[thing]))
+    out += [Reason("looks")] if (memory.looks(object, thing) or 0.0) >= ALIKE else []
     traits = {}
     for kind in SHOWN["traits"]:
         theirs = memory.out(kind, thing)

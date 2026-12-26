@@ -1,12 +1,11 @@
 """An engine of an earlier commit by the yardsticks of `creative_fair`, next to the one in use.
 
-    python bench/creative_before.py --memory old.sqlite                 the engine of the ninth round, on the choosing part
-    python bench/creative_before.py --memory old.sqlite --part tenth    on another part, after creative_fair has read it
+    python bench/creative_before.py --memory old.sqlite                    the engine of the tenth round, on the choosing part
+    python bench/creative_before.py --memory old.sqlite --part eleventh    on another part, after creative_fair has read it
 
 The older engine runs in a process of its own, on the memory that `tools/build_creative.py` of its commit made, and with the
-same luck. The memory of the ninth round is the one in use, .cache/creative/memory.sqlite. The engine only has to say what
-comes to mind, the measuring is that of `creative_fair`. Written to runs/creative/fair_before.json, where every round has what
-was said then of the engine before.
+same luck. The engine only has to say what comes to mind, the measuring is that of `creative_fair`. Written to
+runs/creative/fair_before.json, where every round has what was said then of the engine before.
 """
 
 import argparse
@@ -22,7 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BEFORE, ROUND = "1fd8861", "tenth round"  # the commit of the engine that the ninth round confirmed, and who asks
+BEFORE, ROUND = "f9bb02c", "eleventh round"  # the commit of the engine that the tenth round read, and who asks
 KEPT = {  # what is held side by side
     "uses": ("U1 the difference", "U2 crowd, half of the people", "U2 part", "covers", "U3 both, more than the popular alone", "the crowd, more than the popular", "U4 likeness",
              "the same thing is said by the crowd and a person, by two people, by two of the crowd"),
@@ -90,7 +89,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("commit", nargs="?", default=BEFORE)
     parser.add_argument("--memory", type=Path, required=True, help="the memory file of that commit")
-    parser.add_argument("--part", choices=["choosing", "control", "tenth", "confirming", "fresh", "unread", "left", "marked"], default="choosing")
+    parser.add_argument("--part", choices=["choosing", "control", "eleventh", "lists", "tenth", "confirming", "fresh", "unread", "left", "marked"], default="choosing")
     parser.add_argument("--speak", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.speak:

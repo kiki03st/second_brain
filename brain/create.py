@@ -205,17 +205,17 @@ def cues(memory: Memory, words: list[str]) -> list[int]:
 
 
 def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> str:
-    """What brought the use to mind and the next thing that speaks for it."""
+    """What brought the use to mind and the next thing that speaks for it. That it looks like the object goes before other things."""
     mine, out = named(memory, object, name), []
     reasons = [r for r in uses.why(memory, object, memory.ids[idea.thing], idea.way) if not r.other or memory.texts[r.other] not in UNSAID]
-    for r in reasons[:2]:
+    for r in reasons[:1] + sorted(reasons[1:], key=lambda r: r.kind != "looks")[:1]:
         other = named(memory, r.other) if r.other else ""
         out.append({
             "text": f"{with_particle(mine, '이', '가')} 그렇게 쓰였다는 글 {r.n}편",
             "like": f"닮은 {with_particle(other, '이', '가')} 그렇게 쓰였다는 글 {r.n}편" if other else "",
             "told": f"{with_particle(mine, '을', '를')} 그렇게 바꿔 쓴 답 {r.n}개",
             "people": f"닮은 {with_particle(other, '을', '를')} 그렇게 바꿔 쓴 답 {r.n}개" if other else "",
-            "broad": f"여러 물건을 그렇게 바꿔 쓴 답 {r.n}개",
+            "broad": f"여러 물건을 그렇게 바꿔 쓴 답 {r.n}개", "looks": "생김새가 비슷함",
             "made": f"재료가 같음 {other}", "part": f"같은 부분이 있음 {other}", "prop": f"성질이 같음 {other}",
         }[r.kind])
     return ", ".join(out)

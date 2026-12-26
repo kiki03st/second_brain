@@ -91,13 +91,14 @@ def old() -> tuple[Given, ...]:
 def names(x: Given, object: str, m: Memory) -> tuple[int, ...]:
     if x.asked == "english":
         return cr_fresh.names(x.answer, object, m)
-    things = cr_abroad.names("zh", x.answer, m)
+    things = cr_abroad.names(cr_abroad.CODES[x.asked], x.answer, m)
     return () if m.find(object) in things else things
 
 
 @dataclass(frozen=True)
 class Part:
     given: Callable[[], tuple[Given, ...]]
+    listed: Callable[[], tuple[Given, ...]] | None = None  # those whose order counts, when it is not all of them
 
     def fresh(self, m: Memory) -> dict[Cell, list[Answer]]:
         out = collections.defaultdict(list)
@@ -110,7 +111,7 @@ class Part:
         """These, and what people of the same language said of other objects, which had been read."""
         new = self.fresh(m)
         spoken = {asked for asked, _ in new}
-        around = {c: a for c, a in cr_left.said(m).items() if c[0] == "english"} | {c: a for part in (False, True) for c, a in cr_abroad.said(m, part).items() if c[0] == "chinese"}
+        around = {c: a for c, a in cr_left.said(m).items() if c[0] == "english"} | {c: a for part in (False, True) for c, a in cr_abroad.said(m, part).items() if c[0] != "english"}
         return {c: a for c, a in around.items() if c[0] in spoken} | new
 
     def unread(self, cell: Cell, m: Memory) -> bool:
@@ -119,7 +120,7 @@ class Part:
     def lists(self, m: Memory) -> dict[tuple[str, str], Line]:
         """By object and person, in the order it was written."""
         out = collections.defaultdict(list)
-        for x in self.given():
+        for x in (self.listed or self.given)():
             object = called(x.object, m)
             out[object, f"{x.asked} {x.person}"].append((x.place, next(iter(names(x, object, m)), None), x.mark))
         return {who: sorted(line, key=lambda a: a[0]) for who, line in sorted(out.items())}

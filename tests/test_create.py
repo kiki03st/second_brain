@@ -53,6 +53,13 @@ def test_a_korean_question_gets_ideas_with_reasons_and_the_way_they_took(create)
     assert paperweight.endswith("  여러 물건을 그렇게 바꿔 쓴 답 35개, 벽돌(brick)을 그렇게 바꿔 쓴 답 30개")  # each came another way
 
 
+def test_a_use_that_looks_like_the_object_says_so(create, seen):
+    """After what brought it to mind, and before anything else that speaks for it."""
+    seen(brick=[1.0, 0.0], rack=[3.0, 4.0], anvil=[1.0, 9.0])
+    rack, anvil = (next(line for line in create("uses", "벽돌")[1].split("생각  ")[1].splitlines() if thing in line) for thing in ("rack", "anvil"))
+    assert rack.endswith("  벽돌(brick)이 그렇게 쓰였다는 글 40편, 생김새가 비슷함") and "생김새" not in anvil
+
+
 def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory):
     out, brick = create("uses", "벽돌")[1], memory.find("brick")
     things = [memory.find(re.sub(r".*\((.*)\)", r"\1", name)) for name in ideas(out)]
@@ -106,7 +113,7 @@ def test_a_cut_connection_takes_only_the_stage_that_needs_it(create):
     assert code == 0
     assert "끊김  ctx-10d에서 ctx-10v로 지나갈 수 있는 연결이 구조에 없습니다" in out
     assert "계산  떠올리기=켜짐  쓸모 평가=켜짐  가치 매기기=꺼짐  방향 바꾸기=켜짐" in out
-    assert ideas(out)[0] == "anvil" != ideas(create("uses", "벽돌")[1])[0]  # the first that works, not the best
+    assert ideas(out)[0] == "문 버팀쇠(doorstop)" != ideas(create("uses", "벽돌")[1])[0]  # the first that works, not the best
 
 
 def test_without_the_judge_what_does_not_work_is_said_too(create, memory):
