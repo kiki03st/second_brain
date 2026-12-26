@@ -11,6 +11,8 @@ the same for everybody.
     python bench/creative_fair.py --part unheard       what takes people's marks, on those that nobody had read when the thinker got its shape, to runs/creative/fair_eleventh_unheard.json
     python bench/creative_fair.py --part tenth         what simulated people say, once more on what the tenth round read, to runs/creative/fair_eleventh_tenth.json,
                                                        and in the same way --part left, unread, fresh and confirming on what the rounds before it read
+    python bench/creative_fair.py --part draws         U2 once more on the answers of the eleventh round, with others in the crowd's place, to runs/creative/fair_eleventh_draws.json
+    python bench/creative_fair.py --part scale         what the zero of U5 is worth, and U5 by language, to runs/creative/fair_eleventh_scale.json
 
 A list of twenty things is worth the share of people's answers that name one of them. That share does not hang on how many
 answers there are, so small and large groups of people can be held side by side, and a list that knows nothing of the object
@@ -60,12 +62,15 @@ from brain.calc.creative import liken, uses
 from brain.calc.creative.people import person
 
 CROWD = 1000  # simulated people
+OTHER = 40  # times that many others, to see what hangs on who they are
+HALF = 0.5  # what U2 asks for
 PICKS = 10_000  # sets of things picked at random
 OTHERS = 3  # objects of the same language that a list of what is popular there needs at least
 TOPICS = 9  # other topics that a likeness is held against at most
 MANY, FEWER = 1000, 300  # with more beginnings than that, each is put to so many simulated people only
 mean = statistics.fmean
 flat = lambda groups: mean(map(mean, groups))  # every object counts once
+reached = lambda rows: sum(a for a, _ in rows) / sum(b for _, b in rows)  # the crowd, as a part of half of the people
 middle = lambda rows: tuple(map(mean, zip(*rows)))  # the mean of every column
 interval = lambda rows, f: [f(rows), *spread(rows, f)]
 
@@ -89,12 +94,17 @@ def own_other(lists: Mapping[Cell, Sequence[int]], where: Mapping[Cell, Sequence
 # ---- new uses: does the crowd know the object
 
 
-def crowd(object: str) -> collections.Counter:
-    m, out = memory(), collections.Counter()
+def voices(object: str, draw: int = 0) -> list[int]:
+    """What a thousand simulated people say, one after another. Every draw is a thousand others."""
+    m, out = memory(), []
     for n in range(CROWD):
-        rng = random.Random(f"crowd {object} {n}")
-        out.update(m.ids[x.thing] for x in uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, IDEAS))
+        rng = random.Random(f"crowd {object} {n}" + f", draw {draw}" * (draw > 0))
+        out += [m.ids[x.thing] for x in uses.imagine(m, m.find(object), person(rng), 10 * MINUTE, rng, IDEAS)]
     return out
+
+
+def crowd(object: str) -> collections.Counter:
+    return collections.Counter(voices(object))
 
 
 def popular(cell: Cell, where: Mapping[Cell, Sequence[Things]]) -> collections.Counter:
@@ -112,15 +122,15 @@ def together(ours: Mapping[int, float], theirs: Mapping[int, float]) -> dict[int
     return {t: share(ours, t) * share(theirs, t) for t in {*ours, *theirs}}
 
 
-def halves(ours: Mapping[Cell, Sequence[int]], where: Mapping[Cell, Sequence[Things]], among: Sequence[Cell]) -> list[tuple[float, float]]:
+def halves(ours: Mapping[Cell, Sequence[int]], where: Mapping[Cell, Sequence[Things]], among: Sequence[Cell], most: float = math.inf) -> list[tuple[float, float]]:
     """Per object what the crowd's list, and that of half of the people, cover of the other half more than of the other
-    objects' answers. Mean of ten ways to halve them."""
+    objects' answers. Mean of ten ways to halve them. People's list rests on so many answers at most."""
     got: dict[Cell, list[tuple[float, float]]] = collections.defaultdict(list)
     for seed in range(10):
         rng = random.Random(f"half {seed}")
         mixed = {c: rng.sample(a, len(a)) for c, a in where.items()}
         rest = {c: a[len(a) // 2 :] for c, a in mixed.items()}
-        lists = {c: ours[c] for c in among}, {c: first(mixed[c][: len(mixed[c]) // 2]) for c in among}
+        lists = {c: ours[c] for c in among}, {c: first(mixed[c][: min(len(mixed[c]) // 2, most)]) for c in among}
         crowds, people = (own_other(x, rest) for x in lists)
         for c in among:
             got[c].append((crowds[c][0] - crowds[c][1], people[c][0] - people[c][1]))
@@ -145,7 +155,6 @@ def measure_uses(pool, part: str) -> dict:
     more = by_object({c: a - b for c, (a, b) in rows.items()})
     large = [c for c in cells if len(where[c]) >= LARGE and beside(c, where)]
     pairs = halves(ours, where, large)
-    reached = lambda rows: sum(a for a, _ in rows) / sum(b for _, b in rows)
     among = [c for c in cells if len(beside(c, where)) >= OTHERS]
     known = {c: popular(c, where) for c in among}
     lists = {
@@ -170,26 +179,59 @@ def measure_uses(pool, part: str) -> dict:
     }
 
 
+def measure_draws(pool, part: str) -> dict:
+    """How much of U2 is the draw of the simulated people. The answers of people and their halves stay the same, the crowd is
+    another one each time. Once more with as many ideas behind the crowd's twenty things as there are answers behind those of
+    half of the people."""
+    where = naming("eleventh")
+    large = [c for c in counted("eleventh") if len(where[c]) >= LARGE and beside(c, where)]
+    jobs = [(c, draw) for draw in range(OTHER + 1) for c in large]
+    heard = dict(zip(jobs, pool.map(voices, [c[1] for c, _ in jobs], [draw for _, draw in jobs])))
+    after = lambda draw, n: {c: top(collections.Counter(heard[c, draw][: n(c)])) for c in large}
+    terms = {"as in U2": (lambda c: None, math.inf), "on equal numbers": (lambda c: len(where[c]) // 2, CROWD * IDEAS)}
+    out: dict = {"cells": len(large), "other crowds": OTHER}
+    for name, (n, most) in terms.items():
+        pairs = [halves(after(draw, n), where, large, most) for draw in range(OTHER + 1)]
+        parts = [reached(p) for p in pairs]
+        out[name] = {
+            "the crowd of U2": parts[0], "the others: mean, spread, least, most": [mean(parts[1:]), statistics.stdev(parts[1:]), min(parts[1:]), max(parts[1:])],
+            "others that reach it": sum(p >= HALF for p in parts[1:]),
+            "by object, the crowd of U2 and the others: mean, least, most": {o: [own[0], mean(own[1:]), min(own[1:]), max(own[1:])]
+                for k, o in enumerate(dict.fromkeys(c[1] for c in large)) if (own := [p[k][0] / p[k][1] for p in pairs])},
+        }
+    out["the others as one crowd"] = reached(halves({c: top(collections.Counter(t for draw in range(1, OTHER + 1) for t in heard[c, draw])) for c in large}, where, large))
+    return out
+
+
 # ---- the thinker: what people had, too, against anything else people had
 
 
+def marked(part: str) -> dict[Cell, tuple[dict[int, float], list[tuple[float, bool]]]]:
+    """In spreads of the marks of all answers to the object in the language, from a thing picked at random among all that people
+    named there: how high every thing is marked, which is the mean of the answers that name it, and how high every answer is,
+    with whether it names a thing. Where nobody marked anything, there is nothing to say."""
+    out = {}
+    for c in counted(part):
+        if given := [a for a in said(part)[c] if a.mark is not None]:
+            wide, marks = statistics.stdev(a.mark for a in given), collections.defaultdict(list)
+            for a in given:
+                for t in a.things:
+                    marks[t].append(a.mark / wide)
+            zero = mean(map(mean, marks.values()))
+            out[c] = {t: mean(v) - zero for t, v in marks.items()}, [(a.mark / wide - zero, bool(a.things)) for a in given]
+    return out
+
+
 def measure_thinker(pool, part: str) -> dict:
-    """In spreads of the marks of all answers to the object in the language. The mark of a thing is the mean of the answers
-    that name it, and zero is a thing picked at random among all that people named. The interval is over objects. The chance
-    is that as many things picked at random for the same objects are marked as high. Where nobody marked anything, there is
-    nothing to say."""
-    marked = {c: given for c in counted(part) if (given := [a for a in said(part)[c] if a.mark is not None])}
-    objects = sorted({o for _, o in marked})
+    """How high people mark the thinker's ideas, where they had them, too. The interval is over objects. The chance is that as
+    many things picked at random for the same objects are marked as high."""
+    marks = marked(part)
+    objects = sorted({o for _, o in marks})
     ideas, rows, had, urns = dict(zip(objects, pool.map(best, objects))), collections.defaultdict(list), [], []
-    for c, answers in marked.items():
-        wide, marks = statistics.stdev(a.mark for a in answers), collections.defaultdict(list)
-        for a in answers:
-            for t in a.things:
-                marks[t].append(a.mark / wide)
-        any_thing = mean(map(mean, marks.values()))
-        rows[c[1]] += (got := [mean(marks[t]) - any_thing for t in ideas[c[1]] if t in marks])
+    for c, (things, _) in marks.items():
+        rows[c[1]] += (got := [things[t] for t in ideas[c[1]] if t in things])
         had.append(len(got) / len(ideas[c[1]]))
-        urns.append(([mean(v) - any_thing for v in marks.values()], len(got)))
+        urns.append((list(things.values()), len(got)))
     groups = [r for r in rows.values() if r]
     pooled = lambda g: mean(x for r in g for x in r)
     rng, high = random.Random(0), pooled(groups)
@@ -197,6 +239,28 @@ def measure_thinker(pool, part: str) -> dict:
     return {"ideas people had, objects": [sum(map(len, groups)), len(groups)], "share of the ideas": mean(had), "U5 above any thing people named": interval(groups, pooled),
             "U5 as high by chance": mean(x >= high for x in picked),
             "by object": {o: [len(r), mean(r)] for o, r in rows.items() if r}}
+
+
+def measure_scale(pool, part: str) -> dict:
+    """What the zero of U5 is worth, and whose marks lift the thinker above it. What one person in a hundred names counts in the
+    zero as much as what every other one names, and is marked higher. So the zero lies above what a person answers, and the
+    thinker's ideas are held against that here, too. All of it on the answers of the marked part."""
+    marks = marked("marked")
+    objects = sorted({o for _, o in marks})
+    ideas, by = dict(zip(objects, pool.map(best, objects))), collections.defaultdict(dict)
+    for c, (things, answers) in marks.items():
+        if had := [things[t] for t in ideas[c[1]] if t in things]:
+            by[c[0].partition(",")[0]][c] = had, mean(x for x, _ in answers), mean(x for x, thing in answers if thing)
+    out = {}
+    for name, languages in {"all": sorted(by), "all but chinese": sorted(by.keys() - {"chinese"}), **{x: [x] for x in sorted(by)}}.items():
+        groups = by_object({c: row for x in languages for c, row in by[x].items()})
+        pooled = lambda f: interval(groups, lambda g: mean(x for rows in g for row in rows for x in f(*row)))
+        out[name] = {
+            "ideas people had, objects": [sum(len(had) for rows in groups for had, *_ in rows), len(groups)], "the thinker's ideas": pooled(lambda had, *_: had),
+            "people's answers": pooled(lambda had, whole, named: [whole]), "those that name a thing": pooled(lambda had, whole, named: [named]),
+            "the thinker's ideas, more than people's answers": pooled(lambda had, whole, named: [x - whole for x in had]),
+        }
+    return out
 
 
 # ---- likenesses
@@ -570,11 +634,12 @@ def measure_order(pool, part: str) -> dict:
 
 MEASURES = {
     "uses": measure_uses, "thinker": measure_thinker, "likes": measure_likes, "figures": measure_figures, "order": measure_order,
-    "stages": measure_stages, "readings": measure_readings,
+    "stages": measure_stages, "readings": measure_readings, "draws": measure_draws, "scale": measure_scale,
 }
+AFTER = ("draws", "scale")  # what was asked after the eleventh round had been read, to say what its verdicts are worth
 PEOPLE = ("uses", "order", "stages", "readings")  # what the simulated people make of an object
 PARTS = {  # what is measured on it, and where the numbers go
-    "choosing": (tuple(MEASURES), "fair_rehearsal.json"),
+    "choosing": (tuple(k for k in MEASURES if k not in AFTER), "fair_rehearsal.json"),
     "books": (("figures",), "fair_books.json"),
     "control": (PEOPLE, "fair_control.json"),
     "eleventh": (("thinker", "uses", "stages", "readings"), "fair_eleventh.json"),
@@ -586,6 +651,8 @@ PARTS = {  # what is measured on it, and where the numbers go
     "tenth": (("uses",), "fair_eleventh_tenth.json"),
     "marked": (("thinker", "stages"), "fair_eleventh_marked.json"),
     "unheard": (("thinker",), "fair_eleventh_unheard.json"),
+    "draws": (("draws",), "fair_eleventh_draws.json"),
+    "scale": (("scale",), "fair_eleventh_scale.json"),
 }
 AGAIN = ("choosing", "books", "control")  # these may be measured as often as one likes
 

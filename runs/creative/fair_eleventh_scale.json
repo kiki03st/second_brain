@@ -1,0 +1,290 @@
+{
+ "scale": {
+  "all": {
+   "ideas people had, objects": [
+    501,
+    129
+   ],
+   "the thinker's ideas": [
+    0.1361,
+    0.0664,
+    0.2117
+   ],
+   "people's answers": [
+    -0.1838,
+    -0.2258,
+    -0.1386
+   ],
+   "those that name a thing": [
+    -0.0747,
+    -0.1009,
+    -0.0478
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.3949,
+    0.3168,
+    0.4775
+   ]
+  },
+  "all but chinese": {
+   "ideas people had, objects": [
+    233,
+    41
+   ],
+   "the thinker's ideas": [
+    0.0401,
+    -0.04,
+    0.1489
+   ],
+   "people's answers": [
+    -0.4741,
+    -0.5339,
+    -0.4122
+   ],
+   "those that name a thing": [
+    -0.2059,
+    -0.2559,
+    -0.16
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.493,
+    0.3747,
+    0.6473
+   ]
+  },
+  "chinese": {
+   "ideas people had, objects": [
+    268,
+    100
+   ],
+   "the thinker's ideas": [
+    0.2195,
+    0.1218,
+    0.3218
+   ],
+   "people's answers": [
+    -0.0457,
+    -0.08,
+    -0.0099
+   ],
+   "those that name a thing": [
+    -0.0123,
+    -0.0357,
+    0.0105
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.3097,
+    0.1991,
+    0.4183
+   ]
+  },
+  "dutch": {
+   "ideas people had, objects": [
+    33,
+    7
+   ],
+   "the thinker's ideas": [
+    0.298,
+    0.0467,
+    0.8145
+   ],
+   "people's answers": [
+    -0.4335,
+    -0.5522,
+    -0.3349
+   ],
+   "those that name a thing": [
+    -0.2449,
+    -0.4122,
+    -0.1315
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.7441,
+    0.452,
+    1.3342
+   ]
+  },
+  "english": {
+   "ideas people had, objects": [
+    56,
+    7
+   ],
+   "the thinker's ideas": [
+    -0.0551,
+    -0.1984,
+    0.2204
+   ],
+   "people's answers": [
+    -0.4381,
+    -0.5157,
+    -0.3726
+   ],
+   "those that name a thing": [
+    -0.3577,
+    -0.4868,
+    -0.2318
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.402,
+    0.2324,
+    0.6869
+   ]
+  },
+  "french": {
+   "ideas people had, objects": [
+    8,
+    1
+   ],
+   "the thinker's ideas": [
+    0.0565,
+    0.0565,
+    0.0565
+   ],
+   "people's answers": [
+    -0.6153,
+    -0.6153,
+    -0.6153
+   ],
+   "those that name a thing": [
+    -0.5278,
+    -0.5278,
+    -0.5278
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.6718,
+    0.6718,
+    0.6718
+   ]
+  },
+  "german": {
+   "ideas people had, objects": [
+    65,
+    17
+   ],
+   "the thinker's ideas": [
+    0.1015,
+    -0.0289,
+    0.2503
+   ],
+   "people's answers": [
+    -0.5623,
+    -0.6752,
+    -0.4143
+   ],
+   "those that name a thing": [
+    -0.125,
+    -0.1785,
+    -0.0691
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.5852,
+    0.2823,
+    0.8811
+   ]
+  },
+  "hebrew": {
+   "ideas people had, objects": [
+    6,
+    3
+   ],
+   "the thinker's ideas": [
+    0.2996,
+    -0.186,
+    0.9265
+   ],
+   "people's answers": [
+    -0.3414,
+    -0.5346,
+    -0.0708
+   ],
+   "those that name a thing": [
+    -0.044,
+    -0.1134,
+    0.0681
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.6991,
+    0.3487,
+    0.9972
+   ]
+  },
+  "italian": {
+   "ideas people had, objects": [
+    43,
+    10
+   ],
+   "the thinker's ideas": [
+    -0.0572,
+    -0.1666,
+    0.0833
+   ],
+   "people's answers": [
+    -0.4723,
+    -0.5395,
+    -0.3945
+   ],
+   "those that name a thing": [
+    -0.211,
+    -0.2689,
+    -0.1606
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.4239,
+    0.3222,
+    0.5523
+   ]
+  },
+  "polish": {
+   "ideas people had, objects": [
+    13,
+    1
+   ],
+   "the thinker's ideas": [
+    -0.0814,
+    -0.0814,
+    -0.0814
+   ],
+   "people's answers": [
+    -0.2655,
+    -0.2655,
+    -0.2655
+   ],
+   "those that name a thing": [
+    -0.2493,
+    -0.2493,
+    -0.2493
+   ],
+   "the thinker's ideas, more than people's answers": [
+    0.184,
+    0.184,
+    0.184
+   ]
+  },
+  "russian": {
+   "ideas people had, objects": [
+    9,
+    2
+   ],
+   "the thinker's ideas": [
+    -0.3035,
+    -0.3727,
+    -0.165
+   ],
+   "people's answers": [
+    -0.2533,
+    -0.2579,
+    -0.2488
+   ],
+   "those that name a thing": [
+    -0.2408,
+    -0.3034,
+    -0.1782
+   ],
+   "the thinker's ideas, more than people's answers": [
+    -0.0486,
+    -0.1148,
+    0.0838
+   ]
+  }
+ }
+}

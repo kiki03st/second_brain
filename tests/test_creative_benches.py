@@ -529,6 +529,50 @@ def test_the_thinker_is_held_against_things_picked_at_random_among_those_people_
     assert ahead(0, 1, 2)["U5 as high by chance"] == 1
 
 
+def test_what_a_person_answers_lies_below_a_thing_picked_among_those_named(monkeypatch):
+    """Of ten Dutch answers eight say what is marked 1, one what is marked 4 and one no thing. In Chinese nobody had the idea of the
+    thinker that the Dutch had, but another one."""
+    said = lambda *rows: [creative_crowd.Answer(things, float(mark), None) for things, mark in rows]
+    parts = {("dutch, fresh", "can"): said(*[((1,), 1)] * 8, ((2,), 4), ((), 1)), ("chinese", "can"): said(((1,), 0), ((3,), 2), ((3,), 2)), ("polish", "cup"): said(((1,), 1), ((3,), 2))}
+    monkeypatch.setattr(creative_fair, "counted", lambda part: list(parts))
+    monkeypatch.setattr(creative_fair, "said", lambda part: parts)
+    monkeypatch.setattr(creative_fair, "best", {"can": [2, 3], "cup": [2]}.get)
+    got = creative_fair.measure_scale(SimpleNamespace(map=map), "scale")
+    assert list(got) == ["all", "all but chinese", "chinese", "dutch"]  # nobody in Polish had the idea for a cup
+    wide = statistics.stdev([1] * 9 + [4])
+    keys = ("the thinker's ideas", "people's answers", "those that name a thing", "the thinker's ideas, more than people's answers")
+    assert [got["dutch"][k][0] * wide for k in keys] == pytest.approx([1.5, 1.3 - 2.5, 12 / 9 - 2.5, 2.7]) and got["dutch"]["ideas people had, objects"] == [1, 1]
+    assert got["all but chinese"] == got["dutch"] and got["all"]["ideas people had, objects"] == [2, 1]
+    assert got["all"]["the thinker's ideas"][0] == pytest.approx((got["dutch"]["the thinker's ideas"][0] + got["chinese"]["the thinker's ideas"][0]) / 2)
+
+
+def test_other_simulated_people_are_others_and_the_same_ones_each_time(memory_file, monkeypatch):
+    m = Memory(memory_file)
+    monkeypatch.setattr(creative_fair, "memory", lambda: m)
+    monkeypatch.setattr(creative_fair, "CROWD", 40)
+    first, second = creative_fair.voices("brick"), creative_fair.voices("brick", 1)
+    assert creative_fair.crowd("brick") == collections.Counter(first) and first == creative_fair.voices("brick", 0)
+    assert len(first) > 40 and second != first and second == creative_fair.voices("brick", 1) != creative_fair.voices("brick", 2)
+
+
+def test_how_much_of_a_yardstick_is_the_draw_of_the_simulated_people(monkeypatch):
+    """Half of the people make a hat (1) of the brick and half a boat (2). The crowd of U2 says both, but the boat late. The others say
+    the hat only. Of the cup everybody makes a drum (3)."""
+    people = {("english", "brick"): [(1,), (2,)] * 100, ("english", "cup"): [(3,)] * 100}
+    says = {("brick", 0): [1] * 100 + [2] * 90, ("brick", 1): [1] * 190, ("brick", 2): [1] * 190} | {("cup", draw): [3] * 190 for draw in range(3)}
+    monkeypatch.setattr(creative_fair, "naming", lambda part: people)
+    monkeypatch.setattr(creative_fair, "counted", lambda part: list(people))
+    monkeypatch.setattr(creative_fair, "voices", lambda object, draw: says[object, draw])
+    monkeypatch.setattr(creative_fair, "OTHER", 2)
+    monkeypatch.setattr(creative_fair, "HALF", 0.8)
+    got = creative_fair.measure_draws(SimpleNamespace(map=map), "draws")
+    whole, alike = got["as in U2"], got["on equal numbers"]
+    brick = whole["by object, the crowd of U2 and the others: mean, least, most"]["brick"]
+    assert brick[0] == 1 and brick[1:] == pytest.approx([0.5] * 3, abs=0.04) and whole["by object, the crowd of U2 and the others: mean, least, most"]["cup"] == [1] * 4
+    assert whole["the crowd of U2"] == 1 and whole["others that reach it"] == 0 and whole["the others: mean, spread, least, most"][:2] == pytest.approx([(1 + brick[1]) / 2, 0])
+    assert alike["the crowd of U2"] == pytest.approx(got["the others as one crowd"]) == pytest.approx((1 + brick[1]) / 2)  # a hundred answers, and so a hundred ideas
+
+
 def test_the_marked_part_holds_what_nobody_had_read_beside_what_the_sixth_round_read(monkeypatch):
     answers = lambda mark: [creative_crowd.Answer((n,), mark, None) for n in range(cr_abroad.LEAST)]
     monkeypatch.setattr(creative_crowd, "memory", lambda: None)
