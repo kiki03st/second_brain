@@ -1966,3 +1966,24 @@ What the numbers do not say:
 - **Twenty of twenty is a sum over rounds.** Fifteen were asked now. Five were asked in the ninth round, and what the engine
   says there is the same to the last digit. This was the sixth try after a miss. Each engine was made with the misses of the one
   before in view, and with every try a pass by luck gets likelier, too.
+
+**Added after two reviews of rounds seven to eleven, on 2026-12-26.** Nothing above is changed. Three things of this record must
+not be read without what follows.
+
+- **U5 is met by the criterion of this round and missed by that of the seventh, eighth and ninth.** There the estimate alone had to
+  be above 0 on the answers that were new in the round. The tenth round put in their place all answers that nobody had read when
+  the thinker was first made, with the reason that the thinker had stayed the same. In the tenth this made no difference: the five
+  new sets alone had +0.42. In the eleventh the thinker had changed, its judges had been learned again, the nine older sets had
+  been read with it, and the table above gave what came out, +0.277. The two new sets had to pull that below 0 by themselves, with
+  27 ideas against 46. They have -0.238. So the condition asked much less than it had before. By the older rule this round meets
+  14 of 15, and it is 19 of 20.
+- **U2 is an even chance.** Forty other thousands of simulated people on the same answers give 0.511 on the average, from 0.460 to
+  0.570, and 23 of them reach 0.50 (`python bench/creative_fair.py --part draws`, `runs/creative/fair_eleventh_draws.json`). Forty
+  that the reviewer drew give 0.506, and 20 reach it. The ten I had asked first, of which eight did, were a lucky ten.
+- **Not all fifteen were asked of new answers.** The sentence "None of these answers had been read in any round" is true of the
+  four sets of this round. U1, U2, U3, S1 and S2 rest on these alone. O1 and O2 take 14 of their 16 objects from the tenth round,
+  S3 and S4 all but two of 139 from the rounds before, B2 the answers of the tenth. B1, B4, K1 and K2 need none.
+
+Asked afterwards, without a mark (`--part scale`, `runs/creative/fair_eleventh_scale.json`): U5 over all marked cells is +0.22
+[0.12, 0.32] for the Chinese answers and +0.04 [-0.04, 0.15] for those of the eight other languages. A person's answer lies 0.18
+below the zero on the average, so the thinker's ideas stand 0.39 [0.32, 0.48] above that.
