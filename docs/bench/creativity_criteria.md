@@ -2077,3 +2077,29 @@ good to people. For W3: what comes to its own mind is no better than what comes 
 
 Reported without a mark: the simpler judges; W1 without belt, stick and tape; use and originality by themselves; the second way to
 count; a person's answer in place of the things named; every object by itself.
+
+**Measured, read once** (`runs/creative/useful.json`). One of the three criteria is met. W2 and W3 are missed.
+
+| | pass | measured | | as expected? |
+|---|---|---|---|---|
+| W1 | above 0 | +0.092 [0.027, 0.161]; without belt, stick and tape +0.109 [0.033, 0.191] | passes | much less, 0.25 was expected |
+| W2 | three above 0 | above all things named +0.070 [0.002, 0.141]; above what it says without asking whether an idea works +0.027 [-0.098, 0.147]; above what it says without noticing how new it is +0.070 [-0.012, 0.167] | **missed**, one of the three is met | less of all three |
+| W3 | above 0 | +0.014 [-0.110, 0.148] (69 ideas for 10 objects); above a person's answer +0.050 [-0.077, 0.171] | **missed** | less, 0.12 was expected |
+
+- **What the engine holds for a good use is hardly what people find useful.** How often a thing is named tells more of it, +0.194
+  [0.145, 0.240]. On the first four objects the engine was ahead of that. By object it goes from -0.11 for tape to +0.31 for a can.
+- *Shares of good answers:* a person's 0.393, the things people named 0.440, what the thinker picks from these 0.510, without
+  asking whether an idea works 0.483, without noticing how new it is 0.439.
+- *Against a person's answer* its own ideas are less useful, by 0.37 spreads [0.86 less, 0.00], and more original, by 0.50 [0.28,
+  0.87]. By the second way to count its picks have +0.008 [-0.052, 0.072] and its own ideas -0.022 [-0.135, 0.077].
+
+**What was wrong**, looked up after the reading. Of the 248 things that were named for five of the seventeen sets of answers or
+more, those that people find least useful are in good part what one puts on, hangs up or lights: a hat, a shoe, a costume, a
+dress, a headband, a lamp, a candle, a lampshade. People mark them 0.9 to 1.3 spreads below the mean answer. The judge gives a
+hat 0.78, a costume 0.83, a lampshade 0.84 and a headband 0.86. What holds, opens, stops or rolls something is found useful. The
+raters that the judge learned from had been asked whether the object would do as the thing, and bubble wrap would do as a dress.
+People had been asked how useful that is. No line of the engine asks this. Of eleven ideas of the thinker for bubble wrap that
+people had, too, a necklace, a dress, a handbag and a flower among them, none is good to them.
+
+So the results on works, B1, B2 and B4, are results on what two language models think would do. That people find these ideas
+useful does not follow.
