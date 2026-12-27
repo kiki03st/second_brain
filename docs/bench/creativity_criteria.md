@@ -2206,3 +2206,40 @@ is out of the range: for "known and good" about a third of what people reach. Wh
 
 Reported without a mark: whether simulated people lie between the lowest and the highest group; every object by itself; simulated
 people without each of the four stages; the thinker's first twenty; what the twelfth reading asked, by the marks of these two studies.
+
+**Measured, read once** (`runs/creative/alike.json`). Two of the five measures are met, two do not count, and "known" is missed, as
+it was known to be. Simulated people do not pass for one more group of people.
+
+| | one more group of people, 95% | lowest and highest group | simulated people | what people make of anything | the 300 commonest things | |
+|---|---|---|---|---|---|---|
+| P1 useful, in spreads | ±0.416 | -0.351, +0.223 | +0.135 | -0.367 | -0.573 | passes |
+| P2 original, in spreads | ±0.556 | -0.473, +0.241 | +0.077 | +0.555 | +0.202 | within the range, **does not count**: both lists are, too |
+| P3 good | ±0.310 | -0.262, +0.153 | +0.040 | +0.044 | -0.100 | within the range, does not count, as expected |
+| P4 known | ±0.098 | -0.059, +0.056 | -0.155 | -0.141 | -0.624 | **missed**, seen before |
+| P5 known and good | ±0.244 | -0.194, +0.139 | -0.053 | -0.038 | -0.352 | passes |
+
+- **The two passes weigh little.** By these marks the groups of people are farther apart than by those that had been read, one of
+  them most of all (bp2017). So the ranges are nearly twice as wide. In all four measures in which simulated people are within them
+  the list of what people make of anything is, too. It is the same for every object, the twenty things that people named most for the
+  21 objects that were read first. Only "known" turns it down, and "known" turns down simulated people as well.
+- *Between the lowest and the highest group*, which asks for more and was to be reported without a mark, simulated people are in four
+  of the five, in all but "known". The list of what people make of anything is in two, and so are the commonest things.
+- *What they lack is known now.* 62 of 100 things that simulated people name had been named by somebody of the marked study, and 78 of
+  100 that other groups name. What the two have in common is as useful and as original to people as what people name.
+- *Without a stage.* "Known" falls from -0.155 to -0.187 when one way of searching is left and to -0.195 without the judge. It rises
+  to -0.113 without the value and to -0.119 without the switch. So search and judge make simulated people more like people. That they
+  look for what is original and turn away from what was said makes them less so.
+- *The thinker's first twenty* are less useful than what groups of people name, by 0.364, and more original, by 0.555.
+
+*What the twelfth reading asked*, by the marks of these two studies, for the four objects the engine was looked at most:
+
+| | twelfth reading, four objects, marks that had been read | the marks of these two studies |
+|---|---|---|
+| the engine's chance that an idea works goes with people's marks for use | +0.310 [0.284, 0.364] | +0.364 [0.321, 0.380] |
+| the thinker's picks are good more often than all things named | +0.226 | +0.152 [0.085, 0.272] |
+| than what it says without asking whether an idea works | +0.267 | +0.132 [0.054, 0.204] |
+| than what it says without noticing how new it is | +0.175 | -0.030 [-0.092, 0.024] |
+| its own ideas that somebody had are good more often than what people named | +0.261 [0.229, 0.328] | +0.075 [-0.170, 0.176], 24 ideas |
+
+So even for these four the last two do not hold by the marks of others. That noticing what is new makes the thinker's ideas better
+in the eyes of people is not shown by any marks that had not been read before.

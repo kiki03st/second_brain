@@ -1,0 +1,606 @@
+{
+ "answers marked for use, things named, people": {
+  "tz2016 brick": [
+   3567,
+   346,
+   417
+  ],
+  "tz2016 fork": [
+   4343,
+   350,
+   524
+  ],
+  "tz2016 paperclip": [
+   1587,
+   179,
+   206
+  ],
+  "tz2016 towel": [
+   1052,
+   178,
+   103
+  ],
+  "tz2017 brick": [
+   859,
+   156,
+   110
+  ],
+  "tz2017 paperclip": [
+   781,
+   117,
+   110
+  ]
+ },
+ "things one of them named": {
+  "tz2016 brick": 4.7914,
+  "tz2016 fork": 2.9523,
+  "tz2016 paperclip": 2.6796,
+  "tz2016 towel": 5.2136,
+  "tz2017 brick": 4.5727,
+  "tz2017 paperclip": 2.7273
+ },
+ "things the groups named": {
+  "tz2016 brick": {
+   "bp2016": 133,
+   "bp2017": 642,
+   "tz2017": 503,
+   "tz2019": 1105,
+   "nath": 2016,
+   "prolific": 814,
+   "actors 2020": 886,
+   "others 2020": 375
+  },
+  "tz2016 fork": {
+   "bp2016": 101,
+   "bp2017": 405,
+   "students 2016": 545,
+   "benchmark": 720,
+   "actors 2020": 633,
+   "others 2020": 220
+  },
+  "tz2016 paperclip": {
+   "bp2017": 242,
+   "tz2017": 300,
+   "tz2019": 626,
+   "nath": 1329
+  },
+  "tz2016 towel": {
+   "bp2016": 189,
+   "bp2017": 375
+  },
+  "tz2017 brick": {
+   "bp2016": 133,
+   "bp2017": 642,
+   "tz2016": 1998,
+   "tz2019": 1105,
+   "nath": 2016,
+   "prolific": 814,
+   "actors 2020": 886,
+   "others 2020": 375
+  },
+  "tz2017 paperclip": {
+   "bp2017": 242,
+   "tz2016": 552,
+   "tz2019": 626,
+   "nath": 1329
+  }
+ },
+ "people, simulated people": {
+  "tz2016 brick": {
+   "useful": [
+    0.3324,
+    0.2355
+   ],
+   "original": [
+    0.1408,
+    -0.0852
+   ],
+   "good": [
+    0.5209,
+    0.4037
+   ],
+   "known": [
+    0.8497,
+    0.6526
+   ],
+   "known and good": [
+    0.4369,
+    0.2634
+   ]
+  },
+  "tz2016 fork": {
+   "useful": [
+    0.003,
+    -0.0507
+   ],
+   "original": [
+    0.4557,
+    0.4904
+   ],
+   "good": [
+    0.7059,
+    0.6886
+   ],
+   "known": [
+    0.7812,
+    0.7007
+   ],
+   "known and good": [
+    0.5449,
+    0.4825
+   ]
+  },
+  "tz2016 paperclip": {
+   "useful": [
+    -0.0713,
+    0.1919
+   ],
+   "original": [
+    0.297,
+    0.6785
+   ],
+   "good": [
+    0.6149,
+    0.6999
+   ],
+   "known": [
+    0.7738,
+    0.653
+   ],
+   "known and good": [
+    0.4763,
+    0.457
+   ]
+  },
+  "tz2016 towel": {
+   "useful": [
+    -0.1783,
+    0.1828
+   ],
+   "original": [
+    0.1621,
+    0.4195
+   ],
+   "good": [
+    0.4758,
+    0.6899
+   ],
+   "known": [
+    0.7914,
+    0.5977
+   ],
+   "known and good": [
+    0.38,
+    0.4123
+   ]
+  },
+  "tz2017 brick": {
+   "useful": [
+    0.242,
+    0.2305
+   ],
+   "original": [
+    -0.041,
+    -0.2232
+   ],
+   "good": [
+    0.3242,
+    0.2532
+   ],
+   "known": [
+    0.7367,
+    0.5377
+   ],
+   "known and good": [
+    0.2369,
+    0.1361
+   ]
+  },
+  "tz2017 paperclip": {
+   "useful": [
+    -0.0147,
+    0.2962
+   ],
+   "original": [
+    0.1416,
+    0.2014
+   ],
+   "good": [
+    0.4706,
+    0.4991
+   ],
+   "known": [
+    0.7207,
+    0.5437
+   ],
+   "known and good": [
+    0.3381,
+    0.2714
+   ]
+  }
+ },
+ "useful": {
+  "one more group of people": [
+   -0.4162,
+   0.4162
+  ],
+  "lowest and highest group": [
+   -0.3507,
+   0.2228
+  ],
+  "beside people": {
+   "simulated people": 0.135,
+   "simulated people without search": 0.015,
+   "simulated people without judge": 0.0903,
+   "simulated people without value": 0.1526,
+   "simulated people without switch": 0.1389,
+   "the thinker's first twenty": -0.3636,
+   "what people make of anything": -0.3669,
+   "the commonest things": -0.5727
+  },
+  "groups": {
+   "bp2016": 0.2228,
+   "bp2017": -0.3507,
+   "tz2017": 0.0361,
+   "tz2019": 0.0179,
+   "nath": 0.0196,
+   "actors 2020": 0.0374,
+   "others 2020": 0.1988,
+   "tz2016": -0.0567
+  }
+ },
+ "original": {
+  "one more group of people": [
+   -0.5559,
+   0.5559
+  ],
+  "lowest and highest group": [
+   -0.4731,
+   0.241
+  ],
+  "beside people": {
+   "simulated people": 0.0772,
+   "simulated people without search": 0.0432,
+   "simulated people without judge": 0.0329,
+   "simulated people without value": 0.0179,
+   "simulated people without switch": 0.0433,
+   "the thinker's first twenty": 0.5553,
+   "what people make of anything": 0.5552,
+   "the commonest things": 0.2018
+  },
+  "groups": {
+   "bp2016": 0.241,
+   "bp2017": -0.4731,
+   "tz2017": -0.1656,
+   "tz2019": 0.0848,
+   "nath": 0.1663,
+   "actors 2020": 0.0083,
+   "others 2020": 0.1217,
+   "tz2016": -0.1802
+  }
+ },
+ "good": {
+  "one more group of people": [
+   -0.3099,
+   0.3099
+  ],
+  "lowest and highest group": [
+   -0.262,
+   0.1525
+  ],
+  "beside people": {
+   "simulated people": 0.0399,
+   "simulated people without search": -0.0461,
+   "simulated people without judge": -0.0028,
+   "simulated people without value": 0.016,
+   "simulated people without switch": 0.0289,
+   "the thinker's first twenty": -0.1045,
+   "what people make of anything": 0.0437,
+   "the commonest things": -0.0999
+  },
+  "groups": {
+   "bp2016": 0.1525,
+   "bp2017": -0.262,
+   "tz2017": -0.0859,
+   "tz2019": 0.0564,
+   "nath": 0.0501,
+   "actors 2020": -0.012,
+   "others 2020": 0.1122,
+   "tz2016": -0.0523
+  }
+ },
+ "known": {
+  "one more group of people": [
+   -0.0983,
+   0.0983
+  ],
+  "lowest and highest group": [
+   -0.0586,
+   0.0558
+  ],
+  "beside people": {
+   "simulated people": -0.1553,
+   "simulated people without search": -0.187,
+   "simulated people without judge": -0.1953,
+   "simulated people without value": -0.1127,
+   "simulated people without switch": -0.1185,
+   "the thinker's first twenty": -0.572,
+   "what people make of anything": -0.1408,
+   "the commonest things": -0.6241
+  },
+  "groups": {
+   "bp2016": 0.0264,
+   "bp2017": 0.0376,
+   "tz2017": 0.0558,
+   "tz2019": 0.0251,
+   "nath": -0.0499,
+   "actors 2020": -0.0586,
+   "others 2020": 0.0088,
+   "tz2016": 0.0309
+  }
+ },
+ "known and good": {
+  "one more group of people": [
+   -0.2437,
+   0.2437
+  ],
+  "lowest and highest group": [
+   -0.194,
+   0.1386
+  ],
+  "beside people": {
+   "simulated people": -0.0526,
+   "simulated people without search": -0.1258,
+   "simulated people without judge": -0.1058,
+   "simulated people without value": -0.0464,
+   "simulated people without switch": -0.0404,
+   "the thinker's first twenty": -0.3103,
+   "what people make of anything": -0.0376,
+   "the commonest things": -0.3517
+  },
+  "groups": {
+   "bp2016": 0.1386,
+   "bp2017": -0.194,
+   "tz2017": -0.0468,
+   "tz2019": 0.0563,
+   "nath": 0.0137,
+   "actors 2020": -0.0316,
+   "others 2020": 0.1006,
+   "tz2016": -0.029
+  }
+ },
+ "what the twelfth reading asked, judge": {
+  "W1 agreement with people about use": {
+   "the engine": [
+    0.3638,
+    0.3214,
+    0.3798
+   ],
+   "how near the two are in meaning": [
+    0.1479,
+    0.0614,
+    0.1912
+   ],
+   "how common the word is": [
+    -0.1124,
+    -0.2022,
+    -0.0628
+   ],
+   "how often people name it": [
+    0.2286,
+    0.1658,
+    0.2566
+   ],
+   "the engine, things named three times or more": [
+    0.3791,
+    0.3136,
+    0.5255
+   ],
+   "the engine, without belt, stick and tape": [
+    0.3638,
+    0.3214,
+    0.3798
+   ]
+  },
+  "the engine, by object": {
+   "tz2016 brick": 0.3919,
+   "tz2016 fork": 0.306,
+   "tz2016 paperclip": 0.3959,
+   "tz2016 towel": 0.3679,
+   "tz2017 brick": 0.3728,
+   "tz2017 paperclip": 0.3484
+  }
+ },
+ "what the twelfth reading asked, picks": {
+  "good": {
+   "the thinker": [
+    0.5916,
+    0.5177,
+    0.7542
+   ],
+   "without asking whether it works": [
+    0.4597,
+    0.4056,
+    0.55
+   ],
+   "without asking whether it is new": [
+    0.6214,
+    0.5614,
+    0.7415
+   ],
+   "all things people named": [
+    0.4396,
+    0.4119,
+    0.495
+   ],
+   "a person's answer": [
+    0.3728,
+    0.3371,
+    0.4156
+   ]
+  },
+  "useful, original": {
+   "the thinker": [
+    -0.1319,
+    0.7864
+   ],
+   "without asking whether it works": [
+    -0.7282,
+    1.3702
+   ],
+   "without asking whether it is new": [
+    0.1906,
+    0.3843
+   ],
+   "all things people named": [
+    -0.4575,
+    0.5788
+   ],
+   "a person's answer": [
+    -0.0,
+    -0.0
+   ]
+  },
+  "W2 the thinker's picks are good more often than": {
+   "without asking whether it works": [
+    0.1319,
+    0.0537,
+    0.2042
+   ],
+   "without asking whether it is new": [
+    -0.0298,
+    -0.0918,
+    0.0235
+   ],
+   "all things people named": [
+    0.152,
+    0.0853,
+    0.272
+   ],
+   "a person's answer": [
+    0.2188,
+    0.1421,
+    0.3386
+   ]
+  },
+  "the same when useful means more than the mean answer": {
+   "without asking whether it works": [
+    0.0635,
+    0.0087,
+    0.1733
+   ],
+   "without asking whether it is new": [
+    -0.0487,
+    -0.093,
+    -0.0197
+   ],
+   "all things people named": [
+    0.0562,
+    0.0193,
+    0.1138
+   ],
+   "a person's answer": [
+    0.0628,
+    0.0051,
+    0.1244
+   ]
+  },
+  "by object": {
+   "tz2016 brick": {
+    "the thinker": 0.55,
+    "without asking whether it works": 0.4667,
+    "without asking whether it is new": 0.6314,
+    "all things people named": 0.4252,
+    "a person's answer": 0.3353
+   },
+   "tz2016 fork": {
+    "the thinker": 0.8056,
+    "without asking whether it works": 0.6,
+    "without asking whether it is new": 0.7382,
+    "all things people named": 0.4693,
+    "a person's answer": 0.428
+   },
+   "tz2016 paperclip": {
+    "the thinker": 0.4485,
+    "without asking whether it works": 0.45,
+    "without asking whether it is new": 0.5657,
+    "all things people named": 0.3632,
+    "a person's answer": 0.4014
+   },
+   "tz2016 towel": {
+    "the thinker": 0.6,
+    "without asking whether it works": 0.4,
+    "without asking whether it is new": 0.7448,
+    "all things people named": 0.5207,
+    "a person's answer": 0.3783
+   },
+   "tz2017 brick": {
+    "the thinker": 0.5958,
+    "without asking whether it works": 0.35,
+    "without asking whether it is new": 0.5308,
+    "all things people named": 0.4008,
+    "a person's answer": 0.3085
+   },
+   "tz2017 paperclip": {
+    "the thinker": 0.55,
+    "without asking whether it works": 0.4917,
+    "without asking whether it is new": 0.5175,
+    "all things people named": 0.4586,
+    "a person's answer": 0.3854
+   }
+  }
+ },
+ "what the twelfth reading asked, own ideas": {
+  "ideas people had, objects": [
+   24,
+   4
+  ],
+  "of": 120,
+  "W3 good more often than what people named": [
+   0.0747,
+   -0.1703,
+   0.1756
+  ],
+  "than a person's answer": [
+   0.1224,
+   -0.0504,
+   0.1935
+  ],
+  "the same when useful means more than the mean answer": [
+   [
+    0.1579,
+    -0.0617,
+    0.2484
+   ],
+   [
+    0.1498,
+    -0.0304,
+    0.2544
+   ]
+  ],
+  "more useful, more original than what people named": [
+   [
+    0.2953,
+    -0.2658,
+    0.5056
+   ],
+   [
+    0.0908,
+    -0.1573,
+    0.623
+   ]
+  ],
+  "than a person's answer, both": [
+   [
+    -0.2076,
+    -0.6092,
+    -0.0098
+   ],
+   [
+    0.6953,
+    0.4356,
+    1.2448
+   ]
+  ]
+ }
+}
