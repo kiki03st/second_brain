@@ -2404,3 +2404,124 @@ one model and one wording.
 the model is asked whether somebody among a hundred people would name it, and by 0.72 from how many simulated people say it. For
 what one answer in 200 or more names it is 0.77 and 0.83. Mixed half and half their lists have 0.64 in common with people, for
 0.63. So its lists would teach the memory nothing, and none were taken in.
+
+## Fifteenth round: a judge of use that four raters taught, asked of raters that taught it nothing
+
+Written before any of the new raters was asked anything. The engine is that of commit 9c990d6, the bench that of the commit that
+holds this text.
+
+**Why.** The fourteenth round found that the thinker's uses work in the eyes of the two raters whose marks its judge had learned
+and not in the eyes of two others. So the claim that its uses work was open. Whoever picks the best out of hundreds by a judge
+picks the judge's mistakes, too, and the thinker says what lies just above the line where the judge errs most. Two things can be
+done about it, and that round had tried both on the last blind list: let more raters teach the judge, and ask it to be surer.
+
+**What changes in the engine.** All of it is for uses. Of 1,200 questions for likenesses, 480 to the thinker and 720 to simulated
+people, none has another answer. The word that goes with three others, ten words apart and first words take no part in it.
+
+| | before | now | why this |
+|---|---|---|---|
+| who taught the judge of use | two larger language models, 4,086 marks for 215 objects | they, and Gemma 4 E4B and Ministral 3 8B, 25,137 marks each for 580 other objects (`brain/data/creative/rated_more.tsv`) | what the judge finds good has to be what several raters find good and not the taste of two |
+| what these were asked about | | for 500 objects what the thinker itself would say at five degrees of strictness and what six simulated people would, for 80 things of all kinds | marks for things of all kinds alone teach little about the ideas the thinker picks (fourteenth round) |
+| how the marks come together | one regression | one regression over all marks. The larger raters set how often the judge says yes. A mark of the small ones, the mean of the two, counts a quarter, and how often they say yes is their own | so the scale on which simulated people were made stays what it was. With more weight the judge agrees less with the larger raters and no better with one that taught nothing |
+| how sure the thinker has to be | 0.75 | 0.80 | the highest at which U5 keeps its interval above 0 on the answers read |
+
+No object of these 580 has people's answers in any test, none was rated before, and none is in the lists below. What the small
+models said is on the scale of their own middle and spread: Gemma says yes to 0.58 of all it was asked and Ministral to 0.06, and
+which of the two is right nobody can say.
+
+**What was seen while choosing**, all of it on lists and answers read before.
+
+*Raters who had taught nothing.* The thinker's first eight ideas for the 25 objects of the last blind list, each small model asked
+of a judge that only the other one had taught beside the two larger ones (with 250 of the 580 objects):
+
+| share of its ideas that work, how sure it has to be | 0.75 | 0.80 | 0.85 |
+|---|---|---|---|
+| Ministral says so, the judge before | 0.27 | 0.39 | 0.49 |
+| Ministral says so, the judge taught by Gemma as well | 0.40 | 0.52 | 0.63 |
+| Gemma says so, the judge before | 0.37 | 0.42 | 0.52 |
+| Gemma says so, the judge taught by Ministral as well | 0.42 | 0.50 | 0.62 |
+
+The fixed list has 0.52 and 0.49 there, and what simulated people say 0.46 and 0.44.
+
+*Objects that nobody had taught about*, 250 of them, by the two that had taught the judge on 250 others, each at its own middle:
+of the ideas of the thinker before 0.41 and 0.45 work, of those at 0.80 with the judge they had taught 0.66 and 0.65, of simulated
+people's 0.52 and 0.50.
+
+*People's marks*, read before:
+
+| | the engine before | the new one |
+|---|---|---|
+| the judge goes with how useful people find things, 15 objects | 0.169 [0.087, 0.234] | 0.183 [0.116, 0.245] |
+| the thinker's own ideas that people had are good more often than what people named, 14 objects | +0.089 [-0.033, 0.198] | +0.098 [0.002, 0.191] |
+| what it picks from people's is good | 0.559 | 0.545 |
+| U5 on all marked cells | +0.136 [0.068, 0.213] | +0.102 [0.027, 0.180] |
+
+*What it costs.* With the marks of the two larger raters for the last blind list the new judge agrees by 0.486, the one before by
+0.508, on the thinkers' own lines by 0.33 for 0.36. And what the thinker says is less original by its own estimate, as it was at a
+higher strictness in the fourteenth round.
+
+**Who is asked.** Three small open language models of three other houses: Qwen3 8B (Alibaba), Granite 4.2 8B (IBM) and OLMo 3 7B
+Instruct (Allen Institute for AI), all under the Apache licence. None of them taught anything here and none was asked before. They
+get the words that the raters of the fourteenth round got, one idea at a time, and how strongly they expect a yes is their mark.
+
+- *Which of them count.* Each is first asked about sixty of the things that people named, in every one of the seventeen sets of
+  answers of the twelfth reading (fifteen objects). One whose marks do not go with people's marks for use within an object, by an
+  interval above 0, does not count. What the engine gives for the same things stands beside it.
+- *How a yes is read.* One that says yes to less than 0.15 or more than 0.85 of the lines of a list does not tell them apart by
+  its yes. It is read at its own middle: an idea works when it is surer of it than of half of the lines.
+- The mean of those that count decides. What each says by itself is reported beside it. If none counts, nothing is decided and the
+  engine goes back to what it was.
+
+**The lists.**
+
+- *Seventy objects nobody had rated an idea for* (`unmet`): every solid thing that one handles, of one word, of which the engine
+  was told no use by people and has read at least thirty in texts, and that was in no test. For each the thinker's first eight
+  ideas, the first eight of the engine before, eight things of the fixed list and eight ideas of simulated people, mixed and
+  without a sign of where they come from.
+- *Eleven objects with people's own answers* (`both`), those of the lists of the ninth and the eleventh round. The first ten ideas
+  of both engines and forty answers of people each, drawn anew. How original an idea is, is told by the published judge that was
+  trained on people's marks, as it was there.
+
+| | asked | met when | guess |
+|---|---|---|---|
+| N1 | the thinker's ideas work more often than those of the engine before | the difference is above 0 by its interval | +0.16, 0.96 |
+| N2 | they work as often as what is on everybody's lips, the fixed list | the difference is 0 or more | +0.02, 0.6 |
+| N3 | they work as often as what simulated people say | the difference is 0 or more | +0.06, 0.85 |
+| N4 | they work and are more original than people's mean answer more often than people's own answers | the difference is above 0 by its interval | +0.08, 0.45 |
+
+The last number of a guess is how likely I hold it that the criterion is met.
+
+*Beside them, no criterion.* Whether they work as often as people's own answers: I expect that they do not, -0.10. The teachers'
+own marks of the same lists, which show how much of a gain is the teachers' own.
+
+**What must not break.** The yardsticks of the rounds before are measured again with the new engine on the answers read before.
+That tests nothing. It shows whether the change broke something. B1, B2 and B4 were marks of the two larger raters for the ideas
+of the engine before, and these two are not asked again: N1 to N4 stand in their place. L1 to L4 and B3 are about likenesses,
+which are the same. The change stays in the engine only if N1 is met and none of the other yardsticks is missed that was met
+before. Otherwise the engine goes back to the memory and the strictness of the eleventh round. If N2, N3 or N4 is missed, it is
+written down as missed. After that nothing the engine says is changed any more in this work.
+
+**What I know of these already.** They were measured with the engine of 9c990d6 before this was written
+(`runs/creative/again.json`), each on the same answers as in the eleventh round:
+
+| | pass mark | the engine before | the new one |
+|---|---|---|---|
+| U1 names more of what people say for its object than for others | above 0 | +0.138 [0.071, 0.181] | +0.154 [0.119, 0.183] |
+| U2 in common with people, as a part of what half of them have | 0.50 | 0.502 [0.276, 0.681] | 0.565 [0.448, 0.690] |
+| U3 beside the popular alone | above 0 | +0.094 [0.059, 0.129] | +0.103 [0.078, 0.128] |
+| U5 own ideas more original than what people named, all marked cells | above 0 | +0.136 [0.068, 0.213] | +0.102 [0.027, 0.180] |
+| U5 the eleven cells that were new in the eleventh round | estimate above 0 | +0.086 | +0.040 |
+| S1, S2, S3, S4 what is lost without search, judge, value, switching | above 0 | 0.300, 0.079, 0.016, 0.028 | 0.298, 0.058, 0.020, 0.033 |
+| K1 ideas left, distance left, originality lost | 0.66 to 0.81, above 0.98, below 0.02 | 0.761, 0.996, 0.008 | 0.757, 0.996, 0.006 |
+| K2 ideas left, distance left | 0.97 to 1.03, below 1 | 0.985, 0.990 | 0.982, 0.984 |
+| O1 later ideas more original, in both forms | in people's interval [0.0038, 0.0206] | +0.0062, +0.0064 | +0.0053, +0.0053 |
+| O2 neighbours more alike, in both forms | in people's interval [0.0141, 0.0285] | +0.0235, +0.0204 | +0.0240, +0.0214 |
+
+The intervals of S1 to S4 and of O1 and O2 are above 0. So all fifteen that can be measured without raters are met by the new
+engine as by the one before, and of the condition above only N1 is open. Over all 61 objects whose answers were read, what it has
+in common with people is 0.608 for 0.620 before. Of the two readings after the eleventh round none of the eight verdicts changes
+on the same answers. The judge goes with people's marks for use by +0.114 for +0.092 there, what it picks from people's answers is
+good more often than a person's answer by +0.098 for +0.117, and "known" lies farther below people, -0.182 for -0.155.
+
+**The chance it prints** (`될 확률`) stays as it is while the lists are made. After the reading it is set to what those that count
+say of the thinker's ideas on the mean. That is a matter of what the number means and no criterion.
