@@ -120,14 +120,16 @@ def interval(rows: Mapping[Cell, object], f: Callable[[Sequence], float | None])
 # ---- does the judge know what people find useful: W1
 
 
-def measure_judge(where: Mapping[Cell, Named]) -> dict:
-    """Over the things people named for an object: does the chance the engine gives them go with how useful people found them?"""
+def measure_judge(where: Mapping[Cell, Named], more: Mapping[str, Callable[[int, int, Sequence[Marked]], float]] = {}) -> dict:
+    """Over the things people named for an object: does the chance the engine gives them go with how useful people found them?
+    And what do `more` judges say?"""
     m = memory()
     judges = {
         "the engine": lambda o, t, got: uses.works(m, o, t),
         "how near the two are in meaning": lambda o, t, got: m.near(o, t),
         "how common the word is": lambda o, t, got: m.freq[t],
         "how often people name it": lambda o, t, got: math.log(len(got)),
+        **more,
     }
 
     def agree(judge: Callable[[int, int, Sequence[Marked]], float], least: int = 1) -> dict[Cell, float]:

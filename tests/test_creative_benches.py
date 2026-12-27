@@ -386,6 +386,18 @@ def test_a_list_with_a_line_nobody_marked_is_refused(blind):
         blind_rating.works_by("unasked")
 
 
+def test_a_list_is_read_by_the_two_larger_raters_or_by_those_who_are_named_or_by_whoever_was_asked(blind):
+    blind("unasked", [line("brick", "a hat", "thinker"), line("brick", "a boat", "thinker")], [(1, 3), (0, 2)], [(1, 4), (0, 2)])
+    folder = blind_rating.folder("unasked")
+    (folder / "rater_small.tsv").write_text("1\t0\t-0.5\n2\t0\t-1.5\n", encoding="utf-8")
+    assert [len(blind_rating.marked("unasked", by)[1]) for by in ((), ("small",))] == [2, 1]
+    assert blind_rating.works_by("unasked", ["small"])["works"]["thinker"][1] == 0 and blind_rating.works_by("unasked")["works"]["thinker"][1] == 0.5
+    assert blind_rating.between(blind_rating.marked("unasked", ["small"])[1]) == {}  # there is nobody to agree with
+    for n in (1, 2):
+        (folder / f"rater{n}.tsv").unlink()
+    assert blind_rating.marked("unasked")[1] == [[(0.0, -0.5), (0.0, -1.5)]]
+
+
 def test_the_thinker_stands_against_people_on_the_scale_of_the_published_judge(blind, monkeypatch):
     """Four answers to the brick are judged 1, 1, 3, 3: their mean is 2 and their spread 1. Two of them are in the list."""
     marks = {"stone": 1.0, "wall": 1.0, "hat": 3.0, "boat": 3.0, "a drum": 5.0, "a lamp": 1.5}
@@ -996,3 +1008,261 @@ def test_the_two_dutch_studies_are_read_once(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["creative_alike.py", "--confirm"])
     assert creative_alike.main() == 1 and "already read once" in capsys.readouterr().err
     assert not {*creative_alike.READ} & {*creative_alike.UNREAD} and {*creative_alike.READ, *creative_alike.UNREAD} == {*creative_alike.DUTCH, "nath"}
+
+
+@pytest.fixture
+def model():
+    """Stands in for the language model: its tokens are letters, "." ends a text, and what it expects next is told by `expects` out of
+    all that this one has read. Whoever reads something out of its place or asks for more than was wanted fails."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    read, wanted, sizes = collections.defaultdict(dict), {}, []
+
+    def take(_, batch):
+        sizes.append(batch.n_tokens)
+        wanted.clear()
+        for i in range(batch.n_tokens):
+            theirs, place = read[batch.seq_id[i][0]], batch.pos[i]
+            assert place == len(theirs) and batch.n_seq_id[i] == 1
+            theirs[place] = batch.token[i]
+            if batch.logits[i]:
+                wanted[i] = "".join(chr(theirs[n]) for n in range(len(theirs)))
+        return 0
+
+    def remove(_, whose, start, end):
+        read[whose] = {n: t for n, t in read[whose].items() if n < max(start, 0)}
+
+    made = creative_model.Model.__new__(creative_model.Model)
+    made.c = SimpleNamespace(
+        llama_decode=take, llama_memory_seq_rm=remove, llama_memory_seq_cp=lambda _, a, b, start, end: read[b].update(read[a]),
+    )
+    made.whole = SimpleNamespace(
+        tokenize=lambda text, add_bos, special: list(text), detokenize=lambda tokens: bytes(tokens), token_eos=lambda: ord("."),
+    )
+    made.batch = SimpleNamespace(n_tokens=0, token={}, pos={}, n_seq_id={}, seq_id=collections.defaultdict(dict), logits={})
+    made.width, made.held, made.memory, made.context = 2, [], None, None
+    made.tokens = lambda text: list(text.encode())
+    made.after = lambda item: made.expects(wanted[item])
+    made.sizes = sizes
+    return made
+
+
+def test_every_pair_is_read_whole_and_what_they_share_only_once(model, monkeypatch):
+    """The model says how long what it read is, and how often there is an "a" in it. The second object begins as the first one ends."""
+    import numpy as np
+
+    import creative_model
+
+    monkeypatch.setitem(creative_model.ASKED, "works", ("One {} as {}!", ("Yes", "No")))
+    model.expects = lambda text: np.array([len(text) if n == ord("Y") else text.count("a") if n == ord("N") else -1.0 for n in range(128)])
+    pairs = [("brick", "hat"), ("jar", "a"), ("brick", "banana"), ("brick", "h"), ("brick", "hat")]
+    assert model.marks("works", pairs) == [[len(t := f"One {o} as {i}!"), t.count("a")] for o, i in pairs]
+    assert model.sizes == [len("One brick as "), len("banana!h!"), len("hat!"), len("jar as a"), len("!")]
+
+
+def test_a_small_model_goes_through_a_blind_list_as_a_rater(blind):
+    import creative_model
+
+    blind("unasked", [line("brick", "a hat", "thinker"), line("jar", "drum", "thinker")])
+    folder = blind_rating.folder("unasked")
+    (folder / "list.tsv").write_text("1\tbrick\ta hat\n2\tjar\tdrum\n", encoding="utf-8")
+    said = {("brick", "a hat"): [1.0, -1.0], ("jar", "drum"): [-1.0, 0.5]}
+    creative_model.rate(SimpleNamespace(marks=lambda question, pairs: [said[p] for p in pairs if question == "works"]), "small", "unasked")
+    assert blind_rating.marked("unasked")[1] == [[(1.0, 2.0), (0.0, -1.5)]]
+
+
+def test_the_model_writes_as_many_lines_as_it_is_asked_for_and_stops_when_it_is_done(model):
+    """Three texts, two at a time. What each goes on with is certain, but for one letter that is drawn."""
+    import numpy as np
+
+    says = {"uses for a: ": "hat\nbox\nbed\n", "uses for b: ": "?.", "uses for c: ": "x" * 99}
+
+    def expects(text):
+        (asked, whole), = [(k, v) for k, v in says.items() if text.startswith(k)]
+        letter = whole[len(text) - len(asked)] if len(text) - len(asked) < len(whole) else "."
+        return np.array([5.0 if chr(n) in ("mn" if letter == "?" else letter) else -99.0 for n in range(128)])
+
+    model.expects = expects
+    wrote = [model.writes(list(says), [2, 3, 1], np.random.default_rng(n)) for n in range(8)]
+    assert {a for a, _, _ in wrote} == {"hat\nbox\n"} and {c for _, _, c in wrote} == {"x" * 15} and {b for _, b, _ in wrote} == {"m", "n"}
+
+
+def test_the_model_is_asked_only_what_it_has_not_said_yet(tmp_path, monkeypatch):
+    pytest.importorskip("numpy")
+    import creative_model
+
+    monkeypatch.setattr(cr_data, "SRC", tmp_path)
+    asks, asked = {"raters": ("works", [("brick", "hat"), ("jar", "boat")])}, []
+    monkeypatch.setattr(creative_model, "questions", lambda pool: asks), monkeypatch.setattr(creative_model.alike, "FIRST", ("brick", "fork"))
+    monkeypatch.setattr(creative_model, "takers", lambda object: [(2, f"{object}, two uses"), (1, f"{object}, one use")])
+    made = SimpleNamespace(
+        marks=lambda question, pairs: asked.append(question) or [[len(o), len(t)] for o, t in pairs], writes=lambda texts, lines, rng: asked.append(lines) or [t.upper() for t in texts],
+    )
+    monkeypatch.setattr(creative_model, "Model", lambda path: made)
+    with pytest.raises(SystemExit, match="nothing is there of small on raters"):
+        creative_model.answers("small", None, ["raters"])
+    said = {"raters": {("brick", "hat"): [5, 3], ("jar", "boat"): [3, 4]}, "taker": {o: [f"{o}, two uses".upper(), f"{o}, one use".upper()] for o in ("brick", "fork")}}
+    assert creative_model.answers("small", Path("small.gguf"), ["raters", "taker"]) == said and asked == ["works", [2, 1], [2, 1]]
+    assert creative_model.answers("small", None, ["raters", "taker"]) == said and len(asked) == 3
+    asks["raters"][1].pop()  # another list than before
+    assert creative_model.answers("small", Path("small.gguf"), ["raters"]) == {"raters": {("brick", "hat"): [5, 3]}} and len(asked) == 4
+
+
+def test_the_models_marks_become_numbers():
+    pytest.importorskip("numpy")
+    import creative_model
+
+    assert creative_model.odds([3.0, 1.0]) == 2 and creative_model.odds([99.0, 1.0]) == -creative_model.odds([1.0, 99.0]) == creative_model.SURE
+    assert creative_model.expected([0.0] * 5) == pytest.approx(3) and creative_model.expected([-99, -99, -99, 1.0, 1.0]) == pytest.approx(4.5)
+    assert creative_model.shared([[1, 2, 3], [1, 2, 4, 5]]) == 2 and creative_model.shared([[1, 2], [1, 2, 3]]) == 1 and creative_model.shared([[1, 2, 3]]) == 2
+
+
+def test_what_is_useful_whatever_the_object_is_told_from_what_is_useful_for_one(monkeypatch):
+    """The hat is of less use than the drum in both sets, as the one judge says and the other does not. The boat was named once."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    said = lambda **use: {t: [marked((t,), use[w], 0.0, False)] for t, w in enumerate("hat drum boat lamp".split(), 1) if w in use}
+    monkeypatch.setattr(creative_model, "OFTEN", 2)
+    monkeypatch.setattr(creative_model, "memory", lambda: SimpleNamespace(find=lambda name: name, texts={1: "hat", 2: "drum", 3: "boat", 4: "lamp"}))
+    monkeypatch.setattr(creative_model, "things_people_named", lambda: {("s", "brick"): said(hat=1.0, drum=3.0), ("t", "fork"): said(hat=1.0, drum=5.0, boat=3.0)})
+    got = creative_model.whatever_the_object({"right": lambda o, t: {1: 0.0, 2: 4.0, 3: 2.0}[t], "wrong": lambda o, t: -t})
+    assert got["things"] == 2 and got["agreement with people"] == pytest.approx({"right": 1, "wrong": -1}) and "what gives light" not in got
+    assert got["what one puts on"] == pytest.approx({"people": -(1 + 1.5**0.5) / 2, "right": -(1 + 1.5**0.5) / 2, "wrong": (1 + 1.5**0.5) / 2})
+
+
+def test_two_opinions_are_weighed_as_the_raters_marks_want_it():
+    np = pytest.importorskip("numpy")
+    import creative_model
+
+    rows = np.random.default_rng(1).normal(size=(4000, 2))
+    share = 1 / (1 + np.exp(-(rows @ [2.0, -0.5] + 0.3)))
+    assert creative_model.weights(rows, share) == pytest.approx([2.0, -0.5, 0.3], abs=0.01)
+
+
+def test_the_model_as_a_rater_stands_beside_the_two(tmp_path, monkeypatch):
+    """The thinker has three lines about a brick, the fixed list one of these and one about a jar, which it gave twice. The model says no to
+    the boat only."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    marks = [["brick", "hat", [["thinker", 0], ["the fixed list", 0]], [1, 3], [1, 3]], ["brick", "boat", [["thinker", 1]], [1, 3], [0, 3]],
+             ["brick", "drum", [["thinker", 2]], [0, 3], [0, 3]], ["jar", "lamp", [["the fixed list", 0], ["the fixed list", 1]], [0, 2], [1, 2]]]
+    (tmp_path / creative_model.LIST).write_text(json.dumps({"marks": marks}), encoding="utf-8")
+    monkeypatch.setattr(creative_model, "OUT", tmp_path)
+    useful = {pair: [0.0 if n == mark else -99 for n in range(1, 6)] for pair, mark in {("brick", "hat"): 4, ("brick", "boat"): 1, ("brick", "drum"): 1, ("jar", "lamp"): 5}.items()}
+    got = creative_model.measure_raters({("brick", "hat"): [2, 0], ("brick", "boat"): [0, 1], ("brick", "drum"): [1, 0], ("jar", "lamp"): [3, 0]}, useful)
+    assert {k: v[0] for k, v in got["how useful, it says, 1 to 5"].items()} == pytest.approx({"thinker": 2, "the fixed list": 4.5})
+    assert got["lines, says yes to"] == [4, 0.75] and got["tells what both take from what both turn down"] == 1
+    assert got["works, it says"]["thinker"][0] == pytest.approx(2 / 3) and got["the two raters"]["thinker"][0] == 0.5
+    assert got["works, it says"]["the fixed list"][0] == 1 and got["the two raters"]["the fixed list"][0] == 0.75
+    only = got["the thinker minus"]["the fixed list"]  # over the objects that both have, and the jar has no line of the thinker
+    assert only["it says"][0] == pytest.approx(-1 / 3) and only["the two raters"][0] == -0.5
+
+
+def test_the_engines_judge_is_replaced_for_the_pairs_that_were_asked_and_put_back(tmp_path, monkeypatch):
+    """The engine's odds are 1 for the hat and -1 for the boat, the model's the other way round, and the raters side with the model.
+    The lamp was not asked about. How useful a thing is the model finds the same for both."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    ids = {"brick": 1, "hat": 2, "boat": 3, "lamp": 4}
+    m = SimpleNamespace(find=ids.get, ids=ids)
+    odds = lambda memory, object, thing: {2: 1.0, 3: -1.0, 4: 0.5}[thing]
+    lines = [["brick", "hat", [["thinker", 0]], [0, 3], [0, 3]], ["brick", "boat", [["thinker", 1]], [1, 3], [1, 3]], ["brick", "hat", [["thinker", 0]], [0, 3], [1, 3]]]
+    monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_model, "listed", lambda: lines)
+    monkeypatch.setattr(creative_model.uses, "odds", odds)
+    monkeypatch.setattr(creative_model, "closer", lambda pool: {t: creative_model.uses.odds(m, 1, ids[t]) for t in ("hat", "boat", "lamp")})
+    does, useful = {("brick", "hat"): [0.0, 1.0], ("brick", "boat"): [1.0, 0.0]}, {("brick", "hat"): [0.0] * 5, ("brick", "boat"): [0.0] * 5}
+    got = creative_model.measure_judge({"raters": does, "judge": does, "raters, how useful": useful, "judge, how useful": useful})
+    creative_model.uses.works.cache_clear()
+    assert creative_model.uses.odds is odds
+    assert got["the engine"] == {"weights": [1, 0, 0], "hat": 1.0, "boat": -1.0, "lamp": 0.5}
+    alone, same = got["the model alone"], got["the model alone, how useful"]
+    assert alone["weights"][0] == 0 and alone["boat"] > 2 and alone["hat"] < 0.01 and alone["lamp"] == got["both"]["lamp"] == 0.5
+    assert same["boat"] == same["hat"] == pytest.approx(0, abs=0.01) and got["both, how useful"]["boat"] > 2  # half of the marks are a yes, and the engine is heard, too
+
+
+def test_the_model_takes_the_test_and_stands_among_the_groups_of_people(monkeypatch):
+    """Beside the study whose marks count three groups of people named a hat (1), a boat (2) or a drum (3) for the brick, simulated people
+    mostly a drum. One of the model's people names a hat and a boat, one in a list with numbers a hat and what nobody can read, and one
+    says to use the brick as a brick."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    words = {"a hat": (1,), "a boat": (2,), "a drum": (3,), "a brick": (9,), "hat stand": (4,)}
+    groups = {"brick": {"one": {"a": [(1,), (2,)]}, "x": {"b": [(1,)], "c": [(1,)]}, "y": {"d": [(2,)], "e": [(3,)]}, "z": {"f": [(1,), (2,)]}}}
+    m = SimpleNamespace(find=lambda name: 9, ids={"hat": 1, "boat": 2, "drum": 3, "stand": 4, "brick": 9, "the": 10}, texts={1: "hat", 2: "boat", 3: "drum", 4: "stand", 9: "brick"}, things={1, 2, 3, 4, 9})
+    monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_model.uses, "itself", lambda m, object, thing: object == thing)
+    monkeypatch.setattr(cr_fresh, "names", lambda answer, object, m: words.get(answer, ())), monkeypatch.setattr(cr_fresh, "called", lambda object, m: object)
+    monkeypatch.setattr(creative_model, "singular", lambda word: word.removesuffix("s"))
+    monkeypatch.setattr(creative_alike, "groups", lambda: groups), monkeypatch.setattr(creative_alike, "LEAST", 2), monkeypatch.setattr(creative_alike, "OFTEN", 1)
+    monkeypatch.setattr(creative_alike, "marked", lambda names: {("one", "brick"): [marked((1,), 1.0, 0.0, True), marked((2,), 3.0, 1.0, False)]})
+    monkeypatch.setattr(creative_alike, "simulated", lambda job: [(3,), (3,), (1,)] if job == ("brick", (2,), "nothing") else pytest.fail(str(job)))
+    told = {"x": ["hats", "the brick", "a drum"], "y": ["boats and hats", "drums"], "z": ["a boat", "a hat"], "w": ["a hat"]}
+    monkeypatch.setattr(creative_fair, "crowd", lambda object: collections.Counter({3: 40, 2: 20})), monkeypatch.setattr(creative_model, "in_common", lambda lists: lists)
+    monkeypatch.setattr(creative_alike, "told", lambda: [(g, cr_fresh.Given("dutch", object, g, 1, x, None, None)) for g, xs in told.items() for x in xs for object in ("brick", "jar")])
+    got = creative_model.measure_taker(SimpleNamespace(map=map), {"brick": ["a hat\n a boat \nhat stand", "1. a hat\n\n- so many things", "a brick"]})
+    assert got["uses, those that name a thing"] == {"brick": [6, 4]}
+    same = got["two ideas are the same"]["brick"]
+    assert same["groups of people"] == [0, 0, 0, 1] and same["simulated people"] == pytest.approx(1 / 3) and same["the model"] == pytest.approx(1 / 6)
+    assert got["known"]["beside people"] == pytest.approx({"simulated people": 1 / 3 - 5 / 6, "the model": 3 / 4 - 5 / 6}) and "groups" not in got["known"]
+    assert got["useful"]["beside people"] == pytest.approx({"simulated people": 1 - 2, "the model": 5 / 3 - 2})
+    assert got["known, when every word of an answer may name the thing"]["beside people"] == pytest.approx({"simulated people": 1 / 3 - 2 / 3, "the model": 1 - 2 / 3})
+    lists = {name: by["brick"] for name, by in got[creative_model.COMMON].items()}
+    assert lists == {"simulated people": [3, 2], "the model": [1, 2, 4], "the model, by every word": [1, 2, 4], "both, half and half": [3, 2, 1, 4]}
+
+
+def test_a_list_is_held_against_all_answers_there_are_to_its_object(monkeypatch):
+    """Two parts have answers to a brick, one of them too few. In the other a jar was asked about, too. Half of the people cover of the
+    other half everything, the list says one of two things."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    named = {"tenth": {("a", "brick"): [(1,), (2,)] * 60, ("a", "jar"): [(3,)] * 120}, "left": {("a", "brick"): [(1,)] * 3, ("a", "jar"): [(3,)] * 120}}
+    monkeypatch.setattr(creative_model, "naming", lambda part: named.get(part, {})), monkeypatch.setattr(creative_model, "counted", lambda part: list(named.get(part, {})))
+    monkeypatch.setattr(creative_model, "LARGE", 100)
+    share, objects = creative_model.in_common({"brick": [1]})
+    assert objects == 1 and share == pytest.approx(0.5, abs=0.02)
+    assert creative_model.in_common({"brick": [1, 2], "jar": [9]}) == [pytest.approx(1 / 3), 3]  # all of the brick, and of the jar nothing in both parts
+
+
+def test_the_model_is_asked_for_as_many_uses_as_people_named(monkeypatch):
+    pytest.importorskip("numpy")
+    import creative_model
+
+    monkeypatch.setattr(creative_model, "memory", lambda: None), monkeypatch.setattr(cr_fresh, "called", lambda object, m: object)
+    given = lambda person, n, object="brick": [("one", cr_fresh.Given("dutch", object, person, i, "a hat", None, None)) for i in range(n)]
+    monkeypatch.setattr(creative_alike, "told", lambda: [*given("a", 2), *given("b", 5), *given("c", 30), *given("d", 9, "fork")])
+    asked = creative_model.takers("brick")
+    assert len(asked) == creative_model.TAKERS and {k for k, _ in asked} == {2, 5, creative_model.MOST} and asked == creative_model.takers("brick")
+    assert all(f"Object: brick\nHow many uses: {k}\n" in text for k, text in asked) and len({text for _, text in asked}) > 100
+
+
+def test_what_people_named_is_told_from_the_rest_of_what_simulated_people_weigh(monkeypatch):
+    """Of four things that simulated people weigh for the brick people named the hat often and the boat once in 300 answers. The model is
+    right about both, and the crowd says the lamp more often than the boat."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    ids = {w: n for n, w in enumerate("hat boat lamp drum".split(), 1)}
+    monkeypatch.setattr(creative_model, "memory", lambda: SimpleNamespace(ids=ids, texts={n: w for w, n in ids.items()})), monkeypatch.setattr(creative_alike, "FIRST", ("brick",))
+    monkeypatch.setattr(creative_alike, "groups", lambda: {"brick": {"one": {"a": [(1,)] * 299}, "x": {"b": [(2,)]}}})
+    monkeypatch.setattr(creative_model.fair, "crowd", lambda object: collections.Counter({1: 9, 2: 1, 3: 4}))
+    got = creative_model.measure_named({("brick", "hat"): [2, 0], ("brick", "boat"): [1, 0], ("brick", "lamp"): [0, 1], ("brick", "drum"): [0, 2]})
+    assert {k: v["mean"] for k, v in got.items()} == {
+        "the model: named at all": 1, "the model: named in one of 200 answers": 1,
+        "the engine, how many simulated people say it: named at all": 0.75, "the engine, how many simulated people say it: named in one of 200 answers": 1,
+    }
+
+
+def test_everything_that_simulated_people_weigh_is_asked_about(memory_file, monkeypatch):
+    """What some of them say is among it, and what the judge turns down, too."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    m = Memory(memory_file)
+    monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_alike, "memory", lambda: m)
+    weighed, said = set(creative_model.weighed("brick")), {m.texts[t] for things in creative_alike.simulated(("brick", (4,), "nothing")) for t in things}
+    assert said and said < weighed and "brick" not in weighed

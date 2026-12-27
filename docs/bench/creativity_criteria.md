@@ -2100,6 +2100,8 @@ hat 0.78, a costume 0.83, a lampshade 0.84 and a headband 0.86. What holds, open
 raters that the judge learned from had been asked whether the object would do as the thing, and bubble wrap would do as a dress.
 People had been asked how useful that is. No line of the engine asks this. Of eleven ideas of the thinker for bubble wrap that
 people had, too, a necklace, a dress, a handbag and a flower among them, none is good to them.
+(The fourteenth round tested this explanation. It holds for some kinds of things, such as what one puts on. Marks for the people's
+question would mend nothing on the whole.)
 
 So the results on works, B1, B2 and B4, are results on what two language models think would do. That people find these ideas
 useful does not follow.
@@ -2258,3 +2260,147 @@ less: 0.71, 0.77 and 0.83 of them are different ones, for 0.62 now. But people m
 named it is by +0.094, +0.051 and -0.003, for +0.136 now, and of what people named it picks good things in 0.522, 0.494 and 0.470 of the
 cases, for 0.567. People find a chandelier original for every object, because each of them is asked about that one object. So this is
 left as it is, too.
+
+## Fourteenth round: a small language model as teacher, as rater and as one who takes the test
+
+Nothing here was asked of answers or marks that nobody had read. So nothing of it is a criterion, and none of the results above
+changes. What I expected and the rules by which the engine would have been changed were written down before measuring, but in my
+notes and not in this file.
+
+**Why.** The twelfth reading missed two of its three criteria, and I gave as the reason that the raters had been asked something
+else than the people: whether the object would do as the thing, and not how useful that is. That was a guess. If it is right,
+marks for the people's question would mend the judge. People's own marks that may be used are too few. A small open language model
+gives as many as one likes, for any question, and it runs on this machine: Gemma 4 E4B, a file of 5.2 GB under the Apache licence.
+The engine would only have learned from its marks. It still asks no language model when it runs.
+
+**How** (`bench/creative_model.py`, `runs/creative/model_gemma-4-E4B_q4_0-it.json`). The model reads the question, the object and
+the idea, and how strongly it expects each possible answer to come next is its mark. It never says anything aloud and nothing
+hangs on chance. Where it takes the test itself every word is drawn as likely as it expects it.
+
+**1. The question matters for some kinds of things and not on the whole.** Over the 4,116 things that people named for the fifteen
+objects of the twelfth reading, agreement with their marks for use within an object:
+
+| | agreement |
+|---|---|
+| the engine's judge | +0.169 [0.087, 0.234] |
+| the model, asked how useful | +0.235 [0.181, 0.288] |
+| the model, in the raters' words | +0.234 [0.165, 0.292] |
+| how often people name it | +0.195 [0.149, 0.238] |
+| how near the two are in meaning | +0.059 [-0.005, 0.127] |
+
+Asked how useful an idea is and asked in the raters' words the model goes with people's marks equally far (I had expected 0.30 for
+the first). So the reason that I gave for the twelfth reading does not carry. A part of it is left. 248 things were named in five
+of the sets of answers or more. Over these, whatever the object, the engine's judge does not go with people at all, +0.03. Asked
+how useful the model does, +0.45, in the raters' words less, +0.19. What one puts on people mark 0.30 spreads below the other
+things. The engine puts it 0.81 above them, and the model does so, too, in the raters' words, +0.44, but not when it is asked how
+useful, -0.49.
+
+**2. Would marks for the people's question mend the thinker?** The model's own marks took the judge's place, for all 6,930 pairs
+that 300 simulated people weigh for the fifteen objects. A judge that learns from its marks can hardly do better.
+
+| the judge | in common with people | of what people named its picks are good | its own ideas are good more often than what people named | "known", within ±0.100 |
+|---|---|---|---|---|
+| the engine | 0.492 | 0.559 [0.468, 0.636] | +0.089 [-0.033, 0.198] | -0.135 |
+| engine and model, raters' words | 0.501 | 0.566 | +0.083 [-0.023, 0.185] | -0.138 |
+| engine and model, how useful | 0.498 | 0.556 | +0.113 [-0.014, 0.230] | -0.133 |
+| the model alone, raters' words | 0.494 | 0.531 | +0.148 [0.031, 0.278] | -0.180 |
+| the model alone, how useful | 0.500 | 0.516 | -0.018 [-0.175, 0.127] | -0.202 |
+
+The rule was: the engine is taught the people's question only if picks rise by 0.03 or more, its own ideas lie above 0 by their
+interval, and neither what they have in common with people nor "known" gets worse by more than 0.01. No line does all of that.
+
+**3. Teaching the judge in the raters' words.** The model said of 32,000 pairs whether the object would do as the thing, 40 things
+for each of 800 objects that no test and no rater had had. A judge of the engine's kind, the eight clues and the table of which
+side of the object goes with which side of the thing, learned from these marks. What it says became a ninth clue beside the marks
+of the two raters. The rule was: the engine changes only if the new judge agrees more with its teacher on objects it was not
+taught, more with the two raters on the last blind list, more with people's marks for use, and if what the thinker picks from what
+people named is not good less often.
+
+| | the engine | taught by 400 objects | by 600 |
+|---|---|---|---|
+| agreement with the teacher on objects it was not taught | 0.59 to 0.62 | 0.72 by 300 objects | 0.73 by 700 |
+| with the two raters on the last blind list; on the thinker's own lines there | 0.51; 0.28 | | 0.53; 0.29 to 0.32 |
+| with people's marks for use, fifteen objects | 0.169 | 0.178 | 0.178 |
+| of what people named the thinker's picks are good | 0.559 | 0.568 | 0.557 |
+| its own ideas are good more often than what people named | +0.089 [-0.033, 0.198] | +0.113 [-0.007, 0.219] | +0.108 [0.003, 0.209] |
+| people mark its ideas higher than any thing people named, all marked cells (U5) | +0.136 [0.068, 0.213] | | +0.173 [0.097, 0.256] |
+| simulated people in common with people as a part of what half of them have, 18 objects of the last two rounds (U2) | 0.539 | | 0.538 |
+| the same, 43 objects read before | 0.659 | | 0.635 |
+| the share of what simulated people name that others had named, off the mean of the groups, of ±0.100 | -0.135 | | -0.132 |
+
+The first three rise, two of them hardly. The fourth sways with the number of objects, and so do all the others. More marks do not
+help: with 100 objects the judge agrees with its teacher by 0.70, with 700 by 0.73, and with the two raters no more with 700 than
+with 50. By this rule the engine stayed as it was.
+
+**4. Do its ideas work? Two raters that taught it nothing say so less often.** That the thinker's uses work is the word of two
+larger language models, and it had learned from their marks. So I asked Gemma, and Ministral 3 8B of another house, in the same
+words about the last blind list (B1 of the eleventh round, 508 lines, 25 objects; they read the bare name of each thing, the two
+larger raters now and then "use it as a hat"; `runs/creative/rerated_unasked_again.json`):
+
+| works | the two larger raters | Gemma | Ministral |
+|---|---|---|---|
+| the thinker | 0.79 [0.74, 0.84] | 0.37 [0.28, 0.47] | 0.27 [0.20, 0.35] |
+| the engine before | 0.76 | 0.38 | 0.33 |
+| the fixed list | 0.70 [0.61, 0.78] | 0.49 [0.37, 0.60] | 0.52 [0.40, 0.64] |
+| simulated people | 0.70 [0.60, 0.81] | 0.44 [0.33, 0.55] | 0.47 [0.35, 0.58] |
+| the thinker minus the fixed list | +0.10 [0.01, 0.19] | -0.12 [-0.28, 0.03] | **-0.25 [-0.37, -0.13]** |
+| the thinker minus simulated people | +0.09 [-0.02, 0.20] | -0.07 [-0.18, 0.04] | **-0.20 [-0.33, -0.07]** |
+
+The small ones are not simply worse raters. Over 285 things that the two larger raters and people have both marked, nine objects,
+the two larger go with people's marks for use by 0.23, Gemma by 0.34 and Ministral by 0.29. And on the lines that hold people's
+own answers (B2 of the eleventh round, ten objects, and of the ninth, four; `rerated_actors.json`, `rerated_left.json`) they do
+not say that the ideas work as often as people's:
+
+| | the two larger raters | Gemma | Ministral |
+|---|---|---|---|
+| eleventh round, works: the thinker, people | 0.73, 0.72 | 0.52, 0.68 | 0.17, 0.58 |
+| works and is more original than people's mean | 0.64, 0.41 | 0.45, 0.34 | 0.14, 0.30 |
+| ninth round, works: the thinker, people | 0.91, 0.91 | 0.64, 0.89 | 0.33, 0.74 |
+| works and is more original than people's mean | 0.68, 0.44 | 0.49, 0.40 | 0.23, 0.32 |
+
+**So B1 and the second half of B2 hold for the two raters whose marks the judge had learned, and not for others.** They were asked
+of these two, and they stay passed as they were written. What they were to show, that the thinker's uses work, they do not show.
+
+**5. Why.** The thinker says the most original of what the judge holds for likely enough to work, 0.75 or more. So what it says
+lies just above that line, where the judge errs most, and it errs as its teachers do. A judge taught by Gemma as well (600
+objects) raises the share in Ministral's eyes, who taught nothing, from 0.27 to 0.35, by +0.075 [0.01, 0.14]. Asking for more
+raises it much further (`runs/creative/strict.json`, made once by code that is not in the repository):
+
+| how sure the thinker has to be | 0.75 | 0.80 | 0.85 | 0.90 | 0.95 |
+|---|---|---|---|---|---|
+| Ministral says it works, the engine's judge | 0.27 | 0.39 | 0.49 | 0.59 | 0.73 |
+| Ministral says it works, the judge taught by Gemma as well | 0.35 | 0.39 | 0.53 | 0.61 | 0.74 |
+| how original it is by the engine's own estimate, in spreads, the engine's judge | +0.50 | +0.42 | +0.33 | +0.23 | +0.07 |
+| people mark its ideas higher than any thing people named (U5): the engine's judge | +0.136 [0.068, 0.213] | +0.079 [0.012, 0.154] | +0.060 [-0.012, 0.128] | | |
+| the same, taught by Gemma as well | +0.173 [0.097, 0.256] | +0.107 [0.031, 0.193] | +0.070 [-0.009, 0.148] | +0.031 [-0.037, 0.103] | |
+| its own ideas are good more often than what people named: the engine's judge | +0.089 [-0.033, 0.198] | +0.088 [0.018, 0.153] | +0.076 [-0.015, 0.157] | | |
+| the same, taught by Gemma as well | +0.108 [0.003, 0.209] | +0.127 [0.020, 0.224] | +0.137 [0.045, 0.214] | +0.101 [0.014, 0.191] | |
+
+More of Gemma in the judge does not help: when its student makes up 0.3, 0.5, 0.7 or all of the judge, Ministral's share is 0.28,
+0.26, 0.22 and 0.13. The two larger raters had been asked about what the engines themselves came up with, Gemma about things of
+all kinds, and where the judge errs is among what the thinker comes up with.
+
+**6. The model takes the test itself.** It stood for 200 people and wrote as many uses as people do for the four objects of the
+thirteenth reading. It and simulated people are held against groups of people as there, by all marks:
+
+| off the mean of groups of people | one more group of people, 95% | simulated people | the small language model |
+|---|---|---|---|
+| useful, in spreads | ±0.317 | +0.060 | +0.204 |
+| original, in spreads | ±0.425 | +0.042 | +0.087 |
+| good | ±0.214 | +0.005 | +0.046 |
+| known | ±0.100 | -0.135 | -0.222 |
+| known and good | ±0.157 | -0.063 | -0.087 |
+| known, when every word of an answer may name the thing | ±0.080 | -0.061 | -0.010 |
+| in common with people, as a part of what half of them have (U2) | | 0.63 | 0.34 |
+
+By the first five lines the engine is nearer to people than the model in every one. That is not the whole of it. The bench reads
+the last word of an answer, and the model writes "garden border" and "zipper pull". When every word may name the thing the model
+is nearer in "known". I saw this after the first reading, so both are given. What they have in common with people does not hang on
+it, 0.35 by every word: the model says the same few things again and again. Two of its answers to an object name the same thing
+1.7 to 2.1 times as often as two of simulated people do. These are the four objects that the engine was looked at most, and it is
+one model and one wording.
+
+*Does it know better what comes to people's minds?* What people named is told from what else simulated people weigh by 0.68 when
+the model is asked whether somebody among a hundred people would name it, and by 0.72 from how many simulated people say it. For
+what one answer in 200 or more names it is 0.77 and 0.83. Mixed half and half their lists have 0.64 in common with people, for
+0.63. So its lists would teach the memory nothing, and none were taken in.

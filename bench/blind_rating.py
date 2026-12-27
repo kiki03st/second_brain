@@ -2,6 +2,7 @@
 
     python bench/blind_rating.py make unasked --before old.sqlite    writes list.tsv, anchors.tsv and key.json
     python bench/blind_rating.py read unasked                        reads rater1.tsv and rater2.tsv, writes runs/creative/
+    python bench/blind_rating.py read actors --by NAME NAME          the same list by other raters, each alone (bench/creative_model.py)
 
 `unasked` and `unasked_again` (B1 of the ninth and of the eleventh round) are twenty-five objects each that no idea had been
 rated for. In `left` and `actors` (B2 of the two) the thinker stands against people's answers that no rater had seen, for the
@@ -19,12 +20,14 @@ the ideas of the engine of the round before are in the list as well.
 
 import argparse
 import collections
+import itertools
 import json
 import random
 import re
 import statistics
 import sys
 import zipfile
+from collections.abc import Sequence
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tools"), str(Path(__file__).resolve().parent)]
@@ -183,9 +186,15 @@ def make_trial(part: str) -> None:
     lines.write()
 
 
-def works_by(part: str) -> dict:
+def between(raters: list[list[tuple[float, float]]]) -> dict:
+    """How far the raters agree on the first mark and on the second, every two of them, on the mean."""
+    two = list(itertools.combinations(raters, 2))
+    return {name: statistics.fmean(correlation([(a[n], b[n]) for a, b in zip(*pair)]) for pair in two) for n, name in enumerate(("works", "original")) if two}
+
+
+def works_by(part: str, by: Sequence[str] = ()) -> dict:
     """The share of the lines that work by who said it, how sure the engine was of them, and by how much the thinker is ahead."""
-    key, raters = marked(part)
+    key, raters = marked(part, by)
     rows = collections.defaultdict(lambda: collections.defaultdict(list))  # source, object: does it work, how sure was the engine
     for i, k in enumerate(key):
         for source in dict.fromkeys(s for s, _ in k["from"]):
@@ -193,9 +202,8 @@ def works_by(part: str) -> dict:
     flat = lambda n: lambda groups: statistics.fmean(x[n] for g in groups for x in g)
     interval = lambda c, f: [f(c), *spread(c, f)]
     ahead = lambda c: flat(0)([a for a, _ in c]) - flat(0)([b for _, b in c])
-    between = lambda n: correlation([(a[n], b[n]) for a, b in zip(*raters)])
     return {
-        "lines": len(key), "objects": len({k["object"] for k in key}), "between raters": {"works": between(0), "original": between(1)},
+        "lines": len(key), "objects": len({k["object"] for k in key}), "between raters": between(raters),
         "works": {s: [sum(map(len, by.values())), *interval(list(by.values()), flat(0))] for s, by in rows.items()},
         "by rater": {s: [statistics.fmean(r[i][0] for i, k in enumerate(key) if any(f == s for f, _ in k["from"])) for r in raters] for s in rows},
         "how sure the engine is of its ideas, minus how many work": {s: interval(list(by.values()), lambda c: flat(1)(c) - flat(0)(c)) for s, by in rows.items() if s != "people"},
@@ -224,10 +232,10 @@ def make_against(part: str, before: Path | None) -> None:
     lines.write()
 
 
-def read_against(part: str) -> dict:
+def read_against(part: str, by: Sequence[str] = ()) -> dict:
     """B2. The raters say what works, the published judge how original it is: 0 is the mean of all of people's answers to the
     object that are at hand, 1 their spread within the objects."""
-    (key, raters), told = marked(part), told_by_people(part)
+    (key, raters), told = marked(part, by), told_by_people(part)
     judged = cr_judge.scores([(o, a) for o, theirs in told.items() for a in theirs] + [(k["object"], k["text"]) for k in key])
     middle = {o: statistics.fmean(judged[o, a] for a in theirs) for o, theirs in told.items()}
     unit = statistics.pstdev(judged[o, a] - middle[o] for o, theirs in told.items() for a in theirs)
@@ -246,7 +254,7 @@ def read_against(part: str) -> dict:
 
     return {
         "lines": len(key), "objects": len(told), "people's answers at hand": sum(map(len, told.values())), "the published judge": cr_judge.checked(),
-        "between raters": {n: correlation([(a[j], b[j]) for a, b in zip(*raters)]) for j, n in enumerate(("works", "original"))},
+        "between raters": between(raters),
         "by source": {s: {"lines": sum(map(len, by.values())), **{k: interval(list(by.values()), flat(n)) for n, k in enumerate(names)}} for s, by in rows.items()},
         "minus people": {s: ahead(s) for s in rows if s != "people"},
         "marks": [[k["object"], k["thing"], [f for f in k["from"] if f[0] != "people"], *(r[i] for r in raters)] for i, k in enumerate(key) if "thing" in k],
@@ -276,12 +284,12 @@ def write(part: str, items: dict[tuple[str, str], dict], anchors: str, rng: rand
     print(path, len(order), "lines:", dict(collections.Counter(source for k in order for source in {s for s, _ in items[k]["from"]})))
 
 
-def marked(part: str) -> tuple[list[dict], list[list[tuple[float, float]]]]:
-    """What the lines are, and per rater the marks of every line."""
+def marked(part: str, by: Sequence[str] = ()) -> tuple[list[dict], list[list[tuple[float, float]]]]:
+    """What the lines are, and per rater the marks of every line: the two larger models, or else all who were asked, or those named."""
     path = folder(part)
     key = json.loads((path / "key.json").read_text(encoding="utf-8"))
     raters = []
-    for file in sorted(path.glob("rater*.tsv")):
+    for file in [path / f"rater_{name}.tsv" for name in by] or sorted(path.glob("rater[12].tsv")) or sorted(path.glob("rater_*.tsv")):
         rows = [line.split("\t") for line in file.read_text(encoding="utf-8").splitlines() if line.strip()]
         marks = {int(r[0]): (float(r[1]), float(r[2])) for r in rows}
         if set(marks) != set(range(1, len(key) + 1)):
@@ -295,6 +303,7 @@ def main() -> int:
     parser.add_argument("step", choices=["make", "read"])
     parser.add_argument("part", choices=["unasked", "unasked_again", *AGAINST, "trial", "trial_again"])
     parser.add_argument("--before", type=Path, help="the memory file of the engine of the round before")
+    parser.add_argument("--by", nargs="+", default=[], metavar="NAME", help="read the marks of these raters instead, each alone")
     args = parser.parse_args()
     if args.step == "make":
         if args.part in AGAINST:
@@ -304,8 +313,9 @@ def main() -> int:
         else:
             make_trial(args.part)
         return 0
-    got = rounded(read_against(args.part) if args.part in AGAINST else works_by(args.part))
-    (OUT / f"rating_{args.part}.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    read = read_against if args.part in AGAINST else works_by
+    got = {name: {k: v for k, v in read(args.part, [name]).items() if k not in ("marks", "between raters")} for name in args.by} or read(args.part)
+    (OUT / f"{'rerated' if args.by else 'rating'}_{args.part}.json").write_text(json.dumps(got := rounded(got), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
         if k != "marks":
             print(f"{k}: {json.dumps(v)}")

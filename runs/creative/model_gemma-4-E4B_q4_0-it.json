@@ -1,0 +1,559 @@
+{
+ "raters": {
+  "lines, says yes to": [
+   508,
+   0.3996
+  ],
+  "goes with the one rater, the other, the two with each other": [
+   0.4559,
+   0.4069,
+   0.5238
+  ],
+  "tells what both take from what both turn down": 0.8472,
+  "works, it says": {
+   "the engine before": [
+    0.38,
+    0.285,
+    0.485
+   ],
+   "thinker": [
+    0.37,
+    0.275,
+    0.465
+   ],
+   "the fixed list": [
+    0.49,
+    0.37,
+    0.6
+   ],
+   "simulated people": [
+    0.4362,
+    0.3298,
+    0.5474
+   ]
+  },
+  "the two raters": {
+   "the engine before": [
+    0.755,
+    0.6825,
+    0.8275
+   ],
+   "thinker": [
+    0.7925,
+    0.7425,
+    0.8425
+   ],
+   "the fixed list": [
+    0.695,
+    0.61,
+    0.775
+   ],
+   "simulated people": [
+    0.7021,
+    0.6031,
+    0.8065
+   ]
+  },
+  "how useful, it says, 1 to 5": {
+   "the engine before": [
+    2.0949,
+    1.9071,
+    2.2796
+   ],
+   "thinker": [
+    2.0583,
+    1.8961,
+    2.2426
+   ],
+   "the fixed list": [
+    2.2559,
+    1.99,
+    2.5171
+   ],
+   "simulated people": [
+    2.4786,
+    2.2925,
+    2.67
+   ]
+  },
+  "the thinker minus": {
+   "the engine before": {
+    "it says": [
+     -0.01,
+     -0.07,
+     0.055
+    ],
+    "the two raters": [
+     0.0375,
+     -0.02,
+     0.095
+    ]
+   },
+   "the fixed list": {
+    "it says": [
+     -0.12,
+     -0.275,
+     0.03
+    ],
+    "the two raters": [
+     0.0975,
+     0.0075,
+     0.1925
+    ]
+   },
+   "simulated people": {
+    "it says": [
+     -0.0662,
+     -0.1763,
+     0.0433
+    ],
+    "the two raters": [
+     0.0904,
+     -0.0229,
+     0.1983
+    ]
+   }
+  }
+ },
+ "people": {
+  "the engine": [
+   0.1686,
+   0.0873,
+   0.2339
+  ],
+  "how near the two are in meaning": [
+   0.0589,
+   -0.0051,
+   0.127
+  ],
+  "how common the word is": [
+   -0.0197,
+   -0.0751,
+   0.0312
+  ],
+  "how often people name it": [
+   0.1952,
+   0.1489,
+   0.2376
+  ],
+  "the model, how useful": [
+   0.2348,
+   0.1808,
+   0.2875
+  ],
+  "the model, in the raters' words": [
+   0.2338,
+   0.1652,
+   0.2919
+  ],
+  "the engine, things named three times or more": [
+   0.1484,
+   -0.014,
+   0.2855
+  ],
+  "the engine, without belt, stick and tape": [
+   0.1947,
+   0.1125,
+   0.2631
+  ],
+  "whatever the object": {
+   "things": 248,
+   "agreement with people": {
+    "the engine": 0.0285,
+    "the model, how useful": 0.4456,
+    "the model, in the raters' words": 0.1869
+   },
+   "what one puts on": {
+    "people": -0.3032,
+    "the engine": 0.8061,
+    "the model, how useful": -0.4949,
+    "the model, in the raters' words": 0.4419
+   },
+   "what gives light": {
+    "people": -0.4935,
+    "the engine": 0.608,
+    "the model, how useful": -0.1818,
+    "the model, in the raters' words": 0.0288
+   }
+  }
+ },
+ "judge": {
+  "the engine": {
+   "weights": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "in common with people, as a part of what half of them have": [
+    0.4923,
+    23
+   ],
+   "simulated people, off the mean of groups of people": {
+    "useful": 0.0604,
+    "original": 0.0421,
+    "good": 0.0049,
+    "known": -0.1345,
+    "known and good": -0.0626
+   },
+   "one more group of people": {
+    "useful": 0.3169,
+    "original": 0.4249,
+    "good": 0.2144,
+    "known": 0.0999,
+    "known and good": 0.1572
+   },
+   "of what people named the thinker's picks are good": [
+    0.5589,
+    0.4683,
+    0.6357
+   ],
+   "its own ideas are good more often than what people named": [
+    0.089,
+    -0.0328,
+    0.1981
+   ]
+  },
+  "both": {
+   "weights": [
+    0.7258,
+    0.3857,
+    0.6155
+   ],
+   "in common with people, as a part of what half of them have": [
+    0.5005,
+    23
+   ],
+   "simulated people, off the mean of groups of people": {
+    "useful": 0.0647,
+    "original": 0.0356,
+    "good": 0.0026,
+    "known": -0.138,
+    "known and good": -0.0661
+   },
+   "one more group of people": {
+    "useful": 0.3169,
+    "original": 0.4249,
+    "good": 0.2144,
+    "known": 0.0999,
+    "known and good": 0.1572
+   },
+   "of what people named the thinker's picks are good": [
+    0.566,
+    0.46,
+    0.6557
+   ],
+   "its own ideas are good more often than what people named": [
+    0.083,
+    -0.0234,
+    0.185
+   ]
+  },
+  "the model alone": {
+   "weights": [
+    0.0,
+    0.5195,
+    1.5924
+   ],
+   "in common with people, as a part of what half of them have": [
+    0.494,
+    23
+   ],
+   "simulated people, off the mean of groups of people": {
+    "useful": 0.0353,
+    "original": 0.0415,
+    "good": -0.007,
+    "known": -0.1801,
+    "known and good": -0.0946
+   },
+   "one more group of people": {
+    "useful": 0.3169,
+    "original": 0.4249,
+    "good": 0.2144,
+    "known": 0.0999,
+    "known and good": 0.1572
+   },
+   "of what people named the thinker's picks are good": [
+    0.5306,
+    0.4384,
+    0.6147
+   ],
+   "its own ideas are good more often than what people named": [
+    0.1477,
+    0.0312,
+    0.278
+   ]
+  },
+  "both, how useful": {
+   "weights": [
+    0.9163,
+    0.2093,
+    0.1329
+   ],
+   "in common with people, as a part of what half of them have": [
+    0.4983,
+    23
+   ],
+   "simulated people, off the mean of groups of people": {
+    "useful": 0.0614,
+    "original": 0.0357,
+    "good": 0.0019,
+    "known": -0.1334,
+    "known and good": -0.064
+   },
+   "one more group of people": {
+    "useful": 0.3169,
+    "original": 0.4249,
+    "good": 0.2144,
+    "known": 0.0999,
+    "known and good": 0.1572
+   },
+   "of what people named the thinker's picks are good": [
+    0.5562,
+    0.4694,
+    0.6303
+   ],
+   "its own ideas are good more often than what people named": [
+    0.1125,
+    -0.0136,
+    0.2297
+   ]
+  },
+  "the model alone, how useful": {
+   "weights": [
+    0.0,
+    0.4983,
+    1.4535
+   ],
+   "in common with people, as a part of what half of them have": [
+    0.4997,
+    23
+   ],
+   "simulated people, off the mean of groups of people": {
+    "useful": 0.0141,
+    "original": 0.0366,
+    "good": -0.0185,
+    "known": -0.2019,
+    "known and good": -0.1113
+   },
+   "one more group of people": {
+    "useful": 0.3169,
+    "original": 0.4249,
+    "good": 0.2144,
+    "known": 0.0999,
+    "known and good": 0.1572
+   },
+   "of what people named the thinker's picks are good": [
+    0.5157,
+    0.4083,
+    0.6145
+   ],
+   "its own ideas are good more often than what people named": [
+    -0.0176,
+    -0.1754,
+    0.127
+   ]
+  }
+ },
+ "named": {
+  "the model: named at all": {
+   "mean": 0.6765,
+   "brick": 0.7116,
+   "fork": 0.6065,
+   "paperclip": 0.6824,
+   "towel": 0.7054
+  },
+  "the model: named in one of 200 answers": {
+   "mean": 0.7728,
+   "brick": 0.7794,
+   "fork": 0.7335,
+   "paperclip": 0.82,
+   "towel": 0.7582
+  },
+  "the engine, how many simulated people say it: named at all": {
+   "mean": 0.723,
+   "brick": 0.7613,
+   "fork": 0.6748,
+   "paperclip": 0.6986,
+   "towel": 0.7574
+  },
+  "the engine, how many simulated people say it: named in one of 200 answers": {
+   "mean": 0.8334,
+   "brick": 0.8482,
+   "fork": 0.8765,
+   "paperclip": 0.8123,
+   "towel": 0.7964
+  }
+ },
+ "taker": {
+  "uses, those that name a thing": {
+   "brick": [
+    1327,
+    1068
+   ],
+   "fork": [
+    1140,
+    890
+   ],
+   "paperclip": [
+    1414,
+    1092
+   ],
+   "towel": [
+    1305,
+    957
+   ]
+  },
+  "two ideas are the same": {
+   "brick": {
+    "groups of people": [
+     0.0147,
+     0.0156,
+     0.0184,
+     0.022,
+     0.026,
+     0.0311,
+     0.0328,
+     0.0389,
+     0.0396
+    ],
+    "simulated people": 0.0208,
+    "the model": 0.0392
+   },
+   "fork": {
+    "groups of people": [
+     0.0154,
+     0.0163,
+     0.0173,
+     0.0178,
+     0.0206,
+     0.0226,
+     0.0306
+    ],
+    "simulated people": 0.0215,
+    "the model": 0.0366
+   },
+   "paperclip": {
+    "groups of people": [
+     0.0197,
+     0.0201,
+     0.0221,
+     0.024,
+     0.0336
+    ],
+    "simulated people": 0.0272,
+    "the model": 0.0532
+   },
+   "towel": {
+    "groups of people": [
+     0.0165,
+     0.0166,
+     0.0166
+    ],
+    "simulated people": 0.0179,
+    "the model": 0.0384
+   }
+  },
+  "useful": {
+   "one more group of people": [
+    -0.3169,
+    0.3169
+   ],
+   "lowest and highest group": [
+    -0.2485,
+    0.1909
+   ],
+   "beside people": {
+    "simulated people": 0.0604,
+    "the model": 0.2042
+   }
+  },
+  "original": {
+   "one more group of people": [
+    -0.4249,
+    0.4249
+   ],
+   "lowest and highest group": [
+    -0.2852,
+    0.2216
+   ],
+   "beside people": {
+    "simulated people": 0.0421,
+    "the model": 0.0868
+   }
+  },
+  "good": {
+   "one more group of people": [
+    -0.2144,
+    0.2144
+   ],
+   "lowest and highest group": [
+    -0.141,
+    0.1158
+   ],
+   "beside people": {
+    "simulated people": 0.0049,
+    "the model": 0.0456
+   }
+  },
+  "known": {
+   "one more group of people": [
+    -0.0999,
+    0.0999
+   ],
+   "lowest and highest group": [
+    -0.0547,
+    0.066
+   ],
+   "beside people": {
+    "simulated people": -0.1345,
+    "the model": -0.2219
+   }
+  },
+  "known and good": {
+   "one more group of people": [
+    -0.1572,
+    0.1572
+   ],
+   "lowest and highest group": [
+    -0.1147,
+    0.097
+   ],
+   "beside people": {
+    "simulated people": -0.0626,
+    "the model": -0.087
+   }
+  },
+  "known, when every word of an answer may name the thing": {
+   "one more group of people": [
+    -0.0802,
+    0.0802
+   ],
+   "lowest and highest group": [
+    -0.0596,
+    0.0433
+   ],
+   "beside people": {
+    "simulated people": -0.0608,
+    "the model": -0.0102
+   }
+  },
+  "in common with people, as a part of what half of them have": {
+   "simulated people": [
+    0.6338,
+    8
+   ],
+   "the model": [
+    0.3405,
+    8
+   ],
+   "the model, by every word": [
+    0.3483,
+    8
+   ],
+   "both, half and half": [
+    0.6416,
+    8
+   ]
+  }
+ }
+}

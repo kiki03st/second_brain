@@ -1,0 +1,230 @@
+{
+ "gemma-4-E4B_q4_0-it": {
+  "lines": 355,
+  "objects": 10,
+  "people's answers at hand": 12639,
+  "the published judge": {
+   "all": {
+    "answers": 3030,
+    "agreement within objects": 0.6996,
+    "marks higher by": -0.0449
+   },
+   "a bare thing": {
+    "answers": 904,
+    "agreement within objects": 0.6711,
+    "marks higher by": -0.0294
+   },
+   "a bare thing that is new to it": {
+    "answers": 177,
+    "agreement within objects": 0.5157,
+    "marks higher by": -0.0719
+   }
+  },
+  "by source": {
+   "thinker": {
+    "lines": 100,
+    "works": [
+     0.52,
+     0.37,
+     0.66
+    ],
+    "original": [
+     1.0184,
+     0.8131,
+     1.2031
+    ],
+    "works and more original than people's mean": [
+     0.45,
+     0.34,
+     0.56
+    ]
+   },
+   "the engine before": {
+    "lines": 100,
+    "works": [
+     0.57,
+     0.45,
+     0.7
+    ],
+    "original": [
+     0.9178,
+     0.7182,
+     1.1001
+    ],
+    "works and more original than people's mean": [
+     0.5,
+     0.38,
+     0.63
+    ]
+   },
+   "people": {
+    "lines": 200,
+    "works": [
+     0.675,
+     0.62,
+     0.74
+    ],
+    "original": [
+     0.0068,
+     -0.0044,
+     0.017
+    ],
+    "works and more original than people's mean": [
+     0.335,
+     0.265,
+     0.41
+    ]
+   }
+  },
+  "minus people": {
+   "thinker": {
+    "works": [
+     -0.155,
+     -0.275,
+     -0.025
+    ],
+    "original": [
+     1.0116,
+     0.8098,
+     1.1907
+    ],
+    "works and more original than people's mean": [
+     0.115,
+     0.03,
+     0.215
+    ]
+   },
+   "the engine before": {
+    "works": [
+     -0.105,
+     -0.215,
+     0.015
+    ],
+    "original": [
+     0.911,
+     0.718,
+     1.0868
+    ],
+    "works and more original than people's mean": [
+     0.165,
+     0.08,
+     0.26
+    ]
+   }
+  }
+ },
+ "Ministral-3-8B-Instruct-2512-Q4_K_M": {
+  "lines": 355,
+  "objects": 10,
+  "people's answers at hand": 12639,
+  "the published judge": {
+   "all": {
+    "answers": 3030,
+    "agreement within objects": 0.6996,
+    "marks higher by": -0.0449
+   },
+   "a bare thing": {
+    "answers": 904,
+    "agreement within objects": 0.6711,
+    "marks higher by": -0.0294
+   },
+   "a bare thing that is new to it": {
+    "answers": 177,
+    "agreement within objects": 0.5157,
+    "marks higher by": -0.0719
+   }
+  },
+  "by source": {
+   "thinker": {
+    "lines": 100,
+    "works": [
+     0.17,
+     0.07,
+     0.28
+    ],
+    "original": [
+     1.0184,
+     0.8131,
+     1.2031
+    ],
+    "works and more original than people's mean": [
+     0.14,
+     0.06,
+     0.24
+    ]
+   },
+   "the engine before": {
+    "lines": 100,
+    "works": [
+     0.28,
+     0.19,
+     0.38
+    ],
+    "original": [
+     0.9178,
+     0.7182,
+     1.1001
+    ],
+    "works and more original than people's mean": [
+     0.23,
+     0.17,
+     0.3
+    ]
+   },
+   "people": {
+    "lines": 200,
+    "works": [
+     0.58,
+     0.5,
+     0.665
+    ],
+    "original": [
+     0.0068,
+     -0.0044,
+     0.017
+    ],
+    "works and more original than people's mean": [
+     0.3,
+     0.235,
+     0.375
+    ]
+   }
+  },
+  "minus people": {
+   "thinker": {
+    "works": [
+     -0.41,
+     -0.48,
+     -0.3
+    ],
+    "original": [
+     1.0116,
+     0.8098,
+     1.1907
+    ],
+    "works and more original than people's mean": [
+     -0.16,
+     -0.255,
+     -0.03
+    ]
+   },
+   "the engine before": {
+    "works": [
+     -0.3,
+     -0.37,
+     -0.22
+    ],
+    "original": [
+     0.911,
+     0.718,
+     1.0868
+    ],
+    "works and more original than people's mean": [
+     -0.07,
+     -0.105,
+     -0.035
+    ]
+   }
+  }
+ }
+}
