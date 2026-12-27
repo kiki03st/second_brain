@@ -62,9 +62,11 @@ possible, `free` the first words that come to mind. It prints the question (`물
 took a Korean word in (`뜻`) and the others (`다른 뜻`), and the other Korean words that are the same
 word in English, which the memory cannot tell apart (`같이 묶인 말`). Then come one line per segment of
 the role, which of the four stages of the calculation are on (`계산`), and the ideas (`생각`) with the
-chance that they work, how original people would find them and what brought them to mind. `link`
-prints a chance for three English cues only, because it was measured on nothing else. `uses -n N`
-sets how many ideas are wanted. `--cut ctx-10d:ctx-10v` leaves a connection out for this run, and
+chance that they work, how original people would find them and what brought them to mind. That chance
+(`될 확률`) is how sure two language models, whose marks it was learned from, would be that the object
+does as the thing. It hardly tells how useful people find the idea. `link` prints a chance for three
+English cues only, because it was measured on nothing else. `uses -n N` sets how many ideas are
+wanted. `--cut ctx-10d:ctx-10v` leaves a connection out for this run, and
 the stage that needs it is off. A part that only helps the search is different: what is lost without
 it is disputed, so `uses` gives the ideas under every reading of the studies (`읽기`), or under one
 with `--reading number|originality|place`. `--person 3` thinks like one simulated person instead of
