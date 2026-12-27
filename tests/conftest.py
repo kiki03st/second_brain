@@ -98,7 +98,7 @@ def alter():
 
 JUDGES = {  # what they go by here, whatever they last learned from people
     "new": {"start": -1.0, "signs": {"goes": -0.1, "common": -0.1, "solid": 0.1, "near": -0.6, "looks": -0.3, "known": -1.2, "fits": -0.7, "much": 0.8}, "meaning": [0.0] * 5},
-    "works": {"start": 3.3, "signs": {"told": 0.3, "own": 2.0, "served": 0.6, "alike": 0.3, "turned": 0.4, "fits": 1.0, "looks": 0.5, "common": -0.8}, "pairs": [[0.0] * 5] * 5},
+    "works": {"start": 3.6, "signs": {"told": 0.3, "own": 2.0, "served": 0.6, "alike": 0.3, "turned": 0.4, "fits": 1.0, "looks": 0.5, "common": -0.8}, "pairs": [[0.0] * 5] * 5},
     "sense": {"start": 1.0, "signs": {"known": 0.3, "said": 0.3, "rather": 0.3, "nearer": 2.5, "close": -7.5}, "pairs": [[0.0] * 5] * 5},
 }
 EASY = {"anvil": 2.0, "doorstop": 1.0}  # what anything does as here, standard deviations above the average thing

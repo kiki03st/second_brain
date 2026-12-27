@@ -3,6 +3,7 @@
     python bench/creative_model.py MODEL.gguf            asks it everything and measures, to runs/creative/model_<name>.json
     python bench/creative_model.py MODEL.gguf raters     some of it
     python bench/creative_model.py gemma-4-E4B           measures by the answers that are there already
+    python bench/creative_model.py MODEL.gguf --check         does it go with people's marks for use? to runs/creative/raters.json
     python bench/creative_model.py MODEL.gguf --list unmet    marks a blind list of bench/blind_rating.py, as one more rater
 
 The engine asks no language model. Here one is asked about the engine, and it stands in the engine's place:
@@ -63,6 +64,8 @@ ASKED = {  # what it is asked about an object and an idea, and what it may answe
     "named": (TEST + "a hundred people are given an everyday object, and each of them names a few uses for it. " + IDEA + "Say Yes if you expect that somebody among the "
               "hundred people names the idea for the object. Say No if you expect that nobody does. Answer with Yes or No only.\n\nObject: {}\nIdea: {}", YES),
 }
+WORKS, _ = ASKED["works"]
+ASKED["works, the idea last"] = WORKS.replace("Object: {}\nIdea: {}\nCould it really be used that way?", "Object: {}\nCould it really be used this way? Idea: {}"), YES  # several times as fast
 TAKES = (  # asked for "a few words" it writes "artistic sculpture base", and the bench reads a base
     "You take part in a study on creative thinking. You see the name of an everyday object. Write down different uses for it besides its usual one, as they come to "
     "your mind. Name what you would use it as, in one or two plain words. One use on each line, no numbers and nothing else.\n\nObject: {}\nHow many uses: {}\n"
@@ -75,6 +78,8 @@ WORK = (
 ).split(",")
 TAKERS, MOST = 200, 12  # people it stands for, and uses it is asked for at most
 SURE = 12.0  # log odds beyond that say no more
+FEW = 0.15  # a rater who says yes or no to fewer lines than that does not tell them apart by a yes
+SOME = 60  # of the things people named for an object, to check a rater
 OFTEN = 5  # sets of answers in which a thing has to be named to tell how useful it is whatever the object
 KINDS = {  # chosen by hand, after a look at what people find least useful
     "what one puts on": frozenset("hat shoe costume dress headband necklace bracelet earring belt tie clothing jewelry glove".split()),
@@ -268,12 +273,26 @@ def answers(name: str, path: Path | None, parts: Iterable[str]) -> dict[str, dic
 
 
 def rate(model: Model, name: str, part: str) -> None:
-    """Goes through a blind list as the two larger raters did. The second of its marks is how sure it is, in odds."""
+    """Goes through a blind list as the two larger raters did. The second of its marks is how sure it is, in odds. One that says the
+    same of nearly all lines tells nothing apart, so for it a line works when it is surer of it than of half of them."""
     place = blind_rating.folder(part)
     lines = [line.split("\t") for line in (place / "list.tsv").read_text(encoding="utf-8").splitlines()]
     said = [odds(mark) for mark in model.marks("works", [(object, text) for _, object, text in lines])]
-    (place / f"rater_{name}.tsv").write_text("".join(f"{n}\t{int(y > 0)}\t{y:.3f}\n" for (n, *_), y in zip(lines, said)), encoding="utf-8")
-    print(f"{name} says yes to {mean(y > 0 for y in said):.2f} of {len(said)} lines")
+    share = mean(y > 0 for y in said)
+    least = 0.0 if FEW <= share <= 1 - FEW else statistics.median(said)
+    (place / f"rater_{name}.tsv").write_text("".join(f"{n}\t{int(y > least)}\t{y:.3f}\n" for (n, *_), y in zip(lines, said)), encoding="utf-8")
+    print(f"{name} says yes to {share:.2f} of {len(said)} lines" + (", so it is read at its own middle" if least else ""))
+
+
+def check(model: Model) -> dict:
+    """Whether to listen to it as a rater: what it says in the raters' words of some of the things that people named for an object,
+    does it go with how useful people found them?"""
+    m, rng = memory(), random.Random("raters")
+    where = {cell: {t: named[t] for t in rng.sample(sorted(named), min(SOME, len(named)))} for cell, named in things_people_named().items()}
+    pairs = sorted({(object, m.texts[t]) for (_, object), named in where.items() for t in named})
+    said = {pair: odds(mark) for pair, mark in zip(pairs, model.marks("works", pairs))}
+    agrees = useful.measure_judge(where, {"it": lambda o, t, got: said[m.texts[o], m.texts[t]]})["W1 agreement with people about use"]
+    return {"things": len(pairs), "says yes to": mean(y > 0 for y in said.values()), "goes with people's marks for use": agrees["it"], "the engine does": agrees["the engine"]}
 
 
 # ---- what comes of it
@@ -480,11 +499,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("model", help="its file, or the name under which its answers lie there")
     parser.add_argument("parts", nargs="*", choices=[*PARTS, []], help="some of it")
+    parser.add_argument("--check", action="store_true", help="see whether it goes with people as a rater, and nothing else")
     parser.add_argument("--list", metavar="PART", help="mark this blind list and nothing else")
     args = parser.parse_args()
     path = Path(args.model)
-    if args.list:
-        rate(Model(path), path.stem, args.list)
+    if args.check or args.list:
+        model, checked = Model(path), OUT / "raters.json"
+        if args.check:
+            known = json.loads(checked.read_text(encoding="utf-8")) if checked.exists() else {}
+            known[path.stem] = rounded(check(model))
+            checked.write_text(json.dumps(known, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(json.dumps(known[path.stem]))
+        if args.list:
+            rate(model, path.stem, args.list)
         return 0
     name, parts = path.stem if path.suffix == ".gguf" else args.model, args.parts or PARTS
     said = answers(name, path if path.suffix == ".gguf" else None, {*parts} | ({"raters"} if "judge" in parts else set()))

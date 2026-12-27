@@ -6,6 +6,7 @@ import base64
 import importlib
 import json
 import math
+import random
 import shutil
 import sqlite3
 import statistics
@@ -213,6 +214,15 @@ def test_what_the_judges_learn_from_says_whose_marks_they_are(path, says):
     assert all(len({thing for thing, _, _ in ideas}) == len(ideas) for ideas in rows.values())  # every idea once
     kept = creative_answers.KEPT if path == build_creative.RATED else creative_answers.KEPT_QUALITIES
     assert not kept & {question.split()[0] for question in rows}  # they check the judge, so it does not learn from them
+
+
+def test_the_smaller_raters_were_asked_about_other_objects_than_the_larger_ones():
+    notice, *lines = build_creative.RATED_MORE.read_text(encoding="utf-8").split("\n", 2)
+    marks = dict(line.split("\t") for line in lines[-1].splitlines())
+    before = {line.partition("\t")[0] for line in build_creative.RATED.read_text(encoding="utf-8").splitlines()}
+    assert "Gemma 4 E4B" in notice and "Ministral 3 8B" in notice and lines[0].startswith("#")
+    assert len(marks) > 400 and not marks.keys() & (before | creative_answers.KEPT)
+    assert all(0 <= float(idea.rpartition(" ")[2]) <= 1 for ideas in marks.values() for idea in ideas.split(", "))
 
 
 @pytest.fixture
@@ -469,13 +479,20 @@ def test_what_people_find_original_is_learned_from_their_marks_and_those_of_rate
 
 
 def test_the_odds_are_learned_from_how_often_something_came_true():
-    rows = [[float(a), float(b)] for a in range(-3, 4) for b in range(-3, 4)]
-    true = lambda r: 1 / (1 + math.exp(-(0.5 + 1.2 * r[0] - 0.7 * r[1])))
-    common = lambda freely: [[freely * (1 + math.sumprod(r, s)) for s in rows] for r in rows]  # with a sign more that is always 1
-    weights = lambda freely: [freely * math.sumprod(ridge.odds(common(freely), [true(r) for r in rows]), column) for column in zip(*[[1.0, *r] for r in rows])]
-    assert weights(1e4) == pytest.approx([0.5, 1.2, -0.7], abs=1e-3)
-    _, first, second = weights(0.05)
+    rows = [[1.0, float(a), float(b)] for a in range(-3, 4) for b in range(-3, 4)]  # with a sign more that is always 1
+    true = lambda r, second=-0.7: 1 / (1 + math.exp(-(0.5 + 1.2 * r[1] + second * r[2])))
+
+    def weights(freely, rows, shares, counted=None):
+        common = [[freely * math.sumprod(r, s) for s in rows] for r in rows]
+        counts = ridge.odds(lambda v: [math.sumprod(row, v) for row in common], [row[i] for i, row in enumerate(common)], shares, counted)
+        return [freely * math.sumprod(counts, column) for column in zip(*rows)]
+
+    assert weights(1e4, rows, [true(r) for r in rows]) == pytest.approx([0.5, 1.2, -0.7], abs=1e-3)
+    _, first, second = weights(0.05, rows, [true(r) for r in rows])
     assert 0 < first < 1.2 and -0.7 < second < 0
+    both, says = [*rows, *rows], [*(true(r) for r in rows), *(true(r, 0.7) for r in rows)]  # some say the one, some the other
+    even, less = (weights(1e4, both, says, [1.0] * len(rows) + [w] * len(rows)) for w in (1.0, 0.1))
+    assert even[2] == pytest.approx(0, abs=1e-3) and less[2] < -0.4
 
 
 def test_what_works_and_what_makes_sense_is_learned_from_marks_with_what_goes_together(likeness_file):
@@ -483,16 +500,47 @@ def test_what_works_and_what_makes_sense_is_learned_from_marks_with_what_goes_to
     m = Memory(likeness_file)
     things = [m.find(w) for w in ("doorstop", "paperweight", "hat", "cap", "wall", "house", "hammer", "cake", "bread", "anvil", "shelf", "rack", "block", "snail", "tram")]
     marks = {(m.find(o), t, o): max(0.0, m.near(m.find(o), t)) ** 2 for o in ("brick", "cake", "cap", "hammer") for t in things if t != m.find(o)}
-    m.about["works"] = works = build_creative.yes(m, marks, "works")
+    m.about["works"] = works = build_creative.yes(m, [marks], "works")
     assert works["signs"].keys() == uses.clues(m, things[0], things[1]).keys() and [len(side) for side in works["pairs"]] == [5] * 5
     judge.mark.cache_clear()
     say = lambda o, t: uses.odds(m, m.find(o), m.find(t))
     assert say("brick", "wall") > say("brick", "bread") and say("cake", "bread") > say("cake", "wall") and say("stone", "wall") > say("stone", "bread")
     assert statistics.fmean((soft(uses.odds(m, o, t)) - share) ** 2 for (o, t, _), share in marks.items()) < 0.01
-    m.about["sense"] = sense = build_creative.yes(m, {(m.find(q), t, q): m.vector(t)[4] ** 2 for q in ("slow", "hard", "hardened") for t in things}, "sense")
+    m.about["sense"] = sense = build_creative.yes(m, [{(m.find(q), t, q): m.vector(t)[4] ** 2 for q in ("slow", "hard", "hardened") for t in things}], "sense")
     assert sense["signs"].keys() == liken.clues(m, m.find("slow"), things[0]).keys()
     judge.mark.cache_clear()
     assert all(liken.works(m, m.find(q), m.find("tram")) > liken.works(m, m.find(q), m.find("cake")) for q in ("slow", "hard"))
+
+
+def test_further_raters_teach_what_goes_together_and_not_how_often_it_works(likeness_file):
+    """The two raters say yes to half of all, whatever it is. Those asked about other objects say no to nearly all but buildings."""
+    m = Memory(likeness_file)
+    things = [m.find(w) for w in ("doorstop", "paperweight", "wall", "house", "cake", "bread", "shelf", "rack", "block", "snail", "tram")]
+    first = {(m.find(o), t, o): 0.5 for o in ("brick", "cake") for t in things if t != m.find(o)}
+    further = {(m.find(o), t, o): 0.4 if m.vector(t)[0] > 0.7 else 0.02 for o in ("hammer", "mason", "anvil", "house") for t in things if t != m.find(o)}
+    say = lambda o, t: uses.odds(m, m.find(o), m.find(t))
+    of_buildings = {}
+    for name, marks in {"alone": [first], "both": [first, further]}.items():
+        m.about["works"] = build_creative.yes(m, marks, "works")
+        judge.mark.cache_clear()
+        assert statistics.fmean(uses.odds(m, o, t) for o, t, _ in first) == pytest.approx(0, abs=0.1)
+        of_buildings[name] = say("stone", "wall") - say("stone", "bread")
+    assert of_buildings["alone"] == pytest.approx(0, abs=0.1) and of_buildings["both"] > 0.5
+
+
+def test_what_marks_have_in_common_is_gone_through_without_a_table_of_every_two():
+    """Two objects, five things, two kinds of raters, and sides that lie in different parts."""
+    rng = random.Random(3)
+    asked, things, kinds = (1, 1, 1, 2, 2), (3, 4, 5, 3, 5), (0, 1, 0, 1, 1)
+    sides = {i: [rng.gauss(0, 1) for _ in range(7)] for i in range(1, 6)}
+    rows = [[rng.gauss(0, 1) for _ in range(2)] for _ in asked]
+    every = lambda a, b: math.sumprod(sides[asked[a]], sides[asked[b]]) * math.sumprod(sides[things[a]], sides[things[b]])
+    whole = [[build_creative.ANY * (kinds[a] == kinds[b]) + math.sumprod(rows[a], rows[b]) + build_creative.FREELY**2 * every(a, b) for b in range(5)] for a in range(5)]
+    counts, here = [0.5, -1.0, 2.0, 0.0, 1.5], SimpleNamespace(map=lambda f, *lists: map(f, *lists))
+    shared = build_creative.Shared(kinds, rows, asked, things, sides)
+    build_creative.hold(shared)
+    assert shared.own == pytest.approx([row[n] for n, row in enumerate(whole)])
+    assert shared.times(here, counts) == pytest.approx([math.sumprod(row, counts) for row in whole])
 
 
 def test_which_looks_go_together_is_learned_as_well(seen):
@@ -502,7 +550,7 @@ def test_which_looks_go_together_is_learned_as_well(seen):
     m = seen(**look)
     asked = ("brick", "cake", "hat", "wall")
     marks = {(m.find(o), m.find(t), o): float(look[o] == look[t]) for o in asked for t in look if t != o}
-    m.about["works"] = works = build_creative.yes(m, marks, "works")
+    m.about["works"] = works = build_creative.yes(m, [marks], "works")
     assert [len(side) for side in works["pairs"]] == [7] * 7 and works["signs"]["looks"] > 0
     judge.mark.cache_clear()
     say = lambda o, t: uses.odds(m, m.find(o), m.find(t))

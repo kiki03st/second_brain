@@ -1,7 +1,7 @@
 """Weighted ridge regression in plain Python, fast enough for 300 numbers per row."""
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 
 def factor(matrix: list[list[float]]) -> list[list[float]]:
@@ -59,36 +59,44 @@ def less(whole, part):
     return tuple(add(x, y, -1.0) for x, y in zip(whole, part))
 
 
-def settle(table: Sequence[Sequence[float]], extra: Sequence[float], goal: Sequence[float], x: list[float]) -> list[float]:
-    """What the table with `extra` added to its diagonal turns into the goal, by conjugate gradients from `x`."""
-    times = lambda v: [math.sumprod(row, v) + e * a for row, e, a in zip(table, extra, v)]
-    ease = [1 / (row[i] + e) for i, (row, e) in enumerate(zip(table, extra))]
-    end = 1e-8 * math.sumprod([b * b for b in goal], ease)
-    rest = [b - a for b, a in zip(goal, times(x))]
+Times = Callable[[Sequence[float]], list[float]]
+
+
+def settle(times: Times, own: Sequence[float], extra: Sequence[float], goal: Sequence[float], x: list[float]) -> tuple[list[float], list[float]]:
+    """What the table with `extra` added to its diagonal turns into the goal, by conjugate gradients from `x`, and what the table
+    alone turns it into. It is done when a tenth is missing of what was missing at first, a row with more added counting less."""
+    ease = [1 / (o + e) for o, e in zip(own, extra)]
+    missing = lambda rest: math.fsum((r / e) ** 2 for r, e in zip(rest, extra)) ** 0.5
+    came = times(x) if any(x) else [0.0] * len(x)
+    rest = [g - c - e * a for g, c, e, a in zip(goal, came, extra, x)]
     step = [s * r for s, r in zip(ease, rest)]
-    size = math.sumprod(rest, step)
-    while size > end:
-        out = times(step)
+    size, end = math.sumprod(rest, step), missing(rest) / 10
+    while missing(rest) > end:
+        gone = times(step)
+        out = [g + e * s for g, e, s in zip(gone, extra, step)]
         far = size / math.sumprod(step, out)
         x = [a + far * s for a, s in zip(x, step)]
+        came = [c + far * g for c, g in zip(came, gone)]
         rest = [r - far * o for r, o in zip(rest, out)]
         eased = [s * r for s, r in zip(ease, rest)]
         size, before = math.sumprod(rest, eased), size
         step = [e + size / before * s for e, s in zip(eased, step)]
-    return x
+    return x, came
 
 
-def odds(table: Sequence[Sequence[float]], shares: Sequence[float]) -> list[float]:
-    """How much every row of the table speaks for the logarithm of the odds, from how often it came true, 0 to 1. The table says
-    how much two rows have in common, the sum of the products of their signs. So there can be more signs than rows. Each step
-    is a weighted ridge regression on the step before."""
-    counts = [0.0] * len(shares)
-    for _ in range(30):
-        score = [math.sumprod(row, counts) for row in table]
+def odds(times: Times, own: Sequence[float], shares: Sequence[float], weights: Sequence[float] | None = None) -> list[float]:
+    """How much every row speaks for the logarithm of the odds, from how often it came true, 0 to 1. `times` goes through the table
+    of how much every two rows have in common, the sum of the products of their signs: from a number for every row to their sum
+    for every row, each as much as it has in common with it. `own` is what a row has in common with itself. So there can be more
+    signs than rows, and nobody needs to hold the table. Each step is a weighted ridge regression on the step before, not solved
+    farther than the next one needs."""
+    counts, score = [0.0] * len(shares), [0.0] * len(shares)
+    for _ in range(60):
         chance = [1 / (1 + math.exp(-s)) for s in score]
         sure = [max(p * (1 - p), 1e-4) for p in chance]
+        extra = [1 / (v * w) for v, w in zip(sure, weights or [1.0] * len(sure))]
         before = counts
-        counts = settle(table, [1 / v for v in sure], [s + (y - p) / v for s, y, p, v in zip(score, shares, chance, sure)], before)
+        counts, score = settle(times, own, extra, [s + (y - p) / v for s, y, p, v in zip(score, shares, chance, sure)], before)
         if max(abs(a - b) for a, b in zip(counts, before)) < 1e-3:
             break
     return counts

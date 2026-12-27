@@ -386,10 +386,15 @@ def test_a_list_with_a_line_nobody_marked_is_refused(blind):
         blind_rating.works_by("unasked")
 
 
-def test_a_list_is_read_by_the_two_larger_raters_or_by_those_who_are_named_or_by_whoever_was_asked(blind):
+def test_a_list_is_read_by_the_two_larger_raters_or_by_those_who_are_named_or_by_the_small_ones_that_count(blind, tmp_path, monkeypatch):
+    """A small one counts whose marks go with those of people, unless it taught the engine."""
+    monkeypatch.setattr(blind_rating, "OUT", tmp_path), monkeypatch.setattr(blind_rating, "TEACHERS", ("teacher",))
+    agrees = {"small": [0.2, 0.1, 0.3], "guesses": [0.1, -0.1, 0.3], "teacher": [0.4, 0.3, 0.5]}
+    (tmp_path / "raters.json").write_text(json.dumps({name: {"goes with people's marks for use": mark} for name, mark in agrees.items()}), encoding="utf-8")
     blind("unasked", [line("brick", "a hat", "thinker"), line("brick", "a boat", "thinker")], [(1, 3), (0, 2)], [(1, 4), (0, 2)])
     folder = blind_rating.folder("unasked")
-    (folder / "rater_small.tsv").write_text("1\t0\t-0.5\n2\t0\t-1.5\n", encoding="utf-8")
+    for name, marks in {"small": (-0.5, -1.5), "guesses": (1.0, 1.0), "teacher": (2.0, 2.0)}.items():
+        (folder / f"rater_{name}.tsv").write_text("".join(f"{n}\t{int(y > 0)}\t{y}\n" for n, y in enumerate(marks, 1)), encoding="utf-8")
     assert [len(blind_rating.marked("unasked", by)[1]) for by in ((), ("small",))] == [2, 1]
     assert blind_rating.works_by("unasked", ["small"])["works"]["thinker"][1] == 0 and blind_rating.works_by("unasked")["works"]["thinker"][1] == 0.5
     assert blind_rating.between(blind_rating.marked("unasked", ["small"])[1]) == {}  # there is nobody to agree with
@@ -411,6 +416,10 @@ def test_the_thinker_stands_against_people_on_the_scale_of_the_published_judge(b
     ahead = got["minus people"]["thinker"]
     assert ahead["works"][0] == 0.5 and ahead["original"][0] == pytest.approx(1.25) and ahead["works and more original than people's mean"][0] == 0.5
     assert [m[:2] for m in got["marks"]] == [["brick", "drum"], ["brick", "lamp"]]
+    share = lambda part, source: blind_rating.read_against(part)["by source"][source]["works and more original than people's mean"][0]
+    blind("left", key, [(1, 5), (1, 2), (1, 1), (0, 3)], [(0, 4), (1, 2), (1, 2), (1, 3)]), blind("both", key, [(1, 5), (1, 2), (1, 1), (0, 3)], [(0, 4), (1, 2), (1, 2), (1, 3)])
+    assert share("left", "thinker") == share("left", "people") == 0  # they do not agree about the drum and the hat
+    assert share("both", "thinker") == share("both", "people") == 0.25  # among several raters each counts for itself
 
 
 def test_people_are_heard_on_the_objects_of_the_judge_when_nobody_had_read_them(monkeypatch):
@@ -431,10 +440,21 @@ def test_objects_of_two_words_are_drawn_where_too_few_of_one_are_left(monkeypatc
     monkeypatch.setattr(blind_rating, "handled", lambda: set(texts.values()))
     monkeypatch.setattr(blind_rating, "read_before", lambda part: {"lightbulb", "sock"})
     monkeypatch.setattr(blind_rating.count_turned, "uses", lambda part: [(name, []) for name in texts.values() if name != "harp"])
-    monkeypatch.setattr(blind_rating, "UNASKED", 2)
+    monkeypatch.setitem(blind_rating.CONFIRMS, "unasked", (2, 4))
     assert blind_rating.objects("unasked") == ["canteen", "quill"]
-    monkeypatch.setattr(blind_rating, "UNASKED", 3)
+    monkeypatch.setitem(blind_rating.CONFIRMS, "unasked_again", (3, 4))
     assert blind_rating.objects("unasked_again") == ["canteen", "piggy bank", "quill"]
+
+
+def test_the_last_list_takes_objects_the_engine_was_told_no_use_of(monkeypatch):
+    """The canteen people had named uses for, of the quill it had read too little, and of the piggy bank the name is two words."""
+    texts = dict(enumerate(["canteen", "piggy bank", "quill", "sock", "harp"], 1))
+    known = SimpleNamespace(texts=texts, things=texts, cat=dict.fromkeys(texts, 6), conc=dict.fromkeys(texts, 5.0), noun=dict.fromkeys(texts, 1.0), find=lambda name: None,
+                            served_by={"people": {1: {}}}, served=lambda source, i: range(29 if texts[i] == "quill" else 30))
+    monkeypatch.setattr(blind_rating, "memory", lambda: known), monkeypatch.setattr(blind_rating, "handled", lambda: set(texts.values()))
+    monkeypatch.setattr(blind_rating, "read_before", lambda part: {"sock"}), monkeypatch.setattr(blind_rating.count_turned, "uses", lambda part: [])
+    monkeypatch.setitem(blind_rating.CONFIRMS, "unmet", (1, 8))
+    assert blind_rating.objects("unmet") == ["harp"]
 
 
 def test_the_share_of_likenesses_that_make_sense_is_taken_by_source(blind, monkeypatch):
@@ -924,6 +944,26 @@ def test_the_eleven_objects_are_read_once(tmp_path, monkeypatch, capsys):
     assert creative_useful.main() == 1 and "already read once" in capsys.readouterr().err
 
 
+def test_what_is_measured_once_more_goes_into_a_file_of_its_own(tmp_path, monkeypatch):
+    """With the engine as it is now. What a reading found stays, and so does what was measured once more of the others."""
+    for bench in (creative_fair, creative_useful, creative_alike):
+        monkeypatch.setattr(bench, "OUT", tmp_path)
+    monkeypatch.setitem(creative_fair.PARTS, "lists", (("order", "uses"), "lists.json"))
+    read = {name: tmp_path / f"{name}.json" for name in ("useful", "alike", "lists", "again")}
+    read["useful"].write_text('"the twelfth"', encoding="utf-8"), read["alike"].write_text('"the thirteenth"', encoding="utf-8"), read["lists"].write_text('{"order": "the eleventh"}', encoding="utf-8")
+    monkeypatch.setitem(creative_fair.MEASURES, "order", lambda pool, part: {"rise": 1.0}), monkeypatch.setitem(creative_fair.MEASURES, "uses", lambda pool, part: {"part": 0.5})
+    monkeypatch.setattr(creative_useful, "answers", lambda others: {("english", "hat"): []} if others else pytest.fail("the first four")), monkeypatch.setattr(creative_useful, "measure_judge", lambda where: {"r": 0.1})
+    monkeypatch.setattr(creative_useful, "measure_picks", lambda *_: {"good": 0.2, "ideas": "of people"}), monkeypatch.setattr(creative_useful, "measure_own", lambda *_: {"good": 0.3, "ideas": "of people"})
+    monkeypatch.setattr(creative_alike, "measure", lambda pool, names: {"known": {"off": 0.4}} if names == creative_alike.UNREAD else pytest.fail("the first ones"))
+    for bench, args in ((creative_fair, ["order", "--part", "lists"]), (creative_useful, []), (creative_alike, []), (creative_fair, ["uses", "--part", "lists"]), (creative_fair, ["order", "--part", "lists"])):
+        monkeypatch.setattr(sys, "argv", ["bench", *args, "--now"])
+        assert bench.main() == 0
+    again = json.loads(read["again"].read_text(encoding="utf-8"))
+    assert again.pop("useful") == {"answers, those that name a thing, things": {"english hat": [0, 0, 0]}, "judge": {"r": 0.1}, "picks": {"good": 0.2}, "own": {"good": 0.3}}
+    assert again == {"lists": {"order": {"rise": 1.0}, "uses": {"part": 0.5}}, "alike": {"known": {"off": 0.4}}}
+    assert [json.loads(read[name].read_text(encoding="utf-8")) for name in ("useful", "alike", "lists")] == ["the twelfth", "the thirteenth", {"order": "the eleventh"}]
+
+
 def test_marks_for_use_are_read_from_every_set_and_the_first_four_objects_stay_apart(useful, monkeypatch):
     one = lambda asked, object, useful: [cr_fresh.Given(asked, object, "p", n, "a hat", n, useful) for n in (1, 2)]
     monkeypatch.setattr(cr_fresh, "given", lambda: (*one("dutch", "hat", 4.0), *one("students", "drum", None)))
@@ -1069,7 +1109,36 @@ def test_a_small_model_goes_through_a_blind_list_as_a_rater(blind):
     (folder / "list.tsv").write_text("1\tbrick\ta hat\n2\tjar\tdrum\n", encoding="utf-8")
     said = {("brick", "a hat"): [1.0, -1.0], ("jar", "drum"): [-1.0, 0.5]}
     creative_model.rate(SimpleNamespace(marks=lambda question, pairs: [said[p] for p in pairs if question == "works"]), "small", "unasked")
-    assert blind_rating.marked("unasked")[1] == [[(1.0, 2.0), (0.0, -1.5)]]
+    assert blind_rating.marked("unasked", ["small"])[1] == [[(1.0, 2.0), (0.0, -1.5)]]
+
+
+@pytest.mark.parametrize("said, marks", [([3.0, 1.0, -1.0, 2.0], [1, 1, 0, 1]), ([-1.0, -3.0, -2.0, -4.0], [1, 0, 1, 0]), ([4.0, 1.0, 3.0, 2.0], [1, 0, 1, 0])])
+def test_a_rater_who_says_the_same_of_all_lines_is_read_at_its_own_middle(blind, said, marks):
+    import creative_model
+
+    blind("unasked", [line("brick", str(n), "thinker") for n in range(4)])
+    (blind_rating.folder("unasked") / "list.tsv").write_text("".join(f"{n + 1}\tbrick\t{n}\n" for n in range(4)), encoding="utf-8")
+    creative_model.rate(SimpleNamespace(marks=lambda question, pairs: [[y, 0.0] for y in said]), "small", "unasked")
+    assert [works for works, _ in blind_rating.marked("unasked", ["small"])[1][0]] == marks
+
+
+def test_a_rater_is_checked_by_what_people_find_useful(monkeypatch):
+    """Of three things one was named and marked by people for each of two objects, the more useful the longer its name. The model
+    says so of the brick, and the other way round of the fork."""
+    pytest.importorskip("numpy")
+    import creative_model
+
+    words = {1: "hat", 2: "boat", 3: "paperweight", 4: "brick", 5: "fork"}
+    m = SimpleNamespace(texts=words, find=lambda name: next(i for i, w in words.items() if w == name), near=lambda a, b: a, freq=collections.defaultdict(float))
+    monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_useful, "memory", lambda: m)
+    monkeypatch.setattr(creative_useful.uses, "works", lambda m, o, t: t)
+    named = {t: [marked((t,), float(len(words[t])), 0.0, False)] for t in (1, 2, 3)}
+    monkeypatch.setattr(creative_model, "things_people_named", lambda: {("english", "brick"): named, ("english", "fork"): named})
+    says = lambda question, pairs: [[len(t) if o == "brick" else -len(t), 0.0] for o, t in pairs if question == "works"]
+    got = creative_model.check(SimpleNamespace(marks=says))
+    assert got["things"] == 6 and got["says yes to"] == 0.5 and got["goes with people's marks for use"][0] == pytest.approx(0) and got["the engine does"][0] > 0.8
+    both = creative_model.check(SimpleNamespace(marks=lambda question, pairs: [[len(t), 0.0] for _, t in pairs]))
+    assert both["goes with people's marks for use"] == pytest.approx([1, 1, 1])
 
 
 def test_the_model_writes_as_many_lines_as_it_is_asked_for_and_stops_when_it_is_done(model):
@@ -1266,3 +1335,83 @@ def test_everything_that_simulated_people_weigh_is_asked_about(memory_file, monk
     monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_alike, "memory", lambda: m)
     weighed, said = set(creative_model.weighed("brick")), {m.texts[t] for things in creative_alike.simulated(("brick", (4,), "nothing")) for t in things}
     assert said and said < weighed and "brick" not in weighed
+
+
+@pytest.fixture
+def teachers(tmp_path, monkeypatch, memory_file):
+    """The small memory, a table of one object, and two models: the first says yes to what is longer, the second mostly no."""
+    pytest.importorskip("numpy")
+    import creative_teachers
+
+    monkeypatch.setattr(cr_data, "SRC", tmp_path)
+    monkeypatch.setattr(creative_teachers, "RATED_MORE", tmp_path / "rated_more.tsv")
+    monkeypatch.setattr(creative_teachers, "memory", lambda m=Memory(memory_file): m)
+    (tmp_path / "rated_more.tsv").write_text("# marks\nbrick\that 0.50, coffee table 0.25\n", encoding="utf-8")
+    asked = []
+
+    def open_model(path):
+        says = {"long": lambda thing: [len(thing), 5.0], "no": lambda thing: [0.1 * len(thing), 9.0]}[path.stem]
+        return SimpleNamespace(marks=lambda question, pairs: asked.extend(pairs) or [says(thing) for _, thing in pairs])
+
+    monkeypatch.setattr(creative_teachers.creative_model, "Model", open_model)
+    creative_teachers.asked = asked
+    return creative_teachers
+
+
+def test_a_model_marks_the_pairs_of_the_table_and_the_new_ones_and_none_twice(teachers):
+    teachers.keep("teach", {"stone": ["hat", "wall"]})
+    teachers.mark(Path("long.gguf"))
+    assert teachers.asked == [("brick", "hat"), ("brick", "coffee table"), ("stone", "hat"), ("stone", "wall")]
+    assert teachers.kept("teach long") == {"brick": {"hat": -2, "coffee table": 7}, "stone": {"hat": -2, "wall": -1}}
+    teachers.keep("teach", {"stone": ["hat", "wall"], "jar": ["drum"]})
+    teachers.mark(Path("long.gguf"))
+    assert teachers.asked[4:] == [("jar", "drum")]
+
+
+def test_the_table_holds_what_the_models_say_on_the_mean_each_on_its_own_scale(teachers):
+    """What the second says is never a yes, and in the order of the first. Of a thing that only one was asked about nothing is told."""
+    teachers.keep("teach", {"stone": ["hat", "wall"]})
+    for name in ("long", "no"):
+        teachers.mark(Path(f"{name}.gguf"))
+    teachers.keep("teach", {"stone": ["hat", "wall"], "jar": ["drum"]})
+    teachers.mark(Path("no.gguf"))
+    teachers.table()
+    lines = [line.split("\t") for line in teachers.RATED_MORE.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
+    got = {o: {idea.rpartition(" ")[0]: float(idea.rpartition(" ")[2]) for idea in ideas.split(", ")} for o, ideas in lines}
+    assert list(got) == ["brick", "stone"] and list(got["brick"]) == ["coffee table", "hat"]
+    assert got["brick"]["coffee table"] > 0.9 and got["brick"]["hat"] == got["stone"]["hat"] < 0.5 and got["stone"]["wall"] == pytest.approx(0.5, abs=0.1)
+
+
+def test_objects_to_teach_with_were_in_no_test_and_before_no_rater(teachers, monkeypatch):
+    monkeypatch.setattr(teachers.blind_rating, "read_before", lambda part: {"brick", "stone"})
+    monkeypatch.setattr(teachers, "KEPT", {"hammer"})
+    m = teachers.memory()
+    monkeypatch.setattr(m, "cat", collections.defaultdict(lambda: 6, {m.ids["cake"]: 13, m.ids["dog"]: 5}))
+    monkeypatch.setattr(m, "conc", collections.defaultdict(lambda: 5.0, {m.ids["wall"]: 4.0}))
+    monkeypatch.setattr(m, "noun", collections.defaultdict(lambda: 1.0, {m.ids["cap"]: 0.5}))
+    things = {m.texts[t] for t in m.things}
+    fit = things - {"brick", "stone", "hammer", "hat", "wall", "cap", "dog"}
+    got = teachers.objects(8, {"hat"})
+    assert len(set(got)) == 8 and set(got) <= fit and got[-1] == "cake"  # one of eight was not made by people
+
+
+def test_a_teacher_is_asked_what_the_engine_would_say_and_about_things_of_all_kinds(teachers, monkeypatch):
+    """The thinker is asked once for every strictness, and six simulated people."""
+    asked = []
+
+    def imagine(m, object, mind, rng=None, enough=None):
+        asked.append((mind.strict, enough))
+        return [SimpleNamespace(thing=t) for t in ("hat", "wall" if rng else "doorstop", "someone")]
+
+    monkeypatch.setattr(teachers.uses, "imagine", imagine)
+    monkeypatch.setattr(teachers, "UNSAID", {"someone"})
+    assert teachers.said("brick") == ["hat", "doorstop", "wall"]
+    assert asked[: len(teachers.STRICT)] == [(strict, teachers.FIRST) for strict in teachers.STRICT] and [n for _, n in asked[len(teachers.STRICT) :]] == [teachers.EACH] * teachers.PEOPLE
+
+
+def test_things_of_all_kinds_are_each_there_once_and_never_the_object_itself(teachers, monkeypatch):
+    m = teachers.memory()
+    monkeypatch.setattr(teachers, "ANY", 3), monkeypatch.setattr(teachers, "BEST", 1), monkeypatch.setattr(teachers, "DRAWN", 1), monkeypatch.setattr(teachers, "AROUND", 1)
+    things = teachers.anything("brick")
+    assert len(things) == len(set(things)) == 3 and "brick" not in things and {*things} <= {m.texts[t] for t in m.things}
+    assert teachers.anything("brick") == things != teachers.anything("stone")

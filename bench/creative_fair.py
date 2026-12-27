@@ -13,6 +13,7 @@ the same for everybody.
                                                        and in the same way --part left, unread, fresh and confirming on what the rounds before it read
     python bench/creative_fair.py --part draws         U2 once more on the answers of the eleventh round, with others in the crowd's place, to runs/creative/fair_eleventh_draws.json
     python bench/creative_fair.py --part scale         what the zero of U5 is worth, and U5 by language, to runs/creative/fair_eleventh_scale.json
+    python bench/creative_fair.py --part lists --now   any of the above once more, with the engine as it is now, to runs/creative/again.json
 
 A list of twenty things is worth the share of people's answers that name one of them. That share does not hang on how many
 answers there are, so small and large groups of people can be held side by side, and a list that knows nothing of the object
@@ -661,12 +662,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("measures", nargs="*", choices=[*MEASURES, []], help="all of the part when none is named")
     parser.add_argument("--part", choices=PARTS, default="choosing")
+    parser.add_argument("--now", action="store_true", help="once more, with the engine as it is now")
     args = parser.parse_args()
     there, name = PARTS[args.part]
-    path = OUT / name
-    out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    path = OUT / ("again.json" if args.now else name)
+    kept = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    out = kept.setdefault(args.part, {}) if args.now else kept
     wanted = args.measures or there
-    if args.part not in AGAIN and (done := [w for w in wanted if w in out]):
+    if args.part not in AGAIN and not args.now and (done := [w for w in wanted if w in out]):
         print(f"already read once: {', '.join(done)}", file=sys.stderr)
         return 1
     if nothing := [w for w in wanted if w not in there]:
@@ -676,7 +679,7 @@ def main() -> int:
         for name in wanted:
             start = time.time()
             out[name] = rounded(MEASURES[name](pool, args.part))
-            path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            path.write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"== {name}, {time.time() - start:.0f} s")
             for k, v in out[name].items():
                 if "ideas" not in k:

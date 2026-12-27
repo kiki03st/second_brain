@@ -1,14 +1,16 @@
 """The blind ratings of uses: do the model's ideas work, and are they as original as people's?
 
     python bench/blind_rating.py make unasked --before old.sqlite    writes list.tsv, anchors.tsv and key.json
-    python bench/blind_rating.py read unasked                        reads rater1.tsv and rater2.tsv, writes runs/creative/
+    python bench/blind_rating.py read unasked                        reads the marks of the raters, writes runs/creative/
     python bench/blind_rating.py read actors --by NAME NAME          the same list by other raters, each alone (bench/creative_model.py)
 
 `unasked` and `unasked_again` (B1 of the ninth and of the eleventh round) are twenty-five objects each that no idea had been
 rated for. In `left` and `actors` (B2 of the two) the thinker stands against people's answers that no rater had seen, for the
-objects of the published judge (`cr_judge`) that have any: four in the one, ten in the other. `trial` and `trial_again` are
-ideas for thirty other objects each, for the engine to learn from. The lists of the rounds before the ninth were made and read
-by the code of the commits 9cb62e4, 3ccdf11 (the seventh round) and d22c81c (the eighth), those of the ninth by that of 1fd8861.
+objects of the published judge (`cr_judge`) that have any: four in the one, ten in the other. `unmet` and `both` are the same
+two kinds of list for the fifteenth round, for raters that had taught the engine nothing: all seventy objects that were left, and
+the eleven of `left` and `actors`. `trial` and `trial_again` are ideas for thirty other objects each, for the engine to learn
+from. The lists of the rounds before the ninth were made and read by the code of the commits 9cb62e4, 3ccdf11 (the seventh
+round) and d22c81c (the eighth), those of the ninth by that of 1fd8861, those of the eleventh by that of cf67943.
 
 A list mixes, in random order and without saying which is which, ideas of the model, things of a simple list, and answers of
 people. The model's ideas are worded as people word theirs, so that the form of a line does not tell where it comes from. A
@@ -35,13 +37,13 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tools"), str(Path(__f
 import count_turned
 import cr_abroad
 import cr_data
-import cr_fresh
 import cr_judge
 import cr_left
 import cr_tenth
-from build_creative import noun_senses
+from build_creative import RATED_MORE, noun_senses
 from creative_answers import KEPT, ratings
 from creative_before import BEFORE, older
+from creative_crowd import NEW, said
 from run_creative import IDEAL, OUT, commonest, correlation, memory, rounded, spread
 
 from brain.calc.creative import uses
@@ -49,10 +51,12 @@ from brain.calc.creative.people import person
 from brain.calc.creative.words import PERSONS, UNSAID
 
 RUDE = re.compile(r"sex|masturb|penis|dildo|vagin|porn|butt ?plug|anal\b|anus|suicid|murder|kill")  # some answers are; raters need not see them
-TOLD, FEW = 8, 4  # ideas of the thinker per object; lines of the other sources
+TOLD, FEW = 8, 4  # ideas of the thinker per object; things it is less sure of
 HANDLED = {"instrumentality", "covering", "commodity"}  # WordNet's things to use, to wear and to buy, not its buildings and places
-UNASKED, TRIAL = 25, 30  # objects of B1, and of each list to learn from
-AGAINST = {"left": (cr_left.given, 24, 48), "actors": (cr_tenth.NEW.given, 10, 20)}  # of B2: who answered, and how many ideas of the thinker and answers of people each object gets
+CONFIRMS = {"unasked": (25, 4), "unasked_again": (25, 4), "unmet": (70, 8)}  # the lists of B1: how many objects they have, how many lines the fixed list and simulated people have for each
+TRIAL = 30  # objects of each list to learn from
+TEACHERS = ("gemma-4-E4B_q4_0-it", "Ministral-3-8B-Instruct-2512-Q4_K_M")  # the small models of brain/data/creative/rated_more.tsv
+AGAINST = {"left": (cr_left.given, 24, 48), "actors": (cr_tenth.NEW.given, 10, 20), "both": (lambda: (*cr_left.given(), *cr_tenth.NEW.given()), 10, 40)}  # of B2: who answered, and how many ideas of the thinker and answers of people each object gets
 WORDED = {"": 843, "as": 43, "a": 31, "use it as": 14, "make": 11, "use as": 10}  # how often people put this before the thing, of the fifteen objects
 MASS = frozenset("art decor clothing furniture wood paper fire jewelry yarn artwork armor music firewood jewellery".split())
 
@@ -97,10 +101,11 @@ def rated(part: str) -> set[str]:
 
 
 def read_before(part: str) -> set[str]:
-    """Every object whose answers were read or whose ideas were rated in some list but this one."""
+    """Every object whose answers were read or whose ideas were rated, by the raters of some list but this one or by those who teach."""
     about = [o for part in (False, True) for o, *_ in ratings(part)] + [u.object for u in cr_data.fifteen(memory().find)] + ["bowl", "box", "newspaper"]
     abroad = {name for language in cr_abroad.OBJECTS for name in cr_abroad.objects(language).values()}
-    return rated(part) | set(about) | abroad | {object for _, object in cr_fresh.said(memory())}
+    taught = {line.partition("\t")[0] for line in RATED_MORE.read_text(encoding="utf-8").splitlines()}
+    return rated(part) | taught | set(about) | abroad | {object for name in NEW for _, object in said(name)}
 
 
 def handled() -> set[str]:
@@ -117,14 +122,16 @@ def handled() -> set[str]:
 def objects(part: str) -> list[str]:
     """Solid made things whose uses nobody had read or rated. Those of B1 out of the two parts of ATOMIC that the engine does not
     know, the others out of those it was not told any use of by people either, and of which it has read as much. Their names are
-    one word. Of these only sixteen were left for `unasked_again`, so it takes names of two, too."""
-    m, read, confirms = memory(), read_before(part) | KEPT, part.startswith("unasked")
+    one word. Of those in ATOMIC only sixteen were left for `unasked_again`, so it takes names of two, too, and only a few for
+    `unmet`, so it takes every one the engine was not told a use of."""
+    m, read = memory(), read_before(part) | KEPT
     held = {i for name in ("validation", "test") for thing, _ in count_turned.uses(name) if (i := m.find(count_turned.plain(thing)))}
-    fits = lambda i: i in held if confirms else i not in held and i not in m.served_by["people"] and len(m.served("text", i)) >= 30
+    untold = lambda i: i not in m.served_by["people"] and len(m.served("text", i)) >= 30
+    fits = untold if part == "unmet" else lambda i: i in held if part in CONFIRMS else i not in held and untold(i)
     good = {m.texts[i] for i in m.things if solid(i) and fits(i)} & handled() - read - UNSAID - PERSONS
     named = lambda o: " " not in o or part == "unasked_again" and o.replace(" ", "") not in read
     names = sorted(o for o in good if named(o) and not RUDE.search(o))
-    return sorted(random.Random(part).sample(names, UNASKED if confirms else TRIAL))
+    return sorted(random.Random(part).sample(names, CONFIRMS[part][0] if part in CONFIRMS else TRIAL))
 
 
 class Lines(dict):
@@ -163,14 +170,14 @@ def first(object: str, n: int = TOLD) -> list[str]:
 
 
 def make_unasked(part: str, before: Path | None) -> None:
-    m, lines, asked = memory(), Lines(part), objects(part)
+    m, lines, asked, few = memory(), Lines(part), objects(part), CONFIRMS[part][1]
     fixed, then = [m.texts[t] for t in commonest()], former(before, asked)
     for object in asked:
         i, mind = m.find(object), random.Random(f"blind {object}")
         lines.name(object, "thinker", first(object))
-        lines.name(object, "simulated people", [x.thing for _ in range(FEW) for x in uses.imagine(m, i, person(mind), rng=mind, enough=1)])
+        lines.name(object, "simulated people", [x.thing for _ in range(few) for x in uses.imagine(m, i, person(mind), rng=mind, enough=1)])
         lines.name(object, "the engine before", then.get(object, []))
-        lines.name(object, "the fixed list", mind.sample([t for t in fixed if not uses.itself(m, i, m.ids[t])], FEW))
+        lines.name(object, "the fixed list", mind.sample([t for t in fixed if not uses.itself(m, i, m.ids[t])], few))
     lines.write()
 
 
@@ -243,7 +250,7 @@ def read_against(part: str, by: Sequence[str] = ()) -> dict:
     for i, k in enumerate(key):
         works, new = statistics.fmean(r[i][0] for r in raters), (judged[k["object"], k["text"]] - middle[k["object"]]) / unit
         for source in dict.fromkeys(s for s, _ in k["from"]):
-            rows[source][k["object"]].append((works, new, float(works == 1 and new > 0)))
+            rows[source][k["object"]].append((works, new, works * (new > 0) if part == "both" else float(works == 1 and new > 0)))  # the two larger raters both had to say so
     names = ("works", "original", "works and more original than people's mean")
     flat = lambda n: lambda groups: statistics.fmean(x[n] for g in groups for x in g)
     interval = lambda c, f: [f(c), *spread(c, f)]
@@ -284,12 +291,20 @@ def write(part: str, items: dict[tuple[str, str], dict], anchors: str, rng: rand
     print(path, len(order), "lines:", dict(collections.Counter(source for k in order for source in {s for s, _ in items[k]["from"]})))
 
 
+def counting() -> list[str]:
+    """The small models whose word counts: what they say goes with how useful people find things (creative_model.py --check), and the
+    engine did not learn from them."""
+    checked = json.loads((OUT / "raters.json").read_text(encoding="utf-8"))
+    return sorted(name for name, found in checked.items() if name not in TEACHERS and found["goes with people's marks for use"][1] > 0)
+
+
 def marked(part: str, by: Sequence[str] = ()) -> tuple[list[dict], list[list[tuple[float, float]]]]:
-    """What the lines are, and per rater the marks of every line: the two larger models, or else all who were asked, or those named."""
+    """What the lines are, and per rater the marks of every line: the two larger models, or where they were not asked the small ones
+    that count, or those named."""
     path = folder(part)
     key = json.loads((path / "key.json").read_text(encoding="utf-8"))
-    raters = []
-    for file in [path / f"rater_{name}.tsv" for name in by] or sorted(path.glob("rater[12].tsv")) or sorted(path.glob("rater_*.tsv")):
+    raters, two = [], [] if by else sorted(path.glob("rater[12].tsv"))
+    for file in two or [path / f"rater_{name}.tsv" for name in by or counting()]:
         rows = [line.split("\t") for line in file.read_text(encoding="utf-8").splitlines() if line.strip()]
         marks = {int(r[0]): (float(r[1]), float(r[2])) for r in rows}
         if set(marks) != set(range(1, len(key) + 1)):
@@ -301,14 +316,14 @@ def marked(part: str, by: Sequence[str] = ()) -> tuple[list[dict], list[list[tup
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["make", "read"])
-    parser.add_argument("part", choices=["unasked", "unasked_again", *AGAINST, "trial", "trial_again"])
+    parser.add_argument("part", choices=[*CONFIRMS, *AGAINST, "trial", "trial_again"])
     parser.add_argument("--before", type=Path, help="the memory file of the engine of the round before")
     parser.add_argument("--by", nargs="+", default=[], metavar="NAME", help="read the marks of these raters instead, each alone")
     args = parser.parse_args()
     if args.step == "make":
         if args.part in AGAINST:
             make_against(args.part, args.before)
-        elif args.part.startswith("unasked"):
+        elif args.part in CONFIRMS:
             make_unasked(args.part, args.before)
         else:
             make_trial(args.part)

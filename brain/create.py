@@ -29,7 +29,7 @@ from brain.model import STAGES, Brain, Circuit, Reading
 ROLE = "creative_thinking"
 MEMORY = Path(__file__).resolve().parents[1] / ".cache" / "creative" / "memory.sqlite"
 IDEAL = {  # all the time in the world and everything weighed; how sure one must be differs with what is judged
-    "uses": Mind(reach=10**9, strict=0.75, hold=0.5),
+    "uses": Mind(reach=10**9, strict=0.8, hold=0.5),
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
     "like": Mind(reach=10**9, strict=0.65, hold=0.5),

@@ -3,6 +3,7 @@ engine of the eleventh round.
 
     python bench/creative_alike.py              by marks that had been read
     python bench/creative_alike.py --confirm    once, by the marks of two Dutch studies nobody had looked at, to runs/creative/alike.json
+    python bench/creative_alike.py --now        by these once more, with the engine as it is now, to runs/creative/again.json
 
 A brick, a fork, a paperclip and a towel were given to people in many studies, in English or in Dutch. Where the answers of one
 study were marked for how useful and how original they are, these marks tell of what all the others said, too: a thing is worth
@@ -41,7 +42,7 @@ import cr_tenth
 import cr_unread
 from cr_fresh import Given, called
 from creative_crowd import CUTS, MINUTE, Things, best
-from creative_useful import FIRST, Marked, Named, by_thing, measure_judge, measure_own, measure_picks, on_one_scale, value
+from creative_useful import FIRST, Marked, Named, by_thing, measure_judge, measure_own, measure_picks, on_one_scale, store, value
 from run_creative import CROWD, OUT, commonest, memory, rounded
 
 from brain.calc.creative import uses
@@ -216,15 +217,16 @@ def measure(pool, names: Iterable[str]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--confirm", action="store_true", help="by the marks nobody had looked at, once")
+    parser.add_argument("--now", action="store_true", help="by these once more, with the engine as it is now")
     args = parser.parse_args()
     path = OUT / "alike.json"
     if args.confirm and path.exists():
         print(f"already read once: {path.name}", file=sys.stderr)
         return 1
     with ProcessPoolExecutor(4) as pool:
-        out = rounded(measure(pool, UNREAD if args.confirm else READ))
-    if args.confirm:
-        path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        out = rounded(measure(pool, UNREAD if args.confirm or args.now else READ))
+    if args.confirm or args.now:
+        store(path, args.now, out)
     for name, found in out.items():
         print(f"== {name}")
         for k, v in found.items():

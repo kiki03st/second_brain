@@ -2,6 +2,7 @@
 
     python bench/creative_useful.py              on what was looked at first: a brick, a fork, a paperclip and a towel
     python bench/creative_useful.py --confirm    once, on eleven other objects, to runs/creative/useful.json
+    python bench/creative_useful.py --now        on these once more, with the engine as it is now, to runs/creative/again.json
 
 Whether an idea works only two language models had said. Yet many of the answers at hand were marked by people for how useful they
 are as well, and nobody had held these marks against the engine:
@@ -232,25 +233,33 @@ def measure_own(pool, where: Mapping[Cell, Named], given: Mapping[Cell, Sequence
     }
 
 
+def store(path: Path, now: bool, found: dict) -> None:
+    """What a reading found goes into a file of its own, and what is measured once more into the one of all that is."""
+    again = path.with_name("again.json")
+    out = (json.loads(again.read_text(encoding="utf-8")) if again.exists() else {}) | {path.stem: found} if now else found
+    (again if now else path).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--confirm", action="store_true", help="the eleven others, once")
+    parser.add_argument("--now", action="store_true", help="the eleven others once more, with the engine as it is now")
     args = parser.parse_args()
     path = OUT / "useful.json"
     if args.confirm and path.exists():
         print(f"already read once: {path.name}", file=sys.stderr)
         return 1
-    given = answers(args.confirm)
+    others = args.confirm or args.now
+    given = answers(others)
     where = {c: by_thing(theirs) for c, theirs in given.items()}
     with ProcessPoolExecutor(4) as pool:
         out = rounded({
             "answers, those that name a thing, things": {" ".join(c): [len(given[c]), sum(bool(a.things) for a in given[c]), len(where[c])] for c in where},
-            "judge": measure_judge(where), **({} if args.confirm else {"raters": measure_raters(where)}),
+            "judge": measure_judge(where), **({} if others else {"raters": measure_raters(where)}),
             "picks": measure_picks(pool, where, given), "own": measure_own(pool, where, given),
         })
-    if args.confirm:  # which things people named and how they marked each of them is only shown: the answers are not ours to pass on
-        kept = {name: {k: v for k, v in found.items() if k != "ideas"} for name, found in out.items()}
-        path.write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if others:  # which things people named and how they marked each of them is only shown: the answers are not ours to pass on
+        store(path, args.now, {name: {k: v for k, v in found.items() if k != "ideas"} for name, found in out.items()})
     for name, found in out.items():
         print(f"== {name}")
         for k, v in found.items():

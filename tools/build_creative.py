@@ -44,8 +44,9 @@ import statistics
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Mapping
-from functools import lru_cache
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache, partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -73,9 +74,9 @@ KINDS = {
     "anti": "the quality a is the opposite of the quality b",
 }
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, RATED, RATED_LIKES = (
+SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, RATED, RATED_MORE, RATED_LIKES = (
     Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv"
-    for name in ("served", "turned", "similes", "likened", "popular", "looks", "rated", "rated_likes")
+    for name in ("served", "turned", "similes", "likened", "popular", "looks", "rated", "rated_more", "rated_likes")
 )
 SMALL = 10.0  # keeps the weights of originality small
 RATERS = 2  # who marked every idea
@@ -83,6 +84,8 @@ RATERS = 2  # who marked every idea
 # meaning and the looks.
 YES = {"works": (uses.clues, "whole"), "sense": (liken.clues, "vector")}
 FREELY = 1.5  # how freely the two sides tell it together, a clue being 1
+LESS = 0.25  # what a mark of the smaller raters counts: more of it does nothing for raters who taught nothing and costs the two larger ones
+PARTS = 4  # processes that learn side by side
 ANY = 100.0  # lets the start be anything
 OBJECTS = 40  # of the rated ones, by which it is told how easily anything does as a thing
 COMMON = 100  # an action needs this many normed things to get a direction
@@ -519,10 +522,10 @@ def usefulness(m: Draft) -> None:
     """Whether an object would do as a thing and whether a likeness makes sense, learned from the marks of blind raters, and how
     easily anything does as a thing."""
     memory = Memory(m.path)
-    marks = {"works": rated(memory, RATED), "sense": rated(memory, RATED_LIKES)}
-    for key, shares in marks.items():
-        memory.about[key] = yes(memory, shares, key)
-    asked = sorted({object for object, *_ in marks["works"]})
+    marks = teaching(memory)
+    for key, theirs in marks.items():
+        memory.about[key] = yes(memory, theirs, key)
+    asked = sorted({object for object, *_ in marks["works"][0]})
     asked = asked[:: max(1, len(asked) // OBJECTS)]
     mean = {t: math.fsum(uses.odds(memory, object, t) for object in asked) / len(asked) for t in memory.things}
     middle, wide = statistics.fmean(mean.values()), statistics.pstdev(mean.values())
@@ -530,14 +533,22 @@ def usefulness(m: Draft) -> None:
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
 
 
-def rated(memory: Memory, path: Path, mark: int = 0) -> dict[tuple[int, int, str], float]:
+Marks = Mapping[tuple[int, int, str], float]  # what was asked about, a thing, and the whole question: a mark
+
+
+def teaching(memory: Memory) -> dict[str, list[Marks]]:
+    """The marks that tell what works and what makes sense, those of the two larger raters first."""
+    return {"works": [rated(memory, RATED), rated(memory, RATED_MORE)], "sense": [rated(memory, RATED_LIKES)]}
+
+
+def rated(memory: Memory, path: Path, mark: int = 0) -> Marks:
     """What was asked about, a thing, and the whole question, with the marks of the raters, from a table of the repository: the
     share of them who said yes, or mark 1, how original they found it where they were asked, 1 to 5. A question is an object,
     or a quality and what has it ("slow train")."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         question, _, ideas = line.partition("\t")
-        if ideas and (about := memory.find(question if path == RATED else question.partition(" ")[0])):
+        if ideas and (about := memory.find(question if path != RATED_LIKES else question.partition(" ")[0])):
             for idea in ideas.split(", "):
                 word, _, marks = idea.rpartition(" ")
                 if memory.ids.get(word) in memory.things and len(said := marks.split("/")) > mark:
@@ -545,30 +556,71 @@ def rated(memory: Memory, path: Path, mark: int = 0) -> dict[tuple[int, int, str
     return out
 
 
-def yes(memory: Memory, marks: dict[tuple[int, int, str], float], key: str) -> dict:
+class Shared:
+    """What every two marks have in common: whether raters of one kind gave them, their clues, and which side of what was asked about
+    goes with which side of the thing. The marks for one thing asked about lie side by side, so all can be gone through without a
+    table of every two of them."""
+
+    def __init__(self, kinds: Sequence[int], rows: Sequence[Sequence[float]], asked: Sequence[int], things: Sequence[int], sides: Mapping[int, Sequence[float]]):
+        self.kinds, self.rows, self.signs = kinds, rows, list(zip(*rows))
+        ends = [*(n for n, a in enumerate(asked) if not n or a != asked[n - 1]), len(asked)]
+        self.runs = [slice(*run) for run in zip(ends, ends[1:])]
+        about = [asked[run.start] for run in self.runs]
+        self.near = [[FREELY**2 * math.sumprod(sides[a], sides[b]) for b in about] for a in about]
+        cut = [{i: v[n::PARTS] for i, v in sides.items()} for n in range(PARTS)]
+        self.things = [[[part[t] for t in things[run]] for run in self.runs] for part in cut]
+        self.columns = [[list(zip(*theirs)) for theirs in part] for part in self.things]
+        self.own = [ANY + math.sumprod(row, row) + FREELY**2 * math.sumprod(sides[a], sides[a]) * math.sumprod(sides[t], sides[t]) for row, a, t in zip(rows, asked, things)]
+
+    def across(self, part: int, counts: Sequence[float]) -> list[float]:
+        """For every mark what its sides have in common with those of all, each as often as it counts, on a part of the sides."""
+        towards = list(zip(*([math.sumprod(counts[run], column) for column in columns] for run, columns in zip(self.runs, self.columns[part]))))
+        out = []
+        for near, theirs in zip(self.near, self.things[part]):
+            mixed = [math.sumprod(near, side) for side in towards]
+            out += [math.sumprod(mixed, thing) for thing in theirs]
+        return out
+
+    def times(self, pool: ProcessPoolExecutor, counts: Sequence[float]) -> list[float]:
+        start = collections.Counter()
+        for kind, n in zip(self.kinds, counts):
+            start[kind] += ANY * n
+        signs = [math.sumprod(counts, column) for column in self.signs]
+        parts = pool.map(held, range(PARTS), [counts] * PARTS)
+        return [start[kind] + math.sumprod(signs, row) + math.fsum(sides) for kind, row, *sides in zip(self.kinds, self.rows, *parts)]
+
+
+def hold(table: Shared) -> None:
+    """Every process that helps has the table for itself."""
+    global TABLE
+    TABLE = table
+
+
+def held(part: int, counts: Sequence[float]) -> list[float]:
+    return TABLE.across(part, counts)
+
+
+def yes(memory: Memory, marks: Sequence[Marks], key: str, table: type[Shared] = Shared) -> dict:
     """What tells best how many raters say yes to a thing for what was asked about: the clues, and which side of the one goes with
-    which side of the other. That is more numbers than marks, so it is learned by what the marks have in common."""
+    which side of the other. That is more numbers than marks, so it is learned by what the marks have in common. The first marks
+    set how often it says yes. Those of further raters count less, and how often they say yes is their own."""
     clues, told = YES[key]
-    asked, things = [k[0] for k in marks], [k[1] for k in marks]
+    given = sorted(((a, t, share, kind) for kind, theirs in enumerate(marks) for (a, t, _), share in theirs.items()), key=lambda x: x[0])
+    asked, things, shares, kinds = zip(*given)
     none = [0.0] * len(memory.about["middle"])
     sides = {i: getattr(memory, told)(i) or none for i in {*asked, *things}}
     found = [clues(memory, a, t) for a, t in zip(asked, things)]
     names, columns = list(found[0]), list(zip(*(c.values() for c in found)))
     middle, wide = [statistics.fmean(c) for c in columns], [statistics.pstdev(c) or 1.0 for c in columns]
     rows = [[(x - a) / s for x, a, s in zip(c.values(), middle, wide)] for c in found]
-    table = [array.array("d", bytes(8 * len(rows))) for _ in rows]
-    for i, (row, a, t) in enumerate(zip(rows, asked, things)):
-        for j in range(i + 1):
-            alike = math.sumprod(sides[a], sides[asked[j]]) * math.sumprod(sides[t], sides[things[j]])
-            table[i][j] = table[j][i] = ANY + math.sumprod(row, rows[j]) + FREELY**2 * alike
-    counts = ridge.odds(table, list(marks.values()))
-    signs = {k: math.sumprod(counts, column) / s for k, column, s in zip(names, zip(*rows), wide)}
-    goes = {a: [0.0] * len(sides[a]) for a in asked}  # for each that was asked about: the things, by how much their marks speak for it
-    for a, t, n in zip(asked, things, counts):
-        goes[a] = [x + n * y for x, y in zip(goes[a], sides[t])]
-    across = list(zip(*(sides[a] for a in goes)))
-    pairs = [[round(FREELY**2 * math.sumprod(side, column), 5) for column in across] for side in zip(*goes.values())]
-    return {"start": ANY * math.fsum(counts) - math.sumprod(signs.values(), middle), "signs": signs, "pairs": pairs}
+    shared = table(kinds, rows, asked, things, sides)
+    with ProcessPoolExecutor(PARTS, initializer=hold, initargs=(shared,)) as pool:
+        counts = ridge.odds(partial(shared.times, pool), shared.own, shares, [LESS if kind else 1.0 for kind in kinds])
+    signs = {k: math.sumprod(counts, column) / s for k, column, s in zip(names, shared.signs, wide)}
+    goes = [[math.sumprod(counts[run], column) for column in zip(*(sides[t] for t in things[run]))] for run in shared.runs]  # for each that was asked about: the things, by how much their marks speak for it
+    across = list(zip(*(sides[asked[run.start]] for run in shared.runs)))
+    pairs = [[round(FREELY**2 * math.sumprod(side, column), 5) for column in across] for side in zip(*goes)]
+    return {"start": ANY * math.fsum(n for n, kind in zip(counts, kinds) if not kind) - math.sumprod(signs.values(), middle), "signs": signs, "pairs": pairs}
 
 
 Answer = tuple[dict[str, float], list[float], float, str | None]  # its signs, what it means and looks like, its mark, the thing it names
