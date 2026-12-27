@@ -28,6 +28,7 @@ import cr_judge
 import cr_left
 import cr_tenth
 import cr_unread
+import creative_alike
 import creative_before
 import creative_crowd
 import creative_fair
@@ -920,3 +921,78 @@ def test_marks_for_use_are_read_from_every_set_and_the_first_four_objects_stay_a
     monkeypatch.setattr(creative_useful, "on_one_scale", lambda cell, given: len(given))
     assert creative_useful.answers(False) == {("dutch", "brick"): 2}
     assert creative_useful.answers(True) == {("chinese", "boat"): 2, ("dutch", "hat"): 2, ("english", "drum"): 2, ("english", "frisbee"): 4}
+
+
+def test_a_thing_is_worth_what_the_marked_answers_that_name_it_are_worth():
+    """The hat (1) was named by two and one of them had no mark for originality, the boat (2) by one. An answer that can mean two things
+    means the one that was named."""
+    named = {1: [marked((1,), 1.0, 0.5, True), marked((1,), 3.0, None, False)], 2: [marked((2,), -1.0, 1.5, False)]}
+    useful, original, good, known, both = creative_alike.by_marks([(9, 1), (1,), (2, 1), (8,)], named)
+    assert (useful, known) == (1.0, 0.75) and original == pytest.approx(2.5 / 3) and good == pytest.approx(1 / 3) and both == pytest.approx(0.25)
+    assert creative_alike.by_marks([(8,), (9,)], named) == [None, None, None, 0, 0]  # nobody knows what these are worth, and none is known to be good
+    assert creative_alike.columns([[1.0, None, None], [3.0, 5.0, None]]) == [2.0, 5.0, None] and creative_alike.off([None, 1.0], [[2.0, 3.0], [2.0, 5.0]]) == [None, -3.0]
+
+
+def test_a_group_is_held_against_the_others_object_by_object():
+    """The brick was marked by two studies and counts as much as the hat. Who spoke about one object only is one of the others there,
+    but does not tell how far apart groups are."""
+    rows = lambda **groups: {g: [x] * 5 for g, x in groups.items()}
+    people = {("s", "brick"): rows(x=1, y=3, w=5, z=7), ("t", "brick"): rows(x=2, y=2, w=2), ("s", "hat"): rows(x=0, y=3, w=6)}
+    beside = {("s", "brick"): rows(simulated=5), ("t", "brick"): rows(simulated=3), ("s", "hat"): rows(simulated=3)}
+    got = creative_alike.held(people, beside)
+    assert list(got) == list(creative_alike.MEASURES) and got["useful"] == got["known and good"]
+    assert got["useful"]["groups"] == pytest.approx({"x": -3.25, "y": -1 / 3, "w": 31 / 12}) and got["useful"]["beside people"] == {"simulated": 0.5}
+    assert got["useful"]["lowest and highest group"] == pytest.approx([-3.25, 31 / 12]) and got["useful"]["one more group of people"][1] == pytest.approx(4.303 * 35 / 12)
+
+
+def test_simulated_people_name_as_many_things_as_those_they_stand_beside(memory_file, monkeypatch):
+    m = Memory(memory_file)
+    monkeypatch.setattr(creative_alike, "memory", lambda: m), monkeypatch.setattr(creative_alike, "CROWD", 30)
+    says = lambda *lengths, cut="nothing": creative_alike.simulated(("brick", lengths, cut))
+    assert (len(says(1)), len(says(2)), says(0)) == (30, 60, []) and 0 < len(says(0, 1)) < 30
+    assert says(2) == says(2) and all(m.ids["brick"] not in things for things in says(2)) and says(2, cut="judge") != says(2)
+
+
+@pytest.fixture
+def alike(monkeypatch):
+    """Two Dutch studies of a brick, of which each rater's file holds the same answers, and what the other groups said."""
+    words = {"a hat": 1, "a boat": 2, "a drum": 3, "half a brick": "brick"}
+    monkeypatch.setattr(creative_alike, "memory", lambda: SimpleNamespace(find=lambda name: name)), monkeypatch.setattr(creative_alike, "called", lambda object, m: object)
+    monkeypatch.setattr(creative_alike.uses, "itself", lambda m, object, thing: object == thing)
+    monkeypatch.setattr(cr_fresh, "names", lambda answer, object, m: (words[answer],) if answer in words else ())
+    monkeypatch.setattr(creative_alike, "FIRST", ("brick",)), monkeypatch.setattr(creative_alike, "DUTCH", {"one": ("brick",), "two": ("brick",)}), monkeypatch.setattr(creative_alike, "LEAST", 2)
+    given = lambda asked, *rows: [cr_fresh.Given(asked, object, person, n, answer, 0.5, use) for n, (object, person, answer, use) in enumerate(rows, 1)]
+    files = {"one": given("dutch", ("brick", "a", "a hat", 4.0), ("brick", "a", "a boat", None), ("brick", "b", "nothing", 1.0)), "two": given("dutch", ("brick", "c", "a drum", 3.0))}
+    asked = []
+    monkeypatch.setattr(cr_fresh, "scored", lambda who, *names: asked.append(names) or files[names[0].split("_")[1]])
+    monkeypatch.setattr(cr_fresh, "given", lambda: given("english", ("brick", "d", "a hat", 2.0), ("brick", "d", "half a brick", 1.0), ("brick", "d", "a drum", 5.0)) + given("dutch", ("belt", "e", "a hat", 2.0)))
+    monkeypatch.setattr(cr_unread, "given", lambda: given("english", ("brick", "muse 1", "a hat", None), ("brick", "prolific 1", "a hat", None), ("brick", "prolific 2", "a hat", None), ("shoe", "prolific 2", "a hat", None)))
+    monkeypatch.setattr(cr_tenth, "new", lambda: given("chinese", ("brick", "f", "a hat", None))), monkeypatch.setattr(cr_tenth, "old", tuple)
+    creative_alike.groups.cache_clear()
+    yield asked
+    creative_alike.groups.cache_clear()
+
+
+def test_no_group_shares_people_with_another_and_small_ones_do_not_count(alike):
+    """Who may have seen what others wrote is in no group, and who wrote in Chinese neither. Who named nothing is counted as well.
+    Who says that a brick would do as a brick has named nothing."""
+    assert creative_alike.groups() == {"brick": {
+        "one": {"a": [(1,), (2,)], "b": []}, "two": {"c": [(3,)]}, "nath": {"d": [(1,), (3,)]}, "prolific": {"prolific 1": [(1,)], "prolific 2": [(1,)]},
+    }}
+    assert creative_alike.others("one", "brick") == {"nath": [(1,), (3,)], "prolific": [(1,), (1,)]}
+    assert alike == [("dutch_one_brick_1.csv",), ("dutch_two_brick_1.csv",)]  # what people named is told by one file, no mark for use is looked at
+
+
+def test_marks_for_use_come_from_the_studies_that_are_asked_for_and_from_both_raters(alike, monkeypatch):
+    monkeypatch.setattr(creative_alike, "on_one_scale", lambda cell, given: (cell, [x.answer for x in given]))
+    assert creative_alike.marked(["one"]) == {("one", "brick"): (("dutch", "brick"), ["a hat", "nothing"])}
+    assert alike == [("dutch_one_brick_1.csv", "dutch_one_brick_2.csv")]
+    assert creative_alike.marked(["nath"]) == {("nath", "brick"): (("english", "brick"), ["a hat", "half a brick", "a drum"])}
+
+
+def test_the_two_dutch_studies_are_read_once(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(creative_alike, "OUT", tmp_path), monkeypatch.setattr(creative_alike, "measure", lambda pool, names: pytest.fail("read again"))
+    (tmp_path / "alike.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["creative_alike.py", "--confirm"])
+    assert creative_alike.main() == 1 and "already read once" in capsys.readouterr().err
+    assert not {*creative_alike.READ} & {*creative_alike.UNREAD} and {*creative_alike.READ, *creative_alike.UNREAD} == {*creative_alike.DUTCH, "nath"}

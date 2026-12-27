@@ -2103,3 +2103,106 @@ people had, too, a necklace, a dress, a handbag and a flower among them, none is
 
 So the results on works, B1, B2 and B4, are results on what two language models think would do. That people find these ideas
 useful does not follow.
+
+**What came of mending it.** Nothing. I tried to teach the engine what people find useful, on marks that had been read, always for an
+object whose marks nothing was learned from. The engine stays as it was, and W2 and W3 stay missed.
+
+- *The judge.* What the engine holds for a good use goes with people's marks by 0.162 over all fifteen objects, how often people
+  name a thing by 0.187. A judge that learns from people's marks for the fourteen other objects gets to 0.233 in the best of 15
+  forms. Marks with an open licence are there for seven objects. From these alone it gets to 0.204.
+- *What the thinker picks* from what people named is good in 0.545 of the cases. With a value learned from the marks for all other
+  objects that was 0.596 in the best of 16 forms, from the marks with an open licence 0.535. Only these could be used. When the
+  whole thinker weighed how original an idea is against its learned use, in 24 ways, its picks were good less often in every one,
+  by 0.008 to 0.090.
+- *More web text* would not help much. How often texts say that the object served as the thing goes with people's marks by 0.154.
+  With half of these texts it was 0.143, with a quarter 0.136.
+- *What things are like*, 36 properties learned from what people list for concepts, told the judge nothing it did not know.
+- *More marks of people* for use, for other objects and free to use, I did not find in 48 searches of Zenodo, Hugging Face and GitHub.
+
+## Thirteenth reading: would simulated people pass for one more group of people
+
+Written before any mark of the two studies to confirm on was held against what the engine says, except where it says so. The engine
+is the same as before, that of commit cffcb31.
+
+**Why.** All criteria so far ask for one thing at a time. This one asks the plainest question there is. Many groups of people were
+given the same objects. Put 300 simulated people among them: do they stand out? One group of people differs from the next, too. So
+the question is not whether simulated people are the same as people but whether they are farther off than one more group would be.
+It asks whether they are like people, not whether they are better, and it mends neither W2 nor W3.
+
+**How** (`bench/creative_alike.py`). A brick, a fork, a paperclip and a towel were given to people in many studies. Where the
+answers of one study were marked for use and for originality, these marks tell of what all the other groups said, too: a thing is
+worth what the marked answers that name it are worth. So groups are compared by marks none of them got. Each simulated person names
+as many things as one of the people of the marked study did. The five measures of a group are
+
+- *useful* and *original*: the mean marks of what it named, where somebody of the marked study had named it, too;
+- *good*: the share of that which is both at once, as in the twelfth reading;
+- *known*: the share of all it named that somebody of the marked study had named, too;
+- *known and good*: the two together. What nobody there had named counts as not good, for every group alike.
+
+Each group is held against the mean of the other groups, object by object, and simulated people against the mean of all groups. How
+far apart the groups of people are tells within which range 95 of 100 further groups would lie. No two groups share people, and a
+group counts for an object when it named 100 things or more.
+
+**The data.** The marks are those of two Dutch studies of one laboratory, by two raters each (Stevenson 2020): 3,423 answers about a
+brick, 4,179 about a fork, 1,491 about a paperclip and 1,003 about a towel in one, 848 about a brick and 754 about a paperclip in the
+other. The groups are the five Dutch studies of that laboratory and six that wrote in English: those of Nath 2024, the students of
+Dumas and Dunbar 2016, workers of Prolific, the people a language model was compared with in Stevenson 2022, professional actors, and
+those who stood beside the actors. Two to eight of these groups said enough about an object to be held against one another.
+
+**What had been seen.**
+
+- *The answers of all groups.* They had been read in the rounds before.
+- *Of the marks of these two studies* how original the first rater found the answers was used in the eighth round, for whether later
+  ideas are more original. The large collection of the fourth round holds a part of the same Dutch answers with their marks for
+  originality. So P2 is only partly fresh. Of their marks for use I know how many there are, no more.
+- *"Known" needs no mark, and I have seen it*, when I ran the whole reading on marks drawn by chance to see that it gets through.
+  Simulated people are out of the range: 0.151 below the mean of the groups, where one more group of people would be within 0.098.
+  The lowest group is 0.061 below. So **P4 is missed before the reading begins**, and so is the question as a whole.
+- *I had it otherwise first.* With four more groups, who wrote in German, Italian, Polish and Spanish, the range was 0.141 and
+  simulated people, then 0.117 below, were inside. These answers are read through dictionaries, which find less. That makes groups
+  look farther apart than they are, so I took them out, knowing that it turns this pass into a miss. After that I also left out
+  answers that name the object itself, a clip for the paperclip, which had counted against people.
+
+**What the marks that had been read show**, those of three other Dutch studies and of the English one, eight groups. Each number is
+the distance from the mean of the groups.
+
+| | one more group of people, 95% | lowest and highest group | simulated people | what people make of anything | the 300 commonest things |
+|---|---|---|---|---|---|
+| useful, in spreads | ±0.239 | -0.155, +0.187 | +0.023 | -0.505 | -0.644 |
+| original, in spreads | ±0.345 | -0.206, +0.203 | +0.025 | +0.544 | +0.280 |
+| good | ±0.156 | -0.104, +0.087 | -0.013 | +0.136 | -0.070 |
+| known | ±0.115 | -0.067, +0.069 | **-0.124** | -0.117 | -0.540 |
+| known and good | ±0.095 | -0.043, +0.056 | -0.068 | -0.008 | -0.266 |
+
+The last two columns are lists made without a thought of the object. They show what the measures are worth. "Good" lets both of them
+pass and tells nothing. "Known and good" lets one of them pass.
+
+**What is asked, what counts as a pass and what is expected.** A pass is a distance within the range for one more group of people. It
+counts only where at least one of the two thoughtless lists is outside.
+
+| | pass | expected |
+|---|---|---|
+| P1 useful | within the range | passes, 0.93 |
+| P2 original | within the range | passes, 0.93 |
+| P3 good | within the range | within it, 0.9, but it will not count, 0.7 |
+| P4 known | within the range | missed, seen before |
+| P5 known and good | within the range | passes, 0.55 |
+
+Simulated people pass for one more group of people when all five are met. That is out of reach already.
+
+**Why P4 is missed**, looked up before the reading. Simulated people repeat each other about as often as people do: the chance that
+two ideas are the same is 0.016 for the brick, 0.024 for the fork, 0.030 for the paperclip and 0.018 for the towel, and in the groups
+of people 0.015 to 0.040, 0.015 to 0.030, 0.019 to 0.032 and 0.016. So their choice is not too loose. They choose in part other
+things: a robot, a flag and a swing for the brick, a dagger for the fork, a napkin, a costume and a mask for the towel. It would not
+help if they knew what people turn other objects into when they are asked for uses. With that list, taken from people's answers to
+all other objects, the share of their ideas that people had, too, went from 0.682 to 0.698 over 53 objects. What they lack is what
+people know of this one object.
+
+**What a miss would mean.** For P1 or P2: what comes to the mind of simulated people is of another kind than what comes to people's.
+For P5: they bring fewer ideas that others know and find good, because they know less or because they judge worse.
+
+**What it cannot show.** The four objects are those the engine was looked at most. With seven or eight groups only a large difference
+is out of the range: for "known and good" about a third of what people reach. What nobody of the marked study named has no mark.
+
+Reported without a mark: whether simulated people lie between the lowest and the highest group; every object by itself; simulated
+people without each of the four stages; the thinker's first twenty; what the twelfth reading asked, by the marks of these two studies.

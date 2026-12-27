@@ -157,6 +157,16 @@ TESTS += (  # nobody had read these before the eighth round
         ("tz2017", "paperclip", 1, "ad669496c65b37c7bf548f517d3ff2a451c3b1af0ee0745ff8ce120ce168ad79"),
     )),
 )
+TESTS += tuple(  # the marks of the second rater, which nobody had looked at before the thirteenth reading
+    (f"dutch_{study}_{name}_2.csv", f"{THEIRS}Stevenson-2020-human/CES_{study}_{name}_scored_rater02.csv", sha, "rated uses in Dutch and English, Stevenson 2020, no licence stated") for study, name, sha in (
+        ("tz2016", "brick", "0f5ba8008803193a26f58dd481562f355ba85ac3a87d6d75578b600cd296c038"),
+        ("tz2016", "fork", "c771a6a9735bf39a0841881a9938869c9900d3536ad36daafb56a391551a119f"),
+        ("tz2016", "paperclip", "dd546b3c27c76551bc6c708a4bcd5f3e7e5b7b99af1fa66c8291081dc982a505"),
+        ("tz2016", "towel", "009edcf3d95a9aed530578ccb21a8879b41b68d359b30d3c50527f355433c3ba"),
+        ("tz2017", "brick", "29aa3728432032e363b8987b585f78134327bd13ee9796cc54af15940cfcd30c"),
+        ("tz2017", "paperclip", "08f885e0ba299c64e8eb85fc7e5cb09d9bb2ce8d4d2648f89563833dd214ebf6"),
+    )
+)
 SIMILES = RAW + "Abbey4799/PLMs-Interpret-Simile/f2e8e0b1792a1efe30ad435fcc9c97057487af9b/Datasets/"
 ZIELINSKA = "https://zenodo.org/api/records/12574141/files/{}/content"
 TESTS += (  # nor these before the ninth; the likenesses in books are fetched by bench/cr_books.py
