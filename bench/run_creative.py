@@ -223,7 +223,7 @@ def measure_uses(pool, confirm: bool) -> dict:
 
 @lru_cache(maxsize=1)
 def commonest() -> list[int]:
-    """The fixed list: the twenty things people named most for the twenty-one objects that were read first."""
+    """The fixed list: the twenty things people named most for the 22 objects that were read first."""
     count: collections.Counter = collections.Counter()
     for told in (named(False), named(True)):
         for things in told.values():

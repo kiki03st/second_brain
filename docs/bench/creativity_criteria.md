@@ -2221,7 +2221,8 @@ it was known to be. Simulated people do not pass for one more group of people.
 - **The two passes weigh little.** By these marks the groups of people are farther apart than by those that had been read, one of
   them most of all (bp2017). So the ranges are nearly twice as wide. In all four measures in which simulated people are within them
   the list of what people make of anything is, too. It is the same for every object, the twenty things that people named most for the
-  21 objects that were read first. Only "known" turns it down, and "known" turns down simulated people as well.
+  22 objects that were read first. Only "known" turns it down, and "known" turns down simulated people as well. I had called it a
+  list made without a thought of the object. That is not quite so, because the brick, the fork and the paperclip are among the 22.
 - *Between the lowest and the highest group*, which asks for more and was to be reported without a mark, simulated people are in four
   of the five, in all but "known". The list of what people make of anything is in two, and so are the commonest things.
 - *What they lack is known now.* 62 of 100 things that simulated people name had been named by somebody of the marked study, and 78 of
@@ -2243,3 +2244,17 @@ it was known to be. Simulated people do not pass for one more group of people.
 
 So even for these four the last two do not hold by the marks of others. That noticing what is new makes the thinker's ideas better
 in the eyes of people is not shown by any marks that had not been read before.
+
+**Tried after the reading, on answers that had been read.** Does the engine weigh what it knows badly, or does it not know enough? I
+let a choice model learn from people's answers what they name for an object, over all 8,864 things, always for objects it had not
+seen. It had 16 cues from the memory, what people make of the other objects and what they make of those most like it. Over 53 objects
+with 300 answers or more it does no better than the engine: the share of what is said that both have in common is 0.324, and 0.350 for
+the engine. The two mixed reach 0.357. So better weights would not close the gap. What is missing is knowledge of the single object,
+and I found no open source for it that is not one of the tests. The engine stays as it is.
+
+*And the thinker's habit of saying the same things*, on all marks read by now. It says a chandelier for 15 of 25 objects. What suits
+anything counts for less already, by 0.15 of how easily anything does as it. With 0.30, 0.45 and 0.60 its first eight ideas repeat
+less: 0.71, 0.77 and 0.83 of them are different ones, for 0.62 now. But people mark what it says then lower. Above any thing people
+named it is by +0.094, +0.051 and -0.003, for +0.136 now, and of what people named it picks good things in 0.522, 0.494 and 0.470 of the
+cases, for 0.567. People find a chandelier original for every object, because each of them is asked about that one object. So this is
+left as it is, too.
