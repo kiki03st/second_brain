@@ -1,6 +1,6 @@
 """Do the engine's answers to other kinds of questions than uses make sense as often as people's, and are they as original?
 
-    python bench/creative_kinds.py draw built|once      the lists for the raters: people's answers, the same given to another question, the thinker's
+    python bench/creative_kinds.py draw built|once      the lists for the raters: people's answers, the same spoilt, the thinker's
     python bench/cr_sense.py MODEL.gguf LISTS/sense.json LISTS/sense.MODEL.json                          does it make sense, once for each rater
     python bench/cr_sense.py MODEL.gguf LISTS/original.json LISTS/original.MODEL.json --original         and how original is it
     python bench/cr_ocsai.py BASE.gguf ADD_ON.gguf LISTS/original.json LISTS/original.published.json     the published judge of originality
@@ -9,9 +9,10 @@
 "built" are the questions the engine was built by, "once" those whose answers were read when everything was fixed (`cr_kinds`). LISTS is
 .cache/creative/test/kinds/built or once; nothing of it is in this repository.
 
-A rater sees the task and one answer and not whose it is. For sense it counts only where it says yes to people's own answers more often than
-to the same answers given to another question of that kind; where a kind has one question, nothing can be moved, and it counts if it does for the
-others. For originality it counts only where its marks go with those that people gave the answers. An answer is good that makes sense and is more
+A rater sees the task and one answer and not whose it is. For sense it counts only where it says yes to people's own answers more often than to
+spoilt ones: people's answers to another question of that kind, and for stories and poems also what is put together from pieces of several.
+One that says yes to nearly all lines of a kind, or to hardly any, is read at the point where it tells people's own from the spoilt ones best.
+For originality it counts only where its marks go with those that people gave the answers. An answer is good that makes sense and is more
 original than people's mean answer to the question. The published judge learned from marks of people and taught the engine, the raters did neither,
 so what is good is read twice, by the one and by the others. Beside the thinker stands what comes to mind first: the same phrases without its
 judge and without its value.
@@ -21,9 +22,10 @@ import argparse
 import json
 import math
 import random
+import re
 import statistics
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from itertools import combinations
 from pathlib import Path
 
@@ -41,7 +43,9 @@ from brain.calc.creative.words import tokens
 ENGINE = {  # our kinds by the command that answers them
     "things that are so": "so", "how it goes on": "next", "what if": "whatif", "questions": "ask", "why": "why", "designs": "improve", "stories": "story", "poems": "poem",
 }
-OWN, PEOPLE, MOVED, FIRST = 20, 40, 20, 10  # answers to a question: the thinker's, people's, people's given to another question, and the first to come to mind
+OWN, PEOPLE, SPOILT, FIRST = 20, 40, 20, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
+PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there
+FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
 JUDGE = "published"
 DRAWS = 2000
 FREE = "choice"  # poems about whatever one likes; the thinker is given themes of our own
@@ -54,6 +58,21 @@ def folder(part: str) -> Path:
     return path
 
 
+def pieced(kind: str, answers: Sequence[str], rng: random.Random) -> str:
+    """As many sentences or lines as one of the answers has, each from another of them and from the same place in it."""
+    apart = [re.split(PIECES[kind], a.strip()) for a in answers]
+    length = min(len(rng.choice(apart)), len(apart))
+    some = rng.sample(sorted(apart, key=len)[-max(length, len(apart) // 2) :], length)
+    return (", " if kind == "poems" else " ").join(pieces[min(k, len(pieces) - 1)] for k, pieces in enumerate(some))
+
+
+def spoilt(kind: str, question: str, some: Sequence[cr_kinds.Said], others: Sequence[str], rng: random.Random) -> list[tuple[str, str]]:
+    """The question and the answer: people's answers to this one given to another, and where these have parts, answers put together from several."""
+    moved = [(rng.choice(others), x.answer) for x in some[:SPOILT]] if others else []
+    mixed = [(question, pieced(kind, [x.answer for x in some], rng)) for _ in range(SPOILT)] if kind in PIECES else []
+    return [*moved[: SPOILT // 2], *mixed[: SPOILT - len(moved[: SPOILT // 2])]] if mixed else moved
+
+
 def drawn(part: str) -> list[dict]:
     """Every line with its kind, question, answer and whose it is."""
     rng, out, m = random.Random(f"kinds {part}"), [], memory()
@@ -64,20 +83,24 @@ def drawn(part: str) -> list[dict]:
             asked = "anything you like" if kind == "poems" and q == FREE else q
             some = rng.sample(by[q], min(PEOPLE, len(by[q])))
             out += [{"kind": kind, "question": asked, "answer": x.answer, "whose": "people", "mark": x.mark} for x in some]
-            if others := [p for p in questions if p != q]:
-                out += [{"kind": kind, "question": rng.choice(others), "answer": x.answer, "whose": "moved"} for x in some[:MOVED]]
+            out += [{"kind": kind, "question": p, "answer": a, "whose": "spoilt"} for p, a in spoilt(kind, asked, some, [p for p in questions if p != q], rng)]
             for cue in THEMES if kind == "poems" and q == FREE else (q,):
                 for whose, many, cut in (("thinker", OWN, ()), ("first", FIRST, ("judge", "value"))):
                     said = imagine(m, command, cue, IDEAL[command], enough=many, cut=cut)
-                    out += [{"kind": kind, "question": asked, "answer": a.text, "whose": whose, "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
+                    out += [{"kind": kind, "question": asked, "answer": laid(kind, a.text), "whose": whose, "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
             print(kind, "|", q[:60], "|", len(some), "of people,", sum(x["whose"] == "thinker" and x["question"] == asked and x["kind"] == kind for x in out), "of the thinker", flush=True)
     return out
+
+
+def laid(kind: str, text: str) -> str:
+    """Written down as people's answers are: the lines of a poem with commas between them."""
+    return re.sub(r",? / ", ", ", text) if kind == "poems" else text
 
 
 def save(part: str) -> None:
     lines, to = drawn(part), folder(part)
     (to / "key.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0), encoding="utf-8")
-    for name, whose in (("sense", ("people", "moved", "thinker", "first")), ("original", ("people", "thinker", "first"))):
+    for name, whose in (("sense", ("people", "spoilt", "thinker", "first")), ("original", ("people", "thinker", "first"))):
         asked = sorted({(x["kind"], x["question"], x["answer"]) for x in lines if x["whose"] in whose})  # in the order of the alphabet, whoever said it
         (to / f"{name}.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
 
@@ -161,16 +184,16 @@ def measure(part: str) -> dict:
         own = [x for x in kind.lines if x["whose"] == "thinker"]
         if not own:
             continue
-        yes = {rater: (lambda x, said=said: float(said[key(x)] > 0)) for rater, said in sense.items()}
-        can = any(x["whose"] == "moved" for x in kind.lines)
-        apart = {rater: kind.pair(f, "people", "moved")["difference"] for rater, f in yes.items()} if can else {}
-        count = [rater for rater in yes if not can or apart[rater][1] > 0]
+        least = {rater: point(kind, said) for rater, said in sense.items()}
+        yes = {rater: (lambda x, said=said, least=least[rater]: float(said[key(x)] > least)) for rater, said in sense.items()}
+        apart = {rater: kind.pair(f, "people", "spoilt")["difference"] for rater, f in yes.items()}
+        count = [rater for rater in yes if apart[rater][1] > 0]
         works = (lambda x: statistics.fmean(yes[rater](x) for rater in count)) if count else None
         found = {judge: originality(kind, said, works) for judge, said in original.items()}
         fit = [judge for judge, x in found.items() if judge != JUDGE and x["with people's marks"] and x["with people's marks"][1] > 0]
         out[name] = {
             "questions": len(kind.questions), "answers": {"people": sum(x["whose"] == "people" for x in kind.lines), "thinker": len(own)},
-            "raters of sense that count": count, "people's own answers more often than moved ones": apart,
+            "raters of sense that count": count, "people's own answers more often than spoilt ones": apart, "read at": {rater: round(x, 2) for rater, x in least.items()},
             "sense": kind.good(works) if works else None, "sense by rater, people and thinker": {rater: [kind.share("people", f), kind.share("thinker", f)] for rater, f in yes.items()},
             "judges of originality": found, "raters of originality that count": fit,
             "good by the published judge": found[JUDGE]["good"] if JUDGE in found else None,
@@ -181,6 +204,14 @@ def measure(part: str) -> dict:
             "frames": dict(sorted(((w, sum(x.get("way") == w for x in own)) for w in {x["way"] for x in own if "way" in x}), key=lambda kv: (-kv[1], kv[0]))),
         }
     return out
+
+
+def point(kind: Kind, said: dict[Asked, float]) -> float:
+    """From where on a mark is a yes: at even odds, and for who says the same of nearly all lines where people's own answers are told best from the spoilt ones."""
+    if FEW <= statistics.fmean(said[key(x)] > 0 for x in kind.lines) <= 1 - FEW:
+        return 0.0
+    own, bad = ([said[key(x)] for x in kind.lines if x["whose"] == whose] for whose in ("people", "spoilt"))
+    return max(sorted({*own, *bad}), key=lambda least: statistics.fmean(y > least for y in own) - statistics.fmean(y > least for y in bad))
 
 
 def together(kind: Kind, judges: list[dict[Asked, float]], works: Callable[[dict], float]) -> dict:

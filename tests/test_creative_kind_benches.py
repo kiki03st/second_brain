@@ -110,13 +110,13 @@ def test_marking_goes_on_where_it_stopped(tmp_path, monkeypatch):
 
 @pytest.fixture
 def lists(tmp_path, monkeypatch, world_file):
-    """Two questions. People's answers make sense and moved ones do not; every second of the thinker's does, and they are more original."""
+    """Two questions. People's answers make sense and spoilt ones do not; every second of the thinker's does, and they are more original."""
     monkeypatch.setattr(creative_kinds.cr_data, "SRC", tmp_path)
     monkeypatch.setattr(creative_kinds, "memory", lambda: Memory(world_file))
     lines, number = [], lambda x: int(x["answer"].split()[-1])
     for q, other in (("q1", "q2"), ("q2", "q1")):
         lines += [{"kind": "why", "question": q, "answer": f"{q} people {n}", "whose": "people", "mark": 10 + n} for n in range(20)]
-        lines += [{"kind": "why", "question": other, "answer": f"{q} people {n}", "whose": "moved"} for n in range(20)]
+        lines += [{"kind": "why", "question": other, "answer": f"{q} people {n}", "whose": "spoilt"} for n in range(20)]
         lines += [{"kind": "why", "question": q, "answer": f"{q} thinker {n}", "whose": "thinker", "way": "a frame"} for n in range(10)]
         lines += [{"kind": "why", "question": q, "answer": f"{q} first {n}", "whose": "first", "way": "another"} for n in range(4)]
     to = creative_kinds.folder("built")
@@ -127,7 +127,7 @@ def lists(tmp_path, monkeypatch, world_file):
     (to / "key.json").write_text(json.dumps(lines))
     write("sense.good.json", lambda x: 2.0 if x["whose"] == "people" and number(x) != 0 or x["whose"] == "thinker" and number(x) % 2 else -2.0)
     write("sense.blind.json", lambda x: 1.0)
-    asked = [x for x in lines if x["whose"] != "moved"]
+    asked = [x for x in lines if x["whose"] != "spoilt"]
     write("original.published.json", lambda x: 4.0 if x["whose"] == "thinker" else 1.0 if x["whose"] == "first" else 1 + number(x) / 10, asked)
     write("original.good.json", lambda x: 0.0 if x["whose"] == "thinker" else 1 + number(x) / 10, asked)
     write("original.blind.json", lambda x: 5.0 if x["whose"] == "thinker" else 1 + number(x) % 2, asked)
@@ -136,7 +136,7 @@ def lists(tmp_path, monkeypatch, world_file):
 
 def test_the_engine_is_held_against_people_by_the_raters_that_know_people(lists):
     found = creative_kinds.measure("built")["why"]
-    assert found["raters of sense that count"] == ["good"] and found["people's own answers more often than moved ones"]["blind"][0] == 0
+    assert found["raters of sense that count"] == ["good"] and found["people's own answers more often than spoilt ones"]["blind"][0] == 0
     assert found["sense"]["people"] == 0.95 and found["sense"]["thinker"] == 0.5 and found["sense"]["difference"][0] == -0.45
     assert found["frames"] == {"a frame": 20} and found["answers"] == {"people": 40, "thinker": 20}
 
@@ -155,6 +155,29 @@ def test_a_rater_that_goes_by_something_else_does_not_count_and_without_any_ther
     (lists / "sense.good.json").unlink()
     found = creative_kinds.measure("built")["why"]
     assert found["raters of sense that count"] == [] and found["sense"] is None and found["good by the published judge"] is None and found["good by the raters"] is None
+
+
+def test_a_rater_that_says_yes_to_all_is_read_where_it_tells_people_from_spoilt_ones(lists):
+    lines = json.loads((lists / "key.json").read_text())
+    kind = creative_kinds.Kind(lines)
+    mild = {creative_kinds.key(x): 3.0 if x["whose"] == "spoilt" else 5.0 for x in lines}
+    assert creative_kinds.point(kind, mild) == 3.0
+    assert creative_kinds.point(kind, {k: x - 4 for k, x in mild.items()}) == 0.0
+
+
+def test_a_story_put_together_from_several_has_a_sentence_of_each_from_its_place():
+    told = [f"{who} woke. {who} ate. {who} slept." for who in ("Ann", "Bob", "Cid", "Dot")]
+    mixed = creative_kinds.pieced("stories", told, random.Random(1))
+    assert [s.split()[1] for s in mixed.rstrip(".").split(". ")] == ["woke", "ate", "slept"] and len({s.split()[0] for s in mixed.split(". ")}) == 3
+    assert creative_kinds.pieced("poems", ["a, b", "c, d", "e, f"], random.Random(1)).count(", ") == 1
+    some = [SimpleNamespace(answer=a) for a in told]
+    both = creative_kinds.spoilt("stories", "q1", some, ["q2"], random.Random(1))
+    assert {q for q, _ in both} == {"q1", "q2"} and creative_kinds.spoilt("why", "q1", some, ["q2"], random.Random(1)) == [("q2", a) for a in told]
+
+
+def test_a_poem_is_written_down_as_peoples_are():
+    assert creative_kinds.laid("poems", "Winter is a sea, / frost on the grass / and ice.") == "Winter is a sea, frost on the grass, and ice."
+    assert creative_kinds.laid("why", "a / b") == "a / b"
 
 
 def test_who_says_the_same_over_and_over_is_near_to_himself(lists):
