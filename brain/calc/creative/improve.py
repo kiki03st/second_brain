@@ -441,7 +441,7 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
 
     whom, do, alone, brought = their_part(memory, text)
     if do:
-        say = {"whom": whom, "do": do, "do_alone": alone, "does": does(alone), "does_its": re.sub(r"\btheir\b", "its", does(alone)), "doing": re.sub(r"\btheir\b", "your", doing(alone))}
+        say = {"whom": whom, "do": do, "do_alone": alone, "does": does(alone), "does_its": re.sub(r"\btheir\b", "its", does(alone)), "doing": re.sub(r"\btheir\b", "your", doing(alone)), "you_do": re.sub(r"\btheir\b", "your", alone)}
         alone_ = "each other" not in do  # nobody trusts each other alone
         served([(way, frame) for way, frame in MOVES if (alone_ or "{does" not in frame) and not (" who " in whom and "{whom} who" in frame)], say, things[:1], 0.8, brought=float(brought))
     for w, act, name in deeds:

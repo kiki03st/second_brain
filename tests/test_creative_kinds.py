@@ -659,13 +659,15 @@ def test_people_are_brought_to_do_it_themselves(world_file, alter):
     assert ways["goal earn"] == {"a game in which old nurses earn points whenever they open their umbrellas"} and ways["goal hunted"] == {"an app that turns opening your umbrellas into a treasure hunt"}
     assert ways["goal song"] == {"a song that makes old nurses want to open their umbrellas"} and "a children's book about a crow that opens its umbrellas" in ways["goal book"]
     assert ways["goal cartoon"] and all(re.fullmatch(r"a cartoon about an? \w+ who opens their umbrellas", text) for text in ways["goal cartoon"])
+    assert ways["goal pet"] and all(re.fullmatch(r"an app with a little \w+ that grows whenever you open your umbrellas", text) for text in ways["goal pet"])
+    assert ways["goal box"] == {"a box that surprises you every week with a new way to open your umbrellas"} and ways["goal cards"] == {"a card game that you win by opening your umbrellas"}
     assert not {way for way, _ in improve.MOVES} - {way.removeprefix("goal ") for way in ways}
 
 
 def test_nobody_does_alone_what_takes_two_or_who_is_told_of_with_who(world_file, alter):
     m = Memory(alter(world_file, "insert or replace into deed values ('doer', 'open', 'nurse', 5)", "insert or replace into deed values ('doer', 'sleep', 'nurse', 5)"))
     assert {"goal cartoon", "goal book"}.isdisjoint(by_way(made(m, "improve", "Help nurses open each other."))) and "goal song" in by_way(made(m, "improve", "Help nurses open each other."))
-    assert {"goal musical", "goal parade", "goal club"}.isdisjoint(ways := by_way(made(m, "improve", "Help nurses who snore sleep better."))) and "goal video" in ways
+    assert {"goal musical", "goal parade", "goal club", "goal rap"}.isdisjoint(ways := by_way(made(m, "improve", "Help nurses who snore sleep better."))) and "goal video" in ways
 
 
 def test_who_joins_a_number_of_people_becomes_one_of_them(world):

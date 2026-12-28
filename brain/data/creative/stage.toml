@@ -273,7 +273,11 @@ brought_to = """
 earn: a game in which {whom} earn points whenever they {do}; hunted: an app that turns {doing} into a treasure hunt; video: a video game that teaches {whom} to {do}; cartoon: a cartoon about {a_hero} who {does};
 board: a board game in which the players have to {do}; asks: a hologram of {a_being} that asks {whom} to {do}; families: a television show in which families compete to {do}; schools: a contest between schools to {do};
 song: a song that makes {whom} want to {do}; musical: a musical about {whom} who {do}; book: a children's book about {a_beast} that {does_its}; parade: a yearly parade for {whom} who {do};
-club: a secret club for {whom} who {do}; day: a holiday on which everybody has to {do_alone}; wants: a magic {thing} that makes {whom} want to {do}; famous: a television show in which famous people {do}
+club: a secret club for {whom} who {do}; day: a holiday on which everybody has to {do_alone}; wants: a magic {thing} that makes {whom} want to {do}; famous: a television show in which famous people {do};
+pet: an app with a little {being} that grows whenever you {you_do}; garden: an app in which a garden grows whenever you {you_do}; box: a box that surprises you every week with a new way to {you_do};
+rap: a rap song about {whom} who {do}; escape: an escape room in which the players have to {do}; calendar: a calendar with a new way to {do_alone} for every day;
+grandparents: a contest between grandparents and grandchildren to {do}; puppets: a puppet show that teaches {whom} to {do}; comic: a comic book about {a_being} who {does};
+camp: a summer camp in which {whom} learn to {do}; cards: a card game that you win by {doing}
 """
 machines = "boat robot drone machine wagon raft van mill train lamp"
 vehicles = "tractor wheelbarrow bus boat truck vacuum_cleaner tricycle scooter van cart"
