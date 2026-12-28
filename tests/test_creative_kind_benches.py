@@ -183,10 +183,14 @@ def test_a_poem_is_written_down_as_peoples_are():
     assert creative_kinds.laid("why", "a / b") == "a / b"
 
 
-def test_who_says_the_same_over_and_over_is_near_to_himself(lists):
-    kind = creative_kinds.Kind([{"question": "q", "answer": a, "whose": whose} for whose, some in (("people", ("bed", "moon", "crow")), ("thinker", ("bed", "a bed", "the pillow"))) for a in some])
-    near = creative_kinds.varied(kind)
-    assert near["thinker"] > near["people"]
+def test_who_says_the_same_over_and_over_is_more_alike_and_the_words_of_the_question_do_not_count(lists):
+    some = {"people": ("bed", "moon", "crow"), "thinker": ("bed", "a bed", "a pillow")}
+    lines = [{"question": "q", "answer": a, "whose": whose} for whose, said in some.items() for a in said]
+    near = creative_kinds.varied(creative_kinds.Kind(lines))
+    assert all(near[name]["thinker"] > near[name]["people"] and near[name]["by question"][0] > 0 for name in ("in meaning", "in words"))
+    assert near["in words"] == {"people": 0, "thinker": pytest.approx(0.5), "by question": [pytest.approx(0.5)]}  # of three pairs one has the bed in common, one the article
+    less = creative_kinds.varied(creative_kinds.Kind([x | {"question": "a bed"} for x in lines]))
+    assert less["in words"] is None  # without them the thinker has said one thing only
 
 
 def test_an_interval_holds_the_number_and_narrows_with_more_answers():
@@ -202,15 +206,18 @@ def test_all_kinds_together_count_alike_and_their_questions_are_drawn_anew():
 
 def test_a_criterion_is_met_only_when_both_readings_say_so():
     good = lambda least: {"difference": [0.1, least, 0.3], "by question": [0.1, 0.1], "first to mind": {"by question": [0.2]}}
-    kind = lambda one, other, sense: {"good by the published judge": good(one), "good by the raters": other and good(other), "sense": {"difference": [sense, sense - 0.3, 0.1]}}
+    near = {"in meaning": {"by question": [0.02, 0.04]}, "in words": None}
+    kind = lambda one, other, sense: {"good by the published judge": good(one), "good by the raters": other and good(other), "sense": {"difference": [sense, sense - 0.3, 0.1]}, creative_kinds.ALIKE: near}
     found = {"why": kind(-0.05, -0.2, -0.05), "so": kind(-0.05, -0.09, -0.15), "poems": kind(0.1, None, 0.2)}
     whole = creative_kinds.together_with(found)
     asked = creative_kinds.criteria(found, whole)
     assert [asked[f"{k}: good as often as people's"] for k in found] == [False, True, None]
     assert [asked[f"{k}: makes sense as often as people's"] for k in found] == [True, False, True]
     assert whole["good by the raters"]["than people's"] == [0.1, 0.1, 0.1] and asked["all kinds: good more often than people's"] and asked["all kinds: good more often than what comes to mind first"]
-    whole["good by the raters"]["than people's"][1] = 0.0
-    assert not creative_kinds.criteria(found, whole)["all kinds: good more often than people's"]
+    assert asked["all kinds: two answers differ in meaning as much as people's"] and whole["more alike than people's"]["in words"] is None
+    whole["good by the raters"]["than people's"][1], whole["more alike than people's"]["in meaning"][2] = 0.0, 0.05
+    asked = creative_kinds.criteria(found, whole)
+    assert not asked["all kinds: good more often than people's"] and not asked["all kinds: two answers differ in meaning as much as people's"]
 
 
 def test_what_is_written_down_holds_the_numbers_and_the_verdicts(lists, tmp_path, monkeypatch, capsys):

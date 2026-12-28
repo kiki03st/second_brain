@@ -49,6 +49,7 @@ FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to
 JUDGE = "published"
 GOOD = "good by the published judge", "good by the raters"
 MARGIN = 0.10  # as often as people is less often by no more than this
+ALIKE, LIKE = "likeness of two answers", 0.05  # and as varied as people's is nearer to each other by no more than this
 DRAWS = 2000
 FREE = "choice"  # poems about whatever one likes; the thinker is given themes of our own
 THEMES = ("friendship", "winter", "music")
@@ -165,14 +166,23 @@ def originality(kind: Kind, said: dict[Asked, float], works: Callable[[dict], fl
 
 
 def varied(kind: Kind) -> dict:
-    """How near in meaning two answers to one question are to each other on the mean, 0 to 1: who says the same over and over is near."""
-    m, out = memory(), {}
-    for whose in ("people", "thinker"):
-        near = []
-        for q in kind.questions:
-            v = [p for x in kind.lines if x["whose"] == whose and x["question"] == q and (p := m.phrase(tokens(x["answer"])))][:OWN]
-            near += [statistics.fmean(math.sumprod(a, b) for a, b in combinations(v, 2))] if len(v) > 1 else []
-        out[whose] = round(statistics.fmean(near), 3) if near else None
+    """How alike two answers to one question are on the mean, 0 to 1: how near in meaning, and which share of the shorter one's words the other
+    has, too. The words of the question are left out. Who says the same over and over is near."""
+    m = memory()
+    said = {(whose, q): [[t for t in tokens(x["answer"]) if t not in tokens(q)] for x in kind.lines if x["whose"] == whose and x["question"] == q][:OWN]
+            for whose in ("people", "thinker") for q in kind.questions}
+
+    def meaning(texts: list[list[str]]) -> list[float]:
+        return [math.sumprod(a, b) for a, b in combinations(filter(None, map(m.phrase, texts)), 2)]
+
+    def words(texts: list[list[str]]) -> list[float]:
+        return [len(a & b) / min(len(a), len(b)) for a, b in combinations(filter(None, map(set, texts)), 2)]
+
+    out = {}
+    for name, alike in (("in meaning", meaning), ("in words", words)):
+        rows = [[statistics.fmean(near) for whose in ("people", "thinker") if (near := alike(said[whose, q]))] for q in kind.questions]
+        rows = [r for r in rows if len(r) == 2]
+        out[name] = {"people": round(statistics.fmean(r[0] for r in rows), 3), "thinker": round(statistics.fmean(r[1] for r in rows), 3), "by question": [round(b - a, 3) for a, b in rows]} if rows else None
     return out
 
 
@@ -182,10 +192,10 @@ def over_all(kinds: Sequence[Sequence[float]]) -> list[float] | None:
 
 
 def together_with(found: dict) -> dict:
-    """All kinds at once: by how much more often the thinker's answers are good than people's, and than what comes to mind first."""
+    """All kinds at once: by how much more often the thinker's answers are good than people's, and than what comes to mind first, and how much more two of them are alike."""
     reads = {name: [x[name] for x in found.values() if x[name]] for name in GOOD}
     return {name: {"than people's": over_all([x["by question"] for x in some]), "than what comes to mind first": over_all([x["first to mind"]["by question"] for x in some if "first to mind" in x])}
-            for name, some in reads.items()}
+            for name, some in reads.items()} | {"more alike than people's": {name: over_all([a["by question"] for x in found.values() if (a := x[ALIKE][name])]) for name in ("in meaning", "in words")}}
 
 
 def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
@@ -197,6 +207,8 @@ def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
         out[f"{name}: makes sense as often as people's"] = both([((x["sense"] or {}).get("difference"), 0)], -MARGIN)
     for beside in ("than people's", "than what comes to mind first"):
         out[f"all kinds: good more often {beside}"] = both([(whole[g][beside], 1) for g in GOOD], 0.0)
+    near = whole["more alike than people's"]["in meaning"]
+    out["all kinds: two answers differ in meaning as much as people's"] = near[2] < LIKE if near else None
     return out
 
 
@@ -224,7 +236,7 @@ def measure(part: str) -> dict:
             "judges of originality": found, "raters of originality that count": fit,
             "good by the published judge": found[JUDGE]["good"] if JUDGE in found else None,
             "good by the raters": together(kind, [original[judge] for judge in fit], works) if fit and works else None,
-            "likeness of two answers": varied(kind),
+            ALIKE: varied(kind),
             "by question": {q[:80]: {w: round(statistics.fmean(v), 2) if (v := [works(x) for x in kind.lines if x["whose"] == w and x["question"] == q]) else None for w in ("people", "thinker")}
                             for q in kind.questions} if works else None,
             "frames": dict(sorted(((w, sum(x.get("way") == w for x in own)) for w in {x["way"] for x in own if "way" in x}), key=lambda kv: (-kv[1], kv[0]))),
@@ -282,7 +294,7 @@ def main() -> int:
     for kind, x in found.items():
         show = lambda name: "{people} {thinker} {difference}".format(**x[name]) if x[name] else "-"
         first = lambda name: x[name].get("first to mind", {}).get("difference") if x[name] else "-"
-        print(f"{kind:20s} sense {show('sense')}   good {show('good by the published judge')}   by the raters {show('good by the raters')}   likeness {list(x['likeness of two answers'].values())}"
+        print(f"{kind:20s} sense {show('sense')}   good {show('good by the published judge')}   by the raters {show('good by the raters')}   likeness {[list(a.values())[:2] for a in x[ALIKE].values() if a]}"
               f"   more than what comes first {first('good by the published judge')} {first('good by the raters')}")
     print("all kinds, good more often", json.dumps(whole))
     for name, met in asked.items():

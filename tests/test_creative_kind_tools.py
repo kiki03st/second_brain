@@ -23,6 +23,7 @@ import learn_frames
 from brain.calc.creative import phrases
 from brain.calc.creative.kinds import MAKERS
 from brain.calc.creative.memory import Memory
+from brain.calc.creative.think import soft
 
 
 # ---- who does what to what
@@ -215,6 +216,14 @@ def test_a_cue_that_was_taken_out_counts_no_more(folder, monkeypatch):
     for name in ("CUES", "MORE"):
         monkeypatch.setitem(getattr(learn_frames, name), "why", "The bed is wet.;The bed sings.")
     assert before == {"The bed is wet.", "The moon looks bigger."} and {r["cue"] for r, _, _ in learn_frames.rows("why", folder, "sense")} == {"The bed is wet."}
+
+
+def test_a_yes_begins_where_a_model_tells_good_from_spoilt_and_who_cannot_tell_does_not_teach(folder, monkeypatch):
+    monkeypatch.setattr(learn_frames, "CUT", {"mild": {"why": 2.0}, "blind": {"why": None}})
+    for judge in ("mild", "blind", "fair"):
+        (folder / f"sense.{judge}.json").write_text(json.dumps([[*a, 2.0] for a in json.loads((folder / "sense.json").read_text())]))
+    said = {kind: {judge: y for _, y, judge in learn_frames.rows(kind, folder, "sense")} for kind in ("why", "poem")}
+    assert said["why"] == {"mild": 0.5, "fair": pytest.approx(soft(2.0))} and said["poem"] == dict.fromkeys(("mild", "blind", "fair"), pytest.approx(soft(2.0)))
 
 
 def test_what_the_engine_says_itself_is_asked_about_too(tmp_path, world_file, monkeypatch):

@@ -8,7 +8,7 @@
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
 (`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality and the same models how original it is
 (`bench/cr_ocsai.py` and `cr_sense.py --original`, `original.json` and `original.JUDGE.json`). What is learned is how much each clue of a phrase
-and its frame speak for that, and nothing of any phrase. People's answers have no part in it.
+and its frame speak for that, and nothing of any phrase. People's answers have a part in it only through `CUT`: where a yes begins for a model that says yes to nearly everything.
 """
 
 import argparse
@@ -38,7 +38,11 @@ BETTER = "Think of an unusual way to change a {} so that it becomes better or mo
 SLOWER = 300  # phrases of every kind for the judge of originality
 EACH = 20  # answers to a cue at most where the engine says them itself
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
-CUT = {("gemma", "story"): 1.6}  # who finds sense in nearly every story, also in one pieced together from several, says yes from here on: there it tells people's own best from those
+CUT = {  # from which mark on a yes counts as one, where not at even odds: who finds sense in nearly everything says yes where it tells people's own answers best from spoilt ones
+    "gemma": {"story": 1.6, "poem": 2.2},
+    "ministral": {"next": None, "poem": None},  # and who cannot tell those apart does not teach the kind
+    "phi": {"so": 2.3, "next": 4.6, "improve": 4.2, "story": 2.4, "poem": 3.5},
+}
 LEAST = 0.01  # and how strict a judge is: next to nothing, but enough that all of them together are neither strict nor mild
 CUES = {
     "so": "heavy loud sharp slow sticky cold round bright tiny old rough quiet sour fast hairy shiny dark hot flat noisy bitter light deep empty strong clean dirty long straight hollow",
@@ -194,7 +198,9 @@ def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
         for name in sorted({a[0] for a in asked}):
             of = {k: marks[a] for k, a in enumerate(asked) if a[0] == name and a in marks}
             judge = path.name.split(".")[1]
-            middle, wide = (CUT.get((judge, kind), 0.0), 1.0) if what == "sense" or not of else (statistics.fmean(of.values()), statistics.pstdev(of.values()) or 1.0)
+            middle, wide = (CUT.get(judge, {}).get(kind, 0.0), 1.0) if what == "sense" or not of else (statistics.fmean(of.values()), statistics.pstdev(of.values()) or 1.0)
+            if middle is None:
+                continue
             out += [(every[k][0], soft((x - middle) / wide), judge) for k, x in of.items()]
     return out
 
