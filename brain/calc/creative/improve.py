@@ -39,6 +39,7 @@ PLAINER = tuple(tuple(x.split(": ")) for x in named("plainer"))
 AIMS = tuple(tuple(f.split(": ", 1)) for f in named("aims"))  # the frames for a purpose: its name, what is said
 FILLED = re.compile(r"\{(a_)?(helper|being|hero|person|beast|giant|thing|post|form)(s?)\}")  # and who or what fills it
 FORMS = 5  # so many forms of what serves a purpose are thought of, those that have most to do with it
+TOLD, TELLING = 0.6, 6  # what serves a purpose at least so surely tells how it is served, and so many deeds of that kind are thought of
 FOR = frozenset("help encourage make let allow enable teach get motivate promote support".split())  # what comes after it is to be done
 AGAINST = frozenset("stop prevent avoid reduce fight discourage against lower remove eliminate eradicate minimize combat tackle limit restrict overcome cure ease relieve less fewer without".split())  # what comes after it is to be stopped
 OTHERS = frozenset("encourage make get motivate teach promote".split())  # and is for others to do: children who are to read are not helped by somebody who reads
@@ -216,8 +217,9 @@ def elsewhere(memory: Memory, act: str) -> tuple[tuple[float, int, int], ...]:
 
 def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) -> list[tuple[float, str, str, int, str]]:
     """Deeds that would serve the purpose and that somebody or something does elsewhere: how surely each does, what it is, to what, and how one
-    came to it. Against noise one can do what texts say is done against it ("told"), or to what brings it about ("root"), what carries does
-    much the same as what hauls, and what no text tells of may be meant as in a poem ("loose"): boredom is chased away."""
+    came to it. Against noise one can do what texts say is done against it ("told"), or to what brings it about ("root"), what is asked for
+    itself ("asked") or what is much the same, as to haul is to carry ("near"), and what no text tells of may be meant as in a poem ("loose"):
+    boredom is chased away."""
     out: dict[tuple[str, int], tuple[float, str, str]] = {}
     words, serves = tokens(aim(text)), {a: frozenset(told.split(", ")) for a, told in (x.split(": ") for x in named("serves"))}
     if words[:3] == ["make", "people", "use"]:  # who wants more bicycles to be used need not store them
@@ -256,13 +258,13 @@ def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) 
         x, verb = first_named(memory, tokens(name))[1], memory.ids.get(act)
         if x is None or act in FOR | AGAINST or act in named("more_of") or noun(memory, name.split(" ")[-1]) != x and act in VAGUE | frozenset(named("vague")):  # "make medicine taste better" is not to make medicine
             continue
-        add(act, name, w, x)
+        add(act, name, w, x, "asked")
         for other in memory.deeds("done", memory.texts[x]):
             i = memory.ids.get(other)
             opposite = None not in (i, verb) and (i in memory.out("anti", verb) or verb in memory.out("anti", i))
             close = max(MUCH if other in serves.get(act, ()) else 0.0, memory.near(i, verb) if None not in (i, verb) and not opposite else 0.0)
             if other != act and close >= MUCH and other not in named("against") and (other.split(" ")[0] not in bad or act.split(" ")[0] in bad):  # who protects does no harm
-                add(other, name, w * close, x)
+                add(other, name, w * close, x, "near")
     return [(sure, act, name, x, how) for (act, x), (sure, name, how) in out.items()]
 
 
@@ -304,20 +306,35 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         if h in fought:  # who wants fewer fires does not light them
             chores = [(w, a) for w, a in chores if a.split(" ")[0] in named("against") or a in named("against")]
         deeds += [(w, a, name) for w, a in chores[:6]]
+    mends = mending(memory, text, deeds)
+    telling = {(act, x): (w, act, name) for w, act, name, x, came in mends if came in ("told", "near") and w >= TOLD}
+    done = {(act, first_named(memory, tokens(name))[1]) for _, act, name in deeds}  # snow is removed, and it is melted
+    deeds += sorted((d for by, d in telling.items() if by not in done and not whole.lower().startswith(" ".join(d[1:]))), key=lambda d: (-d[0], d[1:]))[:TELLING]
     pools = {"helper": helpers, "being": beings, "hero": beings + helpers, "person": sorted(i for i in set(cast(memory)) if memory.cat[i] == PERSON), "beast": beasts, "giant": known(memory, named("mighty")), "post": [i for i in posts if i not in written],
              "thing": known(memory, named("talking")), "form": sorted(known(memory, named("forms")), key=lambda i: (-max((memory.near(i, a) for a in about if a != i), default=0.0), i))[:FORMS]}
     for w, act, name in deeds:
+        told = float((act, first_named(memory, tokens(name))[1]) in telling)
         target = tuple(i for i in (noun(memory, name.split(" ")[-1]),) if i is not None) if name else ()
         w, all_ = 0.2 + 0.6 * w, float(f"{act} {name}" == whole)
         say = {"do": with_it(act, name), "does": does(with_it(act, name))}
         for way, words in AIMS:
-            of = FILLED.search(words)[2]
+            if (filled := FILLED.search(words)) is None:
+                if "help you" in words and act == "help":  # nobody is helped to help
+                    continue
+                put(way, words.format(**say), target, w, fit=w, whole=all_, told=told, real=seen)
+                continue
+            of = filled[2]
             for i in some(rng, pools[of], 3) + (some(rng, [i for i in pools["post"] if not big(memory, i)], 2) if of == "thing" else []):
                 who = {"a_" + of: an(memory.texts[i]) if of == "form" else one(memory, i), of + "s": many(memory.texts[i]), of: memory.texts[i]}
-                put(way, words.format(**say, **who), (i, *target), w, fit=w, whole=all_, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things), real=seen)
+                put(way, words.format(**say, **who), (i, *target), w, fit=w, whole=all_, told=told, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things), real=seen)
+        if told and act in named("taking") and target and memory.cat[target[0]] not in (ANIMAL, PERSON):  # dust that is swept up may become soap
+            them = "them" if countable(memory, target[0]) == "one" and name.split(" ")[-1] != memory.texts[target[0]] else "it"
+            for i in some(rng, helpers, 2):
+                into = rng.choice(named("into"))
+                put("into", f"a robot {memory.texts[i]} that {say['does']} and turns {them} into {into}", (i, *target, *known(memory, into.split(" ")[-1:])), w, fit=w, real=seen)
         for how, who in (t.split(": ") for t in some(rng, named("teachers"), 3)):
-            put("teaches", f"{an(how)} that teaches {who} to {say['do']}", known(memory, [how.split(" ")[-1]]), 0.8 * w, fit=w, whole=all_, real=seen)
-    for w, act, name, x, came in mending(memory, text, deeds):
+            put("teaches", f"{an(how)} that teaches {who} to {say['do']}", known(memory, [how.split(" ")[-1]]), 0.8 * w, fit=w, whole=all_, told=told, real=seen)
+    for w, act, name, x, came in mends:
         it = with_it(act, name)
         for typical, who, what in elsewhere(memory, act)[:8]:
             if who == x or what in (x, who) or who in things:

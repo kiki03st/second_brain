@@ -5,8 +5,8 @@ belong there is busy with what is there, wants to borrow it, jumps out of it, li
 something, is as big as a house or is not allowed there; a crowd is having its party. A thing turned into what looks like it, is made
 of something odd, does what only the living do, asks for something or takes its leave, or everything there turned into glass. One has
 become somebody else, has swapped voices with them or begins to croak like a frog, everybody has shrunk, it is another time, behind it
-lies another place, somebody was only dreaming it, odd things fall from the sky. What is there, what one does with it and who could
-comes from memory.
+lies another place, one finds a map that leads there or an egg as big as a drum, somebody was only dreaming it, odd things fall from the
+sky. What is there, what one does with it and who could comes from memory.
 """
 
 import random
@@ -107,6 +107,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         if big(memory, thing) or memory.cat[thing] not in (ARTIFACT, FOOD):
             continue
         name = ours(memory, thing, own)
+        put("floats", f"{name} floated up into the air", f"saw {name} float up into the air", (thing,), 0.4 * sure, sure=sure)
         for wish in some(rng, named("wishes"), 2):
             put("asks", f"{name} asked {me[1]} for {wish}", f"heard {name} ask for {wish}", (thing, *known(memory, wish.split(" ")[-1:])), 0.4 * sure, sure=sure)
         for leave in some(rng, named("flies" if outside else "leaves"), 2):
@@ -140,12 +141,15 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         text_ = memory.texts[place]
         put("elsewhere", f"the whole street became {an(text_)}" if outside else f"there was a whole {text_} inside", f"found a door that led to {an(text_)}",
             (place,), 0.3, f"{me[0]} had found a door that led to {an(text_)}", far=far(memory, place, about))
+        put("map", f"{me[0]} found a map that led to {an(text_)}", f"found a map that led to {an(text_)}", (place,), 0.25, far=far(memory, place, about))
     for small in tiny:
         size = f"shrank to the size of {an(memory.texts[small])}"
         put("size", f"everybody {size}", size, (small,), 0.25)
+    fit = [i for i in props(memory) if memory.cat[i] in (FOOD, ARTIFACT) and not big(memory, i) and countable(memory, i) != "mass" and memory.conc[i] > 4.7
+           and memory.freq[i] > 2 and memory.reminders.get(i, 0.0) > 0.6 and far(memory, i, about) > 0.7]
+    for i in some(rng, [i for i in fit if countable(memory, i) == "one"], 12):
+        put("egg", f"{me[0]} found an egg as big as {one(memory, i)}", f"found an egg as big as {one(memory, i)}", (i,), 0.25, far=far(memory, i, about))
     if outside:
-        fit = [i for i in props(memory) if memory.cat[i] in (FOOD, ARTIFACT) and not big(memory, i) and countable(memory, i) != "mass" and memory.conc[i] > 4.7
-               and memory.freq[i] > 2 and memory.reminders.get(i, 0.0) > 0.6 and far(memory, i, about) > 0.7]
         for i in some(rng, fit, 60):
             things = many(memory.texts[i]) if countable(memory, i) == "one" else memory.texts[i]
             put("fall", f"{things} fell from the sky", f"saw {things} fall from the sky", (i,), 0.4, far=far(memory, i, about), food=float(memory.cat[i] == FOOD))

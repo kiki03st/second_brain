@@ -260,8 +260,13 @@ aims = """
 trained: train {helpers} to {do}; robot: a robot {helper} that {does}; army: an army of tiny robot {helpers} that {do}; 
 hologram: a hologram of {a_being} that {does}; dressed: volunteers dressed as {heros} who {do}; retired: a team of retired {persons} who {do}; superhero: a superhero {hero} who {does};
 drone: a drone shaped like {a_beast} that {does}; friendly: a friendly {giant} who {does}; genie: a genie in {a_post} who {does}; brain: {a_post} with a brain of its own that {does};
-talking: a talking {thing} that {does}; magic: a magic {thing} that {does}; form: {a_form} that {does}
+talking: a talking {thing} that {does}; magic: a magic {thing} that {does}; form: {a_form} that {does};
+hunt: an app that turns it into a treasure hunt to {do}; points: a game in which you earn points whenever you {do}; butler: a robot butler that {does};
+ship: a flying ship whose crew {does}; shoes: magic shoes that help you {do}; truck: an ice cream truck that {does} on its way
 """
+# how one gets hold of what there is too much of, and what could be made of it
+taking = "absorb; catch; collect; digest; eat; filter; gather; haul away; melt; pick up; soak up; suck up; swallow; sweep; sweep up; trap; vacuum; vacuum up"
+into = "toys; music; perfume; bubblegum; candles; ice cream; electricity; soap; balloons; jewelry; paint; fireworks"
 # what follows when there is no more of {them}, whatever it is
 if_gone = """
 dreamt of: people would dream of {them} every night; from memory: painters would paint {them} from memory; posters: there would be posters that say "bring back {them}";
@@ -376,7 +381,8 @@ founded = "founded a band; opened a bakery; written an opera; planned a bank rob
 # what may lie behind anything odd: the name of the frame, and what is said; "being" is whoever has to do with it, or by chance
 behind = """
 plan: it is part of a secret plan of the {beings}; traveler: a time traveler has been there; wish: {a_being} wished for it on a shooting star; practice: {a_mage} is practicing magic on {them};
-test: {a_tester} is testing a new invention on {them}; signal: it is a secret signal for {beings}; trick: it is a trick to distract {a_being}
+test: {a_tester} is testing a new invention on {them}; signal: it is a secret signal for {beings}; trick: it is a trick to distract {a_being};
+gone wrong: a spell of {a_mage} has gone wrong; mixed up: {a_mage} has mixed up two spells
 """
 testers = "scientist inventor professor"
 

@@ -409,6 +409,8 @@ def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Mad
             yield Made(words.format(one(memory, w), **they), way, (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
     for w in guests(memory, what.x, 6, rng) if what.several else ():
         yield Made(f"they are planning a surprise party for {one(memory, w)}", "party", (w,), 0.25, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
+    for w in known(memory, named("spells")) if what.deed else ():
+        yield Made(f"{one(memory, w)} has promised {they['them']} a wish for it", "reward", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
     done = [(what.happens[0], what.deed)] if what.deed else [(e, memory.texts[e]) for e in what.happens if memory.texts[e] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[e])]
     for event, act in done:
         long, there = float(" " in act), "" if " " in act else " there"

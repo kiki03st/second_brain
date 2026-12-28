@@ -96,6 +96,13 @@ def test_a_beginning_goes_on_with_what_is_there_and_with_who_has_no_business_the
     assert "a moth as big as an elephant was waiting there" in ways["other size"] and "a sign said that cats were not allowed there" in ways["not allowed"]
 
 
+def test_one_finds_a_map_or_an_egg_and_what_is_there_floats(world_file, alter):
+    known_well = "insert into edge values ('assoc', (select id from word where text = 'cat'), (select id from word where text = 'kite'), 0.9)"
+    ways = by_way(made(Memory(alter(world_file, known_well)), "next", "When I opened my closet..."))
+    assert "I found a map that led to a desert" in ways["map"] and ways["floats"] == {"my shirts floated up into the air"}
+    assert ways["egg"] == {"I found an egg as big as a kite"}
+
+
 def test_the_form_of_the_answer_fits_the_beginning(world):
     after_we, told = made(world, "next", "At the castle we..."), made(world, "next", "The nurse called to tell me...")
     assert {m.text.split(" ")[0] for m in after_we} <= {"found", "lent", "saw", "noticed", "heard", "met", "shrank", "turned", "swapped", "began"}
@@ -470,6 +477,12 @@ def test_a_spell_may_be_on_anything_and_a_bet_is_lost_by_the_living_and_by_small
     assert all(t.startswith("they have lost a bet with ") for t in bicycles["bet"]) and all(t.startswith("the nurse has lost a bet with ") for t in nurse["bet"])
 
 
+def test_a_wish_is_promised_to_the_living_for_what_they_do_or_never_do(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
+    ways = [by_way(made(m, "why", text)) for text in ("The nurse never sleeps.", "The river has turned red.")]
+    assert "a wizard has promised them a wish for it" in ways[0]["reward"] and "reward" not in ways[1]
+
+
 def test_a_flock_is_many_though_it_is_called_like_one(world_file, alter):
     m = Memory(alter(world_file, "update word set text = 'sheep' where text = 'cat'"))
     many_, one_ = (why.odd(m, why.matter(text)) for text in ("The sheep in the closet howl.", "A sheep in the closet howls."))
@@ -484,6 +497,7 @@ def test_one_who_never_does_it_is_spoken_of_as_one_and_as_somebody(world):
 @pytest.mark.parametrize("way, said", [
     ("plan", r"it is part of a secret plan of the \w+"), ("traveler", "a time traveler has been there"), ("wish", r"an? \w+ wished for it on a shooting star"), ("signal", r"it is a secret signal for \w+"),
     ("trick", r"it is a trick to distract an? \w+"), ("test", r"an? inventor is testing a new invention on (it|them)"), ("practice", r"an? (wizard|alien) is practicing magic on (it|them)"),
+    ("gone wrong", r"a spell of an? (wizard|alien) has gone wrong"), ("mixed up", r"an? (wizard|alien) has mixed up two spells"),
 ])
 def test_what_may_lie_behind_anything_odd(world_file, alter, way, said):
     m = Memory(alter(world_file, "insert into word select 903, 'inventor', 1, 18, 3.0, 4.5, vec from word where text = 'nurse'", "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
@@ -558,7 +572,30 @@ def test_what_somebody_could_sell_serves_a_purpose(world_file, alter):
 def test_every_frame_for_a_purpose_says_who_or_what_and_what_it_does():
     assert len(dict(improve.AIMS)) == len(improve.AIMS)
     for way, words in improve.AIMS:
-        assert len(re.findall(r"\{[a-z_]+\}", words)) == 2 and improve.FILLED.search(words) and ("{do}" in words) != ("{does}" in words), way
+        filled = [x for x in re.findall(r"\{[a-z_]+\}", words) if x not in ("{do}", "{does}")]
+        assert ("{do}" in words) != ("{does}" in words) and len(filled) < 2 and all(improve.FILLED.fullmatch(x) for x in filled), way
+
+
+def test_a_purpose_is_also_served_by_telling_how(world_file, alter):
+    """Litter that is to be reduced is trapped, as texts say, and what is trapped can be made into something."""
+    m = Memory(alter(world_file, "insert into deed values ('done', 'litter', 'trap', 5), ('how', 'trap', 'cat crow', 3.3), ('done', 'litter', 'hush', 1)"))
+    told = made(m, "improve", "Reduce the litter.")
+    ways = by_way(told)
+    assert ways["goal hunt"] == {f"an app that turns it into a treasure hunt to {act} litter" for act in ("reduce the", "pick up", "trap the")}
+    assert {x.clues["told"] for x in told if x.way == "goal hunt" and "trap" in x.text} == {1.0} and {x.clues["told"] for x in told if x.way == "goal hunt" and "reduce" in x.text} == {0.0}
+    assert ways["goal into"] and all(re.fullmatch(rf"a robot \w+ that traps the litter and turns it into ({'|'.join(stage.named('into'))})", text) for text in ways["goal into"])
+    assert not any("hush" in x.text for x in told)  # what is hardly ever done to it tells nothing
+
+
+def test_what_is_alive_is_not_made_into_anything(world_file, alter):
+    m = Memory(alter(world_file, "insert into deed values ('done', 'moth', 'trap', 5), ('how', 'trap', 'cat crow', 3.3)"))
+    ways = by_way(made(m, "improve", "Reduce the number of moths."))
+    assert any("trap moths" in text for text in ways["goal hunt"]) and "goal into" not in ways
+
+
+def test_nobody_is_helped_to_help(world):
+    helped, reduced = (by_way(made(world, "improve", text)) for text in ("Help nurses sleep.", "Reduce the litter."))
+    assert "goal shoes" not in helped and "magic shoes that help you reduce the litter" in reduced["goal shoes"]
 
 
 def test_a_deed_is_named_in_the_words_of_the_purpose(world):
