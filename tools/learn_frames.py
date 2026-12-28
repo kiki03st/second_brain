@@ -15,6 +15,7 @@ import math
 import random
 import statistics
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
@@ -33,6 +34,7 @@ NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
+LEAST = 0.01  # and how strict a judge is: next to nothing, but enough that all of them together are neither strict nor mild
 CUES = {
     "so": "heavy loud sharp slow sticky cold round bright tiny old rough quiet sour fast hairy shiny dark hot flat noisy bitter light deep empty strong clean dirty long straight hollow",
     "next": """At the circus we...; When the lights went out...; My neighbor knocked on the door and...; When we were in the elevator...; On my way to the bakery...; When I looked under my bed...; The train stopped and...;
@@ -114,23 +116,19 @@ def lists(folder: Path, many: int) -> None:
     (folder / "original.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
 
 
-def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float]]:
-    """The phrases of a kind with their marks, 0 to 1. Sense is the share of the raters that say yes, each as sure as it is. Originality is how far a phrase stands
-    above the mean of its kind, in standard deviations and on the scale of `soft`, all judges alike."""
+def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
+    """The phrases of a kind with what every judge says of them, 0 to 1. For sense that is how sure it is of a yes. For originality it is how far the phrase
+    stands above the mean of its kind, in the judge's own standard deviations and on the scale of `soft`."""
     every = [(r, *question(kind, r["cue"], r["way"])) for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8"))]
     asked = [(name, BETTER.format(q) if what == "worth" and name == "things made better" else q, r["text"]) for r, name, q in every]
-    given: list[list[float]] = [[] for _ in every]
+    out = []
     for path in sorted(folder.glob(f"{'sense' if what == 'sense' else 'original'}.*.json")):
         marks = {tuple(a): x for *a, x in json.loads(path.read_text(encoding="utf-8"))}
-        for name in {a[0] for a in asked}:
+        for name in sorted({a[0] for a in asked}):
             of = {k: marks[a] for k, a in enumerate(asked) if a[0] == name and a in marks}
-            if what == "worth":
-                middle, wide = statistics.fmean(of.values() or [0.0]), statistics.pstdev(of.values() or [0.0]) or 1.0
-                of = {k: (x - middle) / wide for k, x in of.items()}
-            for k, x in of.items():
-                given[k].append(soft(x) if what == "sense" else x)
-    of_all = statistics.fmean if what == "sense" else lambda xs: soft(statistics.fmean(xs))
-    return [(r, of_all(xs)) for (r, _, _), xs in zip(every, given) if xs]
+            middle, wide = (0.0, 1.0) if what == "sense" or not of else (statistics.fmean(of.values()), statistics.pstdev(of.values()) or 1.0)
+            out += [(every[k][0], soft((x - middle) / wide), path.name.split(".")[1]) for k, x in of.items()]
+    return out
 
 
 def fit(x, y, cost):
@@ -147,46 +145,46 @@ def fit(x, y, cost):
     return w
 
 
-def columns(some: list[tuple[dict, float]]) -> list[str]:
-    """The start, every frame, every clue, and every clue within a frame."""
-    ways, clues = sorted({r["way"] for r, _ in some}), sorted({c for r, _ in some for c in r["clues"]})
-    within = sorted({f"{r['way']}/{c}" for r, _ in some for c in r["clues"]}) if len(ways) > 1 else []
-    return ["", *(f"={w}" for w in ways if len(ways) > 1), *clues, *within]
+def columns(some: list[tuple[dict, float, str]]) -> dict[str, float]:
+    """The start, every judge, every frame, every clue, and every clue within a frame, with what its weight costs."""
+    ways, clues, judges = sorted({r["way"] for r, *_ in some}), sorted({c for r, *_ in some for c in r["clues"]}), sorted({j for *_, j in some})
+    within = sorted({f"{r['way']}/{c}" for r, *_ in some for c in r["clues"]}) if len(ways) > 1 else []
+    return {"": 1e-6, **{f"@{j}": LEAST for j in judges}, **{f"={w}": COSTS[0] for w in ways if len(ways) > 1}, **dict.fromkeys(clues, COSTS[1]), **dict.fromkeys(within, COSTS[2])}
 
 
-def table(some: list[tuple[dict, float]], names: list[str]):
+def table(some: list[tuple[dict, float, str]], names: Sequence[str]):
     import numpy as np
 
     at = {name: k for k, name in enumerate(names)}
     x = np.zeros((len(some), len(names)))
-    for line, (r, _) in zip(x, some):
-        line[0] = 1.0
-        for name, value in ((f"={r['way']}", 1.0), *((c, v) for c, v in r["clues"].items()), *((f"{r['way']}/{c}", v) for c, v in r["clues"].items())):
+    for line, (r, _, judge) in zip(x, some):
+        for name, value in (("", 1.0), (f"@{judge}", 1.0), (f"={r['way']}", 1.0), *((c, v) for c, v in r["clues"].items()), *((f"{r['way']}/{c}", v) for c, v in r["clues"].items())):
             if name in at:
                 line[at[name]] += value
     return x
 
 
 def learn(folder: Path) -> list[tuple[str, str, str, float]]:
+    """How strict a judge is belongs to the judge. So each has a start of its own, and the engine gets what is between them."""
     import numpy as np
 
     out = []
     for kind in MAKERS:
         for what in ("sense", "worth"):
             some = rows(kind, folder, what)
-            names = columns(some)
-            x, y = table(some, names), np.array([m for _, m in some])
-            cost = np.array([1e-6 if not n else COSTS[0] if n[0] == "=" else COSTS[2] if "/" in n else COSTS[1] for n in names])
-            told, parts = np.zeros(len(y)), [r["cue"] for r, _ in some]
+            cost = columns(some)
+            names, costs = list(cost), np.array(list(cost.values()))
+            x, y = table(some, names), np.array([m for _, m, _ in some])
+            told, parts, judges = np.zeros(len(y)), np.array([r["cue"] for r, *_ in some]), np.array([j for *_, j in some])
             for cue in set(parts):  # what is said of a cue comes from the others
-                out_ = np.array([p == cue for p in parts])
-                told[out_] = 1 / (1 + np.exp(-x[out_] @ fit(x[~out_], y[~out_], cost)))
-            r = np.corrcoef(told, y)[0, 1] if len(y) > 1 and told.std() * y.std() else math.nan
-            print(f"{kind:7} {what:5} {len(some):5} phrases, marks {y.mean():.2f}, cues it never saw r = {r:.2f}")
-            for way in sorted({r["way"] for r, _ in some}):
-                of = np.array([r["way"] == way for r, _ in some])
-                print(f"        {way:15} {of.sum():4}  {y[of].mean():.2f}")
-            out += [(kind, what, n, w) for n, w in zip(names, fit(x, y, cost)) if abs(w) >= 0.005]
+                out_ = parts == cue
+                told[out_] = 1 / (1 + np.exp(-x[out_] @ fit(x[~out_], y[~out_], costs)))
+            each = {str(j): (y[judges == j].mean(), np.corrcoef(told[judges == j], y[judges == j])[0, 1] if told[judges == j].std() * y[judges == j].std() else math.nan) for j in sorted(set(judges))}
+            print(f"{kind:7} {what:5} {len({id(r) for r, *_ in some}):5} phrases, by judge the mean mark, and r for cues it never saw: " + ", ".join(f"{j} {m:.2f} {r:.2f}" for j, (m, r) in each.items()))
+            for way in sorted({r["way"] for r, *_ in some}):
+                of = np.array([r["way"] == way for r, *_ in some])
+                print(f"        {way:15} {len({id(r) for r, *_ in some if r['way'] == way}):4}  " + " ".join(f"{y[of & (judges == j)].mean():.2f}" for j in each if (of & (judges == j)).any()))
+            out += [(kind, what, n, w) for n, w in zip(names, fit(x, y, costs)) if abs(w) >= 0.005 and not n.startswith("@")]
     return out
 
 

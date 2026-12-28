@@ -1,0 +1,161 @@
+{
+ "beginnings": 8,
+ "drawings": 84,
+ "judge": {
+  "r with people's marks": {
+   "IncompleteShapes_2": 0.5839,
+   "IncompleteShapes_3": 0.5109,
+   "IncompleteShapes_6": 0.5998,
+   "O2": 0.6561,
+   "O5": 0.5085,
+   "StartingImage_15.jpg": 0.1806,
+   "StartingImage_17.jpg": 0.5105,
+   "StartingImage_19.jpg": 0.6384
+  },
+  "mean": 0.5236
+ },
+ "original": {
+  "people's drawings with as much ink below": [
+   0.7441,
+   0.6513,
+   0.8334
+  ],
+  "of the same strokes thrown about": [
+   0.45,
+   0.3602,
+   0.5446
+  ],
+  "better than thrown about, in marks": [
+   4.8956,
+   4.0834,
+   5.7498
+  ]
+ },
+ "recognised": {
+  "among five": [
+   0.722,
+   0.5729,
+   0.8532
+  ],
+  "without the given lines": [
+   0.6244,
+   0.5098,
+   0.7438
+  ],
+  "what the given lines add": [
+   0.0975,
+   0.0208,
+   0.1884
+  ],
+  "doodles of people": 0.6459
+ },
+ "certain": {
+  "more than people's drawings, in standard deviations": [
+   0.0362,
+   -0.1539,
+   0.2276
+  ]
+ },
+ "drawn": {
+  "IncompleteShapes_2": [
+   "bracelet with crown, butterfly, snake",
+   "toaster with oven, fish, bread",
+   "camel with snake, train, spider",
+   "fish with cake, whale, sun",
+   "house plant with cactus, cat, house",
+   "flower with leaf, hand, palm tree",
+   "grapes with onion, leaf, carrot",
+   "t-shirt",
+   "tornado with belt, lightning, lantern",
+   "dumbbell with bench, arm, leg",
+   "helmet with hat, flower, baseball bat",
+   "star with basket, television, hand"
+  ],
+  "IncompleteShapes_3": [
+   "campfire with tent, fire hydrant, lantern",
+   "leaf with vase, pineapple, door",
+   "penguin with tiger, compass, rhinoceros",
+   "octopus with tiger, umbrella, penguin",
+   "pizza with strawberry, potato, sandwich",
+   "parachute with ladder, pants, helicopter",
+   "windmill with skyscraper, barn, wheel",
+   "sword with belt, drill, boomerang",
+   "eye with cup, bird, nose",
+   "sweater with arm, jacket, necklace",
+   "mountain with horse, flower, dragon",
+   "house with castle, school bus, bed"
+  ],
+  "IncompleteShapes_6": [
+   "castle with star, house, mountain",
+   "onion with potato, tree, leaf",
+   "cat with dog, tiger, nose",
+   "pizza with sandwich, strawberry, hot dog",
+   "tennis racquet with arm, face, bat",
+   "tornado with cloud, belt, lantern",
+   "diamond with anvil, bracelet, bird",
+   "wheel with diamond, dog, waterslide",
+   "backpack with umbrella, belt",
+   "palm tree with blueberry, leaf, hand",
+   "flower with vase, bee, apple",
+   "sea turtle with lion, sun, octopus"
+  ],
+  "O2": [
+   "windmill with lighthouse, The Eiffel Tower, feather",
+   "tennis racquet with shoe, face, bat",
+   "lollipop with strawberry, donut, butterfly"
+  ],
+  "O5": [
+   "basket with hot tub, church, basketball",
+   "pig with kangaroo, ear, cow",
+   "ant with spider, panda, bird",
+   "penguin with cat, parrot, flamingo",
+   "lollipop with banana, donut, popsicle",
+   "pineapple with steak, potato, popsicle",
+   "bowtie with hat",
+   "eye with hand, nose, dog",
+   "drums with guitar, trumpet, hourglass",
+   "television with radio, face, The Eiffel Tower"
+  ],
+  "StartingImage_15.jpg": [
+   "basketball with golf club, basket, star",
+   "snail with owl, hedgehog, moon",
+   "sandwich with bread, microwave, banana",
+   "pineapple with potato, carrot, apple",
+   "calculator with hand, computer, wristwatch",
+   "t-shirt",
+   "telephone with cell phone, book, radio",
+   "sink with sun, dresser, cup",
+   "vase with flower, teapot, floor lamp",
+   "horse with foot, lion, train",
+   "penguin with dolphin, duck, bird",
+   "butterfly with snail, ant, duck"
+  ],
+  "StartingImage_17.jpg": [
+   "castle with star, lighthouse, face",
+   "onion with peas",
+   "penguin with duck, book, tiger",
+   "donut with lollipop, peanut",
+   "telephone with book, microphone, cell phone",
+   "cello with clarinet, violin, piano",
+   "helmet with parachute, sun, skull",
+   "tree with snake, umbrella, toothbrush",
+   "light bulb with lantern, picture frame, flashlight",
+   "pineapple with birthday cake, sandwich, spoon",
+   "hand with foot, paper clip, saw",
+   "campfire with fire hydrant, candle, canoe"
+  ],
+  "StartingImage_19.jpg": [
+   "pineapple with popsicle, asparagus",
+   "computer with cookie, keyboard",
+   "sock with foot, shoe, feather",
+   "tooth with eye, rake, bear",
+   "toilet with stove, stairs, ear",
+   "diamond with finger, ear, saw",
+   "basket with chair, door, crab",
+   "frog with snail, tree, scorpion",
+   "octopus with snake, lobster, scorpion",
+   "cell phone with ear, car, telephone",
+   "door with fireplace, nail, oven"
+  ]
+ }
+}

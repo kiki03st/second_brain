@@ -1,7 +1,7 @@
 """What two small open language models say of the ideas for the commonest objects, one by one: brain/data/creative/tried.tsv.
 
     python bench/creative_stock.py pairs [N]             which ideas for the N commonest objects deserve a mark of their own
-    python bench/creative_stock.py mark MODEL.gguf       the first model marks all of them
+    python bench/creative_stock.py mark MODEL.gguf       a model marks all of them, or with --own only what the thinker would say or might
     python bench/creative_stock.py mark MODEL.gguf --of FIRST    a second one those that the first says yes to
     python bench/creative_stock.py table                 writes the table anew: build the memory again
 
@@ -44,6 +44,7 @@ THINGS = frozenset(("hanger", "ruler", "nail"))  # first of all a person or a pa
 TOLD, CLEAR = 40, 4.4  # texts that say what it served as, and how clearly one pictures it
 STRICT, LOOSE = 0.8, 0.55  # how sure the judge is of what the thinker says, and of what it might say
 BEST, NEXT, SUREST, SAID, CROWD, EACH = 14, 18, 14, 44, 40, 5  # so many of each kind, the last from so many simulated people with so many ideas each
+OWN = BEST + NEXT  # what the thinker would say and what it might stands first in a pool, and is no more than this
 YES = 0.0  # the odds from which on the first model is said to approve
 NOTICE = (
     "# How sure two small language models are that the object would do as the thing, in odds: Gemma 4 E4B, and Ministral 3 8B of what the first says yes to.\n"
@@ -99,8 +100,8 @@ def pairs(n: int) -> None:
     print(f"{len(out)} objects with {sum(map(len, out.values()))} things wait to be marked")
 
 
-def mark(path: Path, of: str | None) -> None:
-    name, asked = f"tried {path.stem}", kept("stock")
+def mark(path: Path, of: str | None, own: bool) -> None:
+    name, asked = f"tried {path.stem}", {object: things[:OWN] if own else things for object, things in kept("stock").items()}
     if of:
         first = kept(f"tried {of}")
         asked = {object: [t for t in things if first[object].get(t, YES) > YES] for object, things in asked.items() if object in first}
@@ -134,6 +135,7 @@ def main() -> int:
     asks = steps.add_parser("mark")
     asks.add_argument("model", type=Path)
     asks.add_argument("--of", metavar="FIRST", help="only what this model says yes to, by its file's name without .gguf")
+    asks.add_argument("--own", action="store_true", help="only what the thinker would say or might say")
     writes = steps.add_parser("table")
     writes.add_argument("first", nargs="?", default="gemma-4-E4B_q4_0-it")
     writes.add_argument("second", nargs="?", default="Ministral-3-8B-Instruct-2512-Q4_K_M")
@@ -141,7 +143,7 @@ def main() -> int:
     if args.step == "pairs":
         pairs(args.n)
     elif args.step == "mark":
-        mark(args.model, args.of)
+        mark(args.model, args.of, args.own)
     else:
         table(args.first, args.second)
     return 0

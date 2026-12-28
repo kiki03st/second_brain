@@ -221,9 +221,22 @@ def test_every_judge_of_originality_counts_alike_whatever_its_scale(folder):
     (folder / "original.wide.json").write_text(json.dumps(wide))
     one = learn_frames.rows("ask", folder, "worth")
     (folder / "original.narrow.json").write_text(json.dumps([[*a, 2.5 + x / 100] for *a, x in wide]))
-    both = learn_frames.rows("ask", folder, "worth")
-    assert one and [y for _, y in both] == pytest.approx([y for _, y in one])
-    assert min(y for _, y in one) < 0.5 < max(y for _, y in one)
+    both = {judge: [y for _, y, j in learn_frames.rows("ask", folder, "worth") if j == judge] for judge in ("wide", "narrow")}
+    assert one and both["narrow"] == pytest.approx(both["wide"]) and both["wide"] == [y for _, y, _ in one]
+    assert min(both["wide"]) < 0.5 < max(both["wide"])
+
+
+def test_a_strict_judge_that_marks_only_some_frames_does_not_make_these_look_bad(folder):
+    asked = [a for a in json.loads((folder / "sense.json").read_text()) if a[0] == "questions"]
+    way = {(r["cue"], r["text"]): r["way"] for r in json.loads((folder / "ask.json").read_text())}
+    ways = sorted(set(way.values()))
+    (folder / "sense.mild.json").write_text(json.dumps([[*a, 2.0] for a in asked]))
+    (folder / "sense.strict.json").write_text(json.dumps([[*a, -2.0] for a in asked if way[a[1], a[2]] in ways[:2]]))
+    some = learn_frames.rows("ask", folder, "sense")
+    names = learn_frames.columns(some)
+    learned = dict(zip(names, learn_frames.fit(learn_frames.table(some, list(names)), np.array([y for _, y, _ in some]), np.array(list(names.values())))))
+    assert learned["@mild"] == pytest.approx(-learned["@strict"], rel=1e-3) and learned["@mild"] > 1.5
+    assert abs(learned[f"={ways[0]}"] - learned[f"={ways[-1]}"]) < 0.5
 
 
 def test_weights_come_nearest_to_the_marks_and_cost_what_they_cost():

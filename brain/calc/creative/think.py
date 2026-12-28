@@ -60,7 +60,7 @@ IDEAL = {  # the thinker: all the time in the world and everything weighed; how 
     "improve": Mind(reach=10**9, strict=0.6, hold=0.5),
     "poem": Mind(reach=10**9, strict=0.6, hold=0.5),
     "story": Mind(reach=10**9, strict=0.6, hold=0.5),
-    "draw": Mind(reach=10**9, strict=0.3, hold=0.5),
+    "draw": Mind(reach=10**9, strict=0.5, hold=0.5),
 }
 
 
