@@ -2537,3 +2537,64 @@ one of the teachers says of the sources, and of the three only how often each sa
 Qwen3 gets the same lines once more, and its odds are no longer cut off. That gives nobody a second chance. A model's mark hangs on
 its file and on the line and on nothing else, and that the two sets of marks are the same up to the cut is checked. For the other two
 nothing changes, because they are read by their yes.
+
+*What that check showed, before the reading.* In the list of eleven objects the two sets of marks are the same to the last digit,
+up to the cut. In the list of seventy they are the same but for twelve lines, all of the first object that was asked, the
+accordion. These differ by 0.44 on the mean and by 1.4 at most. What the model read before changes how its sums are rounded, and
+this model answers to that. Sixty lines asked each by itself differ from the same lines in the list by 0.47 on the mean, where the
+odds have a spread of 10. So "on nothing else" was a little too strong. All twelve lie far below the middle both times, and no yes
+changes.
+
+**Measured, read once** (`runs/creative/rating_unmet.json`, `rating_both.json`). Three of the four criteria are met. N4 is missed:
+its interval ends 0.002 below 0.
+
+| | met when | measured | | as expected? |
+|---|---|---|---|---|
+| N1 more works than of the engine before | above 0 by its interval | +0.159 [0.129, 0.190] (0.43 of 547 ideas, 0.27 of 558, 70 objects) | passes | yes |
+| N2 as much works as of the fixed list | 0 or more | +0.046 [-0.003, 0.097] (0.38 of 560) | passes | a little better, +0.02 was expected |
+| N3 as much works as of what simulated people say | 0 or more | +0.035 [-0.012, 0.083] (0.39 of 527) | passes | a little less, +0.06 was expected |
+| N4 more works and is more original than people's mean than of people's own answers | above 0 by its interval | +0.056 [-0.002, 0.114] (0.35 of 110 ideas, 0.30 of 440 answers, 11 objects) | **missed** | less, +0.08 was expected |
+
+N1 is met and no other yardstick broke, so the new judge stays in the engine. Nothing the engine says is changed any more.
+
+By rater (`rerated_unmet.json`, `rerated_both.json`). The mean of the three that had taught nothing decides. The two teachers are
+no criterion:
+
+| | the three | Qwen3 | Granite | OLMo | Gemma, taught | Ministral, taught |
+|---|---|---|---|---|---|---|
+| works, 70 objects: the thinker | 0.43 | 0.60 | 0.39 | 0.29 | 0.66 | 0.50 |
+| the engine before | 0.27 | 0.42 | 0.24 | 0.15 | 0.39 | 0.29 |
+| the fixed list | 0.38 | 0.54 | 0.31 | 0.30 | 0.47 | 0.44 |
+| simulated people | 0.39 | 0.49 | 0.36 | 0.33 | 0.53 | 0.41 |
+| the thinker minus the engine before | +0.16 [0.13, 0.19] | +0.19 [0.14, 0.23] | +0.15 [0.12, 0.18] | +0.14 [0.09, 0.19] | +0.26 [0.21, 0.31] | +0.22 [0.17, 0.27] |
+| minus the fixed list | +0.046 [-0.003, 0.097] | +0.06 [-0.001, 0.13] | +0.08 [0.02, 0.14] | -0.01 [-0.07, 0.06] | +0.19 [0.13, 0.25] | +0.06 [-0.01, 0.13] |
+| minus simulated people | +0.035 [-0.012, 0.083] | +0.12 [0.05, 0.18] | +0.03 [-0.02, 0.07] | -0.04 [-0.10, 0.03] | +0.13 [0.07, 0.19] | +0.09 [0.03, 0.16] |
+| works, 11 objects: the thinker | 0.38 | 0.45 | 0.47 | 0.21 | 0.67 | 0.36 |
+| the engine before | 0.26 | 0.31 | 0.33 | 0.15 | 0.51 | 0.15 |
+| people's own answers | 0.58 | 0.54 | 0.61 | 0.59 | 0.77 | 0.63 |
+| the thinker minus people | -0.20 [-0.25, -0.15] | -0.08 [-0.20, 0.02] | -0.14 [-0.22, -0.04] | -0.38 [-0.43, -0.32] | -0.10 [-0.17, -0.01] | -0.27 [-0.36, -0.17] |
+| works and more original, the thinker minus people | +0.056 [-0.002, 0.114] | +0.12 [0.04, 0.21] | +0.13 [0.04, 0.24] | -0.08 [-0.13, -0.02] | +0.21 [0.13, 0.29] | +0.04 [-0.05, 0.14] |
+
+What the numbers say, and what they do not:
+
+- **The gain is not just the taste of the teachers.** Every one of the three finds that more of the thinker's ideas work than
+  of the engine before, by 0.14 to 0.19. The two that taught the judge find 0.26 and 0.22. So about a third of what a teacher sees
+  is its own taste.
+- **It cost no originality.** On the eleven objects the published judge gives the thinker +1.10 and the engine before +1.08, in
+  spreads above people's mean. More of its ideas work, by 0.12 [0.07, 0.17], and more are both, by 0.13 [0.09, 0.18]. This was
+  worked out after the reading.
+- **N2 and N3 ask whether it falls behind, and it does not.** They do not show that it is ahead: both intervals reach just below
+  0, and OLMo puts it behind both. The engine before was behind both, by 0.11 and 0.12.
+- **N4 is missed.** Two of the three put the thinker ahead of people by an interval above 0 and OLMo puts it behind by one. The
+  mean of the three does not settle it.
+- **People's own answers work more often**, by 0.20, where I had expected 0.10. The rounds before had said that the thinker's uses
+  work as often as people's. That was the word of two raters who had taught the judge. By raters who had not it was never so, and
+  it is not so now.
+- *It hangs on whom one asks.* The three agree with each other by 0.40 on what works. Each of them goes with people's marks for
+  use as far as the engine's own judge does, by 0.18, and none goes far.
+
+**The chance it prints** is now the judge's lowered by 2.1 in odds, for 0.4 before. The judge is sure of what the thinker says to
+0.85 on the mean, and 0.43 of it works. By how sure it is, the four quarters of the 547 ideas are printed as 0.34, 0.38, 0.43 and
+0.56, and 0.36, 0.39, 0.46 and 0.50 of them work. For what simulated people say 1.9 would fit. The order that the judge gives goes
+with the three raters by 0.74 for the things of the fixed list (rank correlation), by 0.65 for what simulated people say and by
+0.19 for what the thinker picked, where the judge is sure of everything.

@@ -1,0 +1,417 @@
+{
+ "Qwen3-8B-Q4_K_M": {
+  "lines": 1911,
+  "objects": 70,
+  "works": {
+   "the engine before": [
+    558,
+    0.4158,
+    0.353,
+    0.4766
+   ],
+   "the fixed list": [
+    560,
+    0.5393,
+    0.4982,
+    0.5804
+   ],
+   "simulated people": [
+    527,
+    0.4858,
+    0.434,
+    0.5361
+   ],
+   "thinker": [
+    547,
+    0.6033,
+    0.5386,
+    0.6636
+   ]
+  },
+  "by rater": {
+   "the engine before": [
+    0.4158
+   ],
+   "the fixed list": [
+    0.5393
+   ],
+   "simulated people": [
+    0.4858
+   ],
+   "thinker": [
+    0.6033
+   ]
+  },
+  "how sure the engine is of its ideas, minus how many work": {
+   "the engine before": [
+    0.2636,
+    0.2055,
+    0.3204
+   ],
+   "the fixed list": [
+    0.0199,
+    -0.0155,
+    0.0536
+   ],
+   "simulated people": [
+    0.1822,
+    0.1363,
+    0.2282
+   ],
+   "thinker": [
+    0.1937,
+    0.134,
+    0.258
+   ]
+  },
+  "the thinker minus": {
+   "the engine before": [
+    0.1875,
+    0.1446,
+    0.2338
+   ],
+   "the fixed list": [
+    0.064,
+    -0.0006,
+    0.1264
+   ],
+   "simulated people": [
+    0.1175,
+    0.0496,
+    0.1847
+   ]
+  }
+ },
+ "granite-4.2-8b-Q4_K_M": {
+  "lines": 1911,
+  "objects": 70,
+  "works": {
+   "the engine before": [
+    558,
+    0.2384,
+    0.1893,
+    0.2911
+   ],
+   "the fixed list": [
+    560,
+    0.3071,
+    0.2625,
+    0.3518
+   ],
+   "simulated people": [
+    527,
+    0.3624,
+    0.3048,
+    0.4231
+   ],
+   "thinker": [
+    547,
+    0.3894,
+    0.3345,
+    0.448
+   ]
+  },
+  "by rater": {
+   "the engine before": [
+    0.2384
+   ],
+   "the fixed list": [
+    0.3071
+   ],
+   "simulated people": [
+    0.3624
+   ],
+   "thinker": [
+    0.3894
+   ]
+  },
+  "how sure the engine is of its ideas, minus how many work": {
+   "the engine before": [
+    0.441,
+    0.3861,
+    0.4916
+   ],
+   "the fixed list": [
+    0.2521,
+    0.2151,
+    0.2896
+   ],
+   "simulated people": [
+    0.3055,
+    0.254,
+    0.3544
+   ],
+   "thinker": [
+    0.4076,
+    0.3486,
+    0.4633
+   ]
+  },
+  "the thinker minus": {
+   "the engine before": [
+    0.151,
+    0.1182,
+    0.1835
+   ],
+   "the fixed list": [
+    0.0823,
+    0.0236,
+    0.1433
+   ],
+   "simulated people": [
+    0.027,
+    -0.024,
+    0.0743
+   ]
+  }
+ },
+ "Olmo-3-7B-Instruct-Q4_K_M": {
+  "lines": 1911,
+  "objects": 70,
+  "works": {
+   "the engine before": [
+    558,
+    0.1523,
+    0.1143,
+    0.1918
+   ],
+   "the fixed list": [
+    560,
+    0.3,
+    0.2607,
+    0.3429
+   ],
+   "simulated people": [
+    527,
+    0.3302,
+    0.2772,
+    0.3853
+   ],
+   "thinker": [
+    547,
+    0.2907,
+    0.237,
+    0.3491
+   ]
+  },
+  "by rater": {
+   "the engine before": [
+    0.1523
+   ],
+   "the fixed list": [
+    0.3
+   ],
+   "simulated people": [
+    0.3302
+   ],
+   "thinker": [
+    0.2907
+   ]
+  },
+  "how sure the engine is of its ideas, minus how many work": {
+   "the engine before": [
+    0.527,
+    0.4888,
+    0.564
+   ],
+   "the fixed list": [
+    0.2592,
+    0.2231,
+    0.2939
+   ],
+   "simulated people": [
+    0.3378,
+    0.293,
+    0.3796
+   ],
+   "thinker": [
+    0.5063,
+    0.4477,
+    0.561
+   ]
+  },
+  "the thinker minus": {
+   "the engine before": [
+    0.1383,
+    0.0943,
+    0.1853
+   ],
+   "the fixed list": [
+    -0.0093,
+    -0.0705,
+    0.0572
+   ],
+   "simulated people": [
+    -0.0395,
+    -0.1033,
+    0.0272
+   ]
+  }
+ },
+ "gemma-4-E4B_q4_0-it": {
+  "lines": 1911,
+  "objects": 70,
+  "works": {
+   "the engine before": [
+    558,
+    0.3943,
+    0.3381,
+    0.4534
+   ],
+   "the fixed list": [
+    560,
+    0.4696,
+    0.4214,
+    0.5179
+   ],
+   "simulated people": [
+    527,
+    0.5256,
+    0.4617,
+    0.5871
+   ],
+   "thinker": [
+    547,
+    0.6581,
+    0.6034,
+    0.7172
+   ]
+  },
+  "by rater": {
+   "the engine before": [
+    0.3943
+   ],
+   "the fixed list": [
+    0.4696
+   ],
+   "simulated people": [
+    0.5256
+   ],
+   "thinker": [
+    0.6581
+   ]
+  },
+  "how sure the engine is of its ideas, minus how many work": {
+   "the engine before": [
+    0.2851,
+    0.2321,
+    0.3351
+   ],
+   "the fixed list": [
+    0.0896,
+    0.0552,
+    0.1248
+   ],
+   "simulated people": [
+    0.1423,
+    0.0918,
+    0.1945
+   ],
+   "thinker": [
+    0.1388,
+    0.0802,
+    0.1946
+   ]
+  },
+  "the thinker minus": {
+   "the engine before": [
+    0.2639,
+    0.2135,
+    0.3139
+   ],
+   "the fixed list": [
+    0.1885,
+    0.1268,
+    0.2494
+   ],
+   "simulated people": [
+    0.1325,
+    0.0723,
+    0.1922
+   ]
+  }
+ },
+ "Ministral-3-8B-Instruct-2512-Q4_K_M": {
+  "lines": 1911,
+  "objects": 70,
+  "works": {
+   "the engine before": [
+    558,
+    0.2867,
+    0.2312,
+    0.3411
+   ],
+   "the fixed list": [
+    560,
+    0.4446,
+    0.3946,
+    0.4946
+   ],
+   "simulated people": [
+    527,
+    0.4099,
+    0.3487,
+    0.4724
+   ],
+   "thinker": [
+    547,
+    0.5046,
+    0.4469,
+    0.5672
+   ]
+  },
+  "by rater": {
+   "the engine before": [
+    0.2867
+   ],
+   "the fixed list": [
+    0.4446
+   ],
+   "simulated people": [
+    0.4099
+   ],
+   "thinker": [
+    0.5046
+   ]
+  },
+  "how sure the engine is of its ideas, minus how many work": {
+   "the engine before": [
+    0.3926,
+    0.3435,
+    0.4431
+   ],
+   "the fixed list": [
+    0.1146,
+    0.0777,
+    0.1518
+   ],
+   "simulated people": [
+    0.2581,
+    0.2085,
+    0.304
+   ],
+   "thinker": [
+    0.2924,
+    0.2306,
+    0.3504
+   ]
+  },
+  "the thinker minus": {
+   "the engine before": [
+    0.2178,
+    0.1697,
+    0.2676
+   ],
+   "the fixed list": [
+    0.0599,
+    -0.0076,
+    0.1298
+   ],
+   "simulated people": [
+    0.0947,
+    0.0268,
+    0.162
+   ]
+  }
+ }
+}

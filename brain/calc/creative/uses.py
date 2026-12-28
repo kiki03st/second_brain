@@ -35,7 +35,7 @@ PULL = 130.0  # one use brings the next to mind, more than one word does the nex
 OFTEN = {"text": 0.30, "people": 0.14, "traits": 0.10, "broad": 0.46}  # how often people take each way: so the uses of simulated people come by them in the shares that people's do
 EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
 ALIKE = 0.35  # from here on a thing is said to look like the object: of a hundred things one does
-OVERRATED = 0.4  # what looks best out of hundreds looks better than it is: by so much, in odds, when raters judged the ideas (docs/bench/creativity.md)
+OVERRATED = 2.1  # what looks best out of hundreds looks better than it is: by so much, in odds, to three raters from whom the judge had learned nothing (docs/bench/creativity.md)
 
 
 @dataclass(frozen=True)
