@@ -14,7 +14,7 @@ from brain.calc.creative.forms import ONE, an, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars, tokens
 
-ANIMAL, ARTIFACT, BODY, FOOD, PLACE, NATURE, PLANT, STUFF = 5, 6, 8, 13, 15, 17, 20, 27  # WordNet's fields of nouns
+ANIMAL, ARTIFACT, BODY, FOOD, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME = 5, 6, 8, 13, 15, 17, 19, 20, 27, 28  # WordNet's fields of nouns
 SOLID = {ARTIFACT, BODY, FOOD, PLACE, NATURE, PLANT}
 NAMES = tomllib.loads((LISTS / "stage.toml").read_text(encoding="utf-8"))
 
@@ -101,6 +101,13 @@ def big(memory: Memory, thing: int) -> bool:
 def numerous(memory: Memory, thing: int) -> bool:
     """Is there mostly more than one of it?"""
     return countable(memory, thing) == "one" and memory.deeds("several", "").get(memory.texts[thing], 0.0) > 0.45
+
+
+def counted(memory: Memory, thing: int) -> bool:
+    """Does one count it? Of what is hardly ever told of as more than one only what one can see: a rainbow, but not warmth. A name of two
+    words of which nothing is known goes by the last."""
+    text, told = memory.texts[thing], memory.deeds("several", "")
+    return countable(memory, thing) == "one" and (told.get(text, told.get(text.split(" ")[-1], 0.0)) >= 0.1 or memory.conc[thing] > 4.4)
 
 
 def ours(memory: Memory, thing: int, own: str) -> str:

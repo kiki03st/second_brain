@@ -167,7 +167,45 @@ def test_harm_is_no_purpose(world):
     assert improve.harmful(world, "Find ways to steal a bicycle.") and not improve.harmful(world, "Find ways to stop thieves from stealing bicycles.")
 
 
+def brought(alter, world_file):
+    """The world, and that honey brings about nightmares, which nurses live on."""
+    return Memory(alter(world_file, "insert into deed values ('brings', 'honey', 'nightmare', 0.6), ('brings', 'honey', 'sleep', 0.3), ('several', '', 'nightmare', 0.4)",
+                        "insert into edge values ('assoc', (select id from word where text = 'nurse'), (select id from word where text = 'nightmare'), 0.1)"))
+
+
+def test_what_a_thing_brings_about_is_gone_with_it_and_so_is_the_work_of_who_lives_on_that(world_file, alter):
+    said = made(brought(alter, world_file), "whatif", "honey")
+    ways = by_way(said)
+    assert ways["no effect"] == {"there would be no more nightmares", "there would be no more sleep"}
+    assert "nurses would have to look for other work, because there would be no more nightmares" in ways["no effect, no work"]
+    clues = {m.text: m.clues for m in said if m.way == "no effect"}
+    assert clues["there would be no more nightmares"]["sure"] == 0.6 > clues["there would be no more sleep"]["sure"]
+
+
+def test_who_lives_on_a_thing_is_somebody_by_trade(world_file, alter):
+    m = brought(alter, world_file)
+    assert [m.texts[i] for _, i in whatif.livers(m, m.ids["nightmare"])] == ["nurse"]
+    assert whatif.livers(m, m.ids["moon"]) == ()
+
+
+@pytest.mark.parametrize("word, many, counts", [("moon", 0.0, True), ("nightmare", 0.0, False), ("nightmare", 0.1, True), ("litter", 0.5, False)])
+def test_one_counts_what_one_can_see_or_what_is_told_of_as_more_than_one(world_file, alter, word, many, counts):
+    m = Memory(alter(world_file, ("insert into deed values ('several', '', ?, ?)", (word, many))))
+    assert stage.counted(m, m.ids[word]) == counts
+
+
 # ---- poems and stories
+
+
+@pytest.mark.parametrize("place, small, lies", [("sky", "in", True), ("eye", "on", True), ("honey", "in", False), ("honey", "on", True), ("love", "in", False), ("cat", "on", False)])
+def test_an_image_lies_in_or_on_a_place_one_can_picture(world, place, small, lies):
+    assert (poem.lies(world, place, small) is not None) == lies
+
+
+def test_a_poem_says_on_where_texts_do(world_file, alter):
+    m = Memory(alter(world_file, "insert into deed values ('on', 'eye', 'tear', 6)"))
+    poems = {x.text for x in made(m, "poem", "love")}
+    assert any("a tear on the eye" in text for text in poems) and not any("a tear in the eye" in text for text in poems)
 
 
 def test_a_poem_has_four_lines_whose_ends_rhyme(world):

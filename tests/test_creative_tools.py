@@ -587,6 +587,32 @@ def test_how_easily_anything_does_as_a_thing_is_its_mean_over_the_objects_with_m
     assert all(easy[t] == pytest.approx((x - middle) / wide, abs=1e-3) for t, x in zip(m.things, mean)) and easy[m.find("wall")] > 1 > 0 > easy[m.find("cake")]
 
 
+def test_what_two_raters_say_is_put_together_each_on_a_scale_of_its_own():
+    """The second says ten times as much as the first, and is only asked about what the first likes."""
+    marks = [[1, 10], [3, 30], [2, 20], [-1], [-5]]
+    got = build_creative.agreed(marks)
+    assert statistics.fmean(got) == pytest.approx(0) and statistics.pstdev(got) == pytest.approx(1)
+    assert got == pytest.approx([k * m for m in (1, 3, 2, -1, -5) for k in [1 / statistics.pstdev((1, 3, 2, -1, -5))]])  # their mean is 0
+    split = build_creative.agreed([[1, 30], [3, 10], [2, 20], [-1], [-5]])
+    assert split[0] == pytest.approx(split[1]) and split[3] != pytest.approx(got[3])
+
+
+def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_path, monkeypatch):
+    monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
+    build_creative.TRIED.write_text("# marks\nbrick\thouse:-3.0\tdoorstop:4.0/1.0\twall:1.0/-2.0\tnothing known:5.0\nunknown\twall:1.0\nstone\twall:2.0/3.0\that:-1.0\n", encoding="utf-8")
+    db = sqlite3.connect(memory_file)
+    build_creative.tried(SimpleNamespace(path=memory_file, db=db))
+    m = Memory(memory_file)
+    brick, stone = m.find("brick"), m.find("stone")
+    known = {(o, t): y for o in (brick, stone) for t, y in m.tried(o).items()}
+    assert {m.texts[t] for o, t in known if o == brick} == {"house", "doorstop", "wall"}
+    guess = [uses.guessed(m, o, t) for o, t in known]
+    assert statistics.fmean(known.values()) == pytest.approx(statistics.fmean(guess), abs=1e-2) and statistics.pstdev(known.values()) == pytest.approx(statistics.pstdev(guess), abs=1e-2)
+    say = lambda name: uses.odds(m, brick, m.find(name))
+    assert say("doorstop") > say("wall") > say("house") and say("doorstop") == known[brick, m.find("doorstop")]
+    assert say("hat") == uses.guessed(m, brick, m.find("hat"))  # nobody was asked about that
+
+
 def test_a_name_of_two_words_is_as_frequent_as_books_say(tmp_path):
     m = build_creative.Draft(tmp_path / "memory.sqlite")
     for word in ("coffee", "table", "coffee table", "step stool"):

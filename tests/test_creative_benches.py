@@ -1415,3 +1415,45 @@ def test_things_of_all_kinds_are_each_there_once_and_never_the_object_itself(tea
     things = teachers.anything("brick")
     assert len(things) == len(set(things)) == 3 and "brick" not in things and {*things} <= {m.texts[t] for t in m.things}
     assert teachers.anything("brick") == things != teachers.anything("stone")
+
+
+# ---- what is known by heart of common objects
+
+@pytest.fixture
+def stock(teachers, monkeypatch):
+    """The bench of the common objects on the small memory. To WordNet the first five are things one can handle, a house is a building."""
+    import creative_stock
+
+    kinds = {**dict.fromkeys(("brick", "stone", "bread", "hat", "cake"), ("article",)), "house": ("article", "building"), "dog": ("animal",)}
+    first = {name: [name] for name in kinds}
+    senses = {name: ([name], [("@", above) for above in over]) for name, over in kinds.items()} | {above: ([above], []) for over in kinds.values() for above in over}
+    monkeypatch.setattr(creative_stock, "memory", teachers.memory), monkeypatch.setattr(creative_stock, "TOLD", 1), monkeypatch.setattr(creative_stock, "TRIED", teachers.RATED_MORE.parent / "tried.tsv")
+    monkeypatch.setattr(creative_stock, "noun_senses", lambda z: (first, senses)), monkeypatch.setattr(creative_stock.zipfile, "ZipFile", lambda path: None)
+    monkeypatch.setattr(teachers.memory(), "conc", collections.defaultdict(lambda: 5.0))
+    return creative_stock
+
+
+def test_the_commonest_objects_are_those_that_served_as_most(stock):
+    """How many texts tell of them decides, and nothing one cannot handle is among them."""
+    m = stock.memory()
+    told = {name: sum(m.served("text", m.ids[name]).values()) for name in ("brick", "stone", "hat", "bread")}
+    assert stock.objects(9) == sorted(told, key=lambda name: -told[name]) and stock.objects(2) == stock.objects(9)[:2]
+
+
+def test_what_is_asked_about_an_object_is_what_the_engine_might_say_of_it(stock):
+    m, things = stock.memory(), stock.pool("brick")
+    fields = {m.texts[t] for field in stock.uses.fields(m, m.find("brick")).values() for t in field}
+    assert things and len(things) == len(set(things)) and set(things) <= fields and "brick" not in things
+
+
+def test_the_second_model_is_asked_what_the_first_says_yes_to(stock, teachers):
+    stock.keep("stock", {"brick": ["hat", "wall", "doorstop"], "stone": ["hat"]})
+    stock.mark(Path("long.gguf"), None)
+    assert stock.kept("tried long") == {"brick": {"hat": -2, "wall": -1, "doorstop": 3}, "stone": {"hat": -2}} and len(teachers.asked) == 4
+    stock.mark(Path("no.gguf"), "long")
+    assert teachers.asked[4:] == [("brick", "doorstop")] and list(stock.kept("tried no")) == ["brick"]
+    stock.mark(Path("no.gguf"), "long")
+    assert len(teachers.asked) == 5  # nothing is asked twice
+    stock.table("long", "no")
+    lines = [line for line in stock.TRIED.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
+    assert lines == ["brick\tdoorstop:3.0/-8.2\that:-2.0\twall:-1.0", "stone\that:-2.0"]

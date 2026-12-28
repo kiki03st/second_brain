@@ -1,0 +1,151 @@
+"""What two small open language models say of the ideas for the commonest objects, one by one: brain/data/creative/tried.tsv.
+
+    python bench/creative_stock.py pairs [N]             which ideas for the N commonest objects deserve a mark of their own
+    python bench/creative_stock.py mark MODEL.gguf       the first model marks all of them
+    python bench/creative_stock.py mark MODEL.gguf --of FIRST    a second one those that the first says yes to
+    python bench/creative_stock.py table                 writes the table anew: build the memory again
+
+The judge of use learned from marks for other objects, and what it finds best out of hundreds holds its mistakes, too (the fifteenth
+round of docs/bench/creativity_criteria.md). People know from handling a brick what it does as. So for common objects the engine has it by
+heart: for each what the thinker might say, what the judge is surest of, and what simulated people say. The objects are chosen by how many
+texts say that they served as something, and no test had a say in it.
+
+Needs numpy, and `mark` llama-cpp-python. What the models said stays in .cache/creative/test/model until `table`.
+"""
+
+import argparse
+import collections
+import random
+import sys
+import time
+import zipfile
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent)]
+
+import cr_data
+import creative_model
+from build_creative import TRIED, noun_senses
+from creative_teachers import ASKED, keep, kept
+from run_creative import memory
+
+import brain.create as create
+from brain.calc.creative import uses
+from brain.calc.creative.people import person
+from brain.calc.creative.words import PERSONS, UNSAID
+
+PLACES = frozenset("""person;animal;body part;location;building;room;facility;geological formation;body of water;region;area;establishment;structure;institution;social group;organization;way;weather;
+    phenomenon;sound;time period;event;act""".replace("\n    ", "").split(";"))  # nobody asks what else one could use it as
+HANDLED = frozenset("""instrumentality;covering;commodity;food;foodstuff;material;fabric;natural object;plant;plant part;strip;article;decoration;cord;sheet;block;substance;cushion;fastener;line;paper;creation;card;
+    coin;currency;toy;ware;padding""".replace("\n    ", "").split(";"))
+THINGS = frozenset(("hanger", "ruler", "nail"))  # first of all a person or a part of the body to WordNet
+TOLD, CLEAR = 40, 4.4  # texts that say what it served as, and how clearly one pictures it
+STRICT, LOOSE = 0.8, 0.55  # how sure the judge is of what the thinker says, and of what it might say
+BEST, NEXT, SUREST, SAID, CROWD, EACH = 14, 18, 14, 44, 40, 5  # so many of each kind, the last from so many simulated people with so many ideas each
+YES = 0.0  # the odds from which on the first model is said to approve
+NOTICE = (
+    "# How sure two small language models are that the object would do as the thing, in odds: Gemma 4 E4B, and Ministral 3 8B of what the first says yes to.\n"
+    "# Both are published under the Apache License 2.0. Made by bench/creative_stock.py. object, then every thing with the marks.\n"
+)
+
+
+def objects(n: int) -> list[str]:
+    """The commonest things one can handle: those of which the most texts say that they served as something."""
+    m, (first, senses) = memory(), noun_senses(zipfile.ZipFile(cr_data.SRC.parent / "src" / "wordnet.zip"))
+
+    @lru_cache(None)
+    def above(s: str) -> frozenset[str]:
+        return frozenset({s}).union(*(above(k) for how, k in senses[s][1] if how == "@"))
+
+    def handled(s: str) -> bool:
+        over = {senses[a][0][0] for a in above(s)}
+        return bool(over & HANDLED) and not over & PLACES
+
+    def stands_for_a_thing(name: str) -> bool:
+        meant = first.get(name, [])[:3]
+        return bool(meant) and (handled(meant[0]) or any(map(handled, meant)) and (name in THINGS or not {senses[a][0][0] for a in above(meant[0])} & PLACES))
+
+    no, out = PERSONS | UNSAID | create.LANDS | create.PEOPLES | create.NO_OBJECTS, []
+    for name, i in m.ids.items():
+        clear = m.conc[i] or 0
+        told = sum(m.served("text", i).values()) if name not in no and (clear >= CLEAR or not clear and " " in name) else 0
+        if told >= TOLD and stands_for_a_thing(name):
+            out.append((told, name))
+    return [name for _, name in sorted(out, reverse=True)][:n]
+
+
+def pool(object: str) -> list[str]:
+    """What the thinker would say, what it might if the judge were wrong, what the judge is surest of, and what simulated people say."""
+    m = memory()
+    o = m.find(object)
+    every = {t for field in uses.fields(m, o).values() for t in field if m.texts[t] not in UNSAID}
+    works, worth = ({t: of(m, o, t) for t in every} for of in (uses.works, uses.worth))
+    dear, sure = sorted(every, key=lambda t: -worth[t]), sorted(every, key=lambda t: -works[t])
+    crowd: collections.Counter = collections.Counter()
+    for n in range(CROWD):
+        rng = random.Random(f"stock {object} {n}")
+        crowd.update({x.thing for x in uses.imagine(m, o, person(rng), rng=rng, enough=EACH)})
+    own = [t for t in dear if works[t] >= STRICT][:BEST] + [t for t in dear if LOOSE <= works[t] < STRICT][:NEXT] + sure[:SUREST]
+    return list(dict.fromkeys([m.texts[t] for t in own] + [thing for thing, _ in crowd.most_common(SAID)]))
+
+
+def pairs(n: int) -> None:
+    names = objects(n)
+    with ProcessPoolExecutor(4) as workers:
+        out = dict(zip(names, workers.map(pool, names, chunksize=5)))
+    keep("stock", out)
+    print(f"{len(out)} objects with {sum(map(len, out.values()))} things wait to be marked")
+
+
+def mark(path: Path, of: str | None) -> None:
+    name, asked = f"tried {path.stem}", kept("stock")
+    if of:
+        first = kept(f"tried {of}")
+        asked = {object: [t for t in things if first[object].get(t, YES) > YES] for object, things in asked.items() if object in first}
+    marks = kept(name)
+    left = [object for object, things in asked.items() if things and object not in marks]
+    model, began, done = creative_model.Model(path) if left else None, time.time(), 0
+    for some in (left[k : k + 5] for k in range(0, len(left), 5)):
+        both = [(object, thing) for object in some for thing in asked[object]]
+        for (object, thing), expects in zip(both, model.marks(ASKED, both)):
+            marks.setdefault(object, {})[thing] = round(creative_model.odds(expects), 3)
+        keep(name, marks)
+        done += len(both)
+        print(f"{len(marks)} of {len(asked)} objects, {(time.time() - began) / done:.3f} s a pair", flush=True)
+
+
+def table(first: str, second: str) -> None:
+    ours, theirs = kept(f"tried {first}"), kept(f"tried {second}")
+    rows = []
+    for object in sorted(ours):
+        twice = theirs.get(object, {})
+        said = {t: [y, twice[t]] if t in twice else [y] for t, y in sorted(ours[object].items())}
+        rows.append(f"{object}\t" + "\t".join(f"{t}:" + "/".join(f"{y:.1f}" for y in marks) for t, marks in said.items()) + "\n")
+    TRIED.write_text(NOTICE + "".join(rows), encoding="utf-8")
+    print(f"{TRIED.name}: {len(rows)} objects, {sum(map(len, ours.values()))} things, {sum(map(len, theirs.values()))} marked twice")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    steps = parser.add_subparsers(dest="step", required=True)
+    steps.add_parser("pairs").add_argument("n", type=int, nargs="?", default=800)
+    asks = steps.add_parser("mark")
+    asks.add_argument("model", type=Path)
+    asks.add_argument("--of", metavar="FIRST", help="only what this model says yes to, by its file's name without .gguf")
+    writes = steps.add_parser("table")
+    writes.add_argument("first", nargs="?", default="gemma-4-E4B_q4_0-it")
+    writes.add_argument("second", nargs="?", default="Ministral-3-8B-Instruct-2512-Q4_K_M")
+    args = parser.parse_args()
+    if args.step == "pairs":
+        pairs(args.n)
+    elif args.step == "mark":
+        mark(args.model, args.of)
+    else:
+        table(args.first, args.second)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

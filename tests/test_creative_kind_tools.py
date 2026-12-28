@@ -16,6 +16,7 @@ sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 
 import build_sounds
 import choose_doodles
+import count_causes
 import count_deeds
 import learn_frames
 
@@ -83,7 +84,9 @@ def test_what_was_counted_in_several_runs_is_added(tmp_path):
 def test_out_of_the_counts_comes_what_is_done_and_who_does_it(tmp_path, world_file):
     memory, nouns, verbs = Memory(world_file), ["cat", "shirt", "crow", "umbrella", "job", "nurse"], ["fold", "steal", "work"]
     e = count_deeds.Events.__new__(count_deeds.Events)
-    rows = [(1, 2, 0, 2, 40), (3, 2, 0, 2, 60), (0, 1, 0, 2, 90), (0, 1, 0, 4, 90), (0, 3, count_deeds.SMALL.index("as") + 1, 6, 30)]  # who, deed, small word, whom, how often
+    small = {w: n for n, w in enumerate(count_deeds.SMALL, 1)}
+    rows = [(1, 2, 0, 2, 40), (3, 2, 0, 2, 60), (0, 1, 0, 2, 90), (0, 1, 0, 4, 90), (0, 3, small["as"], 6, 30),  # who, deed, small word, whom, how often
+            (2, 0, small["on"], 4, 20), (2, 0, small["in"], 4, 10), (1, 0, small["on"], 4, 8), (1, 0, small["in"], 4, 9)]
     e.who, e.verb, e.small, e.whom, e.n = (np.array(c, np.int64) for c in zip(*rows))
     e.all, e.several = 1e5, np.zeros(count_deeds.N)
     memory.ids["job"] = memory.ids["nurse"]
@@ -91,6 +94,31 @@ def test_out_of_the_counts_comes_what_is_done_and_who_does_it(tmp_path, world_fi
     first = lambda kind, key: [x.rsplit(":", 1)[0] for x in out[kind, key]]
     assert first("done", "shirt") == ["steal", "fold"] and first("taker", "fold") == ["umbrella", "shirt"] and set(first("doer", "steal")) == {"cat", "crow"}
     assert first("deed", "crow") == ["steal shirt"] and first("with", "cat") == ["shirt"] and first("job", "") == ["nurse"]
+    assert set(first("in", "umbrella")) == {"shirt", "cat"} and first("on", "umbrella") == ["shirt"]
+
+
+# ---- what brings about what
+
+def sentence(cause, effect, sources):
+    return json.dumps({"causal_relation": {"cause": {"concept": cause}, "effect": {"concept": effect}}, "sources": [{}] * sources})
+
+
+def test_an_effect_belongs_to_what_brings_it_about_more_often_than_anything_else(world_file):
+    """A tear comes of nearly anything, a nightmare of honey only."""
+    m = Memory(world_file)
+    told = [sentence("honey", "nightmare", 12), sentence("honey", "tears", 12), sentence("moon", "tear", 40), sentence("sky", "tear", 40), sentence("moon", "sleep", 1), sentence("moon", "moon", 9), sentence("unknown_thing", "tear", 9)]
+    counts = count_causes.counted(m, told)
+    assert counts[m.ids["honey"]] == {m.ids["nightmare"]: 12, m.ids["tear"]: 12} and m.ids["moon"] not in counts[m.ids["moon"]]
+    out = {m.texts[c]: {m.texts[e]: w for w, e in effects} for c, effects in count_causes.shares(m, counts).items()}
+    assert list(out["honey"]) == ["nightmare", "tear"] and out["honey"]["nightmare"] == pytest.approx(12 / 15)
+    assert "sleep" not in out["moon"]  # one sentence tells nothing
+
+
+def test_the_table_of_causes_says_whose_they_are_and_reads_as_shares():
+    text = (REPO / "brain/data/creative/causes.tsv").read_text(encoding="utf-8")
+    assert "Heindorf" in text and "CC BY 4.0" in text
+    rows = {cause: dict(e.rsplit(":", 1) for e in effects) for cause, *effects in (line.split("\t") for line in text.splitlines() if not line.startswith("#"))}
+    assert "cavity" in rows["sugar"] and all(0 < int(w) <= 100 for effects in rows.values() for w in effects.values())
 
 
 # ---- how words sound

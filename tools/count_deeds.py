@@ -3,11 +3,12 @@
     python tools/count_deeds.py          needs numpy, a C compiler, curl, the memory and the sources of `build_creative.py`
 
 Streams `FILES` of the 1,024 files of C4 (allenai/c4, English) through `events.c`, which knows sentences such as "the dog chewed up
-my shoe". Nothing of the text is stored. Out of the counts come nine lists:
+my shoe". Nothing of the text is stored. Out of the counts come ten lists:
 
     done     what is done with a thing             does     what somebody or something does      in      what is in or on a thing
     taker    what a deed is done to                doer     who does a deed                      for     what a thing is for
     deed     what one of the living does to what   with     what is told of with one of them     served  what is used for a deed
+    on       of what is in or on a thing, what is oftener on it
 
 and two more: `job`, what persons one works as, and `several`, how often a thing is told of in the plural. How telling a pair is comes
 from how much oftener it was seen than its two halves would meet by chance, in natural logarithm, less where it was seen seldom.
@@ -186,10 +187,13 @@ def deeds(memory: Memory, nouns: list[str], verbs: list[str], e: Events, meant: 
         for k, i in groups(v * 64 + s):
             if n[i].sum() >= few:
                 put(theirs, phrase(k // 64, k % 64), ((strong[j], noun[a[j]]) for j in i if a[j] in solid), 60)
-    a, b, n = e.together(("whom", "who"), is_solid[e.whom] & is_solid[e.who] & (e.verb == 0) & flags((place[w] for w in ("in", "inside", "on")), 64)[e.small] & (e.whom != e.who), 6)
+    lies = is_solid[e.whom] & is_solid[e.who] & (e.verb == 0) & (e.whom != e.who)
+    a, b, n = e.together(("whom", "who"), lies & flags((place[w] for w in ("in", "inside", "on")), 64)[e.small], 6)
+    on = {(k, j): m for k, j, m in zip(*(x.tolist() for x in e.together(("whom", "who"), lies & (e.small == place["on"]), 4)))}
     strong = telling(n, by_whom[a], by_who[b])
     for k, i in groups(a):
         put("in", noun[k], ((strong[j], noun[b[j]]) for j in i), 50)
+        put("on", noun[k], ((strong[j], noun[b[j]]) for j in i if 2 * on.get((k, int(b[j])), 0) > n[j]), 50)
     a, v, n = e.together(("who", "verb"), is_noun[e.who] & any_verb[e.verb] & (e.small == FOR), 5)
     strong = telling(n, by_who[a], by_verb[v])
     for k, i in groups(a):

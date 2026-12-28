@@ -59,11 +59,33 @@ def test_every_beginning_that_comes_along_lies_on_the_sheet():
         assert max(map(draw.length, lines)) >= draw.SHORT and all(0 <= p.real < draw.SHEET and 0 <= p.imag < draw.SHEET for line in lines for p in line), name
 
 
-def test_what_runs_through_the_lines_is_seen_in_them_and_nothing_else():
+@pytest.fixture
+def close(monkeypatch):
+    """Nothing is looked at less closely because so few things are seen."""
+    monkeypatch.setattr(draw, "FEWEST", 1)
+
+
+def test_what_runs_through_the_lines_is_seen_in_them_and_nothing_else(close):
     found = draw.seen(CIRCLE, TABLE)
     assert found["wheel"][0] == 1.0 and found["moon"][0] == pytest.approx(1 / 3) and "bin" not in found and "kite" not in found
     best = found["wheel"][1][0]
     assert best.miss < 1 and abs(abs(best.turn) * 98 - 58) < 3  # the rim, not the hub, lies on the circle
+
+
+def test_where_little_is_seen_one_looks_less_closely(monkeypatch):
+    loosely = draw.seen(CIRCLE, TABLE)
+    monkeypatch.setattr(draw, "FEWEST", 1)
+    closely = draw.seen(CIRCLE, TABLE)
+    assert set(closely) < set(loosely) and all(loosely[thing][0] >= share for thing, (share, _) in closely.items())
+
+
+def test_given_lines_may_be_all_of_the_thing_already():
+    kite = TABLE["kite"][0]
+    given = [0.8 * p + 40 + 60j for p in kite.lines[0]]
+    (turn, shift, flipped), (_, there, mirrored) = draw.whole(kite, given)
+    assert [turn * p + shift for p in kite.lines[0]] == pytest.approx(given) and (flipped, mirrored) == (False, True)
+    assert sorted((-(turn * p + there).conjugate()).real for p in kite.lines[0]) == pytest.approx(sorted(p.real for p in given))
+    assert draw.whole(kite, [complex(3 * p.real, p.imag) for p in given]) == []  # that is much wider than a kite
 
 
 def test_a_short_line_is_a_detail_that_nothing_has_to_run_through():
@@ -83,7 +105,7 @@ def test_the_thing_that_fewer_would_see_is_drawn_first(world, monkeypatch):
     assert rest[-1].thing == "wheel" and first.thing in ("moon", "cat")
 
 
-def test_what_nobody_would_recognise_is_not_drawn(world, monkeypatch):
+def test_what_nobody_would_recognise_is_not_drawn(world, close, monkeypatch):
     monkeypatch.setattr(draw, "SURE", (-5.0, 0.0, 0.0, 0.0))
     assert draw.imagine(world, CIRCLE, IDEAL, table=TABLE) == [] and len(draw.imagine(world, CIRCLE, IDEAL, table=TABLE, cut={"judge"})) == 3
 

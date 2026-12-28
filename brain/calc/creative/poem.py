@@ -17,12 +17,13 @@ from brain.calc.creative import liken
 from brain.calc.creative.forms import does
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import ANIMAL, ARTIFACT, BODY, FOOD, NATURE, PLACE, PLANT, STUFF, countable, far, named, one, several
+from brain.calc.creative.stage import ANIMAL, ARTIFACT, BODY, FOOD, NATURE, PLACE, PLANT, STUFF, TIME, WEATHER, countable, far, named, one, several
 from brain.calc.creative.words import LISTS, PERSONS, UNSAID
 
 HISS, DULL = ("S", "Z", "SH", "ZH", "CH", "JH"), ("P", "T", "K", "F", "TH")
 IMAGES = 60  # so many images are thought of
 FEW = 6  # so few lines that rhyme are all kept
+WHERE = frozenset((ARTIFACT, BODY, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME))
 LOW = frozenset(named("low"))
 
 
@@ -43,12 +44,20 @@ def ends(word: str, more: bool = False) -> tuple[int, str] | None:
 
 
 @lru_cache(maxsize=4)
-def found(memory: Memory) -> dict[str, dict[str, float]]:
-    """Thing -> the places texts find it in."""
-    out: dict[str, dict[str, float]] = defaultdict(dict)
-    for place, thing, w in memory.db.execute("select a, b, w from deed where kind = 'in'"):
-        out[thing][place] = w
+def found(memory: Memory) -> dict[str, dict[str, tuple[str, float]]]:
+    """Thing -> the places texts find it in or on, and which of the two it is."""
+    out: dict[str, dict[str, tuple[str, float]]] = defaultdict(dict)
+    for small in ("in", "on"):  # what is oftener on it stands in both lists
+        for place, thing, w in memory.db.execute("select a, b, w from deed where kind = ?", (small,)):
+            out[thing][place] = small, w
     return out
+
+
+def lies(memory: Memory, place: str, small: str) -> int | None:
+    """The word of a place one can picture something in or on: "in the butter" is said of no thing in a poem, "on the cake" is."""
+    p = memory.ids.get(place)
+    fit = p is not None and memory.conc[p] > 4 and memory.freq[p] > 2 and memory.noun[p] > 0.7 and memory.cat[p] in (WHERE if small == "in" else WHERE | {FOOD})
+    return p if fit and place not in PERSONS | UNSAID | LOW else None
 
 
 def images(memory: Memory, theme: int) -> dict[int, float]:
@@ -78,18 +87,18 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     theme = memory.find(text)
     if theme is None:
         return []
-    moving, lying = defaultdict(list), defaultdict(list)  # rhyme -> (strength, syllables, last word, image, line)
-    alone, on = memory.deeds("alone", ""), set(named("on"))
-    for i, w in images(memory, theme).items():
+    moving, lying = defaultdict(list), defaultdict(list)  # rhyme -> (strength, syllables, last word, image, line, how true it is, how near its last word is to the theme)
+    alone, seen = memory.deeds("alone", ""), images(memory, theme)
+    for i, w in seen.items():
         name = memory.texts[i]
         for act, s in memory.deeds("does", name).items():
             verb = memory.ids.get(act)
             if verb is not None and act in alone and act not in LOW and memory.freq[verb] > 1.5 and countable(memory, i) != "many" and (e := ends(act, True)):
-                moving[e[1]].append((w * min(1.0, s / 4), e[0], act, i, f"{one(memory, i)} that {does(act)}"))
-        for place, s in found(memory).get(name, {}).items():
-            p = memory.ids.get(place)
-            if p is not None and memory.conc[p] > 4 and memory.freq[p] > 2 and memory.noun[p] > 0.7 and place not in name and place not in PERSONS | UNSAID | LOW and (e := ends(place)):
-                lying[e[1]].append((w * min(1.0, s / 5), e[0], place, i, f"{one(memory, i)} {'on' if place in on else 'in'} the {place}"))
+                moving[e[1]].append((w * min(1.0, s / 4), e[0], act, i, f"{one(memory, i)} that {does(act)}", min(1.0, s / 4), max(0.0, memory.near(theme, verb))))
+        for place, (small, s) in found(memory).get(name, {}).items():
+            p = lies(memory, place, small)
+            if p is not None and place not in name and (e := ends(place)):
+                lying[e[1]].append((w * min(1.0, s / 5), e[0], place, i, f"{one(memory, i)} {small} the {place}", min(1.0, s / 5), max(0.0, memory.near(theme, p))))
     out = []
 
     def pairs(lines: dict) -> list:
@@ -115,6 +124,8 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         if len(set(parts)) < 4:
             continue
         said = f"{name.capitalize()} is {a[4]},\n{b[4]},\n{c[4]}\nand {d[4]}."
-        farness = sum(far(memory, i, (theme,)) for i in parts) / 4
-        out.append(Made(said, "stanza", parts, max(1e-6, (s * t) ** 0.25), {"strong": (s * t) ** 0.25, "far": farness, "apart": 1 - max(max(0.0, memory.near(x, y)) for x in parts for y in parts if x != y)}))
+        clues = {"strong": (s * t) ** 0.25, "far": sum(far(memory, i, (theme,)) for i in parts) / 4, "apart": 1 - max(max(0.0, memory.near(x, y)) for x in parts for y in parts if x != y),
+                 "first": min(1.0, seen[a[3]]), "least": min(1.0, *(seen[i] for i in parts)), "true": min(line[5] for line in (a, b, c, d)),
+                 "moves": (a[6] + c[6]) / 2, "places": (b[6] + d[6]) / 2}
+        out.append(Made(said, "stanza", parts, max(1e-6, (s * t) ** 0.25), clues))
     return out

@@ -1,9 +1,10 @@
 """What if there were no more of something: "no sleep" … "beds would be used as trampolines", "comforters would drop out of the shops".
 
 First comes what hangs on it. That has a direction: a nightmare needs sleep, sleep needs no nightmare. What one does with a thing,
-what a thing is for, what makes people think of it and who works with it tell that. Then, in frames by hand (source: design), what
-becomes of all that: it serves as something else, stands in a museum, nobody does any more what one did with it, who worked with it
-looks for other work, its places become other places, its words are forgotten, and who was robbed for it keeps what they have.
+what a thing is for, what it brings about, what makes people think of it and who works with it tell that. Then, in frames by hand
+(source: design), what becomes of all that: there is no more of it, it serves as something else, stands in a museum, nobody does any
+more what one did with it, who worked with it looks for other work, its places become other places, its words are forgotten, and who
+was robbed for it keeps what they have. Some of it takes two steps: no sugar, no cavities, no work for dentists.
 """
 
 import math
@@ -14,7 +15,7 @@ from brain.calc.creative import uses
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (BUILT, NAMES, acts, animals, big, cast, countable, far, known, lookalikes, more, named, noun, numerous, one, plain, props, several, some,
+from brain.calc.creative.stage import (BUILT, NAMES, acts, animals, big, cast, countable, counted, far, known, lookalikes, more, named, noun, one, plain, props, several, some,
                                        tales, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
@@ -52,6 +53,8 @@ def hangs(memory: Memory, thing: int) -> dict[int, tuple[float, float]]:
             for i in field:
                 if memory.near(thing, i) > SMALL:
                     add(i, 0.6)
+        for name, w in memory.deeds("brings", text).items():
+            add(memory.ids[name], min(1.0, w / 0.25))
         for kind, share in (("served", 1.0), ("doer", 0.7), ("maker", 0.8)):
             for name, w in memory.deeds(kind, text).items():
                 i = memory.ids.get(name)
@@ -62,6 +65,20 @@ def hangs(memory: Memory, thing: int) -> dict[int, tuple[float, float]]:
         near = max(max(0.0, memory.near(side, i)) for side in sides)
         out[i] = (1.0 - math.prod(1.0 - SURE * w for w in got)) * min(1.0, 0.35 + 1.3 * near), near
     return out
+
+
+@lru_cache(maxsize=4096)
+def livers(memory: Memory, thing: int) -> tuple[tuple[float, int], ...]:
+    """Who lives on it: persons one is by trade who come to mind with it, or do it, the surest first."""
+    trades, out = frozenset(workers(memory)), {}
+    for field in (memory.out("assoc", thing), memory.into("assoc", thing)):
+        for i, w in field.items():
+            out[i] = max(out.get(i, 0.0), min(1.0, w / 0.1))
+    for name, w in memory.deeds("doer", memory.texts[thing]).items():
+        if (i := memory.ids.get(name)) is not None:
+            out[i] = max(out.get(i, 0.0), min(1.0, w / 6))
+    got = ((w * min(1.0, max(0.0, memory.near(i, thing)) / 0.4), i) for i, w in out.items() if i in trades)
+    return tuple(sorted((x for x in got if x[0] > 0.2), key=lambda x: (-x[0], x[1])))
 
 
 def stand_ins(memory: Memory, thing: int) -> list[tuple[float, int]]:
@@ -84,6 +101,14 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
 
     trades, beasts = workers(memory), animals(memory)
+    for name, share in list(memory.deeds("brings", memory.texts[x]).items())[:12]:
+        i = memory.ids[name]
+        if name in weak or memory.near(x, i) > 0.8:
+            continue
+        near, end = max(0.0, memory.near(x, i)), f"there would be no more {more(memory, i) if counted(memory, i) else name}"
+        put("no effect", end, (i,), share, sure=share, near=near)
+        for tie, who in livers(memory, i)[:3]:
+            put("no effect, no work", f"{more(memory, who)} would have to look for other work, because {end}", (i, who), share * tie, sure=share, near=near, fit=tie)
     for sure, i in stand_ins(memory, x):
         put("stands in", f"people would use {more(memory, i)} as {more(memory, x)}", (i,), sure, works=sure, far=far(memory, i, (x,)))
     gone = [(1.0, memory.texts[d]) for d in deeds_of(memory, x)] or [(fit, with_it(act, more(memory, x))) for fit, act in acts(memory, x)[:3]]
@@ -105,7 +130,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             put("museum", f"people would go to a museum to see {one(memory, i)}", (i,), 0.5 * sure, sure=sure, near=near)
         for fit, act in acts(memory, i)[:4]:
             put("no more", f"nobody would {with_it(act, them)} any more", (i, *known(memory, act.split(" ")[:1])), sure * fit, sure=sure, near=near, fit=fit)
-        for stuff in memory.out("made", i) | memory.out("part", i):
+        for stuff in memory.out("made", i):
             for beast in memory.into("part", stuff):
                 if beast in beasts and memory.conc[stuff] > 4:
                     keep = more(memory, noun(memory, memory.texts[stuff]) or stuff)
@@ -125,7 +150,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
               and memory.texts[i] not in weak and not several(memory, i) and len(memory.out("pair", i)) < COMMON][:24]:
         sure, near = hang[i]
         put("lost word", f'nobody would know what the word "{memory.texts[i]}" means', (i,), sure, sure=sure, near=near)
-        put("lost word", f"children would ask what {an(memory.texts[i])} was" if numerous(memory, i) else f"children would ask what {memory.texts[i]} was", (i,), 0.7 * sure,
+        put("lost word", f"children would ask what {an(memory.texts[i]) if counted(memory, i) else memory.texts[i]} was", (i,), 0.7 * sure,
             sure=sure, near=near)
     return out
 

@@ -11,8 +11,9 @@ It is one memory: what people would turn things into also comes to mind more eas
 round. And whatever looks somewhat like the object comes to mind more easily, too, along every way: a frisbee makes one think
 of a plate.
 
-The judge asks whether the object would work as the thing. Of what works, the idea that people would find most original is
-said, and rather one that belongs to this object than one that people have for any.
+The judge asks whether the object would work as the thing. Of common objects it knows that by heart, and else it guesses. Of what
+works, the idea that people would find most original is said, and rather one that belongs to this object than one that people have
+for any.
 """
 
 import math
@@ -123,9 +124,15 @@ def clues(memory: Memory, object: int, thing: int) -> dict[str, float]:
     }
 
 
-def odds(memory: Memory, object: int, thing: int) -> float:
-    """For the object doing as the thing against its not doing so, a natural logarithm."""
+def guessed(memory: Memory, object: int, thing: int) -> float:
+    """What the judge makes of its clues, as odds."""
     return judge.scored(judge.mark(memory, "works", object), clues(memory, object, thing), memory.whole(thing))
+
+
+def odds(memory: Memory, object: int, thing: int) -> float:
+    """For the object doing as the thing against its not doing so, a natural logarithm: known by heart, or else guessed."""
+    known = memory.tried(object).get(thing)
+    return guessed(memory, object, thing) if known is None else known
 
 
 @lru_cache(maxsize=1 << 18)

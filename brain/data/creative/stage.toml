@@ -145,13 +145,6 @@ chores = """
 collect; pick up; sort; recycle; clean; clean up; carry; pull; push; guard; count; deliver; dispose of; throw away; gather; haul; sweep; plant; repair; share; warm; cool; feed; fix; wash; ride; steer; brake; slow; stop;
 climb; save; generate; store; harness; reuse; remove; sweep up; avoid; dodge; walk; protect; find; fetch; burn; compost; bury; crush; melt; reduce; measure; test; teach; light; charge
 """
-# where something is on it and not in it
-on = """
-wrist wall floor bed table roof beach road street cheek lip neck finger shoulder shore rug mat hill farm board shelf plate stage ceiling desk sofa couch porch deck island lawn moon sidewalk track tray stove page back
-chest knee skin face nose leg arm belly counter bench bus train ship boat ground carpet door ladder bridge coast dock pier planet earth bike horse tongue toe foot ankle forehead chin chair altar balcony barge blackboard branch
-bun burger cake calendar cross driveway envelope fence field finger freeway fridge gravestone grill headstone highway leash leaf menu mountain napkin necklace palm patio pillow pizza platform platter playground
-raft railroad rail ranch river rooftop runway saddle sailboat salad screen shirt sidewalk skateboard sled sleeve slope stair staircase stick stool surface sweater swing throne ticket toast tractor trail tree trunk t_shirt yacht
-"""
 # what one may find something in
 hosts = "whale coconut cake pumpkin teapot watermelon loaf_of_bread clock mattress statue snowman shark egg melon piano"
 # where somebody keeps what nobody should see

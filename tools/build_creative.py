@@ -21,7 +21,10 @@ committed. Tables:
     skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
                                                       far things spread along it
     deed    kind, a, b, w                             who does what to what in texts (`count_deeds.py` names the kinds), w being
-                                                      how telling it is; under `alone` the verbs that need nothing after them
+                                                      how telling it is; under `alone` the verbs that need nothing after them;
+                                                      under `brings` how much of what brings b about is a, 0 to 1
+    tried   thing, use, odds                          what is known by heart: whether a common object does as a thing, on the
+                                                      scale of the judge
     about   key, value                                middle: mean meaning of the things; new: how original people find an idea,
                                                       the start, the weight of every sign and the direction of meaning and of
                                                       looks behind it; works: whether an object does as a thing, the start, the
@@ -76,9 +79,9 @@ KINDS = {
     "anti": "the quality a is the opposite of the quality b",
 }
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, DEEDS, RATED, RATED_MORE, RATED_LIKES = (
+SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, DEEDS, CAUSES, RATED, RATED_MORE, RATED_LIKES, TRIED = (
     Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv"
-    for name in ("served", "turned", "similes", "likened", "popular", "looks", "deeds", "rated", "rated_more", "rated_likes")
+    for name in ("served", "turned", "similes", "likened", "popular", "looks", "deeds", "causes", "rated", "rated_more", "rated_likes", "tried")
 )
 SMALL = 10.0  # keeps the weights of originality small
 RATERS = 2  # who marked every idea
@@ -515,11 +518,15 @@ def popular(m: Draft, src: Path) -> None:
 
 
 def deeds(m: Draft, src: Path) -> None:
-    """Who does what to what, from the table `count_deeds.py` made."""
+    """Who does what to what, from the table `count_deeds.py` made, and what brings about what, from that of `count_causes.py`."""
     for line in DEEDS.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             kind, of, *told = line.split("\t")
             m.db.executemany("insert into deed values (?, ?, ?, ?)", ((kind, of, b, int(w) / 10) for b, _, w in (x.rpartition(":") for x in told)))
+    for line in CAUSES.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("#"):
+            of, *told = line.split("\t")
+            m.db.executemany("insert into deed values ('brings', ?, ?, ?)", ((of, b, int(w) / 100) for b, _, w in (x.rpartition(":") for x in told)))
     m.db.executemany("insert into deed values ('alone', '', ?, 1)", ((v,) for v in sorted(alone(zipfile.ZipFile(src / "wordnet.zip")))))
 
 
@@ -561,6 +568,38 @@ def usefulness(m: Draft) -> None:
     middle, wide = statistics.fmean(mean.values()), statistics.pstdev(mean.values())
     m.db.executemany("insert into about values (?, ?)", ((key, json.dumps(memory.about[key])) for key in marks))  # only now: what is written may lock the reader out
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
+
+
+def tried(m: Draft) -> None:
+    """Whether a common object does as a thing, by the marks of two models for just that, from the table `creative_stock.py` made. They
+    are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs."""
+    memory, pairs, marks = Memory(m.path), [], []
+    for line in TRIED.read_text(encoding="utf-8").splitlines():
+        object, *told = line.split("\t")
+        if not line.startswith("#") and (o := memory.find(object)) is not None:
+            for name, _, said in (x.rpartition(":") for x in told):
+                if memory.ids.get(name) in memory.things:
+                    pairs.append((o, memory.ids[name]))
+                    marks.append([float(y) for y in said.split("/")])
+    if pairs:
+        guess = [uses.guessed(memory, *pair) for pair in pairs]
+        middle, wide = statistics.fmean(guess), statistics.pstdev(guess)
+        rows = ((o, t, round(middle + wide * x, 3)) for (o, t), x in zip(pairs, agreed(marks)))
+        m.db.executemany("insert into tried values (?, ?, ?)", list(rows))
+        m.db.commit()
+
+
+def agreed(marks: Sequence[Sequence[float]]) -> list[float]:
+    """What two raters say on the mean, each on a scale of its own, 0 being the middle and 1 the spread of all. The second was only asked
+    about what the first approves of. What it would have said of the rest is told by the first."""
+    both = [m for m in marks if len(m) > 1]
+    first, second = ([m[k] for m in both] for k in (0, 1))
+    slope, start = statistics.linear_regression(first, second)
+    full = [(m[0], m[1] if len(m) > 1 else start + slope * m[0]) for m in marks]
+    scaled = [[(y - statistics.fmean(column)) / (statistics.pstdev(column) or 1.0) for y in column] for column in zip(*full)]
+    mean = [statistics.fmean(x) for x in zip(*scaled)]
+    spread = statistics.pstdev(mean) or 1.0
+    return [x / spread for x in mean]
 
 
 Marks = Mapping[tuple[int, int, str], float]  # what was asked about, a thing, and the whole question: a mark
@@ -747,6 +786,7 @@ def main() -> int:
     m.write()
     newness(m)
     usefulness(m)
+    tried(m)
     m.close()
     os.replace(partial, args.out)
     print(f"wrote {args.out}  {args.out.stat().st_size / 1e6:.0f} MB")
