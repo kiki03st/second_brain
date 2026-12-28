@@ -173,6 +173,18 @@ pillow blanket coat scarf glove sweater slipper underwear towel shirt nest cave 
 """
 # how one may do what one always does
 how = "under water; in space; with your feet; in the dark; upside down; with your eyes closed; on the moon; in a storm; backwards; without hands; in your sleep; on horseback; with one finger"
+# what one can fill with anything, and how much that takes
+filled = "bathtub elevator suitcase school_bus closet swimming_pool phone_booth truck backpack submarine church stadium teapot swimsuit piano library"
+# what a question may drop a thing into
+liquids = "honey lava milk ketchup chicken_soup quicksand maple_syrup"
+# where one would like to know how many of them there are
+where = "in the White House; at the North Pole; on the moon; at the bottom of the sea; in the queen's bedroom; in all of China; on the Titanic; in a haunted house"
+# questions that need nothing but the thing: {it} is "a pencil", {them} "pencils"
+asked = """
+where do {them} go when they get lost; what did people do before there were {them}; what is the strangest thing anybody ever did with {it}; what would the world be like without {them};
+who owns the smallest {thing} in the world; what do {them} talk about when nobody is around; what would you do with a million {them}; how would you explain {it} to somebody from the Middle Ages;
+could {it} save a life; is there a secret message hidden in {it}; what is the longest anybody has gone without {it}; will there still be {them} in a thousand years
+"""
 little = "ant mouse bee snail frog hamster gnome beetle spider hedgehog squirrel cricket ladybug sparrow fairy elf"
 built = "raft bridge house boat tower castle fence ladder tent wall staircase tunnel cage igloo sculpture nest throne chair tree"
 # what the living do or feel, asked of a thing

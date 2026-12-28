@@ -38,7 +38,7 @@ CUES = {
         When the farmer fed the cows...; In the middle of the night...; When the dentist opened my mouth...; My sister wrote me a letter to tell me...; When we got to the beach...; At the zoo we...; When the snow melted...;
         When I put on my shoes...; The king sat down and...; When the orchestra began to play...; When I opened the fridge...; On the first day of the vacation we...; The waiter came to tell us...; When the plane landed...;
         When my grandfather was fishing...; At the hospital they...; When the wind blew...; When I was in the bathtub...""",
-    "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes",
+    "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
         The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The lake is boiling.; The teacher never speaks.; The trees in the park are getting smaller.; The moon looks bigger every night.;
@@ -49,7 +49,8 @@ CUES = {
         Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to make hospitals friendlier.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.""",
     "poem": "winter friendship hope anger music rain silence fear home love freedom time sleep summer war patience luck truth hunger night".split(),
     "story": """ladder-honey-sleep key-ocean-laugh violin-snow-hide clock-soup-dance shoe-moon-steal bridge-secret-whisper king-potato-fly candle-map-run hat-thunder-swim mirror-bread-forget bell-shadow-climb egg-train-cry
-        umbrella-desert-wait button-star-paint letter-goat-drive tower-milk-jump doctor-kite-dig garden-robot-sing boat-pillow-argue wind-spoon-win""".split(),
+        umbrella-desert-wait button-star-paint letter-goat-drive tower-milk-jump doctor-kite-dig garden-robot-sing boat-pillow-argue wind-spoon-win silence-bakery-borrow
+        envy-ticket-climb peace-engine-forget month-hour-travel hope-habit-dance profit-ghost-empty coffee-tea-pour patience-tunnel-agree doubt-prize-send law-shadow-refuse""".split(),
 }
 
 

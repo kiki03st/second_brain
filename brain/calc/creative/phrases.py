@@ -3,8 +3,8 @@
 What a pillow could be used as is one word, and so is what is as soft as a pillow. "What if nobody had to sleep any more" wants a
 sentence. Each kind of question makes its own candidates (`Made`); how they are searched, judged, valued and left is for all of
 them the one way of `think`. A way is a frame here, and two answers are alike when they are about like things or say it in the same
-words: "nobody would lick stamps any more" after "nobody would lick spoons any more" is hardly another idea. How well a candidate makes sense and how original it is comes from its clues, by weights learned from marks
-(`tools/learn_frames.py`).
+words: "nobody would lick stamps any more" after "nobody would lick spoons any more" is hardly another idea. How well a candidate makes
+sense and how original it is comes from its clues, by weights learned from marks (`tools/learn_frames.py`).
 """
 
 import math

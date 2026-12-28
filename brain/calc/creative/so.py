@@ -1,7 +1,8 @@
 """Things that are so: "huge" … "an elephant's bathtub", "a kid's imagination".
 
 What is so comes from the norms, from what people think of when they hear the word, from what texts liken to it and from the
-words it stands before in books. Two frames (source: design): the thing itself, and what belongs to somebody who is so or who has much of it.
+words it stands before in books. Frames by hand (source: design): the thing itself, what belongs to somebody who is so or who has much of
+it, something full of such things or made of such stuff, and somebody's feeling or doing that is so: "a king's mistake".
 """
 
 import random
@@ -9,7 +10,8 @@ import random
 from brain.calc.creative.forms import an
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import ANIMAL, BODY, cast, far, known, named, one, some, tied
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NO_PROPS, PLANT, STUFF, big, cast, countable, far, known, more, named, one, props, several, some,
+                                       tied)
 from brain.calc.creative.words import PERSONS, UNSAID
 
 # how far each source makes sure that a thing is so when it says it with all its weight, and the weight that is all
@@ -48,4 +50,19 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
                 continue
             out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[p]}", "belonging", (w, p), (fit[p] + 0.6 * sure.get(w, 0.0)) * (0.4 + 0.6 * tie) * 0.5 + 1e-6,
                             {"sure": min(1.0, fit[p]), "who": sure.get(w, 0.0), "tie": tie, "far": far(memory, w, (q,))}))
+    seen = [i for i in sorted(sure, key=lambda i: (-sure[i], i)) if sure[i] > 0.15 and memory.conc[i] > 4 and memory.texts[i] not in NO_PROPS and not several(memory, i)]
+    for i in [i for i in seen if memory.cat[i] in (ANIMAL, ARTIFACT, BODY, FOOD, PLANT, STUFF)][:16]:
+        for v in some(rng, known(memory, named("filled")), 2):
+            if v != i:
+                out.append(Made(f"{one(memory, v)} full of {more(memory, i)}", "full of", (v, i), 0.5 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,))}))
+    things = [i for i in props(memory) if memory.cat[i] == ARTIFACT and not big(memory, i)]
+    for i in [i for i in seen if memory.cat[i] in (FOOD, STUFF) and countable(memory, i) == "mass"][:8]:
+        for v in some(rng, things, 3):
+            out.append(Made(f"{one(memory, v)} made of {memory.texts[i]}", "made of", (v, i), 0.4 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,))}))
+    opposite = [*memory.out("anti", q), *memory.into("anti", q)]
+    ideas = [i for i in sorted(sure, key=lambda i: (-sure[i], i)) if memory.conc[i] < 3.4 and memory.freq[i] > 2.4 and not memory.texts[i].endswith("ing")
+             and all(memory.near(i, o) <= memory.near(i, q) for o in opposite)][:12]  # silence is no loud thing
+    for i in ideas:
+        for w in some(rng, who, 3):
+            out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[i]}", "somebody's", (w, i), 0.4 * sure[i], {"sure": sure[i], "tie": tied(memory, w, i), "far": far(memory, w, (q,))}))
     return out

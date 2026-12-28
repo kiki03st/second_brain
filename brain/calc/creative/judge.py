@@ -51,7 +51,7 @@ def signs(memory: Memory, object: int, idea: str) -> tuple[dict[str, float], Vec
         "near": math.sumprod(v, mine) if v and mine else 0.0,  # the meanings are near
         "looks": math.sumprod(look, own) if look and own else 0.0,  # it looks like the object
         "known": max((math.sumprod(v, k) for k in known(memory, object)), default=0.0) if v else 0.0,  # it is like what the object is for
-        "fits": memory.alike(object, v) if v else 0.0,  # it asks of the object what it is good for anyway
+        "fits": 0.0 if not v else memory.fits(object, words[0]) if idea in memory.ids else memory.alike(object, v),  # it asks of the object what it is good for anyway
         "much": math.log1p(size),  # how much is said
     }, memory.joined(v, look)
 

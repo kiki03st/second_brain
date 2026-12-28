@@ -227,12 +227,16 @@ class Memory:
         """How many times texts say of anything that it is so and so."""
         return self.db.execute("select total(w) from edge where kind = 'as'").fetchone()[0]
 
+    def reach(self, v: Vector) -> float:
+        """The size of what one can do with a thing of this meaning."""
+        p = self.profile(v)
+        return math.sqrt(math.sumprod(p, p))
+
     def alike(self, i: int, v: Vector) -> float:
         """How much a thing of meaning `v` allows the same actions as word `i`, -1 to 1."""
-        p = self.profile(v)
-        return self.doing(i)(v, math.sqrt(math.sumprod(p, p)))
+        return self.doing(i)(v, self.reach(v))
 
     def fits(self, i: int, thing: int) -> float:
         """How much the thing allows the same actions as word `i`, -1 to 1, 0 when its meaning is not known."""
         v = self.vector(thing)
-        return self.doing(i)(v, self.things.get(thing) or self.size(v)) if v else 0.0
+        return self.doing(i)(v, self.things.get(thing) or self.reach(v)) if v else 0.0
