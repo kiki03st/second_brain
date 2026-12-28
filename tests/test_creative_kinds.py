@@ -314,20 +314,31 @@ def test_a_poem_says_on_where_texts_do(world_file, alter):
     assert any("a tear on the eye" in text for text in poems) and not any("a tear in the eye" in text for text in poems)
 
 
-def test_a_poem_has_four_lines_whose_ends_rhyme(world):
-    poems = {m.text for m in made(world, "poem", "love")}
+@pytest.mark.parametrize("start, order", [("Love is ", "abab"), ("Love, you ", "abab"), ("What is love? Ask the ", "abab"), ("No love, no ", "abab"), ("There is love in ", "bbaa")])
+def test_a_poem_has_four_lines_whose_ends_rhyme(world, start, order):
+    poems = {m.text for m in made(world, "poem", "love") if m.text.startswith(start)}
+    ends = {"a": {"glows", "flows"}, "b": {"sky", "eye"}}
     assert poems
     for text in poems:
-        lines = [tokens(line)[-1] for line in text.split("\n")]
-        glow, lie = {"glows", "flows"}, {"sky", "eye"}
-        assert len(lines) == 4 and ({lines[0], lines[2]}, {lines[1], lines[3]}) == (glow, lie) if text.startswith("Love is ") else ({*lines[:2]}, {*lines[2:]}) == (lie, glow)
-    assert {text.split(" ")[0] for text in poems} == {"Love", "There"}
+        last = [tokens(line)[-1] for line in text.split("\n")]
+        assert len(set(last)) == 4 and all(word in ends[rhyme] for word, rhyme in zip(last, order))
+
+
+@pytest.mark.parametrize("text, many", [("a tear in the eye", 5), ("Love is a candle", 5), ("a blorf in the snow", None)])
+def test_how_many_syllables_a_line_has(text, many):
+    assert poem.beats(text) == many
+
+
+def test_a_haiku_has_five_syllables_and_seven_and_five(world_file, alter):
+    haikus = {x.text for x in made(Memory(alter(world_file, "insert into deed values ('does', 'kite', 'glow', 5)")), "poem", "love") if x.way == "haiku"}
+    assert "Love is a candle,\na kite that glows in the sky,\na tear in the eye." in haikus
+    assert not [text for text in haikus if text.count("\n") != 2]
 
 
 def test_what_one_can_see_takes_its_article_in_a_poem(world, world_file, alter):
-    start = lambda m: {re.match(r"(?:There (?:is|are) )?(?:an? )?love", x.text, re.I)[0] for x in made(m, "poem", "love")}
-    assert start(world) == {"Love", "There is love"}
-    assert start(Memory(alter(world_file, "update word set conc = 4.8, cat = 6 where text = 'love'"))) == {"A love", "There is a love"}
+    start = lambda m: {re.match(r"There is .*?love|What is .*?love|No love|Love, you|.*?love is", x.text, re.I)[0] for x in made(m, "poem", "love")}
+    assert start(world) == {"Love is", "There is love", "Love, you", "What is love", "No love"}
+    assert start(Memory(alter(world_file, "update word set conc = 4.8, cat = 6 where text = 'love'"))) == {"A love is", "There is a love", "Love, you", "What is a love", "No love"}
 
 
 @pytest.mark.parametrize("word, more, ending", [("glow", True, "OW Z"), ("glow", False, "OW"), ("sky", False, "AY"), ("kiss", True, "IH S IH Z"), ("sleep", True, "IY P S")])
