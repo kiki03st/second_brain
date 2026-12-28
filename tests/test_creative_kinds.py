@@ -144,8 +144,21 @@ def test_who_did_what_cannot_be_done_any_more_does_something_else(world):
 
 def test_only_what_one_can_hold_is_made_anew_or_guarded_and_no_moon_is_smuggled(world):
     honey, sleep, moon = (by_way(made(world, "whatif", x)) for x in ("honey", "sleep", "moon"))
-    assert "the last bit of honey would be guarded by a butler" in honey["guarded"] and "made anew" in honey and "worth" in honey
-    assert {"guarded", "made anew", "worth", "stands in"}.isdisjoint(sleep) and {"guarded", "smuggled", "worth"}.isdisjoint(moon) and "smuggled" in sleep
+    assert "the last bit of honey would be guarded by a butler" in honey["guarded"] and "smugglers would bring honey from the moon" in honey["smuggled"] and "made anew" in honey and "worth" in honey
+    assert {"guarded", "made anew", "worth", "stands in", "smuggled"}.isdisjoint(sleep) and {"guarded", "smuggled", "worth", "travel", "sold"}.isdisjoint(moon)
+
+
+def test_what_one_cannot_hold_is_travelled_to_and_sold_and_others_are_paid_to_do_it(world_file, alter):
+    m = Memory(alter(world_file, "insert into deed values ('several', '', 'nightmare', 0.4)"))
+    honey, sleep, nightmare = (by_way(made(m, "whatif", x)) for x in ("honey", "sleep", "nightmare"))
+    assert "people would travel to the moon just to sleep" in sleep["travel"] and "people would travel to Mars to find nightmares" in nightmare["travel"]
+    assert "pharmacies would sell sleep as a pill" in sleep["sold"] and {"travel", "sold"}.isdisjoint(honey)
+    assert sleep["does it for them"] == {"people would pay cats to sleep for them", "people would pay nurses to sleep for them"}
+
+
+def test_what_was_there_for_it_stands_in_a_museum_and_nobody_does_it_any_more(world):
+    assert any(re.fullmatch(r"a museum would show pillows next to \w.+", text) for text in by_way(made(world, "whatif", "sleep"))["exhibits"])
+    assert by_way(made(world, "whatif", "umbrella"))["no more of it"] == {"nobody would open umbrellas any more"}
 
 
 def test_what_is_made_of_what_is_gone_has_to_be_made_of_something_else(world):
@@ -265,10 +278,10 @@ def test_a_purpose_says_what_is_to_be_done_or_stopped(world, purpose, act):
     assert improve.wanted(world, purpose) == act
 
 
-def test_what_is_to_be_stopped_sets_off_an_alarm_and_what_is_to_be_done_a_reward(world):
+def test_what_is_to_be_stopped_sets_off_an_alarm_and_what_is_to_be_done_is_a_contest(world):
     stopped, wanted = (by_way(made(world, "improve", text)) for text in ("Find ways to stop thieves from stealing bicycles.", "Reduce the litter."))
     assert any("whenever somebody steals bicycles" in text for text in stopped["goal alarm"]) and "goal alarm" not in wanted
-    assert all(re.match("everybody who (picks up|reduces the) litter gets ", text) for text in wanted["goal reward"])
+    assert wanted["goal contest"] == {"a contest for picking up litter, with a prize every week", "a contest for reducing the litter, with a prize every week"}
     assert wanted["goal trained"] >= {"train crows to pick up litter", "train crows to reduce the litter"}
 
 
@@ -287,9 +300,7 @@ def test_a_purpose_without_things_is_served_all_the_same(world):
 
 
 @pytest.mark.parametrize("way, said", [
-    ("teaches", r"an? .+ that teaches .+ to (pick up|reduce the) litter"), ("pays", r"an? .+ where one pays by (picking up|reducing the) litter"), ("show", r"a TV show in which .+ have to (pick up|reduce the) litter"),
-    ("hero", r"an? .+ about an? \w+ who (picks up|reduces the) litter"), ("dressed", r"volunteers dressed as \w+ who (pick up|reduce the) litter"),
-    ("reminds", r"a bin that reminds people to (pick up|reduce the) litter in the voice of an? \w+"), ("shaped", r"a bin shaped like an? \w+ that thanks everybody who (picks up|reduces the) litter"),
+    ("teaches", r"an? .+ that teaches .+ to (pick up|reduce the) litter"), ("hero", r"an? .+ about an? \w+ who (picks up|reduces the) litter"), ("dressed", r"volunteers dressed as \w+ who (pick up|reduce the) litter"),
 ])
 def test_how_people_are_won_for_a_purpose(world, way, said):
     told = by_way(made(world, "improve", "Reduce the litter."))["goal " + way]

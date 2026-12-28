@@ -2,6 +2,7 @@
 
     python tools/learn_frames.py ask .cache/creative/frames [N]     N phrases of every kind about the cues below, for marking
                                      [--only KIND=FRAME,FRAME …]    of these frames alone, where some are new
+    python tools/learn_frames.py ask .cache/creative/more [N] --said    what the engine says itself to other cues, with the weights it has
     python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames; needs numpy
 
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
@@ -21,10 +22,10 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
 
-from brain.calc.creative.kinds import MAKERS
+from brain.calc.creative.kinds import MAKERS, imagine
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.think import soft
+from brain.calc.creative.think import IDEAL, soft
 from brain.calc.creative.words import LISTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ LEAST = 0.01  # and how strict a judge is: next to nothing, but enough that all 
 CUES = {
     "so": "heavy loud sharp slow sticky cold round bright tiny old rough quiet sour fast hairy shiny dark hot flat noisy bitter light deep empty strong clean dirty long straight hollow",
     "next": """At the circus we...; When the lights went out...; My neighbor knocked on the door and...; When we were in the elevator...; On my way to the bakery...; When I looked under my bed...; The train stopped and...;
-        When the farmer fed the cows...; In the middle of the night...; When the dentist opened my mouth...; My sister wrote me a letter to tell me...; When we got to the beach...; At the zoo we...; When the snow melted...;
+        When the farmer fed the cows...; In the middle of the night...; When the dentist opened my mouth...; When we got to the beach...; At the zoo we...; When the snow melted...;
         When I put on my shoes...; The king sat down and...; When the orchestra began to play...; When I opened the fridge...; On the first day of the vacation we...; The waiter came to tell us...; When the plane landed...;
         When my grandfather was fishing...; At the hospital they...; When the wind blew...; When I was in the bathtub...""",
     "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain;"
@@ -48,12 +49,12 @@ CUES = {
               "What if pencils could think?;What if houses were made of bread?;What if cars had legs?",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
-        The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The lake is boiling.; The teacher never speaks.; The trees in the park are getting smaller.; The moon looks bigger every night.;
+        The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The trees in the park are getting smaller.; The moon looks bigger every night.;
         The letters in the box are wet.; The dog sleeps on the roof.; The castle smells of soap.; The windows of the church are broken.; The bus is always empty.; The sand on the beach is hot at night.; Birds follow the postman.;
-        The fountain is full of coins.; The statue has moved.; The candles never go out.; The boats on the lake are stuck.; The children in the village are silent.""",
+        The fountain is full of coins.; The statue has moved.; The candles never go out.; The boats on the lake are stuck.""",
     "improve": """umbrella;chair;backpack;bicycle;teddy bear;bathtub;fork;tent;alarm clock;shoe;suitcase;lamp;desk;hat;bucket;Develop ideas to make school lunches healthier.;Develop ideas to save water at home.;
         Develop ideas to help old people carry their shopping.;Develop ideas to make waiting at the airport less boring.;Develop ideas to protect birds from windows.;Develop ideas to keep a kitchen clean.;Develop ideas to make children read books.;
-        Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to make hospitals friendlier.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
+        Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
         Develop ideas to get rid of mosquitoes in summer.;Develop ideas to keep a room cool.;Develop ideas to clean a dirty lake.;Develop ideas to keep birds away from an airport.;Develop ideas to collect rain.;Develop ideas to help people climb mountains.;
         Develop ideas to stop dust from getting into a house.;Develop ideas to fight weeds in a garden.;Develop ideas to reduce the smell of a stable.;Develop ideas to remove snow from streets.;Develop ideas to help people find lost keys.;
         Develop ideas to protect a village from floods.""",
@@ -64,8 +65,37 @@ CUES = {
 }
 
 
-def cues(kind: str) -> list[str]:
-    given = CUES[kind]
+# For the second time, when the engine picks itself: what it wrongly takes for good shows only there.
+MORE = {
+    "so": "warm smooth narrow expensive dangerous slippery elegant salty invisible lazy crooked tall",
+    "next": """When we opened the old chest...; The bus driver turned around and...; When I looked out of the window...; When the doorbell rang...; As soon as the curtain went up...; On the farm of my uncle we...;
+        When the ship reached the island...; At the museum we...; When the baby started to cry...; In the middle of the football match...; When the lion yawned...; When we sat around the campfire...""",
+    "whatif": "the moon;bridges;shadows;soap;chairs;bees;"
+              "What would be the result if the wind never blew again?;What would be the result if nobody could laugh any more?;What would be the result if there were no more weekends?;What would be the result if nobody could tell lies any more?;"
+              "What would be the result if people no longer needed clothes?;What would be the result if nobody could swim any more?;What would be the result if there were no more sound?;What would be the result if nobody felt pain any more?;"
+              "What would be the result if there were no more secrets?;What would be the result if there were no more summer?;What would be the result if nobody could dance any more?;What would be the result if people had no more dreams?;"
+              "What if horses could paint?;What if people had wings?;What if roads were made of rubber?;What if children were in charge of the world?",
+    "ask": "bench;violin;glove;sponge;telescope;pillowcase;whistle;teapot;fence;crown",
+    "why": """You notice that all pigeons in the square look the same way. What hypotheses do you have about the reason?; All the cats of the village meet at the well at midnight. Why?; The children in one class never get sick. What could be the reason?;
+        Your neighbor paints the house in a new color every week. What hypotheses do you have about the reason?; The clocks in the station run backwards. Why?; Every tree on the island leans to the left. What could be the reason?;
+        The baker gives away all the bread on Mondays. Why?; The frogs in the pond have stopped croaking. What hypotheses do you have about the reason?; Dogs never go near the old mill. What could be the reason?;
+        The people of a town walk backwards on Sundays. What hypotheses do you have about the reason?; A whole street smells of oranges in the morning. Why?; The horses refuse to leave the stable. What could be the reason?;
+        All the spoons in the restaurant are bent. What hypotheses do you have about the reason?; The fishermen come home with empty nets every day. Why?; The flowers in front of one house bloom in the snow. What could be the reason?;
+        A road in the desert is wet every morning. Why?; The footprints in the sand stop in the middle of the beach. What hypotheses do you have about the reason?; All mirrors in the hotel are covered. What could be the reason?;
+        The old man at the station waves at every train. Why?; The sheep on the hill stand in a circle. What hypotheses do you have about the reason?""",
+    "improve": """umbrella stand;kettle;wheelbarrow;pencil case;sofa;Develop as many design ideas as you can to help tourists find their way.;Develop as many design ideas as you can to make offices less stressful.;
+        Develop as many design ideas as you can to help children fall asleep.;
+        Develop as many design ideas as you can to help people remember birthdays.;Develop as many design ideas as you can to make long car journeys less boring for children.;
+        Develop as many design ideas as you can to protect bees.;Develop as many design ideas as you can to save electricity in hotels.;Develop as many design ideas as you can to reduce the noise in restaurants.;
+        Develop as many design ideas as you can to help new neighbors meet.;Develop as many design ideas as you can to increase the number of visitors of a museum.;Develop as many design ideas as you can to stop graffiti on walls.;
+        Develop as many design ideas as you can to make public toilets cleaner.;Develop as many design ideas as you can to prevent fires in forests.;Develop as many design ideas as you can to improve the taste of medicine.""",
+    "poem": "moonlight courage spring laughter memory rivers".split(),
+    "story": "window-secret-bake island-letter-dig king-shoe-sneeze snow-clock-lend garden-ghost-count train-apple-sing".split(),
+}
+
+
+def cues(kind: str, of: Mapping[str, str | list[str]] | None = None) -> list[str]:
+    given = (of or CUES)[kind]
     if isinstance(given, str):
         given = given.split(";") if ";" in given else given.split()
     return [" ".join(c.split()) for c in given]
@@ -91,13 +121,20 @@ def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = ()) ->
     return out
 
 
-def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None) -> None:
+def said(memory: Memory, kind: str, many: int) -> list[tuple[str, Made]]:
+    """What the engine says itself to other cues."""
+    asked = cues(kind, MORE)
+    return [(cue, a.made) for cue in asked for a in imagine(memory, kind, cue, IDEAL[kind], enough=max(1, many // len(asked)))]
+
+
+def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None, itself: bool = False) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for kind in MAKERS:
         if only and kind not in only:
             (folder / f"{kind}.json").write_text("[]", encoding="utf-8")
             continue
-        rows = [{"cue": cue, "text": m.text, "way": m.way, "strong": round(m.strong, 4), "clues": {c: round(x, 4) for c, x in m.clues.items()}} for cue, m in sampled(memory, kind, many, (only or {}).get(kind, ()))]
+        made = said(memory, kind, many) if itself else sampled(memory, kind, many, (only or {}).get(kind, ()))
+        rows = [{"cue": cue, "text": m.text, "way": m.way, "strong": round(m.strong, 4), "clues": {c: round(x, 4) for c, x in m.clues.items()}} for cue, m in made]
         (folder / f"{kind}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
         print(kind, len(rows), "phrases,", len({r["way"] for r in rows}), "frames")
 
@@ -131,8 +168,10 @@ def lists(folder: Path, many: int) -> None:
 
 def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
     """The phrases of a kind with what every judge says of them, 0 to 1. For sense that is how sure it is of a yes. For originality it is how far the phrase
-    stands above the mean of its kind, in the judge's own standard deviations and on the scale of `soft`."""
-    every = [(r, *question(kind, r["cue"], r["way"])) for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8"))]
+    stands above the mean of its kind, in the judge's own standard deviations and on the scale of `soft`. A cue that is not among those above does
+    not count: some were taken out because they came near to what a test asks."""
+    mine = {*cues(kind), *cues(kind, MORE)}
+    every = [(r, *question(kind, r["cue"], r["way"])) for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8")) if r["cue"] in mine]
     asked = [(name, BETTER.format(q) if what == "worth" and name == "things made better" else q, r["text"]) for r, name, q in every]
     out = []
     for path in sorted(folder.glob(f"{'sense' if what == 'sense' else 'original'}.*.json")):
@@ -207,11 +246,12 @@ def main() -> int:
     parser.add_argument("folder", type=Path)
     parser.add_argument("many", type=int, nargs="?", default=1000)
     parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME")
+    parser.add_argument("--said", action="store_true", help="what the engine says itself to other cues")
     parser.add_argument("--memory", type=Path, default=MEMORY)
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     if args.what == "ask":
-        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)})
+        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said)
         lists(args.folder, SLOWER)
         return 0
     args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in learn(args.folder)), encoding="utf-8")

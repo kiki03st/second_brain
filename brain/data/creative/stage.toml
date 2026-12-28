@@ -235,6 +235,8 @@ spells = "witch wizard hypnotist genie ghost alien vampire"
 sleepers = "dragon giant monster ghost dinosaur troll bear baby werewolf"
 # where what is gone may still come from, and what one may get for it
 abroad = "the moon; Mars; the bottom of the sea; the Middle Ages; a parallel universe; the North Pole"
+sold = "vending machines would sell {} in cans; pharmacies would sell {} as a pill; thieves would steal {} from banks"  # what is so rare that it is sold like that
+exhibits = "dinosaurs; mummies; suits of armor; cave paintings; steam engines; stuffed mammoths"
 lone = "moon sun sky sea ocean world earth internet"  # there is one of it for all
 dear = "castle ship island house airplane elephant zoo circus football_team lighthouse"
 # how a purpose begins, and no name of a thing does
@@ -302,10 +304,7 @@ teachers = """
 puppet show: children; board game: families; soap opera: grandparents; rap song: teenagers; cartoon: toddlers; escape room: tourists; comic book: children; video game: teenagers; musical: whole schools; circus: children;
 crossword puzzle: grandparents; cooking show: celebrities; fairy tale: children; karaoke night: neighbors
 """  # what one could learn it from, and who
-paid_with_it = "cafe; cinema; swimming pool; barber shop; bakery; zoo; bowling alley; karaoke bar; amusement park; restaurant"  # where one could pay by doing it
-contestants = "celebrities; two villages; grandmothers; politicians; football teams; astronauts; twins; millionaires; magicians; neighbors"
 told_in = "comic; musical; bedtime story; film; ballad; cartoon; radio play"  # what tells of somebody who does it
-rewards = "a lottery ticket; a free meal; a song; points for a game; a coin; a round of applause; a cinema ticket; a seed to plant; a joke; a ride on the bus"
 # how a thing may serve a purpose: "a suitcase that makes waiting at the airport less boring by telling stories"; a star stands before what counts
 manners = """
 telling *jokes; telling *stories; *singing; *whispering; *screaming; *laughing; *humming a *song; playing *music; giving *compliments; *counting out *loud; *lighting up; *glowing in the dark; changing *color; *blushing;

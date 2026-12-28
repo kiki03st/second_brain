@@ -191,6 +191,7 @@ def folder(tmp_path, world_file, monkeypatch):
     cues = {"so": "huge", "next": "When I opened my closet...;When the cat slept...", "whatif": "sleep;beds", "ask": "umbrella;teapot", "why": "The bed is wet.;The moon looks bigger.",
             "improve": "umbrella;bicycle;Develop ideas to reduce litter in parks.", "poem": "love", "story": "cat-honey-steal bed-moon-open"}
     monkeypatch.setattr(learn_frames, "CUES", cues)
+    monkeypatch.setattr(learn_frames, "MORE", cues)
     learn_frames.ask_all(Memory(world_file), tmp_path / "frames", 200)
     learn_frames.lists(tmp_path / "frames", 40)
     return tmp_path / "frames"
@@ -199,11 +200,32 @@ def folder(tmp_path, world_file, monkeypatch):
 def test_every_kind_has_cues_of_its_own_that_no_test_asks_about():
     import cr_kinds
 
-    assert set(learn_frames.CUES) == set(MAKERS) and all(len(learn_frames.cues(kind)) >= 20 for kind in MAKERS)
+    assert set(learn_frames.CUES) == set(learn_frames.MORE) == set(MAKERS) and all(len(learn_frames.cues(kind)) >= 20 for kind in MAKERS)
+    assert all(set(learn_frames.cues(kind)).isdisjoint(learn_frames.cues(kind, learn_frames.MORE)) for kind in MAKERS)
     if not (cr_kinds.cr_data.SRC / "muce_test.jsonl.gz").exists():
         pytest.skip("needs the people's answers")
     asked = {q.lower().strip(" .?") for kind in ("things that are so", "how it goes on", "what if", "questions", "why", "designs", "stories", "poems") for part in (False, True) for q in cr_kinds.questions(kind, part)}
-    assert not {c.lower().strip(" .?") for kind in MAKERS for c in learn_frames.cues(kind)} & asked
+    assert not {c.lower().strip(" .?") for kind in MAKERS for of in (learn_frames.CUES, learn_frames.MORE) for c in learn_frames.cues(kind, of)} & asked
+
+
+def test_a_cue_that_was_taken_out_counts_no_more(folder, monkeypatch):
+    path = folder / "sense.one.json"
+    path.write_text(json.dumps([[*a, 1.0] for a in json.loads((folder / "sense.json").read_text())]))
+    before = {r["cue"] for r, _, _ in learn_frames.rows("why", folder, "sense")}
+    for name in ("CUES", "MORE"):
+        monkeypatch.setitem(getattr(learn_frames, name), "why", "The bed is wet.;The bed sings.")
+    assert before == {"The bed is wet.", "The moon looks bigger."} and {r["cue"] for r, _, _ in learn_frames.rows("why", folder, "sense")} == {"The bed is wet."}
+
+
+def test_what_the_engine_says_itself_is_asked_about_too(tmp_path, world_file, monkeypatch):
+    """With weights that let everything pass, up to so many answers to every one of the other cues."""
+    from brain.calc.creative import phrases
+
+    monkeypatch.setattr(phrases, "WEIGHTS", {(kind, what): {"": 2.0} for kind in MAKERS for what in ("sense", "worth")})
+    monkeypatch.setattr(learn_frames, "MORE", {**learn_frames.MORE, "whatif": "sleep;beds"})
+    learn_frames.ask_all(Memory(world_file), tmp_path / "said", 12, {"whatif": ()}, itself=True)
+    rows = json.loads((tmp_path / "said" / "whatif.json").read_text())
+    assert {r["cue"] for r in rows} == {"sleep", "beds"} and 6 <= len(rows) <= 12 and all(set(r) == {"cue", "text", "way", "strong", "clues"} for r in rows)
 
 
 def test_new_frames_can_be_asked_about_alone(tmp_path, world_file):

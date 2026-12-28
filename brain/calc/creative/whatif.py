@@ -4,8 +4,9 @@ First comes what hangs on it. That has a direction: a pillow needs sleep, sleep 
 it, what it brings about, what makes people think of it, who does it and who lives on it tell that. Then, in frames by hand (source:
 design), what becomes of all that: there is no more of it or it has to be made of something else, it serves as something else,
 nobody does any more what one did with it, who worked with it looks for other work, its places become other places, its
-words are forgotten, and who did it does something else. Some of it takes two steps: no sugar, no cavities, no work for dentists. The
-last of it is guarded by somebody or worth a castle, comes from the moon, or people try to make it anew out of what looks like it.
+words are forgotten, and who did it does something else, or does it for people who pay. Some of it takes two steps: no sugar, no
+cavities, no work for dentists. The last of it is guarded by somebody or worth a castle, comes from the moon or is looked for there, is
+sold in cans, or people try to make it anew out of what looks like it.
 
 A sentence that tells of no loss, "everyone could fly", is left to `suppose.py`.
 """
@@ -19,7 +20,7 @@ from brain.calc.creative import suppose, uses
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ARTIFACT, BUILT, FOOD, NAMES, NATURE, NO_PROPS, PLANT, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
+from brain.calc.creative.stage import (ARTIFACT, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, big, cast, countable, counted, far, known,
                                        lookalikes, more, named, noun, one, plain, props, root, several, some, tales, tied, verbs, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
@@ -164,10 +165,20 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
     made_, there, deeds = made_of_it(memory, x), meant(memory, x), deeds_of(memory, x)
     solid = memory.cat[x] in SOLID | {STUFF, WEATHER} and memory.conc[x] > 4 and memory.texts[x] not in NO_PROPS  # one can see it or hold it
     lone = memory.texts[x] in named("lone")  # there is one of it for all
-    them_ = f"the {memory.texts[x]}" if lone else more(memory, x) if solid or counted(memory, x) else memory.texts[x]
-    if (solid or not memory.texts[x].endswith("ing")) and not lone:
-        for place in named("abroad"):
-            put("smuggled", f"smugglers would bring {them_} from {place}", known(memory, place.split(" ")[-1:]), 0.3)
+    bare = not solid and (bool(deeds) or memory.cat[x] == FEELING or countable(memory, x) != "one")  # sleep and fear, but nightmares
+    them_ = f"the {memory.texts[x]}" if lone else memory.texts[x] if bare else more(memory, x)
+    held = solid or memory.cat[x] == POSSESSION
+    act_ = memory.texts[deeds[0]] if deeds else ""
+    for place in named("abroad") if not lone else ():
+        there_ = known(memory, place.split(" ")[-1:])
+        if held:
+            put("smuggled", f"smugglers would bring {them_} from {place}", there_, 0.3)
+        else:
+            put("travel", f"people would travel to {place} {'just to ' + act_ if act_ else 'to find ' + them_}", there_, 0.3)
+    for sold in named("sold") if not solid and not lone else ():
+        put("sold", sold.format(them_), known(memory, sold.split(" ")[-1:]), 0.3)
+    for fit, act in acts(memory, x)[:8] if not lone else ():
+        put("no more of it", f"nobody would {with_it(act, them_)} any more", known(memory, act.split(" ")[:1]), fit, fit=fit)
     for sure, i in stand_ins(memory, x) if solid else ():
         if i not in made_ and x not in memory.out("isa", i):
             put("stands in", f"people would use {more(memory, i)} as {them_}", (i,), sure, works=sure, far=far(memory, i, (x,)))
@@ -191,6 +202,7 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         if countable(memory, i) == "one":
             put("no longer", f"{more(memory, i)} would no longer {act}", (i,), sure, fit=sure)
         if i in cast(memory):
+            put("does it for them", f"people would pay {many(memory.texts[i])} to {act} for them", (i,), 0.8 * sure, fit=sure)
             for other in some(rng, [p for p in named("play") if act not in p.split(" ")], 2):
                 put("they instead", f"{many(memory.texts[i])} would {other} instead of {doing(act)}", (i, *known(memory, other.split(" ")[-1:])), 0.7 * sure, fit=sure)
     for i in [i for i in rank if i in beasts and hang[i][1] > SMALL][:10]:
@@ -214,6 +226,8 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
         sure, near = max(there.get(i, 0.0), hang.get(i, (0.0, 0.0))[0]), max(0.0, memory.near(x, i))
         clues = {"sure": sure, "near": near, "meant": there.get(i, 0.0)}
         them = more(memory, i)
+        if not big(memory, i):
+            put("exhibits", f"a museum would show {them} next to {rng.choice(named('exhibits'))}", (i,), sure, **clues)
         for idea in uses.imagine(memory, i, IDEAL["uses"], enough=4) if k < SERVE else ():
             other = memory.ids[idea.thing]
             to = more(memory, other) if countable(memory, i) != "mass" else one(memory, other)

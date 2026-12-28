@@ -4,7 +4,7 @@
 A thing is changed in ways inventors change things (source: design): it gets a part of something else, does a second job, is made of
 another stuff, becomes as big or as small as something else, does something when one uses it, runs on something odd, is made for somebody
 else, or is crossed with what looks like it. For a purpose the same is done to the things that have to do with it, and what is asked for
-is left to an animal, a robot, a game, or whoever gets something for it. And a deed that would serve it is taken over from where it is
+is left to an animal, a robot, volunteers, or whoever wins something with it. And a deed that would serve it is taken over from where it is
 done already: "a street that melts snow the way salt melts ice".
 """
 
@@ -30,7 +30,7 @@ KEPT = {"cool": "cool", "warm": "warm", "clean": "clean", "dry": "dry", "safe": 
 OWN_PART = 0.42  # what is so near in meaning belongs to it anyway: legs to a bench
 LIKE = (BODY, NATURE, STUFF, WEATHER)  # besides things and beings these do deeds one can liken something to: snow muffles sounds
 FAINT, STATE = (7, 9, 10, 15, 23, 28), 26  # what one cannot well picture to be done something to: qualities, thoughts, what is said, places, amounts and times
-SERVING = ("does", "runs on", "made of", "with", "second job", "folds out", "big", "crossed")  # changes of a thing that may serve a purpose; a bin as small as a pea serves none
+SERVING = ("does", "runs on", "made of", "with", "second job", "folds out", "big")  # changes of a thing that may serve a purpose; a bin as small as a pea serves none
 PLAINER = tuple(tuple(x.split(": ")) for x in named("plainer"))
 FOR = frozenset("help encourage make let allow enable teach get motivate promote support".split())  # what comes after it is to be done
 AGAINST = frozenset("stop prevent avoid reduce fight discourage against lower remove eliminate eradicate minimize combat tackle limit restrict overcome cure ease relieve".split())  # what comes after it is to be stopped
@@ -246,8 +246,6 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         does_it, w, all_ = does(with_it(act, name)), 0.2 + 0.6 * w, float(f"{act} {name}" == whole)
         for beast in some(rng, helpers, 5):
             put("trained", f"train {many(memory.texts[beast])} to {with_it(act, name)}", (beast, *target), w, fit=w, whole=all_, tie=tied(memory, beast, target[0]) if target else 0.0, far=far(memory, beast, things))
-        for prize in some(rng, named("rewards"), 3):
-            put("reward", f"everybody who {does_it} gets {prize}", known(memory, prize.split(" ")[-1:]), w, fit=w, whole=all_)
         put("contest", f"a contest for {doing(with_it(act, name))}, with a prize every week", target, 0.7 * w, fit=w, whole=all_)
         for thing, when in (c.split(": ") for c in some(rng, named("carriers"), 4)):
             put("while", f"{thing} that {with_it(act, name)} {when}", known(memory, [thing.rstrip("s")]), 0.8 * w, fit=w, whole=all_)
@@ -258,18 +256,10 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             put("the way", f"a machine that {does_it} the way {many(memory.texts[beast])} do", (beast, *target), 0.8 * w, fit=w, far=far(memory, beast, things))
         for how, who in (t.split(": ") for t in some(rng, named("teachers"), 3)):
             put("teaches", f"{an(how)} that teaches {who} to {with_it(act, name)}", known(memory, [how.split(" ")[-1]]), 0.8 * w, fit=w, whole=all_)
-        for place in some(rng, named("paid_with_it"), 2):
-            put("pays", f"{an(place)} where one pays by {doing(with_it(act, name))}", known(memory, [place]), 0.7 * w, fit=w, whole=all_)
-        for who in some(rng, named("contestants"), 2):
-            put("show", f"a TV show in which {who} have to {with_it(act, name)}", (), 0.7 * w, fit=w, whole=all_)
         for being in some(rng, beings, 3):
             put("hero", f"{an(rng.choice(named('told_in')))} about {one(memory, being)} who {does_it}", (being, *target), 0.7 * w, fit=w, whole=all_, far=far(memory, being, things))
         for being in some(rng, beings + helpers, 3):
             put("dressed", f"volunteers dressed as {many(memory.texts[being])} who {with_it(act, name)}", (being, *target), 0.7 * w, fit=w, whole=all_, far=far(memory, being, things))
-        for i, being in zip(some(rng, posts, 3), some(rng, beings, 3)):
-            put("reminds", f"{one(memory, i)} that reminds people to {with_it(act, name)} in the voice of {one(memory, being)}", (i, being, *target), 0.7 * w * near[i], fit=w, whole=all_, sure=near[i], far=far(memory, being, things))
-        for i, beast in zip(some(rng, posts, 3), some(rng, helpers, 3)):
-            put("shaped", f"{one(memory, i)} shaped like {one(memory, beast)} that thanks everybody who {does_it}", (i, beast, *target), 0.7 * w * near[i], fit=w, whole=all_, sure=near[i], far=far(memory, beast, things))
         for beast in some(rng, helpers, 2):
             put("robot", f"a robot {memory.texts[beast]} that {does_it}", (beast, *target), 0.9 * w, fit=w, whole=all_, far=far(memory, beast, things))
     who_else = set(cast(memory))
