@@ -1,11 +1,12 @@
 """How a sentence goes on: "When I opened my closet" … "a moth was ironing my shirts".
 
 Frames by hand (source: design) for what children and grown-ups write who were asked for an unusual ending. Somebody who does not
-belong there is busy with what is there, wants to borrow it, jumps out of it, lives in it, has left a letter in it or is paid for
-something; a crowd is having its party. A thing turned into what looks like it, is made of something odd, does what only the living
-do, asks for something or takes its leave. One has become somebody else, everybody has shrunk, it is another time, behind it lies
-another place, somebody was only dreaming it, odd things fall from the sky. What is there, what one does with it and who could comes
-from memory.
+belong there is busy with what is there, wants to borrow it, jumps out of it, lives in it, has left a letter in it, is paid for
+something, is as big as a house or is not allowed there; a crowd is having its party. A thing turned into what looks like it, is made
+of something odd, does what only the living do, asks for something or takes its leave, or everything there turned into glass. One has
+become somebody else, has swapped voices with them or begins to croak like a frog, everybody has shrunk, it is another time, behind it
+lies another place, somebody was only dreaming it, odd things fall from the sky. What is there, what one does with it and who could
+comes from memory.
 """
 
 import random
@@ -110,12 +111,28 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             put("asks", f"{name} asked {me[1]} for {wish}", f"heard {name} ask for {wish}", (thing, *known(memory, wish.split(" ")[-1:])), 0.4 * sure, sure=sure)
         for leave in some(rng, named("flies" if outside else "leaves"), 2):
             put("leaves", f"{name} {did(leave)}", f"saw {name} {leave}", (thing, *known(memory, leave.split(" ")[:1])), 0.4 * sure, sure=sure)
+    vast, giant, tiny, voices = (known(memory, named(k)) for k in ("vast", "giant", "tiny", "voices_of"))
     for w in some(rng, who, 40):
-        who_, near = one(memory, w), 1 - far(memory, w, about)
-        put("became", f"{me[0]} turned into {who_ if me[0] in ALONE else many(memory.texts[w])}", f"turned into {who_ if form_one else many(memory.texts[w])}", (w,), 0.2 + 0.4 * near, far=1 - near)
+        who_, crowd, near = one(memory, w), many(memory.texts[w]), 1 - far(memory, w, about)
+        put("became", f"{me[0]} turned into {who_ if me[0] in ALONE else crowd}", f"turned into {who_ if form_one else crowd}", (w,), 0.2 + 0.4 * near, far=1 - near)
         put("dreams", f"{who_} woke up, and it had all been {'its' if w in animals(memory) else 'their'} dream", f"found out that {who_} was only dreaming it all", (w,), 0.15 + 0.3 * near, far=1 - near)
+        put("not allowed", f"a sign said that {crowd} were not allowed there", f"saw a sign that said that {crowd} were not allowed there", (w,), 0.15 + 0.4 * near, far=1 - near)
         for work in some(rng, named("paid"), 1):
             put("job", f"{who_} was {doing(work)}", f"found {who_} {doing(work)}", (w, *known(memory, work.split(" ")[-1:])), 0.15 + 0.4 * near, far=1 - near)
+        for what in some(rng, named("swapped"), 1):
+            put("swapped", f"{me[0]} swapped {what} with {who_}", f"swapped {what} with {who_}", (w, *known(memory, [what])), 0.15 + 0.3 * near, far=1 - near)
+        for size in some(rng, tiny if w in vast else giant, 1):
+            whole = f"{who_} {'no bigger than' if w in vast else 'as big as'} {one(memory, size)}"
+            put("other size", f"{whole} was waiting there", f"met {whole}", (w, size), 0.15 + 0.3 * near, far=1 - near)
+    for voice in voices:
+        does = {i: s for name, s in memory.deeds("doer", memory.texts[voice]).items() if (i := memory.ids.get(name)) in animals(memory)}
+        for w in sorted(does, key=lambda w: (-does[w], w))[:1]:
+            like = one(memory, w) if me[0] in ALONE else many(memory.texts[w])
+            put("voice", f"{me[0]} began to {memory.texts[voice]} like {like}", f"began to {memory.texts[voice]} like {one(memory, w) if form_one else many(memory.texts[w])}", (voice, w), 0.3,
+                sure=min(1.0, does[w] / 8), far=far(memory, w, about))
+    for stuff in named("made_of"):
+        if (i := memory.ids.get(stuff)) is not None:
+            put("everything", f"everything there turned into {stuff}", f"saw everything there turn into {stuff}", (i,), 0.25, far=far(memory, i, about))
     for when in named("times"):
         when = when.replace("my ", own + " ") if own != "the" else when
         put("another time", f"it was suddenly {when}", f"found out that it was {when}", known(memory, when.split(" ")[-1:]), 0.25)
@@ -123,7 +140,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         text_ = memory.texts[place]
         put("elsewhere", f"the whole street became {an(text_)}" if outside else f"there was a whole {text_} inside", f"found a door that led to {an(text_)}",
             (place,), 0.3, f"{me[0]} had found a door that led to {an(text_)}", far=far(memory, place, about))
-    for small in known(memory, named("tiny")):
+    for small in tiny:
         size = f"shrank to the size of {an(memory.texts[small])}"
         put("size", f"everybody {size}", size, (small,), 0.25)
     if outside:

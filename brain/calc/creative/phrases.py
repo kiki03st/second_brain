@@ -33,7 +33,7 @@ class Answer:
     time: int  # the turn, from 1
     made: Made
     sure: float  # the chance that it makes sense
-    worth: float  # how original it is, less what was said before; both 0 to 1
+    worth: float  # the chance that it makes sense and is original, less what was said before; both 0 to 1
 
     @property
     def text(self) -> str:
@@ -90,6 +90,6 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
     if mind.own is not None:  # what comes easily to this mind makes the phrases about it come easily
         own = {n: math.prod(mind.own.get(p, 1.0) for p in m.parts) ** (1 / max(1, len(m.parts))) for n, m in every.items()}
         mind = replace(mind, own=own)
-    task = Task(ways, lambda n: weighed(kind, "worth", every[n]), lambda a, b: alike(memory, every[a], every[b]),
-                works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE)
+    task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), lambda a, b: alike(memory, every[a], every[b]),
+                works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b]))
     return [Answer(f.time, every[f.word], weighed(kind, "sense", every[f.word]), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

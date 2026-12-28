@@ -3,8 +3,8 @@
 
 A thing is changed in ways inventors change things (source: design): it gets a part of something else, does a second job, is made of
 another stuff, becomes as big or as small as something else, does something when one uses it, runs on something odd, is made for somebody
-else, or is crossed with what looks like it. For a purpose the same is done to the things that have to do with it, and the work is
-given to an animal, a game, or whoever gets something for it.
+else, or is crossed with what looks like it. For a purpose the same is done to the things that have to do with it, and what is asked for
+is left to an animal, a robot, a game, or whoever gets something for it.
 """
 
 import random
@@ -20,6 +20,7 @@ from brain.calc.creative.words import GRAMMAR, tokens
 
 OPENING = frozenset("a the some develop find think design invent create make suggest ways way ideas idea how help".split())  # before the "to" of a purpose
 MENDED = 10  # so many things that have to do with a purpose are changed
+HAPPENS = 0.8  # what goes with the thing to be done, a pan with cooking, is as near as this
 OWN_PART = 0.42  # what is so near in meaning belongs to it anyway: legs to a bench
 SERVING = ("does", "runs on", "made of")  # changes of a thing that may serve a purpose; a bin as small as a pea serves none
 FOR = frozenset("help encourage make let allow enable teach get motivate promote support".split())  # what comes after it is to be done
@@ -81,6 +82,29 @@ def plural_verb(voice: str) -> str:
     return " ".join([verb[:-1] if verb.endswith("s") and not verb.endswith("ss") else verb, *rest])
 
 
+def aim(text: str) -> str:
+    """What is to be done, in the words of the purpose: "help blind people cook" of "Develop ideas to help blind people cook." """
+    words = text.strip().rstrip(".!?").split()
+    plain_ = [w.lower().strip(",;") for w in words]
+    if plain_[:1] and plain_[0] not in named("purposes") or "to" in plain_ and not {"ideas", "ways", "designs", "things"}.isdisjoint(plain_[:plain_.index("to")]):
+        start = plain_.index("to") + 1 if "to" in plain_ else len(words)
+        words, plain_ = words[start:], plain_[start:]
+    if not words or plain_[0] not in named("purposes"):
+        return ""
+    end = next((k for k, w in enumerate(plain_) if w == "and" and k > 1 and plain_[k + 1 : k + 2] and plain_[k + 1] in named("purposes")), len(words))
+    return " ".join([plain_[0], *words[1:end]]).rstrip(",;")
+
+
+def plainly(memory: Memory, word: str) -> int | None:
+    """The word in its plain form: "friendlier" is friendly, "cooking" is cook."""
+    for end, put in (("ier", "y"), ("er", "e"), ("er", "")) if word.endswith("er") else ():
+        i = memory.ids.get(word.removesuffix(end) + put) if word.endswith(end) else None
+        if i is not None and memory.noun[i] < 0.6:
+            return i
+    verb = root(memory, word)
+    return noun(memory, word) if verb is None else verb
+
+
 def purpose(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
     """The things a purpose is about, and what is to be done."""
     things = tuple(i for i in heads(memory, text) if memory.texts[i] not in VAGUE)
@@ -125,15 +149,15 @@ def wanted(memory: Memory, text: str) -> list[tuple[str, str, bool]]:
 def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     things, happens = purpose(memory, text)
     near: dict[int, float] = {}
-    for h in things:
-        if plain(memory, h):
+    for h, share in [(h, 1.0) for h in things] + [(h, HAPPENS) for h in happens if memory.deeds("taker", memory.texts[h])]:
+        if h in things and plain(memory, h):
             near[h] = 1.0
         for i, w in around(memory, h).items():
             if memory.cat[i] in (ARTIFACT, FOOD) and memory.near(h, i) > 0.3:
-                near[i] = max(near.get(i, 0.0), w * min(1.0, memory.near(h, i) / 0.6))
+                near[i] = max(near.get(i, 0.0), share * w * min(1.0, memory.near(h, i) / 0.6))
         for i, w in memory.into("assoc", h).items() | memory.out("assoc", h).items():
             if plain(memory, i) and memory.cat[i] == ARTIFACT:
-                near[i] = max(near.get(i, 0.0), min(1.0, w / 0.08))
+                near[i] = max(near.get(i, 0.0), share * min(1.0, w / 0.08))
     rank = sorted(near, key=lambda i: (-near[i], i))
     out: list[Made] = []
     for i in rank[:MENDED]:
@@ -144,29 +168,40 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
 
     beasts, helpers, written = animals(memory), known(memory, named("helpers")), {noun(memory, w): w for w in tokens(text)}
     posts = [i for i in rank if memory.cat[i] == ARTIFACT and countable(memory, i) == "one"][:8]  # things that could tell or do something there
-    asked = wanted(memory, text)
-    deeds = [(1.0, act, name) for act, name, wish in asked if wish]
-    for h in things:
+    asked, whole = wanted(memory, text), aim(text)
+    deeds = [(1.0, act, name) for act, name, wish in asked if wish and f"{act} {name}" != whole.lower()]
+    if " " in whole:
+        deeds.append((0.9, *whole.split(" ", 1)))
+    for h in [h for h in things if countable(memory, h) == "mass"] or (things[:1] if not deeds else ()):  # one can set to work on litter or on energy
         name = written.get(h, more(memory, h))
         chores = [(w, a) for w, a in acts(memory, h) if a.split(" ")[0] in named("chores") or a in named("chores")]
-        deeds += [((0.4 if deeds else 1.0) * w, a, name) for w, a in chores[:6]]
+        deeds += [(w, a, name) for w, a in chores[:6]]
     for w, act, name in deeds:
-        target = tuple(i for i in (noun(memory, name.split(" ")[-1]),) if i is not None)
-        does_it, w = does(with_it(act, name)), 0.2 + 0.6 * w
+        target = tuple(i for i in (noun(memory, name.split(" ")[-1]),) if i is not None) if name else ()
+        does_it, w, all_ = does(with_it(act, name)), 0.2 + 0.6 * w, float(f"{act} {name}" == whole)
         for beast in some(rng, helpers, 5):
-            put("trained", f"train {many(memory.texts[beast])} to {with_it(act, name)}", (beast, *target), w, fit=w, tie=tied(memory, beast, target[0]) if target else 0.0, far=far(memory, beast, things))
+            put("trained", f"train {many(memory.texts[beast])} to {with_it(act, name)}", (beast, *target), w, fit=w, whole=all_, tie=tied(memory, beast, target[0]) if target else 0.0, far=far(memory, beast, things))
         for prize in some(rng, named("rewards"), 3):
-            put("reward", f"everybody who {does_it} gets {prize}", known(memory, prize.split(" ")[-1:]), w, fit=w)
-        put("contest", f"a contest for {doing(with_it(act, name))}, with a prize every week", target, 0.7 * w, fit=w)
+            put("reward", f"everybody who {does_it} gets {prize}", known(memory, prize.split(" ")[-1:]), w, fit=w, whole=all_)
+        put("contest", f"a contest for {doing(with_it(act, name))}, with a prize every week", target, 0.7 * w, fit=w, whole=all_)
         for thing, when in (c.split(": ") for c in some(rng, named("carriers"), 4)):
-            put("while", f"{thing} that {with_it(act, name)} {when}", known(memory, [thing.rstrip("s")]), 0.8 * w, fit=w)
+            put("while", f"{thing} that {with_it(act, name)} {when}", known(memory, [thing.rstrip("s")]), 0.8 * w, fit=w, whole=all_)
         for voice in some(rng, named("voices"), 3):
             for i in some(rng, posts, 2):
-                put("tells", f"{one(memory, i)} that {voice} whenever somebody {does_it}", (i, *known(memory, voice.split(" ")[:1])), 0.8 * w * near[i], fit=w, sure=near[i])
+                put("tells", f"{one(memory, i)} that {voice} whenever somebody {does_it}", (i, *known(memory, voice.split(" ")[:1])), 0.8 * w * near[i], fit=w, whole=all_, sure=near[i])
         for beast in [i for t in memory.deeds("doer", act.split(" ")[0]) if (i := memory.ids.get(t)) in beasts and t not in named("vermin")][:3]:
             put("the way", f"a machine that {does_it} the way {many(memory.texts[beast])} do", (beast, *target), 0.8 * w, fit=w, far=far(memory, beast, things))
         for beast in some(rng, helpers, 2):
-            put("robot", f"a robot {memory.texts[beast]} that {does_it}", (beast, *target), 0.9 * w, fit=w)
+            put("robot", f"a robot {memory.texts[beast]} that {does_it}", (beast, *target), 0.9 * w, fit=w, whole=all_, far=far(memory, beast, things))
+    if whole:
+        verb, *rest = whole.split(" ", 1)
+        sense = {i for w in tokens(whole) if w not in GRAMMAR and w not in VAGUE and (i := plainly(memory, w)) is not None}
+        manners = {m.replace("*", ""): tuple(i for w in m.split(" ") if w.startswith("*") and (i := root(memory, w[1:])) is not None) for m in named("manners")}
+        fits = {m: max((max(0.0, memory.near(a, b)) for a in how for b in sense if a != b), default=0.0) for m, how in manners.items()}
+        for post in [i for i in posts if i not in sense]:
+            for m in dict.fromkeys(some(rng, sorted(fits, key=lambda m: (-fits[m], m))[:8], 4) + some(rng, sorted(fits), 2)):
+                put("by", f"{one(memory, post)} that {does(with_it(verb, *rest))} by {m}", (post, *manners[m]), near[post] * (0.3 + 0.7 * fits[m]), sure=near[post], tie=fits[m],
+                    near=max((max(0.0, memory.near(post, a)) for a in manners[m]), default=0.0))
     for act, name, wish in asked:
         for i in posts if not wish else ():
             for voice in some(rng, named("alarms"), 2):
@@ -190,6 +225,6 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     x = memory.find(text)
     if x is None and words and words[0] not in named("purposes") and len(words) < 5:  # "stuffed toy elephant" is an elephant
         x = noun(memory, words[-1])
-    if x is None or memory.noun[x] <= 0.5 or words[0] in named("purposes") and len(words) > 1:
+    if x is None or memory.noun[x] <= 0.5 and x not in memory.things or words[0] in named("purposes") and len(words) > 1:
         return invented(memory, text, rng)
     return changed(memory, x, rng, 1.0, "", " ".join(words) if words[-1] != memory.texts[x] or len(words) > 1 else "")

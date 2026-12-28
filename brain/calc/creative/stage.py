@@ -7,7 +7,7 @@ with what from the norms and ConceptNet.
 import random
 import re
 import tomllib
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from functools import lru_cache
 
 from brain.calc.creative.forms import ONE, VERB, an, many
@@ -33,6 +33,7 @@ OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you"
 PIECES = frozenset(("glass", "light", "iron"))  # stuffs that are one thing in a longer name: a wine glass, a traffic light
 THE = frozenset("a an the this that these those some every each".split()) | {*OWN.values(), "its"}  # what follows is a noun, or leads to one
 NOWHERE = frozenset("middle end beginning start top bottom side front back way day time first last part kind sort lot moment".split())  # and says nothing of what is there
+NEAR_BY = 0.45  # as near in meaning as what is surely there
 OUT = frozenset("up down out off away over behind".split())  # small words that stand behind the thing: "switch it off"
 
 
@@ -140,17 +141,20 @@ def props(memory: Memory) -> tuple[int, ...]:
     return tuple(i for i in memory.things if plain(memory, i))
 
 
-def root(memory: Memory, word: str) -> int | None:
-    """The verb of a form of it: "raining" is of "rain", "cries" of "cry", "grown" of "grow"."""
-    if VERB.get(word) in memory.ids:
-        return memory.ids[VERB[word]]
+def verbs(word: str) -> Iterator[str]:
+    """What it may be a form of, the likeliest first, and last the word itself."""
+    if word in VERB:
+        yield VERB[word]
     for end, put in (("ies", "y"), ("ied", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
         stem = word.removesuffix(end)
         if stem != word and len(stem) > (1 if put else 2):
-            for form in (stem + put,) if put else (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem):
-                if form in memory.ids:
-                    return memory.ids[form]
-    return memory.ids.get(word)
+            yield from (stem + put,) if put else (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem)
+    yield word
+
+
+def root(memory: Memory, word: str) -> int | None:
+    """The verb of a form of it: "raining" is of "rain", "cries" of "cry", "grown" of "grow"."""
+    return next((memory.ids[v] for v in verbs(word) if v in memory.ids), None)
 
 
 def noun(memory: Memory, word: str) -> int | None:
@@ -186,7 +190,8 @@ def heads(memory: Memory, text: str) -> tuple[int, ...]:
 
 @lru_cache(maxsize=4096)
 def around(memory: Memory, thing: int) -> dict[int, float]:
-    """What is there where the thing is, 0 to 1."""
+    """What is there where the thing is, 0 to 1. What a word makes one think of is there the surer the nearer it is in meaning: with a train a
+    station, not a gown."""
     out: dict[int, float] = {}
     for text, w in memory.deeds("in", memory.texts[thing]).items():
         if (i := memory.ids.get(text)) is not None:
@@ -195,7 +200,8 @@ def around(memory: Memory, thing: int) -> dict[int, float]:
         for field in (memory.into(kind, thing), memory.out(kind, thing)):
             for i, w in field.items():
                 out[i] = max(out.get(i, 0.0), min(1.0, w / full))
-    return {i: w for i, w in out.items() if i != thing and plain(memory, i) and memory.cat[i] != ANIMAL and memory.reminders.get(i, 0.0) > 0.1}
+    return {i: s for i, w in out.items() if i != thing and plain(memory, i) and memory.cat[i] != ANIMAL and memory.reminders.get(i, 0.0) > 0.1
+            and (s := w * min(1.0, max(0.0, memory.near(thing, i)) / NEAR_BY)) > 0}
 
 
 @lru_cache(maxsize=16384)
@@ -216,7 +222,8 @@ def with_it(act: str, thing: str) -> str:
     if "{}" in act:
         return act.format(thing)
     verb, _, small = act.partition(" ")
-    return f"{verb} {thing} {small}" if small in OUT and thing in ("it", "them") else f"{act} {thing}"
+    apart = small in OUT or act.endswith(("switch on", "switching on"))  # but one sits on it
+    return f"{verb} {thing} {small}" if apart and thing in ("it", "them") else f"{act} {thing}"
 
 
 @lru_cache(maxsize=65536)

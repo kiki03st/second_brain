@@ -77,9 +77,9 @@ school sea shower sidewalk sink sky sofa stage staircase station stove street su
 """
 # buildings and what is built into the ground: nobody lends them or carries them away
 buildings = """
-airport apartment arena bakery bank bar bridge bungalow cabin cafe camp campsite canal casino castle cathedral cinema clinic condo cottage courthouse dam diner dock dungeon factory farm fort fortress freeway gallery hangar highway
+airport apartment arena bakery bank bar bridge bungalow cabin cafe camp campsite canal casino castle cathedral chapel church cinema clinic condo cottage courthouse dam diner dock dungeon factory farm fort fortress freeway gallery hangar highway
 hospital hotel hut inn jail laboratory lighthouse lodge mall mansion market mill mine monastery monument motel museum nursery office palace penthouse pharmacy pier plaza prison pub pyramid railroad railway ranch resort
-restaurant road ruin runway saloon shed shelter shop shrine skyscraper stable stairs store studio subway supermarket temple terrace tower town track tunnel villa village warehouse well wharf windmill ship yacht train plane
+restaurant road ruin runway saloon school shed shelter shop shrine skyscraper stable stairs store studio subway supermarket temple terrace tower town track tunnel villa village warehouse well wharf windmill ship yacht train plane
 """
 # rooms and grounds that could be used as something else
 rooms = """
@@ -139,12 +139,15 @@ leaves = "float up to the ceiling; walk away; dissolve into smoke; climb up the 
 flies = "float up into the sky; walk away; dissolve into smoke; roll away; hop away; fly away; grow wings"
 # what one gets paid for, done by whom one does not expect it of
 paid = """
-sell tickets; direct the traffic; give a speech; conduct an orchestra; hand out balloons; teach a class; cut hair; take orders; sign autographs; read the news; sell ice cream; mop the floor; tell fortunes; hand out parking tickets;
-give dance lessons; take photographs; repair watches; count money
+sell tickets; direct the traffic; give a speech; conduct an orchestra; hand out balloons; teach a class; cut hair; sign autographs; read the news; sell ice cream; mop the floor; tell fortunes; hand out parking tickets;
+give dance lessons; repair watches; count money
 """
 # when it could suddenly be
 times = "the Stone Age; the Middle Ages; the year 3000; the ice age; Christmas Eve; my hundredth birthday; the last day of the world; the day before yesterday; ancient Egypt"
 tiny = "thimble ant pea button coin raisin marble peanut ladybug acorn crumb bean matchstick mushroom mouse"
+voices_of = "crow hoot moo croak chirp howl whinny cluck bleat slither roar buzz bark honk gallop squeal hiss squawk growl grunt hibernate hop purr gobble quack neigh flutter graze meow trumpet crawl peck"  # what only animals do: who comes from memory
+swapped = "bodies voices names heads shadows dreams brains"  # with somebody else
+giant = "elephant bus house cow horse piano dinosaur truck"
 vast = "mountain whale elephant skyscraper ship planet castle volcano stadium dinosaur cathedral iceberg"
 places = """
 desert jungle ocean forest beach swamp glacier volcano castle museum circus casino zoo theater airport cathedral market canyon planetarium vineyard aquarium carnival monastery subway harbor waterfall battlefield
@@ -196,6 +199,14 @@ built = "raft bridge house boat tower castle fence ladder tent wall staircase tu
 minds = "get lonely; have a favorite owner; know what it is for; get tired; ever sleep; mind being used; have a secret; get jealous; feel cold; dream at night; have a birthday"
 # who is big or mighty enough to bring anything about
 mighty = "giant dragon god alien whale dinosaur elephant monster troll ogre octopus king wizard witch"
+# what a thing may feel and how it came to feel so: {it} is the thing, {who} somebody, {thing} something that is there
+feelings = """
+angry: {who} has insulted {it}; angry: {who} has stolen {its} {thing}; tired: {it} danced with {who} all night; sad: {who} has forgotten {its} birthday; sad: {it} {misses} {thing}; lonely: {it} {misses} {who};
+lonely: {who} has moved away; happy: {who} has kissed {it}; happy: {it} {is} going to marry {who}; excited: {it} {has} a date with {who}; nervous: {who} is watching {it}; scared: {who} is watching {it}; jealous: {who} likes {thing} better;
+bored: {who} tells {it} the same joke every day; dizzy: {it} {has} been dancing with {who}; drunk: {it} {has} been to a party with {who}; shy: {who} is looking at {it}; embarrassed: {who} is looking at {it};
+hungry: {who} has eaten {its} breakfast; thirsty: {it} {has} been chasing {who} all day; ashamed: {it} {has} lost a bet with {who}; proud: {who} has painted {its} portrait; homesick: {it} {misses} {thing}
+"""
+caught = "a cold; the flu; a fever; a rash; a cough; the hiccups; the measles; a headache"  # and what it may have caught from somebody
 # who may have ordered it, who may have put a spell on them, whom one had better not wake
 rulers = "king queen emperor pharaoh mayor god"
 spells = "witch wizard hypnotist genie ghost alien vampire"
@@ -235,6 +246,11 @@ fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee
 helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
 vermin = "mosquito cockroach tick flea fly louse maggot worm leech snake spider rat"  # nobody wants a machine to work the way they do
 rewards = "a lottery ticket; a free meal; a song; points for a game; a coin; a round of applause; a cinema ticket; a seed to plant; a joke; a ride on the bus"
+# how a thing may serve a purpose: "a suitcase that makes waiting at the airport less boring by telling stories"; a star stands before what counts
+manners = """
+telling *jokes; telling *stories; *singing; *whispering; *screaming; *laughing; *humming a *song; playing *music; giving *compliments; *counting out *loud; *lighting up; *glowing in the dark; changing *color; *blushing;
+*shrinking; *growing; *folding itself up; *flying away; *floating; *rolling away; *vibrating; *purring; *sneezing; *dancing; smelling of *cookies; asking *riddles; *drawing pictures; *hiding; *clapping; *whistling; *snoring; *barking
+"""
 eaten = "chocolate bread cheese candy popcorn spaghetti bubblegum rice seaweed sugar"
 # what somebody can be set to do with things
 chores = """
@@ -281,45 +297,59 @@ love = "love kiss marry"
 [changes.gone]
 signs = "disappear vanish miss missing gone lose lost fewer empty stolen fade"
 acts = "steal; hide; eat; swallow; collect; blow out; switch off; pick; borrow; wash away; wipe off; pack up; paint over; catch"
+own = "{it} {is} hiding from {who}; {it} {has} gone dancing with {who}; {it} {has} gone on vacation with {who}; {it} {has} run away to marry {who}"
 [changes.hole]
 signs = "hole pit crater burrow gap"
 acts = "dig; drill; punch; burn; bite; bore; shoot"
 [changes.there]
 signs = "full appear many everywhere cover"
 acts = "plant; drop; lose; spill; throw away; lay; pour out; leave behind; bake; collect"
+own = "{it} {is} collecting them for {who}"
 [changes.hot]
 signs = "warm warmer hot hotter heat boil melt"
 acts = "heat; boil; cook; bathe in; swim in; brew; stir"
+own = "{it} {has} been racing against {who}; {it} {has} been arguing with {who}"
 [changes.cold]
 signs = "cold colder cool freeze frozen ice"
 acts = "freeze; breathe on; cool; pour ice into; stir"
+own = "{it} {has} spent the night with {who}; {it} {is} afraid of {who}"
 [changes.loud]
 signs = "loud noise noisy ring bang howl hum buzz sing"
 acts = "practice on; play; shake; hit; wake; tickle; scratch; kick"
+own = "{it} {is} calling for {who}; {it} {is} trying to wake {who}; {it} {has} been arguing with {who}"
 [changes.wet]
 signs = "wet flood flooded damp leak drip"
 acts = "wash; water; cry on; spill tea on; spit on; swim in; sweat on"
+own = "{it} {has} been swimming with {who}; {it} {has} been crying because of {who}"
 [changes.broken]
 signs = "broken break crack cracked torn"
 acts = "sit on; kick; bite; step on; drop; chew; punch; wrestle with"
+own = "{it} {has} been fighting with {who}; {it} tried to lift {who}"
 [changes.moved]
 signs = "move moved shake swing slide roll"
 acts = "push; tickle; carry; kick; pull; chase; shake; ride"
+own = "{it} {is} running away from {who}; {it} {is} dancing with {who}; {it} {is} afraid of {who}; {it} {is} looking for {thing}"
 [changes.bigger]
 signs = "bigger grow big huge swell tall taller"
 acts = "feed; blow up; pump; water; stretch"
+own = "{it} {has} eaten {who}; {it} {wants} to impress {who}"
 [changes.smaller]
 signs = "smaller shrink small thin tiny"
 acts = "wash too hot; nibble; squeeze; bite; starve"
+own = "{it} {wants} to hide from {who}; {it} {wants} to fit into {thing}"
 [changes.coloured]
 signs = "red blue green yellow purple pink orange black white color colour"
 acts = "paint; dye; spill ink on; kiss; color in; bathe in"
+own = "{it} {is} blushing because of {who}; {it} {has} dressed up for {who}"
 [changes.smelly]
 signs = "smell stink smelly"
 acts = "cook; sit on; wear; sleep in; sneeze on"
+own = "{it} {has} dressed up for {who}; {it} {has} been to a party with {who}"
 [changes.bright]
 signs = "glow light bright shine"
 acts = "polish; light; switch on; burn; kiss"
+own = "{it} {is} waving at {who}; {it} {is} keeping {who} awake"
 [changes.stopped]
 signs = "stuck stop stopped late slow quiet silent"
 acts = "glue; block; hold; sit on; hypnotize; put {} to sleep"
+own = "{it} {is} listening to {who}; {it} {is} waiting for {who}; {it} {is} playing hide-and-seek with {who}"

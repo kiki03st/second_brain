@@ -92,11 +92,13 @@ def test_a_beginning_goes_on_with_what_is_there_and_with_who_has_no_business_the
     assert "a moth was folding my shirts" in ways["intruder"]
     assert ways["turned"] == {"the closet turned into a shirt"} and "there was a whole desert inside" in ways["elsewhere"]
     assert all("shirts" in text for text in ways["loan"])
+    assert ways["voice"] == {"I began to howl like a cat"} and any(re.fullmatch(r"I swapped \w+ with a cat", text) for text in ways["swapped"])  # who howls comes from memory
+    assert "a moth as big as an elephant was waiting there" in ways["other size"] and "a sign said that cats were not allowed there" in ways["not allowed"]
 
 
 def test_the_form_of_the_answer_fits_the_beginning(world):
     after_we, told = made(world, "next", "At the castle we..."), made(world, "next", "The nurse called to tell me...")
-    assert {m.text.split(" ")[0] for m in after_we} <= {"found", "lent", "saw", "noticed", "heard", "met", "shrank", "turned", "got"}
+    assert {m.text.split(" ")[0] for m in after_we} <= {"found", "lent", "saw", "noticed", "heard", "met", "shrank", "turned", "swapped", "began"}
     assert told and all(m.text.startswith("that ") for m in told)
 
 
@@ -178,6 +180,21 @@ def test_somebody_needs_what_is_gone_for_something_it_can_serve_as(world):
     assert ways["needs"] and all(re.fullmatch(r"an? \w+ needs it as an? \w+", text) for text in ways["needs"])
 
 
+def test_a_thing_may_be_gone_of_its_own_accord(world):
+    ways = by_way(made(world, "why", "The bicycle has disappeared."))
+    assert ways["of its own"] and all(re.match("it (is|has) (hiding|gone|run)", text) for text in ways["of its own"])
+
+
+@pytest.mark.parametrize("text, kinds_", [("The river has turned red.", ("coloured",)), ("All the shoes have vanished.", ("gone",)), ("The bus is round.", ())])
+def test_what_kind_of_change_a_text_tells_of(text, kinds_):
+    assert why.changes(text) == kinds_
+
+
+def test_one_who_never_does_it_is_spoken_of_as_one_and_as_somebody(world):
+    ways = by_way(made(world, "why", "The nurse never sleeps."))
+    assert "the nurse has promised a cat never to sleep" in ways["promised"] and "the nurse wants to impress a king" in ways["impress"] and "feels" not in ways
+
+
 def test_nothing_is_added_that_the_thing_has_anyway(world):
     assert improve.has(world, world.ids["bicycle"], world.ids["wheel"]) and not improve.has(world, world.ids["bicycle"], world.ids["pillow"])
     assert not any(m.text == "a bicycle with a wheel" for m in made(world, "improve", "bicycle"))
@@ -191,7 +208,22 @@ def test_a_purpose_says_what_is_to_be_done_or_stopped(world, purpose, act):
 def test_what_is_to_be_stopped_sets_off_an_alarm_and_what_is_to_be_done_a_reward(world):
     stopped, wanted = (by_way(made(world, "improve", text)) for text in ("Find ways to stop thieves from stealing bicycles.", "Reduce the litter."))
     assert any("whenever somebody steals bicycles" in text for text in stopped["goal alarm"]) and "goal alarm" not in wanted
-    assert all(text.startswith("everybody who picks up litter gets ") for text in wanted["goal reward"]) and "train crows to pick up litter" in wanted["goal trained"]
+    assert all(re.match("everybody who (picks up|reduces the) litter gets ", text) for text in wanted["goal reward"])
+    assert wanted["goal trained"] >= {"train crows to pick up litter", "train crows to reduce the litter"}
+
+
+@pytest.mark.parametrize("text, aim", [
+    ("Develop as many design ideas as you can to help blind people cook.", "help blind people cook"), ("ways to keep a kitchen clean", "keep a kitchen clean"), ("Reduce the Litter!", "reduce the Litter"),
+    ("Make trains faster and reduce the noise.", "make trains faster"), ("umbrella", ""), ("a map to the castle", ""),
+])
+def test_what_is_to_be_done_in_the_words_of_the_purpose(text, aim):
+    assert improve.aim(text) == aim
+
+
+def test_a_purpose_without_things_is_served_all_the_same(world):
+    ways = by_way(made(world, "improve", "Find ways to help nurses sleep."))
+    assert "train crows to help nurses sleep" in ways["goal trained"] and "a robot elephant that helps nurses sleep" in ways["goal robot"]
+    assert all(re.fullmatch(r"a bin that reduces the litter by \w+ing( .+)?", text) for text in by_way(made(world, "improve", "Reduce the litter."))["goal by"])
 
 
 def test_harm_is_no_purpose(world):

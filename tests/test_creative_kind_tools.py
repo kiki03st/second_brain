@@ -192,6 +192,13 @@ def test_every_kind_has_cues_of_its_own_that_no_test_asks_about():
     assert not {c.lower().strip(" .?") for kind in MAKERS for c in learn_frames.cues(kind)} & asked
 
 
+def test_new_frames_can_be_asked_about_alone(tmp_path, world_file):
+    learn_frames.ask_all(Memory(world_file), tmp_path / "new", 40, {"next": ("voice", "swapped")})
+    learn_frames.lists(tmp_path / "new", 40)
+    assert {r["way"] for r in json.loads((tmp_path / "new" / "next.json").read_text())} == {"voice", "swapped"}
+    assert {a[0] for a in json.loads((tmp_path / "new" / "sense.json").read_text())} == {"how it goes on"}
+
+
 def test_the_phrases_for_the_raters_come_with_their_frame_and_clues(folder):
     asked = [tuple(a) for a in json.loads((folder / "sense.json").read_text())]
     assert ("what if", "What would be the result if there were no more sleep?") in {a[:2] for a in asked}

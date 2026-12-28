@@ -62,6 +62,14 @@ def test_what_works_is_asked_first_and_what_it_is_worth_after():
     assert said(think(both, IDEAL, cut=["judge"])) == [1, 2, 3]
 
 
+def test_what_wears_out_is_worth_less_every_time_and_works_as_well_as_before():
+    worth = {1: 0.9, 2: 0.8, 3: 0.7, 4: 0.5}
+    fields, alike = {"a": {1: 1, 2: 1, 3: 1, 4: 1}}, lambda a, b: 0.5 * (4 not in (a, b))  # three of a kind, and one that is not
+    each_time = Task(fields, {**worth, 4: 0.3}.get, alike, works=lambda w: 1.0, worn=alike)
+    assert said(think(each_time, Mind(hold=0.8, strict=0.5))) == [1, 2, 4, 3]  # .8 × .6, then .7 × .6 × .6 is less than .3
+    assert said(think(Task(fields, {**worth, 4: 0.3}.get, alike, works=lambda w: 1.0), Mind(hold=0.8, strict=0.5))) == [1, 2, 3, 4]
+
+
 def test_without_the_value_the_first_that_works_is_said():
     worth, works = {1: 0.3, 2: 0.6, 3: 0.9}, {1: 0.7, 2: 0.7, 3: 0.7}
     both = Task({"a": {1: 3, 2: 2, 3: 1}}, worth.get, lambda a, b: 0.0, works=works.get)

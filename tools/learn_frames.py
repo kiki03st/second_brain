@@ -1,6 +1,7 @@
 """How well the phrases of the engine make sense and how original they are, learned from marks: `brain/data/creative/frames.tsv`.
 
     python tools/learn_frames.py ask .cache/creative/frames [N]     N phrases of every kind about the cues below, for marking
+                                     [--only KIND=FRAME,FRAME …]    of these frames alone, where some are new
     python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames; needs numpy
 
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
@@ -15,7 +16,7 @@ import math
 import random
 import statistics
 import sys
-from collections.abc import Sequence
+from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
@@ -64,12 +65,13 @@ def cues(kind: str) -> list[str]:
     return [" ".join(c.split()) for c in given]
 
 
-def sampled(memory: Memory, kind: str, many: int) -> list[tuple[str, Made]]:
-    """Phrases of all frames alike, the easy ones and the far ones."""
+def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = ()) -> list[tuple[str, Made]]:
+    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones."""
     rng, each = random.Random(f"frames {kind}"), {}
     for cue in cues(kind):
         for m in {m.text: m for m in MAKERS[kind](memory, cue, rng)}.values():
-            each.setdefault(m.way, {}).setdefault(cue, []).append(m)
+            if not only or m.way in only:
+                each.setdefault(m.way, {}).setdefault(cue, []).append(m)
     out = []
     for way, by_cue in sorted(each.items()):
         lists = []
@@ -83,10 +85,13 @@ def sampled(memory: Memory, kind: str, many: int) -> list[tuple[str, Made]]:
     return out
 
 
-def ask_all(memory: Memory, folder: Path, many: int) -> None:
+def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for kind in MAKERS:
-        rows = [{"cue": cue, "text": m.text, "way": m.way, "strong": round(m.strong, 4), "clues": {c: round(x, 4) for c, x in m.clues.items()}} for cue, m in sampled(memory, kind, many)]
+        if only and kind not in only:
+            (folder / f"{kind}.json").write_text("[]", encoding="utf-8")
+            continue
+        rows = [{"cue": cue, "text": m.text, "way": m.way, "strong": round(m.strong, 4), "clues": {c: round(x, 4) for c, x in m.clues.items()}} for cue, m in sampled(memory, kind, many, (only or {}).get(kind, ()))]
         (folder / f"{kind}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
         print(kind, len(rows), "phrases,", len({r["way"] for r in rows}), "frames")
 
@@ -193,11 +198,12 @@ def main() -> int:
     parser.add_argument("what", choices=("ask", "learn"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("many", type=int, nargs="?", default=1000)
+    parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME")
     parser.add_argument("--memory", type=Path, default=MEMORY)
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     if args.what == "ask":
-        ask_all(Memory(args.memory), args.folder, args.many)
+        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)})
         lists(args.folder, SLOWER)
         return 0
     args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in learn(args.folder)), encoding="utf-8")
