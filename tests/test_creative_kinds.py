@@ -194,6 +194,21 @@ def test_nobody_has_a_force_so_nobody_stands_in_line_for_it(world_file, alter):
     assert {"queue", "museum", "guarded", "blamed"}.isdisjoint(ways) and "less effect" in ways
 
 
+@pytest.mark.parametrize("asked", ["What if there were no more sleep?", "What if there were only half as much sleep?"])
+def test_what_held_one_back_no_longer_does(world, monkeypatch, asked):
+    """Only who has fingers carries something on one of them, and what floats floats somewhere."""
+    monkeypatch.setitem(whatif.EASED, "sleep", (("leaps", "{beings} would jump over {a_giant}"), ("finger", "{folk} would carry {a_giant} on one finger"), ("floats", "{a_giant} would float over {a_place}")))
+    ways = by_way(made(world, "whatif", asked))
+    assert ways["leaps"] and all(re.fullmatch(r"\w+ would jump over an? (castle|elephant|whale)", text) for text in ways["leaps"]) and not any("elephants would jump over an elephant" in text for text in ways["leaps"])
+    assert "an elephant would float over a castle" in ways["floats"]
+    assert ways["finger"] and all(world.cat[stage.noun(world, text.split(" ")[0])] == whatif.PERSON for text in ways["finger"])
+
+
+@pytest.mark.parametrize("way, words", [f for frames in whatif.EASED.values() for f in frames])
+def test_every_frame_of_what_held_one_back_can_be_filled(way, words):
+    assert way not in {w for w, _ in whatif.IF_GONE + whatif.IF_SCARCE} and set(re.findall(r"\{(\w+)\}", words)) <= {"beings", "folk", "a_giant", "a_place", "things"}
+
+
 @pytest.mark.parametrize("way, words", whatif.IF_SCARCE)
 def test_every_frame_of_scarcity_names_what_is_scarce(way, words):
     names = re.findall(r"\{(\w+)\}", words)

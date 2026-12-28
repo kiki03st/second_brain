@@ -152,6 +152,7 @@ times = "the Stone Age; the Middle Ages; the year 3000; the ice age; Christmas E
 tiny = "thimble ant pea button coin raisin marble peanut ladybug acorn crumb bean matchstick mushroom mouse"
 voices_of = "crow hoot moo croak chirp howl whinny cluck bleat slither roar buzz bark honk gallop squeal hiss squawk growl grunt hibernate hop purr gobble quack neigh flutter graze meow trumpet crawl peck"  # what only animals do: who comes from memory
 swapped = "bodies voices names heads shadows dreams brains"  # with somebody else
+ties = "bathtub piano bed sofa fridge cat grandmother hat car bicycle table wardrobe pumpkin"  # what one would have to tie down if it could float away
 giant = "elephant bus house cow horse piano dinosaur truck"
 vast = "mountain whale elephant skyscraper ship planet castle volcano stadium dinosaur cathedral iceberg"
 places = """
@@ -353,7 +354,7 @@ crossword puzzle: grandparents; cooking show: celebrities; fairy tale: children;
 talking = "statue mirror tree bench lamp suitcase umbrella teapot elevator doormat snowman scarecrow clock fountain bus parrot"  # what could talk somebody into it
 eaten = "chocolate bread cheese candy popcorn spaghetti bubblegum rice seaweed sugar"
 # what nobody can do for somebody else: who navigates stairs does not help those who cannot
-themselves = "navigate cross enter reach leave attend join learn understand enjoy follow use climb"
+themselves = "navigate cross enter reach leave attend join learn understand enjoy follow use climb visit quit"
 # what somebody can be set to do with things
 chores = """
 collect; pick up; sort; recycle; clean; clean up; carry; pull; push; guard; count; deliver; dispose of; throw away; gather; haul; sweep; plant; repair; share; warm; cool; feed; fix; wash; ride; steer; brake; slow; stop;
@@ -406,6 +407,12 @@ death = "die bury kill"
 pain = "hurt ache"
 sport = "play win"
 love = "love kiss marry"
+
+# what a force or a feeling holds one back from. With less of it, or without it, one could do that
+[eased]
+gravity = "jumps over: {beings} would jump over {a_giant}; on one finger: {folk} would carry {a_giant} on one finger; floats: {a_giant} would float over {a_place}; tied down: people would have to tie down their {things}"
+fear = "naps beside: {beings} would take a nap next to a crocodile; tickles: {beings} would tickle lions; haunted: {folk} would spend their vacations in haunted castles"
+pain = "barefoot: {folk} would walk barefoot over cactuses; hugs: {beings} would hug hedgehogs; boxes: {folk} would box with bears"
 
 # a change: the words that tell of it, and what somebody may be doing that brings it about
 [changes.gone]

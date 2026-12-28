@@ -131,6 +131,12 @@ def purpose(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...]
     return things, tuple(dict.fromkeys(i for i in happens if i is not None and memory.noun[i] < 0.6 and i not in things))
 
 
+def plainness(memory: Memory, text: str) -> float:
+    """How well one can see what a purpose is about, 0 to 1, by the least of it: a candy may stop a cough, but no corruption."""
+    named_ = [i for w in tokens(aim(text))[1:] if w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5 and memory.conc[i]]
+    return min((memory.conc[i] for i in named_), default=2.5) / 5
+
+
 def harmful(memory: Memory, text: str) -> bool:
     """Is the purpose itself to do harm? "stop thieves from stealing" is not, "ways to steal a car" is."""
     words = tokens(text)
@@ -214,6 +220,8 @@ def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) 
     much the same as what hauls, and what no text tells of may be meant as in a poem ("loose"): boredom is chased away."""
     out: dict[tuple[str, int], tuple[float, str, str]] = {}
     words, serves = tokens(aim(text)), {a: frozenset(told.split(", ")) for a, told in (x.split(": ") for x in named("serves"))}
+    if words[:3] == ["make", "people", "use"]:  # who wants more bicycles to be used need not store them
+        return []
     if words[:1] in (["keep"], ["make"]) and (k := next((k for k, w in enumerate(words) if w in KEPT or w.removesuffix("er") in KEPT or w.removesuffix("r") in KEPT), 0)):  # to keep a room cool is to cool it
         deeds = [*deeds, (0.9, next(KEPT[w] for w in (words[k], words[k].removesuffix("er"), words[k].removesuffix("r")) if w in KEPT), " ".join(words[1:k]))]
 
@@ -285,6 +293,7 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     posts = [i for i in rank if memory.cat[i] == ARTIFACT and countable(memory, i) == "one"][:8]  # things that could tell or do something there
     asked, whole = wanted(memory, text), aim(text)
     parts = {i for a, b in pairwise(tokens(text)) if (i := noun(memory, a)) in things and b not in GRAMMAR and (of := noun(memory, b)) is not None and memory.noun[of] > 0.6}  # food waste is no food, a transportation system no transportation
+    seen = plainness(memory, text)
     deeds = [(1.0, act, name) for act, name, wish in asked if wish and act not in named("themselves") and not whole.lower().startswith(f"{act} {name}")]
     if " " in whole:
         deeds.append((0.9, *whole.split(" ", 1)))
@@ -305,16 +314,16 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             of = FILLED.search(words)[2]
             for i in some(rng, pools[of], 3) + (some(rng, [i for i in pools["post"] if not big(memory, i)], 2) if of == "thing" else []):
                 who = {"a_" + of: an(memory.texts[i]) if of == "form" else one(memory, i), of + "s": many(memory.texts[i]), of: memory.texts[i]}
-                put(way, words.format(**say, **who), (i, *target), w, fit=w, whole=all_, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things))
+                put(way, words.format(**say, **who), (i, *target), w, fit=w, whole=all_, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things), real=seen)
         for how, who in (t.split(": ") for t in some(rng, named("teachers"), 3)):
-            put("teaches", f"{an(how)} that teaches {who} to {say['do']}", known(memory, [how.split(" ")[-1]]), 0.8 * w, fit=w, whole=all_)
+            put("teaches", f"{an(how)} that teaches {who} to {say['do']}", known(memory, [how.split(" ")[-1]]), 0.8 * w, fit=w, whole=all_, real=seen)
     for w, act, name, x, came in mending(memory, text, deeds):
         it = with_it(act, name)
         for typical, who, what in elsewhere(memory, act)[:8]:
             if who == x or what in (x, who) or who in things:
                 continue
             alike = float(memory.cat[what] == memory.cat[x] or {memory.cat[what], memory.cat[x]} <= {ANIMAL, PERSON})
-            clues = {"same": alike, "sure": w, "typical": typical, "near": max(0.0, memory.near(what, x)), "far": far(memory, who, things), "root": float(came == "root"), "loose": float(came == "loose")}
+            clues = {"same": alike, "sure": w, "typical": typical, "near": max(0.0, memory.near(what, x)), "far": far(memory, who, things), "root": float(came == "root"), "loose": float(came == "loose"), "real": seen}
             alone_ = countable(memory, who) == "mass"
             usual = with_it(act, more(memory, what))
             for post in some(rng, posts, 2):

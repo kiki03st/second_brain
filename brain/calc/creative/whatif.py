@@ -30,6 +30,7 @@ from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 FELT = (9, 12, 26, 28)  # WordNet's fields of what one has without having it in one's hand: dreams, fear, sleep, weekends
 IF_GONE = tuple(tuple(f.split(": ", 1)) for f in named("if_gone"))  # what follows from any loss: its name, what is said
 IF_SCARCE = tuple(tuple(f.split(": ", 1)) for f in named("if_scarce"))  # and from there being less of it
+EASED = {word: tuple(tuple(f.split(": ", 1)) for f in frames.split("; ")) for word, frames in NAMES["eased"].items()}  # what one could do if a force or a feeling did not hold one back
 LESS = frozenset("half less fewer".split())
 FORCE, ABSTRACT = 19, 3.5  # WordNet's field of phenomena; what is so hard to picture among them nobody can have or guard
 SURE = 0.75  # how far one source alone makes sure that something hangs on it
@@ -170,6 +171,24 @@ def called(memory: Memory, x: int, text: str) -> tuple[str, bool]:
     return f"the {name}" if name in named("lone") else name if bare else more(memory, x), solid
 
 
+def eased(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -> None:
+    """What one could do if what holds one back were weaker or gone: jump over houses, tickle lions."""
+    for way, words in EASED.get(memory.texts[x], ()):
+        slots, heavy = set(re.findall(r"\{(\w+)\}", words)), known(memory, named("giant"))
+        who = [i for i in cast(memory) if "folk" not in slots or memory.cat[i] == PERSON]  # whoever has fingers
+        for w in some(rng, who if slots & {"beings", "folk"} else heavy, 8):
+            big = rng.choice([i for i in (known(memory, named("vast")) if "beings" in slots else heavy) if i != w] or [w]) if slots & {"beings", "folk"} else w
+            place, thing = (rng.choice(known(memory, named(k)) or (w,)) for k in ("places", "ties"))
+            parts = [i for slot, i in (("beings", w), ("folk", w), ("a_giant", big), ("a_place", place), ("things", thing)) if slot in slots]
+            said = words.format(beings=more(memory, w), folk=more(memory, w), a_giant=one(memory, big), a_place=one(memory, place), things=more(memory, thing))
+            put(way, said, parts, 0.4 + 0.3 * tied(memory, w, x), tie=tied(memory, w, x), far=far(memory, parts[0], (x,)))
+
+
+def minded(memory: Memory, x: int, i: int) -> float:
+    """How readily the one makes people think of the other, 0 to 1: weight comes to mind with gravity, resonance does not."""
+    return min(1.0, max(memory.out("assoc", x).get(i, 0.0), memory.into("assoc", x).get(i, 0.0)) / 0.05)
+
+
 def scarce(memory: Memory, x: int, text: str, put: Callable[..., None], rng: random.Random) -> None:
     """What follows when there is less of it than before. It can still be done and had, but a force like gravity nobody has."""
     them, solid = called(memory, x, text)
@@ -192,11 +211,13 @@ def scarce(memory: Memory, x: int, text: str, put: Callable[..., None], rng: ran
         put("half as fast", f"{more(memory, i)} would {act} only half as fast", (i,), 0.5 * sure, fit=sure, force=float(not had))
         if countable(memory, i) == "one":
             put("every second", f"only every second {memory.texts[i]} would still {act}", (i,), 0.5 * sure, fit=sure, force=float(not had))
+    eased(memory, x, put, rng)
     weak = named("weak")
     for name, share in list(memory.deeds("brings", memory.texts[x]).items())[:12]:
         i = memory.ids[name]
         if name not in weak and memory.near(x, i) <= 0.8:
-            put("less effect", f"there would be {'fewer ' + more(memory, i) if counted(memory, i) else 'less ' + name}", (i,), share, sure=share, near=max(0.0, memory.near(x, i)))
+            put("less effect", f"there would be {'fewer ' + more(memory, i) if counted(memory, i) else 'less ' + name}", (i,), max(share, minded(memory, x, i)), sure=share, near=max(0.0, memory.near(x, i)),
+                minded=minded(memory, x, i))
     if solid:
         dear(memory, x, them, put)
     weary(memory, x, still, rng)
@@ -237,9 +258,10 @@ def lost(memory: Memory, x: int, text: str, put: Callable[..., None], rng: rando
         if name in weak or memory.near(x, i) > 0.8:
             continue
         near, end = max(0.0, memory.near(x, i)), f"there would be no more {more(memory, i) if counted(memory, i) else name}"
-        put("no effect", end, (i,), share, sure=share, near=near)
+        put("no effect", end, (i,), max(share, minded(memory, x, i)), sure=share, near=near, minded=minded(memory, x, i))
         for tie, who in livers(memory, i)[:3]:
             put("no effect, no work", f"{more(memory, who)} would have to look for other work, because {end}", (i, who), share * tie, sure=share, near=near, fit=tie)
+    eased(memory, x, put, rng)
     made_, there, deeds = made_of_it(memory, x), meant(memory, x), deeds_of(memory, x)
     lone = memory.texts[x] in named("lone")  # there is one of it for all
     them_, solid = called(memory, x, text)

@@ -15,6 +15,7 @@ import argparse
 import json
 import math
 import random
+import re
 import statistics
 import sys
 from collections.abc import Collection, Mapping, Sequence
@@ -37,6 +38,7 @@ BETTER = "Think of an unusual way to change a {} so that it becomes better or mo
 SLOWER = 300  # phrases of every kind for the judge of originality
 EACH = 20  # answers to a cue at most where the engine says them itself
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
+CUT = {("gemma", "story"): 1.6}  # who finds sense in nearly every story, also in one pieced together from several, says yes from here on: there it tells people's own best from those
 LEAST = 0.01  # and how strict a judge is: next to nothing, but enough that all of them together are neither strict nor mild
 CUES = {
     "so": "heavy loud sharp slow sticky cold round bright tiny old rough quiet sour fast hairy shiny dark hot flat noisy bitter light deep empty strong clean dirty long straight hollow",
@@ -44,11 +46,12 @@ CUES = {
         When the farmer fed the cows...; In the middle of the night...; When the dentist opened my mouth...; When we got to the beach...; At the zoo we...; When the snow melted...;
         When I put on my shoes...; The king sat down and...; When the orchestra began to play...; When I opened the fridge...; On the first day of the vacation we...; The waiter came to tell us...; When the plane landed...;
         When my grandfather was fishing...; At the hospital they...; When the wind blew...; When I was in the bathtub...""",
-    "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain;"
+    "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain;gravity;"
               "What if cats could talk?;What if everyone could fly?;What if trees could walk?;What if clouds had strings attached to them?;What if dogs had wings?;What if people had tails?;What if the moon were made of cheese?;"
               "What if umbrellas were made of glass?;What if shoes were made of paper?;What if it rained chocolate?;What if everyone had to walk backwards?;What if dogs ruled the world?;What if people were invisible?;"
               "What if pencils could think?;What if houses were made of bread?;What if cars had legs?;"
-              "What if there were only half as much water?;What if people had only half as much time?;What if there were fewer trees every year?;What if there were less light?",
+              "What if there were only half as much water?;What if people had only half as much time?;What if there were fewer trees every year?;What if there were less light?;"
+              "What if there were only half as much wind?;What if there were less and less air?;What if there were only half as much radiation?;What if there were only half as much noise?;What if there were less and less pressure?",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
         The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The trees in the park are getting smaller.; The moon looks bigger every night.;
@@ -61,7 +64,10 @@ CUES = {
         Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
         Develop ideas to get rid of mosquitoes in summer.;Develop ideas to keep a room cool.;Develop ideas to clean a dirty lake.;Develop ideas to keep birds away from an airport.;Develop ideas to collect rain.;Develop ideas to help people climb mountains.;
         Develop ideas to stop dust from getting into a house.;Develop ideas to fight weeds in a garden.;Develop ideas to reduce the smell of a stable.;Develop ideas to remove snow from streets.;Develop ideas to help people find lost keys.;
-        Develop ideas to protect a village from floods.""",
+        Develop ideas to protect a village from floods.;Develop ideas to reduce loneliness among old people.;Develop ideas to stop bullying.;Develop ideas to reduce unemployment.;Develop ideas to prevent burglaries.;
+        Develop ideas to help people save money.;Develop ideas to help people quit smoking.;Develop ideas to shorten the waiting time at the dentist.;Develop ideas to help people in wheelchairs visit castles.;
+        Develop ideas to reduce the risk of falls among old people.;Develop ideas to help students concentrate.;Develop ideas to increase the use of bicycles.;Develop ideas to fight corruption.;
+        Develop ideas to help prisoners find work.;Develop ideas to increase the number of blood donors.""",
     "poem": "winter friendship hope anger music rain silence fear home love freedom time sleep summer war patience luck truth hunger night".split(),
     "story": """ladder-honey-sleep key-ocean-laugh violin-snow-hide clock-soup-dance shoe-moon-steal bridge-secret-whisper king-potato-fly candle-map-run hat-thunder-swim mirror-bread-forget bell-shadow-climb egg-train-cry
         umbrella-desert-wait button-star-paint letter-goat-drive tower-milk-jump doctor-kite-dig garden-robot-sing boat-pillow-argue wind-spoon-win silence-bakery-borrow
@@ -95,7 +101,9 @@ MORE = {
         Develop as many design ideas as you can to help people remember birthdays.;Develop as many design ideas as you can to make long car journeys less boring for children.;
         Develop as many design ideas as you can to protect bees.;Develop as many design ideas as you can to save electricity in hotels.;Develop as many design ideas as you can to reduce the noise in restaurants.;
         Develop as many design ideas as you can to help new neighbors meet.;Develop as many design ideas as you can to increase the number of visitors of a museum.;Develop as many design ideas as you can to stop graffiti on walls.;
-        Develop as many design ideas as you can to make public toilets cleaner.;Develop as many design ideas as you can to prevent fires in forests.;Develop as many design ideas as you can to improve the taste of medicine.""",
+        Develop as many design ideas as you can to help deaf people enjoy concerts.;Develop as many design ideas as you can to make voting easier.;Develop as many design ideas as you can to reduce shoplifting.;
+        Develop as many design ideas as you can to reduce the number of stray dogs.;Develop as many design ideas as you can to make politicians honest.;Develop as many design ideas as you can to increase the interest in opera.;
+        Develop as many design ideas as you can to make taxes less complicated.;Develop as many design ideas as you can to make public toilets cleaner.;Develop as many design ideas as you can to prevent fires in forests.;Develop as many design ideas as you can to improve the taste of medicine.""",
     "poem": "moonlight courage spring laughter memory rivers".split(),
     "story": "window-secret-bake island-letter-dig king-shoe-sneeze snow-clock-lend garden-ghost-count train-apple-sing".split(),
 }
@@ -108,10 +116,10 @@ def cues(kind: str, of: Mapping[str, str | list[str]] | None = None) -> list[str
     return [" ".join(c.split()) for c in given]
 
 
-def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = ()) -> list[tuple[str, Made]]:
-    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones."""
-    rng, each = random.Random(f"frames {kind}"), {}
-    for cue in cues(kind):
+def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = (), about: str = "") -> list[tuple[str, Made]]:
+    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones, to all cues or to those `about` something."""
+    rng, each = random.Random(f"frames {kind}{about}"), {}
+    for cue in [c for c in cues(kind) if re.search(about, c)]:
         for m in {m.text: m for m in MAKERS[kind](memory, cue, rng)}.values():
             if not only or m.way in only:
                 each.setdefault(m.way, {}).setdefault(cue, []).append(m)
@@ -134,13 +142,13 @@ def said(memory: Memory, kind: str, many: int) -> list[tuple[str, Made]]:
     return [(cue, a.made) for cue in asked for a in imagine(memory, kind, cue, IDEAL[kind], enough=min(EACH, max(1, many // len(asked))))]
 
 
-def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None, itself: bool = False) -> None:
+def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None, itself: bool = False, about: str = "") -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for kind in MAKERS:
         if only and kind not in only:
             (folder / f"{kind}.json").write_text("[]", encoding="utf-8")
             continue
-        made = said(memory, kind, many) if itself else sampled(memory, kind, many, (only or {}).get(kind, ()))
+        made = said(memory, kind, many) if itself else sampled(memory, kind, many, [w for w in (only or {}).get(kind, ()) if w], about)
         rows = [{"cue": cue, "text": m.text, "way": m.way, "strong": round(m.strong, 4), "clues": {c: round(x, 4) for c, x in m.clues.items()}} for cue, m in made]
         (folder / f"{kind}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
         print(kind, len(rows), "phrases,", len({r["way"] for r in rows}), "frames")
@@ -185,8 +193,9 @@ def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
         marks = {tuple(a): x for *a, x in json.loads(path.read_text(encoding="utf-8"))}
         for name in sorted({a[0] for a in asked}):
             of = {k: marks[a] for k, a in enumerate(asked) if a[0] == name and a in marks}
-            middle, wide = (0.0, 1.0) if what == "sense" or not of else (statistics.fmean(of.values()), statistics.pstdev(of.values()) or 1.0)
-            out += [(every[k][0], soft((x - middle) / wide), path.name.split(".")[1]) for k, x in of.items()]
+            judge = path.name.split(".")[1]
+            middle, wide = (CUT.get((judge, kind), 0.0), 1.0) if what == "sense" or not of else (statistics.fmean(of.values()), statistics.pstdev(of.values()) or 1.0)
+            out += [(every[k][0], soft((x - middle) / wide), judge) for k, x in of.items()]
     return out
 
 
@@ -253,12 +262,13 @@ def main() -> int:
     parser.add_argument("folder", type=Path)
     parser.add_argument("many", type=int, nargs="?", default=1000)
     parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME")
+    parser.add_argument("--about", default="", metavar="REGEX", help="only the cues in which this is found")
     parser.add_argument("--said", action="store_true", help="what the engine says itself to other cues")
     parser.add_argument("--memory", type=Path, default=MEMORY)
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     if args.what == "ask":
-        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said)
+        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said, args.about)
         lists(args.folder, SLOWER)
         return 0
     args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in learn(args.folder)), encoding="utf-8")
