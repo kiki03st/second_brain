@@ -198,8 +198,9 @@ def test_who_says_the_same_over_and_over_is_more_alike_and_the_words_of_the_ques
     near = creative_kinds.varied(creative_kinds.Kind(lines))
     assert all(near[name]["thinker"] > near[name]["people"] and near[name]["by question"][0] > 0 for name in ("in meaning", "in words"))
     assert near["in words"] == {"people": 0, "thinker": pytest.approx(0.5), "by question": [pytest.approx(0.5)]}  # of three pairs one has the bed in common, one the article
-    less = creative_kinds.varied(creative_kinds.Kind([x | {"question": "a bed"} for x in lines]))
-    assert less["in words"] is None  # without them the thinker has said one thing only
+    for question in ("a bed", "a room of beds"):
+        less = creative_kinds.varied(creative_kinds.Kind([x | {"question": question} for x in lines]))
+        assert less["in words"] is None  # without them the thinker has said one thing only
 
 
 def test_an_interval_holds_the_number_and_narrows_with_more_answers():

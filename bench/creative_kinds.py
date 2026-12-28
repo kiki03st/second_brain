@@ -37,6 +37,7 @@ from cr_sense import Asked
 from run_creative import OUT, memory
 
 from brain.calc.creative.kinds import imagine
+from brain.calc.creative.phrases import forms, words_of
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import tokens
 
@@ -169,9 +170,9 @@ def originality(kind: Kind, said: dict[Asked, float], works: Callable[[dict], fl
 
 def varied(kind: Kind) -> dict:
     """How alike two answers to one question are on the mean, 0 to 1: how near in meaning, and which share of the shorter one's words the other
-    has, too. The words of the question are left out. Who says the same over and over is near."""
+    has, too. The words of the question are left out in whatever form they come. Who says the same over and over is near."""
     m = memory()
-    said = {(whose, q): [[t for t in tokens(x["answer"]) if t not in tokens(q)] for x in kind.lines if x["whose"] == whose and x["question"] == q][:OWN]
+    said = {(whose, q): [[t for t in tokens(x["answer"]) if words_of(q).isdisjoint(forms(t))] for x in kind.lines if x["whose"] == whose and x["question"] == q][:OWN]
             for whose in ("people", "thinker") for q in kind.questions}
 
     def meaning(texts: list[list[str]]) -> list[float]:
