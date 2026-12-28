@@ -1457,3 +1457,67 @@ def test_the_second_model_is_asked_what_the_first_says_yes_to(stock, teachers):
     stock.table("long", "no")
     lines = [line for line in stock.TRIED.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
     assert lines == ["brick\tdoorstop:3.0/-8.2\that:-2.0\twall:-1.0", "stone\that:-2.0"]
+
+
+# ---- are its ideas as good as people's
+
+@pytest.fixture
+def good(tmp_path, monkeypatch, memory_file):
+    """The bench of the sixteenth round on two objects of the small memory, the second one the engine had learned about from people."""
+    pytest.importorskip("numpy")
+    import creative_good
+    import creative_useful
+
+    m = Memory(memory_file)
+    for module in (creative_good, creative_useful, blind_rating):
+        monkeypatch.setattr(module, "memory", lambda: m)
+    monkeypatch.setattr(cr_data, "SRC", tmp_path), monkeypatch.setattr(blind_rating, "scale", lambda: ""), monkeypatch.setattr(blind_rating, "former", lambda before, objects, n: {"brick": ["hat"]})
+    monkeypatch.setattr(creative_good, "commonest", lambda: [m.ids["cake"], m.ids["dog"]]), monkeypatch.setattr(creative_good.cr_fresh, "doings", lambda: frozenset())
+    monkeypatch.setattr(creative_good, "told", lambda: {"brick": {"a doorstop": 1.5, "use it as a wall": 1.0, "hat for a dog": 4.5, "an anvil": 3.0}, "stone": {"paperweight": 2.0, "a hammer": 3.0}})
+    for name, value in {"OBJECTS": ["brick", "stone"], "CLEAN": ["brick"], "HEARD": 2, "CROWD": 2, "FIXED": 1, "FIRST": 3, "OWN": 2}.items():
+        monkeypatch.setattr(creative_good, name, value)
+    return creative_good
+
+
+def test_the_list_holds_what_everybody_said_and_not_who(good):
+    good.draw(None)
+    folder = blind_rating.folder("good")
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+    from_ = collections.Counter(source for k in key for source in {s for s, _ in k["from"]})
+    assert from_["named"] == 6 and from_["people"] == 4 and from_["the fixed list"] == 2 and from_["the engine before"] == 1 and from_["thinker"] >= 2
+    lines = [line.split("\t") for line in (folder / "list.tsv").read_text(encoding="utf-8").splitlines()]
+    assert [(object, text) for _, object, text in lines] == [(k["object"], k["text"]) for k in key] and all(len(line) == 3 for line in lines)
+    asked = json.loads((folder / "original.json").read_text(encoding="utf-8"))
+    alone = {(k["object"], k["text"]) for k in key if {s for s, _ in k["from"]} == {"named"}}
+    assert {(o, t) for _, o, t in asked} == {(k["object"], k["text"]) for k in key} - alone  # of these people's own marks tell
+
+
+def mark_good(good, says, new):
+    folder = blind_rating.folder("good")
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+    (folder / "rater_it.tsv").write_text("".join(f"{n}\t{int(says(k))}\t0.0\n" for n, k in enumerate(key, 1)), encoding="utf-8")
+    (folder / "original.out.json").write_text(json.dumps([["uses", k["object"], k["text"], new(k)] for k in key]), encoding="utf-8")
+    return key
+
+
+def test_ideas_are_held_against_answers_by_whether_they_work_and_how_original_they_are(good):
+    """Every idea of the engine works and is original, and none of people's answers does or is."""
+    good.draw(None)
+    ours = lambda k: any(s == "thinker" for s, _ in k["from"])
+    key = mark_good(good, ours, lambda k: 5.0 if ours(k) else 1.0)
+    also = sum(ours(k) for k in key if any(s == "people" for s, _ in k["from"])) / 4  # the thinker may say word by word what somebody wrote
+    got = good.read(["it"])
+    assert got["lines, objects, untaught"][1:] == [2, 1] and got["raters"] == ["it"]
+    ahead = got["all objects"]["minus people"]["thinker"]
+    assert ahead["works"][0] == pytest.approx(1 - also) and ahead["works and is more original than people's mean answer"][0] == pytest.approx(1 - also) and also < 0.5
+    assert got["all objects"]["by source"]["thinker"]["lines"] <= 2 * 2  # the first ideas only
+    assert got["those it had learned nothing about from people"]["by source"]["people"]["lines"] == 2
+
+
+def test_what_the_thinker_picks_is_worth_what_the_answers_that_name_it_are(good):
+    """Good is what works and what people themselves found more original than their mean answer, whatever the judge says."""
+    good.draw(None)
+    mark_good(good, lambda k: k.get("thing") != "doorstop", lambda k: float(len(k["text"])))
+    named = good.read(["it"])["named"]
+    assert named["things named, objects"] == [4, 1]  # the other object had taught the engine
+    assert named["good"]["all things people named"][0] == pytest.approx(2 / 4)  # "hat" and "anvil" work and are above 2.5
