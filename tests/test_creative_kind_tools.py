@@ -97,6 +97,20 @@ def test_out_of_the_counts_comes_what_is_done_and_who_does_it(tmp_path, world_fi
     assert set(first("in", "umbrella")) == {"shirt", "cat"} and first("on", "umbrella") == ["shirt"]
 
 
+def test_who_does_a_deed_to_what_is_told_together_where_it_is_typical(world_file):
+    """Everybody does all three deeds to something, but only four do each most of the time, and each of them to one thing."""
+    memory = Memory(world_file)
+    nouns, verbs = [w for w, i in memory.ids.items() if (memory.conc[i] or 0) >= 4 and (memory.noun[i] or 0) >= 0.5 and " " not in w][:24], ["fold", "steal", "clean", "work"]
+    e = count_deeds.Events.__new__(count_deeds.Events)
+    rows = [(k + 1, k // 4 + 1, 0, k + 13, 400) for k in range(12)] + [(k + 1, (k // 4 + 1) % 3 + 1, 0, 13, 9) for k in range(12)] + [(1, 1, 0, 1, 90)]
+    e.who, e.verb, e.small, e.whom, e.n = (np.array(c, np.int64) for c in zip(*rows))
+    e.all, e.several = 1e5, np.zeros(count_deeds.N)
+    out = count_deeds.deeds(memory, nouns, verbs, e, {v: count_deeds.collections.Counter({"3" if v == "clean" else "2": 5}) for v in verbs})
+    told = {act: {x.rsplit(":", 1)[0] for x in out["how", act]} for act in verbs[:3]}
+    assert told["steal"] == {f"{nouns[k]} {nouns[k + 12]}" for k in range(4, 8)}  # not what everybody does now and then, and nobody does it to themselves
+    assert len(told["clean"]) == 4 and ("done", nouns[20]) not in out  # "clean" is more often no verb, but in such a sentence it is one
+
+
 # ---- what brings about what
 
 def sentence(cause, effect, sources):

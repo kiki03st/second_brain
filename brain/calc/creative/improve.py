@@ -4,28 +4,37 @@
 A thing is changed in ways inventors change things (source: design): it gets a part of something else, does a second job, is made of
 another stuff, becomes as big or as small as something else, does something when one uses it, runs on something odd, is made for somebody
 else, or is crossed with what looks like it. For a purpose the same is done to the things that have to do with it, and what is asked for
-is left to an animal, a robot, a game, or whoever gets something for it.
+is left to an animal, a robot, a game, or whoever gets something for it. And a deed that would serve it is taken over from where it is
+done already: "a street that melts snow the way salt melts ice".
 """
 
 import random
+from collections.abc import Sequence
+from functools import lru_cache
+from itertools import pairwise
 
 from brain.calc.creative import uses
 from brain.calc.creative.forms import an, does, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ARTIFACT, FOOD, OWN, acts, animals, around, big, cast, clean, countable, far, heads, known, lookalikes, more, named, noun, one, plain,
+from brain.calc.creative.stage import (ARTIFACT, BODY, FOOD, NATURE, OWN, PLANT, STUFF, WEATHER, acts, animals, around, big, cast, clean, countable, far, heads, known, lookalikes, more, named, noun, one, plain,
                                        root, some, tales, tied, with_it)
 from brain.calc.creative.think import IDEAL
-from brain.calc.creative.words import GRAMMAR, tokens
+from brain.calc.creative.words import GRAMMAR, UNSAID, tokens
 
 OPENING = frozenset("a the some develop find think design invent create make suggest ways way ideas idea how help".split())  # before the "to" of a purpose
 MENDED = 10  # so many things that have to do with a purpose are changed
 HAPPENS = 0.8  # what goes with the thing to be done, a pan with cooking, is as near as this
+MUCH = 0.5  # deeds as near in meaning as this come to much the same, climbing stairs to mounting them
+KEPT = {"cool": "cool", "warm": "warm", "clean": "clean", "dry": "dry", "safe": "protect", "quiet": "hush", "bright": "light"}  # to keep something so is to do that to it
 OWN_PART = 0.42  # what is so near in meaning belongs to it anyway: legs to a bench
+LIKE = (BODY, NATURE, STUFF, WEATHER)  # besides things and beings these do deeds one can liken something to: snow muffles sounds
+FAINT, STATE = (7, 9, 10, 15, 23, 28), 26  # what one cannot well picture to be done something to: qualities, thoughts, what is said, places, amounts and times
 SERVING = ("does", "runs on", "made of", "with", "second job", "folds out", "big", "crossed")  # changes of a thing that may serve a purpose; a bin as small as a pea serves none
 PLAINER = tuple(tuple(x.split(": ")) for x in named("plainer"))
 FOR = frozenset("help encourage make let allow enable teach get motivate promote support".split())  # what comes after it is to be done
-AGAINST = frozenset("stop prevent avoid reduce fight discourage against lower".split())  # what comes after it is to be stopped
+AGAINST = frozenset("stop prevent avoid reduce fight discourage against lower remove eliminate eradicate minimize combat tackle limit restrict overcome cure ease relieve".split())  # what comes after it is to be stopped
+BEFORE = frozenset("of from to with at in on into onto by for about over under without off out up down away".split())  # what one does something to does not begin with these
 VAGUE = frozenset("way idea amount number system use improve reduce increase help make develop people person space place city help public design risk source efficiency many can".split())
 
 
@@ -134,19 +143,70 @@ def wanted(memory: Memory, text: str) -> list[tuple[str, str, bool]]:
         verb = root(memory, w)
         if verb is None or w in GRAMMAR or w.endswith("s") or w.endswith("ing") and words[k - 1 : k] in (["with"], ["of"], ["the"], ["a"], ["make"]) or memory.noun[verb] >= 0.6 or memory.texts[verb] in VAGUE or not memory.deeds("taker", memory.texts[verb]):
             continue
-        name, known_ = [], None
-        for after in words[k + 1:k + 6]:
-            i = noun(memory, after)
-            if after in OWN.values():
-                continue
-            if known_ is not None and (i is None or after in GRAMMAR or memory.noun[i] <= 0.6):
-                break
-            name.append(after)
-            if after not in GRAMMAR and i is not None and memory.noun[i] > 0.6:
-                known_ = i
-        if known_ is not None and memory.conc[known_] > 2.4 and known_ not in memory.out("pair", verb):  # "blind people" is nothing one does
-            out.append((memory.texts[verb], " ".join(name), wish))
+        name, i = first_named(memory, words[k + 1:])
+        if i is not None and memory.conc[i] > 2.4 and i not in memory.out("pair", verb):  # "blind people" is nothing one does
+            out.append((memory.texts[verb], name, wish))
     return list(dict.fromkeys(out))
+
+
+def first_named(memory: Memory, words: Sequence[str]) -> tuple[str, int | None]:
+    """What the words begin with, "bicycles" or "their old shopping bags", and what it is."""
+    name, known_ = [], None
+    for w in words[:5]:
+        i = noun(memory, w)
+        if w in OWN.values():
+            continue
+        if w in BEFORE or known_ is not None and (i is None or w in GRAMMAR or memory.noun[i] <= 0.6):
+            break
+        name.append(w)
+        if w not in GRAMMAR and i is not None and memory.noun[i] > 0.6:
+            known_ = i
+    return " ".join(name), known_
+
+
+@lru_cache(maxsize=4096)
+def elsewhere(memory: Memory, act: str) -> tuple[tuple[float, int, int], ...]:
+    """Who or what does the deed elsewhere, and to what, the most telling first: bees collect pollen, a curtain blocks light."""
+    out = []
+    for both, w in memory.deeds("how", act).items():
+        who, what = (memory.ids[t] for t in both.split(" "))
+        clear = memory.conc[what] > 3.9 and memory.cat[what] not in FAINT or memory.cat[what] == STATE and memory.conc[what] > 3.4 or memory.texts[what] in named("sensed")
+        if clear and memory.texts[what] not in UNSAID and memory.texts[what] not in named("stored") and (who in cast(memory) or plain(memory, who) or memory.cat[who] in LIKE):
+            out.append((min(1.0, w / 3), who, what))
+    return tuple(sorted(out, key=lambda x: (-x[0], x[1:])))
+
+
+def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) -> list[tuple[float, str, str, int]]:
+    """Deeds that would serve the purpose and that somebody or something does elsewhere: how surely each does, what it is, and to what. Against
+    noise one can do what texts say is done against it, and what carries does much the same as what hauls."""
+    out: dict[tuple[str, int], tuple[float, str]] = {}
+    words, serves = tokens(aim(text)), {a: frozenset(told.split(", ")) for a, told in (x.split(": ") for x in named("serves"))}
+    if words[:1] == ["keep"] and (k := next((k for k, w in enumerate(words) if w in KEPT), 0)):  # to keep a room cool is to cool it
+        deeds = [*deeds, (0.9, KEPT[words[k]], " ".join(words[1:k]))]
+
+    def add(act: str, name: str, w: float, x: int) -> None:
+        if act not in VAGUE | FOR | AGAINST | frozenset(named("vague")) and elsewhere(memory, act):
+            sure, said = out.get((act, x), (0.0, ""))
+            out[act, x] = max(sure, w), max(said, name, key=len)  # "birds from windows" says more than "birds"
+
+    away = words[:1] == ["keep"] and "away" in words  # to keep birds away is to chase them away
+    for k, w in enumerate(words):
+        better = w in named("more_of")
+        name, x = first_named(memory, words[k + 1:]) if w in AGAINST or better or away and k == 0 else ("", None)
+        for act, told in memory.deeds("done", memory.texts[x]).items() if x is not None else ():
+            if act in named("toward" if better else "against"):
+                add(act, name, min(1.0, told / 4), x)
+    for w, act, name in deeds:
+        x, verb = first_named(memory, tokens(name))[1], memory.ids.get(act)
+        if x is None or act in FOR | AGAINST or act in named("more_of"):
+            continue
+        add(act, name, w, x)
+        for other in memory.deeds("done", memory.texts[x]):
+            i = memory.ids.get(other)
+            close = max(MUCH if other in serves.get(act, ()) else 0.0, memory.near(i, verb) if None not in (i, verb) else 0.0)
+            if other != act and close >= MUCH and other not in named("against"):
+                add(other, name, w * close, x)
+    return [(sure, act, name, x) for (act, x), (sure, name) in out.items()]
 
 
 def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
@@ -172,11 +232,12 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     beasts, helpers, beings, written = animals(memory), known(memory, named("helpers")), tales(memory), {noun(memory, w): w for w in tokens(text)}
     posts = [i for i in rank if memory.cat[i] == ARTIFACT and countable(memory, i) == "one"][:8]  # things that could tell or do something there
     asked, whole = wanted(memory, text), aim(text)
+    parts = {i for a, b in pairwise(tokens(text)) if (i := noun(memory, a)) in things and noun(memory, b) in things}  # food waste is no food
     deeds = [(1.0, act, name) for act, name, wish in asked if wish and f"{act} {name}" != whole.lower()]
     if " " in whole:
         deeds.append((0.9, *whole.split(" ", 1)))
     cared = {noun(memory, name.split(" ")[-1]) for _, name, wish in asked if wish}  # what one saves one need not fetch as well
-    for h in [h for h in things if countable(memory, h) == "mass" and h not in cared] or (things[:1] if not deeds else ()):  # one can set to work on litter or on energy
+    for h in [h for h in things if countable(memory, h) == "mass" and h not in cared and h not in parts] or (things[:1] if not deeds else ()):  # one can set to work on litter or on energy
         name = written.get(h, more(memory, h))
         chores = [(w, a) for w, a in acts(memory, h) if a.split(" ")[0] in named("chores") or a in named("chores")]
         deeds += [(w, a, name) for w, a in chores[:6]]
@@ -211,6 +272,23 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             put("shaped", f"{one(memory, i)} shaped like {one(memory, beast)} that thanks everybody who {does_it}", (i, beast, *target), 0.7 * w * near[i], fit=w, whole=all_, sure=near[i], far=far(memory, beast, things))
         for beast in some(rng, helpers, 2):
             put("robot", f"a robot {memory.texts[beast]} that {does_it}", (beast, *target), 0.9 * w, fit=w, whole=all_, far=far(memory, beast, things))
+    who_else = set(cast(memory))
+    for w, act, name, x in mending(memory, text, deeds):
+        it = with_it(act, name)
+        for typical, who, what in elsewhere(memory, act)[:8]:
+            if who == x or what in (x, who) or who in things:
+                continue
+            clues = {"sure": w, "typical": typical, "near": max(0.0, memory.near(what, x)), "far": far(memory, who, things)}
+            alone_ = countable(memory, who) == "mass"
+            usual = with_it(act, more(memory, what))
+            for post in some(rng, posts, 2):
+                if post not in (who, what, x):
+                    at = {**clues, "post": near[post], "big": float(big(memory, post))}
+                    put("like", f"{one(memory, post)} that {does(it)} the way {more(memory, who)} {does(usual) if alone_ else usual}", (post, who, what), w * typical * near[post], **at)
+                    if memory.cat[who] in (ARTIFACT, FOOD, PLANT) or who in beasts:
+                        put("helped", f"{one(memory, post)} with {more(memory, who)} that {does(it) if alone_ else it}", (post, who), w * typical * near[post], **at)
+            if who in who_else:
+                put("instead", f"{more(memory, who)} that {it} instead of {more(memory, what)}", (who, what), w * typical, **clues)
     if whole:
         verb, *rest = whole.split(" ", 1)
         sense = {i for w in tokens(whole) if w not in GRAMMAR and w not in VAGUE and (i := plainly(memory, w)) is not None}

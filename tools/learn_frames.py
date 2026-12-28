@@ -53,7 +53,10 @@ CUES = {
         The fountain is full of coins.; The statue has moved.; The candles never go out.; The boats on the lake are stuck.; The children in the village are silent.""",
     "improve": """umbrella;chair;backpack;bicycle;teddy bear;bathtub;fork;tent;alarm clock;shoe;suitcase;lamp;desk;hat;bucket;Develop ideas to make school lunches healthier.;Develop ideas to save water at home.;
         Develop ideas to help old people carry their shopping.;Develop ideas to make waiting at the airport less boring.;Develop ideas to protect birds from windows.;Develop ideas to keep a kitchen clean.;Develop ideas to make children read books.;
-        Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to make hospitals friendlier.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.""",
+        Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to make hospitals friendlier.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
+        Develop ideas to get rid of mosquitoes in summer.;Develop ideas to keep a room cool.;Develop ideas to clean a dirty lake.;Develop ideas to keep birds away from an airport.;Develop ideas to collect rain.;Develop ideas to help people climb mountains.;
+        Develop ideas to stop dust from getting into a house.;Develop ideas to fight weeds in a garden.;Develop ideas to reduce the smell of a stable.;Develop ideas to remove snow from streets.;Develop ideas to help people find lost keys.;
+        Develop ideas to protect a village from floods.""",
     "poem": "winter friendship hope anger music rain silence fear home love freedom time sleep summer war patience luck truth hunger night".split(),
     "story": """ladder-honey-sleep key-ocean-laugh violin-snow-hide clock-soup-dance shoe-moon-steal bridge-secret-whisper king-potato-fly candle-map-run hat-thunder-swim mirror-bread-forget bell-shadow-climb egg-train-cry
         umbrella-desert-wait button-star-paint letter-goat-drive tower-milk-jump doctor-kite-dig garden-robot-sing boat-pillow-argue wind-spoon-win silence-bakery-borrow

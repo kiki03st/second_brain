@@ -274,7 +274,7 @@ def test_what_is_to_be_stopped_sets_off_an_alarm_and_what_is_to_be_done_a_reward
 
 @pytest.mark.parametrize("text, aim", [
     ("Develop as many design ideas as you can to help blind people cook.", "help blind people cook"), ("ways to keep a kitchen clean", "keep a kitchen clean"), ("Reduce the Litter!", "reduce the Litter"),
-    ("Make trains faster and reduce the noise.", "make trains faster"), ("umbrella", ""), ("a map to the castle", ""),
+    ("Make trains faster and reduce the noise.", "make trains faster"), ("Ways to get rid of litter", "remove litter"), ("umbrella", ""), ("a map to the castle", ""),
 ])
 def test_what_is_to_be_done_in_the_words_of_the_purpose(text, aim):
     assert improve.aim(text) == aim
@@ -294,6 +294,28 @@ def test_a_purpose_without_things_is_served_all_the_same(world):
 def test_how_people_are_won_for_a_purpose(world, way, said):
     told = by_way(made(world, "improve", "Reduce the litter."))["goal " + way]
     assert told and not [text for text in told if not re.fullmatch(said, text)]
+
+
+def test_what_serves_a_purpose_is_done_as_somebody_does_it_elsewhere(world_file, alter):
+    """Crows pick up candles, and litter is what texts say is picked up: so a bin may pick up litter the way crows do it, or have crows that do."""
+    m = Memory(alter(world_file, "insert into deed values ('how', 'pick up', 'crow candle', 3.3), ('how', 'open', 'crow umbrella', 3.0), ('how', 'pick up', 'crow nightmare', 3.3)"))
+    ways = by_way(made(m, "improve", "Reduce the litter."))
+    assert ways["goal like"] == {"a bin that picks up the litter the way crows pick up candles"}  # nobody can picture that a nightmare is picked up, and litter one does not open
+    assert ways["goal helped"] == {"a bin with crows that pick up the litter"} and ways["goal instead"] == {"crows that pick up the litter instead of candles"}
+    assert improve.mending(m, "Reduce the litter.", [(0.9, "reduce", "the litter")]) == [(1.0, "pick up", "the litter", m.ids["litter"])]
+    assert not improve.mending(m, "Reduce the sleep.", [(0.9, "reduce", "the sleep")])
+
+
+@pytest.mark.parametrize("purpose, act, name", [("Keep a closet clean.", "clean", "a closet"), ("Keep the litter away from the castle.", "pick up", "the litter"), ("Get rid of litter.", "pick up", "litter")])
+def test_to_keep_something_clean_is_to_clean_it_and_to_be_rid_of_it_is_to_pick_it_up(world_file, alter, purpose, act, name):
+    m = Memory(alter(world_file, "insert into deed values ('how', 'pick up', 'crow candle', 3.3), ('how', 'clean', 'bathtub shirt', 3.0)"))
+    aim = improve.aim(purpose).split(" ", 1)
+    assert (act, name) in {(a, n) for _, a, n, _ in improve.mending(m, purpose, [(0.9, *aim)])}
+
+
+@pytest.mark.parametrize("words, name", [("bicycles", "bicycles"), ("their old shirts in the closet", "old shirts"), ("of litter", ""), ("away from the castle", "")])
+def test_what_a_deed_is_done_to_stands_right_after_it(world, words, name):
+    assert improve.first_named(world, words.split())[0] == name
 
 
 def test_what_is_looked_after_need_not_be_collected_as_well(world):

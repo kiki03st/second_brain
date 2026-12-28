@@ -3,12 +3,13 @@
     python tools/count_deeds.py          needs numpy, a C compiler, curl, the memory and the sources of `build_creative.py`
 
 Streams `FILES` of the 1,024 files of C4 (allenai/c4, English) through `events.c`, which knows sentences such as "the dog chewed up
-my shoe". Nothing of the text is stored. Out of the counts come ten lists:
+my shoe". Nothing of the text is stored. Out of the counts come eleven lists:
 
     done     what is done with a thing             does     what somebody or something does      in      what is in or on a thing
     taker    what a deed is done to                doer     who does a deed                      for     what a thing is for
     deed     what one of the living does to what   with     what is told of with one of them     served  what is used for a deed
     on       of what is in or on a thing, what is oftener on it
+    how      who or what does a deed, and to what, both in one sentence: bees collect pollen
 
 and two more: `job`, what persons one works as, and `several`, how often a thing is told of in the plural. How telling a pair is comes
 from how much oftener it was seen than its two halves would meet by chance, in natural logarithm, less where it was seen seldom.
@@ -38,7 +39,7 @@ from emit import CACHE
 
 from brain.calc.creative import forms, stage
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.words import GRAMMAR, UNSAID
+from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES, WORKERS = 340, 3
@@ -138,6 +139,12 @@ def added(key: np.ndarray, n: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return key[first], np.add.reduceat(n, first)
 
 
+def summed(key: np.ndarray, n: np.ndarray) -> np.ndarray:
+    """For every one how often its key was seen in all."""
+    _, of = np.unique(key, return_inverse=True)
+    return np.bincount(of, n)[of]
+
+
 def groups(key: np.ndarray) -> Iterator[tuple[int, np.ndarray]]:
     order = np.argsort(key, kind="stable")
     key = key[order]
@@ -205,6 +212,19 @@ def deeds(memory: Memory, nouns: list[str], verbs: list[str], e: Events, meant: 
     strong = np.log(n * e.all / (by_who[a] * by_verb[v])) * np.log1p(n) / 4
     for k, i in groups(a):
         put("deed", noun[k], ((strong[j], f"{phrase(v[j], s[j])} {noun[b[j]]}") for j in i), 40)
+    pictured = flags(i for i in said if (memory.conc[ids[noun[i]]] or 0) >= 4 and (memory.noun[ids[noun[i]]] or 0) >= 0.5 and noun[i] not in PERSONS)
+    telling_verb = ~flags((0, *(deed[v] for v in GENERAL if v in deed)), V)  # "clean" too, which is more often no verb
+    a, v, s, b, n = e.together(("who", "verb", "small", "whom"), pictured[e.who] & is_noun[e.whom] & telling_verb[e.verb] & kept[e.small] & (e.who != e.whom), 8)
+    act, told = v * 64 + s, float(n.sum())
+    all_, own, usual = np.bincount(act, n), summed(a * (V * 64) + act, n), summed(act * N + b, n)
+    typical = np.minimum(np.log(own * told / (np.bincount(a, n, N)[a] * all_[act])), np.log(n * all_[act] / (own * usual)))  # of who does it, and to what
+    strong = np.where(typical > 1, np.minimum(typical, 3) * np.log1p(n) / 4, 0)
+    for k, i in groups(act):
+        name, first = phrase(k // 64, k % 64), {}
+        for j in sorted(i, key=lambda j: (-strong[j], b[j])):  # what each of them does it to first of all; a popsicle stick is no popsicle that sticks
+            if ids.get(name) not in memory.out("comp", ids[noun[a[j]]]):
+                first.setdefault(int(a[j]), j)
+        put("how", name, ((strong[j], f"{noun[a[j]]} {noun[b[j]]}") for j in first.values()), 14, 6)
     a, b, n = e.together(("who", "whom"), is_live[e.who] & is_solid[e.whom] & (e.verb > 0), 5)
     strong = telling(n, by_who[a], by_whom[b])
     for k, i in groups(a):

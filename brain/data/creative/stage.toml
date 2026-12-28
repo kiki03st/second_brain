@@ -240,12 +240,13 @@ dear = "castle ship island house airplane elephant zoo circus football_team ligh
 # how a purpose begins, and no name of a thing does
 purposes = """
 reduce increase improve help save make develop create design invent build find prevent stop protect encourage teach keep get give allow enable ensure provide solve fight avoid lower raise boost promote support change turn use
-clean collect bring attract motivate persuade convince cut fix
+clean collect bring attract motivate persuade convince cut fix remove eliminate eradicate discourage minimize maximize warn remind carry catch scare cheer comfort entertain inform heal cure ease relieve repair renew decorate
+connect rescue replace limit restrict tackle overcome combat simplify strengthen preserve conserve restore revive sustain organize shorten hide lift climb move wake
 """
 # what is thrown away: for a purpose about it things may be made of what one can eat
 # how one would say it who wants it done
 plainer = """
-increase the use of: make people use more; encourage the use of: make people use more; promote the use of: make people use more; reduce the use of: make people use less; reduce the amount of: reduce;
+get rid of: remove; increase the use of: make people use more; encourage the use of: make people use more; promote the use of: make people use more; reduce the use of: make people use less; reduce the amount of: reduce;
 reduce the risk of: prevent; reduce the danger of: prevent; reduce the number of: reduce; improve the efficiency of: speed up; increase the efficiency of: speed up; improve the quality of: improve;
 increase the amount of: increase; raise awareness of: remind people of; raise awareness about: remind people of
 """
@@ -272,6 +273,27 @@ sings; tells a joke; applauds; plays music; lights up; changes color; purrs; say
 alarms = "screams; whistles; rings; takes a picture; turns red; sings; sprays water; calls your mother; plays loud music; honks"
 fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee; sugar; heartbeats; waves"
 helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
+# what one may do against what there should be less of
+against = """
+absorb; ban; block; block out; bury; burn; catch; chase; chase away; clean; clean up; clear; collect; crush; cure; dampen; deaden; digest; dissolve; drown; drown out; ease; eat; fend off; filter; filter out;
+gather; halt; hush; keep out; lessen; mask; melt; muffle; pick up; prevent; quench; relieve; remove; repel; scare; scare away; shrink; silence; slow; soak up; soften; soothe; stop; suck up; suppress; swallow; sweep;
+sweep up; tame; trap; pull; uproot; smother; lick; vacuum up; shovel; haul away; scrape; dodge; bury; outsmart; hunt; hypnotize; disperse; divert; drain; pump out; tune out; vacuum; ward off; wash away; wash off; wipe; wipe off; wipe out; recycle; compost; bounce; calm; chew; guard; hold; hold back; push back; stamp out; untangle; unclog; extinguish; douse
+"""
+# what one may do with what there should be more of, after such a word
+more_of = "increase improve create produce generate save promote boost support spread share enjoy use"
+toward = """
+harness; generate; store; conserve; collect; harvest; capture; produce; spread; gather; pump; deliver; carry; transmit; conduct; distribute; supply; catch; trap; feed; grow; plant; attract; recycle; absorb;
+reflect; concentrate; filter; purify; refresh; ignite; spark; nourish; water; sow; share; pour; channel; release; emit; multiply; stimulate; strengthen; warm; brighten; light; clean; guard; protect
+"""
+# deeds that serve a more general one
+serves = """
+clean: sweep, wash, lick, brush, wipe, scrub, polish, rinse, filter, vacuum, mop, dust; carry: haul, transport, lift, pull, lug, push, cart, tow; protect: guard, shield, cover, hide, scare away, watch, scare;
+find: catch, detect, smell, trap, attract, spot, sniff; teach: guide, feed, coach, lead; keep: store, hold, guard, protect, trap; cook: heat, stir, roast, boil, grill; cool: fan, freeze, chill; warm: heat;
+feed: water, nourish; meet: attract, gather, greet, lure, catch, invite; make: attract, gather, invite, lure; climb: mount, scale; read: devour, digest, swallow; learn: absorb, digest, swallow; cross: bridge, jump
+"""
+vague = "keep stuff get eliminate minimize maximize optimize handle manage lose mean provide require offer include involve affect cause feature"  # what they do can be anything
+stored = "data information statistics content image file website email message"  # where they are, a cookie is no biscuit and a cell no part of a body
+sensed = "sound noise odor smell stench glare color taste light heat warmth cold oxygen sweat"  # one cannot touch it, and still can picture that something is done to it
 vermin = "mosquito cockroach tick flea fly louse maggot worm leech snake spider rat"  # nobody wants a machine to work the way they do
 prized = "most beautiful; strangest; longest; softest; heaviest; loudest"  # what there could be a contest for
 garments = "hat scarf glove raincoat helmet ribbon sweater sock cape umbrella"  # what one could put on whatever is new
