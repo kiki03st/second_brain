@@ -48,10 +48,11 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
     top = [w for w in sorted(who, key=lambda w: (-sure.get(w, 0.0), w))[:14] if sure.get(w, 0.0) > 0.05]
     has = known(memory, named("has"))
     fit = {p: sure.get(p, 0.0) + 0.5 * max(0.0, memory.near(q, p)) for p in has}
+    grown = known(memory, named("grown"))
     for p in sorted(has, key=lambda p: (-fit[p], p))[:12]:
         for w in dict.fromkeys(top + some(rng, who, 10)):
             tie = tied(memory, w, p)
-            if memory.cat[p] == BODY and tie < 0.15 and memory.cat[w] != ANIMAL:
+            if (p in grown and tie < 0.4) or (memory.cat[p] == BODY and tie < 0.15 and memory.cat[w] != ANIMAL):  # no cobra has a feather
                 continue
             out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[p]}", "belonging", (w, p), (fit[p] + 0.6 * sure.get(w, 0.0)) * (0.4 + 0.6 * tie) * 0.5 + 1e-6,
                             {"sure": min(1.0, fit[p]), "who": sure.get(w, 0.0), "tie": tie, "far": far(memory, w, (q,)), **told(p)}))

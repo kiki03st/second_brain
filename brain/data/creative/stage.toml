@@ -185,6 +185,8 @@ has = """
 fur belly ear tail nose paw tongue breath skin feather beard hair hand foot heart eye voice shell teeth wing hug kiss stomach armpit cheek lip toe sneeze snore yawn shadow dream sock shoe boot hat
 pillow blanket coat scarf glove sweater slipper underwear towel shirt nest cave bed crown cloak armor lunch dinner birthday_cake garbage bathtub toilet toothbrush umbrella imagination
 """
+# of these what only some have
+grown = "fur tail paw feather shell wing"
 # how one may do what one always does
 how = "under water; in space; with your feet; in the dark; upside down; with your eyes closed; on the moon; in a storm; backwards; without hands; in your sleep; on horseback; with one finger"
 # what one can fill with anything, and how much that takes
@@ -303,6 +305,10 @@ liked = """
 earlier life: {whom} was {a_beast} in an earlier life; language: {whom} speaks their language; feeds: {whom} feeds them {foods} in secret; pockets: {whom} keeps {foods} in every pocket;
 bedtime: {whom} tells them bedtime stories at night; disguise: {whom} is really {a_beast} in disguise; foundling: {whom} was raised by {beasts}; sings: {whom} sings to them when nobody is looking;
 saved: {whom} once saved {a_beast} from {a_foe}; dances: {whom} has taught them to dance; chief: {whom} is secretly the king of the {beasts}; old friend: {whom} looks like {a_being} they used to know
+"""
+# from whom somebody has to be saved
+foes = """
+wolf bear snake lion tiger shark eagle vulture hyena jaguar panther crocodile coyote cougar bull scorpion rattlesnake dragon troll ogre giant monster witch vampire pirate burglar volcano flood avalanche
 """
 # why something is liked that does not live
 liked_thing = """

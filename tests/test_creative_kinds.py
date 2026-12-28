@@ -132,6 +132,14 @@ def test_nobody_real_no_country_and_no_kind_of_people_is_named_for_being_so(worl
     assert {text.split("'s ")[1] for text in ways["somebody's"]} == {"mistake"}
 
 
+def test_only_who_has_wings_has_huge_ones(world_file, alter):
+    """What not every animal has is said of those only that the memory ties to it."""
+    m = Memory(alter(world_file, "insert into word select 930, 'wing', 1, 8, 3.0, 4.8, zeroblob(length(vec)) from word where text = 'candle'", "insert into edge select 'as', q.id, 930, 90 from word q where q.text = 'huge'",
+                     "insert into edge select 'as', q.id, w.id, 90 from word q, word w where q.text = 'huge' and w.text in ('crow', 'cat')", "insert into edge select 'part', w.id, 930, 1.0 from word w where w.text = 'crow'"))
+    owners = {text.split("'s ")[0] for text in by_way(made(m, "so", "huge"))["belonging"] if text.endswith("'s wing")}
+    assert owners == {"a crow"}
+
+
 def test_an_odd_thing_happens_to_who_tells_it_or_they_only_dreamt(world):
     ways = by_way(made(world, "next", "When she opened her closet..."))
     assert "a cat woke up, and it had all been its dream" in ways["dreams"] and {"she turned into a crow", "she turned into a whale"} <= ways["became"]
@@ -377,6 +385,11 @@ def test_whoever_is_liked_was_one_of_them_in_an_earlier_life(world):
     assert ways["liked earlier life"] == {"the nurse was a cat in an earlier life"} and ways["liked chief"] == {"the nurse is secretly the king of the cats"}
     assert "liked language" in ways and "spell" in ways and {"order", "plan", "signal", "bet", "party"}.isdisjoint(ways)
     assert all(re.fullmatch(r"the nurse feeds them \w+ in secret", text) for text in ways["liked feeds"])
+
+
+def test_somebody_is_saved_only_from_what_is_dangerous(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 931, 'wolf', 1, 5, 3.0, 4.8, vec from word where text = 'cat'"))
+    assert by_way(made(m, "why", "All cats love the new nurse. Why?"))["liked saved"] == {"the nurse once saved a cat from a wolf"}
 
 
 @pytest.mark.parametrize("way, words", why.LIKED + why.LIKED_THING)

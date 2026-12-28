@@ -377,7 +377,7 @@ def by_liking(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
     """Why they like whom or what they like."""
     beast = what.x if what.x in what.living else what.living[0]
     foods = [i for i, _ in fond_of(memory, beast)[:8]] or list(known(memory, named("eaten")))
-    pools = {"{foods}": foods, "{a_foe}": some(rng, [i for i in animals(memory) if i != beast], 6), "{a_being}": guests(memory, beast, 3, rng)}
+    pools = {"{foods}": foods, "{a_foe}": some(rng, [i for i in known(memory, named("foes")) if i != beast], 6), "{a_being}": guests(memory, beast, 3, rng)}
     fixed = {"whom": what.liked, "a_beast": one(memory, beast), "beasts": more(memory, beast)}
     for way, words in LIKED if what.alive else LIKED_THING:
         of = next((k for k in pools if k in words), None)
