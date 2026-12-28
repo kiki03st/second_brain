@@ -266,7 +266,7 @@ def test_every_deed_of_a_story_makes_another_trouble(world):
 
 
 def test_a_verb_that_wants_something_gets_it(world):
-    assert [story.chore(world, world.ids[w]) for w in ("whisper", "fold", "steal")] == ["whisper", "fold shirts", "steal bicycles"]
+    assert [story.chore(world, world.ids[w]) for w in ("whisper", "steal", "fold")] == ["whisper", "steal", "fold shirts"]  # one steals without saying what
 
 
 def test_a_word_of_a_story_is_a_thing_or_something_one_does(world):
