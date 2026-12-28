@@ -86,7 +86,7 @@ The other ten answer what tests of creativity ask besides, by the same process: 
 that was begun ("When I opened my closet..."), `whatif` says what would happen if there were no more of something, if somebody could
 suddenly do, be or have something ("What if cats could talk?") or if something were made of something else, `ask` asks questions about a thing, `why` guesses what may be behind something odd ("The river has turned red."), `improve`
 makes a thing better, or invents something for a purpose ("Develop ideas to save water at home."), `poem` writes four lines that
-rhyme, `story` a little story with given words, `draw` pictures that take up given lines (`arc`, `angle`, `bars`, `circle`, `hook`,
+rhyme or a haiku, `story` a little story with given words, `draw` pictures that take up given lines (`arc`, `angle`, `bars`, `circle`, `hook`,
 `roof`, `wave`, or a file of lines of points), and `tune` what comes after the first bar of a tune (`C C G G A A G2` or
 `도 도 솔 솔 라 라 솔2`, a number after a note for how many eighths it lasts). A word may be asked about in Korean or English, a whole
 sentence in English, and what is said is English, with the Korean for its words beside it. The forms of the sentences were written by

@@ -243,7 +243,8 @@ def test_nothing_is_added_that_the_thing_has_anyway(world):
     assert not any(m.text == "a bicycle with a wheel" for m in made(world, "improve", "bicycle"))
 
 
-@pytest.mark.parametrize("purpose, act", [("Find ways to stop thieves from stealing bicycles.", [("steal", "bicycles", False)]), ("Help nurses to open umbrellas.", [("open", "umbrellas", True)]), ("Make the closet nicer.", [])])
+@pytest.mark.parametrize("purpose, act", [("Find ways to stop thieves from stealing bicycles.", [("steal", "bicycles", False)]), ("Help nurses to open umbrellas.", [("open", "umbrellas", True)]), ("Make the closet nicer.", []),
+                                          ("Make opening umbrellas easier.", [])])
 def test_a_purpose_says_what_is_to_be_done_or_stopped(world, purpose, act):
     assert improve.wanted(world, purpose) == act
 
@@ -267,6 +268,21 @@ def test_a_purpose_without_things_is_served_all_the_same(world):
     ways = by_way(made(world, "improve", "Find ways to help nurses sleep."))
     assert "train crows to help nurses sleep" in ways["goal trained"] and "a robot elephant that helps nurses sleep" in ways["goal robot"]
     assert all(re.fullmatch(r"a bin that reduces the litter by \w+ing( .+)?", text) for text in by_way(made(world, "improve", "Reduce the litter."))["goal by"])
+
+
+@pytest.mark.parametrize("way, said", [
+    ("teaches", r"an? .+ that teaches .+ to (pick up|reduce the) litter"), ("pays", r"an? .+ where one pays by (picking up|reducing the) litter"), ("show", r"a TV show in which .+ have to (pick up|reduce the) litter"),
+    ("hero", r"an? .+ about an? \w+ who (picks up|reduces the) litter"), ("dressed", r"volunteers dressed as \w+ who (pick up|reduce the) litter"),
+    ("reminds", r"a bin that reminds people to (pick up|reduce the) litter in the voice of an? \w+"), ("shaped", r"a bin shaped like an? \w+ that thanks everybody who (picks up|reduces the) litter"),
+])
+def test_how_people_are_won_for_a_purpose(world, way, said):
+    told = by_way(made(world, "improve", "Reduce the litter."))["goal " + way]
+    assert told and not [text for text in told if not re.fullmatch(said, text)]
+
+
+def test_what_is_looked_after_need_not_be_collected_as_well(world):
+    trained = by_way(made(world, "improve", "Help nurses to open litter."))["goal trained"]
+    assert "train crows to open litter" in trained and "train crows to pick up litter" not in trained
 
 
 def test_harm_is_no_purpose(world):

@@ -14,7 +14,7 @@ from brain.calc.creative.forms import an, does, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import (ARTIFACT, FOOD, OWN, acts, animals, around, big, cast, clean, countable, far, heads, known, lookalikes, more, named, noun, one, plain,
-                                       root, some, tied, with_it)
+                                       root, some, tales, tied, with_it)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, tokens
 
@@ -132,7 +132,7 @@ def wanted(memory: Memory, text: str) -> list[tuple[str, str, bool]]:
             wish = w in FOR
             continue
         verb = root(memory, w)
-        if verb is None or w in GRAMMAR or w.endswith("s") or w.endswith("ing") and words[k - 1 : k] in (["with"], ["of"], ["the"], ["a"]) or memory.noun[verb] >= 0.6 or memory.texts[verb] in VAGUE or not memory.deeds("taker", memory.texts[verb]):
+        if verb is None or w in GRAMMAR or w.endswith("s") or w.endswith("ing") and words[k - 1 : k] in (["with"], ["of"], ["the"], ["a"], ["make"]) or memory.noun[verb] >= 0.6 or memory.texts[verb] in VAGUE or not memory.deeds("taker", memory.texts[verb]):
             continue
         name, known_ = [], None
         for after in words[k + 1:k + 6]:
@@ -169,13 +169,14 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(clean(said), "goal " + way, tuple(parts), max(1e-6, strong), clues))
 
-    beasts, helpers, written = animals(memory), known(memory, named("helpers")), {noun(memory, w): w for w in tokens(text)}
+    beasts, helpers, beings, written = animals(memory), known(memory, named("helpers")), tales(memory), {noun(memory, w): w for w in tokens(text)}
     posts = [i for i in rank if memory.cat[i] == ARTIFACT and countable(memory, i) == "one"][:8]  # things that could tell or do something there
     asked, whole = wanted(memory, text), aim(text)
     deeds = [(1.0, act, name) for act, name, wish in asked if wish and f"{act} {name}" != whole.lower()]
     if " " in whole:
         deeds.append((0.9, *whole.split(" ", 1)))
-    for h in [h for h in things if countable(memory, h) == "mass"] or (things[:1] if not deeds else ()):  # one can set to work on litter or on energy
+    cared = {noun(memory, name.split(" ")[-1]) for _, name, wish in asked if wish}  # what one saves one need not fetch as well
+    for h in [h for h in things if countable(memory, h) == "mass" and h not in cared] or (things[:1] if not deeds else ()):  # one can set to work on litter or on energy
         name = written.get(h, more(memory, h))
         chores = [(w, a) for w, a in acts(memory, h) if a.split(" ")[0] in named("chores") or a in named("chores")]
         deeds += [(w, a, name) for w, a in chores[:6]]
@@ -194,6 +195,20 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
                 put("tells", f"{one(memory, i)} that {voice} whenever somebody {does_it}", (i, *known(memory, voice.split(" ")[:1])), 0.8 * w * near[i], fit=w, whole=all_, sure=near[i])
         for beast in [i for t in memory.deeds("doer", act.split(" ")[0]) if (i := memory.ids.get(t)) in beasts and t not in named("vermin")][:3]:
             put("the way", f"a machine that {does_it} the way {many(memory.texts[beast])} do", (beast, *target), 0.8 * w, fit=w, far=far(memory, beast, things))
+        for how, who in (t.split(": ") for t in some(rng, named("teachers"), 3)):
+            put("teaches", f"{an(how)} that teaches {who} to {with_it(act, name)}", known(memory, [how.split(" ")[-1]]), 0.8 * w, fit=w, whole=all_)
+        for place in some(rng, named("paid_with_it"), 2):
+            put("pays", f"{an(place)} where one pays by {doing(with_it(act, name))}", known(memory, [place]), 0.7 * w, fit=w, whole=all_)
+        for who in some(rng, named("contestants"), 2):
+            put("show", f"a TV show in which {who} have to {with_it(act, name)}", (), 0.7 * w, fit=w, whole=all_)
+        for being in some(rng, beings, 3):
+            put("hero", f"{an(rng.choice(named('told_in')))} about {one(memory, being)} who {does_it}", (being, *target), 0.7 * w, fit=w, whole=all_, far=far(memory, being, things))
+        for being in some(rng, beings + helpers, 3):
+            put("dressed", f"volunteers dressed as {many(memory.texts[being])} who {with_it(act, name)}", (being, *target), 0.7 * w, fit=w, whole=all_, far=far(memory, being, things))
+        for i, being in zip(some(rng, posts, 3), some(rng, beings, 3)):
+            put("reminds", f"{one(memory, i)} that reminds people to {with_it(act, name)} in the voice of {one(memory, being)}", (i, being, *target), 0.7 * w * near[i], fit=w, whole=all_, sure=near[i], far=far(memory, being, things))
+        for i, beast in zip(some(rng, posts, 3), some(rng, helpers, 3)):
+            put("shaped", f"{one(memory, i)} shaped like {one(memory, beast)} that thanks everybody who {does_it}", (i, beast, *target), 0.7 * w * near[i], fit=w, whole=all_, sure=near[i], far=far(memory, beast, things))
         for beast in some(rng, helpers, 2):
             put("robot", f"a robot {memory.texts[beast]} that {does_it}", (beast, *target), 0.9 * w, fit=w, whole=all_, far=far(memory, beast, things))
     if whole:

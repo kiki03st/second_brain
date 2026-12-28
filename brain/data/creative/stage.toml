@@ -273,6 +273,13 @@ alarms = "screams; whistles; rings; takes a picture; turns red; sings; sprays wa
 fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee; sugar; heartbeats; waves"
 helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
 vermin = "mosquito cockroach tick flea fly louse maggot worm leech snake spider rat"  # nobody wants a machine to work the way they do
+teachers = """
+puppet show: children; board game: families; soap opera: grandparents; rap song: teenagers; cartoon: toddlers; escape room: tourists; comic book: children; video game: teenagers; musical: whole schools; circus: children;
+crossword puzzle: grandparents; cooking show: celebrities; fairy tale: children; karaoke night: neighbors
+"""  # what one could learn it from, and who
+paid_with_it = "cafe; cinema; swimming pool; barber shop; bakery; zoo; bowling alley; karaoke bar; amusement park; restaurant"  # where one could pay by doing it
+contestants = "celebrities; two villages; grandmothers; politicians; football teams; astronauts; twins; millionaires; magicians; neighbors"
+told_in = "comic; musical; bedtime story; film; ballad; cartoon; radio play"  # what tells of somebody who does it
 rewards = "a lottery ticket; a free meal; a song; points for a game; a coin; a round of applause; a cinema ticket; a seed to plant; a joke; a ride on the bus"
 # how a thing may serve a purpose: "a suitcase that makes waiting at the airport less boring by telling stories"; a star stands before what counts
 manners = """
