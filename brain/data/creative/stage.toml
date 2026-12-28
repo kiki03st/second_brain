@@ -263,14 +263,14 @@ trained: train {helpers} to {do}; robot: a robot {helper} that {does}; army: an 
 hologram: a hologram of {a_being} that {does}; dressed: volunteers dressed as {heros} who {do}; retired: a team of retired {persons} who {do}; superhero: a superhero {hero} who {does};
 drone: a drone shaped like {a_beast} that {does}; friendly: a friendly {giant} who {does}; genie: a genie in {a_post} who {does}; brain: {a_post} with a brain of its own that {does};
 talking: a talking {thing} that {does}; magic: a magic {thing} that {does}; form: {a_form} that {does};
-hunt: an app that turns it into a treasure hunt to {do}; points: a game in which you earn points whenever you {do}; butler: a robot butler that {does};
+points: a game in which you earn points whenever you {do}; butler: a robot butler that {does};
 ship: a flying ship whose crew {does}; shoes: magic shoes that help you {do}; truck: an ice cream truck that {does} on its way;
 cities: a contest between cities to {do}; championship: a yearly championship in which teams {do}; vending: a vending machine that sells everything you need to {do};
 sun: a solar-powered {machine} that {does}; drives: a self-driving {vehicle} that {does}
 """
 # and what could bring people to do it themselves: {whom} are to {do}, {does} is what one does, {does_its} what a beast does
 brought_to = """
-earn: a game in which {whom} earn points whenever they {do}; hunted: an app that turns {doing} into a treasure hunt; video: a video game that teaches {whom} to {do}; cartoon: a cartoon about {a_hero} who {does};
+earn: a game in which {whom} earn points whenever they {do}; hunted: an app that turns {doing} into {a_game}; video: a video game that teaches {whom} to {do}; cartoon: a cartoon about {a_hero} who {does};
 board: a board game in which the players have to {do}; asks: a hologram of {a_being} that asks {whom} to {do}; families: a television show in which families compete to {do}; schools: a contest between schools to {do};
 song: a song that makes {whom} want to {do}; musical: a musical about {whom} who {do}; book: a children's book about {a_beast} that {does_its}; parade: a yearly parade for {whom} who {do};
 club: a secret club for {whom} who {do}; day: a holiday on which everybody has to {do_alone}; wants: a magic {thing} that makes {whom} want to {do}; famous: a television show in which famous people {do};
@@ -278,6 +278,13 @@ pet: an app with a little {being} that grows whenever you {you_do}; garden: an a
 rap: a rap song about {whom} who {do}; escape: an escape room in which the players have to {do}; calendar: a calendar with a new way to {do_alone} for every day;
 grandparents: a contest between grandparents and grandchildren to {do}; puppets: a puppet show that teaches {whom} to {do}; comic: a comic book about {a_being} who {does};
 camp: a summer camp in which {whom} learn to {do}; cards: a card game that you win by {doing}
+"""
+games = "treasure hunt; game of hide-and-seek; detective story; relay race; adventure with dragons; game of bingo"  # what doing it can be turned into
+# and what finds or spreads ways to serve any purpose there is, of which a few come to mind, by chance; {do} is the whole of what is to be done
+whatever = """
+children: a contest in which children invent machines that {do}; craziest: a yearly contest for the craziest way to {do}; players: a computer game in which players from all over the world look for new ways to {do};
+cookies: fortune cookies with tips on how to {do}; lottery: a lottery whose winners get to choose how to {do}; tries: a robot that tries out a new way to {do} every day; crossword: a crossword puzzle whose answers are ways to {do};
+drawings: an exhibition of children's drawings that show how to {do}; inventors: a television show in which inventors compete to {do}; ruler: a computer game in which you run a city and have to {do}
 """
 machines = "boat robot drone machine wagon raft van mill train lamp"
 vehicles = "tractor wheelbarrow bus boat truck vacuum_cleaner tricycle scooter van cart"

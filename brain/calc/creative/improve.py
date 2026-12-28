@@ -5,9 +5,10 @@ A thing is changed in ways inventors change things (source: design): it gets a p
 another stuff, becomes as big or as small as something else, does something when one uses it, runs on something odd, is made for somebody
 else, or is crossed with what looks like it. A purpose is served by somebody one would not have asked, an animal, a robot, a genie or
 volunteers in odd clothes, or by a thing that talks, flies or has a brain of its own (`aims` in `stage.toml`, source: design). Or people are
-brought to do it themselves, by a game, a song or a contest (`brought_to`, source: design). Or a deed that would serve it is taken over from where
-it is done already, as salt melts ice; that deed may also be done to what brings the trouble about. And what is to be stopped sets off an
-alarm.
+brought to do it themselves, by a game, a song or a contest (`brought_to`, source: design). Or others are set to look for a way, which serves
+any purpose there is, so that only a few of those come to mind (`whatever`, source: design). Or a deed that would serve it is taken over from
+where it is done already, as salt melts ice; that deed may also be done to what brings the trouble about. And what is to be stopped sets off
+an alarm.
 """
 
 import random
@@ -37,12 +38,13 @@ ROOT = 0.02  # what texts say brings something about so surely is one of its cau
 QUALITY = (4, 7, 9, 10, 11, 12, 14, 19, 26, 27)  # WordNet's fields of what a word like "stressful" or "dirty" is about: stress, dirt
 AMOUNT = frozenset("number amount risk use rate level danger chance".split())  # "the number of visitors" is about visitors
 PLAINER = tuple(tuple(x.split(": ")) for x in named("plainer"))
-AIMS, MOVES = (tuple(tuple(f.split(": ", 1)) for f in named(which)) for which in ("aims", "brought_to"))  # the frames for a purpose: its name, what is said
+AIMS, MOVES, WHATEVER = (tuple(tuple(f.split(": ", 1)) for f in named(which)) for which in ("aims", "brought_to", "whatever"))  # the frames for a purpose: its name, what is said
 FILLED = re.compile(r"\{(a_)?(helper|being|hero|person|beast|giant|thing|post|form|machine|vehicle)(s?)\}")  # and who or what fills it
 SENSES = tuple((frozenset(signs.split()), missed.split(", "), told.split(", ")) for signs, missed, told in (lacking.split(": ") for lacking in named("senses")))  # words that tell of a sense that is missing, what it would bring, and what that could be turned into for the others
 MOVERS = frozenset("help make encourage get motivate teach let allow enable persuade convince promote support".split())  # what comes after it is for others to do
 DEEDS = {"use": "use", "reuse": "reuse", "consumption": "consume", "purchase": "buy", "waste": "waste", "sale": "buy"}  # and what a purpose may call such a deed
 COMMON = frozenset("use find get take give go come keep put work start try make have do help need want".split())  # what everybody does with anything, of which the memory tells nothing
+ANY = 4  # so many of the frames that would serve any purpose come to mind
 FORMS = 5  # so many forms of what serves a purpose are thought of, those that have most to do with it
 TOLD, TELLING = 0.6, 6  # what serves a purpose at least so surely tells how it is served, and so many deeds of that kind are thought of
 SERVING = 0.7  # to scrub is as near to cleaning as this, and to guide somebody to helping them
@@ -439,9 +441,11 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
                 who = {"a_" + of: an(memory.texts[i]) if of == "form" else one(memory, i), of + "s": many(memory.texts[i]), of: memory.texts[i]}
                 put(way, frame.format(**say, **who), (i, *target), w, fit=w, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things), real=seen, **clues)
 
+    if " " in whole:
+        served(some(rng, WHATEVER, ANY), {"do": whole}, things[:1], 0.8, whole=1.0)
     whom, do, alone, brought = their_part(memory, text)
     if do:
-        say = {"whom": whom, "do": do, "do_alone": alone, "does": does(alone), "does_its": re.sub(r"\btheir\b", "its", does(alone)), "doing": re.sub(r"\btheir\b", "your", doing(alone)), "you_do": re.sub(r"\btheir\b", "your", alone)}
+        say = {"a_game": an(rng.choice(named("games"))), "whom": whom, "do": do, "do_alone": alone, "does": does(alone), "does_its": re.sub(r"\btheir\b", "its", does(alone)), "doing": re.sub(r"\btheir\b", "your", doing(alone)), "you_do": re.sub(r"\btheir\b", "your", alone)}
         alone_ = "each other" not in do  # nobody trusts each other alone
         served([(way, frame) for way, frame in MOVES if (alone_ or "{does" not in frame) and not (" who " in whom and "{whom} who" in frame)], say, things[:1], 0.8, brought=float(brought))
     for w, act, name in deeds:

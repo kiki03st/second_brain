@@ -656,12 +656,21 @@ def test_who_is_to_do_something_themselves(world_file, alter, purpose, whom, do,
 def test_people_are_brought_to_do_it_themselves(world_file, alter):
     m = Memory(alter(world_file, "insert or replace into deed values ('doer', 'open', 'nurse', 5)"))
     ways = by_way(made(m, "improve", "Help old nurses open their umbrellas."))
-    assert ways["goal earn"] == {"a game in which old nurses earn points whenever they open their umbrellas"} and ways["goal hunted"] == {"an app that turns opening your umbrellas into a treasure hunt"}
-    assert ways["goal song"] == {"a song that makes old nurses want to open their umbrellas"} and "a children's book about a crow that opens its umbrellas" in ways["goal book"]
+    assert ways["goal earn"] == {"a game in which old nurses earn points whenever they open their umbrellas"} and ways["goal hunted"] <= {f"an app that turns opening your umbrellas into {an(game)}" for game in stage.named("games")}
+    assert ways["goal song"] == {"a song that makes old nurses want to open their umbrellas"} and all(re.fullmatch(r"a children's book about an? \w+ that opens its umbrellas", text) for text in ways["goal book"])
     assert ways["goal cartoon"] and all(re.fullmatch(r"a cartoon about an? \w+ who opens their umbrellas", text) for text in ways["goal cartoon"])
     assert ways["goal pet"] and all(re.fullmatch(r"an app with a little \w+ that grows whenever you open your umbrellas", text) for text in ways["goal pet"])
     assert ways["goal box"] == {"a box that surprises you every week with a new way to open your umbrellas"} and ways["goal cards"] == {"a card game that you win by opening your umbrellas"}
     assert not {way for way, _ in improve.MOVES} - {way.removeprefix("goal ") for way in ways}
+
+
+def test_a_few_of_what_would_serve_any_purpose_come_to_mind_by_chance(world):
+    any_ = {f"goal {way}": frame.format(do="help nurses open umbrellas") for way, frame in improve.WHATEVER}
+    drawn = [{x.way: x.text for x in made(world, "improve", "Help nurses open umbrellas.", seed) if x.way in any_} for seed in range(12)]
+    assert all(len(one_) == improve.ANY and one_.items() <= any_.items() for one_ in drawn) and len({frozenset(one_) for one_ in drawn}) > 1
+    assert not any_.keys() & by_way(made(world, "improve", "umbrella")).keys()
+    frames = [way for way, _ in (*improve.AIMS, *improve.MOVES, *improve.WHATEVER)]
+    assert len(set(frames)) == len(frames) and all(frame.count("{do}") == 1 and frame.count("{") == 1 for _, frame in improve.WHATEVER)
 
 
 def test_nobody_does_alone_what_takes_two_or_who_is_told_of_with_who(world_file, alter):
@@ -706,8 +715,8 @@ def test_a_purpose_is_also_served_by_telling_how(world_file, alter):
     m = Memory(alter(world_file, "insert into deed values ('done', 'litter', 'trap', 5), ('how', 'trap', 'cat crow', 3.3), ('done', 'litter', 'hush', 1)"))
     told = made(m, "improve", "Reduce the litter.")
     ways = by_way(told)
-    assert ways["goal hunt"] == {f"an app that turns it into a treasure hunt to {act} litter" for act in ("reduce the", "pick up", "trap the")}
-    assert {x.clues["told"] for x in told if x.way == "goal hunt" and "trap" in x.text} == {1.0} and {x.clues["told"] for x in told if x.way == "goal hunt" and "reduce" in x.text} == {0.0}
+    assert ways["goal points"] == {f"a game in which you earn points whenever you {act} litter" for act in ("reduce the", "pick up", "trap the")}
+    assert {x.clues["told"] for x in told if x.way == "goal points" and "trap" in x.text} == {1.0} and {x.clues["told"] for x in told if x.way == "goal points" and "reduce" in x.text} == {0.0}
     assert ways["goal into"] and all(re.fullmatch(rf"a robot \w+ that (traps the|picks up) litter and turns it into ({'|'.join(stage.named('into'))})", text) for text in ways["goal into"])
     assert not any("hush" in x.text for x in told)  # what is hardly ever done to it tells nothing
 
@@ -715,7 +724,7 @@ def test_a_purpose_is_also_served_by_telling_how(world_file, alter):
 def test_what_is_alive_is_not_made_into_anything(world_file, alter):
     m = Memory(alter(world_file, "insert into deed values ('done', 'moth', 'trap', 5), ('how', 'trap', 'cat crow', 3.3)"))
     ways = by_way(made(m, "improve", "Reduce the number of moths."))
-    assert any("trap moths" in text for text in ways["goal hunt"]) and "goal into" not in ways
+    assert any("trap moths" in text for text in ways["goal points"]) and "goal into" not in ways
 
 
 def test_nobody_is_helped_to_help(world):
