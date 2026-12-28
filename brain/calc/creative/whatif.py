@@ -13,6 +13,7 @@ A sentence that tells of no loss, "everyone could fly", is left to `suppose.py`.
 
 import math
 import random
+import re
 from collections.abc import Callable
 from functools import lru_cache
 
@@ -20,8 +21,8 @@ from brain.calc.creative import suppose, uses
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ARTIFACT, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, big, cast, countable, counted, far, known,
-                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tales, tied, verbs, with_it, workers)
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
+                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tales, tied, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
@@ -34,11 +35,12 @@ ROOMS = BUILT | frozenset(named("rooms"))
 
 
 def deeds_of(memory: Memory, thing: int) -> tuple[int, ...]:
-    """The verbs one thinks of: without sleep nobody sleeps, dreams or naps, without singing nobody sings."""
+    """The verbs one thinks of: without sleep nobody sleeps, dreams or naps, without singing nobody sings, without dreams nobody dreams."""
     text = memory.texts[thing]
-    listed = known(memory, NAMES["deeds"].get(text, "").split())
-    verb = root(memory, text) if text.endswith("ing") else None
-    return listed or ((verb,) if verb is not None and memory.texts[verb] != text and memory.noun[verb] < 0.7 else ())
+    if listed := known(memory, NAMES["deeds"].get(text, "").split()):
+        return listed
+    verb = root(memory, text) if text.endswith("ing") else thing if text in memory.deeds("alone", "") and thing not in memory.things and memory.noun[thing] < 0.97 else None
+    return (verb,) if verb is not None and (verb == thing or memory.noun[verb] < 0.7) else ()
 
 
 @lru_cache(maxsize=256)
@@ -163,20 +165,22 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         for tie, who in livers(memory, i)[:3]:
             put("no effect, no work", f"{more(memory, who)} would have to look for other work, because {end}", (i, who), share * tie, sure=share, near=near, fit=tie)
     made_, there, deeds = made_of_it(memory, x), meant(memory, x), deeds_of(memory, x)
-    solid = memory.cat[x] in SOLID | {STUFF, WEATHER} and memory.conc[x] > 4 and memory.texts[x] not in NO_PROPS  # one can see it or hold it
+    solid = memory.cat[x] in SOLID | {ANIMAL, STUFF, WEATHER} and memory.conc[x] > 4 and memory.texts[x] not in NO_PROPS  # one can see it or hold it
     lone = memory.texts[x] in named("lone")  # there is one of it for all
     bare = not solid and (bool(deeds) or memory.cat[x] == FEELING or countable(memory, x) != "one")  # sleep and fear, but nightmares
     them_ = f"the {memory.texts[x]}" if lone else memory.texts[x] if bare else more(memory, x)
     held = solid or memory.cat[x] == POSSESSION
-    act_ = memory.texts[deeds[0]] if deeds else ""
     for place in named("abroad") if not lone else ():
         there_ = known(memory, place.split(" ")[-1:])
         if held:
             put("smuggled", f"smugglers would bring {them_} from {place}", there_, 0.3)
-        else:
-            put("travel", f"people would travel to {place} {'just to ' + act_ if act_ else 'to find ' + them_}", there_, 0.3)
+    last = f"the last {'bit of ' if countable(memory, x) == 'mass' else 'pair of ' if countable(memory, x) == 'many' else ''}{memory.texts[x]}"
     for sold in named("sold") if not solid and not lone else ():
         put("sold", sold.format(them_), known(memory, sold.split(" ")[-1:]), 0.3)
+    for beside in named("exhibits") if solid and not lone else ():
+        put("exhibits", f"a museum would show {last} next to {beside}", known(memory, beside.split(" ")[-1:]), 0.3)
+    for w in some(rng, known(memory, named("rich")), 4) if solid and not lone else ():
+        put("auction", f"{one(memory, w)} would pay a fortune for {last}", (w,), 0.3, tie=tied(memory, w, x), far=far(memory, w, (x,)))
     for fit, act in acts(memory, x)[:8] if not lone else ():
         put("no more of it", f"nobody would {with_it(act, them_)} any more", known(memory, act.split(" ")[:1]), fit, fit=fit)
     for sure, i in stand_ins(memory, x) if solid else ():
@@ -188,7 +192,7 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         for i in known(memory, named("dear")) if not lone else ():
             put("worth", f"one could buy {one(memory, i)} with {'a single' if countable(memory, x) == 'one' else 'a handful of'} {memory.texts[x]}", (i,), 0.3, far=far(memory, i, (x,)))
         for w in some(rng, cast(memory), 12) if not lone else ():
-            put("guarded", f"the last {'bit of ' if countable(memory, x) == 'mass' else ''}{memory.texts[x]} would be guarded by {one(memory, w)}", (w,), 0.25 + 0.3 * tied(memory, w, x), tie=tied(memory, w, x), far=far(memory, w, (x,)))
+            put("guarded", f"{last} would be guarded by {one(memory, w)}", (w,), 0.25 + 0.3 * tied(memory, w, x), tie=tied(memory, w, x), far=far(memory, w, (x,)))
     for i in made_[:12]:
         put("not made", f"there would be no more {more(memory, i)}", (i,), 0.5, near=max(0.0, memory.near(x, i)))
         for stuff in some(rng, named("made_of"), 3):
@@ -226,8 +230,6 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
         sure, near = max(there.get(i, 0.0), hang.get(i, (0.0, 0.0))[0]), max(0.0, memory.near(x, i))
         clues = {"sure": sure, "near": near, "meant": there.get(i, 0.0)}
         them = more(memory, i)
-        if not big(memory, i):
-            put("exhibits", f"a museum would show {them} next to {rng.choice(named('exhibits'))}", (i,), sure, **clues)
         for idea in uses.imagine(memory, i, IDEAL["uses"], enough=4) if k < SERVE else ():
             other = memory.ids[idea.thing]
             to = more(memory, other) if countable(memory, i) != "mass" else one(memory, other)
@@ -256,30 +258,49 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
                     meant=there.get(i, 0.0), far=far(memory, i, (other,)))
 
 
-GONE = frozenset("no without nobody none longer lost lose gone stopped vanished disappeared ran".split())  # what is missing comes after it
-CAN = frozenset("to could can cannot nobody never not".split())  # what one can do no more comes after it
-VAGUE = frozenset("nobody none no-one more any sense ability need use result end world people everyone everybody society kind sort lack idea half".split())
+GONE = frozenset("no without nobody none longer lost lose gone stopped stop never vanished disappeared ran forgot forgotten".split())  # what is missing comes after it
+CAN = frozenset("to could can cannot nobody never not longer".split())  # what one can do no more comes after it
+VAGUE = frozenset("nobody none no-one more any sense ability need use result end world people everyone everybody society kind sort lack idea half how again anymore needed wanted used longer every each all whole suddenly humans we you they".split())
+WITH = frozenset("tell see hear feel make take get find buy wear eat drink own keep play give know believe watch speak catch pay tie have".split())  # verbs that mean little without what comes after them
+OWN = frozenset("a an the any their his her its our your my in".split())  # what may stand between a verb and what it is done to: "believe in ghosts"
+ARTICLE = re.compile(r"^(?:the|a|an) ")
 
 
 def topic(memory: Memory, text: str) -> int | None:
     """What is gone: the word itself, or in a sentence the first noun after "no", "lost" and the like, else the first one. What one can do no
-    more goes by the noun of it: "to read" and "nobody could read" by "reading". A word that is more often a verb, "sleep", is taken for a
-    noun when there is no other. None where a sentence tells of no loss. "The ability to sing" is no sentence, and gone."""
-    whole = memory.ids.get(" ".join(text.lower().split()))
-    if whole is not None:
+    more goes by the noun of it: "to read" and "nobody could read" by "reading", but "tell lies" by "lie". A thing that has stopped doing what
+    it does is gone itself: the wind that never blows. A word that is more often a verb, "sleep", is taken for a noun when there is no other.
+    None where a sentence tells of no loss. "The ability to sing" is no sentence, and gone."""
+    name = ARTICLE.sub("", " ".join(text.lower().split()))
+    if (whole := memory.ids.get(name)) is not None:
         return whole
     words = tokens(suppose.said(text))
-    if " " in text.strip() and suppose.LESS.isdisjoint(words) and words[:3] != ["the", "ability", "to"]:
+    if " " in name and suppose.LESS.isdisjoint(words) and words[:3] != ["the", "ability", "to"]:
         return None
     after = next((k for k, w in enumerate(words) if w in GONE), -1)
-    for least, rest in ((0.3, words[after + 1:]), (0.1, words[after + 1:]), (0.3, words)):
-        for before, w in zip([""] + rest, rest):
+    if words[after] in ("stopped", "never") and after > 0 and words[after + 1:]:
+        who = noun(memory, words[after - 1])
+        if who is not None and words[after - 1] not in PERSONS | VAGUE | GRAMMAR and who not in animals(memory) and memory.noun[who] > 0.5:
+            return who
+    rest = words[after + 1:]
+    for least, some_ in ((0.3, rest), (0.1, rest), (0.3, words)):
+        for k, w in enumerate(some_):
             if w in GRAMMAR or w in VAGUE:
                 continue
-            deed = next((i for verb in verbs(w) for form in (f"{verb}ing", f"{verb[:-1]}ing") if (i := memory.ids.get(form)) is not None), None)
-            if before in CAN and deed is not None:
-                return deed
+            verb = root(memory, w)
+            if verb is not None and (k and some_[k - 1] in CAN or not k and after >= 0 and words[after] in CAN | {"stopped"}) and (memory.noun[verb] < 0.7 or memory.texts[verb] != w):
+                return deed(memory, verb, some_[k + 1:])
             i = noun(memory, w)
-            if i is not None and memory.noun[i] > least and w not in ("needed", "wanted", "used", "longer"):
+            if i is not None and memory.noun[i] > least:
                 return i
     return None
+
+
+def deed(memory: Memory, verb: int, rest: list[str]) -> int | None:
+    """The noun for what is done: "whistling", or what it is done to where the verb alone says little: "lie"."""
+    act, gerund = memory.texts[verb], memory.ids.get(doing(memory.texts[verb]))
+    to = next((w for w in rest if w not in OWN), None)
+    what = noun(memory, to) if to and to not in GRAMMAR and to not in VAGUE else None
+    if what is not None and (act in WITH or gerund is None):
+        return what
+    return gerund if gerund is not None and memory.noun[verb] < 0.7 else verb

@@ -149,6 +149,8 @@ def verbs(word: str) -> Iterator[str]:
         stem = word.removesuffix(end)
         if stem != word and len(stem) > (1 if put else 2):
             yield from (stem + put,) if put else (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem)
+        elif end == "ed" and len(stem) == 2 and stem[-1] != "e" and set(stem) & set("aeiouy"):  # "aged" and "died", but not "seed" and "shed"
+            yield stem + "e"
     yield word
 
 
@@ -164,7 +166,8 @@ def noun(memory: Memory, word: str) -> int | None:
         return memory.ids[ONE[word]]
     i = memory.find(word)
     if word.endswith("s") and not word.endswith("ss") and word not in STUFFS and not (word in TWINS and i is not None and memory.conc[i]):
-        return next((memory.ids[s] for s in singulars(word) if s in memory.ids and memory.noun[memory.ids[s]] > 0.4), i)
+        one = [memory.ids[s] for s in singulars(word) if s in memory.ids]
+        return next((s for s in one if memory.noun[s] > 0.4), i if i is not None and (memory.noun[i] or memory.conc[i]) else next(iter(one), i))
     return i
 
 

@@ -235,7 +235,8 @@ spells = "witch wizard hypnotist genie ghost alien vampire"
 sleepers = "dragon giant monster ghost dinosaur troll bear baby werewolf"
 # where what is gone may still come from, and what one may get for it
 abroad = "the moon; Mars; the bottom of the sea; the Middle Ages; a parallel universe; the North Pole"
-sold = "vending machines would sell {} in cans; pharmacies would sell {} as a pill; thieves would steal {} from banks"  # what is so rare that it is sold like that
+sold = "vending machines would sell {} in cans; pharmacies would sell {} as a pill; one could buy {} only on the black market"  # what is so rare that it is sold like that
+rich = "king queen sultan billionaire pirate collector alien emperor"
 exhibits = "dinosaurs; mummies; suits of armor; cave paintings; steam engines; stuffed mammoths"
 lone = "moon sun sky sea ocean world earth internet"  # there is one of it for all
 dear = "castle ship island house airplane elephant zoo circus football_team lighthouse"
@@ -281,6 +282,13 @@ absorb; ban; block; block out; bury; burn; catch; chase; chase away; clean; clea
 gather; halt; hush; keep out; lessen; mask; melt; muffle; pick up; prevent; quench; relieve; remove; repel; scare; scare away; shrink; silence; slow; soak up; soften; soothe; stop; suck up; suppress; swallow; sweep;
 sweep up; tame; trap; pull; uproot; smother; lick; vacuum up; shovel; haul away; scrape; dodge; bury; outsmart; hunt; hypnotize; disperse; divert; drain; pump out; tune out; vacuum; ward off; wash away; wash off; wipe; wipe off; wipe out; recycle; compost; bounce; calm; chew; guard; hold; hold back; push back; stamp out; untangle; unclog; extinguish; douse
 """
+# what one may do as in a poem with what one cannot touch, there should be less of or more of
+banishing = "absorb swallow chase_away wash_away melt filter soak_up sweep catch"
+fetching = "attract spread catch collect plant grow share"
+# what does not serve a deed that is wanted, however near to it in meaning it is
+unwanted = """
+miss lose forget neglect ignore avoid destroy damage waste break endanger abandon hate stop reject refuse ruin spoil fail disturb disrupt interrupt block prevent deny drop kill betray
+"""
 # what one may do with what there should be more of, after such a word
 more_of = "increase improve create produce generate save promote boost support spread share enjoy use"
 toward = """
@@ -290,7 +298,7 @@ reflect; concentrate; filter; purify; refresh; ignite; spark; nourish; water; so
 # deeds that serve a more general one
 serves = """
 clean: sweep, wash, lick, brush, wipe, scrub, polish, rinse, filter, vacuum, mop, dust; carry: haul, transport, lift, pull, lug, push, cart, tow; protect: guard, shield, cover, hide, scare away, watch, scare;
-find: catch, detect, smell, trap, attract, spot, sniff; teach: guide, feed, coach, lead; keep: store, hold, guard, protect, trap; cook: heat, stir, roast, boil, grill; cool: fan, freeze, chill; warm: heat;
+find: catch, detect, smell, trap, attract, spot, sniff; teach: guide, feed, coach, lead; cook: heat, stir, roast, boil, grill; cool: fan, freeze, chill; warm: heat;
 feed: water, nourish; meet: attract, gather, greet, lure, catch, invite; make: attract, gather, invite, lure; climb: mount, scale; read: devour, digest, swallow; learn: absorb, digest, swallow; cross: bridge, jump
 """
 vague = "keep stuff get eliminate minimize maximize optimize handle manage lose mean provide require offer include involve affect cause feature"  # what they do can be anything
@@ -329,11 +337,10 @@ barber talking about the weather; librarian whispering; werewolf howling at the 
 trapped = "an elevator; a phone booth; a lighthouse; a chimney; a submarine; a cable car; a traffic jam; a revolving door; a snowstorm"
 founded = "founded a band; opened a bakery; written an opera; planned a bank robbery; gotten engaged; started a newspaper; invented a new language; swapped names; forgiven each other everything"
 
-# the verbs one thinks of when there is no more of something: without sleep nobody sleeps, dreams or naps
+# the verbs one thinks of when there is no more of something: without sleep nobody sleeps, dreams or naps. What the questions read once are about
+# (food, money, reading and writing, balance) stood here and was taken out again, since I knew their names
 [deeds]
 sleep = "sleep dream nap snore"
-food = "eat cook feed chew"
-money = "pay buy spend sell"
 music = "sing play dance"
 gravity = "fall drop"
 electricity = "charge plug"
@@ -343,11 +350,8 @@ snow = "ski"
 hair = "shave comb brush"
 color = "paint dye"
 colour = "paint dye"
-reading = "read write spell"
-writing = "write read spell"
 language = "speak talk translate"
 water = "drink swim wash"
-balance = "balance walk"
 night = "sleep dream"
 light = "light glow"
 school = "teach learn study"
@@ -369,8 +373,12 @@ own = "{it} {is} hiding from {who}; {it} {has} gone dancing with {who}; {it} {ha
 [changes.hole]
 signs = "hole pit crater burrow gap"
 acts = "dig; drill; punch; burn; bite; bore; shoot"
+[changes.covered]
+signs = "cover wrap veil"
+acts = "wrap; decorate; dress; hide; paint over"
+own = "{it} {is} hiding from {who}; {it} {is} playing hide-and-seek with {who}; {it} {is} afraid of {who}; {it} {wants} to surprise {who}"
 [changes.there]
-signs = "full appear many everywhere cover"
+signs = "full appear many everywhere"
 acts = "plant; drop; lose; spill; throw away; lay; pour out; leave behind; bake; collect"
 own = "{it} {is} collecting them for {who}"
 [changes.hot]

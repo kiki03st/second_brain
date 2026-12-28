@@ -35,6 +35,7 @@ NOTICE = "# How much every clue of a phrase and its frame speak for its sense an
 NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories"}
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
+EACH = 20  # answers to a cue at most where the engine says them itself
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
 LEAST = 0.01  # and how strict a judge is: next to nothing, but enough that all of them together are neither strict nor mild
 CUES = {
@@ -124,7 +125,7 @@ def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = ()) ->
 def said(memory: Memory, kind: str, many: int) -> list[tuple[str, Made]]:
     """What the engine says itself to other cues."""
     asked = cues(kind, MORE)
-    return [(cue, a.made) for cue in asked for a in imagine(memory, kind, cue, IDEAL[kind], enough=max(1, many // len(asked)))]
+    return [(cue, a.made) for cue in asked for a in imagine(memory, kind, cue, IDEAL[kind], enough=min(EACH, max(1, many // len(asked))))]
 
 
 def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None, itself: bool = False) -> None:

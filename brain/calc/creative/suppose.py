@@ -22,9 +22,13 @@ from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, tokens
 
 LESS = frozenset(  # one of them is in every loss
-    "no without nobody none longer lost lose gone stopped vanished disappeared ran not never cannot cant couldnt nothing cut half less fewer stop stops ended died dead extinct missing empty broke broken banned forbidden illegal unable".split())
+    "no without nobody none longer lost lose gone stopped vanished disappeared ran forgot forget forgotten not never cannot cant couldnt nothing cut half less fewer stop stops ended died dead extinct missing empty broke broken banned forbidden illegal unable".split())
 WHERE = frozenset("in on at under over through into".split())  # an act with one of them is somewhere already
 JUST = frozenset("suddenly all also now ever really just always only".split())
+FOLK = frozenset("people everyone everybody human humans person persons somebody someone anyone anybody one we you they i he she society mankind humanity all us".split())  # nobody in particular
+FALLS = re.compile(r"\bit (rained|snowed|hailed)\b(?= (?:in|on|at|every|all|for|inside|again|only|from|all)\b|\W*$)")  # and nothing is said that falls
+THERE = re.compile(r"\bthere (?:was|were|is|are|would be)\b")
+RULES = re.compile(r"\b(?:was|were|is|are) in charge of\b")
 CAN = re.compile(r"\b(?:could|can|had to|have to|must|(?:was|were|are|is|became) able to|learned to|learnt to|knew how to)\b")
 HAS = re.compile(r"\b(?:had|have|has|grew|got|wore|came with|(?:was|were) full of|(?:was|were) covered (?:in|with)|it (?:rained|snowed|hailed))\b")
 MADE = re.compile(r"\b(?:(?:was|were|is|are) )?made (?:out )?of\b")
@@ -43,6 +47,11 @@ class New:
     several: bool = False  # does the question speak of more than one of what one has?
 
 
+def parts(text: str) -> list[str]:
+    """Its words, and its numbers."""
+    return re.findall(r"[a-z]+|\d+", text.lower().replace("'", "").replace("’", ""))
+
+
 def said(text: str) -> str:
     """What comes after the "if" of a question, or all of it."""
     return text.lower().partition(" if ")[2] or text.lower()
@@ -54,26 +63,34 @@ def read(memory: Memory, text: str) -> New | None:
     if not LESS.isdisjoint(tokens(text)):
         return None
 
+    text = RULES.sub("ruled", text)
+
     def last(part: str) -> int | None:
-        return next((i for i in reversed(heads(memory, part)) if memory.texts[i] not in PERSONS and memory.conc[i] > 4), None)
+        return next((i for i in reversed(heads(memory, part)) if memory.texts[i] not in FOLK and memory.conc[i] > 4), None)
 
     def first(part: str) -> int | None:
         return next((i for i in heads(memory, part) if memory.texts[i] not in PERSONS), None)
+
+    def of(who: int | None, got: int | None, words: str) -> New | None:
+        return New("has", who, got, several=not re.search(rf"\b{re.escape(memory.texts[got])}\b", words)) if got is not None and memory.conc[got] > 4.2 else None
 
     if m := MADE.search(text):
         x, stuff = last(text[: m.start()]), next((memory.ids[w] for w in tokens(text[m.end():]) if w in memory.ids and w not in GRAMMAR), None)
         return New("made", x, stuff) if x is not None and stuff is not None and x != stuff else None
     if (m := CAN.search(text)) and (act := done(memory, text[m.end():])) and not act[0].startswith("have "):
         return New("can", last(text[: m.start()]), act[1], act[0])
+    if m := THERE.search(text):
+        return of(None, first(text[m.end():]), text)
+    if (m := FALLS.search(text)) and (falls := root(memory, m[1])) is not None:
+        return New("has", None, falls)
     if m := HAS.search(text):
-        got = first(text[m.end():])
-        if got is None or memory.conc[got] <= 4.2:
-            return None
-        return New("has", last(text[: m.start()]), got, several=not re.search(rf"\b{re.escape(memory.texts[got])}\b", text))
+        if text[m.end():].startswith(" on "):  # what grows on trees is what the trees have
+            return of(first(text[m.end():]), last(text[: m.start()]), text)
+        return of(last(text[: m.start()]), first(text[m.end():]), text)
     who = last(text)
     if (m := IS.search(text)) and (act := done(memory, "be" + text[m.end():])) and ((who := last(text[: m.start()])) is None or who in cast(memory)):
         return New("can", who, act[1], act[0])
-    words = tokens(text)
+    words = parts(text)
     for k, w in enumerate(words[1:], 1):
         verb = root(memory, w)
         if w in VERB or w.endswith("ed") and verb is not None and memory.texts[verb] != w:
@@ -84,7 +101,7 @@ def read(memory: Memory, text: str) -> New | None:
 
 def done(memory: Memory, text: str) -> tuple[str, int] | None:
     """The act at the beginning of a text, "read minds", and the word for it: reading, or what one is: invisible."""
-    words = [w for w in tokens(text) if w not in JUST][:6]
+    words = [w for w in parts(text) if w not in JUST][:7]
     if not words or words[0] != "be" and (words[0] in GRAMMAR or words[0] not in memory.ids):
         return None
     if words[0] == "be":

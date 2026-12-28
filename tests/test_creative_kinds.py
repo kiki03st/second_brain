@@ -145,20 +145,21 @@ def test_who_did_what_cannot_be_done_any_more_does_something_else(world):
 def test_only_what_one_can_hold_is_made_anew_or_guarded_and_no_moon_is_smuggled(world):
     honey, sleep, moon = (by_way(made(world, "whatif", x)) for x in ("honey", "sleep", "moon"))
     assert "the last bit of honey would be guarded by a butler" in honey["guarded"] and "smugglers would bring honey from the moon" in honey["smuggled"] and "made anew" in honey and "worth" in honey
-    assert {"guarded", "made anew", "worth", "stands in", "smuggled"}.isdisjoint(sleep) and {"guarded", "smuggled", "worth", "travel", "sold"}.isdisjoint(moon)
+    assert {"guarded", "made anew", "worth", "stands in", "smuggled"}.isdisjoint(sleep) and {"guarded", "smuggled", "worth", "sold", "exhibits", "auction"}.isdisjoint(moon)
 
 
-def test_what_one_cannot_hold_is_travelled_to_and_sold_and_others_are_paid_to_do_it(world_file, alter):
+def test_what_one_cannot_hold_is_sold_and_others_are_paid_to_do_it(world_file, alter):
     m = Memory(alter(world_file, "insert into deed values ('several', '', 'nightmare', 0.4)"))
     honey, sleep, nightmare = (by_way(made(m, "whatif", x)) for x in ("honey", "sleep", "nightmare"))
-    assert "people would travel to the moon just to sleep" in sleep["travel"] and "people would travel to Mars to find nightmares" in nightmare["travel"]
-    assert "pharmacies would sell sleep as a pill" in sleep["sold"] and {"travel", "sold"}.isdisjoint(honey)
+    assert "pharmacies would sell sleep as a pill" in sleep["sold"] and "vending machines would sell nightmares in cans" in nightmare["sold"] and "sold" not in honey
     assert sleep["does it for them"] == {"people would pay cats to sleep for them", "people would pay nurses to sleep for them"}
 
 
-def test_what_was_there_for_it_stands_in_a_museum_and_nobody_does_it_any_more(world):
-    assert any(re.fullmatch(r"a museum would show pillows next to \w.+", text) for text in by_way(made(world, "whatif", "sleep"))["exhibits"])
-    assert by_way(made(world, "whatif", "umbrella"))["no more of it"] == {"nobody would open umbrellas any more"}
+def test_the_last_one_is_shown_and_dear_and_nobody_uses_one_any_more(world):
+    ways, cat = by_way(made(world, "whatif", "umbrella")), by_way(made(world, "whatif", "What if cats died out?"))
+    assert "a museum would show the last umbrella next to steam engines" in ways["exhibits"] and "a king would pay a fortune for the last umbrella" in ways["auction"]
+    assert "a museum would show the last cat next to steam engines" in cat["exhibits"] and {"exhibits", "auction"}.isdisjoint(by_way(made(world, "whatif", "sleep")))
+    assert ways["no more of it"] == {"nobody would open umbrellas any more"}
 
 
 def test_what_is_made_of_what_is_gone_has_to_be_made_of_something_else(world):
@@ -177,6 +178,12 @@ def test_an_ability_that_is_named_is_gone(world):
     assert world.texts[whatif.topic(world, "the ability to sleep")] == "sleep" and whatif.topic(world, "the ability of cats") is None
 
 
+@pytest.mark.parametrize("asked, gone", [("the moon", "moon"), ("What if the river stopped flowing?", "river"), ("What if nobody could howl?", "howl"), ("What if people forgot how to whisper?", "whisper"), ("What if nobody had umbrellas?", "umbrella"),
+                                         ("What if there were no more kites?", "kite")])
+def test_what_a_loss_is_about_in_many_wordings(world, asked, gone):
+    assert world.texts[whatif.topic(world, asked)] == gone
+
+
 def test_who_worked_with_it_looks_for_other_work(world):
     ways = by_way(made(world, "whatif", "sleep"))
     assert ways["out of work"] == {"nurses would have to look for other work"} and "nobody would sleep in beds any more" in ways["no more"]
@@ -190,11 +197,17 @@ def test_only_things_can_be_stood_in_for(world):
 
 @pytest.mark.parametrize("asked, how, who, what, act", [
     ("What if cats could howl?", "can", "cat", "howl", "howl"), ("Just suppose everyone could suddenly sleep in the desert", "can", None, "sleep", "sleep in the desert"),
-    ("What if cats howled?", "can", "cat", "howl", "howl"), ("What if people were huge?", "can", None, "huge", "be huge"),
+    ("What if cats howled?", "can", "cat", "howl", "howl"), ("What if there were two moons?", "has", None, "moon", ""),
+    ("What if umbrellas grew on whales?", "has", "whale", "umbrella", ""), ("What if cats slept for 200 years?", "can", "cat", "sleep", "sleep for 200 years"), ("What if people were huge?", "can", None, "huge", "be huge"),
     ("What if the moon were made of chocolate?", "made", "moon", "chocolate", ""), ("What if cats had umbrellas?", "has", "cat", "umbrella", ""), ("What if it rained honey?", "has", None, "honey", "")])
 def test_what_a_sentence_supposes(world, asked, how, who, what, act):
     new = suppose.read(world, asked)
     assert (new.how, new.who and world.texts[new.who], world.texts[new.what], new.act) == (how, who, what, act)
+
+
+def test_who_is_in_charge_rules(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 900, 'rule', 0.4, 0, 3.0, 3.0, vec from word where text = 'king'"))
+    assert suppose.read(m, "What if cats were in charge of the castle?").act == "rule the castle"
 
 
 @pytest.mark.parametrize("asked", ["What if there were no umbrellas?", "What if cats could never sleep again?", "What if?", "What if the bed were huge?", "What if the moon were made of moon?", "What if cats had xyzzy?"])
@@ -257,9 +270,49 @@ def test_a_thing_may_be_gone_of_its_own_accord(world):
     assert ways["of its own"] and all(re.match("it (is|has) (hiding|gone|run)", text) for text in ways["of its own"])
 
 
-@pytest.mark.parametrize("text, kinds_", [("The river has turned red.", ("coloured",)), ("All the shoes have vanished.", ("gone",)), ("The bus is round.", ())])
+@pytest.mark.parametrize("text, kinds_", [("The river has turned red.", ("coloured",)), ("The castle smells of oranges.", ("smelly",)), ("The bicycles are covered.", ("covered",)), ("All the shoes have vanished.", ("gone",)), ("The bus is round.", ())])
 def test_what_kind_of_change_a_text_tells_of(text, kinds_):
     assert why.changes(text) == kinds_
+
+
+@pytest.mark.parametrize("text, odd", [
+    ("You notice that all cats howl at midnight. What hypotheses do you have about why that is?", "all cats howl at midnight."), ("You walk through a desert and see that no crow is howling.", "no crow is howling."),
+    ("Your neighbor's bathtub is full of honey. Why?", "the bathtub is full of honey."), ("The river has turned red.", "the river has turned red."), ("Why is the river red?", "why is the river red?"),
+])
+def test_what_is_odd_is_told_without_who_sees_it_and_what_is_asked(text, odd):
+    assert why.matter(text) == odd
+
+
+@pytest.mark.parametrize("text, x, deed, never", [
+    ("The cats howl at the moon at midnight.", "cat", "howl at the moon at midnight", False), ("The nurse steals umbrellas on mondays.", "nurse", "steal umbrellas on Mondays", False), ("You walk through a desert where no crow ever sleeps.", "crow", "sleep", True),
+    ("The cats refuse to sleep in the castle.", "cat", "sleep in the castle", True), ("The moon glows.", "moon", "", False), ("The butler never opens the umbrella, but he smiles.", "butler", "open the umbrella", True), ("A castle in the desert is huge.", "castle", "", False),
+])
+def test_what_somebody_does_or_never_does_is_told_in_the_words_of_the_question(world, text, x, deed, never):
+    odd = why.odd(world, why.matter(text))
+    assert (world.texts[odd.x], odd.deed, odd.never) == (x, deed, never)
+
+
+def test_what_is_done_or_never_done_is_taught_paid_for_forbidden_or_dangerous(world_file, alter):
+    m = Memory(alter(world_file, "update word set text = 'dragon' where text = 'whale'"))
+    does_, never = (by_way(made(m, "why", text)) for text in ("The crows howl at the moon.", "The crows never howl at the moon."))
+    assert "a cat has taught them to howl at the moon" in does_["taught"] and "they are practicing for a contest in howling at the moon" in does_["contest"] and any(text.endswith("pays them to howl at the moon") for text in does_["paid"])
+    assert {"tax", "eaten", "whoever", "promised", "sign"}.isdisjoint(does_) and {"taught", "contest", "paid"}.isdisjoint(never)
+    assert "a king has put a tax on howling at the moon" in never["tax"] and never["eaten"] == {"the last one who howled at the moon was eaten by a dragon"}
+    assert any(text.startswith("whoever howls at the moon turns into ") for text in never["whoever"]) and any(text.endswith('that says "no howling at the moon"') for text in never["sign"])
+
+
+def test_a_deed_is_no_change_of_who_does_it(world):
+    """Who whispers to a red bicycle has not turned red, and is like others who whisper."""
+    odd = why.odd(world, why.matter("The cat whispers to a red bicycle."))
+    assert odd.kinds == () and why.odd(world, "the cat howls and is loud").kinds == ("loud",)
+    assert by_way(made(world, "why", "The nurse howls every night."))["really"] == {"the nurse is really a cat in disguise"}
+    assert "swallowed" not in by_way(made(world, "why", "The nurse steals umbrellas."))
+
+
+def test_a_spell_a_bet_and_a_dream_may_be_behind_things_and_the_living(world):
+    for text, it in (("The river has turned red.", "it"), ("All the bicycles have vanished.", "they")):
+        ways = by_way(made(world, "why", text))
+        assert any(t.startswith(f"{it} ha") and "lost a bet with" in t for t in ways["bet"]) and any(t.endswith(" is dreaming it all") for t in ways["dream"])
 
 
 def test_one_who_never_does_it_is_spoken_of_as_one_and_as_somebody(world):
@@ -313,7 +366,7 @@ def test_what_serves_a_purpose_is_done_as_somebody_does_it_elsewhere(world_file,
     ways = by_way(made(m, "improve", "Reduce the litter."))
     assert ways["goal like"] == {"a bin that picks up the litter the way crows pick up candles"}  # nobody can picture that a nightmare is picked up, and litter one does not open
     assert ways["goal helped"] == {"a bin with crows that pick up the litter"} and ways["goal instead"] == {"crows that pick up the litter instead of candles"}
-    assert improve.mending(m, "Reduce the litter.", [(0.9, "reduce", "the litter")]) == [(1.0, "pick up", "the litter", m.ids["litter"])]
+    assert improve.mending(m, "Reduce the litter.", [(0.9, "reduce", "the litter")]) == [(1.0, "pick up", "the litter", m.ids["litter"], "told")]
     assert not improve.mending(m, "Reduce the sleep.", [(0.9, "reduce", "the sleep")])
 
 
@@ -321,12 +374,48 @@ def test_what_serves_a_purpose_is_done_as_somebody_does_it_elsewhere(world_file,
 def test_to_keep_something_clean_is_to_clean_it_and_to_be_rid_of_it_is_to_pick_it_up(world_file, alter, purpose, act, name):
     m = Memory(alter(world_file, "insert into deed values ('how', 'pick up', 'crow candle', 3.3), ('how', 'clean', 'bathtub shirt', 3.0)"))
     aim = improve.aim(purpose).split(" ", 1)
-    assert (act, name) in {(a, n) for _, a, n, _ in improve.mending(m, purpose, [(0.9, *aim)])}
+    assert (act, name) in {(a, n) for _, a, n, *_ in improve.mending(m, purpose, [(0.9, *aim)])}
 
 
-@pytest.mark.parametrize("words, name", [("bicycles", "bicycles"), ("their old shirts in the closet", "old shirts"), ("of litter", ""), ("away from the castle", "")])
+@pytest.mark.parametrize("words, name", [("bicycles", "bicycles"), ("their old shirts in the closet", "old shirts"), ("of litter", ""), ("away from the castle", ""),
+                                         ("closet moths", "closet moths"), ("the number of nurses", "nurses"), ("cats howl", "cats")])
 def test_what_a_deed_is_done_to_stands_right_after_it(world, words, name):
     assert improve.first_named(world, words.split())[0] == name
+
+
+def test_what_brings_a_trouble_about_is_dealt_with_as_well(world_file, alter):
+    """Honey brings nightmares, and honey is what texts say is picked up."""
+    m = Memory(alter(world_file, "insert into deed values ('brought', 'nightmare', 'honey', 0.6), ('brought', 'nightmare', 'love', 0.6), ('how', 'pick up', 'crow candle', 3.3), ('done', 'honey', 'pick up', 5)"))
+    assert [m.texts[i] for _, i in improve.roots(m, m.ids["nightmare"])] == ["honey"]  # love cannot be pictured
+    assert (1.0, "pick up", "honey", "root") in {(w, act, name, how) for w, act, name, _, how in improve.mending(m, "Prevent nightmares.", [])}
+    assert not any(how == "root" for *_, how in improve.mending(m, "Create nightmares.", []))
+
+
+def test_what_cannot_be_touched_is_chased_away_as_in_a_poem(world_file, alter):
+    m = Memory(alter(world_file, "insert into deed values ('how', 'swallow', 'whale kite', 3.3)"))
+    assert ("swallow", "nightmares", "loose") in {(act, name, how) for _, act, name, _, how in improve.mending(m, "Prevent nightmares.", [])}
+    assert not improve.mending(m, "Prevent candles.", [])
+
+
+def test_the_opposite_of_what_is_wanted_serves_no_purpose(world_file, alter):
+    near = "insert into deed values ('how', 'pick', 'crow kite', 3.3), ('done', 'bicycle', 'pick', 5), ('how', 'steal', 'crow kite', 3.3)"
+    opposite = "insert into edge values ('anti', (select id from word where text = 'pick'), (select id from word where text = 'ride'), 1)"
+    acts = lambda order: {act for _, act, *_ in improve.mending(Memory(alter(world_file, order)), "Ride bicycles.", [(1.0, "ride", "bicycles")])}
+    assert acts(near) == {"pick"} and acts(opposite) == set()  # and to steal one is to do harm
+
+
+@pytest.mark.parametrize("word, of", [("sleepy", "sleep"), ("hot", None), ("xyzzy", None), ("sleep", None)])
+def test_what_a_quality_speaks_of(world_file, alter, word, of):
+    m = Memory(alter(world_file, "insert into word select 900, 'sleepy', 0, 0, 3.0, 2.5, vec from word where text = 'sleep'", "insert into word select 901, 'hot', 0, 0, 3.0, 2.5, vec from word where text = 'honey'"))
+    found = improve.quality(m, word)
+    assert (found and m.texts[found]) == of
+
+
+def test_what_is_the_same_thing_does_not_serve_it(world_file, alter):
+    """A bin that is no more than another word for the litter is nothing to reduce the litter with."""
+    same = "update word set vec = (select vec from word where text = 'litter') where text = 'bin'"
+    ways = [by_way(made(Memory(alter(world_file, *more)), "improve", "Reduce the litter.")) for more in ((), (same,))]
+    assert "goal by" in ways[0] and "goal by" not in ways[1]
 
 
 def test_what_is_looked_after_need_not_be_collected_as_well(world):

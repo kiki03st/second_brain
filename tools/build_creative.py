@@ -22,7 +22,8 @@ committed. Tables:
                                                       far things spread along it
     deed    kind, a, b, w                             who does what to what in texts (`count_deeds.py` names the kinds), w being
                                                       how telling it is; under `alone` the verbs that need nothing after them;
-                                                      under `brings` how much of what brings b about is a, 0 to 1
+                                                      under `brings` how much of what brings b about is a, 0 to 1,
+                                                      and under `brought` the same told from b
     tried   thing, use, odds                          what is known by heart: whether a common object does as a thing, on the
                                                       scale of the judge
     about   key, value                                middle: mean meaning of the things; new: how original people find an idea,
@@ -527,7 +528,8 @@ def deeds(m: Draft, src: Path) -> None:
     for line in CAUSES.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             of, *told = line.split("\t")
-            m.db.executemany("insert into deed values ('brings', ?, ?, ?)", ((of, b, int(w) / 100) for b, _, w in (x.rpartition(":") for x in told)))
+            effects = [(b, int(w) / 100) for b, _, w in (x.rpartition(":") for x in told)]
+            m.db.executemany("insert into deed values (?, ?, ?, ?)", [("brings", of, b, w) for b, w in effects] + [("brought", b, of, w) for b, w in effects])
     m.db.executemany("insert into deed values ('alone', '', ?, 1)", ((v,) for v in sorted(alone(zipfile.ZipFile(src / "wordnet.zip")))))
 
 
