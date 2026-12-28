@@ -20,6 +20,7 @@ python -m brain create [--cut A:B ...] [--reading number|originality|place] [--p
                        uses OBJECT [-n N] | like QUALITY [THING] [-n N] | link CUE CUE ... | apart | free WORD
                        | so QUALITY | next "BEGINNING" | whatif THING | ask THING | why "WHAT IS ODD" | improve THING
                        | poem THEME | story WORD ... | draw LINES [-n N] [--out PICTURES.svg] | tune NOTE ... [-n N] [--out TUNES.wav]
+                       | question ANY OF THESE IN YOUR OWN WORDS [-n N]
                                                # think of something new, asked in Korean or English
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
@@ -91,6 +92,10 @@ rhyme, `story` a little story with given words, `draw` pictures that take up giv
 sentence in English, and what is said is English, with the Korean for its words beside it. The forms of the sentences were written by
 hand, what fills them comes from the memory. Of each answer the chance that it makes sense is printed and how unusual it is.
 
+`question` takes any of these in one's own words, "우산으로 뭘 할 수 있을까?", "사다리, 꿀, 잠이 들어간 이야기", "Why is the river red?", and prints
+first which command it took it for (`알아들음`). It tells them by the ways of asking listed in `brain/data/creative/asked.toml` and exits 2
+where none fits.
+
 `--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
 or failed relay, a failed attention route, another role's failure) is paired, and a learned cue that
@@ -128,6 +133,7 @@ brain/data/
   creative/doodles.tsv           generated: 315 things as people drew them, out of Quick, Draw! (CC BY 4.0)
   creative/tunes.tsv             generated: which note comes after which in three tune books of 1782 to 1903
   creative/stage.toml            who and what may turn up in a sentence, by hand
+  creative/asked.toml            how people put a question, and which command it is for, by hand
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
   creative/unsaid.txt            words that are never said, chosen by hand (unsaid_ko.txt: Korean names that are not given)
   creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand (persons_ko.txt: Korean)

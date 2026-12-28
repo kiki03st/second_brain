@@ -1,5 +1,7 @@
 """The command `create`: the role "창의 사고" on the structure, then the calculation with the stages the role still has.
 
+    python -m brain create question "우산으로 뭘 할 수 있을까?"   any of the questions below, put in one's own words
+
     python -m brain create uses 벽돌                 new uses for an object
     python -m brain create like 느린 기차            what a thing with a quality is like
     python -m brain create link cottage swiss cake   one word that goes with all of them
@@ -35,7 +37,7 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, draw, free, improve, kinds, liken, link, phrases, tune, uses
+from brain.calc.creative import apart, asked as put, draw, free, improve, kinds, liken, link, phrases, tune, uses
 from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, mistaken, senses, somebody, usual_kind, with_particle
 from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, Kept, nature, person
@@ -71,6 +73,7 @@ TOLD = {  # what is answered with sentences: what is asked about, or None for a 
     "so": ("quality", "{} 것", 10), "next": (None, "", 10), "whatif": ("topic", "{이} 없어진다면", 10), "ask": ("uses", "{}에 대한 질문", 10), "why": (None, "", 10),
     "improve": ("uses", "{을} 더 낫게 고치기", 10), "poem": ("topic", "{}에 부치는 네 줄 시", 3), "story": ("free", "{이} 나오는 이야기", 1),
 }
+NUMBER = {"tune": 6} | {kind: n for kind, (_, _, n) in TOLD.items()}  # how many answers are given where nobody says
 OF_WHOM = {  # why these are not asked about persons
     "whatif": "사람이 없어진다면이라는 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다", "ask": "사람은 물건이 아니라서 이렇게 묻지 않습니다",
     "improve": "사람은 물건이 아니라서 고칠 것을 묻지 않습니다", "poem": "사람을 두고 지은 시는 깎아내리는 말이 되기 쉬워서 짓지 않습니다",
@@ -142,6 +145,10 @@ def add_parser(commands) -> None:
     picture.add_argument("words", nargs=1, metavar="LINES", help=f"one of {', '.join(draw.beginnings())}, or a file with a line of points x,y for every stroke, from 0 to 383")
     picture.add_argument("-n", type=some, default=6, help="number of pictures (default 6)")
     picture.add_argument("--out", type=Path, default=Path("drawings.svg"), metavar="FILE", help="where to put them (default drawings.svg)")
+    own = parsers.add_parser("question", help="any of these, asked in one's own words")
+    own.add_argument("words", nargs="+", metavar="QUESTION", help="for example: 우산으로 뭘 할 수 있을까? or What if cats could talk?")
+    own.add_argument("-n", type=some, help="number of answers")
+    own.add_argument("--out", type=Path, default=Path("tunes.wav"), metavar="FILE", help="where to put a tune to be heard (default tunes.wav)")
     song = parsers.add_parser("tune", help="how a tune goes on after its first bar")
     song.add_argument("words", nargs="+", metavar="NOTE", help="a bar of four beats in C, an eighth for a name alone: C C G G A A G2, or 도 도 솔 솔 라 라 솔2")
     song.add_argument("-n", type=some, default=6, help="number of second bars (default 6)")
@@ -436,10 +443,28 @@ def create(brain: Brain, args) -> int:
         return 2
 
 
+def understood(memory: Memory, args) -> None:
+    """A question in one's own words, put to the kind it is of. Of what its words may be the name of the first counts that can be asked
+    about: "우산으로" is about an umbrella, "an old umbrella", too."""
+    text = " ".join(args.words)
+    if (found := put.read(text)) is None:
+        raise ValueError(f"'{text}': 무엇을 묻는지 알아듣지 못했습니다. python -m brain create --help에 물을 수 있는 것이 있습니다")
+    args.kind, words = found
+    about = TOLD[args.kind][0] if args.kind in TOLD else {"uses": "uses", "free": "free"}.get(args.kind)
+    if about and words != [text]:
+        words = [next((name for name in put.names(w) if candidates(memory, bare(memory, name), about)), put.names(w)[-1]) for w in words]
+    elif args.kind in ("like", "link"):
+        words = [next((name for name in put.names(w) if memory.find(name.split(" ")[-1]) is not None), w) for w in words]
+    args.words, args.n = words, args.n or NUMBER.get(args.kind, 10)
+    print(f"알아들음  create {args.kind} " + " ".join(f'"{w}"' if " " in w else w for w in (words if args.kind != "apart" else [])))
+
+
 def answer(brain: Brain, args) -> int:
     about: list[str] = []
     try:
         memory, brain = recall(args.memory), without(brain, args.cut)
+        if args.kind == "question":
+            understood(memory, args)
         if args.kind == "link":
             asked = [(i, None) for i in cues(memory, args.words)]
         elif args.kind == "apart":

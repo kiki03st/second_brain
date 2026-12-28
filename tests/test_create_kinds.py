@@ -5,6 +5,7 @@ import wave
 
 import pytest
 
+from brain.calc.creative import asked as put
 from brain.calc.creative import draw, phrases
 from tests.test_creative_draw import TABLE
 
@@ -110,3 +111,48 @@ def test_what_is_no_bar_is_refused(create, bar, reason):
 def test_one_person_goes_on_otherwise_than_another(cli, world_file, tmp_path):
     said = [cli("create", "--memory", str(world_file), "--person", who, "tune", "E2 G2 B2 d2", "--out", str(tmp_path / "out.wav"))[1].partition("생각  ")[2] for who in "123"]
     assert len(set(said)) == 3 and all("뒤집기" in x or "장단" in x or "되풀이" in x or "뛰었다가" in x or "돌아오기" in x or "꾸밈음" in x for x in said)
+
+
+# ---- a question in one's own words
+
+
+@pytest.mark.parametrize("text, kind, words", [
+    ("우산으로 뭘 할 수 있을까?", "uses", ["우산으로"]), ("벽돌의 새로운 쓰임은?", "uses", ["벽돌의"]), ("우산", "uses", ["우산"]), ("What can you do with a brick?", "uses", ["a brick"]), ("unusual uses for a paper clip", "uses", ["a paper clip"]), ("How many uses can you find for a tin can?", "uses", ["a tin can"]),
+    ("What else could a brick be used for?", "uses", ["a brick"]), ("만약에 세상에 잠이 없어진다면 어떻게 될까?", "whatif", ["잠이"]), ("고양이가 없다면?", "whatif", ["고양이가"]),
+    ("고양이가 말을 할 수 있다면?", "whatif", ["고양이가 말을 할 수 있다면?"]), ("What would happen if people no longer needed sleep?", "whatif", ["What would happen if people no longer needed sleep?"]),
+    ("사다리, 꿀, 잠이 들어간 이야기", "story", ["사다리", "꿀", "잠이"]), ("Tell me a story with a ladder, honey and sleep", "story", ["ladder", "honey", "sleep"]), ("겨울에 대한 시 한 편 써줘", "poem", ["겨울"]),
+    ("Write a poem about winter", "poem", ["winter"]), ("연필에 대한 엉뚱한 질문", "ask", ["연필"]), ("Think of unusual questions about a pencil", "ask", ["a pencil"]), ("느린 기차는 무엇과 같을까?", "like", ["느린 기차는"]),
+    ("a slow train is like...", "like", ["a slow train"]), ("의자 하면 떠오르는 낱말", "free", ["의자"]), ("What comes to mind when you hear chair?", "free", ["chair"]), ("우산을 더 좋게 고치려면?", "improve", ["우산을"]),
+    ("How would you make an umbrella better?", "improve", ["an umbrella"]), ("How could we reduce litter in parks?", "improve", ["How could we reduce litter in parks?"]), ("쓰레기를 줄이는 방법", "improve", ["쓰레기를 줄이는 방법"]),
+    ("Why is the river red?", "why", ["Why is the river red?"]), ("강이 왜 빨갛게 되었을까?", "why", ["강이 왜 빨갛게 되었을까?"]), ("아주 큰 것", "so", ["큰"]), ("things that are loud", "so", ["loud"]),
+    ("When I opened my closet...", "next", ["When I opened my closet..."]), ("C C G G A A G2", "tune", ["C", "C", "G", "G", "A", "A", "G2"]), ("도 도 솔 솔 라 라 솔2", "tune", ["도", "도", "솔", "솔", "라", "라", "솔2"]),
+    ("What word goes with cottage, swiss and cake?", "link", ["cottage", "swiss", "cake"]), ("사과와 별에 모두 어울리는 낱말", "link", ["사과와", "별에"]), ("서로 가장 다른 낱말 열 개", "apart", ["서로 가장 다른 낱말 열 개"]),
+])
+def test_what_kind_of_question_it_is_shows_in_how_it_is_put(text, kind, words):
+    assert put.read(text) == (kind, words)
+
+
+@pytest.mark.parametrize("text", ["오늘 날씨 어때?", "I like you", ""])
+def test_what_is_no_such_question_is_not_taken_for_one(text):
+    assert put.read(text) is None
+
+
+def test_a_word_may_carry_a_particle_or_have_others_before_it():
+    assert put.names("우산으로")[:2] == ["우산으로", "우산"] and put.names("umbrella") == ["umbrella"] and put.names("이") == ["이"]
+    assert put.names("an old bicycle wheel") == ["an old bicycle wheel", "old bicycle wheel", "bicycle wheel", "wheel"]
+
+
+@pytest.mark.parametrize("words, taken, asked", [
+    (("우산으로 뭘 할 수 있을까?",), "uses 우산", "우산(umbrella)의 새 쓰임"), (("만약에 세상에 잠이 없어진다면",), "whatif 잠", "잠(sleep)이 없어진다면"), (("고양이를 더 좋게 고치려면?",), "improve 고양이", "고양이(cat)를 더 낫게 고치기"),
+    (("What", "could", "I", "do", "with", "an", "old", "umbrella?"), "uses umbrella", "우산(umbrella)의 새 쓰임"), (("우산이랑", "꿀이", "들어간", "이야기"), "story 우산 꿀", "우산(umbrella), 꿀(honey)이 나오는 이야기"), (("거대한 것",), "so 거대한", "거대한(huge) 것"),
+    (("What if the moon were made of chocolate?",), 'whatif "What if the moon were made of chocolate?"', '"What if the moon were made of chocolate?"'),
+])
+def test_a_question_in_ones_own_words_is_put_to_its_kind(create, words, taken, asked):
+    code, out, err = create("question", *words, "-n", "2")
+    assert (code, err) == (0, "") and out.startswith(f"알아들음  create {taken}\n물음  {asked}") and 1 <= len(answers(out)) <= 2
+
+
+@pytest.mark.parametrize("text, reason", [("오늘 날씨 어때?", "알아듣지 못했습니다"), ("고양이가 말을 할 수 있다면?", "문장으로 묻는 것은 영어로만"), ("zzz로 뭘 할 수 있을까?", "기억에 없는 물건입니다"), ("간호사가 없다면?", "사람이 없어진다면이라는 물음의 답은")])
+def test_what_is_not_understood_or_not_asked_about_is_told(create, text, reason):
+    code, _, err = create("question", text)
+    assert code == 2 and reason in err

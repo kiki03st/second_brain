@@ -1,0 +1,52 @@
+# How people put a question, and which kind it is of (by hand, source: design). The first way that fits counts. `x` is what is asked
+# about, `list` several words; without either the whole sentence is the question. A Korean word may still carry its particle.
+ways = [
+    ["tune", '^(?P<list>(?:[A-Ga-g][,]?\d*|[도레미파솔라시]\d*)(?:[ |]+(?:[A-Ga-g][,]?\d*|[도레미파솔라시]\d*)){2,})$'],
+    ["apart", '(?:words? (?:that are )?as different (?:from each other )?as|서로 (?:가장 |제일 )?다른 (?:낱말|단어)|(?:가장|제일) 다른 (?:낱말|단어))'],
+
+    ["whatif", '^(?:what if|what (?:would|could|might) .*\bif\b|just suppose|suppose|imagine) .+'],
+    ["whatif", '^(?:만약에?|만일) (?:세상에(?:서)? )?(?P<x>\S+(?: \S+)?) (?:갑자기 |모두 |다 |아예 )?(?:없|사라|없어)\S*'],
+    ["whatif", '^(?:세상에(?:서)? )?(?P<x>\S+(?: \S+)?) (?:갑자기 |모두 |다 |아예 )?(?:없다면|없으면|없었다면|사라지면|사라진다면|사라졌다면|없어지면|없어진다면|없어졌다면)\b'],
+    ["whatif", '(?:다면|라면)(?: .*)?$'],
+
+    ["story", '\bstory (?:with|about|using|out of|from)(?: the words?)? (?P<list>.+)$'],
+    ["story", '^(?P<list>.+?) ?(?:들어간|들어가는|나오는|넣은|넣어서?|가지고|쓴) (?:\S+ )?이야기'],
+    ["story", '^(?P<list>\S+(?:[ ,]+\S+)+(?:으로|로)) (?:\S+ )?이야기'],
+    ["poem", '\b(?:poem|verse|rhyme)s? (?:about|on|for|to) (?P<x>.+)$'],
+    ["poem", '^(?P<x>.+?) ?(?:에 대한|에 관한|에 대해서?|에 부치는|주제로 한|주제로) (?:\S+ )?시(?:$|[ 를])'],
+    ["ask", '\bquestions? (?:about|on|for) (?P<x>.+)$'],
+    ["ask", '^(?P<x>.+?) ?(?:에 대한|에 관한|에 대해서?|에 관해서?) (?:\S+ )?(?:질문|물음)'],
+
+    ["link", '\bwords? (?:that )?(?:goes|go|fits|fit) with (?P<list>.+)$'],
+    ["link", '^(?P<list>.+?) (?:모두|다|전부)에? ?(?:어울리|붙|통하)'],
+    ["like", '^what (?:is|are) (?P<x>.+?) like$'],
+    ["like", '^(?P<x>.+?) (?:is|are) like(?:\.\.\.|…)?$'],
+    ["like", '^(?P<x>\S+(?: \S+)*?) (?:무엇|뭐|뭘|무얼|어떤 것)(?:과|와|이랑|랑|에|하고)? ?(?:같|닮|비슷|비유|빗대)'],
+    ["like", '^(?P<x>.+?) (?:비유|빗대)'],
+    ["free", '^what (?:comes to (?:your |one.s )?mind|do you think of|does one think of)(?: first)? (?:with|at|about|when you (?:hear|see)|for) (?P<x>.+)$'],
+    ["free", '^(?P<x>\S+)(?: 하면|하면| 들으면| 생각하면) .*(?:떠오르|생각나|연상)'],
+    ["free", '^(?P<x>\S+)에서 (?:떠오르|생각나|연상)'],
+
+    ["uses", '\b(?:what|anything|something) (?:else )?(?:can|could|might|to) (?:i |you |we |one |people |somebody )?(?:do|make|build) (?:with|out of|from) (?P<x>.+)$'],
+    ["uses", '\buses? (?:.*? )??(?:for|of) (?P<x>.+)$'],
+    ["uses", '^(?:what|how) (?:else )?(?:can|could|might) (?P<x>.+?) be used(?: as| for)?$'],
+    ["uses", '^(?P<x>\S+(?: \S+)?(?:으로|로)) (?:또 |다른 )?(?:무엇|뭘|뭐|무얼|어떤|할 수|만들 수|쓸 수|할 만한|만들 만한)'],
+    ["uses", '^(?P<x>.+?) (?:새로운 |새 |색다른 |특이한 |기발한 |다른 )?(?:쓰임|쓸모|용도|사용법|활용법|쓰는 법|활용 방법)'],
+    ["uses", '^(?P<x>\S+(?: \S+)?) (?:다르게|색다르게|새롭게|어디에|어떻게) (?:쓰|쓸|사용|활용)'],
+
+    ["improve", '\b(?:improve|make|change) (?P<x>(?:a|an|the|my|your) .+?)(?: (?:so that|to be|into something) .*| (?:better|nicer|more fun|more useful))$'],
+    ["improve", '^(?:a |the )?better (?P<x>\S+(?: \S+)?)$'],
+    ["improve", '\bimprove (?P<x>(?:a|an|my|your) \S+(?: \S+)?)$'],
+    ["improve", '^(?P<x>\S+(?: \S+)??) (?:어떻게 )?(?:하면 )?(?:더 )?(?:좋게|낫게|편하게|재미있게|재밌게|개선|고치|고칠|고쳐|업그레이드)'],
+    ["improve", '^더 (?:나은|좋은|편한|재미있는|재밌는) (?P<x>\S+(?: \S+)?)$'],
+    ["improve", '^(?:how (?:can|could|might|do|does|should|to)|(?:develop|find|think of|give me|have you|any|what are|come up with|invent)?.*\b(?:ideas?|ways?|inventions?|designs?|something) (?:to|for)) .+'],
+    ["improve", '(?:방법|아이디어|발명|발명품)(?:$|[은이을를])'],
+
+    ["why", '^why .+'],
+    ["why", '(?:^| )왜 '],
+    ["so", '\b(?:things?|something|anything|what) (?:that |which )?(?:is|are) (?P<x>.+)$'],
+    ["so", '^name (?:something|a thing|things) (?P<x>.+)$'],
+    ["so", '^(?:(?:아주|매우|정말|너무|무척|가장|제일) )?(?P<x>\S*[은는한운란른큰긴쁜픈진센]) (?:것|거|게|건|걸)들?(?:$|[ 은이을에])'],
+    ["next", '(?:\.\.\.|…)$'],
+    ["uses", '^(?P<x>\S+)$'],
+]
