@@ -255,16 +255,30 @@ def test_the_phrases_for_the_raters_come_with_their_frame_and_clues(folder):
     assert better and all("change a" in q for q in better)
 
 
-def test_a_frame_that_makes_no_sense_is_learned_as_that(folder, capsys):
+def test_a_frame_that_makes_no_sense_is_learned_as_that(folder, world_file, capsys):
     asked, rng = json.loads((folder / "sense.json").read_text()), random.Random(0)
     way = {(r["cue"], r["text"]): r["way"] for r in json.loads((folder / "ask.json").read_text())}
     bad = max(set(way.values()), key=list(way.values()).count)
     told = [[k, q, a, -3.0 if k == "questions" and way[q, a] == bad else 3.0 + rng.random()] for k, q, a in asked]
     (folder / "sense.small.json").write_text(json.dumps(told))
     (folder / "original.published.json").write_text(json.dumps([[*a, 1 + 4 * (len(a[2]) > 40)] for a in json.loads((folder / "original.json").read_text())]))
-    learned = {(kind, what, clue): w for kind, what, clue, w in learn_frames.learn(folder)}
+    learned = {(kind, what, clue): w for kind, what, clue, w in learn_frames.learn(Memory(world_file), folder)[0]}
     others = [w for (kind, what, clue), w in learned.items() if (kind, what) == ("ask", "sense") and clue.startswith("=") and clue != f"={bad}"]
     assert learned["ask", "sense", f"={bad}"] < min(others) and "ask     sense" in capsys.readouterr().out
+
+
+def test_a_meaning_that_makes_no_sense_wherever_it_comes_up_is_learned_as_a_taste(folder, world_file):
+    """What is said of animals makes no sense, and whatever else is said does."""
+    memory = Memory(world_file)
+    likes = lambda taste, word: sum(x * y for x, y in zip(taste, memory.vector(memory.ids[word])))
+    beastly = lambda q, a: any(v[4] > 0.9 for v in phrases.meanings(memory, a, phrases.words_of(q)))
+    asked = json.loads((folder / "sense.json").read_text())
+    (folder / "sense.homely.json").write_text(json.dumps([[k, q, a, -3.0 if beastly(q, a) else 3.0] for k, q, a in asked]))
+    (folder / "original.published.json").write_text(json.dumps([[*a, 1 + len(a[2]) % 4] for a in json.loads((folder / "original.json").read_text())]))
+    tastes = {(kind, what): of for kind, what, of in learn_frames.learn(memory, folder)[1]}
+    assert set(tastes) == {(kind, what) for kind in MAKERS for what in ("sense", "worth")} and {len(of) for of in tastes.values()} == {5}
+    for kind in ("so", "next", "whatif", "why"):
+        assert max(likes(tastes[kind, "sense"], w) for w in ("cat", "elephant", "whale")) < min(likes(tastes[kind, "sense"], w) for w in ("umbrella", "bicycle", "bed", "teapot")) - 1
 
 
 def test_every_judge_of_originality_counts_alike_whatever_its_scale(folder):

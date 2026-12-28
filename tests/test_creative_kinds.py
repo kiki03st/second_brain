@@ -710,7 +710,7 @@ def test_how_a_word_ends_when_it_is_said(word, more, ending):
 
 def words_in(text):
     """Every word and whatever it could be a form of: "whispering" has "whisper" in it."""
-    return frozenset().union(*map(phrases.forms, tokens(text)))
+    return phrases.words_of(text)
 
 
 def test_a_story_has_every_word_that_was_given(world):
@@ -842,17 +842,29 @@ THREE = [Made("a", "one", (1,), 1.0, {"sure": 1.0, "far": 0.1}), Made("b", "one"
 WEIGHTS = {("so", "sense"): {"": -4.0, "sure": 6.0}, ("so", "worth"): {"": -2.0, "far": 4.0, "=two": 1.0, "one/far": 0.5}}
 
 
-def test_a_weight_counts_everywhere_in_its_frame_or_for_the_frame(monkeypatch):
+def test_a_weight_counts_everywhere_in_its_frame_or_for_the_frame(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", WEIGHTS)
-    assert math.isclose(phrases.weighed("so", "worth", THREE[1]), 1 / (1 + math.exp(-(-2 + 4.5 * 0.9))))
-    assert math.isclose(phrases.weighed("so", "worth", THREE[2]), 1 / (1 + math.exp(-(-2 + 1 + 4))))
-    assert phrases.weighed("ask", "worth", THREE[0]) == 0.5  # nothing was learned of it
+    assert math.isclose(phrases.weighed(world, "so", "worth", THREE[1]), 1 / (1 + math.exp(-(-2 + 4.5 * 0.9))))
+    assert math.isclose(phrases.weighed(world, "so", "worth", THREE[2]), 1 / (1 + math.exp(-(-2 + 1 + 4))))
+    assert phrases.weighed(world, "ask", "worth", THREE[0]) == 0.5  # nothing was learned of it
+
+
+def test_words_of_a_meaning_that_does_well_speak_for_an_answer(world, monkeypatch):
+    """The mean over its words, but for those of grammar, those nobody knows and those the question said."""
+    monkeypatch.setattr(phrases, "WEIGHTS", {})
+    monkeypatch.setattr(phrases, "TASTES", {("so", "sense"): [3.0 * x for x in world.vector(world.ids["pillow"])]})
+    said = lambda text, question="": round(phrases.weighed(world, "so", "sense", Made(text, "f", (), 1.0), phrases.words_of(question)), 6)
+    liked = {w: 3.0 * world.near(world.ids["pillow"], world.ids[w]) for w in ("pillow", "crow", "bed")}
+    assert said("the pillow") == round(phrases.soft(3.0), 6) and said("the zorgle of a") == phrases.weighed(world, "so", "worth", Made("the pillow", "f", (), 1.0)) == 0.5
+    assert said("a crow on the pillow") == round(phrases.soft((liked["crow"] + liked["pillow"]) / 2), 6) and said("a crow") < said("a bed") < said("a pillow")
+    assert said("a crow on the pillows", "What is as soft as a pillow?") == said("a crow")
 
 
 def test_what_makes_no_sense_is_not_said_and_the_most_original_comes_first(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", WEIGHTS)
     said = phrases.imagine(world, "so", THREE, IDEAL)
-    assert [a.text for a in said] == ["b", "a"] and said[0].sure == phrases.weighed("so", "sense", THREE[1])
+    assert [a.text for a in said] == ["b", "a"] and said[0].sure == phrases.weighed(world, "so", "sense", THREE[1])
+    assert said[0].original == phrases.weighed(world, "so", "worth", THREE[1]) > said[1].original
     assert "c" in {a.text for a in phrases.imagine(world, "so", THREE, IDEAL, cut={"judge"})}
 
 
@@ -909,6 +921,8 @@ def test_weights_are_read_from_a_table(tmp_path):
     path = tmp_path / "frames.tsv"
     path.write_text("# made by a tool\nso\tsense\t\t-1.5\nso\tsense\t=thing\t0.250\n", encoding="utf-8")
     assert phrases.learned(path) == {("so", "sense"): {"": -1.5, "=thing": 0.25}} and phrases.learned(tmp_path / "none.tsv") == {}
+    path.write_text("# made by a tool\nso\tsense\t0.100 -2.000 0.000\nask\tworth\t1.500\n", encoding="utf-8")
+    assert phrases.tasted(path) == {("so", "sense"): [0.1, -2.0, 0.0], ("ask", "worth"): [1.5]} and phrases.tasted(tmp_path / "none.tsv") == {}
 
 
 def test_the_same_question_gets_the_same_answers(world, monkeypatch):

@@ -5,8 +5,8 @@ sentence. Each kind of question makes its own candidates (`Made`); how they are 
 them the one way of `think`. A way is a frame here, and two answers are alike when they are about like things or say it in the same
 words. What is like something said is worth less, and what says it again in nearly all the same words, "nobody would lick stamps any more"
 after "nobody would lick spoons any more", is the same idea. What an answer only says again of the question tells nothing: every design
-for less litter speaks of less litter. How well a candidate makes sense and how original it is comes from its clues, by weights learned from
-marks (`tools/learn_frames.py`).
+for less litter speaks of less litter. How well a candidate makes sense and how original it is comes from its clues and from what its words
+mean, by weights learned from marks (`tools/learn_frames.py`).
 """
 
 import math
@@ -16,10 +16,10 @@ from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 
-from brain.calc.creative.memory import Memory
+from brain.calc.creative.memory import Memory, Vector
 from brain.calc.creative.stage import verbs
 from brain.calc.creative.think import TASTE, Mind, Task, soft, think
-from brain.calc.creative.words import LISTS, singulars, tokens
+from brain.calc.creative.words import GRAMMAR, LISTS, singulars, tokens
 
 AGAIN = 0.8  # what has so many of its words from another is the same idea said again
 FORM = 0.7  # what is said in the same form is alike by at least so much, whatever it is about
@@ -39,7 +39,8 @@ class Answer:
     time: int  # the turn, from 1
     made: Made
     sure: float  # the chance that it makes sense
-    worth: float  # the chance that it makes sense and is original, less what was said before; both 0 to 1
+    original: float  # how original it is, 0 to 1
+    worth: float  # how surely it is both, less what is like something said before
 
     @property
     def text(self) -> str:
@@ -57,13 +58,27 @@ def learned(path=LISTS / "frames.tsv") -> dict[tuple[str, str], dict[str, float]
     return out
 
 
-WEIGHTS = learned()
+def tasted(path=LISTS / "tastes.tsv") -> dict[tuple[str, str], Vector]:
+    """(kind, "sense" or "worth") -> how much every direction of meaning speaks for an answer whose words lie in it."""
+    out = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                kind, what, numbers = line.split("\t")
+                out[kind, what] = [float(x) for x in numbers.split(" ")]
+    return out
 
 
-def weighed(kind: str, what: str, made: Made) -> float:
-    """How well it makes sense, or how original it is, 0 to 1."""
-    weights = WEIGHTS.get((kind, what), {})
-    return soft(weights.get("", 0.0) + weights.get(f"={made.way}", 0.0) + sum((weights.get(c, 0.0) + weights.get(f"{made.way}/{c}", 0.0)) * x for c, x in made.clues.items()))
+WEIGHTS, TASTES = learned(), tasted()
+
+
+def weighed(memory: Memory, kind: str, what: str, made: Made, asked: frozenset[str] = frozenset()) -> float:
+    """How well it makes sense, or how original it is, 0 to 1. Bubblegum and pirates do better in what goes on after "I opened my closet and"
+    than habits do, whatever the frame."""
+    weights, taste = WEIGHTS.get((kind, what), {}), TASTES.get((kind, what))
+    clues = sum((weights.get(c, 0.0) + weights.get(f"{made.way}/{c}", 0.0)) * x for c, x in made.clues.items())
+    words = meanings(memory, made.text, asked) if taste else []
+    return soft(weights.get("", 0.0) + weights.get(f"={made.way}", 0.0) + clues + (math.fsum(math.sumprod(taste, v) for v in words) / len(words) if words else 0.0))
 
 
 @lru_cache(maxsize=65536)
@@ -72,10 +87,21 @@ def forms(word: str) -> frozenset[str]:
     return frozenset((word, *singulars(word), *verbs(word)))
 
 
+def words_of(question: str) -> frozenset[str]:
+    """The words of the question in all their forms, which tell nothing where an answer says them again."""
+    return frozenset().union(*map(forms, tokens(question)))
+
+
 @lru_cache(maxsize=65536)
 def said_in(text: str, asked: frozenset[str] = frozenset()) -> Counter[str]:
     """Its words but for the articles and those that were in the question, in whatever form."""
     return Counter(w for w in tokens(text) if w not in ("a", "an", "the") and asked.isdisjoint(forms(w)))
+
+
+def meanings(memory: Memory, text: str, asked: frozenset[str] = frozenset()) -> list[Vector]:
+    """What its words mean, but for those of grammar and of the question."""
+    known = (memory.find(w) for w in said_in(text, asked) if w not in GRAMMAR)
+    return [v for i in known if i is not None and (v := memory.vector(i)) is not None]
 
 
 def shared(a: str, b: str, asked: frozenset[str] = frozenset()) -> float:
@@ -103,8 +129,8 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
         own = {n: math.prod(mind.own.get(p, 1.0) for p in m.parts) ** (1 / max(1, len(m.parts))) for n, m in every.items()}
         mind = replace(mind, own=own)
     ways = dict((rng or random.Random(question)).sample(list(ways.items()), len(ways)))
-    asked = frozenset().union(*map(forms, tokens(question)))
+    asked = words_of(question)
     again = lambda a, b: float(shared(every[a].text, every[b].text, asked) >= AGAIN)
-    task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), again, works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE,
-                worn=lambda a, b: alike(memory, every[a], every[b], asked))
-    return [Answer(f.time, every[f.word], weighed(kind, "sense", every[f.word]), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]
+    sure, original = (lru_cache(maxsize=None)(lambda n, what=what: weighed(memory, kind, what, every[n], asked)) for what in ("sense", "worth"))
+    task = Task(ways, lambda n: sure(n) * original(n), again, works=sure, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))
+    return [Answer(f.time, every[f.word], sure(f.word), original(f.word), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

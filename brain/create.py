@@ -703,7 +703,7 @@ def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collecti
     for n, a in enumerate(found, 1):
         lines = (a.text.replace(". ", ".\n") if args.kind == "story" else a.text).split("\n")
         names = [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := called(memory, p, a.text)) and name not in UNSAID_KO]
-        about = f"말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}" + (f"  ({', '.join(names)})" if names else "")
+        about = f"말이 될 확률 {a.sure:.2f}  독창성 {a.original:.2f}" + (f"  ({', '.join(names)})" if names else "")
         print(f"  {n}  " + "\n     ".join([*lines, about] if len(lines) > 1 else [f"{lines[0]}  {about}"]))
 
 

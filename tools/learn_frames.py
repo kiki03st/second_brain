@@ -1,4 +1,4 @@
-"""How well the phrases of the engine make sense and how original they are, learned from marks: `brain/data/creative/frames.tsv`.
+"""How well the phrases of the engine make sense and how original they are, learned from marks: `frames.tsv` and `tastes.tsv` in `brain/data/creative/`.
 
     python tools/learn_frames.py ask .cache/creative/frames [N]     N phrases of every kind about the cues below, for marking
                                      [--only KIND=FRAME,FRAME …]    of these frames alone, where some are new
@@ -7,8 +7,8 @@
 
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
 (`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality and the same models how original it is
-(`bench/cr_ocsai.py` and `cr_sense.py --original`, `original.json` and `original.JUDGE.json`). What is learned is how much each clue of a phrase
-and its frame speak for that, and nothing of any phrase. People's answers have a part in it only through `CUT`: where a yes begins for a model that says yes to nearly everything.
+(`bench/cr_ocsai.py` and `cr_sense.py --original`, `original.json` and `original.JUDGE.json`). What is learned is how much each clue of a phrase,
+its frame and every direction in which the meaning of its words may lie speak for that, and nothing of any phrase. People's answers have a part in it only through `CUT`: where a yes begins for a model that says yes to nearly everything.
 """
 
 import argparse
@@ -25,7 +25,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
 
 from brain.calc.creative.kinds import MAKERS, imagine
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.phrases import Made
+from brain.calc.creative.phrases import Made, meanings, words_of
 from brain.calc.creative.think import IDEAL, soft
 from brain.calc.creative.words import LISTS
 
@@ -33,11 +33,14 @@ ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
 OUT = LISTS / "frames.tsv"
 NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth. Made by tools/learn_frames.py: kind, what, clue, weight.\n"
+TASTES = "# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it. Made by tools/learn_frames.py: kind, what, a weight for every direction.\n"
 NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories"}
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
 EACH = 20  # answers to a cue at most where the engine says them itself
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
+TASTE = 1.0  # and of a direction of meaning
+PARTS = 10  # so many times some of the cues are left out to see how well the marks of phrases about cues never seen are foreseen
 CUT = {  # from which mark on a yes counts as one, where not at even odds: who finds sense in nearly everything says yes where it tells people's own answers best from spoilt ones
     "gemma": {"story": 1.6, "poem": 2.2},
     "ministral": {"next": None, "poem": None},  # and who cannot tell those apart does not teach the kind
@@ -238,28 +241,41 @@ def table(some: list[tuple[dict, float, str]], names: Sequence[str]):
     return x
 
 
-def learn(folder: Path) -> list[tuple[str, str, str, float]]:
-    """How strict a judge is belongs to the judge. So each has a start of its own, and the engine gets what is between them."""
+def meant(memory: Memory, some: list[tuple[dict, float, str]]):
+    """The middle of what the words of each phrase mean."""
     import numpy as np
 
-    out = []
+    of = {id(r): meanings(memory, r["text"], words_of(r["cue"])) for r, *_ in some}
+    middle = {n: np.mean(words, axis=0) if words else np.array(memory.nothing[0]) for n, words in of.items()}
+    return np.array([middle[id(r)] for r, *_ in some])
+
+
+def learn(memory: Memory, folder: Path) -> tuple[list[tuple[str, str, str, float]], list[tuple[str, str, list[float]]]]:
+    """The weights of the clues and frames, and the tastes. How strict a judge is belongs to the judge. So each has a start of its own, and the
+    engine gets what is between them."""
+    import numpy as np
+
+    out, tastes = [], []
     for kind in MAKERS:
         for what in ("sense", "worth"):
             some = rows(kind, folder, what)
             cost = columns(some)
-            names, costs = list(cost), np.array(list(cost.values()))
-            x, y = table(some, names), np.array([m for _, m, _ in some])
-            told, parts, judges = np.zeros(len(y)), np.array([r["cue"] for r, *_ in some]), np.array([j for *_, j in some])
-            for cue in set(parts):  # what is said of a cue comes from the others
-                out_ = parts == cue
+            names, costs = list(cost), np.array([*cost.values(), *[TASTE] * len(memory.nothing[0])])
+            x, y = np.hstack([table(some, names), meant(memory, some)]), np.array([m for _, m, _ in some])
+            order = {cue: k % PARTS for k, cue in enumerate(sorted({r["cue"] for r, *_ in some}))}
+            told, parts, judges = np.zeros(len(y)), np.array([order[r["cue"]] for r, *_ in some]), np.array([j for *_, j in some])
+            for part in set(parts):  # what is said of a cue comes from others
+                out_ = parts == part
                 told[out_] = 1 / (1 + np.exp(-x[out_] @ fit(x[~out_], y[~out_], costs)))
             each = {str(j): (y[judges == j].mean(), np.corrcoef(told[judges == j], y[judges == j])[0, 1] if told[judges == j].std() * y[judges == j].std() else math.nan) for j in sorted(set(judges))}
             print(f"{kind:7} {what:5} {len({id(r) for r, *_ in some}):5} phrases, by judge the mean mark, and r for cues it never saw: " + ", ".join(f"{j} {m:.2f} {r:.2f}" for j, (m, r) in each.items()))
             for way in sorted({r["way"] for r, *_ in some}):
                 of = np.array([r["way"] == way for r, *_ in some])
                 print(f"        {way:15} {len({id(r) for r, *_ in some if r['way'] == way}):4}  " + " ".join(f"{y[of & (judges == j)].mean():.2f}" for j in each if (of & (judges == j)).any()))
-            out += [(kind, what, n, w) for n, w in zip(names, fit(x, y, costs)) if abs(w) >= 0.005 and not n.startswith("@")]
-    return out
+            weights = fit(x, y, costs).tolist()
+            out += [(kind, what, n, w) for n, w in zip(names, weights) if abs(w) >= 0.005 and not n.startswith("@")]
+            tastes.append((kind, what, weights[len(names):]))
+    return out, tastes
 
 
 def main() -> int:
@@ -277,8 +293,10 @@ def main() -> int:
         ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said, args.about)
         lists(args.folder, SLOWER)
         return 0
-    args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in learn(args.folder)), encoding="utf-8")
-    print(f"wrote {args.out}")
+    weights, tastes = learn(Memory(args.memory), args.folder)
+    args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in weights), encoding="utf-8")
+    args.out.with_name("tastes.tsv").write_text(TASTES + "".join("\t".join((kind, what, " ".join(f"{w:.3f}" for w in of))) + "\n" for kind, what, of in tastes), encoding="utf-8")
+    print(f"wrote {args.out} and tastes.tsv beside it")
     return 0
 
 

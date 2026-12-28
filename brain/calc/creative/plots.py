@@ -280,7 +280,7 @@ def without(s: Scene) -> Told | None:
     one_ = s.rng.choice(fears)
     two = s.rng.choice([f for f in fears if f.way != one_.way])
     told = Told([f"One day there {'was' if s.is_(first, 'mass') else 'were'} no more {s.its(more(memory, first))}.", f"The newspapers wrote that {one_.text}.",
-                 f"{f'The {second}' if (second := s.next()) else 'The mayor'} was afraid that {two.text}."], [], [*one_.parts, *two.parts], {"feared": min(phrases.weighed("whatif", "sense", f) for f in (one_, two))})
+                 f"{f'The {second}' if (second := s.next()) else 'The mayor'} was afraid that {two.text}."], [], [*one_.parts, *two.parts], {"feared": min(phrases.weighed(memory, "whatif", "sense", f, phrases.forms(memory.texts[first])) for f in (one_, two))})
     if (deed := s.deed()) is not None:
         told.before.append(f"And who would ever {deed} again?")
         told.clues["deed"] = 1.0
