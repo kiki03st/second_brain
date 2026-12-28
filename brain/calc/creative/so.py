@@ -8,23 +8,25 @@ it, something full of such things or made of such stuff, and somebody's feeling 
 import random
 
 from brain.calc.creative.forms import an
-from brain.calc.creative.memory import Memory
+from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NO_PROPS, PLANT, STUFF, big, cast, countable, far, known, more, named, one, props, several, some,
-                                       tied)
-from brain.calc.creative.words import PERSONS, UNSAID
+from brain.calc.creative.stage import (ACT, ANIMAL, ARTIFACT, BODY, FOOD, HAPPENING, NO_PROPS, PLANT, STUFF, UNSEEABLE, UTTERED, big, cast, countable, far, known, more,
+                                       named, one, props, several, some, tied)
+from brain.calc.creative.words import LANDS, PERSONS, UNSAID
 
+OWNED = {ACT, UTTERED, HAPPENING, *UNSEEABLE}  # what somebody does, says, thinks, feels or goes through: no place, no time, no number and nobody
 # how far each source makes sure that a thing is so when it says it with all its weight, and the weight that is all
 TOLD = (("as", True, 0.0, 90.0, 0.8), ("prop", False, 0.0, 0.4, 0.8), ("assoc", False, 0.0, 0.12, 0.6), ("pair", True, 1.4, 2.2, 0.6), ("pair", False, 2.0, 2.5, 0.4))
 
 
 def bearers(memory: Memory, quality: int) -> dict[int, float]:
-    """What is so, with how sure that is, 0 to 1. Each source adds to what the others leave open."""
-    left: dict[int, float] = {}
+    """What is so, with how sure that is, 0 to 1. Each source adds to what the others leave open. Of persons only those are named that
+    may turn up in a sentence, an ogre, but nobody real and no kind of people that somebody belongs to."""
+    left, figures = {}, set(cast(memory))
     for kind, out, start, full, most in TOLD:
         for i, w in (memory.out if out else memory.into)(kind, quality).items():
             text = memory.texts[i]
-            if memory.noun[i] >= 0.5 and memory.freq[i] >= 1.4 and len(text) > 2 and text not in UNSAID and text not in PERSONS:
+            if memory.noun[i] >= 0.5 and memory.freq[i] >= 1.4 and len(text) > 2 and text not in UNSAID | PERSONS | LANDS and (memory.cat[i] != PERSON or i in figures):
                 left[i] = left.get(i, 1.0) * (1.0 - most * min(1.0, max(0.0, w - start) / full))
     return {i: 1.0 - w for i, w in left.items() if w < 1.0}
 
@@ -36,6 +38,8 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
     sure, out = bearers(memory, q), []
     told = lambda i: {"meaning": max(0.0, memory.near(q, i)), "common": min(1.0, memory.freq[i] / 6)}  # of what is said to be so
     for i, s in sure.items():
+        if not memory.conc[i]:
+            continue  # nearly all that the norms do not know is a name: Tokyo
         said = min(1.0, (memory.into("assoc", q).get(i, 0.0) + memory.out("assoc", q).get(i, 0.0)) / 0.08)
         solid = memory.conc[i] >= 3.4
         out.append(Made(one(memory, i) if solid else memory.texts[i], "thing" if solid else "idea", (i,), s * min(1.0, memory.freq[i] / 3) + 1e-6,
@@ -61,7 +65,7 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
         for v in some(rng, things, 3):
             out.append(Made(f"{one(memory, v)} made of {memory.texts[i]}", "made of", (v, i), 0.4 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,)), **told(i)}))
     opposite = [*memory.out("anti", q), *memory.into("anti", q)]
-    ideas = [i for i in sorted(sure, key=lambda i: (-sure[i], i)) if memory.conc[i] < 3.4 and memory.freq[i] > 2.4 and not memory.texts[i].endswith("ing")
+    ideas = [i for i in sorted(sure, key=lambda i: (-sure[i], i)) if memory.conc[i] < 3.4 and memory.freq[i] > 2.4 and memory.cat[i] in OWNED and not memory.texts[i].endswith("ing")
              and all(memory.near(i, o) <= memory.near(i, q) for o in opposite)][:12]  # silence is no loud thing
     for i in ideas:
         for w in some(rng, who, 3):

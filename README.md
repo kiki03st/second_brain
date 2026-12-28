@@ -130,7 +130,7 @@ brain/data/
   creative/deeds.tsv             generated: who does what to what, where and with what in web text, out of C4 (ODC-BY 1.0)
   creative/causes.tsv            generated: what brings about what, out of CauseNet (CC BY 4.0)
   creative/sounds.tsv            generated: how words end when they are said, out of the CMU Pronouncing Dictionary (its own notice)
-  creative/doodles.tsv           generated: 315 things as people drew them, out of Quick, Draw! (CC BY 4.0)
+  creative/doodles.tsv           generated: 305 things as people drew them, 24 doodles of each, out of Quick, Draw! (CC BY 4.0)
   creative/tunes.tsv             generated: which note comes after which in three tune books of 1782 to 1903
   creative/stage.toml            who and what may turn up in a sentence, by hand
   creative/asked.toml            how people put a question, and which command it is for, by hand

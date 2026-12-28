@@ -16,7 +16,7 @@ from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars
 
 ANIMAL, ARTIFACT, BODY, FOOD, GROUP, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME = 5, 6, 8, 13, 14, 15, 17, 19, 20, 27, 28  # WordNet's fields of nouns
 SOLID = {ARTIFACT, BODY, FOOD, PLACE, NATURE, PLANT}
-ACT, UNSEEABLE = 4, {7, 9, 12, 19, 26}  # what one does; qualities, thoughts, feelings, what happens in nature, states
+ACT, UTTERED, HAPPENING, UNSEEABLE = 4, 10, 11, {7, 9, 12, 19, 26}  # what one does, what one says, events; qualities, thoughts, feelings, what happens in nature, states
 NAMES = tomllib.loads((LISTS / "stage.toml").read_text(encoding="utf-8"))
 
 

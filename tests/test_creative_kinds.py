@@ -116,6 +116,15 @@ def test_what_is_so_comes_from_what_texts_and_people_say(world):
     assert ways["thing"] == {"an elephant", "a castle"} and "an elephant's bathtub" in ways["belonging"]
 
 
+def test_nobody_real_no_country_and_no_kind_of_people_is_named_for_being_so(world_file, alter):
+    new = [("napoleon", 18, 0.0), ("fatty", 18, 3.1), ("ogre", 18, 4.5), ("russia", 15, 4.6), ("tokyo", 15, 0.0), ("mistake", 4, 2.0), ("midnight", 28, 3.1)]
+    orders = [("insert into word select max(id) + 1, ?, 1, ?, 3.0, ?, (select vec from word where text = 'king') from word", x) for x in new]
+    told = [("insert into edge select 'as', q.id, w.id, 90 from word q, word w where q.text = 'huge' and w.text = ?", (x[0],)) for x in new]
+    ways = by_way(made(Memory(alter(world_file, *orders, *told)), "so", "huge"))
+    assert "an ogre" in ways["thing"] and ways["idea"] == {"mistake", "midnight"}
+    assert {text.split("'s ")[1] for text in ways["somebody's"]} == {"mistake"}
+
+
 def test_an_odd_thing_happens_to_who_tells_it_or_they_only_dreamt(world):
     ways = by_way(made(world, "next", "When she opened her closet..."))
     assert "a cat woke up, and it had all been its dream" in ways["dreams"] and {"she turned into a crow", "she turned into a whale"} <= ways["became"]
