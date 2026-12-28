@@ -62,6 +62,7 @@ FEWEST = 8
 COST = 1.0  # of the judge's weights
 SAID = ("a drawing of {}.", "a sketch of {}.", "a doodle of {}.")
 FIVE = 5
+MARGIN = 0.10  # as often as people is less often by no more than this
 SIDE = int(draw.SHEET)
 mean = statistics.fmean
 
@@ -365,12 +366,24 @@ def measure(part: str, clip: tool.Clip, siglip: Siglip, doodles: Path, beside: i
         return mean(mean(a for a, _ in g if a is not None) - mean(b for _, b in g if b is not None) for g in some)
 
     return {
-        "beginnings": len(valid), "drawings": len(ours), "judge": {"r with people's marks": valid, "mean": mean(valid.values())},
+        "beginnings": len(valid), "drawings": len(ours), "judge": {"r with people's marks": valid, "mean": [mean(valid.values()), *spread(list(valid.values()), mean)]},
         "original": {"people's drawings with as much ink below": over(ours, "mark, people below"), "of the same strokes thrown about": over(ours, "thrown, people below"),
                      "better than thrown about, in marks": over(ours, "drawn")},
         "recognised": {"among five": over(ours, "five"), "without the given lines": over(ours, "five without"), "what the given lines add": over(ours, "use"), "doodles of people": mean(alike)},
         "certain": {"more than people's drawings, in standard deviations": [more(both), *spread(both, more)]},
         "drawn": {q: [f"{r['thing']} with {', '.join(r['beside'])}" if r["beside"] else r["thing"] for r in ours if r["question"] == q] for q in valid},
+    }
+
+
+def criteria(found: dict) -> dict[str, bool | None]:
+    """What the sixteenth round of docs/bench/creativity_criteria.md asks of the drawings: met or not. What hangs on the judge of originality is
+    None, open, unless its marks go with people's."""
+    knows, new, seen = found["judge"]["mean"][1] > 0, found["original"], found["recognised"]
+    return {
+        "one can tell what is drawn as often as in people's doodles": seen["among five"][1] > seen["doodles of people"] - MARGIN,
+        "the given lines help to tell it": seen["what the given lines add"][1] > 0,
+        "more original than people's drawings with as much ink": new["people's drawings with as much ink below"][1] > 0.5 if knows else None,
+        "more original than the same strokes thrown about": new["better than thrown about, in marks"][1] > 0 if knows else None,
     }
 
 
@@ -388,6 +401,7 @@ def main() -> int:
         look(args.part, clip)
         return 0
     found = rounded(measure(args.part, clip, Siglip(args.siglip), args.doodles, args.beside))
+    found["criteria"] = criteria(found)
     print(json.dumps({k: v for k, v in found.items() if k != "drawn"}, indent=1))
     if args.beside is None:
         (OUT / f"draw_{args.part}.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

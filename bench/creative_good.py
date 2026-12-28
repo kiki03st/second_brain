@@ -49,8 +49,8 @@ CLEAN = [object for object in OBJECTS if object not in TAUGHT]
 FIRST, HEARD, CROWD, FIXED = 20, 40, 20, 10  # ideas of an engine, answers of people, simulated people, things of the fixed list
 OWN = 10  # as many ideas of an engine are held against people's answers
 MARGIN = 0.10  # as often as people is less often by no more than that
-AGREES = 0.0  # the judge counts when its marks go with people's, at the lower end of the interval
 SOURCES = ("thinker", "the engine before", "simulated people", "the fixed list")
+BOTH = "works and is more original than people's mean answer"
 mean = statistics.fmean
 
 
@@ -129,7 +129,7 @@ def by_source(key: Sequence[dict], raters: Sequence, new: Mapping[tuple[str, str
 def measure_ideas(rows: Mapping[str, Mapping[str, Sequence[tuple[float, float, float]]]], objects: Sequence[str]) -> dict:
     rows = {s: {o: row for o, row in by.items() if o in objects} for s, by in rows.items()}
     flat = lambda n: lambda groups: mean(x[n] for g in groups for x in g)
-    names = ("works", "more original than people's mean answer by", "works and is more original than people's mean answer")
+    names = ("works", "more original than people's mean answer by", BOTH)
 
     def ahead(source: str) -> dict:
         pairs = {o: (row, rows["people"][o]) for o, row in rows[source].items()}
@@ -183,6 +183,19 @@ def read(by: Sequence[str] = ()) -> dict:
     }
 
 
+def criteria(got: dict) -> dict[str, bool | None]:
+    """What the sixteenth round of docs/bench/creativity_criteria.md asks of the thinker's uses: met or not. What hangs on the judge of
+    originality is None, open, unless its marks go with those that people gave their own answers."""
+    beside = lambda part: got[part]["minus people"]["thinker"]
+    knows, own = got["the judge of originality goes with people"][1] > 0, got["named"]["these are good more often than what people named"]
+    return {
+        "works as often as people's answers": beside("all objects")["works"][1] > -MARGIN,
+        "works and is more original than people's mean answer, more often than people's answers": beside("those it had learned nothing about from people")[BOTH][1] > 0 if knows else None,
+        "what it picks from people's is good more often than all of it, than without the judge and than without the value": all(x[1] > 0 for x in got["named"]["the thinker's picks are good more often than"].values()),
+        "of its own ideas those that somebody had are good more often than what people named": own[1] > 0 if own else None,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     steps = parser.add_subparsers(dest="step", required=True)
@@ -193,6 +206,7 @@ def main() -> int:
         draw(args.before)
         return 0
     got = rounded(read(args.by))
+    got["criteria"] = criteria(got)
     (OUT / "good.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in got.items():
         print(f"{k}: {json.dumps(v)}")

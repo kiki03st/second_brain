@@ -14,8 +14,8 @@ spoilt ones: people's answers to another question of that kind, and for stories 
 One that says yes to nearly all lines of a kind, or to hardly any, is read at the point where it tells people's own from the spoilt ones best.
 For originality it counts only where its marks go with those that people gave the answers. An answer is good that makes sense and is more
 original than people's mean answer to the question. The published judge learned from marks of people and taught the engine, the raters did neither,
-so what is good is read twice, by the one and by the others. Beside the thinker stands what comes to mind first: the same phrases without its
-judge and without its value.
+so what is good is read twice, by the one and by the others, and a criterion is met only when both say so. Beside the thinker stands what comes to
+mind first: the same phrases without its judge and without its value.
 """
 
 import argparse
@@ -47,6 +47,8 @@ OWN, PEOPLE, SPOILT, FIRST = 20, 40, 20, 10  # answers to a question: the thinke
 PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there
 FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
 JUDGE = "published"
+GOOD = "good by the published judge", "good by the raters"
+MARGIN = 0.10  # as often as people is less often by no more than this
 DRAWS = 2000
 FREE = "choice"  # poems about whatever one likes; the thinker is given themes of our own
 THEMES = ("friendship", "winter", "music")
@@ -109,11 +111,9 @@ def marks(path: Path) -> dict[Asked, float]:
     return {tuple(a): x for *a, x in json.loads(path.read_text(encoding="utf-8"))}
 
 
-def spread(groups: list[list[list[float]]], of: Callable[[list[float]], float]) -> list[float]:
-    """The estimate and its interval of 95%, answers drawn again within every question and source. `groups` has for every question the
-    values of the sources, `of` makes a number of the means of the sources, each the mean over the questions."""
+def spread(whole: Callable[[Callable[[list[float]], list[float]]], float]) -> list[float]:
+    """The estimate and its interval of 95%. `whole` makes the number, given what is done with each list of values that is drawn anew."""
     rng = random.Random(0)
-    whole = lambda pick: of([statistics.fmean(statistics.fmean(pick(g[k])) for g in groups if g[k]) for k in range(len(groups[0]))])
     drawn = sorted(whole(lambda v: rng.choices(v, k=len(v))) for _ in range(DRAWS))
     return [round(x, 3) for x in (whole(lambda v: v), drawn[int(0.025 * DRAWS)], drawn[int(0.975 * DRAWS) - 1])]
 
@@ -132,9 +132,11 @@ class Kind:
         return round(statistics.fmean(statistics.fmean(v) for v in self.of(whose, value) if v), 3)
 
     def pair(self, value: Callable[[dict], float], one: str = "thinker", other: str = "people") -> dict:
-        """What each has on the mean, and by how much the first has more."""
-        both = list(map(list, zip(self.of(one, value), self.of(other, value))))
-        return {other: self.share(other, value), one: self.share(one, value), "difference": spread(both, lambda means: means[0] - means[1])}
+        """What each has on the mean, and by how much the first has more: the answers to every question drawn anew, and question by question."""
+        mine, theirs = ([v for v in self.of(whose, value) if v] for whose in (one, other))
+        mean = lambda rows, pick: statistics.fmean(statistics.fmean(pick(v)) for v in rows)
+        return {other: self.share(other, value), one: self.share(one, value), "difference": spread(lambda pick: mean(mine, pick) - mean(theirs, pick)),
+                "by question": [round(statistics.fmean(a) - statistics.fmean(b), 3) for a, b in zip(self.of(one, value), self.of(other, value)) if a and b]}
 
     def good(self, value: Callable[[dict], float]) -> dict:
         """The thinker beside people, and beside what comes to mind first."""
@@ -171,6 +173,30 @@ def varied(kind: Kind) -> dict:
             v = [p for x in kind.lines if x["whose"] == whose and x["question"] == q and (p := m.phrase(tokens(x["answer"])))][:OWN]
             near += [statistics.fmean(math.sumprod(a, b) for a, b in combinations(v, 2))] if len(v) > 1 else []
         out[whose] = round(statistics.fmean(near), 3) if near else None
+    return out
+
+
+def over_all(kinds: Sequence[Sequence[float]]) -> list[float] | None:
+    """The mean over the kinds of the mean over their questions, and its interval, the questions of every kind drawn anew."""
+    return spread(lambda pick: statistics.fmean(statistics.fmean(pick(row)) for row in kinds)) if kinds else None
+
+
+def together_with(found: dict) -> dict:
+    """All kinds at once: by how much more often the thinker's answers are good than people's, and than what comes to mind first."""
+    reads = {name: [x[name] for x in found.values() if x[name]] for name in GOOD}
+    return {name: {"than people's": over_all([x["by question"] for x in some]), "than what comes to mind first": over_all([x["first to mind"]["by question"] for x in some if "first to mind" in x])}
+            for name, some in reads.items()}
+
+
+def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
+    """What the sixteenth round of docs/bench/creativity_criteria.md asks: met or not, and None where no rater can tell."""
+    both = lambda of, least: all(x[k] > least for x, k in of) if all(x for x, _ in of) else None
+    out = {}
+    for name, x in found.items():
+        out[f"{name}: good as often as people's"] = both([((x[g] or {}).get("difference"), 1) for g in GOOD], -MARGIN)
+        out[f"{name}: makes sense as often as people's"] = both([((x["sense"] or {}).get("difference"), 0)], -MARGIN)
+    for beside in ("than people's", "than what comes to mind first"):
+        out[f"all kinds: good more often {beside}"] = both([(whole[g][beside], 1) for g in GOOD], 0.0)
     return out
 
 
@@ -250,12 +276,17 @@ def main() -> int:
         save(args.part)
         return 0
     found = measure(args.part)
-    (OUT / f"kinds_{args.part}.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    whole = together_with(found)
+    asked = criteria(found, whole)
+    (OUT / f"kinds_{args.part}.json").write_text(json.dumps({"kinds": found, "all kinds": whole, "criteria": asked}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for kind, x in found.items():
         show = lambda name: "{people} {thinker} {difference}".format(**x[name]) if x[name] else "-"
         first = lambda name: x[name].get("first to mind", {}).get("difference") if x[name] else "-"
         print(f"{kind:20s} sense {show('sense')}   good {show('good by the published judge')}   by the raters {show('good by the raters')}   likeness {list(x['likeness of two answers'].values())}"
               f"   more than what comes first {first('good by the published judge')} {first('good by the raters')}")
+    print("all kinds, good more often", json.dumps(whole))
+    for name, met in asked.items():
+        print(f"  {name}: {'nobody can tell' if met is None else 'met' if met else 'missed'}")
     return 0
 
 

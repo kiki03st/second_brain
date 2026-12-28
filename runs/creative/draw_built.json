@@ -12,7 +12,11 @@
    "StartingImage_17.jpg": 0.5105,
    "StartingImage_19.jpg": 0.6384
   },
-  "mean": 0.5236
+  "mean": [
+   0.5236,
+   0.412,
+   0.6034
+  ]
  },
  "original": {
   "people's drawings with as much ink below": [
@@ -157,5 +161,11 @@
    "cell phone with ear, car, telephone",
    "door with fireplace, nail, oven"
   ]
+ },
+ "criteria": {
+  "one can tell what is drawn as often as in people's doodles": true,
+  "the given lines help to tell it": true,
+  "more original than people's drawings with as much ink": true,
+  "more original than the same strokes thrown about": true
  }
 }

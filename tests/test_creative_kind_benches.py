@@ -5,6 +5,7 @@ import io
 import json
 import math
 import random
+import statistics
 import sys
 import zipfile
 from pathlib import Path
@@ -187,8 +188,36 @@ def test_who_says_the_same_over_and_over_is_near_to_himself(lists):
 
 
 def test_an_interval_holds_the_number_and_narrows_with_more_answers():
-    few, many = (creative_kinds.spread([[[0.0, 1.0] * n, [0.0] * (2 * n)]] * 3, lambda means: means[0] - means[1]) for n in (2, 50))
+    few, many = (creative_kinds.spread(lambda pick, n=n: statistics.fmean(pick([0.0, 1.0] * n))) for n in (2, 50))
     assert few[0] == many[0] == 0.5 and few[1] <= few[0] <= few[2] and many[2] - many[1] < few[2] - few[1]
+
+
+def test_all_kinds_together_count_alike_and_their_questions_are_drawn_anew():
+    assert creative_kinds.over_all([[0.5, 0.5, 0.5], [0.1]]) == [0.3, 0.3, 0.3] and creative_kinds.over_all([]) is None
+    low, high = creative_kinds.over_all([[0.0, 1.0], [0.5]])[1:]
+    assert (low, high) == (0.25, 0.75)
+
+
+def test_a_criterion_is_met_only_when_both_readings_say_so():
+    good = lambda least: {"difference": [0.1, least, 0.3], "by question": [0.1, 0.1], "first to mind": {"by question": [0.2]}}
+    kind = lambda one, other, sense: {"good by the published judge": good(one), "good by the raters": other and good(other), "sense": {"difference": [sense, sense - 0.3, 0.1]}}
+    found = {"why": kind(-0.05, -0.2, -0.05), "so": kind(-0.05, -0.09, -0.15), "poems": kind(0.1, None, 0.2)}
+    whole = creative_kinds.together_with(found)
+    asked = creative_kinds.criteria(found, whole)
+    assert [asked[f"{k}: good as often as people's"] for k in found] == [False, True, None]
+    assert [asked[f"{k}: makes sense as often as people's"] for k in found] == [True, False, True]
+    assert whole["good by the raters"]["than people's"] == [0.1, 0.1, 0.1] and asked["all kinds: good more often than people's"] and asked["all kinds: good more often than what comes to mind first"]
+    whole["good by the raters"]["than people's"][1] = 0.0
+    assert not creative_kinds.criteria(found, whole)["all kinds: good more often than people's"]
+
+
+def test_what_is_written_down_holds_the_numbers_and_the_verdicts(lists, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(creative_kinds, "OUT", tmp_path), monkeypatch.setattr(sys, "argv", ["creative_kinds.py", "read", "built"])
+    assert creative_kinds.main() == 0
+    got = json.loads((tmp_path / "kinds_built.json").read_text())
+    assert got["kinds"]["why"]["sense"]["by question"] == [-0.45, -0.45] and not got["criteria"]["why: makes sense as often as people's"]
+    assert got["all kinds"]["good by the published judge"]["than what comes to mind first"][0] == 0.5
+    assert "all kinds: good more often than what comes to mind first: missed" in capsys.readouterr().out  # the raters find nothing of the thinker's original
 
 
 def test_marks_go_together_within_the_questions_only():
@@ -274,6 +303,14 @@ def test_the_interval_goes_over_the_beginnings():
     rows = [{"question": q, "five": float(k % 2 if q == "a" else 1)} for q in "ab" for k in range(10)]
     middle, low, high = bench.over(rows, "five")
     assert middle == 0.75 and low == 0.5 and high == 1.0
+
+
+def test_the_verdict_on_the_drawings_goes_by_the_lower_ends():
+    found = {"judge": {"mean": [0.5, 0.4, 0.6]}, "original": {"people's drawings with as much ink below": [0.6, 0.51, 0.7], "better than thrown about, in marks": [1.0, 0.0, 2.0]},
+             "recognised": {"among five": [0.7, 0.56, 0.8], "what the given lines add": [0.1, 0.01, 0.2], "doodles of people": 0.65}}
+    assert list(bench.criteria(found).values()) == [True, True, True, False]
+    found["judge"]["mean"][1], found["recognised"]["among five"][1] = -0.1, 0.54
+    assert list(bench.criteria(found).values()) == [False, True, None, None]
 
 
 def test_people_draw_some_beginnings_with_a_thin_pen():

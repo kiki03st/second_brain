@@ -1512,6 +1512,19 @@ def test_ideas_are_held_against_answers_by_whether_they_work_and_how_original_th
     assert ahead["works"][0] == pytest.approx(1 - also) and ahead["works and is more original than people's mean answer"][0] == pytest.approx(1 - also) and also < 0.5
     assert got["all objects"]["by source"]["thinker"]["lines"] <= 2 * 2  # the first ideas only
     assert got["those it had learned nothing about from people"]["by source"]["people"]["lines"] == 2
+    assert good.criteria(got)["works as often as people's answers"]
+
+
+def test_the_verdict_on_the_uses_goes_by_the_ends_of_the_intervals(good):
+    ours = lambda works, both: {"minus people": {"thinker": {"works": [0.0, works, 0.1], "works and is more original than people's mean answer": [0.1, both, 0.2]}}}
+    picks = {"without the judge": [0.1, 0.01, 0.2], "all things people named": [0.1, 0.02, 0.2]}
+    got = {"the judge of originality goes with people": [0.3, 0.1, 0.4], "all objects": ours(-0.09, -1), "those it had learned nothing about from people": ours(-1, 0.01),
+           "named": {"the thinker's picks are good more often than": picks, "these are good more often than what people named": [0.1, -0.01, 0.2]}}
+    assert list(good.criteria(got).values()) == [True, True, True, False]
+    got["the judge of originality goes with people"][1] = -0.1
+    picks["without the judge"][1], got["all objects"] = 0.0, ours(-0.1, 1)
+    got["named"]["these are good more often than what people named"] = None
+    assert list(good.criteria(got).values()) == [False, None, False, None]
 
 
 def test_what_the_thinker_picks_is_worth_what_the_answers_that_name_it_are(good):
