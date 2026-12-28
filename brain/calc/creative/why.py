@@ -2,10 +2,9 @@
 
 Frames by hand (source: design) for what people write who are asked for a creative reason. Somebody did it, who one would not have
 thought of; the thing is really something else for which it is nothing odd; it does so of its own accord, by a feeling, because it has
-caught or swallowed something or for somebody's sake; somebody needs it as something; there is a spell on it, somebody dreams it or a
-film is being made; those who live there have lost a bet, are paid for it or have been taught by a frog. What brings about a change of
-that kind (`brain/data/creative/stage.toml`), who could do so, what else is like that, what it is mistaken for and what goes with a
-feeling comes from memory.
+caught or swallowed something or for somebody's sake; somebody needs it as something; there is a spell on it or it has lost a bet; those
+who live there are paid for it or have been taught by a frog. What brings about a change of that kind (`brain/data/creative/stage.toml`),
+who could do so, what else is like that, what it is mistaken for and what goes with a feeling comes from memory.
 """
 
 import random
@@ -19,7 +18,7 @@ from brain.calc.creative.forms import did, does, doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.so import bearers
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NAMES, NATURE, NOWHERE, PLANT, STUFF, THE, TWINS, animals, around, cast, countable, far, known, lookalikes, more, named, noun, one,
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NAMES, NATURE, NOWHERE, PLANT, STUFF, THE, TWINS, animals, around, big, cast, countable, far, known, lookalikes, more, named, noun, one,
                                        plain, root, some, tied, verbs, with_it)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
@@ -42,6 +41,7 @@ DULL = frozenset("run go come get take make do turn keep look stand give put lea
 OF_DEEDS = frozenset(("loud", "moved", "stopped"))  # changes that are deeds
 SOAKED = frozenset(("coloured", "smelly", "hot", "cold", "bright", "loud", "wet"))  # changes that what is inside brings about
 EMPTY = frozenset("one two see seem outside night day evening morning time look way every each all some many never always".split())
+BEHIND = tuple(tuple(f.split(": ", 1)) for f in named("behind"))
 FEELINGS = tuple(tuple(f.split(": ")) for f in named("feelings"))  # a feeling, and how it came about
 FELT = 0.3  # a feeling goes with a change by at least so much
 
@@ -161,9 +161,11 @@ def odd(memory: Memory, text: str) -> Odd | None:
     if x is None:
         return None
     signs = known(memory, [w for w in said if w in {s for k in kinds for s in NAMES["changes"][k]["signs"].split()}])
-    several = x == memory.ids.get("person") or any(w != memory.texts[x] and w == more(memory, x) for w in said) or countable(memory, x) == "many"
+    name = memory.texts[x]
+    flock = name in named("flocks") and not re.search(rf"\b(?:a|an|one|every|each|this|that) (?:[a-z]+ )?{name}\b", text)  # the sheep are many
+    several = flock or x == memory.ids.get("person") or any(w != name and w == more(memory, x) for w in said) or countable(memory, x) == "many"
     never, ended = not NEVER.isdisjoint(said) or "no longer" in text, not ENDED.isdisjoint(said)
-    person = memory.cat[x] == PERSON or memory.texts[x] in PERSONS
+    person = memory.cat[x] == PERSON or name in PERSONS
     verb, deed = told_deed(memory, text, x, bool(living)) or (None, "")
     if verb is not None:
         happens = (verb, *(i for i in happens if i != verb))
@@ -193,7 +195,7 @@ def goes_with(memory: Memory, sign: int, word: int) -> float:
 
 def guests(memory: Memory, x: int, n: int, rng: random.Random) -> list[int]:
     """Some who have to do with it, and some by chance."""
-    who = cast(memory)
+    who = [w for w in cast(memory) if w != x]
     return list(dict.fromkeys(some(rng, sorted(who, key=lambda w: (-tied(memory, w, x), w))[:12], n) + some(rng, who, n)))
 
 
@@ -251,7 +253,8 @@ def by_itself(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
             yield Made(f"{name} {are} really {kind_of(i)} in disguise", "really", (x, i), min(1.0, 1.6 * rank[i]), clues)
             yield Made(f"{they} {forms['wants']} to look like {kind_of(i)}", "wants to look like", (x, i), 0.8 * min(1.0, 1.6 * rank[i]), clues)
         eaten = [i for i in sorted(fits, key=lambda i: (-fits[i], i)) if countable(memory, i) != "many" and memory.cat[i] != BODY]
-        for i in eaten[:12] if not what.deed or "loud" in what.kinds else ():  # a cow that barks may have swallowed a dog, but no baker gives bread away for that
+        swallows = "loud" in what.kinds or not what.deed and (what.living or not big(memory, x))  # a cow that barks may have swallowed a dog, but no baker gives bread away for that, and no road does
+        for i in eaten[:12] if swallows else ():
             yield Made(f"{they} {has} swallowed {one(memory, i)}", "swallowed", (x, i), 0.8 * fits[i], {"sure": fits[i], "far": far(memory, i, (x,)), "alive": float(i in animals(memory))})
         if x in what.things and SOAKED & set(what.kinds):
             for i in [i for i in eaten if memory.cat[i] in (FOOD, STUFF, PLANT) or i in animals(memory)][:10]:
@@ -291,19 +294,23 @@ def by_itself(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
 
 def by_anything(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
     """What may lie behind whatever is odd, of the living and of things."""
-    everybody, about, they, thing = cast(memory), what.about, what.they(memory) if what.living else what.forms(memory) | {"them": what.it}, float(not what.living)
+    about, they, thing = what.about, what.they(memory) if what.living else what.forms(memory) | {"them": what.it}, float(not what.living)
+    everybody = [w for w in cast(memory) if w not in about]
     it = they["it"]
     tie = lambda w: max(tied(memory, w, i) for i in about)
     for w in known(memory, named("spells")):
         yield Made(f"{one(memory, w)} has put a spell on {they['them']}", "spell", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "thing": thing})
-    for w in some(rng, everybody, 12):
+    pools = {"being": [w for w in guests(memory, what.x, 5, rng) if w not in about], "mage": known(memory, named("spells")), "tester": known(memory, named("testers"))}
+    for way, words in BEHIND:
+        of = next((of for of in pools if of in words), None)
+        for w in some(rng, pools[of], 6) if of else (None,):
+            who = {} if w is None else {"a_" + of: one(memory, w), of + "s": more(memory, w)}
+            clues = {"thing": thing} if w is None else {"tie": tie(w), "far": far(memory, w, about), "thing": thing}
+            yield Made(words.format(them=they["them"], **who), way, () if w is None else (w,), 0.3, clues)
+    for w in some(rng, everybody, 12) if what.living or not big(memory, what.x) else ():  # a whole road bets with nobody
         clues = {"tie": tie(w), "far": far(memory, w, about), "thing": thing}
         yield Made(f"{it} {they['has']} lost a bet with {one(memory, w)}", "bet", (w,), 0.2 + 0.2 * clues["tie"], clues)
         yield Made(f"{it} {they['wants']} to impress {one(memory, w)}", "impress", (w,), 0.2 + 0.2 * clues["tie"], clues)
-    for w in guests(memory, what.x, 8, rng):
-        clues = {"tie": tie(w), "far": far(memory, w, about), "thing": thing}
-        yield Made(f"{one(memory, w)} is dreaming it all", "dream", (w,), 0.25 + 0.2 * clues["tie"], clues)
-        yield Made(f"somebody is making a film about {more(memory, w)} there", "film", (w,), 0.25 + 0.2 * clues["tie"], clues)
 
 
 def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:

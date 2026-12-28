@@ -3,9 +3,10 @@
 What a pillow could be used as is one word, and so is what is as soft as a pillow. "What if nobody had to sleep any more" wants a
 sentence. Each kind of question makes its own candidates (`Made`); how they are searched, judged, valued and left is for all of
 them the one way of `think`. A way is a frame here, and two answers are alike when they are about like things or say it in the same
-words: "nobody would lick stamps any more" after "nobody would lick spoons any more" is hardly another idea. What an answer only says again
-of the question tells nothing: every design for less litter speaks of less litter. How well a candidate makes sense and how original it is
-comes from its clues, by weights learned from marks (`tools/learn_frames.py`).
+words. What is like something said is worth less, and what says it again in nearly all the same words, "nobody would lick stamps any more"
+after "nobody would lick spoons any more", is the same idea. What an answer only says again of the question tells nothing: every design
+for less litter speaks of less litter. How well a candidate makes sense and how original it is comes from its clues, by weights learned from
+marks (`tools/learn_frames.py`).
 """
 
 import math
@@ -19,6 +20,9 @@ from brain.calc.creative.memory import Memory
 from brain.calc.creative.stage import verbs
 from brain.calc.creative.think import TASTE, Mind, Task, soft, think
 from brain.calc.creative.words import LISTS, singulars, tokens
+
+AGAIN = 0.8  # what has so many of its words from another is the same idea said again
+FORM = 0.7  # what is said in the same form is alike by at least so much, whatever it is about
 
 
 @dataclass(frozen=True)
@@ -85,7 +89,7 @@ def alike(memory: Memory, a: Made, b: Made, asked: frozenset[str] = frozenset())
     if a.text == b.text:
         return 1.0
     near = max((max(0.0, (memory.near(x, y) - 0.4) / 0.6) if x != y else 1.0 for x in a.parts for y in b.parts), default=0.0)
-    return max(near, shared(a.text, b.text, asked))
+    return max(near, shared(a.text, b.text, asked), FORM * (a.way == b.way))
 
 
 def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
@@ -99,6 +103,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
         own = {n: math.prod(mind.own.get(p, 1.0) for p in m.parts) ** (1 / max(1, len(m.parts))) for n, m in every.items()}
         mind = replace(mind, own=own)
     asked = frozenset().union(*map(forms, tokens(question)))
-    same = lambda a, b: alike(memory, every[a], every[b], asked)
-    task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), same, works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE, worn=same)
+    again = lambda a, b: float(shared(every[a].text, every[b].text, asked) >= AGAIN)
+    task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), again, works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE,
+                worn=lambda a, b: alike(memory, every[a], every[b], asked))
     return [Answer(f.time, every[f.word], weighed(kind, "sense", every[f.word]), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

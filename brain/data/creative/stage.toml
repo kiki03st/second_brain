@@ -67,6 +67,7 @@ counted = """
 will way thing number sense mess marriage disease value effect vision condition kingdom custom crisis virus illusion disguise alliance breeze plot background degree
 identity temper mood example quality fever sight illness mind spirit talent skill habit custom grudge headache toothache
 """
+flocks = "sheep fish deer moose trout salmon shrimp squid"  # many of them are called like one
 # said as more than one although it is one thing
 twins = """
 binoculars blinds chopsticks clothes curtains dominoes earmuffs earrings fries glasses gloves goggles groceries headphones jeans leftovers mittens overalls pajamas pants pliers remains scissors
@@ -235,11 +236,11 @@ spells = "witch wizard hypnotist genie ghost alien vampire"
 sleepers = "dragon giant monster ghost dinosaur troll bear baby werewolf"
 # where what is gone may still come from, and what one may get for it
 abroad = "the moon; Mars; the bottom of the sea; the Middle Ages; a parallel universe; the North Pole"
-sold = "vending machines would sell {} in cans; pharmacies would sell {} as a pill; one could buy {} only on the black market"  # what is so rare that it is sold like that
+sold = "vending machines would sell {} in cans; pharmacies would sell {} as a pill"  # what nobody could sell before
+sought = "at the bottom of the sea; in the pyramids; on the moon; under old castles; in shipwrecks"  # where somebody would look for the last one
 rich = "king queen sultan billionaire pirate collector alien emperor"
 exhibits = "dinosaurs; mummies; suits of armor; cave paintings; steam engines; stuffed mammoths"
 lone = "moon sun sky sea ocean world earth internet"  # there is one of it for all
-dear = "castle ship island house airplane elephant zoo circus football_team lighthouse"
 # how a purpose begins, and no name of a thing does
 purposes = """
 reduce increase improve help save make develop create design invent build find prevent stop protect encourage teach keep get give allow enable ensure provide solve fight avoid lower raise boost promote support change turn use
@@ -253,13 +254,14 @@ get rid of: remove; increase the use of: make people use more; encourage the use
 reduce the risk of: prevent; reduce the danger of: prevent; reduce the number of: reduce; improve the efficiency of: speed up; increase the efficiency of: speed up; improve the quality of: improve;
 increase the amount of: increase; raise awareness of: remind people of; raise awareness about: remind people of
 """
-left_over = "litter waste garbage trash rubbish plastic packaging pollution recycling plate cup straw bag"
-# things that could do something useful while one uses them: the thing, ":", when that is
-carriers = """
-shoes: while you walk; bicycles: while you ride them; swings: while children play; carpets: whenever somebody steps on them; doors: whenever somebody goes through them; buses: on their way; umbrellas: when it rains;
-chairs: while you sit on them; beds: while you sleep; backpacks: on the way to school; kites: in the wind; skateboards: while you ride them; street lamps: at night; roofs: when the sun shines; dog leashes: while you walk the dog;
-elevators: on the way down; benches: while you rest; hats: while you wear them
+# what could serve any purpose: the name of the frame, and what is said; "do" and "does" stand for what is to be done
+aims = """
+trained: train {helpers} to {do}; robot: a robot {helper} that {does}; army: an army of tiny robot {helpers} that {do}; school: a school in which {helpers} learn to {do};
+hologram: a hologram of {a_being} that {does}; dressed: volunteers dressed as {heros} who {do}; retired: a team of retired {persons} who {do}; superhero: a superhero {hero} who {does};
+drone: a drone shaped like {a_beast} that {does}; friendly: a friendly {giant} who {does}; genie: a genie in {a_post} who {does}; brain: {a_post} with a brain of its own that {does};
+talking: a talking {thing} that {does}; magic: a magic {thing} that {does}; form: {a_form} that {does}
 """
+forms = "spray perfume paint song candy soap blanket sticker powder tea lullaby chewing_gum balloon cushion lamp glue pill"  # what somebody could sell that serves a purpose
 # what no invention is asked for: to do somebody harm
 harm = """
 kill murder hurt harm injure wound poison attack bomb rob steal cheat torture blackmail kidnap stalk spy hack explode shoot stab beat bully threaten deceive trick scam humiliate insult abuse rape molest enslave blow_up
@@ -304,7 +306,6 @@ feed: water, nourish; meet: attract, gather, greet, lure, catch, invite; make: a
 vague = "keep stuff get eliminate minimize maximize optimize handle manage lose mean provide require offer include involve affect cause feature"  # what they do can be anything
 stored = "data information statistics content image file website email message"  # where they are, a cookie is no biscuit and a cell no part of a body
 sensed = "sound noise odor smell stench glare color taste light heat warmth cold oxygen sweat"  # one cannot touch it, and still can picture that something is done to it
-vermin = "mosquito cockroach tick flea fly louse maggot worm leech snake spider rat"  # nobody wants a machine to work the way they do
 prized = "most beautiful; strangest; longest; softest; heaviest; loudest"  # what there could be a contest for
 garments = "hat scarf glove raincoat helmet ribbon sweater sock cape umbrella"  # what one could put on whatever is new
 mending = "glue; tape; a needle; honey; cement; a hot iron; bubblegum; butter; a hammer; string"
@@ -312,12 +313,7 @@ teachers = """
 puppet show: children; board game: families; soap opera: grandparents; rap song: teenagers; cartoon: toddlers; escape room: tourists; comic book: children; video game: teenagers; musical: whole schools; circus: children;
 crossword puzzle: grandparents; cooking show: celebrities; fairy tale: children; karaoke night: neighbors
 """  # what one could learn it from, and who
-told_in = "comic; musical; bedtime story; film; ballad; cartoon; radio play"  # what tells of somebody who does it
-# how a thing may serve a purpose: "a suitcase that makes waiting at the airport less boring by telling stories"; a star stands before what counts
-manners = """
-telling *jokes; telling *stories; *singing; *whispering; *screaming; *laughing; *humming a *song; playing *music; giving *compliments; *counting out *loud; *lighting up; *glowing in the dark; changing *color; *blushing;
-*shrinking; *growing; *folding itself up; *flying away; *floating; *rolling away; *vibrating; *purring; *sneezing; *dancing; smelling of *cookies; asking *riddles; *drawing pictures; *hiding; *clapping; *whistling; *snoring; *barking
-"""
+talking = "statue mirror tree bench lamp suitcase umbrella teapot elevator doormat snowman scarecrow clock fountain bus parrot"  # what could talk somebody into it
 eaten = "chocolate bread cheese candy popcorn spaghetti bubblegum rice seaweed sugar"
 # what somebody can be set to do with things
 chores = """
@@ -336,6 +332,13 @@ barber talking about the weather; librarian whispering; werewolf howling at the 
 # where two get stuck that have nothing to say to each other, and what they have done by midnight
 trapped = "an elevator; a phone booth; a lighthouse; a chimney; a submarine; a cable car; a traffic jam; a revolving door; a snowstorm"
 founded = "founded a band; opened a bakery; written an opera; planned a bank robbery; gotten engaged; started a newspaper; invented a new language; swapped names; forgiven each other everything"
+
+# what may lie behind anything odd: the name of the frame, and what is said; "being" is whoever has to do with it, or by chance
+behind = """
+plan: it is part of a secret plan of the {beings}; traveler: a time traveler has been there; wish: {a_being} wished for it on a shooting star; practice: {a_mage} is practicing magic on {them};
+test: {a_tester} is testing a new invention on {them}; signal: it is a secret signal for {beings}; trick: it is a trick to distract {a_being}
+"""
+testers = "scientist inventor professor"
 
 # the verbs one thinks of when there is no more of something: without sleep nobody sleeps, dreams or naps. What the questions read once are about
 # (food, money, reading and writing, balance) stood here and was taken out again, since I knew their names

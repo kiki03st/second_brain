@@ -5,8 +5,8 @@ it, what it brings about, what makes people think of it, who does it and who liv
 design), what becomes of all that: there is no more of it or it has to be made of something else, it serves as something else,
 nobody does any more what one did with it, who worked with it looks for other work, its places become other places, its
 words are forgotten, and who did it does something else, or does it for people who pay. Some of it takes two steps: no sugar, no
-cavities, no work for dentists. The last of it is guarded by somebody or worth a castle, comes from the moon or is looked for there, is
-sold in cans, or people try to make it anew out of what looks like it.
+cavities, no work for dentists. The last of it is guarded, paid for with a fortune or looked for in shipwrecks, smugglers bring it from
+the moon, people try to make it anew out of what looks like it and dream of it, and painters paint it from memory.
 
 A sentence that tells of no loss, "everyone could fly", is left to `suppose.py`.
 """
@@ -22,14 +22,16 @@ from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
-                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tales, tied, with_it, workers)
+                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tied, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
+FELT = (9, 12, 26, 28)  # WordNet's fields of what one has without having it in one's hand: dreams, fear, sleep, weekends
 SURE = 0.75  # how far one source alone makes sure that something hangs on it
 SERVE = 10  # of so many things it is asked what else they could be used as
 SMALL = 0.25  # what is only written together with it has to be so near in meaning
 STANDING = 14  # so many things are thought of that could stand in for what is gone
+TIED = 0.2  # what one does with a thing has to have so much to do with what is gone
 COMMON = 130  # a word that stands before so many others means too much to be forgotten
 ROOMS = BUILT | frozenset(named("rooms"))
 
@@ -175,22 +177,29 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         if held:
             put("smuggled", f"smugglers would bring {them_} from {place}", there_, 0.3)
     last = f"the last {'bit of ' if countable(memory, x) == 'mass' else 'pair of ' if countable(memory, x) == 'many' else ''}{memory.texts[x]}"
-    for sold in named("sold") if not solid and not lone else ():
+    for sold in named("sold") if not solid and not lone and memory.cat[x] in FELT else ():
         put("sold", sold.format(them_), known(memory, sold.split(" ")[-1:]), 0.3)
+    if not solid and not lone:
+        put("hoarded", f"one could buy {them_} only on the black market", known(memory, ("market",)), 0.3)
     for beside in named("exhibits") if solid and not lone else ():
         put("exhibits", f"a museum would show {last} next to {beside}", known(memory, beside.split(" ")[-1:]), 0.3)
     for w in some(rng, known(memory, named("rich")), 4) if solid and not lone else ():
         put("auction", f"{one(memory, w)} would pay a fortune for {last}", (w,), 0.3, tie=tied(memory, w, x), far=far(memory, w, (x,)))
     for fit, act in acts(memory, x)[:8] if not lone else ():
         put("no more of it", f"nobody would {with_it(act, them_)} any more", known(memory, act.split(" ")[:1]), fit, fit=fit)
-    for sure, i in stand_ins(memory, x) if solid else ():
+    for k, (sure, i) in enumerate(stand_ins(memory, x) if solid else ()):
         if i not in made_ and x not in memory.out("isa", i):
             put("stands in", f"people would use {more(memory, i)} as {them_}", (i,), sure, works=sure, far=far(memory, i, (x,)))
+            if k < 6:
+                put("fortune", f"{more(memory, i)} would cost a fortune", (i,), sure, works=sure, near=max(0.0, memory.near(i, x)))
+    for where in named("sought") if solid and not lone else ():
+        put("treasure", f"treasure hunters would look for {last} {where}", known(memory, where.split(" ")[-1:]), 0.3)
+    if {"dream", "sleep"}.isdisjoint(memory.texts[i] for i in (x, *deeds)):
+        put("dreamt of", f"people would dream of {them_} every night", (), 0.3)
+    put("from memory", f"painters would paint {them_} from memory", (), 0.3)
     if solid:
         for k, i in enumerate([i for i in lookalikes(memory, x) if memory.cat[i] in (FOOD, STUFF, NATURE, PLANT, ARTIFACT) and i not in made_][:12]):
             put("made anew", f"people would try to make {'a new ' + memory.texts[x] if lone else them_} out of {more(memory, i)}", (i,), 0.5 - 0.03 * k, look=memory.looks(x, i) or 0.0, far=far(memory, i, (x,)))
-        for i in known(memory, named("dear")) if not lone else ():
-            put("worth", f"one could buy {one(memory, i)} with {'a single' if countable(memory, x) == 'one' else 'a handful of'} {memory.texts[x]}", (i,), 0.3, far=far(memory, i, (x,)))
         for w in some(rng, cast(memory), 12) if not lone else ():
             put("guarded", f"{last} would be guarded by {one(memory, w)}", (w,), 0.25 + 0.3 * tied(memory, w, x), tie=tied(memory, w, x), far=far(memory, w, (x,)))
     for i in made_[:12]:
@@ -223,7 +232,7 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
 
 def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float], hang: dict[int, tuple[float, float]], put: Callable[..., None], rng: random.Random) -> None:
     """What becomes of the things, the persons and the places that were there for it."""
-    trades, beasts, rank = workers(memory), animals(memory), sorted(hang, key=lambda i: (-hang[i][0], i))
+    trades, rank = workers(memory), sorted(hang, key=lambda i: (-hang[i][0], i))
     first = sorted((i for i in there if i in memory.things), key=lambda i: (-there[i], i))[:16]
     things = first + [i for i in rank if i in memory.things and plain(memory, i) and i not in trades and i not in first and x not in memory.out("isa", i)][: 32 - len(first)]
     for k, i in enumerate(things):
@@ -234,21 +243,17 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
             other = memory.ids[idea.thing]
             to = more(memory, other) if countable(memory, i) != "mass" else one(memory, other)
             put("serves", f"{them} would be used as {to}", (i, other), sure, works=uses.sure(memory, i, other), new=idea.worth, **clues)
-        for fit, act in acts(memory, i)[:4]:
-            put("no more", f"nobody would {with_it(act, them)} any more", (i, *known(memory, act.split(" ")[:1])), sure * fit, fit=fit, **clues)
-        for stuff in memory.out("made", i):
-            for beast in memory.into("part", stuff):
-                if beast in beasts and memory.conc[stuff] > 4:
-                    keep = more(memory, noun(memory, memory.texts[stuff]) or stuff)
-                    put("saved", f"{many(memory.texts[beast])} would keep their {keep}", (beast, stuff), 0.5 * sure, **clues)
+        for fit, act in acts(memory, i)[:8]:  # without soap nobody rinses out shampoo any more, but one still buys it
+            verb = known(memory, act.split(" ")[:1])
+            tie = max((1.0 if a == b else max(0.0, memory.near(a, b)) for a in (x, *deeds) for b in verb), default=0.0)
+            if tie > TIED:
+                put("no more", f"nobody would {with_it(act, them)} any more", (i, *verb), sure * fit * min(1.0, tie / 0.3), fit=fit, tie=tie, **clues)
     living = {i: w for side in (x, *deeds[:1]) for w, i in livers(memory, side)}
     for side in (x, *deeds[:1]):
         living |= {i: max(living.get(i, 0.0), min(1.0, w / 0.4)) for i, w in memory.into("act", side).items() if w >= 0.2 and memory.cat[i] == PERSON and i in trades}
     for i in dict.fromkeys([*sorted(living, key=lambda i: (-living[i], i))[:8], *[i for i in rank if i in trades][:8]]):
         sure, near = max(living.get(i, 0.0), hang.get(i, (0.0, 0.0))[0]), max(0.0, memory.near(x, i))
         put("out of work", f"{more(memory, i)} would have to look for other work", (i,), sure, sure=sure, near=near, lives=living.get(i, 0.0))
-        for other in some(rng, [w for w in tales(memory) if memory.near(i, w) < 0.45], 2):
-            put("new work", f"{more(memory, i)} would retrain as {more(memory, other)}", (i, other), 0.5 * sure, sure=sure, near=near, lives=living.get(i, 0.0), far=far(memory, i, (other,)))
     places = sorted((i for i in there if memory.texts[i] in ROOMS), key=lambda i: (-there[i], i))
     for i in list(dict.fromkeys(places + [i for i in rank if memory.texts[i] in ROOMS]))[:12]:
         sure, near = max(there.get(i, 0.0), hang.get(i, (0.0, 0.0))[0]), max(0.0, memory.near(x, i))
