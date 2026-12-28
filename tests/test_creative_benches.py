@@ -1448,15 +1448,22 @@ def test_what_is_asked_about_an_object_is_what_the_engine_might_say_of_it(stock)
 
 def test_the_second_model_is_asked_what_the_first_says_yes_to(stock, teachers):
     stock.keep("stock", {"brick": ["hat", "wall", "doorstop"], "stone": ["hat"]})
-    stock.mark(Path("long.gguf"), None)
+    stock.mark(Path("long.gguf"), None, False)
     assert stock.kept("tried long") == {"brick": {"hat": -2, "wall": -1, "doorstop": 3}, "stone": {"hat": -2}} and len(teachers.asked) == 4
-    stock.mark(Path("no.gguf"), "long")
+    stock.mark(Path("no.gguf"), "long", False)
     assert teachers.asked[4:] == [("brick", "doorstop")] and list(stock.kept("tried no")) == ["brick"]
-    stock.mark(Path("no.gguf"), "long")
+    stock.mark(Path("no.gguf"), "long", False)
     assert len(teachers.asked) == 5  # nothing is asked twice
     stock.table("long", "no")
     lines = [line for line in stock.TRIED.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
     assert lines == ["brick\tdoorstop:3.0/-8.2\that:-2.0\twall:-1.0", "stone\that:-2.0"]
+
+
+def test_of_the_rest_of_the_stock_only_what_the_thinker_might_say_is_asked(stock, teachers, monkeypatch):
+    monkeypatch.setattr(stock, "OWN", 2)
+    stock.keep("stock", {"brick": ["hat", "wall", "doorstop"], "stone": ["hat"]})
+    stock.mark(Path("long.gguf"), None, True)
+    assert teachers.asked == [("brick", "hat"), ("brick", "wall"), ("stone", "hat")]
 
 
 # ---- are its ideas as good as people's

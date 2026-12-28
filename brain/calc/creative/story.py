@@ -138,7 +138,7 @@ def made(memory: Memory, words: list[str], rng: random.Random) -> list[Made]:
             "thing in disguise": f"Nobody ever found out that the {name[first]} had been {an(last)} in disguise.",
             "never seen": f"The {name[hero]} and the {name[first]} were never seen again.",
             "still heard": f"But whoever walks by at midnight can still hear the {name[first]} {voice}.",
-            "medal": f"The {name[hero]} got a medal for it and wears it to bed.",
+            "medal": f"The {name[hero]} got a medal for it and never took it off again.",
             "mayor": f"Today the {name[first]} {'are' if many else 'is'} mayor of the town.",
         }
         how, text = rng.choice(list(ends.items()))
