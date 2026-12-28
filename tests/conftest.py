@@ -190,7 +190,7 @@ TOLD = [  # kind, from, to, strength
     ("assoc", "closet", "shirt", 0.2), ("rel", "closet", "umbrella", 4), ("assoc", "bed", "sleep", 0.3), ("assoc", "nightmare", "sleep", 0.4), ("assoc", "pillow", "sleep", 0.2), ("assoc", "sleep", "bed", 0.3),
     ("assoc", "tent", "umbrella", 0.1), ("assoc", "umbrella", "tent", 0.1), ("assoc", "honey", "teapot", 0.1), ("assoc", "bicycle", "wheel", 0.2), ("part", "bicycle", "wheel", 1), ("as", "huge", "elephant", 90),
     ("prop", "castle", "huge", 0.4), ("assoc", "litter", "bin", 0.2), ("rel", "litter", "bin", 5), ("assoc", "elephant", "bathtub", 0.05), ("assoc", "moth", "shirt", 0.1), ("made", "bin", "chocolate", 1),
-    ("sim", "love", "candle", 9), ("sim", "love", "river", 9), ("sim", "love", "kite", 7), ("sim", "love", "tear", 7), ("assoc", "shirt", "closet", 0.1), ("assoc", "teapot", "honey", 0.1),
+    ("sim", "love", "candle", 9), ("sim", "love", "river", 9), ("sim", "love", "kite", 7), ("sim", "love", "tear", 7), ("assoc", "shirt", "closet", 0.1), ("assoc", "teapot", "honey", 0.1), ("assoc", "whisper", "nightmare", 0.05),
 ]
 DEEDS = [  # as tools/count_deeds.py counts them
     ("done", "shirt", "fold", 5), ("done", "umbrella", "open", 5), ("done", "bed", "sleep in", 5), ("done", "litter", "pick up", 5), ("done", "bicycle", "ride", 5), ("done", "bicycle", "steal", 5),

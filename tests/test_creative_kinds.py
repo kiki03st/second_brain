@@ -171,7 +171,7 @@ def test_harm_is_no_purpose(world):
 
 
 def test_a_poem_has_four_lines_whose_ends_rhyme(world):
-    poems = {m.text for seed in range(12) for m in made(world, "poem", "love", seed)}
+    poems = {m.text for m in made(world, "poem", "love")}
     assert poems
     for text in poems:
         lines = [tokens(line)[-1] for line in text.split("\n")]

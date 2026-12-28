@@ -22,6 +22,7 @@ from brain.calc.creative.words import LISTS, PERSONS, UNSAID
 
 HISS, DULL = ("S", "Z", "SH", "ZH", "CH", "JH"), ("P", "T", "K", "F", "TH")
 IMAGES = 60  # so many images are thought of
+FEW = 6  # so few lines that rhyme are all kept
 LOW = frozenset(named("low"))
 
 
@@ -97,7 +98,8 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         for rhyme, all_ in lines.items():
             best = {}
             for line in sorted(all_, key=lambda x: (-x[0], x[4])):
-                best.setdefault(line[2], line) if rng.random() < 0.8 else None
+                if len(all_) <= FEW or rng.random() < 0.8:  # where there are many, another poem gets others of them
+                    best.setdefault(line[2], line)
             r = list(best.values())[:6]
             got += [(a[0] * b[0], a, b) for k, a in enumerate(r) for b in r[k + 1:] if a[3] != b[3] and a[1] == b[1] and not a[2].endswith(b[2]) and not b[2].endswith(a[2])]
         return sorted(got, key=lambda g: (-g[0], g[1][4]))[:40]

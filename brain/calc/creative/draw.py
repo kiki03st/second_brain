@@ -18,7 +18,7 @@ from operator import mul
 
 from brain.calc.creative.forms import an
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import ANIMAL, FOOD, PLANT
+from brain.calc.creative.stage import ANIMAL, FOOD, PLANT, TWINS
 from brain.calc.creative.think import TASTE, Mind, Task, soft, think
 from brain.calc.creative.words import LISTS
 
@@ -37,6 +37,7 @@ CALLED = {  # doodles whose name the memory does not know
     "bottlecap": "cap", "ceiling fan": "fan", "floor lamp": "lamp", "hockey puck": "puck", "hot air balloon": "balloon", "paint can": "paint", "power outlet": "socket", "smiley face": "smile",
     "stop sign": "sign", "string bean": "bean", "teddy-bear": "teddy", "tennis racquet": "racket", "The Eiffel Tower": "tower", "waterslide": "slide",
 }
+UNCOUNTED = frozenset("asparagus,bread,broccoli,drums,eyeglasses,flip flops,grapes,ice cream,lightning,lipstick,matches,peas,rollerskates,toothpaste".split(","))  # said without "a"
 ABOVE = frozenset("airplane,angel,bat,bee,bird,butterfly,cloud,dragon,feather,helicopter,hot air balloon,lightning,mosquito,moon,owl,parachute,parrot,rainbow,star,sun,snowflake,flying saucer".split(","))
 FIELDS = {ANIMAL: "animal", PERSON: "somebody", FOOD: "food", PLANT: "plant"}  # where to look; everything else is a thing
 SURE = 1.0, -0.3, -2.0, 0.5  # how surely a thing is recognised: the start, and what the misses, the looseness of the fit and the doodle's own clearness add
@@ -276,6 +277,13 @@ def pulled(what: Seen, given: Sequence[Line]) -> list[list[complex]]:
     return out
 
 
+def called(thing: str) -> str:
+    """With the article it takes."""
+    if thing in UNCOUNTED or thing.split(" ")[-1] in TWINS:
+        return thing
+    return "the " + thing[4:] if thing.startswith("The ") else an(thing.replace("-", " "))
+
+
 def word(memory: Memory, thing: str) -> int | None:
     return memory.find(CALLED.get(thing, thing.lower()))
 
@@ -328,7 +336,8 @@ class Drawing:
 
     @property
     def title(self) -> str:
-        return an(self.thing) + (" with " + " and ".join(map(an, self.beside)) if self.beside else "")
+        *first, last = map(called, self.beside or ("",))
+        return called(self.thing) + (" with " + " and ".join([", ".join(first), last] if first else [last]) if self.beside else "")
 
 
 def scene(memory: Memory, given: Sequence[Line], what: Seen, table: Mapping[str, Sequence[Doodle]], rng: random.Random, beside: int = 2) -> Drawing:
@@ -385,6 +394,6 @@ def sheet(given: Sequence[Line], drawings: Sequence[Drawing], across: int = 3) -
 
     side, high, across = int(SHEET), int(SHEET) + 30, min(across, max(1, len(drawings)))
     cells = "".join(f'<g transform="translate({n % across * side} {n // across * high})"><rect width="{side}" height="{high}" fill="white" stroke="#ccc"/>{ink(d.lines, 2)}{ink(given, 5)}'
-                    f'<text x="{side // 2}" y="{high - 12}" font-family="sans-serif" font-size="16" text-anchor="middle">{d.title}</text></g>' for n, d in enumerate(drawings))
+                    f'<text x="{side // 2}" y="{high - 12}" font-family="sans-serif" font-size="{min(16, 740 // len(d.title))}" text-anchor="middle">{d.title}</text></g>' for n, d in enumerate(drawings))
     wide, tall = across * side, -(-len(drawings) // across) * high
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide} {tall}" width="{wide}" height="{tall}">{cells}</svg>\n'

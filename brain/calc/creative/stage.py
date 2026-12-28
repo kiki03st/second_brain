@@ -28,6 +28,7 @@ def named(key: str) -> tuple[str, ...]:
 STUFFS, TWINS, SINGLE, NO_ANIMALS, NO_PROPS, UNSEEN, HARM = (frozenset(named(k)) for k in ("stuffs", "twins", "single", "no_animals", "no_props", "unseen", "harm"))
 BUILT = frozenset(named("buildings"))
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
+PIECES = frozenset(("glass", "light", "iron"))  # stuffs that are one thing in a longer name: a wine glass, a traffic light
 OUT = frozenset("up down out off away over behind".split())  # small words that stand behind the thing: "switch it off"
 
 
@@ -76,8 +77,8 @@ def workers(memory: Memory) -> tuple[int, ...]:
 
 def countable(memory: Memory, thing: int) -> str:
     """"one", or "mass" where it takes no article, or "many" where one of it is said like more."""
-    last = memory.texts[thing].split(" ")[-1]
-    return "many" if last in TWINS else "mass" if last in STUFFS or memory.texts[thing] in STUFFS else "one"
+    *before, last = memory.texts[thing].split(" ")
+    return "many" if last in TWINS else "mass" if last in STUFFS and not (before and last in PIECES) or memory.texts[thing] in STUFFS else "one"
 
 
 def one(memory: Memory, thing: int) -> str:

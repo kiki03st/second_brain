@@ -85,7 +85,8 @@ class Clip:
     def layer(self, x: np.ndarray, name: str) -> np.ndarray:
         return x @ self.t[name + ".weight"].T + self.t[name + ".bias"]
 
-    def layers(self, x: np.ndarray, half: str, heads: int, later: np.ndarray | float = 0.0) -> np.ndarray:
+    def layers(self, x: np.ndarray, half: str, heads: int, later: np.ndarray | float = 0.0, kept: list[np.ndarray] | None = None) -> np.ndarray:
+        """`kept` gets the mean of what every layer gives."""
         n, long, _ = x.shape
         for k in range(12):
             at = f"{half}_model.encoder.layers.{k}."
@@ -94,6 +95,8 @@ class Clip:
             looks = np.exp(looks - looks.max(-1, keepdims=True))
             x = x + self.layer((looks / looks.sum(-1, keepdims=True) @ gives).swapaxes(1, 2).reshape(n, long, -1), at + "self_attn.out_proj")
             x = x + self.layer(bump(self.layer(self.even(x, at + "layer_norm2"), at + "mlp.fc1")), at + "mlp.fc2")
+            if kept is not None:
+                kept.append(x.mean(1))
         return x
 
     def names(self, things: Sequence[str]) -> np.ndarray:
@@ -108,14 +111,19 @@ class Clip:
             out = out + unit(self.even(x[np.arange(len(ids)), [len(i) - 1 for i in ids]], "text_model.final_layer_norm") @ self.t["text_projection.weight"].T)
         return unit(out)
 
-    def pictures(self, some: Sequence[np.ndarray]) -> np.ndarray:
-        """Of pictures with a side of `SHOWN`, 0 for black and 1 for white."""
+    def looked(self, some: Sequence[np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+        """What it says of pictures with a side of `SHOWN`, 0 for black and 1 for white, and what it sees in them on the way there."""
         x = (np.stack(some)[..., None].astype(np.float32) - MEAN) / SPREAD
         side, n = SHOWN // 32, len(some)
         x = x.reshape(n, side, 32, side, 32, 3).transpose(0, 1, 3, 5, 2, 4).reshape(n, side * side, -1) @ self.t["vision_model.embeddings.patch_embedding.weight"].reshape(768, -1).T
         x = np.concatenate([np.broadcast_to(self.t["vision_model.embeddings.class_embedding"], (n, 1, 768)), x], 1) + self.t["vision_model.embeddings.position_embedding.weight"]
-        x = self.layers(self.even(x, "vision_model.pre_layrnorm"), "vision", 12)
-        return unit(self.even(x[:, 0], "vision_model.post_layernorm") @ self.t["visual_projection.weight"].T)
+        kept: list[np.ndarray] = []
+        x = self.layers(self.even(x, "vision_model.pre_layrnorm"), "vision", 12, kept=kept)
+        whole = self.even(x[:, 0], "vision_model.post_layernorm")
+        return unit(whole @ self.t["visual_projection.weight"].T), np.concatenate([kept[6], kept[8], kept[10], whole, x[:, 1:].mean(1)], 1)
+
+    def pictures(self, some: Sequence[np.ndarray]) -> np.ndarray:
+        return self.looked(some)[0]
 
 
 def unit(x: np.ndarray) -> np.ndarray:

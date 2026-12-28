@@ -597,15 +597,16 @@ def print_free(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
 
 
 def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collection[str]) -> None:
-    """The sentences, each with the Korean names of the words in it that were not in the question."""
+    """The sentences, each with the Korean names of the words in it that were not in the question. Where an answer is more than one
+    line long, what is said about it follows on a line of its own."""
     mind, time, rng = thinker(args)
     found = [a for a in kinds.imagine(memory, args.kind, cue, mind, time, rng, args.n + SPARE, cut) if UNSAID.isdisjoint(tokens(a.text))][: args.n]
     print(many(found))
     for n, a in enumerate(found, 1):
-        first, *rest = a.text.split("\n") if "\n" in a.text else a.text.replace(". ", ".\n").split("\n") if args.kind == "story" else [a.text]
+        lines = (a.text.replace(". ", ".\n") if args.kind == "story" else a.text).split("\n")
         names = [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := korean(memory, p)) and name not in UNSAID_KO]
-        print(f"  {n}  {first}", *(f"     {line}" for line in rest), sep="\n", end="\n" if rest else "")
-        print(f"     말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}" if rest else f"  말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}", f" ({', '.join(names)})" if names else "")
+        about = f"말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}" + (f"  ({', '.join(names)})" if names else "")
+        print(f"  {n}  " + "\n     ".join([*lines, about] if len(lines) > 1 else [f"{lines[0]}  {about}"]))
 
 
 def drawn(source: str) -> list[draw.Line]:
