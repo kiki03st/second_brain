@@ -129,6 +129,8 @@ def part(key: np.ndarray, at: int, bits: int) -> np.ndarray:
 
 def added(key: np.ndarray, n: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """The keys once each, with the sum of what was counted for them."""
+    if not len(key):
+        return key, n
     order = np.argsort(key, kind="stable")
     key, n = key[order], n[order]
     first = np.flatnonzero(np.r_[True, key[1:] != key[:-1]])
@@ -138,7 +140,7 @@ def added(key: np.ndarray, n: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def groups(key: np.ndarray) -> Iterator[tuple[int, np.ndarray]]:
     order = np.argsort(key, kind="stable")
     key = key[order]
-    first = np.flatnonzero(np.r_[True, key[1:] != key[:-1]])
+    first = np.flatnonzero(np.r_[True, key[1:] != key[:-1]][: len(key)])
     for a, b in zip(first, np.r_[first[1:], len(key)]):
         yield int(key[a]), order[a:b]
 

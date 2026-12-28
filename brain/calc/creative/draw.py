@@ -32,6 +32,8 @@ TILT = math.tan(math.radians(20))  # so far a thing may lean over
 AIM = math.cos(math.radians(42))  # and so far the end of a piece may lie elsewhere from its start than that of a given line, its form differing a little
 SMALL, LARGE, RIM = 110.0, 340.0, 14.0  # how large a thing is drawn, and how near to the edge
 MISS, VAGUE = 6.0, 0.4  # how far from the given lines it may run, and how far measured by how far they would be from it anywhere
+LOOSER, FEWEST = (1.0, 1.6, 2.2), 8  # both that much more as long as so few things are seen
+LIKE = 0.25  # so much of its size a thing may be wider or higher than the given lines that are taken for all of it
 REACH, SOFT, NEAR = 30.0, 26.0, 6.0  # how far the given lines pull a doodle, how far that is felt along it, and what is nearer to them is left out
 CALLED = {  # doodles whose name the memory does not know
     "bottlecap": "cap", "ceiling fan": "fan", "floor lamp": "lamp", "hockey puck": "puck", "hot air balloon": "balloon", "paint can": "paint", "power outlet": "socket", "smiley face": "smile",
@@ -192,11 +194,11 @@ def nearest(points: Sequence[complex], to: complex) -> float:
     return min(map(abs, map(to.__sub__, points)))
 
 
-def fits(doodle: Doodle, wanted: Sequence[Form], along: Sequence[complex]) -> Seen | None:
+def fits(doodle: Doodle, wanted: Sequence[Form], along: Sequence[complex], loose: float = 1.0) -> Seen | None:
     """The doodle laid so that it runs through the given lines as well as it can, if it does. `along` are points of the lines."""
     left, top, right, bottom = corners([p for line in doodle.lines for p in line])
     wide = max(right - left, bottom - top)
-    found = []
+    found = whole(doodle, along)
     for line in doodle.lines:
         for form, middle, size, alike in pieces(line, wanted):
             for f in alike:
@@ -221,30 +223,45 @@ def fits(doodle: Doodle, wanted: Sequence[Form], along: Sequence[complex]) -> Se
     ranked = sorted(((sum((int(q.real // CELL), int(q.imag // CELL)) in near for q in back(*f)), -k) for k, f in enumerate(found)), reverse=True)[:3]
     best = None
     for hits, k in ranked:
-        if hits < 0.7 * len(along):
+        if hits < 0.7 / loose * len(along):
             break
         turn, shift, flipped = found[-k]
         miss = sum(min(40.0, abs(turn) * nearest(ink, q)) for q in back(turn, shift, flipped)) / len(along)
-        if miss < MISS and (best is None or miss < best[0]):
+        if miss < MISS * loose and (best is None or miss < best[0]):
             best = miss, turn, shift, flipped
     if best is None:
         return None
     miss, turn, shift, flipped = best
     room, thin = [complex(left + (right - left) * a / 7, top + (bottom - top) * b / 7) for a in range(8) for b in range(8)], ink[::2]
     vague = miss / (1 + abs(turn) * sum(nearest(thin, q) for q in room) / len(room))
-    return Seen(doodle, turn, shift, flipped, miss, vague) if vague < VAGUE else None
+    return Seen(doodle, turn, shift, flipped, miss, vague) if vague < VAGUE * loose else None
+
+
+def whole(doodle: Doodle, along: Sequence[complex]) -> list[tuple[complex, complex, bool]]:
+    """The doodle as large as the given lines and where they are, if it is about as wide and high: they may be all of the thing already."""
+    left, top, right, bottom = corners([p for line in doodle.lines for p in line])
+    west, north, east, south = corners(along)
+    by = max(east - west, south - north) / max(right - left, bottom - top)
+    if max(abs((right - left) * by - (east - west)), abs((bottom - top) * by - (south - north))) > LIKE * max(east - west, south - north):
+        return []
+    middle, to = complex(left + right, top + bottom) / 2, complex(west + east, north + south) / 2
+    return [(complex(by), (-to.conjugate() if flipped else to) - by * middle, flipped) for flipped in (False, True)]
 
 
 def seen(given: Sequence[Line], table: Mapping[str, Sequence[Doodle]]) -> dict[str, tuple[float, list[Seen]]]:
     """What there is to see in the lines: for every thing the share of its doodles that run through them, and those, the best first.
-    Lines much shorter than the longest are details. They stay on the sheet, and nothing has to run through them."""
+    Lines much shorter than the longest are details. They stay on the sheet, and nothing has to run through them. Where next to nothing
+    is seen one looks less closely."""
     most = max(map(length, given))
     lines = [line for line in given if length(line) >= DETAIL * most]
     wanted, along, out = forms(lines), dense(lines, 7), {}
-    for thing, some in table.items():
-        found = [s for d in some if (s := fits(d, wanted, along))]
-        if found:
-            out[thing] = len(found) / len(some), sorted(found, key=lambda s: s.miss / 2 + 30 * s.vague)
+    for loose in LOOSER:
+        for thing, some in table.items():
+            found = [s for d in some if (s := fits(d, wanted, along, loose))]
+            if found:
+                out[thing] = len(found) / len(some), sorted(found, key=lambda s: s.miss / 2 + 30 * s.vague)
+        if len(out) >= FEWEST:
+            break
     return out
 
 

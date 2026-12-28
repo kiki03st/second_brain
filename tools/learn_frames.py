@@ -175,7 +175,8 @@ def learn(folder: Path) -> list[tuple[str, str, str, float]]:
             for cue in set(parts):  # what is said of a cue comes from the others
                 out_ = np.array([p == cue for p in parts])
                 told[out_] = 1 / (1 + np.exp(-x[out_] @ fit(x[~out_], y[~out_], cost)))
-            print(f"{kind:7} {what:5} {len(some):5} phrases, marks {y.mean():.2f}, cues it never saw r = {np.corrcoef(told, y)[0, 1]:.2f}")
+            r = np.corrcoef(told, y)[0, 1] if len(y) > 1 and told.std() * y.std() else math.nan
+            print(f"{kind:7} {what:5} {len(some):5} phrases, marks {y.mean():.2f}, cues it never saw r = {r:.2f}")
             for way in sorted({r["way"] for r, _ in some}):
                 of = np.array([r["way"] == way for r, _ in some])
                 print(f"        {way:15} {of.sum():4}  {y[of].mean():.2f}")

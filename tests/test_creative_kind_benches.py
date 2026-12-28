@@ -1,0 +1,216 @@
+"""The benches of the questions answered with sentences and drawings, on made-up answers: how these are read, and that the sums are right."""
+
+import gzip
+import io
+import json
+import math
+import random
+import sys
+import zipfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+np = pytest.importorskip("numpy")
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
+
+import cr_kinds
+import cr_sense
+import creative_kinds
+
+
+# ---- people's answers
+
+
+@pytest.fixture
+def collection(tmp_path, monkeypatch):
+    """Ten questions of one kind, and what does not belong to them."""
+    rows = []
+    for n in range(10):
+        rows += [{"TasksNamesFull": "Consequences", "Language": "english", "Prompt": f"question {n}", "facsco_grm_scaled": k, "messages": [{"content": "rate this"}, {"content": f"answer {k}"}]} for k in range(40)]
+    rows.append({"TasksNamesFull": "Consequences", "Language": "english", "Prompt": "too few answers", "facsco_grm_scaled": 30, "messages": [{"content": "one"}]})
+    rows.append({"TasksNamesFull": "Consequences", "Language": "german", "Prompt": "question 0", "facsco_grm_scaled": 30, "messages": [{"content": "eine"}]})
+    rows.append({"TasksNamesFull": "Consequences", "Language": "english", "Prompt": "question 0", "facsco_grm_scaled": None, "messages": [{"content": "without a mark"}]})
+    for part, some in (("train", rows[::2]), ("validation", rows[1::2]), ("test", [])):
+        with gzip.open(tmp_path / f"muce_{part}.jsonl.gz", "wt", encoding="utf-8") as f:
+            f.writelines(json.dumps(r) + "\n" for r in some)
+    monkeypatch.setattr(cr_kinds.cr_data, "SRC", tmp_path)
+    cr_kinds.rows.cache_clear()
+    yield
+    cr_kinds.rows.cache_clear()
+
+
+def test_the_questions_are_parted_once_and_for_all(collection):
+    built, once = (cr_kinds.questions("what if", part) for part in (False, True))
+    assert len(built) == 4 and len(once) == 6 and not set(built) & set(once) and built == cr_kinds.questions("what if", False)
+    assert sorted(built + once) == [f"question {n}" for n in range(10)]
+
+
+def test_an_answer_comes_with_its_question_and_the_mark_people_gave_it(collection):
+    some = list(cr_kinds.said("what if", False))
+    assert len(some) == 160 and {s.answer for s in some} == {f"answer {k}" for k in range(40)} and all(s.answer == f"answer {s.mark:.0f}" for s in some)
+
+
+@pytest.mark.parametrize("last, text", [("a duck", "a duck"), ([{"type": "image", "path": "a/b.png"}], "a/b.png"), ([{"type": "text", "text": "a duck"}], "a duck")])
+def test_what_a_person_wrote_or_drew_comes_last(last, text):
+    assert cr_kinds.answer([{"content": "rate this"}, {"content": last}]) == text
+
+
+# ---- whether it makes sense
+
+
+def test_a_rater_is_told_the_task_and_the_answer_and_nothing_else():
+    heard = []
+
+    def marks(question, pairs):
+        heard.extend(pairs)
+        return [[-0.1, -2.3] for _ in pairs]
+
+    asked = [("what if", "What if it rained soup?", "umbrellas\n would  smell"), ("things that are so", "huge", "a whale")]
+    out = cr_sense.sense(SimpleNamespace(marks=marks), asked)
+    assert set(out) == set(asked) and all(x == 2.2 for x in out.values())
+    assert heard == [("What if it rained soup? Name something that would happen.", "umbrellas would smell"), ("Name something that is huge.", "a whale")]
+
+
+def test_the_raters_know_a_task_for_every_kind_the_engine_answers():
+    from learn_frames import NAMES
+
+    assert set(creative_kinds.ENGINE) | set(NAMES.values()) <= set(cr_sense.TASKS)
+
+
+def test_marking_goes_on_where_it_stopped(tmp_path, monkeypatch):
+    asked = [["why", "It is so.", f"because {n}"] for n in range(5)]
+    (tmp_path / "in.json").write_text(json.dumps(asked))
+    (tmp_path / "out.json").write_text(json.dumps([[*asked[0], 7.0]]))
+    monkeypatch.setattr(cr_sense, "Model", lambda path: SimpleNamespace(marks=lambda question, pairs: [[-0.7, -0.7] for _ in pairs]))
+    monkeypatch.setattr(sys, "argv", ["cr_sense.py", "small.gguf", str(tmp_path / "in.json"), str(tmp_path / "out.json")])
+    assert cr_sense.main() == 0
+    said = {tuple(a): x for *a, x in json.loads((tmp_path / "out.json").read_text())}
+    assert len(said) == 5 and said[tuple(asked[0])] == 7.0 and said[tuple(asked[1])] == 0.0
+
+
+# ---- the engine beside people
+
+
+@pytest.fixture
+def lists(tmp_path, monkeypatch):
+    """Two questions. People's answers make sense and moved ones do not; every second of the thinker's does, and they are more original."""
+    monkeypatch.setattr(creative_kinds.cr_data, "SRC", tmp_path)
+    lines = []
+    for q, other in (("q1", "q2"), ("q2", "q1")):
+        lines += [{"kind": "why", "question": q, "answer": f"{q} people {n}", "whose": "people", "mark": 10 + n} for n in range(20)]
+        lines += [{"kind": "why", "question": other, "answer": f"{q} people {n}", "whose": "moved"} for n in range(20)]
+        lines += [{"kind": "why", "question": q, "answer": f"{q} thinker {n}", "whose": "thinker", "way": "a frame"} for n in range(10)]
+    to = creative_kinds.folder("built")
+    (to / "key.json").write_text(json.dumps(lines))
+    sense = lambda x: 2.0 if x["whose"] == "people" and int(x["answer"].split()[-1]) != 0 or x["whose"] == "thinker" and int(x["answer"].split()[-1]) % 2 else -2.0
+    (to / "sense.good.json").write_text(json.dumps([[x["kind"], x["question"], x["answer"], sense(x)] for x in lines]))
+    (to / "sense.blind.json").write_text(json.dumps([[x["kind"], x["question"], x["answer"], 1.0] for x in lines]))
+    (to / "original.out.json").write_text(json.dumps([[x["kind"], x["question"], x["answer"], 4.0 if x["whose"] == "thinker" else 1 + int(x["answer"].split()[-1]) / 10] for x in lines if x["whose"] != "moved"]))
+    return to
+
+
+def test_the_engine_is_held_against_people_by_the_raters_that_know_people(lists):
+    found = creative_kinds.measure("built")["why"]
+    assert found["raters that count"] == ["good"] and found["people's own answers more often than moved ones"]["blind"][0] == 0
+    assert found["sense"]["people"] == 0.95 and found["sense"]["thinker"] == 0.5 and found["sense"]["moved"] == 0 and found["sense"]["difference"][0] == -0.45
+    assert found["original, 1 to 5"]["difference"][0] == pytest.approx(4.0 - 1.95) and found["good"]["thinker"] == 0.5 and found["good"]["people"] == 0.5
+    assert found["the judge with people's marks"] == 1.0 and found["frames"] == {"a frame": 20}
+
+
+def test_an_interval_holds_the_number_and_narrows_with_more_answers():
+    few, many = (creative_kinds.spread([[[0.0, 1.0] * n, [0.0] * (2 * n)]] * 3, lambda means: means[0] - means[1]) for n in (2, 50))
+    assert few[0] == many[0] == 0.5 and few[1] <= few[0] <= few[2] and many[2] - many[1] < few[2] - few[1]
+
+
+def test_marks_go_together_within_the_questions_only():
+    assert creative_kinds.agree([(1, 1, "a"), (2, 2, "a"), (11, 1, "b"), (12, 2, "b")]) == 1.0
+    assert creative_kinds.agree([(1, 5, "a"), (1, 6, "a")]) is None
+
+
+# ---- drawings
+
+PIL = pytest.importorskip("PIL")
+import creative_draw as bench
+from PIL import Image, ImageDraw
+
+
+def drawn(*lines, width=4):
+    image = Image.new("L", (384, 384), 255)
+    for line in lines:
+        ImageDraw.Draw(image).line(line, fill=0, width=width, joint="curve")
+    return image
+
+
+def round_(x, y, r, start=0, end=360):
+    return [(x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))) for a in range(start, end + 1, 4)]
+
+
+def test_a_line_is_followed_from_end_to_end_and_straight_on_where_another_crosses_it():
+    lines = bench.traced(np.asarray(drawn([(50, 200), (300, 200)], [(170, 80), (170, 320)])) < 128)
+    assert sorted(round(bench.draw.length(l) / 10) for l in lines) == [24, 25]
+    for line in lines:
+        assert abs(line[-1] - line[0]) == pytest.approx(bench.draw.length(line), rel=0.05)
+
+
+def test_two_rings_are_two_lines_though_one_touches_the_other():
+    lines = bench.traced(np.asarray(drawn(round_(192, 192, 80), round_(192, 192, 70), [(115, 192), (119, 192)])) < 128)
+    long = sorted(bench.draw.length(l) for l in lines if bench.draw.length(l) > 100)
+    assert 1.8 * math.pi * 70 < long[0] and long[-1] < 2.3 * math.pi * 80  # none goes round twice
+
+
+def test_what_nearly_all_drew_was_given(tmp_path):
+    def file(image):
+        out = io.BytesIO()
+        image.save(out, "PNG")
+        return out.getvalue()
+
+    given, rng = [(100, 100), (100, 280)], random.Random(0)
+    with zipfile.ZipFile(tmp_path / "images.zip", "w") as z:
+        for n in range(12):
+            z.writestr(f"images/{n}.png", file(drawn(given, [(rng.randint(120, 380), rng.randint(0, 380)) for _ in range(4)])))
+    with zipfile.ZipFile(tmp_path / "images.zip") as z:
+        names = {n.split("/")[-1]: n for n in z.namelist()}
+        lines = bench.given(z, names, [f"x/{n}.png" for n in range(12)])
+    assert len(lines) == 1 and {round(p.real / 5) for p in lines[0]} == {20} and abs(lines[0][0] - lines[0][-1]) == pytest.approx(180, abs=8)
+
+
+def test_strokes_thrown_about_keep_their_form_and_stay_on_the_sheet():
+    lines = [[100 + 100j, 160 + 100j, 160 + 140j], [20 + 20j, 40 + 60j]]
+    new = bench.thrown(lines, random.Random(1))
+    assert [bench.draw.length(l) for l in new] == pytest.approx([bench.draw.length(l) for l in lines]) and new[0] != lines[0]
+    assert all(0 < p.real < bench.SIDE and 0 < p.imag < bench.SIDE for l in new for p in l)
+
+
+def test_a_drawing_is_held_against_drawings_with_as_much_ink():
+    marks, inks = np.arange(40.0), np.array([100] * 20 + [1000] * 20)
+    assert bench.like_ink(9.5, 100, marks, inks) == 0.5 and bench.like_ink(9.5, 1000, marks, inks) == 0.0
+    assert bench.like_ink(25.5, 5000, marks, inks[::-1]) == pytest.approx(1.0)  # none has so much: the nearest
+
+
+def test_the_judge_learns_what_marks_go_by():
+    rng = np.random.default_rng(0)
+    seen = rng.normal(size=(200, 12))
+    judge = bench.Judge(seen[:150], seen[:150, 3] * 5 + 30)
+    assert np.corrcoef(judge(seen[150:]), seen[150:, 3])[0, 1] > 0.95 and judge(seen[150:]).mean() == pytest.approx(30, abs=1.5)
+
+
+def test_how_many_names_fit_better_than_the_one_meant():
+    names = np.eye(4)
+    assert bench.place(np.array([[0.1, 0.9, 0.5, 0.0]]), names, [2]) == [1] and bench.place(np.array([[0.1, 0.9, 0.5, 0.0]]), names, [3]) == [3]
+    sure, unsure = bench.certainty(np.array([[0, 0, 1.0, 0], [0.4, 0.5, 0.5, 0.4]]), names)
+    assert sure > unsure
+
+
+def test_the_interval_goes_over_the_beginnings():
+    rows = [{"question": q, "five": float(k % 2 if q == "a" else 1)} for q in "ab" for k in range(10)]
+    middle, low, high = bench.over(rows, "five")
+    assert middle == 0.75 and low == 0.5 and high == 1.0
+
+
+def test_people_draw_some_beginnings_with_a_thin_pen():
+    assert bench.pen("IncompleteShapes_2") == 2 and bench.pen("O2") == bench.THICK
+    given, more = [[50 + 50j, 50 + 300j]], [[100 + 100j, 300 + 100j]]
+    assert bench.ink(bench.pictured(given, more, 5)) > bench.ink(bench.pictured(given, more, 2)) > bench.ink(bench.pictured(given, [], 2)) > 0
