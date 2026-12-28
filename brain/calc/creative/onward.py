@@ -1,22 +1,33 @@
 """How a sentence goes on: "When I opened my closet" … "a moth was ironing my shirts".
 
-Nine frames by hand (source: design) for what children and grown-ups write who were asked for an unusual ending: somebody who
-does not belong there is busy with what is there; something turned into what looks like it, is made of something odd, or begins to
-do what only the living do; a crowd is having its party; behind it lies another place; everybody has shrunk; odd things fall from
-the sky; somebody wants to borrow what is there. What is there, what one does with it and who could comes from memory.
+Frames by hand (source: design) for what children and grown-ups write who were asked for an unusual ending. Somebody who does not
+belong there is busy with what is there, wants to borrow it, jumps out of it, lives in it, has left a letter in it or is paid for
+something; a crowd is having its party. A thing turned into what looks like it, is made of something odd, does what only the living
+do, asks for something or takes its leave. One has become somebody else, everybody has shrunk, it is another time, behind it lies
+another place, somebody was only dreaming it, odd things fall from the sky. What is there, what one does with it and who could comes
+from memory.
 """
 
 import random
 
-from brain.calc.creative.forms import an, doing, many
+from brain.calc.creative.forms import an, did, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ARTIFACT, FOOD, acts, around, big, cast, clean, countable, far, heads, known, lookalikes, named, numerous, one, ours, owner, plain, props,
+from brain.calc.creative.stage import (ARTIFACT, FOOD, acts, animals, around, big, cast, clean, countable, far, heads, kin, known, lookalikes, named, numerous, one, ours, owner, plain, props,
                                        root, shape, some, tied, with_it)
 from brain.calc.creative.words import GRAMMAR, tokens
 
 THERE = 32  # so many of the things that are there are thought of
 STRANGE = 0.45  # who turns up has at least so little to do with what the sentence is about
+ME = {"my": ("I", "me"), "our": ("we", "us"), "their": ("they", "them"), "his": ("he", "him"), "her": ("she", "her"), "your": ("you", "you"), "the": ("everybody", "everybody")}
+
+
+HOLDERS = frozenset(named("holders"))
+ALONE = ("I", "he", "she")  # one alone turns into one
+
+
+def last(memory: Memory, thing: int) -> str:
+    return memory.texts[thing].split(" ")[-1]
 
 
 def furnished(memory: Memory, text: str) -> tuple[tuple[int, ...], list[tuple[float, int]]]:
@@ -34,13 +45,15 @@ def furnished(memory: Memory, text: str) -> tuple[tuple[int, ...], list[tuple[fl
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     about, there = furnished(memory, text)
     form = shape(text)
-    own = "their" if form == "that" else owner(text)
+    own = kin(text) if form == "that" else owner(text)
     outside = any(memory.texts[h] in named("weather") for h in about) or not about
     who = [w for w in cast(memory) if far(memory, w, about) >= STRANGE]
+    me, form_one = ME[own], tokens(text)[-1:] in (["i"], ["he"], ["she"], ["it"])
     out: list[Made] = []
 
-    def put(way: str, clause: str, verb: str, parts, strong: float, **clues: float) -> None:
-        said = verb if form == "verb" else f"that {clause}" if form == "that" else clause
+    def put(way: str, clause: str, verb: str, parts, strong: float, told: str = "", **clues: float) -> None:
+        """One phrase in the three forms a beginning may want; `told` is what somebody tells, where that is said in another way."""
+        said = verb if form == "verb" else f"that {told or clause}" if form == "that" else clause
         out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))
 
     for sure, thing in there:
@@ -78,11 +91,38 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         crowd, near = many(memory.texts[w]), 1 - far(memory, w, about)
         for act in some(rng, named("play"), 2):
             clause = f"a crowd of {crowd} started {doing(act)}" if outside else f"it was full of {crowd} {doing(act)}"
-            put("crowd", clause, f"met a group of {crowd} {doing(act)}", (w, *known(memory, act.split(" ")[-1:])), 0.15 + 0.4 * near, far=1 - near)
+            put("crowd", clause, f"met a group of {crowd} {doing(act)}", (w, *known(memory, act.split(" ")[-1:])), 0.15 + 0.4 * near,
+                f"the whole house was full of {crowd} {doing(act)}", far=1 - near)
+    holds = [(1.0, h, "it") for h in about if last(memory, h) in HOLDERS] + [(s, i, ours(memory, i, own)) for s, i in there if last(memory, i) in HOLDERS]
+    for sure, thing, name in holds[:12]:
+        ties = sorted(((tied(memory, w, thing), w) for w in who), reverse=True)
+        for tie, w in some(rng, ties[:12], 3) + some(rng, ties, 3):
+            who_, clues = one(memory, w), {"sure": sure, "tie": tie, "far": far(memory, w, about)}
+            easy = sure * (0.3 + 0.7 * tie)
+            put("jumps out", f"{who_} jumped out of {name}", f"saw {who_} jump out of {name}", (w, thing), 0.8 * easy, **clues)
+            put("letter", f"there was a letter from {who_} in {name}", f"found a letter from {who_} in {name}", (w, thing), 0.6 * easy, **clues)
+            put("lives in", f"a family of {many(memory.texts[w])} was living in {name}", f"found a family of {many(memory.texts[w])} living in {name}", (w, thing), 0.7 * easy, **clues)
+    for sure, thing in there[:14]:
+        if big(memory, thing) or memory.cat[thing] not in (ARTIFACT, FOOD):
+            continue
+        name = ours(memory, thing, own)
+        for wish in some(rng, named("wishes"), 2):
+            put("asks", f"{name} asked {me[1]} for {wish}", f"heard {name} ask for {wish}", (thing, *known(memory, wish.split(" ")[-1:])), 0.4 * sure, sure=sure)
+        for leave in some(rng, named("flies" if outside else "leaves"), 2):
+            put("leaves", f"{name} {did(leave)}", f"saw {name} {leave}", (thing, *known(memory, leave.split(" ")[:1])), 0.4 * sure, sure=sure)
+    for w in some(rng, who, 40):
+        who_, near = one(memory, w), 1 - far(memory, w, about)
+        put("became", f"{me[0]} turned into {who_ if me[0] in ALONE else many(memory.texts[w])}", f"turned into {who_ if form_one else many(memory.texts[w])}", (w,), 0.2 + 0.4 * near, far=1 - near)
+        put("dreams", f"{who_} woke up, and it had all been {'its' if w in animals(memory) else 'their'} dream", f"found out that {who_} was only dreaming it all", (w,), 0.15 + 0.3 * near, far=1 - near)
+        for work in some(rng, named("paid"), 1):
+            put("job", f"{who_} was {doing(work)}", f"found {who_} {doing(work)}", (w, *known(memory, work.split(" ")[-1:])), 0.15 + 0.4 * near, far=1 - near)
+    for when in named("times"):
+        when = when.replace("my ", own + " ") if own != "the" else when
+        put("another time", f"it was suddenly {when}", f"found out that it was {when}", known(memory, when.split(" ")[-1:]), 0.25)
     for place in known(memory, named("places")):
         text_ = memory.texts[place]
         put("elsewhere", f"the whole street became {an(text_)}" if outside else f"there was a whole {text_} inside", f"found a door that led to {an(text_)}",
-            (place,), 0.3, far=far(memory, place, about))
+            (place,), 0.3, f"{me[0]} had found a door that led to {an(text_)}", far=far(memory, place, about))
     for small in known(memory, named("tiny")):
         size = f"shrank to the size of {an(memory.texts[small])}"
         put("size", f"everybody {size}", size, (small,), 0.25)

@@ -1,9 +1,9 @@
 """A poem of four lines about anything: what it is like, where that is and what that does, with ends that rhyme.
 
-    a candle that glows,
-    a kite in the sky,
-    a river that flows
-    and a tear in the eye
+    is      Friendship is a candle that glows,        there   There is winter in the glass,       came   Winter came like a dog that howls,
+            a kite in the sky,                                winter on the grass,                       sat down on the stair,
+            a river that flows                                a bird that sings                          left a bear that growls
+            and a tear in the eye.                            and a bell that rings.                     and a comb in the hair.
 
 The images are what texts and people liken the theme to and what shares a quality with it (`liken`). What an image does and where it is
 comes from web text, how words end when they are said from a pronouncing dictionary (`sounds.tsv`). The form is by hand (source: design).
@@ -23,8 +23,9 @@ from brain.calc.creative.words import LISTS, PERSONS, UNSAID
 HISS, DULL = ("S", "Z", "SH", "ZH", "CH", "JH"), ("P", "T", "K", "F", "TH")
 IMAGES = 60  # so many images are thought of
 FEW = 6  # so few lines that rhyme are all kept
+STANZAS = 150  # so many of every form are made up, and the best are said
 WHERE = frozenset((ARTIFACT, BODY, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME))
-LOW = frozenset(named("low"))
+LOW, MOVES = frozenset(named("low")), frozenset(named("moves"))
 
 
 @lru_cache(maxsize=1)
@@ -87,19 +88,19 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     theme = memory.find(text)
     if theme is None:
         return []
-    moving, lying = defaultdict(list), defaultdict(list)  # rhyme -> (strength, syllables, last word, image, line, how true it is, how near its last word is to the theme)
-    alone, seen = memory.deeds("alone", ""), images(memory, theme)
+    moving, lying = defaultdict(list), defaultdict(list)  # rhyme -> (strength, syllables, last word, image, line, how true it is, how near its last word is to the theme, the place)
+    seen = images(memory, theme)
     for i, w in seen.items():
         name = memory.texts[i]
         for act, s in memory.deeds("does", name).items():
             verb = memory.ids.get(act)
-            if verb is not None and act in alone and act not in LOW and memory.freq[verb] > 1.5 and countable(memory, i) != "many" and (e := ends(act, True)):
-                moving[e[1]].append((w * min(1.0, s / 4), e[0], act, i, f"{one(memory, i)} that {does(act)}", min(1.0, s / 4), max(0.0, memory.near(theme, verb))))
+            if verb is not None and act in MOVES and countable(memory, i) != "many" and (e := ends(act, True)):
+                moving[e[1]].append((w * min(1.0, s / 4), e[0], act, i, f"{one(memory, i)} that {does(act)}", min(1.0, s / 4), max(0.0, memory.near(theme, verb)), ""))
         for place, (small, s) in found(memory).get(name, {}).items():
             p = lies(memory, place, small)
             if p is not None and place not in name and (e := ends(place)):
-                lying[e[1]].append((w * min(1.0, s / 5), e[0], place, i, f"{one(memory, i)} {small} the {place}", min(1.0, s / 5), max(0.0, memory.near(theme, p))))
-    out = []
+                lying[e[1]].append((w * min(1.0, s / 5), e[0], place, i, f"{one(memory, i)} {small} the {place}", min(1.0, s / 5), max(0.0, memory.near(theme, p)), f"{small} the {place}"))
+    out: list[Made] = []
 
     def pairs(lines: dict) -> list:
         """Two lines that rhyme, with different last words and different images."""
@@ -114,18 +115,23 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return sorted(got, key=lambda g: (-g[0], g[1][4]))[:40]
 
     first, second = pairs(moving), pairs(lying)
+    if not first or not second:
+        return []
     name = memory.texts[theme]
-    for _ in range(400):
-        if not first or not second:
-            break
-        s, a, c = rng.choice(first)
-        t, b, d = rng.choice(second)
-        parts = (a[3], b[3], c[3], d[3])
-        if len(set(parts)) < 4:
-            continue
-        said = f"{name.capitalize()} is {a[4]},\n{b[4]},\n{c[4]}\nand {d[4]}."
-        clues = {"strong": (s * t) ** 0.25, "far": sum(far(memory, i, (theme,)) for i in parts) / 4, "apart": 1 - max(max(0.0, memory.near(x, y)) for x in parts for y in parts if x != y),
-                 "first": min(1.0, seen[a[3]]), "least": min(1.0, *(seen[i] for i in parts)), "true": min(line[5] for line in (a, b, c, d)),
-                 "moves": (a[6] + c[6]) / 2, "places": (b[6] + d[6]) / 2}
-        out.append(Made(said, "stanza", parts, max(1e-6, (s * t) ** 0.25), clues))
+    forms = {
+        "is": lambda a, b, c, d: f"{name.capitalize()} is {a[4]},\n{b[4]},\n{c[4]}\nand {d[4]}.",
+        "there": lambda a, b, c, d: f"There is {name} {b[7]},\n{name} {d[7]},\n{a[4]}\nand {c[4]}.",
+        "came": lambda a, b, c, d: f"{name.capitalize()} came like {a[4]},\nsat down {b[7]},\nleft {c[4]}\nand {d[4]}.",
+    }
+    for form, said in forms.items():
+        for _ in range(STANZAS):
+            s, a, c = rng.choice(first)
+            t, b, d = rng.choice(second)
+            parts = (a[3], b[3], c[3], d[3])
+            if len(set(parts)) < 4 or form == "came" and (b[7].startswith("in ") or memory.cat[c[3]] == PLACE):  # one sits down on something, and leaves no town
+                continue
+            clues = {"strong": (s * t) ** 0.25, "far": sum(far(memory, i, (theme,)) for i in parts) / 4, "apart": 1 - max(max(0.0, memory.near(x, y)) for x in parts for y in parts if x != y),
+                     "first": min(1.0, seen[a[3]]), "least": min(1.0, *(seen[i] for i in parts)), "true": min(line[5] for line in (a, b, c, d)),
+                     "moves": (a[6] + c[6]) / 2, "places": (b[6] + d[6]) / 2}
+            out.append(Made(said(a, b, c, d), form, parts, max(1e-6, (s * t) ** 0.25), clues))
     return out

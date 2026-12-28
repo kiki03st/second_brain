@@ -19,12 +19,13 @@ no_animals = """
 antler ass bacon bacteria bait bass beak beast beef bird_of_prey bitch bovine brood calf canine carcass cattle claw clutch cock cod
 coral cow_pie creature critter cub cur egg feather feline fin fish_stick flock foal fowl fur game germ ham herd hide hoof hook hookworm
 horn horseback insect kelp kitten lamb larva livestock maggot mammal mane mare microbe mollusk mount mutt native nit nude pack parasite pet
-piggy plankton pork poultry predator prey primate pup puppy pussy quarry reptile ringworm rodent roundworm rump runt scale seafood seaweed shell
+piggy plankton pork salmon tuna trout poultry predator prey primate pup puppy pussy quarry reptile ringworm rodent roundworm rump runt scale seafood seaweed shell
 shellfish snout spawn sponge steed stock stray swarm swine tail tapeworm thoroughbred trunk tusk udder veal vermin virus whisker wing wool worm
+doe bronco colt marlin mustang hound beagle poodle
 """
 # said without "a": stuffs, and what one does not count
 stuffs = """
-acne air alcohol ale aluminum amber ammonia ammunition arsenic art asbestos ash asphalt bacon baggage bamboo bark barley basil beef beer
+news information advice evidence laughter knowledge noise chaos magic acne air alcohol ale aluminum amber ammonia ammunition arsenic art asbestos ash asphalt bacon baggage bamboo bark barley basil beef beer
 blood booze bran brandy brass bread breakfast brie broccoli bronze bubblegum butter cabbage caffeine calcium carbon cardboard cash cattle caviar
 cedar celery cement cereal chalk champagne charcoal cheddar cheese chess chewing_gum chicken chili china chocolate chow chrome cider cinnamon cinnamon clay
 clothing coal cocoa coffee coke cola compost concrete copper cork corn cotton cream crepe custard dandruff darkness daylight debris denim dew dill
@@ -38,11 +39,35 @@ saliva salmon salt sand sandpaper satin sauce sauerkraut sawdust scotch seafood 
 soup soy spaghetti spice spinach starch steam steel stone straw string stuff suede sugar sunlight sunshine sushi sweat syrup tableware taffeta tape tar tea tequila thread thunder
 thyme timber tin tinfoil tobacco tofu toast tomato_sauce toothpaste traffic trash treasure turf tweed twine underwear urine vanilla varnish velcro velvet venom vinegar vinyl vodka vomit wallpaper water wax weather
 wheat whiskey wicker wind wine wood wool yarn yeast yogurt zinc
+acetylene adobe alabaster aloe aloe_vera aluminum_foil ammo ammonium amniotic_fluid antifreeze apparel architecture artillery attire
+baloney barbed_wire bedding beeswax benzene bile birdseed blacktop blood_plasma bologna bone_marrow bourbon brimstone brine broth
+buckwheat bunting burlap butane buttermilk butterscotch calamari calfskin cannabis caramel carbon_dioxide carpeting cartilage cashmere
+caulk cellophane celluloid chiffon chloride chlorine chloroform chowder chromium cilantro citrus citrus_fruit cloth cobalt cognac coleslaw
+collagen cologne coolant corduroy cornbread cornmeal cotton_candy crap cumin curry cutlery dander decaf decor dishwater dried_fruit drool
+drywall eggnog enamel ethanol ether ethyl eucalyptus excrement fat feces fencing fettuccine fiberglass firelight flannel fleece flooring
+flypaper foil footwear frankincense freight froth frosting fruit_punch fruit_salad fuzz gel gelatin gift_wrap gingerbread glucose goo goop
+goulash graffiti granola grout gruel guacamole gum gumbo hair_dye hardware hash haze headgear heat hemp henna hickory holly hooch
+horseradish hummus indigo insect_repellent insulin iodine jambalaya jasmine jazz jerky kibble kindling knitting lacquer lard lasagna latex
+lather limestone lingerie lint linguini lithium lotion lube lye machinery magma magnesium mahogany manicotti margarine marinara marrow
+mascara mead merchandise methane mistletoe molasses mortar mousse mouthwash mozzarella mucus mulch mush mutton nail_polish natural_gas
+needlepoint neon netting nicotine nougat ointment onyx oregano oxygen ozone padding paprika parmesan pastrami penicillin peppermint
+pepperoni pesto petrol pewter phosphorus pigskin piping plaid plasma plastic_film plating plexiglas poetry polish poop potassium propane
+pulp pus putty quartz rawhide rayon resin ricotta risotto roofing rosewood roughage rouge rye saffron saline saltwater sandalwood
+sandstone scaffolding seawater seltzer serum sesame sewage sheetrock shoe_polish shortbread shortening shrapnel silica silicon silicone
+silt siding sludge slush snot snuff sod sodium sourdough spandex spittle sportswear stained_glass stationery stubble stucco stuffing
+sulfur sunscreen tabasco taffy talc tapioca tartar teflon tempura terrain thatch titanium toilet_paper toilet_tissue toner topsoil tripe
+tuna turpentine turquoise uranium whisky veal venison vermouth wasabi wax_paper window_glass wreckage
+"""
+# one cannot see it, and it takes an article all the same: "a mess"
+counted = """
+will way thing number sense mess marriage disease value effect vision condition kingdom custom crisis virus illusion disguise alliance breeze plot background degree
+identity temper mood example quality fever sight illness mind spirit talent skill habit custom grudge headache toothache
 """
 # said as more than one although it is one thing
 twins = """
 binoculars blinds chopsticks clothes curtains dominoes earmuffs earrings fries glasses gloves goggles groceries headphones jeans leftovers mittens overalls pajamas pants pliers remains scissors
 shoes shorts skates skis slippers socks stairs sunglasses suspenders sweatpants tights tongs trousers tweezers whiskers
+underpants braces knickers forceps briefs slacks pantyhose handcuffs leggings stilts barracks headquarters suds entrails
 """
 # there is one of it where one is: "the fridge", not "my fridges"
 single = """
@@ -62,21 +87,58 @@ attic backyard balcony barn basement bathroom bedroom cafeteria church classroom
 stadium station theater toilet
 """
 # concrete words that nothing turns into and nobody carries
-no_props = "cocaine heroin marijuana opium morphine drug pill cigarette gun bomb weapon bullet missile grenade throat vagina penis breast buttock corpse coffin grave feces chess mars venus jupiter saturn art food clothing equipment furniture dinner lunch breakfast supper meal movie film game football baseball basketball golf hockey soccer tennis toilet litter surface piece part side end item object unit"
+no_props = """
+cocaine heroin marijuana opium morphine drug pill cigarette gun bomb weapon bullet missile grenade throat vagina penis breast buttock corpse coffin grave feces chess mars venus jupiter saturn art food clothing equipment furniture dinner lunch breakfast supper meal movie film game football baseball basketball golf hockey soccer tennis toilet litter surface piece part side end item object unit
+japan panama phoenix tv tv_set mayflower milky_way black_tie death_row center_field mike tush backstage mainland black_box carbon_copy body_part first_floor ground_floor south_pole star spot stripe valium tranquilizer aspirin handgun
+machine_gun revolver shotgun rifle pistol firearm nuclear_weapon nuclear_reactor bayonet holster shrapnel uterus womb bladder urinary_tract umbilical_cord spleen aorta groin pelvis stem_cell skin_graft ear_canal blood_clot blood_cell blood_vessel cell_membrane
+amniotic_fluid colon bowel bowels sinus vein artery abdomen rear_end crotch brothel dildo refugee_camp field_hospital morgue slaughterhouse hearse funeral_home prison_cell container instrument merchandise machinery hardware electronic_device
+computer_system sound_system heating_system front_end light_source edge camera_lens assembly_line production_line transponder accelerator
+"""
 # nouns that say too little to be asked about
 weak = "lot lots day thing stuff way time kind bit piece type sort amount number part place side end use need want name word person people man woman guy life year week hour minute moment fact case point"
 # not said in a poem
 low = "pee poop poo urine vomit snot turd crap phlegm armpit toilet dung manure garbage sewage diarrhea fart burp puke spit booger pimple wart"
+# what a poem may say that something does
+moves = """
+die disappear arrive rise collapse crack leave swell shrink overflow play fly roll hurt melt ring flow freeze fall spring strike burst bend pop dream bubble crumble sparkle
+run sink return bleed heal ask glow snap sleep thrive bloom survive dance fade boil buzz twist float cry scream rest shake smoke rot flourish lie escape sag twitch smile
+dissolve move shatter sprout roar laugh descend blossom tremble shine shout vanish yell tingle blow coil relax curl sizzle dive drip steam flap thaw rust swim flash
+wave wilt rumble soar wrinkle rattle crackle breathe slide jump sigh hang storm boom growl squeak sway flee wait crawl flutter howl wither sail wail travel gleam whistle
+unfold surge hum frown swirl march tumble walk bark roam foam drift tick rustle blink unravel lean glitter quake bounce blaze whisper twinkle blush linger tilt leap gush topple
+giggle sob snore hover weep ripple chatter whirl hiss thunder gasp shudder chuckle jingle shiver grin dangle yawn pulse listen croak wake click sing burn grow turn wander
+spin shimmer bow beat open close change knock call speak swing warm break echo bite hide kneel stumble stir ache beam sting flicker ooze purr climb creep
+"""
 # what somebody may be busy with where one does not expect it
 play = """
 play cards; have a party; drink tea; play chess; sing opera; play the drums; knit scarves; read the newspaper; dance the tango; roast marshmallows; eat ice cream; play hide and seek;
 write love letters; bake bread; do yoga; paint portraits; hold a meeting; celebrate a wedding; practice karate; play the violin; do homework; build a snowman; wait for the bus; tell jokes
 """
 # what anything might begin to do that never does
-alive = "dance sing snore whisper giggle yawn argue sneeze hum cry laugh gossip march sulk"
-heard = "sing snore whisper giggle yawn argue sneeze hum cry laugh gossip"  # those of them that are heard, not seen
+alive = "dance sing snore whisper giggle yawn sneeze hum cry gossip"
+heard = "sing snore whisper giggle yawn sneeze hum cry gossip"  # those of them that are heard, not seen
 # what anything might be made of that never is
 made_of = "chocolate cheese glass paper jelly ice candy wool marble butter bread rubber cardboard cotton gold sugar soap honey velvet clay spaghetti popcorn bubblegum feathers mirrors"
+# things somebody may hide, live or leave a letter in
+holders = """
+attic backpack bag barrel basement basket bathtub bed bin boot bottle bowl box bucket cabinet cake can car carton closet clock coat cookie_jar crate cup cupboard desk dishwasher drawer dresser dryer fireplace freezer fridge garage glove
+hat helmet icebox jar jug kettle lamp locker lunchbox mailbox mattress microwave mug nest oven pan piano pillow pocket pot pumpkin purse refrigerator sack sandcastle shed shoe sink slipper sofa stocking stove suitcase teapot tent toilet tree trunk
+tub vase wallet wardrobe watermelon well
+"""
+# of whom one says "her" and "his" things
+she = "sister mother mom aunt grandmother grandma daughter niece queen princess wife girlfriend"
+he = "brother father dad uncle grandfather grandpa son nephew king prince husband boyfriend"
+# what a thing might ask for
+wishes = "a day off; an apology; directions; a hug; a glass of water; an autograph; a lawyer; a raise; a bedtime story; a haircut"
+# how a thing may take its leave: inside and outside
+leaves = "float up to the ceiling; walk away; dissolve into smoke; climb up the wall; roll away; hop away; crawl away; grow wings"
+flies = "float up into the sky; walk away; dissolve into smoke; roll away; hop away; fly away; grow wings"
+# what one gets paid for, done by whom one does not expect it of
+paid = """
+sell tickets; direct the traffic; give a speech; conduct an orchestra; hand out balloons; teach a class; cut hair; take orders; sign autographs; read the news; sell ice cream; mop the floor; tell fortunes; hand out parking tickets;
+give dance lessons; take photographs; repair watches; count money
+"""
+# when it could suddenly be
+times = "the Stone Age; the Middle Ages; the year 3000; the ice age; Christmas Eve; my hundredth birthday; the last day of the world; the day before yesterday; ancient Egypt"
 tiny = "thimble ant pea button coin raisin marble peanut ladybug acorn crumb bean matchstick mushroom mouse"
 vast = "mountain whale elephant skyscraper ship planet castle volcano stadium dinosaur cathedral iceberg"
 places = """
@@ -90,6 +152,19 @@ desire detail discard discover display distribute dominate dot edge edit employ 
 incorporate insure introduce invent invest judge justify kill lack last lease license line litter log long lower maintain manufacture mark match mean mention mimic mount murder name note obtain offset order own patent pay
 peak pose post predict prefer price prime procure prove punish purchase quote rank rape recall recommend redeem reduce refer register reinvent rely rent replace require resemble retail rid rival scan scare seem select sex single
 slate sort specialize specify sponsor stain star strip study sue suit supply surround symbolize tax tend tout translate treasure undertake unite unveil upgrade upset slit ram shove swab electrocute impound scrap flock bench dismantle stab strangle choke smuggle snort inject molest abuse torture utilize vary violate vote wage warrant weigh wholesale witness worry
+wear_with drape_over wear_to wear_over mix_with mix_in stir_in serve_in serve_with serve_on serve_at count_on switch_to move_to move_into buy_from buy_in buy_at slice_with slice_on slice_in cut_at eat_with cook_at sell_to sell_at grow_up burn_in
+fill_in fold_in polish_off knock_off put_on play_at train_at train_on hang_out shake_at drive_down test_on blow_off dance_off feed_on taste_with
+"""
+# what one can see somebody do with a thing: from what texts tell of it only this is taken, where there is any of it
+busy = """
+assemble attach bake bang barbecue bathe beat bend blow boil borrow braid break brush build burn bury button buy carry carve catch chain chase chew chop clap clean climb clip clutch collect comb cook count crack crawl crush cuddle curl
+cut dance decorate deliver demolish devour dig dip drag drape draw drink drive drop dry dust dye eat empty fasten feed fetch fill find fix flap flip float flush fly fold freeze fry gaze glance glue grab grease grill grind groom grow gulp
+hammer hang harvest haul heat hide hold hop hug huddle hurl inflate inspect iron juggle jump kick kiss knit knock lace launder lean lend lick lie lift light load lock lose lounge lug mail massage mash measure melt mend milk mix mop move
+mow munch nibble oil open pack paddle paint park pat peel perch pet photograph pick pile pinch plant play plow pluck poke polish pop pour press puff pull pump punch push race rake read rearrange rebuild redecorate refill release rent
+repair reset rest ride ring rinse rip roast rock roll row rub sail scrape scratch scrub sell serve sew shake shape sharpen shave shovel shred shut sing sip sit skate skip slam slap sleep slice slide slurp smash smell snatch
+sniff snuggle soak spill spin split spray spread sprinkle squeeze squirt stack stamp stand stare steal steam steer stir stitch straighten strap stretch strum stuff swallow sweep swim swing switch swirl tap taste tear test throw tickle tie
+tighten tilt tip toast toss touch train trim try tuck tug tune turn twirl twist unbutton unfold unhook unload unlock unpack unplug unscrew untie unwrap unzip vacuum visit wag walk wash watch water wave wax wear weave weigh whip whisk wind wipe
+wrap write yank zip
 """
 # what somebody has that may be so
 has = """
@@ -108,6 +183,10 @@ mighty = "giant dragon god alien whale dinosaur elephant monster troll ogre octo
 rulers = "king queen emperor pharaoh mayor god"
 spells = "witch wizard hypnotist genie ghost alien vampire"
 sleepers = "dragon giant monster ghost dinosaur troll bear baby werewolf"
+# where what is gone may still come from, and what one may get for it
+abroad = "the moon; Mars; the bottom of the sea; the Middle Ages; a parallel universe; the North Pole"
+lone = "moon sun sky sea ocean world earth internet"  # there is one of it for all
+dear = "castle ship island house airplane elephant zoo circus football_team lighthouse"
 # how a purpose begins, and no name of a thing does
 purposes = """
 reduce increase improve help save make develop create design invent build find prevent stop protect encourage teach keep get give allow enable ensure provide solve fight avoid lower raise boost promote support change turn use

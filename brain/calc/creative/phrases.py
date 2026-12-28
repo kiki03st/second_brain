@@ -2,21 +2,21 @@
 
 What a pillow could be used as is one word, and so is what is as soft as a pillow. "What if nobody had to sleep any more" wants a
 sentence. Each kind of question makes its own candidates (`Made`); how they are searched, judged, valued and left is for all of
-them the one way of `think`. A way is a frame here, and two answers are alike when they came by the same frame or are about like
-things. How well a candidate makes sense and how original it is comes from its clues, by weights learned from marks
+them the one way of `think`. A way is a frame here, and two answers are alike when they are about like things or say it in the same
+words: "nobody would lick stamps any more" after "nobody would lick spoons any more" is hardly another idea. How well a candidate makes sense and how original it is comes from its clues, by weights learned from marks
 (`tools/learn_frames.py`).
 """
 
 import math
 import random
+from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field, replace
+from functools import lru_cache
 
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.think import TASTE, Mind, Task, soft, think
-from brain.calc.creative.words import LISTS
-
-FRAME = 0.35  # how much two answers are one because they came by the same frame
+from brain.calc.creative.words import LISTS, tokens
 
 
 @dataclass(frozen=True)
@@ -60,12 +60,24 @@ def weighed(kind: str, what: str, made: Made) -> float:
     return soft(weights.get("", 0.0) + weights.get(f"={made.way}", 0.0) + sum((weights.get(c, 0.0) + weights.get(f"{made.way}/{c}", 0.0)) * x for c, x in made.clues.items()))
 
 
+@lru_cache(maxsize=65536)
+def said_in(text: str) -> Counter[str]:
+    """Its words but for the articles."""
+    return Counter(w for w in tokens(text) if w not in ("a", "an", "the"))
+
+
+def shared(a: str, b: str) -> float:
+    """The share of the shorter one's words that the other has too."""
+    x, y = said_in(a), said_in(b)
+    return (x & y).total() / max(1, min(x.total(), y.total()))
+
+
 def alike(memory: Memory, a: Made, b: Made) -> float:
     """How much two answers are one idea, 0 to 1."""
     if a.text == b.text:
         return 1.0
     near = max((max(0.0, (memory.near(x, y) - 0.4) / 0.6) if x != y else 1.0 for x in a.parts for y in b.parts), default=0.0)
-    return min(1.0, near + FRAME * (a.way == b.way))
+    return max(near, shared(a.text, b.text))
 
 
 def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,

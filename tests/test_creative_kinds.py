@@ -77,6 +77,12 @@ def test_what_is_missing_and_whose_the_things_are(text, own, form):
     assert (stage.owner(text), stage.shape(text)) == (own, form)
 
 
+@pytest.mark.parametrize("word, how, said", [("sleep", "mass", "sleep"), ("nightmare", "one", "a nightmare"), ("love", "mass", "love"), ("honey", "mass", "honey"), ("moon", "one", "a moon")])
+def test_what_one_cannot_see_takes_no_article_unless_there_are_told_to_be_several(world_file, alter, word, how, said):
+    m = Memory(alter(world_file, "insert into deed values ('several', '', 'nightmare', 0.4)"))
+    assert (stage.countable(m, m.ids[word]), stage.one(m, m.ids[word])) == (how, said)
+
+
 # ---- how it goes on
 
 
@@ -89,7 +95,7 @@ def test_a_beginning_goes_on_with_what_is_there_and_with_who_has_no_business_the
 
 def test_the_form_of_the_answer_fits_the_beginning(world):
     after_we, told = made(world, "next", "At the castle we..."), made(world, "next", "The nurse called to tell me...")
-    assert {m.text.split(" ")[0] for m in after_we} <= {"found", "lent", "saw", "noticed", "heard", "met", "shrank"}
+    assert {m.text.split(" ")[0] for m in after_we} <= {"found", "lent", "saw", "noticed", "heard", "met", "shrank", "turned", "got"}
     assert told and all(m.text.startswith("that ") for m in told)
 
 
@@ -107,9 +113,33 @@ def test_what_is_so_comes_from_what_texts_and_people_say(world):
     assert ways["thing"] == {"an elephant", "a castle"} and "an elephant's bathtub" in ways["belonging"]
 
 
+def test_an_odd_thing_happens_to_who_tells_it_or_they_only_dreamt(world):
+    ways = by_way(made(world, "next", "When she opened her closet..."))
+    assert "a cat woke up, and it had all been its dream" in ways["dreams"] and {"she turned into a crow", "she turned into a whale"} <= ways["became"]
+    assert "a family of moths was living in it" in ways["lives in"] and "there was a letter from a moth in it" in ways["letter"]
+
+
 def test_what_follows_hangs_on_what_is_gone_and_not_the_other_way_round(world):
-    assert "people would go to a museum to see a pillow" in by_way(made(world, "whatif", "sleep"))["museum"]
-    assert not any("sleep" in m.text for m in made(world, "whatif", "pillow") if m.way == "museum")
+    assert "pillows would be used as parachutes" in by_way(made(world, "whatif", "sleep"))["serves"]
+    assert not any("sleep" in m.text for m in made(world, "whatif", "pillow") if m.way in ("serves", "no more"))
+
+
+def test_who_did_what_cannot_be_done_any_more_does_something_else(world):
+    ways = by_way(made(world, "whatif", "sleep"))
+    assert ways["no longer"] == {"cats would no longer sleep", "nurses would no longer sleep"}
+    assert ways["they instead"] and all(re.fullmatch(r"(cats|nurses) would (?!sleep).+ instead of sleeping", text) for text in ways["they instead"])
+
+
+def test_only_what_one_can_hold_is_made_anew_or_guarded_and_no_moon_is_smuggled(world):
+    honey, sleep, moon = (by_way(made(world, "whatif", x)) for x in ("honey", "sleep", "moon"))
+    assert "the last bit of honey would be guarded by a butler" in honey["guarded"] and "made anew" in honey and "worth" in honey
+    assert {"guarded", "made anew", "worth", "stands in"}.isdisjoint(sleep) and {"guarded", "smuggled", "worth"}.isdisjoint(moon) and "smuggled" in sleep
+
+
+def test_what_is_made_of_what_is_gone_has_to_be_made_of_something_else(world):
+    ways = by_way([m for seed in range(20) for m in made(world, "whatif", "chocolate", seed)])
+    assert ways["not made"] == {"there would be no more bins"} and ways["made of another"] == {"bins would have to be made of honey"}
+    assert not any(text.startswith("bins ") for text in ways.get("serves", ()))  # there are none
 
 
 def test_a_question_in_a_sentence_is_about_what_is_gone_in_it(world):
@@ -213,7 +243,9 @@ def test_a_poem_has_four_lines_whose_ends_rhyme(world):
     assert poems
     for text in poems:
         lines = [tokens(line)[-1] for line in text.split("\n")]
-        assert len(lines) == 4 and text.startswith("Love is ") and {lines[0], lines[2]} == {"glows", "flows"} and {lines[1], lines[3]} == {"sky", "eye"}
+        glow, lie = {"glows", "flows"}, {"sky", "eye"}
+        assert len(lines) == 4 and ({lines[0], lines[2]}, {lines[1], lines[3]}) == (glow, lie) if text.startswith("Love is ") else ({*lines[:2]}, {*lines[2:]}) == (lie, glow)
+    assert {text.split(" ")[0] for text in poems} == {"Love", "There"}
 
 
 @pytest.mark.parametrize("word, more, ending", [("glow", True, "OW Z"), ("glow", False, "OW"), ("sky", False, "AY"), ("kiss", True, "IH S IH Z"), ("sleep", True, "IY P S")])
@@ -226,6 +258,15 @@ def test_a_story_has_every_word_that_was_given(world):
     assert len(told) > 20
     for m in told:
         assert {"umbrella", "honey", "whisper"} <= {w.removesuffix("s") for w in tokens(m.text)} and 4 <= m.text.count(".") <= 6
+
+
+def test_every_deed_of_a_story_makes_another_trouble(world):
+    for m in made(world, "story", "umbrella whisper howl"):
+        assert len({t for t in story.TROUBLES if t in m.clues}) == 2
+
+
+def test_a_verb_that_wants_something_gets_it(world):
+    assert [story.chore(world, world.ids[w]) for w in ("whisper", "fold", "steal")] == ["whisper", "fold shirts", "steal bicycles"]
 
 
 def test_a_word_of_a_story_is_a_thing_or_something_one_does(world):
@@ -267,10 +308,16 @@ def test_what_makes_no_sense_is_not_said_and_the_most_original_comes_first(world
     assert "c" in {a.text for a in phrases.imagine(world, "so", THREE, IDEAL, cut={"judge"})}
 
 
-def test_two_answers_of_one_frame_or_about_like_things_are_alike(world):
-    bed, pillow, moon = (world.ids[w] for w in ("bed", "pillow", "moon"))
-    one, like, other, same = Made("x", "f", (bed,), 1.0), Made("y", "g", (pillow,), 1.0), Made("z", "g", (moon,), 1.0), Made("w", "f", (moon,), 1.0)
-    assert phrases.alike(world, one, one) == 1.0 and phrases.alike(world, one, like) > phrases.alike(world, one, other) == pytest.approx(phrases.alike(world, one, same) - phrases.FRAME)
+def test_two_answers_about_like_things_or_in_the_same_words_are_alike(world):
+    bed, pillow, crow = (world.ids[w] for w in ("bed", "pillow", "crow"))
+    one, like, other = Made("a bed sleeps", "f", (bed,), 1.0), Made("the pillow snores", "g", (pillow,), 1.0), Made("the crow hums", "g", (crow,), 1.0)
+    assert phrases.alike(world, one, one) == 1.0 and phrases.alike(world, one, like) > phrases.alike(world, one, other) == 0.0
+    assert phrases.alike(world, one, Made("the crow sleeps", "g", (crow,), 1.0)) == 0.5
+
+
+@pytest.mark.parametrize("a, b, part", [("nobody would lick stamps any more", "nobody would lick spoons any more", 5 / 6), ("a snail's tail", "the gardener's dream", 0.0), ("it hums and hums", "it hums", 1.0), ("", "a cat", 0.0)])
+def test_how_many_of_their_words_two_answers_share(a, b, part):
+    assert phrases.shared(a, b) == phrases.shared(b, a) == part
 
 
 def test_weights_are_read_from_a_table(tmp_path):

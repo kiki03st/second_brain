@@ -10,7 +10,7 @@ from tests.test_creative_draw import TABLE
 
 @pytest.fixture
 def create(cli, world_file, monkeypatch):
-    monkeypatch.setattr(phrases, "WEIGHTS", {("whatif", "sense"): {"": 2.0, "=museum": -9.0}, **{(kind, "sense"): {"": 2.0} for kind in ("so", "next", "ask", "why", "improve", "poem", "story")}})
+    monkeypatch.setattr(phrases, "WEIGHTS", {("whatif", "sense"): {"": 2.0, "=smuggled": -9.0}, **{(kind, "sense"): {"": 2.0} for kind in ("so", "next", "ask", "why", "improve", "poem", "story")}})
     return lambda *args: cli("create", "--memory", str(world_file), *args)
 
 
@@ -34,16 +34,18 @@ def test_every_kind_of_question_is_answered(create, args, asked, first):
 
 def test_what_makes_no_sense_is_left_out(create):
     code, out, _ = create("whatif", "sleep", "-n", "30")
-    assert code == 0 and answers(out) and "museum" not in out
+    assert code == 0 and answers(out) and "smugglers" not in out
 
 
 def test_the_number_of_answers_can_be_chosen(create):
     assert len(answers(create("ask", "umbrella", "-n", "3")[1])) == 3
 
 
-def test_the_korean_names_of_the_words_in_an_answer_stand_beside_it(create):
-    line = next(l for l in create("next", "When I opened my closet...", "-n", "30")[1].splitlines() if "a moth " in l and "shirts" in l)
-    assert line.endswith("(나방, 셔츠)")
+def test_the_korean_names_of_the_words_in_an_answer_stand_beside_it(create, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("next", "sense"): {"": -4.0, "=intruder": 7.0, "=loan": 7.0}})
+    lines = [line for who, whose in (("I", "my"), ("she", "her"), ("we", "our"), ("he", "his")) for line in create("next", f"When {who} opened {whose} closet...")[1].splitlines()]
+    named = [line for line in lines if re.search(r"\ba (moth|cat) .+ shirts", line)]
+    assert named and all(line.endswith("(나방, 셔츠)" if " moth " in line else "(고양이, 셔츠)") for line in named)
 
 
 def test_what_is_said_of_an_answer_of_several_lines_follows_it(create):

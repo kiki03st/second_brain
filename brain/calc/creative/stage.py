@@ -14,8 +14,9 @@ from brain.calc.creative.forms import ONE, an, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars, tokens
 
-ANIMAL, ARTIFACT, BODY, FOOD, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME = 5, 6, 8, 13, 15, 17, 19, 20, 27, 28  # WordNet's fields of nouns
+ANIMAL, ARTIFACT, BODY, FOOD, GROUP, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME = 5, 6, 8, 13, 14, 15, 17, 19, 20, 27, 28  # WordNet's fields of nouns
 SOLID = {ARTIFACT, BODY, FOOD, PLACE, NATURE, PLANT}
+ACT, UNSEEABLE = 4, {7, 9, 12, 19, 26}  # what one does; qualities, thoughts, feelings, what happens in nature, states
 NAMES = tomllib.loads((LISTS / "stage.toml").read_text(encoding="utf-8"))
 
 
@@ -25,7 +26,8 @@ def named(key: str) -> tuple[str, ...]:
     return tuple(" ".join(x.split()) for x in text.split(";")) if ";" in text else tuple(w.replace("_", " ") for w in text.split())
 
 
-STUFFS, TWINS, SINGLE, NO_ANIMALS, NO_PROPS, UNSEEN, HARM = (frozenset(named(k)) for k in ("stuffs", "twins", "single", "no_animals", "no_props", "unseen", "harm"))
+STUFFS, TWINS, COUNTED, SINGLE = (frozenset(named(k)) for k in ("stuffs", "twins", "counted", "single"))
+NO_ANIMALS, NO_PROPS, UNSEEN, HARM, BUSY = (frozenset(named(k)) for k in ("no_animals", "no_props", "unseen", "harm", "busy"))
 BUILT = frozenset(named("buildings"))
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
 PIECES = frozenset(("glass", "light", "iron"))  # stuffs that are one thing in a longer name: a wine glass, a traffic light
@@ -76,9 +78,16 @@ def workers(memory: Memory) -> tuple[int, ...]:
 
 
 def countable(memory: Memory, thing: int) -> str:
-    """"one", or "mass" where it takes no article, or "many" where one of it is said like more."""
-    *before, last = memory.texts[thing].split(" ")
-    return "many" if last in TWINS else "mass" if last in STUFFS and not (before and last in PIECES) or memory.texts[thing] in STUFFS else "one"
+    """"one", or "mass" where it takes no article, or "many" where one of it is said like more. What one cannot see takes none where texts
+    never tell of more than one of it: envy, but a secret."""
+    text = memory.texts[thing]
+    *before, last = text.split(" ")
+    if last in TWINS:
+        return "many"
+    if last in STUFFS and not (before and last in PIECES) or text in STUFFS:
+        return "mass"
+    vague = memory.cat[thing] in UNSEEABLE or memory.cat[thing] == ACT and last.endswith("ing")
+    return "mass" if vague and memory.conc[thing] <= 4.4 and text not in memory.deeds("several", "") and text not in COUNTED else "one"
 
 
 def one(memory: Memory, thing: int) -> str:
@@ -182,14 +191,15 @@ def around(memory: Memory, thing: int) -> dict[int, float]:
 
 @lru_cache(maxsize=16384)
 def acts(memory: Memory, thing: int) -> tuple[tuple[float, str], ...]:
-    """What one could see somebody do with the thing, with how much it is done with it and not with others, 0 to 1."""
+    """What one could see somebody do with the thing, with how much it is done with it and not with others, 0 to 1. Everyday doings, and
+    others only where texts tell of none."""
     out = []
     for act, w in memory.deeds("done", memory.texts[thing]).items():
-        verb, *rest = act.split(" ")
+        verb = act.split(" ")[0]
         i = memory.ids.get(verb)
-        if i is not None and verb not in UNSEEN and verb not in HARM and memory.conc[i] >= 3.0 and memory.freq[i] > 1.4 and memory.noun[i] < 0.8:
+        if i is not None and UNSEEN.isdisjoint((verb, act)) and verb not in HARM and memory.conc[i] >= 3.0 and memory.freq[i] > 1.4 and memory.noun[i] < 0.8 or verb in BUSY and act not in UNSEEN:
             out.append((min(1.0, w / 5), act))
-    return tuple(out)
+    return tuple(x for x in out if x[1].split(" ")[0] in BUSY) or tuple(out)
 
 
 def with_it(act: str, thing: str) -> str:
@@ -239,6 +249,11 @@ def shape(text: str) -> str:
 def owner(text: str) -> str:
     """Whose the things are that the beginning tells of."""
     return next((OWN[w] for w in reversed(tokens(text)) if w in OWN), "the")
+
+
+def kin(text: str) -> str:
+    """Whose the things are that somebody tells of: "my sister called to tell me"."""
+    return next((OWN[who] for w in tokens(text) for who in ("she", "he") if w in named(who)), "their")
 
 
 def clean(text: str) -> str:
