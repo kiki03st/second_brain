@@ -267,6 +267,30 @@ dreamt of: people would dream of {them} every night; from memory: painters would
 invented: scientists would try to invent {them} again; wished for: children would ask Santa Claus for {them}; told of: grandparents would tell stories about {them};
 nobel: whoever brings back {them} would win the Nobel Prize
 """
+# what follows when there is less of {them} than before
+if_scarce = """
+queue: people would stand in line for {them} all night; museum: one would see {them} only in museums; rationed: {them} would be rationed; shared: neighbors would share {them};
+whispered: people would whisper to each other where one can still find {them}; sad song: somebody would write a sad song about {them}; moved: people would move to where there {are} still enough {of_them};
+every other day: there would be {them} only every other day; how it was: a museum would show how {much} {of_them} there used to be
+"""
+# why somebody is liked: {whom} is that, and who likes them are {beasts}, who are fond of {foods}
+liked = """
+earlier life: {whom} was {a_beast} in an earlier life; language: {whom} speaks their language; feeds: {whom} feeds them {foods} in secret; pockets: {whom} keeps {foods} in every pocket;
+bedtime: {whom} tells them bedtime stories at night; disguise: {whom} is really {a_beast} in disguise; foundling: {whom} was raised by {beasts}; sings: {whom} sings to them when nobody is looking;
+saved: {whom} once saved {a_beast} from {a_foe}; dances: {whom} has taught them to dance; chief: {whom} is secretly the king of the {beasts}; old friend: {whom} looks like {a_being} they used to know
+"""
+# why something is liked that does not live
+liked_thing = """
+scent: {whom} smells of {foods}; whispers: {whom} whispers to them at night; mistaken: they think {whom} is {a_being} in disguise; bedtime: {whom} tells them bedtime stories at night; sings: {whom} sings to them when nobody is looking;
+laughs: {whom} laughs at their jokes; kin: they think {whom} is one of them; grants: {whom} grants them a wish every night; saved: {whom} once saved {a_beast} from {a_foe}; dreamt: they saw {whom} in a dream;
+reminds: {whom} reminds them of {a_being} they used to know
+"""
+# what something odd is there for
+meant_for = """
+trap: {it} {is} a trap for {beings}; entrance: {it} {is} the entrance to a secret city of {beings}; film: somebody is shooting a film about {beings} there; art: {it} {is} a work of art by {a_being};
+welcome: {it} {is} there to welcome {beings}; exam: {it} {is} an entrance exam for {beings}; map: {it} {is} part of a giant map for {beings}; meeting: {beings} meet there at midnight;
+music: {beings} play music on {them} when nobody is there; monument: {it} {is} a monument to {a_beast}; race: {beings} hold their yearly race there
+"""
 # what follows when somebody can do what they never could: {who} horses, {one} a horse, {name} horse, {act} paint, {doing} painting, {ruler} a queen
 if_can = """
 school: {who} would go to school to learn {doing} properly; watched: people would pay to see {one} {act}; prize: {one} would win a prize for {doing};
@@ -328,6 +352,8 @@ crossword puzzle: grandparents; cooking show: celebrities; fairy tale: children;
 """  # what one could learn it from, and who
 talking = "statue mirror tree bench lamp suitcase umbrella teapot elevator doormat snowman scarecrow clock fountain bus parrot"  # what could talk somebody into it
 eaten = "chocolate bread cheese candy popcorn spaghetti bubblegum rice seaweed sugar"
+# what nobody can do for somebody else: who navigates stairs does not help those who cannot
+themselves = "navigate cross enter reach leave attend join learn understand enjoy follow use climb"
 # what somebody can be set to do with things
 chores = """
 collect; pick up; sort; recycle; clean; clean up; carry; pull; push; guard; count; deliver; dispose of; throw away; gather; haul; sweep; plant; repair; share; warm; cool; feed; fix; wash; ride; steer; brake; slow; stop;
@@ -369,7 +395,7 @@ colour = "paint dye"
 language = "speak talk translate"
 water = "drink swim wash"
 night = "sleep dream"
-light = "light glow"
+light = "glow"
 school = "teach learn study"
 work = "work"
 war = "fight shoot"

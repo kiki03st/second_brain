@@ -164,6 +164,51 @@ def test_what_is_gone_is_dreamt_of_and_painted(world):
     assert any(re.fullmatch(r"\w+ would cost a fortune", text) for text in honey["fortune"]) and "fortune" not in sleep
 
 
+def test_what_one_has_much_or_little_of_is_not_counted(world_file, alter):
+    world = Memory(alter(world_file, "insert into deed values ('several', '', 'nightmare', 1)"))
+    assert whatif.called(world, world.ids["nightmare"], "nightmare") == ("nightmares", False)
+    assert whatif.called(world, world.ids["nightmare"], "What if there were only half as much nightmare?") == ("nightmare", False)
+    assert whatif.called(world, world.ids["umbrella"], "What if there were no umbrella?") == ("umbrellas", True) and whatif.called(world, world.ids["moon"], "no moon") == ("the moon", True)
+
+
+def test_what_is_scarce_is_not_gone(world):
+    less, none = (by_way(made(world, "whatif", asked)) for asked in ("What if there were only half as much honey?", "What if there were no honey?"))
+    assert less["queue"] == {"people would stand in line for honey all night"} and less["museum"] == {"one would see honey only in museums"} and less["rationed"] and less["shared"]
+    assert all(text.endswith("s would guard the rest of the honey") for text in less["guarded"]) and less["fortune"] == none["fortune"]
+    assert {"posters", "from memory", "treasure", "auction", "nobel"}.isdisjoint(less) and {"queue", "rationed"}.isdisjoint(none)
+
+
+@pytest.mark.parametrize("asked, moved, was", [("What if there were only half as much honey?", "there is still enough honey", "how much honey"), ("What if there were fewer umbrellas every year?", "there are still enough umbrellas", "how many umbrellas")])
+def test_there_is_less_honey_and_there_are_fewer_umbrellas(world, asked, moved, was):
+    ways = by_way(made(world, "whatif", asked))
+    assert ways["moved"] == {f"people would move to where {moved}"} and ways["how it was"] == {f"a museum would show {was} there used to be"}
+
+
+def test_who_does_it_does_it_half_as_fast(world):
+    ways = by_way(made(world, "whatif", "What if people had only half as much sleep?"))
+    assert "cats would sleep only half as fast" in ways["half as fast"] and "only every second cat would still sleep" in ways["every second"]
+
+
+def test_nobody_has_a_force_so_nobody_stands_in_line_for_it(world_file, alter):
+    ways = by_way(made(Memory(alter(world_file, "update word set cat = 19, conc = 2.5 where text = 'sleep'", "insert into deed values ('brings', 'sleep', 'honey', 0.5)")), "whatif", "What if there were only half as much sleep?"))
+    assert {"queue", "museum", "guarded", "blamed"}.isdisjoint(ways) and "less effect" in ways
+
+
+@pytest.mark.parametrize("way, words", whatif.IF_SCARCE)
+def test_every_frame_of_scarcity_names_what_is_scarce(way, words):
+    names = re.findall(r"\{(\w+)\}", words)
+    assert {"them", "of_them"} & set(names) and set(names) <= {"them", "of_them", "are", "much"}
+
+
+def test_a_word_is_forgotten_only_when_it_is_near_to_what_is_gone_itself(world_file, alter):
+    """Without sleep nobody knows a siesta, but ink, though one thinks of sleep with both."""
+    alter(world_file, *(f"insert into word select {i}, '{name}', 1, 26, 2.5, 3.0, vec from word where text = '{like}'" for i, name, like in ((900, "siesta", "love"), (901, "ink", "elephant"))),
+          *(f"insert into edge select 'assoc', {i}, id, 0.4 from word where text = 'sleep'" for i in (900, 901)))
+    lost = [a for a in made(Memory(world_file), "whatif", "What if there were no more sleep?") if a.way == "lost word"]
+    assert {a.text for a in lost} == {'nobody would know what the word "siesta" means', "children would ask what siesta was"}
+    assert all(a.clues["core"] > whatif.FORGOTTEN and a.clues["near"] >= a.clues["core"] for a in lost)
+
+
 def test_who_still_can_teaches_it_again(world_file, alter):
     m = Memory(alter(world_file, "insert into deed values ('alone', '', 'sleep', 1)"))
     sleep, honey = (by_way(made(m, "whatif", x)) for x in ("sleep", "honey"))
@@ -271,6 +316,51 @@ def test_what_is_made_of_something_new_smells_of_it_and_uses_it_up(world):
     assert beds["smells"] == {"beds would smell of litter"} and beds["used up"] == {"there would be no litter left for anything else"} and "licked" not in beds
     assert beds["sounds"] == {"beds would sound different when one knocks on them"} and beds["works of art"] and {"sounds", "works of art"}.isdisjoint(moon)
     assert moon["licked"] == {"children would lick the moon"} and moon["not to eat"] == {'there would be signs that say "do not eat the moon"'}
+
+
+@pytest.mark.parametrize("asked, whom", [("All cats love the new nurse. Why?", "the nurse"), ("You notice that cats seem to like one of your nurses. Why is that?", "one of the nurses"),
+                                         ("The cats only like nurses in hats. Why?", "whoever they like"), ("The cat never likes the nurse. Why?", ""), ("The cats whisper like a crow. Why?", ""),
+                                         ("The cat sleeps in the garden. Why?", "")])
+def test_whom_somebody_likes(world, asked, whom):
+    assert why.odd(world, asked).liked == whom
+
+
+def test_what_is_liked_and_does_not_live_smells_of_something(world):
+    ways = by_way(made(world, "why", "The cats love the umbrella. Why?"))
+    assert ways["liked whispers"] == {"the umbrella whispers to them at night"} and "liked language" not in ways and "liked scent" in ways
+    assert why.odd(world, "The cats love honey. Why?").liked == "honey"
+
+
+def test_where_one_asks_what_it_is_for_only_what_it_is_for_is_told(world):
+    ways = by_way(made(world, "why", "An umbrella stands in the middle of the garden. What purpose may it serve?"))
+    assert {"for trap", "for map", "for film", "needs", "plan", "signal"} <= set(ways) and set(ways) <= why.SERVING | {"for " + way for way, _ in why.MEANT_FOR}
+    assert all(re.fullmatch(r"it is a trap for .+s|it is a trap for \w+", text) for text in ways["for trap"])
+    several = by_way(made(world, "why", "Hundreds of umbrellas stand in the garden. What could they be for?"))
+    assert all(text.startswith("they are a trap for ") for text in several["for trap"]) and all(" on them " in text for text in several["for music"])
+    assert "for trap" not in by_way(made(world, "why", "An umbrella stands in the middle of the garden. Why?"))
+
+
+@pytest.mark.parametrize("way, words", why.MEANT_FOR)
+def test_every_frame_of_purpose_names_one_pool(way, words):
+    assert len({"beings", "a_being", "a_beast"} & set(re.findall(r"\{(\w+)\}", words))) == 1
+
+
+def test_a_word_that_only_tells_what_kind_of_thing_it_is_is_not_what_is_odd(world):
+    assert why.tells_what_kind(world, "umbrella", "bicycle") and not why.tells_what_kind(world, "umbrellas", "bicycle") and not why.tells_what_kind(world, "umbrella", "the")
+    assert world.texts[why.odd(world, "An umbrella bicycle stands in the garden. Why?").x] == "bicycle"
+
+
+def test_whoever_is_liked_was_one_of_them_in_an_earlier_life(world):
+    ways = by_way(made(world, "why", "All cats love the new nurse. Why?"))
+    assert ways["liked earlier life"] == {"the nurse was a cat in an earlier life"} and ways["liked chief"] == {"the nurse is secretly the king of the cats"}
+    assert "liked language" in ways and "spell" in ways and {"order", "plan", "signal", "bet", "party"}.isdisjoint(ways)
+    assert all(re.fullmatch(r"the nurse feeds them \w+ in secret", text) for text in ways["liked feeds"])
+
+
+@pytest.mark.parametrize("way, words", why.LIKED + why.LIKED_THING)
+def test_every_frame_of_liking_names_who_is_liked_and_one_pool_at_most(way, words):
+    names = re.findall(r"\{(\w+)\}", words)
+    assert "whom" in names and set(names) <= {"whom", "a_beast", "beasts", "foods", "a_foe", "a_being"} and len({"foods", "a_foe", "a_being"} & set(names)) <= 1
 
 
 def test_what_somebody_has_all_of_a_sudden_is_used_like_any_other_thing(world):
@@ -410,6 +500,21 @@ def test_what_is_to_be_stopped_sets_off_an_alarm(world):
 ])
 def test_what_is_to_be_done_in_the_words_of_the_purpose(text, aim):
     assert improve.aim(text) == aim
+
+
+@pytest.mark.parametrize("purpose, theirs", [("Help old nurses open umbrellas.", True), ("Help old nurses enter closets.", False)])
+def test_who_enters_a_closet_does_not_help_others_to_enter_it(world_file, alter, purpose, theirs):
+    """One can open somebody's umbrella for them, but nobody can enter a closet for somebody else."""
+    alter(world_file, "insert into word select 900, 'enter', 0, 0, 3.0, 3.0, vec from word where text = 'open'", "insert into deed values ('taker', 'enter', 'closet', 5)")
+    ways = by_way(made(Memory(world_file), "improve", purpose))
+    act, name = purpose.rstrip(".").split(" ")[-2:]
+    assert (f"train crows to {act} {name}" in ways["goal trained"]) is theirs and f"train crows to help old nurses {act} {name}" in ways["goal trained"]
+
+
+def test_nobody_sets_to_work_on_the_first_half_of_a_compound(world_file, alter):
+    """Who wants a better litter system does not pick up litter for it."""
+    alone, part = (by_way(made(world_, "improve", text)).get("goal robot", set()) for world_, text in ((Memory(world_file), "Improve the litter."), (Memory(world_file), "Improve the litter closet.")))
+    assert any("picks up" in text for text in alone) and not any("picks up" in text for text in part)
 
 
 def test_a_purpose_without_things_is_served_all_the_same(world):
@@ -689,7 +794,12 @@ def test_whose_form_a_word_is(few, word, verb):
 
 
 def test_a_verb_that_wants_something_gets_it(world):
-    assert [story.chore(world, world.ids[w]) for w in ("whisper", "steal", "fold")] == ["whisper", "steal", "fold shirts"]  # one steals without saying what
+    assert [story.chore(world, world.ids[w], []) for w in ("whisper", "steal", "fold")] == ["whisper", "steal", "fold shirts"]  # one steals without saying what
+
+
+def test_what_is_done_is_done_to_what_was_given_if_it_can_be(world):
+    moon, bicycle = world.ids["moon"], world.ids["bicycle"]
+    assert story.chore(world, world.ids["ride"], [moon, bicycle]) == "ride bicycles" and story.chore(world, world.ids["fold"], [moon, bicycle]) == "fold shirts"
 
 
 def test_a_word_of_a_story_is_a_thing_or_something_one_does(world):

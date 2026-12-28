@@ -47,12 +47,15 @@ CUES = {
     "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain;"
               "What if cats could talk?;What if everyone could fly?;What if trees could walk?;What if clouds had strings attached to them?;What if dogs had wings?;What if people had tails?;What if the moon were made of cheese?;"
               "What if umbrellas were made of glass?;What if shoes were made of paper?;What if it rained chocolate?;What if everyone had to walk backwards?;What if dogs ruled the world?;What if people were invisible?;"
-              "What if pencils could think?;What if houses were made of bread?;What if cars had legs?",
+              "What if pencils could think?;What if houses were made of bread?;What if cars had legs?;"
+              "What if there were only half as much water?;What if people had only half as much time?;What if there were fewer trees every year?;What if there were less light?",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
         The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The trees in the park are getting smaller.; The moon looks bigger every night.;
         The letters in the box are wet.; The dog sleeps on the roof.; The castle smells of soap.; The windows of the church are broken.; The bus is always empty.; The sand on the beach is hot at night.; Birds follow the postman.;
-        The fountain is full of coins.; The statue has moved.; The candles never go out.; The boats on the lake are stuck.""",
+        The fountain is full of coins.; The statue has moved.; The candles never go out.; The boats on the lake are stuck.;
+        A tower in the desert has no door. What could it be for?; Hundreds of chairs stand on the beach every morning. What hypotheses do you have about what purpose they may serve?; A giant bell hangs under a bridge. What purpose may it serve?;
+        The cows in the field love jazz. Why?; The pigeons love the old postman. Why?; The horses like the smallest of the girls best. What could be the reason?""",
     "improve": """umbrella;chair;backpack;bicycle;teddy bear;bathtub;fork;tent;alarm clock;shoe;suitcase;lamp;desk;hat;bucket;Develop ideas to make school lunches healthier.;Develop ideas to save water at home.;
         Develop ideas to help old people carry their shopping.;Develop ideas to make waiting at the airport less boring.;Develop ideas to protect birds from windows.;Develop ideas to keep a kitchen clean.;Develop ideas to make children read books.;
         Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
@@ -75,7 +78,8 @@ MORE = {
               "What would be the result if the wind never blew again?;What would be the result if nobody could laugh any more?;What would be the result if there were no more weekends?;What would be the result if nobody could tell lies any more?;"
               "What would be the result if people no longer needed clothes?;What would be the result if nobody could swim any more?;What would be the result if there were no more sound?;What would be the result if nobody felt pain any more?;"
               "What would be the result if there were no more secrets?;What would be the result if there were no more summer?;What would be the result if nobody could dance any more?;What would be the result if people had no more dreams?;"
-              "What if horses could paint?;What if people had wings?;What if roads were made of rubber?;What if children were in charge of the world?",
+              "What if horses could paint?;What if people had wings?;What if roads were made of rubber?;What if children were in charge of the world?;"
+              "What if there were only half as much music?;What if there were fewer bees every year?;What if there were less and less paper?",
     "ask": "bench;violin;glove;sponge;telescope;pillowcase;whistle;teapot;fence;crown",
     "why": """You notice that all pigeons in the square look the same way. What hypotheses do you have about the reason?; All the cats of the village meet at the well at midnight. Why?; The children in one class never get sick. What could be the reason?;
         Your neighbor paints the house in a new color every week. What hypotheses do you have about the reason?; The clocks in the station run backwards. Why?; Every tree on the island leans to the left. What could be the reason?;
@@ -83,7 +87,9 @@ MORE = {
         The people of a town walk backwards on Sundays. What hypotheses do you have about the reason?; A whole street smells of oranges in the morning. Why?; The horses refuse to leave the stable. What could be the reason?;
         All the spoons in the restaurant are bent. What hypotheses do you have about the reason?; The fishermen come home with empty nets every day. Why?; The flowers in front of one house bloom in the snow. What could be the reason?;
         A road in the desert is wet every morning. Why?; The footprints in the sand stop in the middle of the beach. What hypotheses do you have about the reason?; All mirrors in the hotel are covered. What could be the reason?;
-        The old man at the station waves at every train. Why?; The sheep on the hill stand in a circle. What hypotheses do you have about the reason?""",
+        The old man at the station waves at every train. Why?; The sheep on the hill stand in a circle. What hypotheses do you have about the reason?;
+        There is a staircase in the middle of a field, and it leads nowhere. What purpose may it serve?; A thousand mirrors hang in the trees of a forest. What could they be for?; The cats of the street love one of the benches. Why?;
+        All bees love the new gardener. What could be the reason?""",
     "improve": """umbrella stand;kettle;wheelbarrow;pencil case;sofa;Develop as many design ideas as you can to help tourists find their way.;Develop as many design ideas as you can to make offices less stressful.;
         Develop as many design ideas as you can to help children fall asleep.;
         Develop as many design ideas as you can to help people remember birthdays.;Develop as many design ideas as you can to make long car journeys less boring for children.;

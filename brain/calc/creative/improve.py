@@ -284,8 +284,8 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     beasts, helpers, beings, written = animals(memory), known(memory, named("helpers")), tales(memory), {noun(memory, w): w for w in tokens(text)}
     posts = [i for i in rank if memory.cat[i] == ARTIFACT and countable(memory, i) == "one"][:8]  # things that could tell or do something there
     asked, whole = wanted(memory, text), aim(text)
-    parts = {i for a, b in pairwise(tokens(text)) if (i := noun(memory, a)) in things and noun(memory, b) in things}  # food waste is no food
-    deeds = [(1.0, act, name) for act, name, wish in asked if wish and not whole.lower().startswith(f"{act} {name}")]
+    parts = {i for a, b in pairwise(tokens(text)) if (i := noun(memory, a)) in things and b not in GRAMMAR and (of := noun(memory, b)) is not None and memory.noun[of] > 0.6}  # food waste is no food, a transportation system no transportation
+    deeds = [(1.0, act, name) for act, name, wish in asked if wish and act not in named("themselves") and not whole.lower().startswith(f"{act} {name}")]
     if " " in whole:
         deeds.append((0.9, *whole.split(" ", 1)))
     cared = {noun(memory, name.split(" ")[-1]) for _, name, wish in asked if wish}  # what one saves one need not fetch as well

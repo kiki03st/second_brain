@@ -3,8 +3,10 @@
 Frames by hand (source: design) for what people write who are asked for a creative reason. Somebody did it, who one would not have
 thought of; the thing is really something else for which it is nothing odd; it does so of its own accord, by a feeling, because it has
 caught or swallowed something or for somebody's sake; somebody needs it as something; there is a spell on it or it has lost a bet; those
-who live there are paid for it or have been taught by a frog. What brings about a change of that kind (`brain/data/creative/stage.toml`),
-who could do so, what else is like that, what it is mistaken for and what goes with a feeling comes from memory.
+who live there are paid for it or have been taught by a frog. Whoever is liked was one of them in an earlier life. And where one asks
+what something is for, it is a trap for mermaids or part of a giant map. What brings about a change of that kind
+(`brain/data/creative/stage.toml`), who could do so, what else is like that, what it is mistaken for, what an animal eats and what goes
+with a feeling comes from memory.
 """
 
 import random
@@ -41,6 +43,10 @@ DULL = frozenset("run go come get take make do turn keep look stand give put lea
 OF_DEEDS = frozenset(("loud", "moved", "stopped"))  # changes that are deeds
 SOAKED = frozenset(("coloured", "smelly", "hot", "cold", "bright", "loud", "wet"))  # changes that what is inside brings about
 EMPTY = frozenset("one two see seem outside night day evening morning time look way every each all some many never always".split())
+LIKING = re.compile(r"\b(like|love|adore|prefer|admire|trust)(?:s|d|ed)? (?!to\b|it\b)(.*)")
+LIKED, LIKED_THING, MEANT_FOR = (tuple(tuple(f.split(": ", 1)) for f in named(key)) for key in ("liked", "liked_thing", "meant_for"))  # the name of the frame, what is said
+PURPOSE = re.compile(r"\bpurpose\b|\bwhat\b[^.!?]*\bfor\b[ ?]*$")  # one asks what it is for
+SERVING = frozenset(("needs", "somebody", "really somebody", "plan", "signal", "practice", "test", "trick"))  # of what lies behind anything odd this tells what it is for
 BEHIND = tuple(tuple(f.split(": ", 1)) for f in named("behind"))
 FEELINGS = tuple(tuple(f.split(": ")) for f in named("feelings"))  # a feeling, and how it came about
 FELT = 0.3  # a feeling goes with a change by at least so much
@@ -61,6 +67,8 @@ class Odd:
     deed: str  # what is done, or never done, in the words that tell it: "meet at the well at midnight"
     several: bool
     person: bool
+    liked: str = ""  # whom or what the living like: "the gardener"
+    alive: bool = True  # and whether that lives
 
     @property
     def not_done(self) -> bool:
@@ -122,9 +130,17 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
     return None
 
 
+def tells_what_kind(memory: Memory, word: str, then: str) -> bool:
+    """Does the word only tell what kind of thing the next is: a giant bell, a church tower? But "the dog barks"."""
+    i, head, verb = noun(memory, word), None if then in GRAMMAR else noun(memory, then), root(memory, then)
+    does_ = verb is not None and memory.noun[verb] < 0.9 and (memory.texts[verb] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[verb]))
+    return i is not None and word == memory.texts[i] and memory.noun[i] > 0.45 and head is not None and memory.noun[head] > 0.55 and memory.conc[head] > 3.3 and not does_
+
+
 def split(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]:
     """The things it is about, the living in it, and what happens."""
     things, living, happens, words = [], [], [], tokens(text)
+    words = [w for w, then in zip(words, words[1:] + ["the"]) if not tells_what_kind(memory, w, then)]
     for k, word in enumerate(words):
         if word in ALL and (i := memory.ids.get("person")) is not None:
             living.append(i)
@@ -171,7 +187,30 @@ def odd(memory: Memory, text: str) -> Odd | None:
         happens = (verb, *(i for i in happens if i != verb))
         things = tuple(i for i in things if i == x or not any(noun(memory, w) == i and root(memory, w) == verb for w in said))
         kinds = tuple(k for k in kinds if k in OF_DEEDS)  # who paints the house red has not turned red
-    return Odd(x, things, living, happens, kinds, signs, ended, never, deed, several, person)
+    whom, alive = liked(memory, text) if living and not never and not ended else ("", True)
+    return Odd(x, things, living, happens, kinds, signs, ended, never, deed, several, person, whom, alive)
+
+
+def liked(memory: Memory, text: str) -> tuple[str, bool]:
+    """Whom or what somebody likes, "one of the friends", "the gardener", "jazz", or "whoever they like" where that cannot be told, and whether
+    it lives. Who sings like a crow likes nobody."""
+    if (m := LIKING.search(text)) is None:
+        return "", True
+    before = [w for w in tokens(text[:m.start()]) if w not in GRAMMAR and w not in AUX]
+    if m[1] == "like" and len(before) > 1 and (verb := root(memory, before[-1])) is not None and memory.noun[verb] < 0.45 \
+            and (memory.texts[verb] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[verb])):
+        return "", True
+    said = tokens(THEN.split(m[2])[0])
+    who = next(((w, i) for w in said if w not in GRAMMAR and w not in EMPTY and (i := noun(memory, w)) is not None and memory.noun[i] >= 0.45), None)
+    if who is None:
+        return "whoever they like", True
+    word, i = who
+    alive = memory.cat[i] in (ANIMAL, PERSON) or not PERSONS.isdisjoint((word, memory.texts[i]))
+    if said[:2] == ["one", "of"]:
+        return f"one of the {word}", alive
+    if countable(memory, i) == "mass" and not alive:
+        return word, alive
+    return (f"the {word}" if word == memory.texts[i] and countable(memory, i) != "many" else "whoever they like" if alive else f"the {word}"), alive
 
 
 @lru_cache(maxsize=4096)
@@ -298,8 +337,6 @@ def by_anything(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]
     everybody = [w for w in cast(memory) if w not in about]
     it = they["it"]
     tie = lambda w: max(tied(memory, w, i) for i in about)
-    for w in known(memory, named("spells")):
-        yield Made(f"{one(memory, w)} has put a spell on {they['them']}", "spell", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "thing": thing})
     pools = {"being": [w for w in guests(memory, what.x, 5, rng) if w not in about], "mage": known(memory, named("spells")), "tester": known(memory, named("testers"))}
     for way, words in BEHIND:
         of = next((of for of in pools if of in words), None)
@@ -311,6 +348,49 @@ def by_anything(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]
         clues = {"tie": tie(w), "far": far(memory, w, about), "thing": thing}
         yield Made(f"{it} {they['has']} lost a bet with {one(memory, w)}", "bet", (w,), 0.2 + 0.2 * clues["tie"], clues)
         yield Made(f"{it} {they['wants']} to impress {one(memory, w)}", "impress", (w,), 0.2 + 0.2 * clues["tie"], clues)
+
+
+def by_magic(memory: Memory, what: Odd) -> Iterator[Made]:
+    """There is a spell on them. That goes with whatever is odd."""
+    them = what.they(memory)["them"] if what.living else what.it
+    for w in known(memory, named("spells")):
+        yield Made(f"{one(memory, w)} has put a spell on {them}", "spell", (w,), 0.3, {"tie": max(tied(memory, w, i) for i in what.about), "far": far(memory, w, what.about), "thing": float(not what.living)})
+
+
+def fond_of(memory: Memory, beast: int) -> list[tuple[int, float]]:
+    """What an animal likes to eat, the surest first."""
+    likes: dict[int, float] = {}
+    for deed, w in memory.deeds("deed", memory.texts[beast]).items():
+        i = memory.ids.get(deed.split(" ")[-1])
+        if i is not None and memory.cat[i] in (FOOD, PLANT) and memory.conc[i] > 4.3:
+            likes[i] = max(likes.get(i, 0.0), min(1.0, w / 4))
+    for i, w in memory.into("assoc", beast).items() | memory.out("assoc", beast).items():
+        if memory.cat[i] == FOOD and memory.conc[i] > 4.3 and memory.texts[i] not in UNSAID:
+            likes[i] = max(likes.get(i, 0.0), min(1.0, w / 0.05))
+    return sorted(likes.items(), key=lambda x: (-x[1], x[0]))
+
+
+def by_liking(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
+    """Why they like whom or what they like."""
+    beast = what.x if what.x in what.living else what.living[0]
+    foods = [i for i, _ in fond_of(memory, beast)[:8]] or list(known(memory, named("eaten")))
+    pools = {"{foods}": foods, "{a_foe}": some(rng, [i for i in animals(memory) if i != beast], 6), "{a_being}": guests(memory, beast, 3, rng)}
+    fixed = {"whom": what.liked, "a_beast": one(memory, beast), "beasts": more(memory, beast)}
+    for way, words in LIKED if what.alive else LIKED_THING:
+        of = next((k for k in pools if k in words), None)
+        for i in pools[of] if of else (None,):
+            fill = {} if i is None else {of[1:-1]: more(memory, i) if of == "{foods}" else one(memory, i)}
+            yield Made(words.format(**fixed, **fill), "liked " + way, () if i is None else (i,), 0.4, {} if i is None else {"far": far(memory, i, (beast,))})
+
+
+def by_purpose(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
+    """What it is there for."""
+    forms = what.forms(memory) | {"them": what.it}
+    for way, words in MEANT_FOR:
+        pool = some(rng, animals(memory), 5) if "{a_beast}" in words else [w for w in guests(memory, what.x, 5, rng) if w not in what.about]
+        for w in pool:
+            yield Made(words.format(**forms, a_beast=one(memory, w), a_being=one(memory, w), beings=more(memory, w)), "for " + way, (w,), 0.3 + 0.2 * tied(memory, w, what.x),
+                       {"tie": tied(memory, w, what.x), "far": far(memory, w, what.about)})
 
 
 def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
@@ -350,21 +430,16 @@ def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Mad
         for w in guests(memory, what.x, 6, rng):
             yield Made(f"{one(memory, w)} pays {they['them']} to {act}", "paid", (w, event), 0.25 + 0.2 * tie(w), {"tie": tie(w), "far": far(memory, w, about), "long": long, "beasts": beasts})
     for beast in (i for i in what.living if memory.cat[i] == ANIMAL and not what.not_done):
-        likes = {}
-        for deed, w in memory.deeds("deed", memory.texts[beast]).items():
-            i = memory.ids.get(deed.split(" ")[-1])
-            if i is not None and memory.cat[i] in (FOOD, PLANT) and memory.conc[i] > 4.3:
-                likes[i] = max(likes.get(i, 0.0), min(1.0, w / 4))
-        for i, w in memory.into("assoc", beast).items() | memory.out("assoc", beast).items():
-            if memory.cat[i] == FOOD and memory.conc[i] > 4.3 and memory.texts[i] not in UNSAID:
-                likes[i] = max(likes.get(i, 0.0), min(1.0, w / 0.05))
-        for i in sorted(likes, key=lambda i: (-likes[i], i))[:8]:
-            yield Made(f"somebody there smells of {more(memory, i)}, and that draws the {more(memory, beast)}", "lure", (i, beast), 0.5 * likes[i],
-                       {"sure": likes[i], "far": far(memory, i, (beast,))})
+        for i, sure in fond_of(memory, beast)[:8]:
+            yield Made(f"somebody there smells of {more(memory, i)}, and that draws the {more(memory, beast)}", "lure", (i, beast), 0.5 * sure, {"sure": sure, "far": far(memory, i, (beast,))})
 
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     what = odd(memory, text)
     if what is None:
         return []
-    return [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_anything(memory, what, rng), *(by_the_living(memory, what, rng) if what.living else ())]
+    if what.liked:  # no king orders whom one likes
+        return [*by_liking(memory, what, rng), *by_magic(memory, what)]
+    if PURPOSE.search(text.lower()):
+        return [*by_purpose(memory, what, rng), *(a for a in (*by_somebody(memory, what, rng), *by_anything(memory, what, rng)) if a.way in SERVING)]
+    return [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *(by_the_living(memory, what, rng) if what.living else ())]

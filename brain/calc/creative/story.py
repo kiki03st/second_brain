@@ -35,11 +35,15 @@ def role(memory: Memory, word: str) -> tuple[str, int] | None:
     return ("thing" if memory.noun[i] >= 0.45 else "so"), i
 
 
-def chore(memory: Memory, verb: int) -> str:
-    """What one does, with something it is done to where the verb wants one: "sleep", but "send letters"."""
+def chore(memory: Memory, verb: int, given: list[int]) -> str:
+    """What one does, with something it is done to where the verb wants one: "sleep", but "send letters", and best with what was given: "pump
+    petrol"."""
     name = memory.texts[verb]
     if name in memory.deeds("alone", "") or name in named("moves") or name in named("unaided"):
         return name
+    for i in given:
+        if memory.texts[i] in memory.deeds("taker", name) or name in memory.deeds("done", memory.texts[i]):
+            return f"{name} {more(memory, i)}"
     for text in memory.deeds("taker", name):
         i = memory.ids.get(text)
         if i is not None and plain(memory, i) and memory.freq[i] > 2:
@@ -76,8 +80,9 @@ def made(memory: Memory, words: list[str], rng: random.Random) -> list[Made]:
             if hero == other:
                 continue
             order = rng.sample(things, len(things))
-            chores = [chore(memory, deed) for deed in rng.sample(deeds, len(deeds))]
-            scene = Scene(stock, rng, order.pop() if order else rng.choice(tools or heroes), " ".join(memory.texts[i] for i in so), order, chores, hero, other, rng.choice(named("places")), rng.choice(named("heard")))
+            first = order.pop() if order else rng.choice(tools or heroes)
+            chores = [chore(memory, deed, order) for deed in rng.sample(deeds, len(deeds))]
+            scene = Scene(stock, rng, first, " ".join(memory.texts[i] for i in so), order, chores, hero, other, rng.choice(named("places")), rng.choice(named("heard")))
             if (told := plot(scene)) is None:
                 continue
             text = told.before + [f"The neighbors blamed the {memory.texts[i]}." for i in scene.rest]

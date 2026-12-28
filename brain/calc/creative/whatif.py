@@ -29,12 +29,16 @@ from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 FELT = (9, 12, 26, 28)  # WordNet's fields of what one has without having it in one's hand: dreams, fear, sleep, weekends
 IF_GONE = tuple(tuple(f.split(": ", 1)) for f in named("if_gone"))  # what follows from any loss: its name, what is said
+IF_SCARCE = tuple(tuple(f.split(": ", 1)) for f in named("if_scarce"))  # and from there being less of it
+LESS = frozenset("half less fewer".split())
+FORCE, ABSTRACT = 19, 3.5  # WordNet's field of phenomena; what is so hard to picture among them nobody can have or guard
 SURE = 0.75  # how far one source alone makes sure that something hangs on it
 SERVE = 10  # of so many things it is asked what else they could be used as
 SMALL = 0.25  # what is only written together with it has to be so near in meaning
 STANDING = 14  # so many things are thought of that could stand in for what is gone
 TIED = 0.2  # what one does with a thing has to have so much to do with what is gone
 COMMON = 130  # a word that stands before so many others means too much to be forgotten
+FORGOTTEN = 0.3  # a word is forgotten when it is so near in meaning to what is gone itself: without sleep nobody knows nightmares, but imagination
 ROOMS = BUILT | frozenset(named("rooms"))
 
 
@@ -145,7 +149,10 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
 
     if (x := topic(memory, text)) is not None:
-        lost(memory, x, put, rng)
+        if LESS.isdisjoint(tokens(text)):
+            lost(memory, x, text, put, rng)
+        else:
+            scarce(memory, x, text, put, rng)
     elif (new := suppose.read(memory, text)) is not None:
         if new.how == "can" and new.who is None and new.act in memory.ids:  # nobody needs any more what was there for it
             verb = memory.ids[new.act]
@@ -154,7 +161,72 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     return out
 
 
-def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -> None:
+def called(memory: Memory, x: int, text: str) -> tuple[str, bool]:
+    """How what is gone is spoken of, "the moon", "sleep", "umbrellas", and whether one could hold it or see it."""
+    name = memory.texts[x]
+    solid = memory.cat[x] in SOLID | {ANIMAL, STUFF, WEATHER} and memory.conc[x] > 4 and name not in NO_PROPS
+    bare = not solid and (bool(deeds_of(memory, x)) or memory.cat[x] == FEELING or countable(memory, x) != "one"  # sleep and fear, but nightmares
+                          or re.search(rf"\b(?:much|less|more|no) {re.escape(name)}\b", text.lower()) is not None)  # "half as much time"
+    return f"the {name}" if name in named("lone") else name if bare else more(memory, x), solid
+
+
+def scarce(memory: Memory, x: int, text: str, put: Callable[..., None], rng: random.Random) -> None:
+    """What follows when there is less of it than before. It can still be done and had, but a force like gravity nobody has."""
+    them, solid = called(memory, x, text)
+    the_rest = them if them.startswith("the ") else f"the {them}"
+    several_ = {"are": "are", "much": "many"} if them == more(memory, x) != memory.texts[x] or countable(memory, x) == "many" else {"are": "is", "much": "much"}
+
+    def still(way: str, *said, **clues: float) -> None:
+        if way not in ("no more", "no longer", "taught again"):
+            put(way, *said, **clues)
+
+    had = not (memory.cat[x] == FORCE and memory.conc[x] < ABSTRACT)
+    for way, words in IF_SCARCE if had else ():
+        put(way, words.format(them=them, of_them=them.removeprefix("the "), **several_), (), 0.3)
+    for w in some(rng, cast(memory), 12) if had else ():
+        clues = {"tie": tied(memory, w, x), "far": far(memory, w, (x,))}
+        put("guarded", f"{more(memory, w)} would guard the rest of {the_rest}", (w,), 0.25 + 0.3 * clues["tie"], **clues)
+        put("blamed", f"{more(memory, w)} would be blamed for stealing {the_rest}", (w,), 0.25 + 0.3 * clues["tie"], **clues)
+    for sure, i in does_it(memory, x)[:14]:
+        act = memory.texts[deeds_of(memory, x)[0]]
+        put("half as fast", f"{more(memory, i)} would {act} only half as fast", (i,), 0.5 * sure, fit=sure, force=float(not had))
+        if countable(memory, i) == "one":
+            put("every second", f"only every second {memory.texts[i]} would still {act}", (i,), 0.5 * sure, fit=sure, force=float(not had))
+    weak = named("weak")
+    for name, share in list(memory.deeds("brings", memory.texts[x]).items())[:12]:
+        i = memory.ids[name]
+        if name not in weak and memory.near(x, i) <= 0.8:
+            put("less effect", f"there would be {'fewer ' + more(memory, i) if counted(memory, i) else 'less ' + name}", (i,), share, sure=share, near=max(0.0, memory.near(x, i)))
+    if solid:
+        dear(memory, x, them, put)
+    weary(memory, x, still, rng)
+    idle(memory, x, deeds_of(memory, x), meant(memory, x), hangs(memory, x), still, rng)
+
+
+def dear(memory: Memory, x: int, them: str, put: Callable[..., None]) -> None:
+    """What takes its place, and what that costs then."""
+    for k, (sure, i) in enumerate(stand_ins(memory, x)):
+        if i not in made_of_it(memory, x) and x not in memory.out("isa", i):
+            put("stands in", f"people would use {more(memory, i)} as {them}", (i,), sure, works=sure, far=far(memory, i, (x,)))
+            if k < 6:
+                put("fortune", f"{more(memory, i)} would cost a fortune", (i,), sure, works=sure, near=max(0.0, memory.near(i, x)))
+
+
+def weary(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -> None:
+    """Who did it does something else, does it for people who pay or teaches them again."""
+    deeds = deeds_of(memory, x)
+    for sure, i in does_it(memory, x)[:14]:
+        act = memory.texts[deeds[0]]
+        if countable(memory, i) == "one":
+            put("no longer", f"{more(memory, i)} would no longer {act}", (i,), sure, fit=sure)
+        if i in cast(memory):
+            put("does it for them", f"people would pay {many(memory.texts[i])} to {act} for them", (i,), 0.8 * sure, fit=sure)
+            put("taught again", f"{many(memory.texts[i])} would teach people to {act} again", (i,), 0.4 * sure)
+            for other in some(rng, [p for p in named("play") if act not in p.split(" ")], 2):
+                put("they instead", f"{many(memory.texts[i])} would {other} instead of {doing(act)}", (i, *known(memory, other.split(" ")[-1:])), 0.7 * sure, fit=sure)
+
+
+def lost(memory: Memory, x: int, text: str, put: Callable[..., None], rng: random.Random) -> None:
     """What follows when there is no more of it."""
     hang, weak = hangs(memory, x), frozenset(named("weak"))
     rank = sorted(hang, key=lambda i: (-hang[i][0], i))
@@ -169,10 +241,8 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         for tie, who in livers(memory, i)[:3]:
             put("no effect, no work", f"{more(memory, who)} would have to look for other work, because {end}", (i, who), share * tie, sure=share, near=near, fit=tie)
     made_, there, deeds = made_of_it(memory, x), meant(memory, x), deeds_of(memory, x)
-    solid = memory.cat[x] in SOLID | {ANIMAL, STUFF, WEATHER} and memory.conc[x] > 4 and memory.texts[x] not in NO_PROPS  # one can see it or hold it
     lone = memory.texts[x] in named("lone")  # there is one of it for all
-    bare = not solid and (bool(deeds) or memory.cat[x] == FEELING or countable(memory, x) != "one")  # sleep and fear, but nightmares
-    them_ = f"the {memory.texts[x]}" if lone else memory.texts[x] if bare else more(memory, x)
+    them_, solid = called(memory, x, text)
     held = solid or memory.cat[x] == POSSESSION
     for place in named("abroad") if not lone else ():
         there_ = known(memory, place.split(" ")[-1:])
@@ -189,11 +259,8 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         put("auction", f"{one(memory, w)} would pay a fortune for {last}", (w,), 0.3, tie=tied(memory, w, x), far=far(memory, w, (x,)))
     for fit, act in acts(memory, x)[:8] if not lone else ():
         put("no more of it", f"nobody would {with_it(act, them_)} any more", known(memory, act.split(" ")[:1]), fit, fit=fit)
-    for k, (sure, i) in enumerate(stand_ins(memory, x) if solid else ()):
-        if i not in made_ and x not in memory.out("isa", i):
-            put("stands in", f"people would use {more(memory, i)} as {them_}", (i,), sure, works=sure, far=far(memory, i, (x,)))
-            if k < 6:
-                put("fortune", f"{more(memory, i)} would cost a fortune", (i,), sure, works=sure, near=max(0.0, memory.near(i, x)))
+    if solid:
+        dear(memory, x, them_, put)
     for where in named("sought") if solid and not lone else ():
         put("treasure", f"treasure hunters would look for {last} {where}", known(memory, where.split(" ")[-1:]), 0.3)
     for way, words in IF_GONE:
@@ -213,25 +280,16 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
         for other in some(rng, [p for p in named("play") if act not in p.split(" ")], 6):
             put("instead", f"people would {other} instead of {doing(act)}", known(memory, [other.split(" ")[-1], act]), 0.4)
         put("taught again", f"robots would teach people to {act} again", (), 0.4)
-    for sure, i in does_it(memory, x)[:14]:
-        act = memory.texts[deeds[0]]
-        if countable(memory, i) == "one":
-            put("no longer", f"{more(memory, i)} would no longer {act}", (i,), sure, fit=sure)
-        if i in cast(memory):
-            put("does it for them", f"people would pay {many(memory.texts[i])} to {act} for them", (i,), 0.8 * sure, fit=sure)
-            put("taught again", f"{many(memory.texts[i])} would teach people to {act} again", (i,), 0.4 * sure)
-            for other in some(rng, [p for p in named("play") if act not in p.split(" ")], 2):
-                put("they instead", f"{many(memory.texts[i])} would {other} instead of {doing(act)}", (i, *known(memory, other.split(" ")[-1:])), 0.7 * sure, fit=sure)
+    weary(memory, x, put, rng)
     for i in [i for i in rank if i in beasts and hang[i][1] > SMALL][:10]:
         sure, near = hang[i]
         put("die out", f"{many(memory.texts[i])} would die out", (i,), sure, sure=sure, near=near)
     idle(memory, x, deeds, there, hang, put, rng)
     for i in [i for i in rank if i not in memory.things and i not in trades and memory.noun[i] > 0.7 and memory.conc[i] > 0 and hang[i][1] < 0.8 and i not in cast(memory)
-              and memory.texts[i] not in weak and not several(memory, i) and len(memory.out("pair", i)) < COMMON][:24]:
-        sure, near = hang[i]
-        put("lost word", f'nobody would know what the word "{memory.texts[i]}" means', (i,), sure, sure=sure, near=near)
-        put("lost word", f"children would ask what {an(memory.texts[i]) if counted(memory, i) else memory.texts[i]} was", (i,), 0.7 * sure,
-            sure=sure, near=near)
+              and memory.texts[i] not in weak and not several(memory, i) and len(memory.out("pair", i)) < COMMON and memory.near(x, i) > FORGOTTEN][:24]:
+        clues = {"sure": hang[i][0], "near": hang[i][1], "core": max(0.0, memory.near(x, i))}
+        put("lost word", f'nobody would know what the word "{memory.texts[i]}" means', (i,), clues["sure"], **clues)
+        put("lost word", f"children would ask what {an(memory.texts[i]) if counted(memory, i) else memory.texts[i]} was", (i,), 0.7 * clues["sure"], **clues)
 
 
 def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float], hang: dict[int, tuple[float, float]], put: Callable[..., None], rng: random.Random) -> None:
