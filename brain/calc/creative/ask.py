@@ -16,6 +16,14 @@ from brain.calc.creative.stage import (ARTIFACT, BODY, FOOD, acts, around, big, 
 from brain.calc.creative.think import IDEAL
 
 
+def minds(memory: Memory, x: int) -> list[Made]:
+    """What one would ask the thing itself."""
+    do = f"{'do' if countable(memory, x) == 'many' else 'does'} {one(memory, x)}"
+    stuffs = [i for i in memory.out("made", x) if plain(memory, i) and countable(memory, i) == "mass"]
+    return [Made(f"{do} {doing}?", "does it mind", known(memory, doing.split(" ")[-1:]), 0.3) for doing in named("minds")] + [
+        Made(f"{do} still remember being {memory.texts[i]}?", "remembers", (i,), 0.4) for i in stuffs]
+
+
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     x = memory.find(text)
     if x is None:
@@ -55,14 +63,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         i = memory.ids.get(stuff)
         if i is not None and i not in memory.out("made", x):
             put("made of", f"what if {them} were made of {stuff}?", (i,), 0.3, far=far(memory, i, (x,)))
-    for stuff in memory.out("made", x):
-        if plain(memory, stuff) and countable(memory, stuff) == "mass":
-            put("remembers", f"{do} {it} still remember being {memory.texts[stuff]}?", (stuff,), 0.4)
     for k, other in enumerate(lookalikes(memory, x)[:10] if countable(memory, x) != "mass" else ()):
         if countable(memory, other) == "one":
             put("really", f"{be} {it} just {an(memory.texts[other])} in disguise?", (other,), 0.5 - 0.03 * k, like=memory.looks(x, other) or 0.0, far=far(memory, x, (other,)))
-    for doing in named("minds"):
-        put("does it mind", f"{do} {it} {doing}?", known(memory, doing.split(" ")[-1:]), 0.3)
     if countable(memory, x) != "mass":
         for i in known(memory, named("filled")):
             if i != x and not big(memory, x):
@@ -71,6 +74,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             put("are there", f"how many {them} are there {place}?", known(memory, place.split(" ")[-1:]), 0.3)
         for question in named("asked"):
             put("wonder", question.format(it=it, them=them, thing=memory.texts[x]) + "?", (), 0.3)
+    out += minds(memory, x)
     for i in known(memory, named("liquids")):
         if i != x and not big(memory, x):
             put("float", f"would {it} float in {memory.texts[i]}?", (i,), 0.3, far=far(memory, i, (x,)))

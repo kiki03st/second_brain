@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from brain.calc.creative import ask, improve, kinds, onward, phrases, poem, stage, story, suppose, uses, whatif, why
+from brain.calc.creative import ask, improve, kinds, onward, phrases, plots, poem, stage, story, suppose, think, uses, whatif, why
 from brain.calc.creative.forms import an, did, does, doing, done, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
@@ -335,16 +335,80 @@ def test_how_a_word_ends_when_it_is_said(word, more, ending):
     assert poem.ends(word, more)[1] == ending
 
 
+def words_in(text):
+    """Every word and whatever it could be a form of: "whispering" has "whisper" in it."""
+    return frozenset().union(*map(phrases.forms, tokens(text)))
+
+
 def test_a_story_has_every_word_that_was_given(world):
     told = made(world, "story", "umbrella honey whisper")
-    assert len(told) > 20
-    for m in told:
-        assert {"umbrella", "honey", "whisper"} <= {w.removesuffix("s") for w in tokens(m.text)} and 4 <= m.text.count(".") <= 6
+    assert told and all({"umbrella", "honey", "whisper"} <= words_in(m.text) for m in told)
 
 
-def test_every_deed_of_a_story_makes_another_trouble(world):
+SURE_OF_ALL = {("whatif", "sense"): {"": 3.0}}
+
+
+@pytest.fixture
+def stories(world, monkeypatch):
+    """Plot -> what it tells about the words, over a few tries, by a thinker to whom any use will do."""
+    monkeypatch.setattr(phrases, "WEIGHTS", SURE_OF_ALL)
+    monkeypatch.setitem(think.IDEAL, "uses", Mind(reach=10**9, strict=0.0, hold=0.5))
+    return lambda words: {plot.__name__: {m.text for seed in range(3) for m in made(world, "story", words, seed) if m.way == plot.__name__} for plot in plots.PLOTS}
+
+
+def test_every_plot_tells_a_story_with_all_the_words(stories):
+    for told in stories("umbrella honey kite sleep").values():
+        assert told and all({"umbrella", "honey", "kite", "sleep"} <= words_in(text) for text in told)
+
+
+@pytest.mark.parametrize("plot, words, told", [
+    ("gone", "umbrella", r"One morning all the umbrellas in the \w+ were gone\. An? \w+ looked for them everywhere\. In the end the \w+ found them with an? \w+, who was using them as \w+s\. .+"),
+    ("gone", "honey", r"One morning all the honey in the \w+ was gone\. An? \w+ looked for it everywhere\. In the end the \w+ found it with an? \w+, who was (teaching it to \w+|using it as .+)\. .+"),
+    ("tired", "umbrella", r"There was once an umbrella that was tired of being an umbrella\. It wanted to be a king\. Every night it practiced sitting on a throne, and everybody laughed at it\. Then the only king in the \w+ .+, and the umbrella took over\. "
+                          r"Today it is the best king for miles around, and people ask it for an autograph\."),
+    ("strange", "umbrella", r"Nobody in the \w+ had ever seen an umbrella\. When an? \w+ brought one, some used it as an? \w+ and others as an? \w+\. One day an? \w+ came by .+"),
+    ("wish", "umbrella", r"An? \w+ wanted nothing in the world but an umbrella\. An? \w+ had one, but would only give it away for .+\. At last the \w+ got the umbrella, used it as an? \w+ and lived happily ever after\."),
+    ("wish", "honey", r"An? \w+ wanted nothing in the world but honey\. An? \w+ had some, but would only give it away for .+\. At last the \w+ got the honey, .+"),
+    ("contest", "umbrella", r"Every year the \w+ holds a contest for the best umbrella\. This year an? \w+ came with one made of \w+\. It won first prize, .+"),
+    ("question", "umbrella", r'A child in the \w+ asked: "Does an umbrella .+\?" Nobody knew the answer, not even an? \w+\. So an? \w+ sat down next to an umbrella and watched it all night\. .+'),
+    ("without", "umbrella", r"One day there were no more umbrellas\. The newspapers wrote that .+ (?:would|could) .+\. The mayor was afraid that .+ (?:would|could) .+\. Then an? \w+ found the last one in an? \w+\. Now it has a room of its own in the museum, .+"),
+    ("without", "honey", r"One day there was no more honey\. .+ found the last of it in .+"),
+    ("stuck", "umbrella honey", r'(An umbrella and honey|Honey and an umbrella) were stuck in .+\. "I can (\w+)," said the (\w+)\. "I can (?!\2)\w+," said the (?!\3)\w+\. By midnight they had .+\. When an? \w+ finally got the door open, nobody wanted to leave\.'),
+])
+def test_how_a_plot_goes(stories, plot, words, told):
+    got = stories(words)[plot]
+    assert got and not [text for text in got if not re.fullmatch(told, text)]
+
+
+@pytest.mark.parametrize("plot, words", [("tired", "scissors"), ("strange", "honey"), ("contest", "honey"), ("stuck", "umbrella")])
+def test_a_plot_the_words_do_not_fit_is_not_told(world_file, alter, monkeypatch, plot, words):
+    monkeypatch.setattr(phrases, "WEIGHTS", SURE_OF_ALL)
+    m = Memory(alter(world_file, "update word set text = 'scissors' where text = 'kite'"))
+    told = {x.way for x in made(m, "story", words)}
+    assert "befalls" in told and plot not in told
+
+
+def test_nothing_is_missed_that_the_thinker_would_not_say(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("whatif", "sense"): {"": -3.0}})
+    assert "without" not in {m.way for m in made(world, "story", "umbrella")}
+
+
+@pytest.mark.parametrize("plot, words, told", [
+    ("gone", "umbrella whisper", r".+ found them with an? \w+, who could not whisper without them\. .+"), ("tired", "umbrella whisper", r".+ Every night it practiced whispering, and everybody laughed at it\. .+"),
+    ("strange", "umbrella fold", r".+ An? \w+ even tried to fold shirts with it\. .+"), ("wish", "umbrella whisper", r".+ And first the \w+ had to learn to whisper\. .+"),
+    ("contest", "umbrella whisper", r".+ came with one made of \w+ that could even whisper\. .+"), ("question", "umbrella whisper", r'.+ asked: "Can an umbrella whisper\?" .+'),
+    ("without", "umbrella whisper", r".+ And who would ever whisper again\? .+"), ("stuck", "umbrella honey whisper", r".+ There was nothing to do but whisper\. .+"),
+    ("tired", "umbrella huge", r"There was once a huge umbrella that was tired of being an umbrella\. .+"), ("gone", "honey huge", r"One morning all the huge honey in the \w+ was gone\. .+"),
+    ("gone", "umbrella huge", r"One morning all the huge umbrellas in the \w+ were gone\. .+"),
+])
+def test_a_deed_and_how_the_thing_is_have_their_place_in_every_plot(stories, plot, words, told):
+    got = stories(words)[plot]
+    assert got and not [text for text in got if not re.fullmatch(told, text)]
+
+
+def test_every_deed_a_plot_has_no_place_for_makes_another_trouble(world):
     for m in made(world, "story", "umbrella whisper howl"):
-        assert len({t for t in story.TROUBLES if t in m.clues}) == 2
+        assert len({t for t in story.TROUBLES if t in m.clues}) == (2 if m.way == "befalls" else 1)
 
 
 @pytest.fixture

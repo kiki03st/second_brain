@@ -164,7 +164,7 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
     made_, there, deeds = made_of_it(memory, x), meant(memory, x), deeds_of(memory, x)
     solid = memory.cat[x] in SOLID | {STUFF, WEATHER} and memory.conc[x] > 4 and memory.texts[x] not in NO_PROPS  # one can see it or hold it
     lone = memory.texts[x] in named("lone")  # there is one of it for all
-    them_ = f"the {memory.texts[x]}" if lone else more(memory, x) if solid else memory.texts[x]
+    them_ = f"the {memory.texts[x]}" if lone else more(memory, x) if solid or counted(memory, x) else memory.texts[x]
     if (solid or not memory.texts[x].endswith("ing")) and not lone:
         for place in named("abroad"):
             put("smuggled", f"smugglers would bring {them_} from {place}", known(memory, place.split(" ")[-1:]), 0.3)

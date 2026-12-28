@@ -85,7 +85,7 @@ def countable(memory: Memory, thing: int) -> str:
     never tell of more than one of it: envy, but a secret."""
     text = memory.texts[thing]
     *before, last = text.split(" ")
-    if last in TWINS:
+    if last in TWINS or several(memory, thing):
         return "many"
     if last in STUFFS and not (before and last in PIECES) or text in STUFFS:
         return "mass"

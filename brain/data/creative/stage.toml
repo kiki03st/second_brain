@@ -57,6 +57,10 @@ sandstone scaffolding seawater seltzer serum sesame sewage sheetrock shoe_polish
 silt siding sludge slush snot snuff sod sodium sourdough spandex spittle sportswear stained_glass stationery stubble stucco stuffing
 sulfur sunscreen tabasco taffy talc tapioca tartar teflon tempura terrain thatch titanium toilet_paper toilet_tissue toner topsoil tripe
 tuna turpentine turquoise uranium whisky veal venison vermouth wasabi wax_paper window_glass wreckage
+potpourri origami armor flavoring transportation transport weaponry eyeshadow eyeliner dressing eyewash icing salsa applesauce swimwear outerwear sleepwear data cookware freshwater muslin webbing groundcover
+confectionery handicraft coinage crabmeat headcheese greenery signage soymilk packaging glassware vaseline cabinetry wiring hydration housing catsup mincemeat grinding inhalation hydrotherapy rigging ceramics lamplight
+percussion drapery paneling whey pop estrogen bleach diesel memorabilia irrigation construction motion cornstarch glycerin coloring edging fructose acetone methanol bacteria morphine pectin amaretto schnapps balm
+carbohydrate foodstuff masonry upholstery wrapping camouflage currency
 """
 # one cannot see it, and it takes an article all the same: "a mess"
 counted = """
@@ -150,7 +154,7 @@ swapped = "bodies voices names heads shadows dreams brains"  # with somebody els
 giant = "elephant bus house cow horse piano dinosaur truck"
 vast = "mountain whale elephant skyscraper ship planet castle volcano stadium dinosaur cathedral iceberg"
 places = """
-desert jungle ocean forest beach swamp glacier volcano castle museum circus casino zoo theater airport cathedral market canyon planetarium vineyard aquarium carnival monastery subway harbor waterfall battlefield
+desert jungle ocean forest swamp volcano castle museum circus casino zoo theater airport cathedral market canyon planetarium vineyard aquarium carnival monastery subway harbor
 """
 weather = "rain snow storm wind thunder hail fog lightning sky cloud"
 # what one does with a thing that nobody can see somebody do with it at that moment, or that is no nice thing to say
@@ -285,6 +289,15 @@ climb; save; generate; store; harness; reuse; remove; sweep up; avoid; dodge; wa
 hosts = "whale coconut cake pumpkin teapot watermelon loaf_of_bread clock mattress statue snowman shark egg melon piano"
 # where somebody keeps what nobody should see
 hideouts = "suitcase shoebox teapot jar piano hat wardrobe cookie_jar drawer sock bathtub birdcage lunchbox basement chimney"
+# what a thing would like to be, and what it practices for that
+dreams = """pilot landing on rooftops; ballerina standing on tiptoe; acrobat walking on a rope; detective following footprints; magician pulling rabbits out of hats; chef flipping pancakes; astronaut floating upside down;
+judge looking serious; mime being trapped in a box; pirate burying treasure; photographer saying cheese; firefighter sliding down poles; waiter carrying six plates at once; cowboy throwing a lasso; queen waving to the crowd; king sitting on a throne;
+burglar walking on tiptoe; clown slipping on banana peels; vampire sleeping in a coffin; ghost walking through walls; postman running away from dogs; sailor tying knots; lifeguard blowing a whistle; ninja climbing up walls;
+barber talking about the weather; librarian whispering; werewolf howling at the moon; scarecrow scaring crows; juggler juggling eggs; baker getting up at four; tailor threading needles; unicorn galloping over rainbows; dragon breathing fire"""
+# where two get stuck that have nothing to say to each other, and what they have done by midnight
+trapped = "an elevator; a phone booth; a lighthouse; a chimney; a submarine; a cable car; a traffic jam; a revolving door; a snowstorm"
+founded = "founded a band; opened a bakery; written an opera; planned a bank robbery; gotten engaged; started a newspaper; invented a new language; swapped names; forgiven each other everything"
+
 # the verbs one thinks of when there is no more of something: without sleep nobody sleeps, dreams or naps
 [deeds]
 sleep = "sleep dream nap snore"

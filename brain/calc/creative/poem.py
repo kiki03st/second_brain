@@ -14,7 +14,7 @@ from collections import defaultdict
 from functools import lru_cache
 
 from brain.calc.creative import liken
-from brain.calc.creative.forms import does
+from brain.calc.creative.forms import capital, does
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import ANIMAL, ARTIFACT, BODY, FOOD, NATURE, PLACE, PLANT, STUFF, TIME, WEATHER, countable, far, named, one, several
@@ -120,7 +120,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return []
     many = countable(memory, theme) == "many"
     name = one(memory, theme) if memory.conc[theme] > SEEN else memory.texts[theme]  # "an umbrella", but "friendship"
-    are, start = "are" if many else "is", name[0].upper() + name[1:]
+    are, start = "are" if many else "is", capital(name)
     forms = {
         "is": lambda a, b, c, d: f"{start} {are} {a[4]},\n{b[4]},\n{c[4]}\nand {d[4]}.",
         "there": lambda a, b, c, d: f"There {are} {name} {b[7]},\n{name} {d[7]},\n{a[4]}\nand {c[4]}.",

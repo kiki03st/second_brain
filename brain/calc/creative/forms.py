@@ -59,6 +59,11 @@ def many(noun: str) -> str:
     return last(noun, one)
 
 
+def capital(text: str) -> str:
+    """As a sentence begins. What stands in capitals stays so."""
+    return text[:1].upper() + text[1:]
+
+
 def an(noun: str) -> str:
     """The noun with the article it takes."""
     vowel = noun[:1] in VOWELS and not noun.startswith(A) or noun.startswith(AN)
