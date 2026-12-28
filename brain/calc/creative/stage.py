@@ -10,7 +10,7 @@ import tomllib
 from collections.abc import Sequence
 from functools import lru_cache
 
-from brain.calc.creative.forms import ONE, an, many
+from brain.calc.creative.forms import ONE, VERB, an, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars, tokens
 
@@ -31,6 +31,8 @@ NO_ANIMALS, NO_PROPS, UNSEEN, HARM, BUSY = (frozenset(named(k)) for k in ("no_an
 BUILT = frozenset(named("buildings"))
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
 PIECES = frozenset(("glass", "light", "iron"))  # stuffs that are one thing in a longer name: a wine glass, a traffic light
+THE = frozenset("a an the this that these those some every each".split()) | {*OWN.values(), "its"}  # what follows is a noun, or leads to one
+NOWHERE = frozenset("middle end beginning start top bottom side front back way day time first last part kind sort lot moment".split())  # and says nothing of what is there
 OUT = frozenset("up down out off away over behind".split())  # small words that stand behind the thing: "switch it off"
 
 
@@ -139,28 +141,32 @@ def props(memory: Memory) -> tuple[int, ...]:
 
 
 def root(memory: Memory, word: str) -> int | None:
-    """The verb of a form of it: "raining" is of "rain"."""
-    for end in ("ing", "ed", "es", "s"):
-        if word.endswith(end) and len(word) > len(end) + 2:
-            stem = word[: -len(end)]
-            for form in (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem):
+    """The verb of a form of it: "raining" is of "rain", "cries" of "cry", "grown" of "grow"."""
+    if VERB.get(word) in memory.ids:
+        return memory.ids[VERB[word]]
+    for end, put in (("ies", "y"), ("ied", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
+        stem = word.removesuffix(end)
+        if stem != word and len(stem) > (1 if put else 2):
+            for form in (stem + put,) if put else (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem):
                 if form in memory.ids:
                     return memory.ids[form]
     return memory.ids.get(word)
 
 
 def noun(memory: Memory, word: str) -> int | None:
-    """The word as a noun, more than one of it as one."""
+    """The word as a noun, more than one of it as one. What is said like more than one goes by itself where the memory can picture it:
+    glasses do, shoes are told of as a shoe."""
     if word in ONE and ONE[word] in memory.ids:
         return memory.ids[ONE[word]]
     i = memory.find(word)
-    if word.endswith("s") and not word.endswith("ss") and word not in TWINS and word not in STUFFS:
+    if word.endswith("s") and not word.endswith("ss") and word not in STUFFS and not (word in TWINS and i is not None and memory.conc[i]):
         return next((memory.ids[s] for s in singulars(word) if s in memory.ids and memory.noun[memory.ids[s]] > 0.4), i)
     return i
 
 
 def heads(memory: Memory, text: str) -> tuple[int, ...]:
-    """The things a text is about, names of two words as one."""
+    """The things a text is about, names of two words as one. After "the" a word is a noun if it can be one, "the train stopped", unless one
+    follows: "the blue car". A form of a verb is none by itself: "he fed the cows", "stealing bicycles", but "he went fishing"."""
     words, out, k = tokens(text), [], 0
     while k < len(words):
         pair = memory.ids.get(" ".join(words[k:k + 2])) if k + 1 < len(words) else None
@@ -168,8 +174,11 @@ def heads(memory: Memory, text: str) -> tuple[int, ...]:
             out.append(pair)
             k += 2
             continue
-        i = noun(memory, words[k])
-        if i is not None and words[k] not in GRAMMAR and memory.noun[i] > (0.5 if memory.texts[i] == words[k] else 0.3) and memory.conc[i] > 3:
+        word, then, i = words[k], words[k + 1] if k + 1 < len(words) and words[k + 1] not in GRAMMAR else "", noun(memory, words[k])
+        after, follows = k > 0 and words[k - 1] in THE, noun(memory, then) if then else None
+        does = not after and (word in VERB or word.endswith("ing") and then and root(memory, word) != i)
+        least = 0.25 if after and (follows is None or memory.noun[follows] < 0.5) else 0.5 if i is not None and memory.texts[i] == word else 0.3
+        if i is not None and word not in GRAMMAR and word not in NOWHERE and not does and (word in TWINS or memory.noun[i] > least) and memory.conc[i] > 3:
             out.append(i)
         k += 1
     return tuple(dict.fromkeys(out))

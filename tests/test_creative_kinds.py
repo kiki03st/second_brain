@@ -3,6 +3,7 @@
 import math
 import random
 import re
+from types import SimpleNamespace
 
 import pytest
 
@@ -263,6 +264,30 @@ def test_a_story_has_every_word_that_was_given(world):
 def test_every_deed_of_a_story_makes_another_trouble(world):
     for m in made(world, "story", "umbrella whisper howl"):
         assert len({t for t in story.TROUBLES if t in m.clues}) == 2
+
+
+@pytest.fixture
+def few():
+    """A memory of a few words: how much of a noun each is, and how well one can picture it."""
+    words = {"train": (0.45, 4.8), "farmer": (1, 4.9), "feed": (0.2, 3.5), "fed": (0.9, 3.2), "cow": (1, 5), "cry": (0.4, 4), "grow": (0, 3), "ground": (0.9, 4.6), "grind": (0.1, 3.6),
+             "shoe": (1, 5), "shoes": (1, 0), "glass": (1, 4.9), "glasses": (1, 4.9), "car": (1, 5), "blue": (0.3, 3.8), "steal": (0.1, 3.6), "stealing": (0.9, 3.4), "bicycle": (1, 4.9),
+             "fish": (1, 5), "fishing": (0.9, 4.3), "middle": (0.8, 3.6), "night": (1, 4.5), "teddy bear": (1, 4.9), "bear": (1, 4.8), "tie": (0.8, 4.8)}
+    texts, (noun, conc) = list(words), zip(*words.values())
+    ids = {w: i for i, w in enumerate(texts)}
+    return SimpleNamespace(texts=texts, ids=ids, noun=noun, conc=conc, find=ids.get, things={ids["teddy bear"]})
+
+
+@pytest.mark.parametrize("text, about", [
+    ("The train stopped and...", ["train"]), ("When we train...", []), ("When the farmer fed the cows...", ["farmer", "cow"]), ("The blue car...", ["car"]), ("In the middle of the night...", ["night"]),
+    ("Stop farmers from stealing bicycles.", ["farmer", "bicycle"]), ("When the farmer was fishing...", ["farmer", "fishing"]), ("When I put on my shoes...", ["shoe"]), ("My glasses and my teddy bear...", ["glasses", "teddy bear"]),
+])
+def test_what_a_text_is_about(few, text, about):
+    assert [few.texts[i] for i in stage.heads(few, text)] == about
+
+
+@pytest.mark.parametrize("word, verb", [("cries", "cry"), ("cried", "cry"), ("crying", "cry"), ("grown", "grow"), ("grew", "grow"), ("fed", "feed"), ("ground", "ground"), ("feeding", "feed"), ("ties", "tie"), ("zzz", None)])
+def test_whose_form_a_word_is(few, word, verb):
+    assert (i := stage.root(few, word)) is verb or few.texts[i] == verb
 
 
 def test_a_verb_that_wants_something_gets_it(world):

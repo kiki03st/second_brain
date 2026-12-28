@@ -34,11 +34,12 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
     if q is None:
         return []
     sure, out = bearers(memory, q), []
+    told = lambda i: {"meaning": max(0.0, memory.near(q, i)), "common": min(1.0, memory.freq[i] / 6)}  # of what is said to be so
     for i, s in sure.items():
         said = min(1.0, (memory.into("assoc", q).get(i, 0.0) + memory.out("assoc", q).get(i, 0.0)) / 0.08)
         solid = memory.conc[i] >= 3.4
         out.append(Made(one(memory, i) if solid else memory.texts[i], "thing" if solid else "idea", (i,), s * min(1.0, memory.freq[i] / 3) + 1e-6,
-                        {"sure": s, "new": 1.0 - said, "far": far(memory, i, (q,)), "solid": memory.conc[i] / 5}))
+                        {"sure": s, "new": 1.0 - said, "far": far(memory, i, (q,)), "solid": memory.conc[i] / 5, **told(i)}))
     who = cast(memory)
     top = [w for w in sorted(who, key=lambda w: (-sure.get(w, 0.0), w))[:14] if sure.get(w, 0.0) > 0.05]
     has = known(memory, named("has"))
@@ -49,20 +50,20 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
             if memory.cat[p] == BODY and tie < 0.15 and memory.cat[w] != ANIMAL:
                 continue
             out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[p]}", "belonging", (w, p), (fit[p] + 0.6 * sure.get(w, 0.0)) * (0.4 + 0.6 * tie) * 0.5 + 1e-6,
-                            {"sure": min(1.0, fit[p]), "who": sure.get(w, 0.0), "tie": tie, "far": far(memory, w, (q,))}))
+                            {"sure": min(1.0, fit[p]), "who": sure.get(w, 0.0), "tie": tie, "far": far(memory, w, (q,)), **told(p)}))
     seen = [i for i in sorted(sure, key=lambda i: (-sure[i], i)) if sure[i] > 0.15 and memory.conc[i] > 4 and memory.texts[i] not in NO_PROPS and not several(memory, i)]
     for i in [i for i in seen if memory.cat[i] in (ANIMAL, ARTIFACT, BODY, FOOD, PLANT, STUFF)][:16]:
         for v in some(rng, known(memory, named("filled")), 2):
             if v != i:
-                out.append(Made(f"{one(memory, v)} full of {more(memory, i)}", "full of", (v, i), 0.5 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,))}))
+                out.append(Made(f"{one(memory, v)} full of {more(memory, i)}", "full of", (v, i), 0.5 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,)), **told(i)}))
     things = [i for i in props(memory) if memory.cat[i] == ARTIFACT and not big(memory, i)]
     for i in [i for i in seen if memory.cat[i] in (FOOD, STUFF) and countable(memory, i) == "mass"][:8]:
         for v in some(rng, things, 3):
-            out.append(Made(f"{one(memory, v)} made of {memory.texts[i]}", "made of", (v, i), 0.4 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,))}))
+            out.append(Made(f"{one(memory, v)} made of {memory.texts[i]}", "made of", (v, i), 0.4 * sure[i], {"sure": sure[i], "far": far(memory, v, (i,)), **told(i)}))
     opposite = [*memory.out("anti", q), *memory.into("anti", q)]
     ideas = [i for i in sorted(sure, key=lambda i: (-sure[i], i)) if memory.conc[i] < 3.4 and memory.freq[i] > 2.4 and not memory.texts[i].endswith("ing")
              and all(memory.near(i, o) <= memory.near(i, q) for o in opposite)][:12]  # silence is no loud thing
     for i in ideas:
         for w in some(rng, who, 3):
-            out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[i]}", "somebody's", (w, i), 0.4 * sure[i], {"sure": sure[i], "tie": tied(memory, w, i), "far": far(memory, w, (q,))}))
+            out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[i]}", "somebody's", (w, i), 0.4 * sure[i], {"sure": sure[i], "tie": tied(memory, w, i), "far": far(memory, w, (q,)), **told(i)}))
     return out

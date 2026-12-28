@@ -13,7 +13,7 @@ from brain.calc.creative.forms import did, does, doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.so import bearers
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, GROUP, NAMES, NATURE, PLANT, STUFF, animals, around, cast, countable, far, known, lookalikes, more, named, noun, one, plain,
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, GROUP, NAMES, NATURE, PLANT, STUFF, TWINS, animals, around, cast, countable, far, known, lookalikes, more, named, noun, one, plain,
                                        root, some, tied, with_it)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
@@ -21,7 +21,7 @@ from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 NOT = frozenset("never no not without stop stops stopped nobody nothing cannot".split())
 ALL = frozenset("nobody everybody everyone anybody people villagers".split())  # those who live there, whoever they are
 SOAKED = frozenset(("coloured", "smelly", "hot", "cold", "bright", "loud", "wet"))  # changes that what is inside brings about
-EMPTY = frozenset("one two see seem outside night day time look way every each all some many never always".split())
+EMPTY = frozenset("one two see seem outside night day evening morning time look way every each all some many never always".split())
 
 
 def split(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]:
@@ -35,7 +35,7 @@ def split(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...], 
         i, verb = noun(memory, word), root(memory, word)
         if word.endswith("ing") and verb is not None and memory.texts[verb] != word and memory.noun[verb] < 0.7:
             happens.append(verb)
-        elif i is not None and memory.noun[i] > 0.55 and memory.conc[i] > 3.3:
+        elif i is not None and (memory.noun[i] > 0.55 or word in TWINS) and memory.conc[i] > 3.3:
             (living if memory.cat[i] in (ANIMAL, PERSON, GROUP) or word in PERSONS else things).append(i)
         elif verb is not None and memory.noun[verb] < 0.7:
             happens.append(verb)

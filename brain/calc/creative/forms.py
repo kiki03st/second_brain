@@ -22,6 +22,7 @@ DID = dict(pair.split(":") for pair in (
     "wake:woke wear:wore weave:wove weep:wept win:won wind:wound write:wrote").split())
 OVER = DONE | {"be": "been", "begin": "begun", "come": "come", "do": "done", "feed": "fed", "go": "gone", "have": "had", "hear": "heard", "hit": "hit", "keep": "kept", "lay": "laid", "leave": "left", "light": "lit",
                "read": "read", "ride": "ridden", "run": "run", "say": "said", "speak": "spoken", "stick": "stuck", "swim": "swum", "win": "won"}
+VERB = {form: verb for table in (OVER, DID) for verb, form in table.items() if form not in DID and form not in ("ground", "rose", "wound")}  # whose form it is: "grown" is of "grow"
 GROWN = ("shelf", "knife", "wife", "leaf", "loaf", "wolf", "thief", "tooth", "foot", "goose", "mouse", "child", "fish", "sheep", "glasses", "pants", "shorts", "clothes")  # also at the end of a longer word
 VOWELS = "aeiou"
 BEFORE = ("un", "re", "out", "over")  # what may stand before a verb that doubles its last letter: "unzip"
