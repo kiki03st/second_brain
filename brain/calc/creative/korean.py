@@ -41,6 +41,14 @@ def korean(memory: Memory, word: int) -> str | None:
     return None if not name or name in UNSAID_KO or mistaken(name, text) else name
 
 
+def deed(memory: Memory, act: str) -> str | None:
+    """What a verb is called: the best known one of the dictionary whose first sense says this word first, or the one given by hand."""
+    if (name := hand()["verbs"].get(act)) is not None:
+        return name
+    row = memory.db.execute("select text from ko where en = ? and pos = '동사' and sense = 0 and level < 3 and (english = ? or english like ?) order by level, rowid", (act, act, f"{act};%")).fetchone()
+    return row[0] if row and row[0] not in UNSAID_KO else None
+
+
 def mistaken(name: str, en: str) -> bool:
     """Slips of the dictionaries, one of which has grave, not gravy, for 육수."""
     return en in hand()["wrong"].get("".join(name.split()), ())

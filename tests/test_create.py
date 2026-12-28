@@ -754,7 +754,7 @@ def test_a_single_letter_is_no_first_word_to_ask_for(cli, memory_file, alter):
 
 def test_the_table_made_by_hand_is_korean_and_says_nothing_twice():
     table = tomllib.loads(korean.HAND.read_text(encoding="utf-8"))
-    assert set(table) == {"names", "asked", "wrong", "before"}
+    assert set(table) == {"names", "asked", "wrong", "before", "verbs"}
     assert all(korean.HANGUL.search(ko) for ko in [*table["names"].values(), *table["asked"], *table["wrong"], *table["before"]])
     assert not any(korean.HANGUL.search(en) for en in [*table["names"], *sum([*table["asked"].values(), *table["wrong"].values()], []), *table["before"].values()])
     assert table["names"]["doorstop"] == "문 버팀쇠" and {"열린": "open", "고장난": "broken"}.items() <= table["before"].items()

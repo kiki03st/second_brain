@@ -5,8 +5,10 @@ import wave
 
 import pytest
 
+from brain import create as command
 from brain.calc.creative import asked as put
 from brain.calc.creative import draw, phrases
+from brain.calc.creative.memory import Memory
 from tests.test_creative_draw import TABLE
 
 
@@ -156,3 +158,34 @@ def test_a_question_in_ones_own_words_is_put_to_its_kind(create, words, taken, a
 def test_what_is_not_understood_or_not_asked_about_is_told(create, text, reason):
     code, _, err = create("question", text)
     assert code == 2 and reason in err
+
+
+# ---- everything about one thing, and what words are called
+
+
+def test_everything_that_can_be_asked_about_a_thing_is_asked(create):
+    code, out, err = create("all", "우산", "-n", "2")
+    asked = re.findall(r"^물음  (.+)$", out, re.M)
+    assert (code, err) == (0, "") and out.count("역할  creative_thinking") == 1 and out.count("  뜻  ") == 1
+    assert [q for q in asked if q in ("우산(umbrella) 하면 떠오르는 낱말", "우산(umbrella)의 새 쓰임", "우산(umbrella)에 대한 질문", "우산(umbrella)이 없어진다면", "우산(umbrella)을 더 낫게 고치기", "우산(umbrella)에 부치는 네 줄 시")] == [asked[n] for n in (0, 1, 2, 3, 6, 8)]
+    assert asked[4] == '"All the umbrellas have disappeared." 왜 그럴까' and asked[5].startswith('"When I looked at my umbrella..."') and asked[7].startswith("우산(umbrella), ") and asked[7].endswith("나오는 이야기")
+
+
+def test_a_quality_the_thing_has_is_likened_too(create, world_file, alter):
+    alter(world_file, "insert into edge select 'prop', a.id, b.id, 0.5 from word a, word b where a.text = 'elephant' and b.text = 'huge'")
+    assert "물음  huge elephant의 비유" in create("all", "elephant")[1]
+
+
+def test_nothing_is_asked_where_the_thing_is_not_to_be_asked_about(create):
+    code, out, err = create("all", "간호사")
+    assert (code, out) == (2, "") and "사람은 물건이 아니라서" in err
+
+
+@pytest.mark.parametrize("text, word, name", [
+    ("could a cat learn to fold an umbrella?", "fold", "접다"), ("cats would ride bicycles", "ride", "타다"), ("there was a ride in the castle", "ride", "놀이 기구"), ("a bag that whistles", "whisper", None),
+    ("a cat that howls", "howl", "울부짖다"), ("cats would howl all day", "howl", "울부짖다"), ("the umbrellas would open", "umbrella", "우산"), ("what would umbrellas do?", "umbrella", "우산"), ("it was all quiet", "umbrella", None),
+])
+def test_a_word_goes_by_the_name_of_what_it_is_there(world_file, alter, text, word, name):
+    verbs = ("('굽히다', '동사', 1, 0, 'fold', '', '', 'bow; fold')", "('접다', '동사', 1, 0, 'fold', '', '', 'fold; bend')", "('타다', '동사', 1, 0, 'ride', '', '', 'ride; get on')")
+    m = Memory(alter(world_file, *(f"insert into ko values {verb}" for verb in verbs)))
+    assert command.called(m, m.ids[word], text) == name

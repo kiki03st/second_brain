@@ -216,8 +216,8 @@ def world_file(tmp_path):
     served = [("text", "umbrella", "parachute", 5), ("text", "umbrella", "boat", 3), ("text", "bed", "trampoline", 9), ("text", "litter", "raft", 6), ("people", "umbrella", "parachute", 9), ("text", "tent", "umbrella", 4)]
     db.executemany("insert into served values (?, ?, ?, ?)", [(who, ids[a], ids[b], n) for who, a, b, n in served])
     db.executemany("insert into job values (?, 1)", [(ids[x],) for x in {a for who, a, _, _ in served if who == "text"}])
-    wider = {"new": {"meaning": [0.0] * 8}, "works": {"pairs": [[0.0] * 8] * 8}, "sense": {"pairs": [[0.0] * 8] * 8}}
-    about = {"layout": LAYOUT, "middle": [0.0] * 5, **{key: JUDGES[key] | wider[key] for key in JUDGES}}
+    wider = {"new": {"meaning": [0.0] * 8}, "works": {"pairs": [[0.0] * 8] * 8}}
+    about = {"layout": LAYOUT, "middle": [0.0] * 5, **{key: JUDGES[key] | wider.get(key, {}) for key in JUDGES}}
     db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in about.items()])
     names = {"umbrella": "우산", "cat": "고양이", "butler": "집사", "huge": "거대한", "love": "사랑", "nurse": "간호사", "sleep": "잠", "honey": "꿀", "moth": "나방", "shirt": "셔츠"}
     db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in names.items()])

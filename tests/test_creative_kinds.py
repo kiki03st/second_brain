@@ -324,6 +324,12 @@ def test_a_poem_has_four_lines_whose_ends_rhyme(world):
     assert {text.split(" ")[0] for text in poems} == {"Love", "There"}
 
 
+def test_what_one_can_see_takes_its_article_in_a_poem(world, world_file, alter):
+    start = lambda m: {re.match(r"(?:There (?:is|are) )?(?:an? )?love", x.text, re.I)[0] for x in made(m, "poem", "love")}
+    assert start(world) == {"Love", "There is love"}
+    assert start(Memory(alter(world_file, "update word set conc = 4.8, cat = 6 where text = 'love'"))) == {"A love", "There is a love"}
+
+
 @pytest.mark.parametrize("word, more, ending", [("glow", True, "OW Z"), ("glow", False, "OW"), ("sky", False, "AY"), ("kiss", True, "IH S IH Z"), ("sleep", True, "IY P S")])
 def test_how_a_word_ends_when_it_is_said(word, more, ending):
     assert poem.ends(word, more)[1] == ending

@@ -1,5 +1,6 @@
 """The command `create`: the role "창의 사고" on the structure, then the calculation with the stages the role still has.
 
+    python -m brain create all 우산                  everything below that can be asked about a thing, one after the other
     python -m brain create question "우산으로 뭘 할 수 있을까?"   any of the questions below, put in one's own words
 
     python -m brain create uses 벽돌                 new uses for an object
@@ -28,6 +29,7 @@ And one with notes:
 import argparse
 import math
 import random
+import re
 import sqlite3
 import sys
 import wave
@@ -37,8 +39,8 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, asked as put, draw, free, improve, kinds, liken, link, phrases, tune, uses
-from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, mistaken, senses, somebody, usual_kind, with_particle
+from brain.calc.creative import apart, asked as put, draw, free, improve, kinds, liken, link, phrases, stage, tune, uses
+from brain.calc.creative.korean import HANGUL, Known, Sense, deed, described, korean, mistaken, senses, somebody, usual_kind, with_particle
 from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, Kept, nature, person
 from brain.calc.creative.think import IDEAL, Mind, filled
@@ -58,6 +60,8 @@ SPARE = 10  # ideas on top of those asked for, because some go by a name that wa
 ANYTHING = frozenset("것 것들 거 물건 물건들 사물 thing things something anything".split())  # "red things": a quality and no topic
 VERY = frozenset("아주 매우 몹시 무척 너무 정말 진짜 참 꽤 더 가장 제일 굉장히 대단히 엄청 엄청나게 훨씬 조금 약간 상당히 very really so too quite extremely".split())
 ARTICLES = ("a", "an", "the")
+TO_DO = frozenset("to you would could can cannot i we they never ever".split())  # before a verb, as a rule, and not right before a noun
+DOES = frozenset("that who which it he she somebody everybody nobody".split())  # the same where it is said of one: "that whistles"
 MISSING = {"uses": "기억에 없는 물건입니다", "free": "연상 자료에 없는 말입니다", "quality": "어떤 성질인지 기억에 없는 말입니다", "topic": "기억에 없는 말입니다"}
 WHOM = {  # what is not asked of persons and peoples
     "uses": "사람은 물건이 아니라서 새 쓰임을 묻지 않습니다", "topic": "사람을 무엇에 빗대면 깎아내리는 말이 되기 쉬워서 묻지 않습니다",
@@ -126,6 +130,9 @@ def add_parser(commands) -> None:
     several = parsers.add_parser("link", help="one word that goes with every cue")
     several.add_argument("words", nargs="+", metavar="CUE", help="two words or more, usually three, all Korean or all English")
     parsers.add_parser("apart", help="ten words as different from each other as possible")
+    every = parsers.add_parser("all", help="everything that can be asked about a thing")
+    every.add_argument("words", nargs="+", metavar="THING", help="a thing, in Korean or English")
+    every.add_argument("-n", type=some, default=3, help="number of answers to each question (default 3, and one story and one poem)")
     first = parsers.add_parser("free", help="the first words that come to mind")
     first.add_argument("words", nargs="+", metavar="WORD", help="a word, in Korean or English")
     for kind, what, word, more in (
@@ -395,8 +402,8 @@ def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> s
     return ", ".join(out)
 
 
-def print_role(circuit: Circuit, result: RoleResult) -> frozenset[str]:
-    """One line for every segment the role walked. Gives the stages the calculation has left."""
+def print_role(circuit: Circuit, result: RoleResult) -> None:
+    """One line for every segment the role walked, and the stages the calculation has left."""
     print(f"역할  {ROLE}  {circuit.label}  근거={circuit.status}")
     for step in result.trail:
         path = [step.segment.path[0], *(hop.target for hop in step.hops)]
@@ -404,7 +411,6 @@ def print_role(circuit: Circuit, result: RoleResult) -> frozenset[str]:
     left, weak = able(circuit, result), helpless(circuit, result)
     state = lambda stage: "꺼짐" if stage not in left else "약해짐" if stage == "search" and weak else "켜짐"
     print("계산  " + "  ".join(f"{name}={state(stage)}" for stage, name in STAGE_NAMES.items()))
-    return left
 
 
 def lost(reading: Reading, weak: Collection[str], cut: Collection[str]) -> tuple[bool, float]:
@@ -459,12 +465,38 @@ def understood(memory: Memory, args) -> None:
     print(f"알아들음  create {args.kind} " + " ".join(f'"{w}"' if " " in w else w for w in (words if args.kind != "apart" else [])))
 
 
+def everything(memory: Memory, args) -> list[argparse.Namespace]:
+    """All that is asked about one thing, as questions of their own: a quality it has is likened, it has disappeared, somebody looks at it,
+    and two other things go into a story with it."""
+    text = bare(memory, " ".join(args.words))
+    (thing, _), _ = meant(memory, text, "uses")
+    english, rng = memory.texts[thing], random.Random(memory.texts[thing])
+    several = stage.more(memory, thing)
+    others = [memory.texts[i] for i in stage.some(rng, [i for i in stage.props(memory) if i != thing and " " not in memory.texts[i] and free.told(memory, i)], 2)]
+    qualities = sorted(memory.out("prop", thing).items(), key=lambda x: (-x[1], x[0]))
+    quality = next((memory.texts[q] for q, _ in qualities if candidates(memory, memory.texts[q], "quality") and memory.out("as", q)), None)
+    has = "have" if several != english or stage.countable(memory, thing) == "many" else "has"
+    each = {"free": [text], "uses": [text], "like": [quality, english] if quality else [], "ask": [text], "whatif": [text], "why": [f"All the {several} {has} disappeared."],
+            "next": [f"When I looked at my {english}..."], "improve": [text], "story": [english.replace(" ", "_"), *others], "poem": [text]}
+    return [argparse.Namespace(**vars(args) | {"kind": kind, "words": words, "n": 1 if kind in ("story", "poem") else args.n}) for kind, words in each.items() if words]
+
+
 def answer(brain: Brain, args) -> int:
-    about: list[str] = []
     try:
         memory, brain = recall(args.memory), without(brain, args.cut)
         if args.kind == "question":
             understood(memory, args)
+        questions = everything(memory, args) if args.kind == "all" else [args]
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
+    return min(asked_once(memory, brain, one, first=n == 0) for n, one in enumerate(questions))
+
+
+def asked_once(memory: Memory, brain: Brain, args, first: bool = True) -> int:
+    """Answer one question. What goes for all of several is printed with the first."""
+    about: list[str] = []
+    try:
         if args.kind == "link":
             asked = [(i, None) for i in cues(memory, args.words)]
         elif args.kind == "apart":
@@ -497,10 +529,12 @@ def answer(brain: Brain, args) -> int:
         names = ", ".join(named(memory, *a) for a in asked)
     print("물음  " + {"uses": f"{names}의 새 쓰임", "link": f"{names}에 모두 어울리는 한 낱말", "free": f"{names} 하면 떠오르는 낱말",
                    "apart": "서로 가장 다른 낱말 열 개", "like": f"{names}의 비유" if len(asked) > 1 else f"{names} 것"}.get(args.kind, names))
-    for line in about:
-        print(line)
     circuit = brain.circuits[ROLE]
-    cut, weak = frozenset(STAGES) - print_role(circuit, result), helpless(circuit, result)
+    if first:
+        for line in about:
+            print(line)
+        print_role(circuit, result)
+    cut, weak = frozenset(STAGES) - able(circuit, result), helpless(circuit, result)
     if args.kind != "uses":
         if weak:
             print("읽기  없음  맞선 두 연구는 이런 물음을 묻지 않았고, 이 부분이 빠져 그것이 나빠졌다는 연구도 찾지 못해 약해지지 않은 것으로 계산합니다")
@@ -638,6 +672,16 @@ def print_free(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
         print(f"생각  {side}  " + (", ".join(named(memory, w) for w in said) or "말로 옮길 만한 낱말이 떠오르지 않았습니다"))
 
 
+def called(memory: Memory, part: int, text: str) -> str | None:
+    """The Korean name of a word in an answer, the verb's where it is said as one: in "learn to park a bike" nobody speaks of a park."""
+    word, words, more = memory.texts[part], tokens(text), stage.more(memory, part)
+    after = lambda form: re.findall(rf"(\S*) (?={re.escape(form)}(?: |$))", f" {' '.join(words)}")
+    if any(b not in TO_DO for b in after(word)) or more != word and any(b not in DOES for b in after(more)):
+        return korean(memory, part)
+    said = {form for w in words for form in phrases.forms(w)}
+    return deed(memory, word) if said.issuperset(word.split(" ")) else None  # not every word an answer came by is said in it
+
+
 def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collection[str]) -> None:
     """The sentences, each with the Korean names of the words in it that were not in the question. Where an answer is more than one
     line long, what is said about it follows on a line of its own."""
@@ -646,7 +690,7 @@ def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collecti
     print(many(found))
     for n, a in enumerate(found, 1):
         lines = (a.text.replace(". ", ".\n") if args.kind == "story" else a.text).split("\n")
-        names = [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := korean(memory, p)) and name not in UNSAID_KO]
+        names = [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := called(memory, p, a.text)) and name not in UNSAID_KO]
         about = f"말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}" + (f"  ({', '.join(names)})" if names else "")
         print(f"  {n}  " + "\n     ".join([*lines, about] if len(lines) > 1 else [f"{lines[0]}  {about}"]))
 

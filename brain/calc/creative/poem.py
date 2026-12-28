@@ -23,6 +23,7 @@ from brain.calc.creative.words import LISTS, PERSONS, UNSAID
 HISS, DULL = ("S", "Z", "SH", "ZH", "CH", "JH"), ("P", "T", "K", "F", "TH")
 IMAGES = 60  # so many images are thought of
 FEW = 6  # so few lines that rhyme are all kept
+SEEN = 4.0  # how concrete a theme is that one can see: it takes an article
 STANZAS = 150  # so many of every form are made up, and the best are said
 WHERE = frozenset((ARTIFACT, BODY, PLACE, NATURE, WEATHER, PLANT, STUFF, TIME))
 LOW, MOVES = frozenset(named("low")), frozenset(named("moves"))
@@ -117,11 +118,13 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     first, second = pairs(moving), pairs(lying)
     if not first or not second:
         return []
-    name = memory.texts[theme]
+    many = countable(memory, theme) == "many"
+    name = one(memory, theme) if memory.conc[theme] > SEEN else memory.texts[theme]  # "an umbrella", but "friendship"
+    are, start = "are" if many else "is", name[0].upper() + name[1:]
     forms = {
-        "is": lambda a, b, c, d: f"{name.capitalize()} is {a[4]},\n{b[4]},\n{c[4]}\nand {d[4]}.",
-        "there": lambda a, b, c, d: f"There is {name} {b[7]},\n{name} {d[7]},\n{a[4]}\nand {c[4]}.",
-        "came": lambda a, b, c, d: f"{name.capitalize()} came like {a[4]},\nsat down {b[7]},\nleft {c[4]}\nand {d[4]}.",
+        "is": lambda a, b, c, d: f"{start} {are} {a[4]},\n{b[4]},\n{c[4]}\nand {d[4]}.",
+        "there": lambda a, b, c, d: f"There {are} {name} {b[7]},\n{name} {d[7]},\n{a[4]}\nand {c[4]}.",
+        "came": lambda a, b, c, d: f"{start} came like {a[4]},\nsat down {b[7]},\nleft {c[4]}\nand {d[4]}.",
     }
     for form, said in forms.items():
         for _ in range(STANZAS):
