@@ -1,10 +1,11 @@
 """What if something were so that never was: "cats could talk", "clouds had strings", "the moon were made of cheese".
 
 What follows comes in frames by hand (source: design). Where somebody can do what they never could, there are signs against it, others take
-lessons in it, a championship is held, it is done where nobody would expect it, and who could always do it feels special no longer.
-Where something has what it never had, that serves as something, is pulled or washed by somebody, becomes a trade, is forbidden, and
-others want it, too. What is made of something else is eaten, melts or breaks, is made by other people and is sold beside other things. Who
-does what, what goes with what and what else a thing could serve as comes from the memory.
+lessons in it, a championship is held, it is done where nobody would expect it, who could always do it feels special no longer, and
+there are prizes, licenses and an opera (the table `if_can` of `stage.toml`). Where something has what it never had, that serves as
+something, is pulled, washed or mended by somebody, becomes a trade, is forbidden, is stolen, and others want it, too. What is made of
+something else is eaten, melts or breaks, smells of it, is made by other people and is sold beside other things. Who does what, what goes
+with what and what else a thing could serve as comes from the memory.
 
 `read` tells which of the three a sentence is. One that tells of a loss belongs to `whatif.py`.
 """
@@ -24,6 +25,7 @@ from brain.calc.creative.words import GRAMMAR, PERSONS, tokens
 LESS = frozenset(  # one of them is in every loss
     "no without nobody none longer lost lose gone stopped vanished disappeared ran forgot forget forgotten not never cannot cant couldnt nothing cut half less fewer stop stops ended died dead extinct missing empty broke broken banned forbidden illegal unable".split())
 WHERE = frozenset("in on at under over through into".split())  # an act with one of them is somewhere already
+IF_CAN = tuple(tuple(f.split(": ", 1)) for f in named("if_can"))  # what follows where somebody can do something: its name, what is said
 JUST = frozenset("suddenly all also now ever really just always only".split())
 FOLK = frozenset("people everyone everybody human humans person persons somebody someone anyone anybody one we you they i he she society mankind humanity all us".split())  # nobody in particular
 FALLS = re.compile(r"\bit (rained|snowed|hailed)\b(?= (?:in|on|at|every|all|for|inside|again|only|from|all)\b|\W*$)")  # and nothing is said that falls
@@ -45,6 +47,7 @@ class New:
     what: int
     act: str = ""
     several: bool = False  # does the question speak of more than one of what one has?
+    folk: bool = False  # is it people who have it?
 
 
 def parts(text: str) -> list[str]:
@@ -72,7 +75,8 @@ def read(memory: Memory, text: str) -> New | None:
         return next((i for i in heads(memory, part) if memory.texts[i] not in PERSONS), None)
 
     def of(who: int | None, got: int | None, words: str) -> New | None:
-        return New("has", who, got, several=not re.search(rf"\b{re.escape(memory.texts[got])}\b", words)) if got is not None and memory.conc[got] > 4.2 else None
+        several = got is not None and not re.search(rf"\b{re.escape(memory.texts[got])}\b", words)
+        return New("has", who, got, several=several, folk=who is None and not FOLK.isdisjoint(tokens(words))) if got is not None and memory.conc[got] > 4.2 else None
 
     if m := MADE.search(text):
         x, stuff = last(text[: m.start()]), next((memory.ids[w] for w in tokens(text[m.end():]) if w in memory.ids and w not in GRAMMAR), None)
@@ -133,6 +137,12 @@ def able(memory: Memory, new: New, put: Callable[..., None], rng: random.Random)
     for where in named("odd_places") if WHERE.isdisjoint(act.split(" ")) else ():
         put("there", f"{who} would {act} {where}", known(memory, where.split(" ")[-1:]), 0.25)
     put("asleep", f"{who} would {act} in their sleep", (), 0.3)
+    fields = {"who": who, "act": act, "doing": what} | ({} if folk else {"one": one(memory, new.who), "name": memory.texts[new.who]})
+    for way, words in IF_CAN:
+        if way == "rather" and "sleep" in act.split(" ") or folk and ("{one}" in words or "{name}" in words):
+            continue
+        for i in known(memory, named("rulers")) if "{ruler}" in words else (None,):
+            put(way, words.format(**fields, ruler=one(memory, i) if i is not None else ""), (i,) if i is not None else (), 0.3)
     if verb in named("going") and verb == act:
         for where in [*named("abroad"), *some(rng, [f"the {r}" for r in named("rooms")], 8)]:
             put("away", f"{who} would {act} to {where}", known(memory, where.split(" ")[-1:]), 0.3)
@@ -171,6 +181,12 @@ def has(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) 
             put("others do", f"{more(memory, w)} would {with_it(verb, f'the {them}')}", (w, *known(memory, [verb])), fit, fit=fit, tie=tied(memory, w, y), far=far(memory, w, (y,)))
         put("forbidden", f"it would be forbidden to {with_it(verb, f'the {them}')}", known(memory, [verb]), 0.6 * fit, fit=fit)
         trade(memory, y, 2, lambda i, near: put("for a living", f"{more(memory, i)} would {with_it(verb, f'the {them}')} for a living", (i, *known(memory, [verb])), fit * near, fit=fit, near=near))
+    owner = "people" if new.folk else more(memory, x) if x is not None else None
+    if owner:
+        put("mends", f"doctors would have to learn how to mend {them}", (), 0.3)
+        put("shows off", f"{owner} would show off their {them} at parties", (), 0.3)
+        if not mass:
+            put("sold abroad", f"thieves would steal {them} and sell them abroad", (), 0.3)
     for most in named("prized"):
         put("prized", f"there would be a contest for the {most} {them}", known(memory, most.split(" ")[-1:]), 0.4)
     for i in known(memory, named("garments")) if not mass else ():
@@ -196,6 +212,14 @@ def made_of(memory: Memory, new: New, put: Callable[..., None], rng: random.Rand
             put("moved in", f"{more(memory, w)} would move {'to' if lone else 'into'} {them}", (w,), 0.3 + 0.5 * tie[w], tie=tie[w], far=far(memory, w, (x,)))
     if food:
         put("breakfast", f"people would have {them} for breakfast", (), 0.4)
+        put("licked", f"children would lick {them}", (), 0.4)
+        put("not to eat", f'there would be signs that say "do not eat {them}"', (), 0.4)
+    put("smells", f"{them} would smell of {y}", (), 0.3)
+    put("used up", f"there would be no {y} left for anything else", (), 0.3)
+    if not lone:
+        put("works of art", f"museums would collect {them} as works of art", (), 0.3)
+        if x in memory.things:
+            put("sounds", f"{them} would sound different when one knocks on them", (), 0.3)
     for ends in (e for key in ("melts", "breaks", "dissolves") if y in named(key) for e in named(f"it_{key}")):
         put("undone", f"{them} would {ends}", known(memory, ends.split(" ")[-1:]), 0.5)
     of_it = sorted((i for i in memory.into("made", stuff) if plain(memory, i) and i != x and counted(memory, i)), key=lambda i: (-memory.freq[i], i))

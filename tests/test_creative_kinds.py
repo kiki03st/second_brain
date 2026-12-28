@@ -160,8 +160,19 @@ def test_what_one_cannot_hold_is_sold_and_others_are_paid_to_do_it(world_file, a
 def test_what_is_gone_is_dreamt_of_and_painted(world):
     honey, sleep = (by_way(made(world, "whatif", x)) for x in ("honey", "sleep"))
     assert honey["dreamt of"] == {"people would dream of honey every night"} and "dreamt of" not in sleep
-    assert honey["from memory"] == {"painters would paint honey from memory"}
+    assert honey["from memory"] == {"painters would paint honey from memory"} and honey["posters"] == {'there would be posters that say "bring back honey"'}
     assert any(re.fullmatch(r"\w+ would cost a fortune", text) for text in honey["fortune"]) and "fortune" not in sleep
+
+
+def test_who_still_can_teaches_it_again(world_file, alter):
+    m = Memory(alter(world_file, "insert into deed values ('alone', '', 'sleep', 1)"))
+    sleep, honey = (by_way(made(m, "whatif", x)) for x in ("sleep", "honey"))
+    assert sleep["taught again"] >= {"robots would teach people to sleep again", "cats would teach people to sleep again"} and "taught again" not in honey
+
+
+@pytest.mark.parametrize("way, words", whatif.IF_GONE)
+def test_every_frame_of_a_loss_names_what_is_gone(way, words):
+    assert re.findall(r"\{(\w+)\}", words) == ["them"]
 
 
 def test_the_last_one_is_shown_and_dear_and_nobody_uses_one_any_more(world):
@@ -230,6 +241,36 @@ def test_who_can_do_something_new_is_banned_envied_and_no_longer_special(world):
     assert ways["lessons"] and all(text.endswith("would take lessons in howling") and not text.startswith("cats") for text in ways["lessons"])
     cats = by_way(made(world, "whatif", "What if cats could sleep in church?"))
     assert "there" not in cats and "people would howl on the moon" in ways["there"] and all(text.endswith("from cats") for text in cats["lessons"]) and "contest" not in cats
+
+
+def test_who_can_do_something_new_is_paid_for_it_and_has_an_opera(world):
+    ways = by_way(made(world, "whatif", "What if cats could howl?"))
+    assert ways["prize"] == {"a cat would win a prize for howling"} and ways["refuses"] == {"there would be one cat that refuses to howl"}
+    assert ways["license"] == {"cats would need a license for howling"} and ways["watched"] == {"people would pay to see a cat howl"}
+    assert ways["rather"] == {"cats would rather sleep than howl"} and "rather" not in by_way(made(world, "whatif", "What if cats could sleep in church?"))
+
+
+def test_what_everybody_can_do_wins_nobody_a_prize(world):
+    ways = by_way(made(world, "whatif", "What if everyone could howl?"))
+    assert ways["license"] == {"people would need a license for howling"} and {"prize", "refuses", "watched", "opera", "famous"}.isdisjoint(ways)
+
+
+@pytest.mark.parametrize("way, words", suppose.IF_CAN)
+def test_every_frame_of_what_somebody_can_do_is_filled(way, words):
+    assert set(re.findall(r"\{(\w+)\}", words)) <= {"who", "one", "name", "act", "doing", "ruler"} and re.search(r"\{(act|doing)\}", words)
+
+
+def test_what_is_new_on_somebody_is_mended_and_shown_off_but_not_what_falls_from_the_sky(world):
+    cats, people, sky = (by_way(made(world, "whatif", asked)) for asked in ("What if cats had umbrellas?", "What if people had umbrellas?", "What if it rained honey?"))
+    assert cats["mends"] == {"doctors would have to learn how to mend umbrellas"} and cats["shows off"] == {"cats would show off their umbrellas at parties"}
+    assert people["shows off"] == {"people would show off their umbrellas at parties"} and {"mends", "shows off", "sold abroad"}.isdisjoint(sky)
+
+
+def test_what_is_made_of_something_new_smells_of_it_and_uses_it_up(world):
+    beds, moon = (by_way(made(world, "whatif", asked)) for asked in ("What if beds were made of litter?", "What if the moon were made of chocolate?"))
+    assert beds["smells"] == {"beds would smell of litter"} and beds["used up"] == {"there would be no litter left for anything else"} and "licked" not in beds
+    assert beds["sounds"] == {"beds would sound different when one knocks on them"} and beds["works of art"] and {"sounds", "works of art"}.isdisjoint(moon)
+    assert moon["licked"] == {"children would lick the moon"} and moon["not to eat"] == {'there would be signs that say "do not eat the moon"'}
 
 
 def test_what_somebody_has_all_of_a_sudden_is_used_like_any_other_thing(world):

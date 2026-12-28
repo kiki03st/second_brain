@@ -93,7 +93,7 @@ stadium station theater toilet
 """
 # concrete words that nothing turns into and nobody carries
 no_props = """
-cocaine heroin marijuana opium morphine drug pill cigarette gun bomb weapon bullet missile grenade throat vagina penis breast buttock corpse coffin grave feces chess mars venus jupiter saturn art food clothing equipment furniture dinner lunch breakfast supper meal movie film game football baseball basketball golf hockey soccer tennis toilet litter surface piece part side end item object unit
+dairy cocaine heroin marijuana opium morphine drug pill cigarette gun bomb weapon bullet missile grenade throat vagina penis breast buttock corpse coffin grave feces chess mars venus jupiter saturn art food clothing equipment furniture dinner lunch breakfast supper meal movie film game football baseball basketball golf hockey soccer tennis toilet litter surface piece part side end item object unit
 japan panama phoenix tv tv_set mayflower milky_way black_tie death_row center_field mike tush backstage mainland black_box carbon_copy body_part first_floor ground_floor south_pole star spot stripe valium tranquilizer aspirin handgun
 machine_gun revolver shotgun rifle pistol firearm nuclear_weapon nuclear_reactor bayonet holster shrapnel uterus womb bladder urinary_tract umbilical_cord spleen aorta groin pelvis stem_cell skin_graft ear_canal blood_clot blood_cell blood_vessel cell_membrane
 amniotic_fluid colon bowel bowels sinus vein artery abdomen rear_end crotch brothel dildo refugee_camp field_hospital morgue slaughterhouse hearse funeral_home prison_cell container instrument merchandise machinery hardware electronic_device
@@ -148,7 +148,7 @@ sell tickets; direct the traffic; give a speech; conduct an orchestra; hand out 
 give dance lessons; repair watches; count money
 """
 # when it could suddenly be
-times = "the Stone Age; the Middle Ages; the year 3000; the ice age; Christmas Eve; my hundredth birthday; the last day of the world; the day before yesterday; ancient Egypt"
+times = "the Stone Age; the Middle Ages; the year 3000; the ice age; Christmas Eve; my hundredth birthday; the last day of the world; ancient Egypt"
 tiny = "thimble ant pea button coin raisin marble peanut ladybug acorn crumb bean matchstick mushroom mouse"
 voices_of = "crow hoot moo croak chirp howl whinny cluck bleat slither roar buzz bark honk gallop squeal hiss squawk growl grunt hibernate hop purr gobble quack neigh flutter graze meow trumpet crawl peck"  # what only animals do: who comes from memory
 swapped = "bodies voices names heads shadows dreams brains"  # with somebody else
@@ -256,10 +256,23 @@ increase the amount of: increase; raise awareness of: remind people of; raise aw
 """
 # what could serve any purpose: the name of the frame, and what is said; "do" and "does" stand for what is to be done
 aims = """
-trained: train {helpers} to {do}; robot: a robot {helper} that {does}; army: an army of tiny robot {helpers} that {do}; school: a school in which {helpers} learn to {do};
+trained: train {helpers} to {do}; robot: a robot {helper} that {does}; army: an army of tiny robot {helpers} that {do}; 
 hologram: a hologram of {a_being} that {does}; dressed: volunteers dressed as {heros} who {do}; retired: a team of retired {persons} who {do}; superhero: a superhero {hero} who {does};
 drone: a drone shaped like {a_beast} that {does}; friendly: a friendly {giant} who {does}; genie: a genie in {a_post} who {does}; brain: {a_post} with a brain of its own that {does};
 talking: a talking {thing} that {does}; magic: a magic {thing} that {does}; form: {a_form} that {does}
+"""
+# what follows when there is no more of {them}, whatever it is
+if_gone = """
+dreamt of: people would dream of {them} every night; from memory: painters would paint {them} from memory; posters: there would be posters that say "bring back {them}";
+invented: scientists would try to invent {them} again; wished for: children would ask Santa Claus for {them}; told of: grandparents would tell stories about {them};
+nobel: whoever brings back {them} would win the Nobel Prize
+"""
+# what follows when somebody can do what they never could: {who} horses, {one} a horse, {name} horse, {act} paint, {doing} painting, {ruler} a queen
+if_can = """
+school: {who} would go to school to learn {doing} properly; watched: people would pay to see {one} {act}; prize: {one} would win a prize for {doing};
+palace: {ruler} would pay {who} to {act} at the palace; charge: {who} would charge money for {doing}; refuses: there would be one {name} that refuses to {act};
+opera: somebody would write an opera about {one} that can {act}; famous: {one} would become famous for {doing}; license: {who} would need a license for {doing};
+complain: neighbors would complain about {who} {doing} all night; books: {who} would write books about {doing}; rather: {who} would rather sleep than {act}
 """
 forms = "spray perfume paint song candy soap blanket sticker powder tea lullaby chewing_gum balloon cushion lamp glue pill"  # what somebody could sell that serves a purpose
 # what no invention is asked for: to do somebody harm

@@ -6,7 +6,8 @@ design), what becomes of all that: there is no more of it or it has to be made o
 nobody does any more what one did with it, who worked with it looks for other work, its places become other places, its
 words are forgotten, and who did it does something else, or does it for people who pay. Some of it takes two steps: no sugar, no
 cavities, no work for dentists. The last of it is guarded, paid for with a fortune or looked for in shipwrecks, smugglers bring it from
-the moon, people try to make it anew out of what looks like it and dream of it, and painters paint it from memory.
+the moon, people try to make it anew out of what looks like it and dream of it, painters paint it from memory, and children ask Santa Claus
+for it (the table `if_gone` of `stage.toml`).
 
 A sentence that tells of no loss, "everyone could fly", is left to `suppose.py`.
 """
@@ -27,6 +28,7 @@ from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 FELT = (9, 12, 26, 28)  # WordNet's fields of what one has without having it in one's hand: dreams, fear, sleep, weekends
+IF_GONE = tuple(tuple(f.split(": ", 1)) for f in named("if_gone"))  # what follows from any loss: its name, what is said
 SURE = 0.75  # how far one source alone makes sure that something hangs on it
 SERVE = 10  # of so many things it is asked what else they could be used as
 SMALL = 0.25  # what is only written together with it has to be so near in meaning
@@ -194,9 +196,9 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
                 put("fortune", f"{more(memory, i)} would cost a fortune", (i,), sure, works=sure, near=max(0.0, memory.near(i, x)))
     for where in named("sought") if solid and not lone else ():
         put("treasure", f"treasure hunters would look for {last} {where}", known(memory, where.split(" ")[-1:]), 0.3)
-    if {"dream", "sleep"}.isdisjoint(memory.texts[i] for i in (x, *deeds)):
-        put("dreamt of", f"people would dream of {them_} every night", (), 0.3)
-    put("from memory", f"painters would paint {them_} from memory", (), 0.3)
+    for way, words in IF_GONE:
+        if way != "dreamt of" or {"dream", "sleep"}.isdisjoint(memory.texts[i] for i in (x, *deeds)):
+            put(way, words.format(them=them_), (), 0.3)
     if solid:
         for k, i in enumerate([i for i in lookalikes(memory, x) if memory.cat[i] in (FOOD, STUFF, NATURE, PLANT, ARTIFACT) and i not in made_][:12]):
             put("made anew", f"people would try to make {'a new ' + memory.texts[x] if lone else them_} out of {more(memory, i)}", (i,), 0.5 - 0.03 * k, look=memory.looks(x, i) or 0.0, far=far(memory, i, (x,)))
@@ -210,12 +212,14 @@ def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -
     for act in (memory.texts[d] for d in deeds if memory.texts[d] in memory.deeds("alone", "")):
         for other in some(rng, [p for p in named("play") if act not in p.split(" ")], 6):
             put("instead", f"people would {other} instead of {doing(act)}", known(memory, [other.split(" ")[-1], act]), 0.4)
+        put("taught again", f"robots would teach people to {act} again", (), 0.4)
     for sure, i in does_it(memory, x)[:14]:
         act = memory.texts[deeds[0]]
         if countable(memory, i) == "one":
             put("no longer", f"{more(memory, i)} would no longer {act}", (i,), sure, fit=sure)
         if i in cast(memory):
             put("does it for them", f"people would pay {many(memory.texts[i])} to {act} for them", (i,), 0.8 * sure, fit=sure)
+            put("taught again", f"{many(memory.texts[i])} would teach people to {act} again", (i,), 0.4 * sure)
             for other in some(rng, [p for p in named("play") if act not in p.split(" ")], 2):
                 put("they instead", f"{many(memory.texts[i])} would {other} instead of {doing(act)}", (i, *known(memory, other.split(" ")[-1:])), 0.7 * sure, fit=sure)
     for i in [i for i in rank if i in beasts and hang[i][1] > SMALL][:10]:
