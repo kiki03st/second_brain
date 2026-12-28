@@ -12,6 +12,7 @@
 
 import math
 import random
+import re
 from collections.abc import Callable, Collection
 
 from brain.calc.creative import ask, improve, onward, phrases, poem, so, story, whatif, why
@@ -20,7 +21,7 @@ from brain.calc.creative.think import Mind
 
 MAKERS: dict[str, Callable[[Memory, str, random.Random], list[phrases.Made]]] = {
     "so": so.made, "next": onward.made, "whatif": whatif.made, "ask": ask.made, "why": why.made, "improve": improve.made, "poem": poem.made,
-    "story": lambda memory, words, rng: story.made(memory, words.replace("-", " ").split(), rng),
+    "story": lambda memory, words, rng: story.made(memory, re.findall(r"[^\s,;-]+", words), rng),
 }
 
 

@@ -11,7 +11,7 @@ about. And what is to be stopped sets off an alarm.
 
 import random
 import re
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from functools import lru_cache
 from itertools import pairwise
 
@@ -37,7 +37,8 @@ QUALITY = (4, 7, 9, 10, 11, 12, 14, 19, 26, 27)  # WordNet's fields of what a wo
 AMOUNT = frozenset("number amount risk use rate level danger chance".split())  # "the number of visitors" is about visitors
 PLAINER = tuple(tuple(x.split(": ")) for x in named("plainer"))
 AIMS = tuple(tuple(f.split(": ", 1)) for f in named("aims"))  # the frames for a purpose: its name, what is said
-FILLED = re.compile(r"\{(a_)?(helper|being|hero|person|beast|giant|thing|post|form)(s?)\}")  # and who or what fills it
+FILLED = re.compile(r"\{(a_)?(helper|being|hero|person|beast|giant|thing|post|form|machine|vehicle)(s?)\}")  # and who or what fills it
+SENSES = tuple((frozenset(signs.split()), missed.split(", "), told.split(", ")) for signs, missed, told in (lacking.split(": ") for lacking in named("senses")))  # words that tell of a sense that is missing, what it would bring, and what that could be turned into for the others
 FORMS = 5  # so many forms of what serves a purpose are thought of, those that have most to do with it
 TOLD, TELLING = 0.6, 6  # what serves a purpose at least so surely tells how it is served, and so many deeds of that kind are thought of
 SERVING = 0.7  # to scrub is as near to cleaning as this, and to guide somebody to helping them
@@ -296,6 +297,38 @@ def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) 
     return [(sure, act, name, x, how) for (act, x), (sure, name, how) in out.items()]
 
 
+Clued = tuple[str, str, tuple[int, ...], dict[str, float]]  # the way, what is said, what it is about, and the clues
+
+
+def too_much(memory: Memory, words: Sequence[str], rng: random.Random) -> Iterator[Clued]:
+    """What there is too much of can be shown, and be done without for a day."""
+    for name, x in dict.fromkeys(first_named(memory, words[k + 1:]) for k, w in enumerate(words) if w in AGAINST):
+        bare = " ".join(w for w in name.split(" ") if w not in ("the", "a", "an"))
+        if x is None or not bare or memory.cat[x] == PERSON:
+            continue
+        there, much = ("there are", "many") if bare.split(" ")[-1] != memory.texts[x] else ("there is", "much")
+        for way, pool, tells in (("gauge", "gauges", f"turns red when {there} too {much} {bare}"), ("detector", "detectors", f"beeps whenever {there} {bare} nearby")):
+            for i in some(rng, known(memory, named(pool)), 3):
+                yield way, f"{one(memory, i)} that {tells}", (i, x), {"near": max(0.0, memory.near(i, x))}
+        yield "day without", f"a yearly day without {bare}", (x,), {}
+
+
+def for_them(memory: Memory, words: Sequence[str], rng: random.Random) -> Iterator[Clued]:
+    """Whoever is to be helped to do something can be shown how, or have company at it. And what one sense does not bring them, another can."""
+    helped, x = first_named(memory, words[1:]) if words[:1] == ["help"] else ("", None)
+    theirs = " ".join(words[1:]).removeprefix(helped).split() if x is not None and (memory.cat[x] == PERSON or memory.texts[x] == "person") else []  # what they are to do
+    verb = root(memory, theirs[0]) if theirs and theirs[0] not in GRAMMAR else None
+    if verb is not None and memory.texts[verb] == theirs[0]:
+        for i in some(rng, known(memory, named("worn")), 3):
+            yield "shown", f"{one(memory, i)} that {'show' if countable(memory, i) == 'many' else 'shows'} {helped} how to {' '.join(theirs)}", (i, verb), {"near": max(0.0, memory.near(i, verb))}
+        for i in some(rng, known(memory, named("helpers")), 3):
+            yield "company", f"a robot {memory.texts[i]} that keeps {helped} company while they {' '.join(theirs)}", (i, verb), {"tie": tied(memory, i, x)}
+    for signs, missed, others in SENSES:
+        for i in known(memory, named("worn")) if not signs.isdisjoint(words) else ():
+            of, into = rng.choice(missed), rng.choice(others)
+            yield "senses", f"{one(memory, i)} that {'turn' if countable(memory, i) == 'many' else 'turns'} {of} into {into}", (i, *known(memory, (of.split(" ")[-1], into))), {}
+
+
 def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     things, happens = purpose(memory, text)
     near: dict[int, float] = {}
@@ -340,22 +373,22 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     how = sorted(d for by, d in telling.items() if by not in done and not whole.lower().startswith(" ".join(d[1:])))
     deeds += sorted(some(rng, how, len(how)), key=lambda d: -d[0])[:TELLING]  # which of those as sure as each other is by chance
     pools = {"helper": helpers, "being": beings, "hero": beings + helpers, "person": sorted(i for i in set(cast(memory)) if memory.cat[i] == PERSON), "beast": beasts, "giant": known(memory, named("mighty")), "post": [i for i in posts if i not in written],
-             "thing": known(memory, named("talking")), "form": sorted(known(memory, named("forms")), key=lambda i: (-max((memory.near(i, a) for a in about if a != i), default=0.0), i))[:FORMS]}
+             "thing": known(memory, named("talking")), "machine": known(memory, named("machines")), "vehicle": known(memory, named("vehicles")), "form": sorted(known(memory, named("forms")), key=lambda i: (-max((memory.near(i, a) for a in about if a != i), default=0.0), i))[:FORMS]}
     for w, act, name in deeds:
         told = float((act, first_named(memory, tokens(name))[1]) in telling)
         target = tuple(i for i in (noun(memory, name.split(" ")[-1]),) if i is not None) if name else ()
         w, all_ = 0.2 + 0.6 * w, float(f"{act} {name}" == whole)
         say = {"do": with_it(act, name), "does": does(with_it(act, name))}
-        for way, words in AIMS:
-            if (filled := FILLED.search(words)) is None:
-                if "help you" in words and act == "help":  # nobody is helped to help
+        for way, frame in AIMS:
+            if (filled := FILLED.search(frame)) is None:
+                if "help you" in frame and act == "help":  # nobody is helped to help
                     continue
-                put(way, words.format(**say), target, w, fit=w, whole=all_, told=told, real=seen)
+                put(way, frame.format(**say), target, w, fit=w, whole=all_, told=told, real=seen)
                 continue
             of = filled[2]
             for i in some(rng, pools[of], 3) + (some(rng, [i for i in pools["post"] if not big(memory, i)], 2) if of == "thing" else []):
                 who = {"a_" + of: an(memory.texts[i]) if of == "form" else one(memory, i), of + "s": many(memory.texts[i]), of: memory.texts[i]}
-                put(way, words.format(**say, **who), (i, *target), w, fit=w, whole=all_, told=told, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things), real=seen)
+                put(way, frame.format(**say, **who), (i, *target), w, fit=w, whole=all_, told=told, sure=near.get(i, 0.0), tie=tied(memory, i, target[0]) if target else 0.0, far=far(memory, i, things), real=seen)
         if told and act in named("taking") and target and memory.cat[target[0]] not in (ANIMAL, PERSON):  # dust that is swept up may become soap
             them = "them" if countable(memory, target[0]) == "one" and name.split(" ")[-1] != memory.texts[target[0]] else "it"
             for i in some(rng, helpers, 2):
@@ -378,7 +411,11 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
                     put("like", f"{one(memory, post)} that {does(it)} the way {more(memory, who)} {does(usual) if alone_ else usual}", (post, who, what), w * typical * near[post], **at)
                     if memory.cat[who] in (ARTIFACT, FOOD, PLANT) or who in beasts:
                         put("helped", f"{one(memory, post)} with {more(memory, who)} that {does(it) if alone_ else it}", (post, who), w * typical * near[post], **at)
+    for way, said, parts, clues in (*too_much(memory, words, rng), *for_them(memory, words, rng)):
+        put(way, said, parts, 0.5, real=seen, **clues)
     for act, name, wish in asked:
+        if not wish:
+            put("nobody", f"a holiday on which nobody {does(with_it(act, name))}", (), 0.5, real=seen)
         for i in posts if not wish else ():
             for voice in some(rng, named("alarms"), 2):
                 put("alarm", f"{one(memory, i)} that {voice} whenever somebody {does(with_it(act, name))}", (i, *known(memory, voice.split(" ")[:1])), 0.3 + 0.6 * near[i], sure=near[i])

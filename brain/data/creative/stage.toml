@@ -262,7 +262,19 @@ hologram: a hologram of {a_being} that {does}; dressed: volunteers dressed as {h
 drone: a drone shaped like {a_beast} that {does}; friendly: a friendly {giant} who {does}; genie: a genie in {a_post} who {does}; brain: {a_post} with a brain of its own that {does};
 talking: a talking {thing} that {does}; magic: a magic {thing} that {does}; form: {a_form} that {does};
 hunt: an app that turns it into a treasure hunt to {do}; points: a game in which you earn points whenever you {do}; butler: a robot butler that {does};
-ship: a flying ship whose crew {does}; shoes: magic shoes that help you {do}; truck: an ice cream truck that {does} on its way
+ship: a flying ship whose crew {does}; shoes: magic shoes that help you {do}; truck: an ice cream truck that {does} on its way;
+cities: a contest between cities to {do}; championship: a yearly championship in which teams {do}; vending: a vending machine that sells everything you need to {do};
+sun: a solar-powered {machine} that {does}; drives: a self-driving {vehicle} that {does}
+"""
+machines = "boat robot drone machine wagon raft van mill train lamp"
+vehicles = "tractor wheelbarrow bus boat truck vacuum_cleaner tricycle scooter van cart"
+gauges = "lamp clock statue balloon umbrella wall fountain mirror"  # what could show by its color that there is too much of something
+detectors = "hat ring backpack bracelet doorbell belt bicycle necklace"  # and what could tell by beeping that some of it is near
+worn = "glasses gloves hat scarf ring vest belt bracelet"  # what could help one from close by
+# the words that tell of a sense somebody does without, what it would bring them, and what that could be turned into for them
+senses = """
+deaf hearing: music, voices, laughter, bird songs: colors, light, vibrations, pictures;
+blind blindness eyesight sight vision visual visually: colors, pictures, faces, street signs: music, sounds, vibrations, smells
 """
 # how one gets hold of what there is too much of, and what could be made of it
 taking = "absorb; catch; collect; digest; eat; filter; gather; haul away; melt; pick up; soak up; suck up; swallow; sweep; sweep up; trap; vacuum; vacuum up"
@@ -398,7 +410,8 @@ founded = "founded a band; opened a bakery; written an opera; planned a bank rob
 behind = """
 plan: it is part of a secret plan of the {beings}; traveler: a time traveler has been there; wish: {a_being} wished for it on a shooting star; practice: {a_mage} is practicing magic on {them};
 test: {a_tester} is testing a new invention on {them}; signal: it is a secret signal for {beings}; trick: it is a trick to distract {a_being};
-gone wrong: a spell of {a_mage} has gone wrong; mixed up: {a_mage} has mixed up two spells; experiment: an experiment of {a_tester} has gone wrong
+gone wrong: a spell of {a_mage} has gone wrong; mixed up: {a_mage} has mixed up two spells; experiment: an experiment of {a_tester} has gone wrong;
+dust: {a_mage} has sprinkled magic dust on {them}; wand: {a_mage} has touched {them} with a magic wand
 """
 testers = "scientist inventor professor"
 

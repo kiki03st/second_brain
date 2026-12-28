@@ -519,7 +519,7 @@ def test_one_who_never_does_it_is_spoken_of_as_one_and_as_somebody(world):
     ("plan", r"it is part of a secret plan of the \w+"), ("traveler", "a time traveler has been there"), ("wish", r"an? \w+ wished for it on a shooting star"), ("signal", r"it is a secret signal for \w+"),
     ("trick", r"it is a trick to distract an? \w+"), ("test", r"an? inventor is testing a new invention on (it|them)"), ("practice", r"an? (wizard|alien) is practicing magic on (it|them)"),
     ("gone wrong", r"a spell of an? (wizard|alien) has gone wrong"), ("mixed up", r"an? (wizard|alien) has mixed up two spells"),
-    ("experiment", r"an experiment of an? inventor has gone wrong"),
+    ("experiment", r"an experiment of an? inventor has gone wrong"), ("dust", r"an? (wizard|alien) has sprinkled magic dust on (it|them)"), ("wand", r"an? (wizard|alien) has touched (it|them) with a magic wand"),
 ])
 def test_what_may_lie_behind_anything_odd(world_file, alter, way, said):
     m = Memory(alter(world_file, "insert into word select 903, 'inventor', 1, 18, 3.0, 4.5, vec from word where text = 'nurse'", "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
@@ -579,11 +579,55 @@ DOES, DO = r"(picks up|reduces the) litter", r"(pick up|reduce the) litter"
 @pytest.mark.parametrize("way, said", [
     ("teaches", rf"an? .+ that teaches .+ to {DO}"), ("dressed", rf"volunteers dressed as \w+ who {DO}"), ("retired", rf"a team of retired \w+ who {DO}"), ("superhero", rf"a superhero \w+ who {DOES}"),
     ("hologram", rf"a hologram of an? \w+ that {DOES}"), ("army", rf"an army of tiny robot \w+ that {DO}"), ("genie", rf"a genie in a bin who {DOES}"),
-    ("brain", rf"a bin with a brain of its own that {DOES}"), ("magic", rf"a magic \w+ that {DOES}"),
+    ("brain", rf"a bin with a brain of its own that {DOES}"), ("magic", rf"a magic \w+ that {DOES}"), ("cities", rf"a contest between cities to {DO}"), ("championship", rf"a yearly championship in which teams {DO}"),
+    ("vending", rf"a vending machine that sells everything you need to {DO}"), ("sun", rf"a solar-powered (boat|raft) that {DOES}"), ("drives", rf"a self-driving boat that {DOES}"),
 ])
 def test_who_or_what_serves_a_purpose(world, way, said):
     told = by_way(made(world, "improve", "Reduce the litter."))["goal " + way]
     assert told and not [text for text in told if not re.fullmatch(said, text)]
+
+
+TELLS = {"goal gauge", "goal detector", "goal day without"}
+
+
+@pytest.mark.parametrize("purpose, there, much, what", [("Reduce the litter.", "is", "much", "litter"), ("Reduce the number of moths.", "are", "many", "moths")])
+def test_what_there_is_too_much_of_is_shown_and_done_without_for_a_day(world, purpose, there, much, what):
+    ways = by_way(made(world, "improve", purpose))
+    assert ways["goal gauge"] == {f"an umbrella that turns red when there {there} too {much} {what}"} and ways["goal detector"] == {f"a bicycle that beeps whenever there {there} {what} nearby"}
+    assert ways["goal day without"] == {f"a yearly day without {what}"}
+
+
+@pytest.mark.parametrize("purpose", ["Find ways to stop nurses from stealing bicycles.", "Collect the litter."])
+def test_nobody_is_too_much_and_neither_is_what_is_wanted(world, purpose):
+    assert TELLS.isdisjoint(by_way(made(world, "improve", purpose)))
+
+
+@pytest.mark.parametrize("purpose, nobody", [("Find ways to stop nurses from stealing bicycles.", {"a holiday on which nobody steals bicycles"}), ("Help nurses open umbrellas.", None)])
+def test_what_is_to_be_stopped_is_done_by_nobody_for_a_day(world, purpose, nobody):
+    assert by_way(made(world, "improve", purpose)).get("goal nobody") == nobody
+
+
+@pytest.fixture
+def dressed(world_file, alter):
+    """A world with a hat and with gloves."""
+    return Memory(alter(world_file, "insert into word select 905, 'hat', 1, 6, 3.0, 4.8, vec from word where text = 'shirt'", "insert into word select 906, 'gloves', 1, 6, 3.0, 4.8, vec from word where text = 'shirt'"))
+
+
+def test_whoever_is_to_be_helped_is_shown_how_and_has_company(dressed):
+    ways = by_way(made(dressed, "improve", "Help old nurses open umbrellas."))
+    assert ways["goal shown"] == {"a hat that shows old nurses how to open umbrellas", "gloves that show old nurses how to open umbrellas"}
+    assert ways["goal company"] == {f"a robot {beast} that keeps old nurses company while they open umbrellas" for beast in ("crow", "elephant")}
+
+
+@pytest.mark.parametrize("purpose", ["Help nurses in the castle.", "Open umbrellas.", "Help the umbrellas open."])
+def test_nobody_is_shown_how_who_is_not_there_or_has_nothing_to_do(dressed, purpose):
+    assert {"goal shown", "goal company"}.isdisjoint(by_way(made(dressed, "improve", purpose)))
+
+
+def test_what_one_sense_does_not_bring_another_can(dressed):
+    blind, deaf, neither = (by_way(made(dressed, "improve", f"Help {who} open umbrellas.")).get("goal senses", set()) for who in ("blind nurses", "deaf nurses", "nurses"))
+    assert blind and all(re.fullmatch(r"(a hat that turns|gloves that turn) (colors|pictures|faces|street signs) into (music|sounds|vibrations|smells)", text) for text in blind)
+    assert deaf and all(re.fullmatch(r"(a hat that turns|gloves that turn) (music|voices|laughter|bird songs) into (colors|light|vibrations|pictures)", text) for text in deaf) and not neither
 
 
 def test_what_somebody_could_sell_serves_a_purpose(world_file, alter):
@@ -808,8 +852,9 @@ def words_in(text):
     return phrases.words_of(text)
 
 
-def test_a_story_has_every_word_that_was_given(world):
-    told = made(world, "story", "umbrella honey whisper")
+@pytest.mark.parametrize("words", ["umbrella honey whisper", "umbrella-honey-whisper", "umbrella, honey, whisper"])
+def test_a_story_has_every_word_that_was_given(world, words):
+    told = made(world, "story", words)
     assert told and all({"umbrella", "honey", "whisper"} <= words_in(m.text) for m in told)
 
 
