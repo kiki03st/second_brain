@@ -94,7 +94,7 @@ def alike(memory: Memory, a: Made, b: Made, asked: frozenset[str] = frozenset())
 
 def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
             enough: int | None = None, cut: Collection[str] = (), question: str = "") -> list[Answer]:
-    """Answers in the order they are said."""
+    """Answers in the order they are said. Which way one begins with is by chance, but the same for the same question where nobody gives `rng`."""
     every = {n: m for n, m in enumerate(sorted({m.text: m for m in made}.values(), key=lambda m: m.text), 1)}
     ways: dict[str, dict[int, float]] = {}
     for n, m in every.items():
@@ -102,6 +102,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
     if mind.own is not None:  # what comes easily to this mind makes the phrases about it come easily
         own = {n: math.prod(mind.own.get(p, 1.0) for p in m.parts) ** (1 / max(1, len(m.parts))) for n, m in every.items()}
         mind = replace(mind, own=own)
+    ways = dict((rng or random.Random(question)).sample(list(ways.items()), len(ways)))
     asked = frozenset().union(*map(forms, tokens(question)))
     again = lambda a, b: float(shared(every[a].text, every[b].text, asked) >= AGAIN)
     task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), again, works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE,

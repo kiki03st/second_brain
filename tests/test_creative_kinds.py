@@ -882,7 +882,15 @@ def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monk
     monkeypatch.setattr(phrases, "WEIGHTS", {})
     made_ = [Made("nobody would open umbrellas any more", "f", (), 1.0), Made("nobody would ride bicycles any more", "f", (), 1.0), Made("the moon would howl", "g", (), 1.0)]
     said = phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.5, hold=0.5))
-    assert [a.made.way for a in said] == ["f", "g", "f"] and said[-1].sure == said[0].sure and said[-1].worth < said[0].worth
+    first, second = (a for a in said if a.made.way == "f")
+    assert len(said) == 3 and second.sure == first.sure and second.worth < first.worth
+
+
+def test_every_question_begins_with_another_way_and_the_same_one_with_the_same(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {})
+    made_ = [Made(f"{word} would howl", word, (), 1.0) for word in ("bees", "cats", "owls", "nurses", "whales", "umbrellas")]
+    order = lambda question: [a.made.way for a in phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.5, hold=0.5), question=question)]
+    assert order("sad") == order("sad") and len({order(question)[0] for question in ("sad", "loud", "slow", "deep", "round", "salty", "wet", "old")}) > 2
 
 
 def test_the_same_form_is_alike_whatever_it_is_about(world):
