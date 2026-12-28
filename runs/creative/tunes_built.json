@@ -1,0 +1,187 @@
+{
+ "first bars": 40,
+ "people's answers": 1215,
+ "answers": 8.1,
+ "two answers alike": {
+  "people": 0.521,
+  "thinker": 0.179,
+  "first": 0.208
+ },
+ "public": {
+  "belongs": {
+   "thinker": 0.892,
+   "people": 0.877,
+   "difference": [
+    0.016,
+    -0.0389,
+    0.0776
+   ]
+  },
+  "good": {
+   "thinker": 0.43,
+   "people": 0.31,
+   "difference": [
+    0.119,
+    0.0355,
+    0.2125
+   ]
+  },
+  "good, beside the first to mind": {
+   "thinker": 0.43,
+   "first": 0.246,
+   "difference": [
+    0.183,
+    0.1258,
+    0.2362
+   ]
+  },
+  "people's own beside moved ones": {
+   "people": 0.877,
+   "moved": 0.385,
+   "difference": [
+    0.492,
+    0.43,
+    0.5515
+   ]
+  },
+  "bits a note": {
+   "people": 3.06,
+   "thinker": 3.09,
+   "first": 2.93,
+   "moved": 3.32
+  },
+  "by way": {
+   "the same rhythm": [
+    161,
+    0.86
+   ],
+   "a like rhythm": [
+    46,
+    0.83
+   ],
+   "ended otherwise": [
+    44,
+    1.0
+   ],
+   "upside down": [
+    33,
+    1.0
+   ],
+   "moved and ended otherwise": [
+    25,
+    1.0
+   ],
+   "backwards": [
+    5,
+    1.0
+   ],
+   "moved": [
+    5,
+    1.0
+   ],
+   "half as fast": [
+    3,
+    0.67
+   ],
+   "coming home": [
+    2,
+    0.5
+   ],
+   "in another rhythm": [
+    1,
+    1.0
+   ]
+  }
+ },
+ "songs": {
+  "belongs": {
+   "thinker": 0.874,
+   "people": 0.717,
+   "difference": [
+    0.157,
+    0.0904,
+    0.2233
+   ]
+  },
+  "good": {
+   "thinker": 0.226,
+   "people": 0.22,
+   "difference": [
+    0.006,
+    -0.0651,
+    0.0761
+   ]
+  },
+  "good, beside the first to mind": {
+   "thinker": 0.226,
+   "first": 0.072,
+   "difference": [
+    0.153,
+    0.1041,
+    0.202
+   ]
+  },
+  "people's own beside moved ones": {
+   "people": 0.717,
+   "moved": 0.29,
+   "difference": [
+    0.427,
+    0.3525,
+    0.4983
+   ]
+  },
+  "bits a note": {
+   "people": 3.13,
+   "thinker": 2.53,
+   "first": 2.22,
+   "moved": 3.63
+  },
+  "by way": {
+   "the same rhythm": [
+    161,
+    0.81
+   ],
+   "a like rhythm": [
+    46,
+    0.91
+   ],
+   "ended otherwise": [
+    44,
+    0.95
+   ],
+   "upside down": [
+    33,
+    0.94
+   ],
+   "moved and ended otherwise": [
+    25,
+    0.92
+   ],
+   "backwards": [
+    5,
+    0.8
+   ],
+   "moved": [
+    5,
+    1.0
+   ],
+   "half as fast": [
+    3,
+    1.0
+   ],
+   "coming home": [
+    2,
+    1.0
+   ],
+   "in another rhythm": [
+    1,
+    1.0
+   ]
+  }
+ },
+ "criteria": {
+  "goes with the first bar as often as people's": true,
+  "goes with it and is less expected than people's mean, as often as people's": true,
+  "more often than what comes to mind first": true
+ }
+}

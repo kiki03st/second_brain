@@ -17,6 +17,10 @@ These are answered with sentences, in English, which is what the memory was made
     python -m brain create poem 우정                 four lines that rhyme
     python -m brain create story 사다리 꿀 잠        a little story with these words
     python -m brain create draw arc                  pictures made of given lines, as an SVG file
+
+And one with notes:
+
+    python -m brain create tune "도 도 솔 솔 라 라 솔2"          how a tune goes on after its first bar, as a sound file
 """
 
 import argparse
@@ -24,13 +28,14 @@ import math
 import random
 import sqlite3
 import sys
+import wave
 from collections.abc import Collection
 from dataclasses import replace
 from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, draw, free, improve, kinds, liken, link, phrases, uses
+from brain.calc.creative import apart, draw, free, improve, kinds, liken, link, phrases, tune, uses
 from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, mistaken, senses, somebody, usual_kind, with_particle
 from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, Kept, nature, person
@@ -71,6 +76,11 @@ OF_WHOM = {  # why these are not asked about persons
     "improve": "사람은 물건이 아니라서 고칠 것을 묻지 않습니다", "poem": "사람을 두고 지은 시는 깎아내리는 말이 되기 쉬워서 짓지 않습니다",
 }
 WHOLE = {"next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명"}  # the same asked with a sentence
+GOING = {  # what was done with the first bar
+    "ended otherwise": "끝을 바꾸어 되풀이", "moved": "옮겨서 되풀이", "moved and ended otherwise": "옮기고 끝을 바꾸어 되풀이", "upside down": "뒤집기", "backwards": "거꾸로",
+    "the same rhythm": "같은 장단에 새 음", "a like rhythm": "비슷한 장단에 새 음", "coming home": "으뜸음으로 돌아오기", "a leap": "뛰었다가 내려오기", "half as fast": "반으로 느리게",
+    "twice as fast": "두 배로 빠르게", "decorated": "꾸밈음 넣기", "in another rhythm": "같은 음을 다른 장단에",
+}
 NAMED_AFTER = frozenset(  # the peoples whose names things carry, as Swiss cheese does: only these may be the cue of a word problem
     "afghan american asian belgian bohemian british cajun canadian celtic chinese cuban danish dominican english european french georgian german "
     "greek hawaiian indian irish italian japanese mexican nordic oriental roman russian scottish siamese siberian spanish spartan swiss trojan "
@@ -132,6 +142,10 @@ def add_parser(commands) -> None:
     picture.add_argument("words", nargs=1, metavar="LINES", help=f"one of {', '.join(draw.beginnings())}, or a file with a line of points x,y for every stroke, from 0 to 383")
     picture.add_argument("-n", type=some, default=6, help="number of pictures (default 6)")
     picture.add_argument("--out", type=Path, default=Path("drawings.svg"), metavar="FILE", help="where to put them (default drawings.svg)")
+    song = parsers.add_parser("tune", help="how a tune goes on after its first bar")
+    song.add_argument("words", nargs="+", metavar="NOTE", help="a bar of four beats in C, an eighth for a name alone: C C G G A A G2, or 도 도 솔 솔 라 라 솔2")
+    song.add_argument("-n", type=some, default=6, help="number of second bars (default 6)")
+    song.add_argument("--out", type=Path, default=Path("tunes.wav"), metavar="FILE", help="where to put them to be heard (default tunes.wav)")
 
 
 def without(brain: Brain, cuts: list[str]) -> Brain:
@@ -436,6 +450,9 @@ def answer(brain: Brain, args) -> int:
             asked, about, cue, question = told(memory, args.kind, args.words)
         elif args.kind == "draw":
             asked, given, question = [], drawn(args.words[0]), f"{args.words[0]}에서 시작하는 그림"
+        elif args.kind == "tune":
+            asked, given = [], barred(" ".join(args.words))
+            question = f"{tune.sung(given)} 다음 마디"
         else:
             one, about = meant(memory, bare(memory, " ".join(args.words)), args.kind)
             asked = [one]
@@ -447,7 +464,7 @@ def answer(brain: Brain, args) -> int:
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
-    if args.kind in TOLD or args.kind == "draw":
+    if args.kind in TOLD or args.kind in SHOWN:
         names = question
     elif args.kind == "like":  # an English question stays English: "slow" has no short name in Korean
         names = " ".join(named(memory, i, name) if name else memory.texts[i] for i, name in asked)
@@ -464,8 +481,8 @@ def answer(brain: Brain, args) -> int:
             print("읽기  없음  맞선 두 연구는 이런 물음을 묻지 않았고, 이 부분이 빠져 그것이 나빠졌다는 연구도 찾지 못해 약해지지 않은 것으로 계산합니다")
         if args.kind in TOLD:
             print_told(memory, args, cue, asked, cut)
-        elif args.kind == "draw":
-            print_drawn(memory, args, given, cut)
+        elif args.kind in SHOWN:
+            SHOWN[args.kind](memory, args, given, cut)
         else:
             KINDS[args.kind](memory, args, asked, cut)
     elif not weak:
@@ -631,4 +648,31 @@ def print_drawn(memory: Memory, args, given: list[draw.Line], cut: Collection[st
         print(f"그림  {args.out}")
 
 
+def barred(text: str) -> tune.Tune:
+    try:
+        given = tune.read(text)
+    except ValueError as e:
+        raise ValueError(f"'{e}': 음은 C나 도처럼 적고, 길이는 뒤에 숫자로 적습니다. 숫자가 없으면 8분음표입니다") from e
+    if not tune.fitting(given):
+        raise ValueError(f"'{text}': 네 박자 한 마디가 되어야 합니다. 8분음표로 여덟 개만큼이고, 지금은 {tune.lasts(given) / 2:g}개만큼입니다"
+                         if tune.lasts(given) != tune.BAR else f"'{text}': 낮은 솔(G,)부터 높은 라(a)까지만 압니다")
+    return given
+
+
+def print_going(memory: Memory, args, given: tune.Tune, cut: Collection[str]) -> None:
+    mind, time, rng = thinker(args)
+    found = tune.imagine(tune.folk(), given, mind, time, rng, args.n, cut)
+    print(many(found))
+    for n, g in enumerate(found, 1):
+        print(f"  {n}  {tune.sung(g.second)}  [{tune.written(g.second)}]  {GOING[g.way]}  어울릴 확률 {g.sure:.2f}  뜻밖인 정도 {tune.folk().new(given, g.second):.2f}")
+    if found:
+        with wave.open(str(args.out), "wb") as out:
+            out.setnchannels(1)
+            out.setsampwidth(2)
+            out.setframerate(tune.RATE)
+            out.writeframes(tune.sounds(given + g.second for g in found))
+        print(f"소리  {args.out}")
+
+
+SHOWN = {"draw": print_drawn, "tune": print_going}  # what comes out as a file
 KINDS = {"like": print_like, "link": print_link, "apart": print_apart, "free": print_free}

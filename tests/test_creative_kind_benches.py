@@ -18,6 +18,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 
 import cr_kinds
+import cr_ocsai
 import cr_sense
 import creative_kinds
 
@@ -92,7 +93,8 @@ def test_a_rater_can_be_asked_how_original_an_answer_is():
 def test_the_raters_know_a_task_for_every_kind_the_engine_answers():
     from learn_frames import NAMES
 
-    assert set(creative_kinds.ENGINE) | set(NAMES.values()) <= set(cr_sense.TASKS)
+    asked = set(creative_kinds.ENGINE) | set(NAMES.values()) | {"things made better"}
+    assert asked <= set(cr_sense.TASKS) and asked <= set(cr_ocsai.KINDS)
 
 
 def test_marking_goes_on_where_it_stopped(tmp_path, monkeypatch):

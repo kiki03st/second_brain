@@ -33,6 +33,7 @@ KINDS = {  # what the judge is told of the kinds of questions of cr_kinds; it wa
     "first thoughts": "TASK: associations\nPROMPT: {}\nTASK QUESTION: What is a creative word association for the word {}?",
     "questions": "TASK: questions\nPROMPT: {}\nTASK QUESTION: What is a creative question to ask about a {}?",
     "designs": "TASK: design solutions\nTASK QUESTION: {}",
+    "things made better": "TASK: design solutions\nTASK QUESTION: {}",  # none of people's answers it learned from are to this question
     "why": "TASK: hypotheses\nTASK QUESTION: {}",
     "what to find out": "TASK: research questions\nTASK QUESTION: {}",
     "how to test it": "TASK: experiments\nTASK QUESTION: {}",

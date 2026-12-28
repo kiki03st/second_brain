@@ -1,6 +1,7 @@
-"""The questions answered with sentences and with drawings, as commands."""
+"""The questions answered with sentences, with drawings and with tunes, as commands."""
 
 import re
+import wave
 
 import pytest
 
@@ -89,3 +90,23 @@ def test_a_file_that_is_missing_or_holds_no_lines_says_so(picture, tmp_path):
         code, out, err = picture(str(source))
         assert (code, out) == (2, "") and reason in err
     assert not (tmp_path / "out.svg").exists()
+
+
+def test_tunes_are_put_into_a_sound_file(create, tmp_path):
+    heard = tmp_path / "out.wav"
+    code, out, err = create("tune", "도 도 솔 솔", "라 라 솔2", "-n", "3", "--out", str(heard))
+    assert (code, err) == (0, "") and out.startswith("물음  도 도 솔 솔 라 라 솔- 다음 마디") and out.endswith(f"소리  {heard}\n")
+    assert len(re.findall(r"^  \d  .+  \[.+\]  .+  어울릴 확률 0\.\d\d  뜻밖인 정도 0\.\d\d$", out, re.M)) == 3
+    with wave.open(str(heard)) as sound:
+        assert sound.getnframes() / sound.getframerate() == 3 * 4.5  # two bars of two seconds and a pause, three times
+
+
+@pytest.mark.parametrize("bar, reason", [("C C H", "'H': 음은 C나 도처럼"), ("C C G G", "지금은 4개만큼입니다"), ("c'8", "낮은 솔(G,)부터 높은 라(a)까지만")])
+def test_what_is_no_bar_is_refused(create, bar, reason):
+    code, out, err = create("tune", bar)
+    assert code == 2 and not out and reason in err
+
+
+def test_one_person_goes_on_otherwise_than_another(cli, world_file, tmp_path):
+    said = [cli("create", "--memory", str(world_file), "--person", who, "tune", "E2 G2 B2 d2", "--out", str(tmp_path / "out.wav"))[1].partition("생각  ")[2] for who in "123"]
+    assert len(set(said)) == 3 and all("뒤집기" in x or "장단" in x or "되풀이" in x or "뛰었다가" in x or "돌아오기" in x or "꾸밈음" in x for x in said)
