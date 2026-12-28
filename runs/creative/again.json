@@ -7423,5 +7423,374 @@
     ]
    ]
   }
+ },
+ "scale": {
+  "scale": {
+   "all": {
+    "ideas people had, objects": [
+     509,
+     126
+    ],
+    "the thinker's ideas": [
+     0.1018,
+     0.0266,
+     0.1805
+    ],
+    "people's answers": [
+     -0.184,
+     -0.2296,
+     -0.1388
+    ],
+    "those that name a thing": [
+     -0.0778,
+     -0.1059,
+     -0.0484
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.3522,
+     0.2676,
+     0.4286
+    ]
+   },
+   "all but chinese": {
+    "ideas people had, objects": [
+     229,
+     40
+    ],
+    "the thinker's ideas": [
+     0.0419,
+     -0.0709,
+     0.147
+    ],
+    "people's answers": [
+     -0.4814,
+     -0.5392,
+     -0.42
+    ],
+    "those that name a thing": [
+     -0.2137,
+     -0.262,
+     -0.1679
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.4862,
+     0.3456,
+     0.6212
+    ]
+   },
+   "chinese": {
+    "ideas people had, objects": [
+     280,
+     96
+    ],
+    "the thinker's ideas": [
+     0.1508,
+     0.0415,
+     0.2641
+    ],
+    "people's answers": [
+     -0.0429,
+     -0.0777,
+     -0.0063
+    ],
+    "those that name a thing": [
+     -0.0133,
+     -0.0355,
+     0.01
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.2427,
+     0.1399,
+     0.341
+    ]
+   },
+   "dutch": {
+    "ideas people had, objects": [
+     36,
+     7
+    ],
+    "the thinker's ideas": [
+     0.1964,
+     0.0181,
+     0.5792
+    ],
+    "people's answers": [
+     -0.4335,
+     -0.5522,
+     -0.3349
+    ],
+    "those that name a thing": [
+     -0.2449,
+     -0.4122,
+     -0.1315
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.6514,
+     0.4451,
+     1.0829
+    ]
+   },
+   "english": {
+    "ideas people had, objects": [
+     53,
+     7
+    ],
+    "the thinker's ideas": [
+     0.0616,
+     -0.1598,
+     0.4004
+    ],
+    "people's answers": [
+     -0.4381,
+     -0.5157,
+     -0.3726
+    ],
+    "those that name a thing": [
+     -0.3577,
+     -0.4868,
+     -0.2318
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.5245,
+     0.3144,
+     0.8858
+    ]
+   },
+   "french": {
+    "ideas people had, objects": [
+     10,
+     1
+    ],
+    "the thinker's ideas": [
+     0.3314,
+     0.3314,
+     0.3314
+    ],
+    "people's answers": [
+     -0.6153,
+     -0.6153,
+     -0.6153
+    ],
+    "those that name a thing": [
+     -0.5278,
+     -0.5278,
+     -0.5278
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.9467,
+     0.9467,
+     0.9467
+    ]
+   },
+   "german": {
+    "ideas people had, objects": [
+     63,
+     17
+    ],
+    "the thinker's ideas": [
+     0.0967,
+     -0.0479,
+     0.2576
+    ],
+    "people's answers": [
+     -0.5623,
+     -0.6752,
+     -0.4143
+    ],
+    "those that name a thing": [
+     -0.125,
+     -0.1785,
+     -0.0691
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.5383,
+     0.2418,
+     0.8308
+    ]
+   },
+   "hebrew": {
+    "ideas people had, objects": [
+     3,
+     1
+    ],
+    "the thinker's ideas": [
+     0.4144,
+     0.4144,
+     0.4144
+    ],
+    "people's answers": [
+     -0.4189,
+     -0.4189,
+     -0.4189
+    ],
+    "those that name a thing": [
+     -0.0868,
+     -0.0868,
+     -0.0868
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.8333,
+     0.8333,
+     0.8333
+    ]
+   },
+   "italian": {
+    "ideas people had, objects": [
+     40,
+     10
+    ],
+    "the thinker's ideas": [
+     -0.3323,
+     -0.5373,
+     -0.1134
+    ],
+    "people's answers": [
+     -0.4723,
+     -0.5395,
+     -0.3945
+    ],
+    "those that name a thing": [
+     -0.211,
+     -0.2689,
+     -0.1606
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.1524,
+     -0.0925,
+     0.4073
+    ]
+   },
+   "polish": {
+    "ideas people had, objects": [
+     13,
+     1
+    ],
+    "the thinker's ideas": [
+     0.2109,
+     0.2109,
+     0.2109
+    ],
+    "people's answers": [
+     -0.2655,
+     -0.2655,
+     -0.2655
+    ],
+    "those that name a thing": [
+     -0.2493,
+     -0.2493,
+     -0.2493
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.4764,
+     0.4764,
+     0.4764
+    ]
+   },
+   "russian": {
+    "ideas people had, objects": [
+     11,
+     2
+    ],
+    "the thinker's ideas": [
+     -0.0775,
+     -0.3268,
+     0.065
+    ],
+    "people's answers": [
+     -0.2533,
+     -0.2579,
+     -0.2488
+    ],
+    "those that name a thing": [
+     -0.2408,
+     -0.3034,
+     -0.1782
+    ],
+    "the thinker's ideas, more than people's answers": [
+     0.1746,
+     -0.0689,
+     0.3138
+    ]
+   }
+  }
+ },
+ "draws": {
+  "draws": {
+   "cells": 4,
+   "other crowds": 40,
+   "as in U2": {
+    "the crowd of U2": 0.5651,
+    "the others: mean, spread, least, most": [
+     0.5219,
+     0.0308,
+     0.4567,
+     0.569
+    ],
+    "others that reach it": 29,
+    "by object, the crowd of U2 and the others: mean, least, most": {
+     "bubble wrap": [
+      0.6786,
+      0.6355,
+      0.5537,
+      0.6841
+     ],
+     "frisbee": [
+      0.4848,
+      0.5288,
+      0.4695,
+      0.6311
+     ],
+     "hanger": [
+      0.7029,
+      0.6103,
+      0.5462,
+      0.6876
+     ],
+     "can": [
+      0.4011,
+      0.2963,
+      0.0883,
+      0.4472
+     ]
+    }
+   },
+   "on equal numbers": {
+    "the crowd of U2": 0.5074,
+    "the others: mean, spread, least, most": [
+     0.5191,
+     0.0365,
+     0.4494,
+     0.5937
+    ],
+    "others that reach it": 25,
+    "by object, the crowd of U2 and the others: mean, least, most": {
+     "bubble wrap": [
+      0.5892,
+      0.6144,
+      0.4938,
+      0.687
+     ],
+     "frisbee": [
+      0.5168,
+      0.5525,
+      0.4734,
+      0.7207
+     ],
+     "hanger": [
+      0.5021,
+      0.5839,
+      0.4187,
+      0.752
+     ],
+     "can": [
+      0.4074,
+      0.3009,
+      0.0897,
+      0.4541
+     ]
+    }
+   },
+   "the others as one crowd": 0.4812
+  }
  }
 }

@@ -2517,11 +2517,17 @@ written down as missed. After that nothing the engine says is changed any more i
 | O1 later ideas more original, in both forms | in people's interval [0.0038, 0.0206] | +0.0062, +0.0064 | +0.0053, +0.0053 |
 | O2 neighbours more alike, in both forms | in people's interval [0.0141, 0.0285] | +0.0235, +0.0204 | +0.0240, +0.0214 |
 
-The intervals of S1 to S4 and of O1 and O2 are above 0. So all fifteen that can be measured without raters are met by the new
-engine as by the one before, and of the condition above only N1 is open. Over all 61 objects whose answers were read, what it has
-in common with people is 0.608 for 0.620 before. Of the two readings after the eleventh round none of the eight verdicts changes
-on the same answers. The judge goes with people's marks for use by +0.114 for +0.092 there, what it picks from people's answers is
-good more often than a person's answer by +0.098 for +0.117, and "known" lies farther below people, -0.182 for -0.155.
+The intervals of S1 to S4 and of O1 and O2 are above 0. So all twelve that can be measured without raters and can have changed are
+met by the new engine as by the one before, and of the condition above only N1 is open. Over all 61 objects whose answers were
+read, what it has in common with people is 0.608 for 0.620 before. Of the two readings after the eleventh round none of the eight
+verdicts changes on the same answers. The judge goes with people's marks for use by +0.114 for +0.092 there, what it picks from
+people's answers is good more often than a person's answer by +0.098 for +0.117, and "known" lies farther below people, -0.182 for
+-0.155.
+
+*Two slips in this passage, corrected after the reading.* It said fifteen instead of twelve. Fifteen were asked in the eleventh
+round, and three of these, B1, B2 and B4, were marks of raters. And the eleven cells of U5 in the table are those that nobody had
+read when the thinker got its shape. Only two of them were new in the eleventh round, and these two give -0.15 with the new
+engine, -0.24 with the one before.
 
 **The chance it prints** (`될 확률`) stays as it is while the lists are made. After the reading it is set to what those that count
 say of the thinker's ideas on the mean. That is a matter of what the number means and no criterion.
