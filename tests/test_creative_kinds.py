@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from brain.calc.creative import ask, improve, kinds, onward, phrases, poem, stage, story, uses, whatif, why
+from brain.calc.creative import ask, improve, kinds, onward, phrases, poem, stage, story, suppose, uses, whatif, why
 from brain.calc.creative.forms import an, did, does, doing, done, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
@@ -50,7 +50,7 @@ def test_the_article_follows_the_sound(noun, right):
 @pytest.mark.parametrize("act, now, before, over, while_", [
     ("carry", "carries", "carried", "carried", "carrying"), ("steal", "steals", "stole", "stolen", "stealing"), ("sit down", "sits down", "sat down", "sat down", "sitting down"), ("stop", "stops", "stopped", "stopped", "stopping"),
     ("open", "opens", "opened", "opened", "opening"), ("tie", "ties", "tied", "tied", "tying"), ("free", "frees", "freed", "freed", "freeing"), ("wash", "washes", "washed", "washed", "washing"),
-    ("unzip", "unzips", "unzipped", "unzipped", "unzipping"), ("go", "goes", "went", "gone", "going"), ("have fun", "has fun", "had fun", "had fun", "having fun"), ("play chess", "plays chess", "played chess", "played chess", "playing chess"),
+    ("unzip", "unzips", "unzipped", "unzipped", "unzipping"), ("go", "goes", "went", "gone", "going"), ("have fun", "has fun", "had fun", "had fun", "having fun"), ("be late", "is late", "was late", "been late", "being late"), ("play chess", "plays chess", "played chess", "played chess", "playing chess"),
 ])
 def test_what_somebody_does_and_did(act, now, before, over, while_):
     assert (does(act), did(act), done(act), doing(act)) == (now, before, over, while_)
@@ -160,6 +160,40 @@ def test_only_things_can_be_stood_in_for(world):
     assert whatif.stand_ins(world, world.ids["sleep"]) == []
     chances = [sure for sure, _ in whatif.stand_ins(world, world.ids["umbrella"])]
     assert chances and chances == sorted(chances, reverse=True)
+
+
+@pytest.mark.parametrize("asked, how, who, what, act", [
+    ("What if cats could howl?", "can", "cat", "howl", "howl"), ("Just suppose everyone could suddenly sleep in the desert", "can", None, "sleep", "sleep in the desert"),
+    ("What if cats howled?", "can", "cat", "howl", "howl"), ("What if people were huge?", "can", None, "huge", "be huge"),
+    ("What if the moon were made of chocolate?", "made", "moon", "chocolate", ""), ("What if cats had umbrellas?", "has", "cat", "umbrella", ""), ("What if it rained honey?", "has", None, "honey", "")])
+def test_what_a_sentence_supposes(world, asked, how, who, what, act):
+    new = suppose.read(world, asked)
+    assert (new.how, new.who and world.texts[new.who], world.texts[new.what], new.act) == (how, who, what, act)
+
+
+@pytest.mark.parametrize("asked", ["What if there were no umbrellas?", "What if cats could never sleep again?", "What if?", "What if the bed were huge?", "What if the moon were made of moon?", "What if cats had xyzzy?"])
+def test_a_loss_or_what_cannot_be_told_is_left_alone(world, asked):
+    assert suppose.read(world, asked) is None
+
+
+def test_who_can_do_something_new_is_banned_envied_and_no_longer_special(world):
+    ways = by_way(made(world, "whatif", "What if everyone could howl?"))
+    assert ways["not special"] == {"cats would no longer feel special"} and "people would howl in their sleep" in ways["asleep"]
+    assert ways["lessons"] and all(text.endswith("would take lessons in howling") and not text.startswith("cats") for text in ways["lessons"])
+    cats = by_way(made(world, "whatif", "What if cats could sleep in church?"))
+    assert "there" not in cats and "people would howl on the moon" in ways["there"] and all(text.endswith("from cats") for text in cats["lessons"]) and "contest" not in cats
+
+
+def test_what_somebody_has_all_of_a_sudden_is_used_like_any_other_thing(world):
+    one, none = (by_way(made(world, "whatif", asked)) for asked in ("What if cats had umbrellas?", "What if it rained honey?"))
+    assert "the umbrellas would be used as parachutes" in one["serves"] and all("umbrellas, too" in text for text in one.get("envy", ())) and all(" steal them " in text for text in one["stolen"])
+    assert all(" steal it " in text for text in none["stolen"]) and "envy" not in none
+
+
+def test_only_what_is_made_of_food_is_eaten(world):
+    moon, bed = (by_way(made(world, "whatif", asked)) for asked in ("What if the moon were made of chocolate?", "What if beds were made of litter?"))
+    assert "cats would eat the moon" in moon["eaten"] and "the moon would melt in the sun" in moon["undone"] and "people would have the moon for breakfast" in moon["breakfast"]
+    assert bed and {"eaten", "breakfast", "undone"}.isdisjoint(bed)
 
 
 # ---- questions, causes, improvements
@@ -375,6 +409,16 @@ def test_two_answers_about_like_things_or_in_the_same_words_are_alike(world):
 @pytest.mark.parametrize("a, b, part", [("nobody would lick stamps any more", "nobody would lick spoons any more", 5 / 6), ("a snail's tail", "the gardener's dream", 0.0), ("it hums and hums", "it hums", 1.0), ("", "a cat", 0.0)])
 def test_how_many_of_their_words_two_answers_share(a, b, part):
     assert phrases.shared(a, b) == phrases.shared(b, a) == part
+
+
+def test_words_of_the_question_are_no_sign_that_two_answers_are_alike(world, monkeypatch):
+    asked = frozenset().union(*map(phrases.forms, ("reduce", "the", "litter")))
+    one, other = "a kite that reduces litter by howling", "a crow that reduces litter by glowing"
+    assert phrases.shared(one, other) == 4 / 6 and phrases.shared(one, other, asked) == 2 / 4
+    monkeypatch.setattr(phrases, "WEIGHTS", {})
+    two = [Made(one, "f", (world.ids["kite"],), 1.0), Made(other, "f", (world.ids["crow"],), 1.0)]
+    strict = Mind(reach=10**9, strict=0.35, hold=0.5)
+    assert len(phrases.imagine(world, "so", two, strict)) == 1 and len(phrases.imagine(world, "so", two, strict, question="Develop ideas to reduce litter")) == 2
 
 
 def test_weights_are_read_from_a_table(tmp_path):

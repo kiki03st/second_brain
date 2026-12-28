@@ -27,7 +27,7 @@ def named(key: str) -> tuple[str, ...]:
 
 
 STUFFS, TWINS, COUNTED, SINGLE = (frozenset(named(k)) for k in ("stuffs", "twins", "counted", "single"))
-NO_ANIMALS, NO_PROPS, UNSEEN, HARM, BUSY = (frozenset(named(k)) for k in ("no_animals", "no_props", "unseen", "harm", "busy"))
+NO_ANIMALS, NO_PROPS, NO_TRADES, UNSEEN, HARM, BUSY = (frozenset(named(k)) for k in ("no_animals", "no_props", "no_trades", "unseen", "harm", "busy"))
 BUILT = frozenset(named("buildings"))
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
 PIECES = frozenset(("glass", "light", "iron"))  # stuffs that are one thing in a longer name: a wine glass, a traffic light
@@ -77,7 +77,7 @@ def cast(memory: Memory) -> tuple[int, ...]:
 @lru_cache(maxsize=8)
 def workers(memory: Memory) -> tuple[int, ...]:
     """Persons one is by trade: "she works as a …"."""
-    return tuple(i for w in memory.deeds("job", "") if (i := memory.ids.get(w)) and memory.freq[i] > 1.5 and memory.conc[i] > 3.4 and w not in UNSAID | PERSONS)
+    return tuple(i for w in memory.deeds("job", "") if (i := memory.ids.get(w)) and memory.freq[i] > 1.5 and memory.conc[i] > 3.4 and w not in UNSAID | PERSONS | NO_TRADES)
 
 
 def countable(memory: Memory, thing: int) -> str:

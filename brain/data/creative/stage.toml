@@ -187,6 +187,24 @@ filled = "bathtub elevator suitcase school_bus closet swimming_pool phone_booth 
 liquids = "honey lava milk ketchup chicken_soup quicksand maple_syrup"
 # where one would like to know how many of them there are
 where = "in the White House; at the North Pole; on the moon; at the bottom of the sea; in the queen's bedroom; in all of China; on the Titanic; in a haunted house"
+# said like trades, "he works as a", and none
+no_trades = """
+adventurer champion checker cutter elf fighter forger freshman gambler heavyweight hermit heroine hitter housewife junior mommy observer performer picker pioneer pitcher player proprietor protector provider robber ruler schoolboy shopper
+sophomore sportsman teenager thief thug trainee villain watchdog employee collaborator assistant aide aides understudy mistress matron
+"""
+# who puts up signs of what is forbidden, and where one would not expect what everybody can do all of a sudden
+notices = "library church museum hospital school bank zoo courthouse supermarket airport theater restaurant hotel castle palace prison bakery pharmacy casino swimming_pool cinema aquarium"
+odd_places = "in the White House; on the moon; at the bottom of the sea; in the queen's bedroom; in church; at the opera; in the bathtub; at the dentist; in a haunted house; at the zoo"
+# what one can do to somewhere, and about something
+going = "walk fly swim run drive climb travel jump crawl ride sail march hop"
+about = "talk speak think sing dream read write complain cry laugh joke lie argue whisper gossip"
+# stuffs that melt, break or dissolve, and what would happen to a thing of them
+melts = "chocolate cheese ice candy butter wax sugar jelly snow ice_cream margarine caramel fudge"
+breaks = "glass ice porcelain eggshell china chalk crackers toast"
+dissolves = "paper sugar soap candy cardboard bread salt newspaper"
+it_melts = "melt in the sun; have to be kept in the fridge; stick to everything"
+it_breaks = "break when somebody sneezes; have to be wrapped in blankets"
+it_dissolves = "dissolve in the rain; need an umbrella"
 # questions that need nothing but the thing: {it} is "a pencil", {them} "pencils"
 asked = """
 where do {them} go when they get lost; what did people do before there were {them}; what is the strangest thing anybody ever did with {it}; what would the world be like without {them};
@@ -221,6 +239,12 @@ reduce increase improve help save make develop create design invent build find p
 clean collect bring attract motivate persuade convince cut fix
 """
 # what is thrown away: for a purpose about it things may be made of what one can eat
+# how one would say it who wants it done
+plainer = """
+increase the use of: make people use more; encourage the use of: make people use more; promote the use of: make people use more; reduce the use of: make people use less; reduce the amount of: reduce;
+reduce the risk of: prevent; reduce the danger of: prevent; reduce the number of: reduce; improve the efficiency of: speed up; increase the efficiency of: speed up; improve the quality of: improve;
+increase the amount of: increase; raise awareness of: remind people of; raise awareness about: remind people of
+"""
 left_over = "litter waste garbage trash rubbish plastic packaging pollution recycling plate cup straw bag"
 # things that could do something useful while one uses them: the thing, ":", when that is
 carriers = """

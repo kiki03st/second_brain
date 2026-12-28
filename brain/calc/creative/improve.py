@@ -22,7 +22,8 @@ OPENING = frozenset("a the some develop find think design invent create make sug
 MENDED = 10  # so many things that have to do with a purpose are changed
 HAPPENS = 0.8  # what goes with the thing to be done, a pan with cooking, is as near as this
 OWN_PART = 0.42  # what is so near in meaning belongs to it anyway: legs to a bench
-SERVING = ("does", "runs on", "made of")  # changes of a thing that may serve a purpose; a bin as small as a pea serves none
+SERVING = ("does", "runs on", "made of", "with", "second job", "folds out", "big", "crossed")  # changes of a thing that may serve a purpose; a bin as small as a pea serves none
+PLAINER = tuple(tuple(x.split(": ")) for x in named("plainer"))
 FOR = frozenset("help encourage make let allow enable teach get motivate promote support".split())  # what comes after it is to be done
 AGAINST = frozenset("stop prevent avoid reduce fight discourage against lower".split())  # what comes after it is to be stopped
 VAGUE = frozenset("way idea amount number system use improve reduce increase help make develop people person space place city help public design risk source efficiency many can".split())
@@ -83,7 +84,8 @@ def plural_verb(voice: str) -> str:
 
 
 def aim(text: str) -> str:
-    """What is to be done, in the words of the purpose: "help blind people cook" of "Develop ideas to help blind people cook." """
+    """What is to be done, in the words of the purpose: "help blind people cook" of "Develop ideas to help blind people cook.", but said plainly:
+    who reduces the risk of accidents prevents accidents."""
     words = text.strip().rstrip(".!?").split()
     plain_ = [w.lower().strip(",;") for w in words]
     if plain_[:1] and plain_[0] not in named("purposes") or "to" in plain_ and not {"ideas", "ways", "designs", "things"}.isdisjoint(plain_[:plain_.index("to")]):
@@ -92,7 +94,8 @@ def aim(text: str) -> str:
     if not words or plain_[0] not in named("purposes"):
         return ""
     end = next((k for k, w in enumerate(plain_) if w == "and" and k > 1 and plain_[k + 1 : k + 2] and plain_[k + 1] in named("purposes")), len(words))
-    return " ".join([plain_[0], *words[1:end]]).rstrip(",;")
+    said = " ".join([plain_[0], *words[1:end]]).rstrip(",;")
+    return next((short + said[len(long):] for long, short in PLAINER if said.lower().startswith(long + " ")), said)
 
 
 def plainly(memory: Memory, word: str) -> int | None:

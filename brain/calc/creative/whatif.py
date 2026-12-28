@@ -6,18 +6,21 @@ design), what becomes of all that: there is no more of it or it has to be made o
 nobody does any more what one did with it, who worked with it looks for other work, its places become other places, its
 words are forgotten, and who did it does something else. Some of it takes two steps: no sugar, no cavities, no work for dentists. The
 last of it is guarded by somebody or worth a castle, comes from the moon, or people try to make it anew out of what looks like it.
+
+A sentence that tells of no loss, "everyone could fly", is left to `suppose.py`.
 """
 
 import math
 import random
+from collections.abc import Callable
 from functools import lru_cache
 
-from brain.calc.creative import uses
+from brain.calc.creative import suppose, uses
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import (ARTIFACT, BUILT, FOOD, NAMES, NATURE, NO_PROPS, PLANT, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
-                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tales, tied, with_it, workers)
+                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tales, tied, verbs, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
@@ -129,14 +132,25 @@ def stand_ins(memory: Memory, thing: int) -> list[tuple[float, int]]:
 
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
-    x = topic(memory, text)
-    if x is None:
-        return []
-    hang, out, weak = hangs(memory, x), [], frozenset(named("weak"))
-    rank = sorted(hang, key=lambda i: (-hang[i][0], i))
+    out: list[Made] = []
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
+
+    if (x := topic(memory, text)) is not None:
+        lost(memory, x, put, rng)
+    elif (new := suppose.read(memory, text)) is not None:
+        if new.how == "can" and new.who is None and new.act in memory.ids:  # nobody needs any more what was there for it
+            verb = memory.ids[new.act]
+            idle(memory, new.what, (verb,), meant(memory, new.what), {}, put, rng)
+        suppose.follows(memory, new, put, rng)
+    return out
+
+
+def lost(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) -> None:
+    """What follows when there is no more of it."""
+    hang, weak = hangs(memory, x), frozenset(named("weak"))
+    rank = sorted(hang, key=lambda i: (-hang[i][0], i))
 
     trades, beasts = workers(memory), animals(memory)
     for name, share in list(memory.deeds("brings", memory.texts[x]).items())[:12]:
@@ -182,6 +196,18 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     for i in [i for i in rank if i in beasts and hang[i][1] > SMALL][:10]:
         sure, near = hang[i]
         put("die out", f"{many(memory.texts[i])} would die out", (i,), sure, sure=sure, near=near)
+    idle(memory, x, deeds, there, hang, put, rng)
+    for i in [i for i in rank if i not in memory.things and i not in trades and memory.noun[i] > 0.7 and memory.conc[i] > 0 and hang[i][1] < 0.8 and i not in cast(memory)
+              and memory.texts[i] not in weak and not several(memory, i) and len(memory.out("pair", i)) < COMMON][:24]:
+        sure, near = hang[i]
+        put("lost word", f'nobody would know what the word "{memory.texts[i]}" means', (i,), sure, sure=sure, near=near)
+        put("lost word", f"children would ask what {an(memory.texts[i]) if counted(memory, i) else memory.texts[i]} was", (i,), 0.7 * sure,
+            sure=sure, near=near)
+
+
+def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float], hang: dict[int, tuple[float, float]], put: Callable[..., None], rng: random.Random) -> None:
+    """What becomes of the things, the persons and the places that were there for it."""
+    trades, beasts, rank = workers(memory), animals(memory), sorted(hang, key=lambda i: (-hang[i][0], i))
     first = sorted((i for i in there if i in memory.things), key=lambda i: (-there[i], i))[:16]
     things = first + [i for i in rank if i in memory.things and plain(memory, i) and i not in trades and i not in first and x not in memory.out("isa", i)][: 32 - len(first)]
     for k, i in enumerate(things):
@@ -214,13 +240,6 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             if k < 5:
                 put("new place", f"{many(memory.texts[i])} would be turned into {many(memory.texts[other])}", (i, other), sure * (1 - 0.1 * k), sure=sure, near=near,
                     meant=there.get(i, 0.0), far=far(memory, i, (other,)))
-    for i in [i for i in rank if i not in memory.things and i not in trades and memory.noun[i] > 0.7 and memory.conc[i] > 0 and hang[i][1] < 0.8 and i not in cast(memory)
-              and memory.texts[i] not in weak and not several(memory, i) and len(memory.out("pair", i)) < COMMON][:24]:
-        sure, near = hang[i]
-        put("lost word", f'nobody would know what the word "{memory.texts[i]}" means', (i,), sure, sure=sure, near=near)
-        put("lost word", f"children would ask what {an(memory.texts[i]) if counted(memory, i) else memory.texts[i]} was", (i,), 0.7 * sure,
-            sure=sure, near=near)
-    return out
 
 
 GONE = frozenset("no without nobody none longer lost lose gone stopped vanished disappeared ran".split())  # what is missing comes after it
@@ -230,20 +249,23 @@ VAGUE = frozenset("nobody none no-one more any sense ability need use result end
 
 def topic(memory: Memory, text: str) -> int | None:
     """What is gone: the word itself, or in a sentence the first noun after "no", "lost" and the like, else the first one. What one can do no
-    more goes by the noun of it: "to read" and "nobody could read" by "reading"."""
+    more goes by the noun of it: "to read" and "nobody could read" by "reading". A word that is more often a verb, "sleep", is taken for a
+    noun when there is no other. None where a sentence tells of no loss."""
     whole = memory.ids.get(" ".join(text.lower().split()))
     if whole is not None:
         return whole
-    words = tokens(text.lower().partition(" if ")[2] or text)
+    words = tokens(suppose.said(text))
+    if " " in text.strip() and suppose.LESS.isdisjoint(words):
+        return None
     after = next((k for k, w in enumerate(words) if w in GONE), -1)
-    for rest in (words[after + 1:], words):
+    for least, rest in ((0.3, words[after + 1:]), (0.1, words[after + 1:]), (0.3, words)):
         for before, w in zip([""] + rest, rest):
             if w in GRAMMAR or w in VAGUE:
                 continue
-            deed = next((i for form in (f"{w}ing", f"{w[:-1]}ing") if (i := memory.ids.get(form)) is not None), None)
+            deed = next((i for verb in verbs(w) for form in (f"{verb}ing", f"{verb[:-1]}ing") if (i := memory.ids.get(form)) is not None), None)
             if before in CAN and deed is not None:
                 return deed
             i = noun(memory, w)
-            if i is not None and memory.noun[i] > 0.3 and w not in ("needed", "wanted", "used"):
+            if i is not None and memory.noun[i] > least and w not in ("needed", "wanted", "used", "longer"):
                 return i
     return None

@@ -10,7 +10,7 @@ These are answered with sentences, in English, which is what the memory was made
 
     python -m brain create so 큰                     what is so, said unusually
     python -m brain create next "When I opened my closet"        how it goes on
-    python -m brain create whatif 잠                 what if there were no more of it; or a whole question in English
+    python -m brain create whatif 잠                 what if there were no more of it; or a whole question in English: "What if cats could talk?"
     python -m brain create ask 연필                  questions about a thing
     python -m brain create why "The river has turned red"        why that may be
     python -m brain create improve 우산              the thing made better; or inventions for a purpose in English

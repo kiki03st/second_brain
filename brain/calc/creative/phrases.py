@@ -3,8 +3,9 @@
 What a pillow could be used as is one word, and so is what is as soft as a pillow. "What if nobody had to sleep any more" wants a
 sentence. Each kind of question makes its own candidates (`Made`); how they are searched, judged, valued and left is for all of
 them the one way of `think`. A way is a frame here, and two answers are alike when they are about like things or say it in the same
-words: "nobody would lick stamps any more" after "nobody would lick spoons any more" is hardly another idea. How well a candidate makes
-sense and how original it is comes from its clues, by weights learned from marks (`tools/learn_frames.py`).
+words: "nobody would lick stamps any more" after "nobody would lick spoons any more" is hardly another idea. What an answer only says again
+of the question tells nothing: every design for less litter speaks of less litter. How well a candidate makes sense and how original it is
+comes from its clues, by weights learned from marks (`tools/learn_frames.py`).
 """
 
 import math
@@ -15,8 +16,9 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 
 from brain.calc.creative.memory import Memory
+from brain.calc.creative.stage import verbs
 from brain.calc.creative.think import TASTE, Mind, Task, soft, think
-from brain.calc.creative.words import LISTS, tokens
+from brain.calc.creative.words import LISTS, singulars, tokens
 
 
 @dataclass(frozen=True)
@@ -61,27 +63,33 @@ def weighed(kind: str, what: str, made: Made) -> float:
 
 
 @lru_cache(maxsize=65536)
-def said_in(text: str) -> Counter[str]:
-    """Its words but for the articles."""
-    return Counter(w for w in tokens(text) if w not in ("a", "an", "the"))
+def forms(word: str) -> frozenset[str]:
+    """The word and whatever it could be a form of: "improves" and "improving" are of "improve"."""
+    return frozenset((word, *singulars(word), *verbs(word)))
 
 
-def shared(a: str, b: str) -> float:
+@lru_cache(maxsize=65536)
+def said_in(text: str, asked: frozenset[str] = frozenset()) -> Counter[str]:
+    """Its words but for the articles and those that were in the question, in whatever form."""
+    return Counter(w for w in tokens(text) if w not in ("a", "an", "the") and asked.isdisjoint(forms(w)))
+
+
+def shared(a: str, b: str, asked: frozenset[str] = frozenset()) -> float:
     """The share of the shorter one's words that the other has too."""
-    x, y = said_in(a), said_in(b)
+    x, y = said_in(a, asked), said_in(b, asked)
     return (x & y).total() / max(1, min(x.total(), y.total()))
 
 
-def alike(memory: Memory, a: Made, b: Made) -> float:
-    """How much two answers are one idea, 0 to 1."""
+def alike(memory: Memory, a: Made, b: Made, asked: frozenset[str] = frozenset()) -> float:
+    """How much two answers to a question with these words are one idea, 0 to 1."""
     if a.text == b.text:
         return 1.0
     near = max((max(0.0, (memory.near(x, y) - 0.4) / 0.6) if x != y else 1.0 for x in a.parts for y in b.parts), default=0.0)
-    return max(near, shared(a.text, b.text))
+    return max(near, shared(a.text, b.text, asked))
 
 
 def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
-            enough: int | None = None, cut: Collection[str] = ()) -> list[Answer]:
+            enough: int | None = None, cut: Collection[str] = (), question: str = "") -> list[Answer]:
     """Answers in the order they are said."""
     every = {n: m for n, m in enumerate(sorted({m.text: m for m in made}.values(), key=lambda m: m.text), 1)}
     ways: dict[str, dict[int, float]] = {}
@@ -90,6 +98,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
     if mind.own is not None:  # what comes easily to this mind makes the phrases about it come easily
         own = {n: math.prod(mind.own.get(p, 1.0) for p in m.parts) ** (1 / max(1, len(m.parts))) for n, m in every.items()}
         mind = replace(mind, own=own)
-    task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), lambda a, b: alike(memory, every[a], every[b]),
-                works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b]))
+    asked = frozenset().union(*map(forms, tokens(question)))
+    same = lambda a, b: alike(memory, every[a], every[b], asked)
+    task = Task(ways, lambda n: weighed(kind, "sense", every[n]) * weighed(kind, "worth", every[n]), same, works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE, worn=same)
     return [Answer(f.time, every[f.word], weighed(kind, "sense", every[f.word]), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

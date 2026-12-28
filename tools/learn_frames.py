@@ -42,7 +42,10 @@ CUES = {
         When the farmer fed the cows...; In the middle of the night...; When the dentist opened my mouth...; My sister wrote me a letter to tell me...; When we got to the beach...; At the zoo we...; When the snow melted...;
         When I put on my shoes...; The king sat down and...; When the orchestra began to play...; When I opened the fridge...; On the first day of the vacation we...; The waiter came to tell us...; When the plane landed...;
         When my grandfather was fishing...; At the hospital they...; When the wind blew...; When I was in the bathtub...""",
-    "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain",
+    "whatif": "rain;music;electricity;hair;snow;glass;doors;paper;birds;wheels;salt;shoes;night;sugar;trees;telephones;plastic;color;wind;beds;fire;cars;cats;windows;the ability to sing;the ability to laugh;school;milk;iron;clothes;the ability to smell;the ability to dream;memory;fear;time;pain;"
+              "What if cats could talk?;What if everyone could fly?;What if trees could walk?;What if clouds had strings attached to them?;What if dogs had wings?;What if people had tails?;What if the moon were made of cheese?;"
+              "What if umbrellas were made of glass?;What if shoes were made of paper?;What if it rained chocolate?;What if everyone had to walk backwards?;What if dogs ruled the world?;What if people were invisible?;"
+              "What if pencils could think?;What if houses were made of bread?;What if cars had legs?",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
         The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The lake is boiling.; The teacher never speaks.; The trees in the park are getting smaller.; The moon looks bigger every night.;
@@ -98,6 +101,8 @@ def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collecti
 
 def question(kind: str, cue: str, way: str) -> tuple[str, str]:
     """What the raters are told was asked: the kind by its name in `bench/cr_sense.py`, and the question."""
+    if kind == "whatif" and " if " in cue:
+        return "what if", cue
     if kind == "whatif":
         return "what if", f"What would be the result if everyone suddenly lost {cue}?" if cue.startswith("the ability") else f"What would be the result if there were no more {cue}?"
     if kind == "improve" and not way.startswith("goal"):

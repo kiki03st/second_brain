@@ -27,4 +27,4 @@ MAKERS: dict[str, Callable[[Memory, str, random.Random], list[phrases.Made]]] = 
 def imagine(memory: Memory, kind: str, cue: str, mind: Mind, time: float = math.inf, rng: random.Random | None = None, enough: int | None = None,
             cut: Collection[str] = ()) -> list[phrases.Answer]:
     """Answers in the order they are said. Without `rng` the same is made up whenever the same is asked."""
-    return phrases.imagine(memory, kind, MAKERS[kind](memory, cue, rng or random.Random(f"{kind} {cue}")), mind, time, rng, enough, cut)
+    return phrases.imagine(memory, kind, MAKERS[kind](memory, cue, rng or random.Random(f"{kind} {cue}")), mind, time, rng, enough, cut, cue)

@@ -75,6 +75,8 @@ def doubles(verb: str) -> bool:
 
 def ends(verb: str, end: str) -> str:
     """The verb with -ed or -ing."""
+    if verb == "be":
+        return verb + end
     if verb.endswith("ie") and end == "ing":
         return verb[:-2] + "ying"
     if verb.endswith("e") and not verb.endswith(("ee", "ye", "oe")) or verb.endswith(("ee", "ye", "oe")) and end == "ed":

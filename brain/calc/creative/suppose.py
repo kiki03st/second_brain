@@ -1,0 +1,186 @@
+"""What if something were so that never was: "cats could talk", "clouds had strings", "the moon were made of cheese".
+
+What follows comes in frames by hand (source: design). Where somebody can do what they never could, there are signs against it, others take
+lessons in it, a championship is held, it is done where nobody would expect it, and who could always do it feels special no longer.
+Where something has what it never had, that serves as something, is pulled or washed by somebody, becomes a trade, is forbidden, and
+others want it, too. What is made of something else is eaten, melts or breaks, is made by other people and is sold beside other things. Who
+does what, what goes with what and what else a thing could serve as comes from the memory.
+
+`read` tells which of the three a sentence is. One that tells of a loss belongs to `whatif.py`.
+"""
+
+import random
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from brain.calc.creative import uses
+from brain.calc.creative.forms import VERB, doing, many
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.stage import FOOD, acts, animals, around, big, cast, countable, counted, far, heads, known, more, named, one, plain, root, some, tied, with_it, workers
+from brain.calc.creative.think import IDEAL
+from brain.calc.creative.words import GRAMMAR, PERSONS, tokens
+
+LESS = frozenset(  # one of them is in every loss
+    "no without nobody none longer lost lose gone stopped vanished disappeared ran not never cannot cant couldnt nothing cut half less fewer stop stops ended died dead extinct missing empty broke broken banned forbidden illegal unable".split())
+WHERE = frozenset("in on at under over through into".split())  # an act with one of them is somewhere already
+JUST = frozenset("suddenly all also now ever really just always only".split())
+CAN = re.compile(r"\b(?:could|can|had to|have to|must|(?:was|were|are|is|became) able to|learned to|learnt to|knew how to)\b")
+HAS = re.compile(r"\b(?:had|have|has|grew|got|wore|came with|(?:was|were) full of|(?:was|were) covered (?:in|with)|it (?:rained|snowed|hailed))\b")
+MADE = re.compile(r"\b(?:(?:was|were|is|are) )?made (?:out )?of\b")
+IS = re.compile(r"\b(?:was|were|is|are)\b")
+
+
+@dataclass(frozen=True)
+class New:
+    """What is new: how ("can", "has", "made"), of whom or what (nobody in particular: everybody), and what: the word for doing it, the thing one has or
+    the stuff. The act is what is done, in the words of the question."""
+
+    how: str
+    who: int | None
+    what: int
+    act: str = ""
+    several: bool = False  # does the question speak of more than one of what one has?
+
+
+def said(text: str) -> str:
+    """What comes after the "if" of a question, or all of it."""
+    return text.lower().partition(" if ")[2] or text.lower()
+
+
+def read(memory: Memory, text: str) -> New | None:
+    """What a sentence supposes, or None where it cannot be told or something is lost."""
+    text = said(text)
+    if not LESS.isdisjoint(tokens(text)):
+        return None
+
+    def last(part: str) -> int | None:
+        return next((i for i in reversed(heads(memory, part)) if memory.texts[i] not in PERSONS and memory.conc[i] > 4), None)
+
+    def first(part: str) -> int | None:
+        return next((i for i in heads(memory, part) if memory.texts[i] not in PERSONS), None)
+
+    if m := MADE.search(text):
+        x, stuff = last(text[: m.start()]), next((memory.ids[w] for w in tokens(text[m.end():]) if w in memory.ids and w not in GRAMMAR), None)
+        return New("made", x, stuff) if x is not None and stuff is not None and x != stuff else None
+    if (m := CAN.search(text)) and (act := done(memory, text[m.end():])) and not act[0].startswith("have "):
+        return New("can", last(text[: m.start()]), act[1], act[0])
+    if m := HAS.search(text):
+        got = first(text[m.end():])
+        if got is None or memory.conc[got] <= 4.2:
+            return None
+        return New("has", last(text[: m.start()]), got, several=not re.search(rf"\b{re.escape(memory.texts[got])}\b", text))
+    who = last(text)
+    if (m := IS.search(text)) and (act := done(memory, "be" + text[m.end():])) and ((who := last(text[: m.start()])) is None or who in cast(memory)):
+        return New("can", who, act[1], act[0])
+    words = tokens(text)
+    for k, w in enumerate(words[1:], 1):
+        verb = root(memory, w)
+        if w in VERB or w.endswith("ed") and verb is not None and memory.texts[verb] != w:
+            act = done(memory, " ".join([memory.texts[verb], *words[k + 1:]]))
+            return New("can", last(" ".join(words[:k])), act[1], act[0]) if act else None
+    return None
+
+
+def done(memory: Memory, text: str) -> tuple[str, int] | None:
+    """The act at the beginning of a text, "read minds", and the word for it: reading, or what one is: invisible."""
+    words = [w for w in tokens(text) if w not in JUST][:6]
+    if not words or words[0] != "be" and (words[0] in GRAMMAR or words[0] not in memory.ids):
+        return None
+    if words[0] == "be":
+        what = next((memory.ids[w] for w in reversed(words[1:]) if w in memory.ids and w not in GRAMMAR), None)
+    else:
+        what = next((i for form in (doing(words[0]), words[0]) if (i := memory.ids.get(form)) is not None), None)
+    return (" ".join(words), what) if what is not None else None
+
+
+def follows(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) -> None:
+    {"can": able, "has": has, "made": made_of}[new.how](memory, new, put, rng)
+
+
+def able(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) -> None:
+    folk, act, verb, x = new.who is None, new.act, new.act.partition(" ")[0], new.what
+    who, what = "people" if folk else more(memory, new.who), doing(act)
+    banned = f"no {what}" if folk else f"no {what} {who}" if verb == act else f"no {who} {what}"
+    for i in known(memory, named("notices")):
+        put("sign", f'the {memory.texts[i]} would put up signs that say "{banned}"', (i,), 0.4, far=far(memory, i, (x,)))
+    does = {i: min(1.0, w / 5) for name, w in memory.deeds("doer", verb).items() if (i := memory.ids.get(name)) is not None} if verb == act else {}
+    for w in some(rng, [w for w in cast(memory) if w not in does and w != new.who], 24):
+        them, clues = more(memory, w), {"tie": tied(memory, w, x), "far": far(memory, w, (x,))}
+        put("lessons", f"{them} would take lessons in {what}{'' if folk else f' from {who}'}", (w,), 0.35, **clues)
+        if folk:
+            put("contest", f"there would be a world championship in {what} for {them}", (w,), 0.3, **clues)
+    for i, w in sorted(does.items(), key=lambda kv: (-kv[1], kv[0])):
+        if i in cast(memory) and w >= 0.4 and i != new.who:
+            put("not special", f"{more(memory, i)} would no longer feel special", (i,), w, sure=w)
+    for where in named("odd_places") if WHERE.isdisjoint(act.split(" ")) else ():
+        put("there", f"{who} would {act} {where}", known(memory, where.split(" ")[-1:]), 0.25)
+    put("asleep", f"{who} would {act} in their sleep", (), 0.3)
+    if verb in named("going") and verb == act:
+        for where in [*named("abroad"), *some(rng, [f"the {r}" for r in named("rooms")], 8)]:
+            put("away", f"{who} would {act} to {where}", known(memory, where.split(" ")[-1:]), 0.3)
+    if verb in named("about") and verb == act and not folk:
+        there = {i: w for i, w in around(memory, new.who).items() if counted(memory, i)}
+        for i in sorted(there, key=lambda i: (-there[i], i))[:12]:
+            put("about", f"{who} would {act} about {more(memory, i)} all day", (i,), there[i], sure=there[i])
+    if not folk:
+        trade(memory, x, 16, lambda i, near: put("new trade", f"{who} would find work as {more(memory, i)}", (i,), near, near=near))
+
+
+def trade(memory: Memory, x: int, n: int, put: Callable[[int, float], None]) -> None:
+    """The trades nearest to it."""
+    fit = {i: max(0.0, memory.near(i, x)) for i in workers(memory)}
+    for i in sorted(fit, key=lambda i: (-fit[i], i))[:n]:
+        put(i, fit[i])
+
+
+def siblings(memory: Memory, x: int, n: int) -> list[tuple[float, int]]:
+    """Things or animals of its kind, the nearest first."""
+    of = animals(memory) if x in animals(memory) else tuple(i for i, cat in memory.cat.items() if cat == memory.cat[x] and memory.noun[i] > 0.7 and memory.freq[i] > 1.8 and memory.conc[i] > 4.2 and counted(memory, i))
+    return sorted(((near, i) for i in of if i != x and 0.3 < (near := memory.near(x, i)) < 0.8), key=lambda g: (-g[0], g[1]))[:n]
+
+
+def has(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) -> None:
+    y, x = new.what, new.who
+    mass = countable(memory, y) == "mass" and not new.several
+    them, it = many(memory.texts[y]) if new.several else more(memory, y), "it" if mass else "them"
+    for idea in uses.imagine(memory, y, IDEAL["uses"], enough=20):
+        other = memory.ids[idea.thing]
+        to = one(memory, other) if mass else more(memory, other)
+        put("serves", f"the {them} would be used as {to}", (y, other), 0.6, works=uses.sure(memory, y, other), new=idea.worth)
+    for fit, verb in [x for x in acts(memory, y) if " " not in x[1]][:12]:
+        does = [i for name in memory.deeds("doer", verb) if (i := memory.ids.get(name)) is not None and i in cast(memory) and i != x]
+        for w in some(rng, does or cast(memory), 3):
+            put("others do", f"{more(memory, w)} would {with_it(verb, f'the {them}')}", (w, *known(memory, [verb])), fit, fit=fit, tie=tied(memory, w, y), far=far(memory, w, (y,)))
+        put("forbidden", f"it would be forbidden to {with_it(verb, f'the {them}')}", known(memory, [verb]), 0.6 * fit, fit=fit)
+        trade(memory, y, 2, lambda i, near: put("for a living", f"{more(memory, i)} would {with_it(verb, f'the {them}')} for a living", (i, *known(memory, [verb])), fit * near, fit=fit, near=near))
+    for near, i in siblings(memory, x, 14) if x is not None else ():
+        put("envy", f"{more(memory, i)} would want {them}, too", (i,), near, near=near)
+    for w in some(rng, cast(memory), 12):
+        put("stolen", f"{more(memory, w)} would steal {it} at night", (w,), 0.3, tie=tied(memory, w, y), far=far(memory, w, (y,)))
+
+
+def made_of(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) -> None:
+    x, stuff = new.who, new.what
+    y = memory.texts[stuff]
+    food = memory.cat[stuff] == FOOD or y in named("eaten")
+    lone = memory.texts[x] in named("lone")  # there is one of it for all
+    them = f"the {memory.texts[x]}" if lone else more(memory, x)
+    tie = {w: tied(memory, w, stuff) for w in cast(memory)}
+    fond = sorted((w for w in tie if tie[w] > 0.2), key=lambda w: (-tie[w], w))[:10]
+    for w in dict.fromkeys(fond + some(rng, cast(memory), 8)) if food else ():
+        put("eaten", f"{more(memory, w)} would eat {them}", (w,), 0.3 + 0.5 * tie[w], tie=tie[w], far=far(memory, w, (x,)))
+        if lone or big(memory, x):
+            put("moved in", f"{more(memory, w)} would move {'to' if lone else 'into'} {them}", (w,), 0.3 + 0.5 * tie[w], tie=tie[w], far=far(memory, w, (x,)))
+    if food:
+        put("breakfast", f"people would have {them} for breakfast", (), 0.4)
+    for ends in (e for key in ("melts", "breaks", "dissolves") if y in named(key) for e in named(f"it_{key}")):
+        put("undone", f"{them} would {ends}", known(memory, ends.split(" ")[-1:]), 0.5)
+    trade(memory, stuff, 8, lambda i, near: put("other makers", f"{more(memory, i)} would {'repair' if lone else 'make'} {them}", (i,), near, near=near))
+    beside = {i: min(1.0, w / 0.1) for i, w in memory.out("assoc", stuff).items() if i != x and plain(memory, i) and memory.near(stuff, i) > 0.3}
+    for i in sorted(beside, key=lambda i: (-beside[i], i))[:10]:
+        other = more(memory, i) if counted(memory, i) else memory.texts[i]
+        if lone:
+            put("brought", f"astronauts would bring {other} to {them}", (i,), beside[i], sure=beside[i])
+        elif not big(memory, x):
+            put("beside", f"shops would sell {them} next to the {other}", (i,), beside[i], sure=beside[i])
