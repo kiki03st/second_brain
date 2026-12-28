@@ -141,7 +141,7 @@ def test_the_engine_is_held_against_people_by_the_raters_that_know_people(lists)
     found = creative_kinds.measure("built")["why"]
     assert found["raters of sense that count"] == ["good"] and found["people's own answers more often than spoilt ones"]["blind"][0] == 0
     assert found["sense"]["people"] == 0.95 and found["sense"]["thinker"] == 0.5 and found["sense"]["difference"][0] == -0.45
-    assert found["frames"] == {"a frame": 20} and found["answers"] == {"people": 40, "thinker": 20}
+    assert found["frames"] == {"a frame": 20} and found["answers"] == {"people": 40, "thinker": 20, "thinker's, by question": [10, 10]}
 
 
 def test_what_is_good_is_read_by_the_published_judge_and_by_the_raters_apart(lists):
@@ -166,6 +166,15 @@ def test_a_rater_that_says_yes_to_all_is_read_where_it_tells_people_from_spoilt_
     mild = {creative_kinds.key(x): 3.0 if x["whose"] == "spoilt" else 5.0 for x in lines}
     assert creative_kinds.point(kind, mild) == 3.0
     assert creative_kinds.point(kind, {k: x - 4 for k, x in mild.items()}) == 0.0
+
+
+def test_a_question_without_an_answer_counts_as_one_without_a_good_answer(lists):
+    line = lambda q, whose, good: {"kind": "questions", "question": q, "answer": f"{q} {whose} {good}", "whose": whose, "good": good}
+    kind = creative_kinds.Kind([line(q, "people", good) for q in ("a bed", "a cup") for good in (0.0, 1.0)] + [line("a bed", "thinker", 1.0), line("a bed", "first", 1.0)])
+    found = kind.good(lambda x: x["good"])
+    assert found["people"] == 0.5 and found["thinker"] == 0.5 and found["by question"] == [0.5, -0.5]
+    assert found["first to mind"]["by question"] == [0.0, 0.0]
+    assert kind.pair(lambda x: x["good"])["by question"] == [0.5], "how original its answers are cannot be told where there are none"
 
 
 def test_a_story_put_together_from_several_has_a_sentence_of_each_from_its_place():
@@ -312,6 +321,11 @@ def test_the_interval_goes_over_the_beginnings():
     rows = [{"question": q, "five": float(k % 2 if q == "a" else 1)} for q in "ab" for k in range(10)]
     middle, low, high = bench.over(rows, "five")
     assert middle == 0.75 and low == 0.5 and high == 1.0
+
+
+def test_a_beginning_without_a_drawing_counts_against_the_engine():
+    rows = [{"question": "a", "five": 1.0}]
+    assert bench.over(rows + bench.empty(rows, "ab"), "five")[0] == 0.5 and bench.empty(rows, "a") == []
 
 
 def test_the_verdict_on_the_drawings_goes_by_the_lower_ends():

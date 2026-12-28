@@ -93,6 +93,14 @@ def test_a_judge_says_yes_to_what_belongs_and_counts_what_is_less_expected_than_
     assert got["bits a note"] == {"people": 3.0, "thinker": 3.25, "first": 0.0, "moved": 9.0} and got["by way"] == {"moved": [2, 1.0], "backwards": [1, 0.0], "upside down": [1, 1.0]}
 
 
+def test_a_bar_nobody_goes_on_from_counts_as_one_without_a_good_answer():
+    judge = type("Judge", (), {"belongs": lambda self, a, some: [1.0 for _ in some], "bits": lambda self, a, b: b[0][0]})()
+    lists = lambda *mine: {"people": [((2, 1),), ((4, 1),)], "thinker": list(mine), "first": [((3, 1),)], "moved": [((9, 1),)]}
+    got = creative_tunes.judged(judge, [{"first bar": UP, "ways": ["moved"], "lists": lists(((5, 1),))}, {"first bar": DOWN, "ways": [], "lists": lists()}])
+    assert got["belongs"]["thinker"] == 0.5 and got["belongs"]["people"] == 1.0 and got["good"]["thinker"] == 0.5
+    assert got["bits a note"]["thinker"] == 5.0 and creative_tunes.averaged([], 2) is None
+
+
 def test_songs_are_read_without_the_collections_that_do_not_want_to_be(tmp_path):
     song = lambda task, dataset, body: json.dumps({"task": task, "dataset": dataset, "input": f"L:1/8\nM:4/4\nK:C\n{body}\n"})
     rows = [song("cataloging", "KernScores", "CDEF GABc | cBAG FEDC |"), song("cataloging", "The Session", "CCGG AAG2 | FFEE DDC2 |"), song("cataloging", "Meertens Tune Collections", "EEFG GFED | CCDE EDD2 |"), song("variation", "KernScores", "GABc cBAG | FEDC DEC2 |")]

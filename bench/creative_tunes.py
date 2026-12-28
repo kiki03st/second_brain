@@ -17,7 +17,6 @@ those for words and drawings.
 import argparse
 import gzip
 import json
-import math
 import random
 import re
 import sys
@@ -187,8 +186,8 @@ def questions(part: str) -> dict[Tune, list[Tune]]:
 
 
 def shares(found: list[dict], a: str, b: str, what: str) -> dict:
-    """How often in each list, by question, and by how much more often in the first."""
-    mean = lambda some, name: sum(sum(x[what][name]) / len(x[what][name]) for x in some) / len(some)
+    """How often in each list, by question, and by how much more often in the first. Who has no answer to a question has no good one."""
+    mean = lambda some, name: sum(sum(said) / len(said) if (said := x[what][name]) else 0.0 for x in some) / len(some)
     apart = lambda some: mean(some, a) - mean(some, b)
     return {a: round(mean(found, a), 3), b: round(mean(found, b), 3), "difference": [round(apart(found), 3), *spread(found, apart)]}
 
@@ -230,7 +229,7 @@ def judged(judge: Judge, some: list[dict]) -> dict:
         "good": shares(found, "thinker", "people", "good"),
         "good, beside the first to mind": shares(found, "thinker", "first", "good"),
         "people's own beside moved ones": shares(found, "people", "moved", "belongs"),
-        "bits a note": {name: round(sum(sum(x["bits"][name]) / len(x["bits"][name]) for x in found) / len(found), 2) for name in ("people", "thinker", "first", "moved")},
+        "bits a note": {name: averaged([sum(bits) / len(bits) for x in found if (bits := x["bits"][name])], 2) for name in ("people", "thinker", "first", "moved")},
         "by way": by_way(some, found),
     }
 
@@ -249,14 +248,18 @@ def read(part: str, mind: Mind = IDEAL["tune"]) -> dict:
     got = {name: judged(Judge(name), some) for name in JUDGES}
     return {
         "first bars": len(some), "people's answers": sum(len(x["lists"]["people"]) for x in some), "answers": round(sum(len(x["lists"]["thinker"]) for x in some) / len(some), 1),
-        "two answers alike": {name: round(sum(like(x["lists"][name]) for x in some) / len(some), 3) for name in ("people", "thinker", "first")},
+        "two answers alike": {name: averaged([like(x["lists"][name]) for x in some if len(x["lists"][name]) > 1], 3) for name in ("people", "thinker", "first")},
         **got, "criteria": criteria(got),
     }
 
 
 def like(some: Sequence[Tune]) -> float:
     pairs = [tune.alike(a, b) for k, a in enumerate(some) for b in some[:k]]
-    return sum(pairs) / len(pairs) if pairs else math.nan
+    return sum(pairs) / len(pairs)
+
+
+def averaged(some: Sequence[float], places: int) -> float | None:
+    return round(sum(some) / len(some), places) if some else None
 
 
 def main() -> int:

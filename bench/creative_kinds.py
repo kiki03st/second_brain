@@ -13,7 +13,7 @@ A rater sees the task and one answer and not whose it is. For sense it counts on
 spoilt ones: people's answers to another question of that kind, and for stories and poems also what is put together from pieces of several.
 One that says yes to nearly all lines of a kind, or to hardly any, is read at the point where it tells people's own from the spoilt ones best.
 For originality it counts only where its marks go with those that people gave the answers. An answer is good that makes sense and is more
-original than people's mean answer to the question. The published judge learned from marks of people and taught the engine, the raters did neither,
+original than people's mean answer to the question. Where the thinker has no answer to a question it counts as if none were good. The published judge learned from marks of people and taught the engine, the raters did neither,
 so what is good is read twice, by the one and by the others, and a criterion is met only when both say so. Beside the thinker stands what comes to
 mind first: the same phrases without its judge and without its value.
 """
@@ -126,23 +126,25 @@ class Kind:
         self.lines = lines
         self.questions = sorted({x["question"] for x in lines if x["whose"] == "people"})
 
-    def of(self, whose: str, value: Callable[[dict], float]) -> list[list[float]]:
-        return [[value(x) for x in self.lines if x["whose"] == whose and x["question"] == q] for q in self.questions]
+    def of(self, whose: str, value: Callable[[dict], float], silent: float | None = None) -> list[list[float]]:
+        """The answers to every question by their value. Who has none to a question gets `silent` for it, if that is given."""
+        rows = [[value(x) for x in self.lines if x["whose"] == whose and x["question"] == q] for q in self.questions]
+        return rows if silent is None else [v or [silent] for v in rows]
 
-    def share(self, whose: str, value: Callable[[dict], float]) -> float:
-        return round(statistics.fmean(statistics.fmean(v) for v in self.of(whose, value) if v), 3)
+    def share(self, whose: str, value: Callable[[dict], float], silent: float | None = None) -> float:
+        return round(statistics.fmean(statistics.fmean(v) for v in self.of(whose, value, silent) if v), 3)
 
-    def pair(self, value: Callable[[dict], float], one: str = "thinker", other: str = "people") -> dict:
+    def pair(self, value: Callable[[dict], float], one: str = "thinker", other: str = "people", silent: float | None = None) -> dict:
         """What each has on the mean, and by how much the first has more: the answers to every question drawn anew, and question by question."""
-        mine, theirs = ([v for v in self.of(whose, value) if v] for whose in (one, other))
+        mine, theirs = ([v for v in self.of(whose, value, silent) if v] for whose in (one, other))
         mean = lambda rows, pick: statistics.fmean(statistics.fmean(pick(v)) for v in rows)
-        return {other: self.share(other, value), one: self.share(one, value), "difference": spread(lambda pick: mean(mine, pick) - mean(theirs, pick)),
-                "by question": [round(statistics.fmean(a) - statistics.fmean(b), 3) for a, b in zip(self.of(one, value), self.of(other, value)) if a and b]}
+        return {other: self.share(other, value, silent), one: self.share(one, value, silent), "difference": spread(lambda pick: mean(mine, pick) - mean(theirs, pick)),
+                "by question": [round(statistics.fmean(a) - statistics.fmean(b), 3) for a, b in zip(self.of(one, value, silent), self.of(other, value, silent)) if a and b]}
 
     def good(self, value: Callable[[dict], float]) -> dict:
-        """The thinker beside people, and beside what comes to mind first."""
-        first = {"first to mind": self.pair(value, other="first")} if any(x["whose"] == "first" for x in self.lines) else {}
-        return self.pair(value) | first
+        """The thinker beside people, and beside what comes to mind first. Of a question that it has no answer to none is good."""
+        first = {"first to mind": self.pair(value, other="first", silent=0.0)} if any(x["whose"] == "first" for x in self.lines) else {}
+        return self.pair(value, silent=0.0) | first
 
 
 def key(x: dict) -> Asked:
@@ -230,9 +232,9 @@ def measure(part: str) -> dict:
         found = {judge: originality(kind, said, works) for judge, said in original.items()}
         fit = [judge for judge, x in found.items() if judge != JUDGE and x["with people's marks"] and x["with people's marks"][1] > 0]
         out[name] = {
-            "questions": len(kind.questions), "answers": {"people": sum(x["whose"] == "people" for x in kind.lines), "thinker": len(own)},
+            "questions": len(kind.questions), "answers": {"people": sum(x["whose"] == "people" for x in kind.lines), "thinker": len(own), "thinker's, by question": [sum(x["question"] == q for x in own) for q in kind.questions]},
             "raters of sense that count": count, "people's own answers more often than spoilt ones": apart, "read at": {rater: round(x, 2) for rater, x in least.items()},
-            "sense": kind.good(works) if works else None, "sense by rater, people and thinker": {rater: [kind.share("people", f), kind.share("thinker", f)] for rater, f in yes.items()},
+            "sense": kind.good(works) if works else None, "sense by rater, people and thinker": {rater: [kind.share("people", f), kind.share("thinker", f, silent=0.0)] for rater, f in yes.items()},
             "judges of originality": found, "raters of originality that count": fit,
             "good by the published judge": found[JUDGE]["good"] if JUDGE in found else None,
             "good by the raters": together(kind, [original[judge] for judge in fit], works) if fit and works else None,

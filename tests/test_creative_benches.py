@@ -1522,6 +1522,15 @@ def test_ideas_are_held_against_answers_by_whether_they_work_and_how_original_th
     assert good.criteria(got)["works as often as people's answers"]
 
 
+def test_an_object_the_engine_has_no_idea_for_counts_as_one_with_none_that_works(good):
+    good.draw(None)  # the engine before has a hat for the brick and nothing for the stone
+    key = mark_good(good, lambda k: any(s == "the engine before" for s, _ in k["from"]), lambda k: 1.0)
+    rows = good.by_source(key, [[(1.0, 0.0) if any(s == "the engine before" for s, _ in k["from"]) else (0.0, 0.0) for k in key]], good.judged())
+    assert [x[0] for x in rows["the engine before"]["brick"]] == [1.0] and rows["the engine before"]["stone"] == [(0.0, 0.0, 0.0)] * good.OWN
+    none = good.by_source([k | {"from": [x for x in k["from"] if x[0] != "the engine before"]} for k in key], [[(0.0, 0.0)] * len(key)], good.judged())
+    assert not none["the engine before"], "it was not asked at all"
+
+
 def test_the_verdict_on_the_uses_goes_by_the_ends_of_the_intervals(good):
     ours = lambda works, both: {"minus people": {"thinker": {"works": [0.0, works, 0.1], "works and is more original than people's mean answer": [0.1, both, 0.2]}}}
     picks = {"without the judge": [0.1, 0.01, 0.2], "all things people named": [0.1, 0.02, 0.2]}

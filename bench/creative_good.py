@@ -115,7 +115,8 @@ def judged() -> dict[tuple[str, str], float]:
 
 
 def by_source(key: Sequence[dict], raters: Sequence, new: Mapping[tuple[str, str], float]) -> dict[str, dict[str, list[tuple[float, float, float]]]]:
-    """Source -> object -> does it work, how original it is beside people's mean answer, and both at once. Of an engine its first ideas only."""
+    """Source -> object -> does it work, how original it is beside people's mean answer, and both at once. Of an engine its first ideas only,
+    and where it has none for an object, as many that do not work."""
     middle = {o: mean(new[o, k["text"]] for k in key if k["object"] == o and any(s == "people" for s, _ in k["from"])) for o in OBJECTS}
     out: dict = {s: {o: [] for o in OBJECTS} for s in (*SOURCES, "people")}
     for n, k in enumerate(key):
@@ -123,6 +124,9 @@ def by_source(key: Sequence[dict], raters: Sequence, new: Mapping[tuple[str, str
         for source in {s for s, place in k["from"] if s != "named" and (s not in SOURCES[:2] or place < OWN)}:
             ahead = new[o, k["text"]] - middle[o]
             out[source][o].append((does, ahead, does * (ahead > 0)))
+    for source in SOURCES[:2]:
+        if any(out[source].values()):  # an engine that has no idea for an object has none there that works
+            out[source] = {o: row or [(0.0, 0.0, 0.0)] * OWN for o, row in out[source].items()}
     return {s: {o: row for o, row in rows.items() if row} for s, rows in out.items()}
 
 

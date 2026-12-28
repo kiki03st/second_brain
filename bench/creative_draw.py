@@ -28,7 +28,7 @@ import random
 import statistics
 import sys
 import zipfile
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -62,6 +62,7 @@ FEWEST = 8
 COST = 1.0  # of the judge's weights
 SAID = ("a drawing of {}.", "a sketch of {}.", "a doodle of {}.")
 FIVE = 5
+ASKS = "mark, people below", "drawn", "five", "five without", "use"  # what the criteria go by
 MARGIN = 0.10  # as often as people is less often by no more than this
 SIDE = int(draw.SHEET)
 mean = statistics.fmean
@@ -308,6 +309,11 @@ def by_question(rows: list[dict], key: str) -> list[list[float]]:
     return list(out.values())
 
 
+def empty(rows: list[dict], questions: Iterable[str]) -> list[dict]:
+    """For every beginning without a drawing one that is worth nothing."""
+    return [{"question": q} | dict.fromkeys(ASKS, 0.0) for q in questions if all(r["question"] != q for r in rows)]
+
+
 def over(rows: list[dict], key: str) -> list[float]:
     """The mean over beginnings with its interval."""
     groups = by_question(rows, key)
@@ -359,6 +365,7 @@ def measure(part: str, clip: tool.Clip, siglip: Siglip, doodles: Path, beside: i
         one = rng.choice(tool.candidates(thing, doodles, rng))
         alike += [float(p < FIVE) for p in place(siglip.pictures([pictured([], alone([[complex(*p) for p in s] for s in one]), 2)]), said, [k])]
     ours = [r for r in rows if "thing" in r]
+    counted = ours + empty(ours, valid)
     both = [[(r["certain"], None) if "thing" in r else (None, r["certain people"]) for r in rows if r["question"] == q] for q in valid]
     (SEEN / f"{part}_sheets.json").write_text(json.dumps(sheets), encoding="utf-8")
 
@@ -367,9 +374,9 @@ def measure(part: str, clip: tool.Clip, siglip: Siglip, doodles: Path, beside: i
 
     return {
         "beginnings": len(valid), "drawings": len(ours), "judge": {"r with people's marks": valid, "mean": [mean(valid.values()), *spread(list(valid.values()), mean)]},
-        "original": {"people's drawings with as much ink below": over(ours, "mark, people below"), "of the same strokes thrown about": over(ours, "thrown, people below"),
-                     "better than thrown about, in marks": over(ours, "drawn")},
-        "recognised": {"among five": over(ours, "five"), "without the given lines": over(ours, "five without"), "what the given lines add": over(ours, "use"), "doodles of people": mean(alike)},
+        "original": {"people's drawings with as much ink below": over(counted, "mark, people below"), "of the same strokes thrown about": over(ours, "thrown, people below"),
+                     "better than thrown about, in marks": over(counted, "drawn")},
+        "recognised": {"among five": over(counted, "five"), "without the given lines": over(counted, "five without"), "what the given lines add": over(counted, "use"), "doodles of people": mean(alike)},
         "certain": {"more than people's drawings, in standard deviations": [more(both), *spread(both, more)]},
         "drawn": {q: [f"{r['thing']} with {', '.join(r['beside'])}" if r["beside"] else r["thing"] for r in ours if r["question"] == q] for q in valid},
     }
