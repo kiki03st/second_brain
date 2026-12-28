@@ -9,6 +9,7 @@ clearly more often than to the same answers given to another question (`bench/cr
 import argparse
 import json
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -48,7 +49,7 @@ def main() -> int:
     for name in ("model", "answers", "out"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
-    asked = sorted({tuple(a) for a in json.loads(args.answers.read_text(encoding="utf-8"))})
+    asked = sorted({tuple(a) for a in json.loads(args.answers.read_text(encoding="utf-8"))}, key=lambda a: (random.Random(a[0] + a[1]).random(), a))  # question by question, by chance
     said = {tuple(a): x for *a, x in json.loads(args.out.read_text(encoding="utf-8"))} if args.out.exists() else {}
     todo, model, began = [a for a in asked if a not in said], Model(args.model), time.time()
     for n in range(0, len(todo), 480):

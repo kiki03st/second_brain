@@ -10,7 +10,7 @@ from brain.calc.creative import uses
 from brain.calc.creative.forms import an
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (acts, cast, countable, far, known, lookalikes, more, named, one, plain, tales, tied, with_it)
+from brain.calc.creative.stage import acts, cast, countable, far, known, lookalikes, more, named, one, plain, some, tales, tied, with_it
 from brain.calc.creative.think import IDEAL
 
 
@@ -18,7 +18,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     x = memory.find(text)
     if x is None:
         return []
-    it, some, out = one(memory, x), more(memory, x), []
+    it, them, out = one(memory, x), more(memory, x), []
     be, do = ("are", "do") if countable(memory, x) == "many" else ("is", "does")
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
@@ -30,9 +30,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     for fit, act in acts(memory, x)[:12]:
         verb = known(memory, act.split(" ")[:1])
         put("first", f"who was the first person to {with_it(act, it)}?", verb, fit, fit=fit)
-        for how in rng.sample(named("how"), 3):
+        for how in some(rng, named("how"), 3):
             put("how", f"can you {with_it(act, it)} {how}?", (*verb, *known(memory, how.split(" ")[-1:])), 0.7 * fit, fit=fit)
-        for w in rng.sample(near, 3) + rng.sample(who, 1):
+        for w in some(rng, near, 3) + some(rng, who, 1):
             put("who", f"could {one(memory, w)} learn to {with_it(act, it)}?", (*verb, w), fit * (0.3 + 0.7 * ties[w]), fit=fit, tie=ties[w], far=far(memory, w, (x,)))
     little = known(memory, named("little"))
     for idea in uses.imagine(memory, x, IDEAL["uses"], enough=16):
@@ -40,19 +40,19 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         sure, name = uses.sure(memory, x, other), one(memory, other)
         put("serves", f"would {it} make a good {memory.texts[other]}?" if countable(memory, other) == "one" else f"could one use {it} as {name}?", (other,), sure,
             works=sure, new=idea.worth)
-        w = rng.choice(little)
-        put("serves who", f"could {one(memory, w)} use {it} as {name}?", (other, w), 0.8 * sure, works=sure, new=idea.worth)
+        for w in some(rng, little, 1):
+            put("serves who", f"could {one(memory, w)} use {it} as {name}?", (other, w), 0.8 * sure, works=sure, new=idea.worth)
     if countable(memory, x) == "one":
         for b in known(memory, named("built")):
             if b != x:
-                put("how many", f"how many {some} would it take to build {one(memory, b)}?", (b,), 0.3 + 0.5 * uses.sure(memory, x, b), works=uses.sure(memory, x, b),
+                put("how many", f"how many {them} would it take to build {one(memory, b)}?", (b,), 0.3 + 0.5 * uses.sure(memory, x, b), works=uses.sure(memory, x, b),
                     far=far(memory, b, (x,)))
     for w in tales(memory):
         put("what would", f"what would {one(memory, w)} do with {it}?", (w,), 0.2 + 0.6 * ties[w], tie=ties[w], far=far(memory, w, (x,)))
-    for stuff in rng.sample(named("made_of"), 10):
+    for stuff in some(rng, named("made_of"), 10):
         i = memory.ids.get(stuff)
         if i is not None and i not in memory.out("made", x):
-            put("made of", f"what if {some} were made of {stuff}?", (i,), 0.3, far=far(memory, i, (x,)))
+            put("made of", f"what if {them} were made of {stuff}?", (i,), 0.3, far=far(memory, i, (x,)))
     for stuff in memory.out("made", x):
         if plain(memory, stuff) and countable(memory, stuff) == "mass":
             put("remembers", f"{do} {it} still remember being {memory.texts[stuff]}?", (stuff,), 0.4)

@@ -11,8 +11,8 @@ import random
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ARTIFACT, FOOD, acts, around, big, cast, clean, countable, far, heads, known, lookalikes, named, numerous, one, ours,
-                                       owner, plain, props, root, shape, tied, with_it)
+from brain.calc.creative.stage import (ARTIFACT, FOOD, acts, around, big, cast, clean, countable, far, heads, known, lookalikes, named, numerous, one, ours, owner, plain, props,
+                                       root, shape, some, tied, with_it)
 from brain.calc.creative.words import GRAMMAR, tokens
 
 THERE = 32  # so many of the things that are there are thought of
@@ -47,12 +47,12 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         name = ours(memory, thing, own)
         ties = sorted(((tied(memory, w, thing), w) for w in who), reverse=True)
         for fit, act in acts(memory, thing)[:8]:
-            for tie, w in rng.sample(ties[:10], min(3, len(ties))) + rng.sample(ties, min(2, len(ties))):
+            for tie, w in some(rng, ties[:10], 3) + some(rng, ties, 2):
                 busy = with_it(doing(act), name)
                 put("intruder", f"{one(memory, w)} was {busy}", f"found {one(memory, w)} {busy}", (w, thing), sure * fit * (0.3 + 0.7 * tie),
                     sure=sure, fit=fit, tie=tie, far=far(memory, w, about))
         if not big(memory, thing) and memory.cat[thing] == ARTIFACT:
-            for tie, w in rng.sample(ties[:12], min(3, len(ties))):
+            for tie, w in some(rng, ties[:12], 3):
                 put("loan", f"{one(memory, w)} wanted to borrow {name}", f"lent {name} to {one(memory, w)}", (w, thing), sure * (0.3 + 0.7 * tie) * 0.5,
                     sure=sure, tie=tie, far=far(memory, w, about))
     for sure, thing in [(1.0, h) for h in about if plain(memory, h)] + there[:22]:
@@ -66,17 +66,17 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             into = one(memory, other) if not several or countable(memory, other) != "one" else many(memory.texts[other])
             put("turned", f"{name} turned into {into}", f"saw {name} turn into {into}", (thing, other), sure * (1 - 0.08 * k),
                 sure=sure, like=memory.looks(thing, other) or 0.0, far=far(memory, thing, (other,)))
-        for stuff in rng.sample(named("made_of"), 4):
+        for stuff in some(rng, named("made_of"), 4):
             if text_ != stuff and (i := memory.ids.get(stuff)) is not None:
                 put("made of", f"{name} {was} made of {stuff}", f"noticed that {name} {was} made of {stuff}", (thing, i), sure * 0.6,
                     sure=sure, far=far(memory, thing, (i,)))
-        for act in rng.sample(named("alive"), 3):
+        for act in some(rng, named("alive"), 3):
             if (i := memory.ids.get(act)) is not None:
                 put("alive", f"{name} began to {act}", f"{'heard' if act in named('heard') else 'saw'} {name} {act}", (thing, i), sure * 0.6,
                     sure=sure, tie=max(0.0, memory.near(thing, i)))
     for w in who:
         crowd, near = many(memory.texts[w]), 1 - far(memory, w, about)
-        for act in rng.sample(named("play"), 2):
+        for act in some(rng, named("play"), 2):
             clause = f"a crowd of {crowd} started {doing(act)}" if outside else f"it was full of {crowd} {doing(act)}"
             put("crowd", clause, f"met a group of {crowd} {doing(act)}", (w, *known(memory, act.split(" ")[-1:])), 0.15 + 0.4 * near, far=1 - near)
     for place in known(memory, named("places")):
@@ -89,7 +89,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     if outside:
         fit = [i for i in props(memory) if memory.cat[i] in (FOOD, ARTIFACT) and not big(memory, i) and countable(memory, i) != "mass" and memory.conc[i] > 4.7
                and memory.freq[i] > 2 and memory.reminders.get(i, 0.0) > 0.6 and far(memory, i, about) > 0.7]
-        for i in rng.sample(fit, min(60, len(fit))):
+        for i in some(rng, fit, 60):
             things = many(memory.texts[i]) if countable(memory, i) == "one" else memory.texts[i]
             put("fall", f"{things} fell from the sky", f"saw {things} fall from the sky", (i,), 0.4, far=far(memory, i, about), food=float(memory.cat[i] == FOOD))
     return out

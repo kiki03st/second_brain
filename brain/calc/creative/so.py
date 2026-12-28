@@ -9,7 +9,7 @@ import random
 from brain.calc.creative.forms import an
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import ANIMAL, BODY, cast, far, known, named, one, tied
+from brain.calc.creative.stage import ANIMAL, BODY, cast, far, known, named, one, some, tied
 from brain.calc.creative.words import PERSONS, UNSAID
 
 # how far each source makes sure that a thing is so when it says it with all its weight, and the weight that is all
@@ -42,7 +42,7 @@ def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
     has = known(memory, named("has"))
     fit = {p: sure.get(p, 0.0) + 0.5 * max(0.0, memory.near(q, p)) for p in has}
     for p in sorted(has, key=lambda p: (-fit[p], p))[:12]:
-        for w in dict.fromkeys(top + rng.sample(who, 10)):
+        for w in dict.fromkeys(top + some(rng, who, 10)):
             tie = tied(memory, w, p)
             if memory.cat[p] == BODY and tie < 0.15 and memory.cat[w] != ANIMAL:
                 continue

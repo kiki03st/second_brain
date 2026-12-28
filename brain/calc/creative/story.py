@@ -45,8 +45,10 @@ def made(memory: Memory, words: list[str], rng: random.Random) -> list[Made]:
             if t in memory.things and plain(memory, t) and not big(memory, t) and name[t] not in words:
                 near[t] = max(near.get(t, 0.0), w)
     tools = sorted(near, key=lambda t: (-near[t], t))[:TOOLS] or [i for i in things if i in memory.things]
-    ideas = {t: found for t in tools if (found := uses.imagine(memory, t, IDEAL["uses"], enough=IDEAS))}
     hideouts, places, hosts, voices = (known(memory, named(key)) for key in ("hideouts", "places", "hosts", "heard"))
+    if not all((heroes, hideouts, places, hosts, voices)):
+        return []
+    ideas = {t: found for t in tools if (found := uses.imagine(memory, t, IDEAL["uses"], enough=IDEAS))}
     out = []
 
     def an(i: int) -> str:

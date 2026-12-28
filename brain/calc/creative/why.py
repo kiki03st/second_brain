@@ -13,8 +13,8 @@ from brain.calc.creative.forms import doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.so import bearers
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, NAMES, NATURE, PLANT, STUFF, animals, cast, countable, far, known, lookalikes, more, named,
-                                       noun, one, root, tied, with_it)
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, NAMES, NATURE, PLANT, STUFF, animals, cast, countable, far, known, lookalikes, more, named, noun, one, root, some,
+                                       tied, with_it)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
@@ -80,7 +80,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             like = {i: w * (0.4 + max(0.0, memory.looks(x, i) or 0.0) + 0.5 * max(0.0, memory.near(x, i))) for i, w in undergo.items()}
             best = sorted(like, key=lambda i: (-like[i], i))[:4]
             score = {w: min(1.0, 0.6 * min(1.0, fits.get(memory.texts[w], 0.0) / 4) + 0.5 * tied(memory, w, x)) for w in dict.fromkeys(who_all + mighty)}
-            chosen = dict.fromkeys(sorted(score, key=lambda w: (-score[w], w))[:8] + rng.sample(mighty, 5))
+            chosen = dict.fromkeys(sorted(score, key=lambda w: (-score[w], w))[:8] + some(rng, mighty, 5))
             does = with_it(doing(act), it)
             for w in chosen:
                 clues = {"fit": score[w], "far": far(memory, w, about), "mighty": float(w in mighty)}
@@ -95,7 +95,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         other = memory.ids[idea.thing]
         works = uses.sure(memory, x, other)
         ties = sorted(who_all, key=lambda w: (-tied(memory, w, other), w))[:6]
-        for w in rng.sample(ties, 2) + rng.sample(mighty, 1):
+        for w in some(rng, ties, 2) + some(rng, mighty, 1):
             put("needs", f"{one(memory, w)} needs {it} as {kind_of(other)}", (w, other), 0.6 * works, works=works, new=idea.worth, tie=tied(memory, w, other),
                 far=far(memory, w, about))
     signs = known(memory, [w for w in said if w in {s for k in kinds for s in NAMES["changes"][k]["signs"].split()}])

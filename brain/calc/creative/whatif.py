@@ -11,17 +11,20 @@ import random
 from functools import lru_cache
 
 from brain.calc.creative import uses
-from brain.calc.creative.forms import an, many
+from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (NAMES, PLACE, acts, animals, big, cast, countable, far, known, lookalikes, more, named, noun, numerous, one, plain, several, tales, with_it,
-                                       workers)
+from brain.calc.creative.stage import (BUILT, NAMES, acts, animals, big, cast, countable, far, known, lookalikes, more, named, noun, numerous, one, plain, props, several, some,
+                                       tales, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 SURE = 0.75  # how far one source alone makes sure that something hangs on it
 SERVE = 10  # of so many things it is asked what else they could be used as
 SMALL = 0.25  # what is only written together with it has to be so near in meaning
+STANDING = 14  # so many things are thought of that could stand in for what is gone
+COMMON = 130  # a word that stands before so many others means too much to be forgotten
+ROOMS = BUILT | frozenset(named("rooms"))
 
 
 def deeds_of(memory: Memory, thing: int) -> tuple[int, ...]:
@@ -61,6 +64,15 @@ def hangs(memory: Memory, thing: int) -> dict[int, tuple[float, float]]:
     return out
 
 
+def stand_ins(memory: Memory, thing: int) -> list[tuple[float, int]]:
+    """What could do as the thing when there is no more of it, the surest first: what did so before, and what is near in meaning."""
+    if thing not in memory.things:
+        return []
+    near = {i: max(0.0, memory.near(thing, i)) + 0.3 * math.log1p(memory.served("text", i).get(thing, 0) + memory.served("people", i).get(thing, 0)) for i in props(memory) if i != thing}
+    best = sorted((i for i in near if near[i] > SMALL and memory.near(thing, i) < 0.7), key=lambda i: (-near[i], i))[:STANDING]
+    return sorted(((uses.sure(memory, i, thing), i) for i in best), key=lambda x: (-x[0], x[1]))
+
+
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     x = topic(memory, text)
     if x is None:
@@ -72,17 +84,27 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
 
     trades, beasts = workers(memory), animals(memory)
+    for sure, i in stand_ins(memory, x):
+        put("stands in", f"people would use {more(memory, i)} as {more(memory, x)}", (i,), sure, works=sure, far=far(memory, i, (x,)))
+    gone = [(1.0, memory.texts[d]) for d in deeds_of(memory, x)] or [(fit, with_it(act, more(memory, x))) for fit, act in acts(memory, x)[:3]]
+    for fit, act in gone:
+        for other in some(rng, named("play"), 6):
+            put("instead", f"people would {other} instead of {doing(act)}", known(memory, [other.split(" ")[-1], act.split(" ")[0]]), 0.4 * fit, fit=fit)
+    for i in [i for i in rank if i in beasts][:10]:
+        sure, near = hang[i]
+        put("die out", f"{many(memory.texts[i])} would die out", (i,), sure, sure=sure, near=near)
     things = [i for i in rank if i in memory.things and plain(memory, i) and i not in trades][:32]
     for k, i in enumerate(things):
         sure, near = hang[i]
-        some = more(memory, i)
+        them = more(memory, i)
         for idea in uses.imagine(memory, i, IDEAL["uses"], enough=4) if k < SERVE else ():
             other = memory.ids[idea.thing]
             to = more(memory, other) if countable(memory, i) != "mass" else one(memory, other)
-            put("serves", f"{some} would be used as {to}", (i, other), sure, sure=sure, near=near, works=uses.sure(memory, i, other), new=idea.worth)
-        put("museum", f"people would go to a museum to see {one(memory, i)}", (i,), 0.5 * sure, sure=sure, near=near)
+            put("serves", f"{them} would be used as {to}", (i, other), sure, sure=sure, near=near, works=uses.sure(memory, i, other), new=idea.worth)
+        if not big(memory, i):
+            put("museum", f"people would go to a museum to see {one(memory, i)}", (i,), 0.5 * sure, sure=sure, near=near)
         for fit, act in acts(memory, i)[:4]:
-            put("no more", f"nobody would {with_it(act, some)} any more", (i, *known(memory, act.split(" ")[:1])), sure * fit, sure=sure, near=near, fit=fit)
+            put("no more", f"nobody would {with_it(act, them)} any more", (i, *known(memory, act.split(" ")[:1])), sure * fit, sure=sure, near=near, fit=fit)
         for stuff in memory.out("made", i) | memory.out("part", i):
             for beast in memory.into("part", stuff):
                 if beast in beasts and memory.conc[stuff] > 4:
@@ -91,16 +113,16 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     for i in [i for i in rank if i in trades][:16]:
         sure, near = hang[i]
         put("out of work", f"{more(memory, i)} would have to look for other work", (i,), sure, sure=sure, near=near)
-        for other in rng.sample([w for w in tales(memory) if memory.near(i, w) < 0.45], 3):
+        for other in some(rng, [w for w in tales(memory) if memory.near(i, w) < 0.45], 3):
             put("new work", f"{more(memory, i)} would become {more(memory, other)}", (i, other), 0.5 * sure, sure=sure, near=near, far=far(memory, i, (other,)))
-    for i in [i for i in rank if memory.cat[i] == PLACE or i in memory.things and big(memory, i)][:12]:
+    for i in [i for i in rank if memory.texts[i] in ROOMS][:12]:
         sure, near = hang[i]
-        for k, other in enumerate(o for o in lookalikes(memory, i) if memory.cat[o] == PLACE or big(memory, o)):
+        for k, other in enumerate(o for o in lookalikes(memory, i) if memory.texts[o] in ROOMS):
             if k < 5:
                 put("new place", f"{many(memory.texts[i])} would be turned into {many(memory.texts[other])}", (i, other), sure * (1 - 0.1 * k), sure=sure, near=near,
                     far=far(memory, i, (other,)))
-    for i in [i for i in rank if i not in memory.things and i not in trades and memory.noun[i] > 0.7 and hang[i][1] < 0.8 and i not in cast(memory)
-              and memory.texts[i] not in weak and not several(memory, i)][:24]:
+    for i in [i for i in rank if i not in memory.things and i not in trades and memory.noun[i] > 0.7 and memory.conc[i] > 0 and hang[i][1] < 0.8 and i not in cast(memory)
+              and memory.texts[i] not in weak and not several(memory, i) and len(memory.out("pair", i)) < COMMON][:24]:
         sure, near = hang[i]
         put("lost word", f'nobody would know what the word "{memory.texts[i]}" means', (i,), sure, sure=sure, near=near)
         put("lost word", f"children would ask what {an(memory.texts[i])} was" if numerous(memory, i) else f"children would ask what {memory.texts[i]} was", (i,), 0.7 * sure,

@@ -52,9 +52,14 @@ school sea shower sidewalk sink sky sofa stage staircase station stove street su
 """
 # buildings and what is built into the ground: nobody lends them or carries them away
 buildings = """
-airport apartment arena bakery bank bar bridge bungalow cabin cafe canal casino castle cathedral cinema clinic condo cottage courthouse dam diner dock dungeon factory farm fort fortress freeway gallery hangar highway
+airport apartment arena bakery bank bar bridge bungalow cabin cafe camp campsite canal casino castle cathedral cinema clinic condo cottage courthouse dam diner dock dungeon factory farm fort fortress freeway gallery hangar highway
 hospital hotel hut inn jail laboratory lighthouse lodge mall mansion market mill mine monastery monument motel museum nursery office palace penthouse pharmacy pier plaza prison pub pyramid railroad railway ranch resort
 restaurant road ruin runway saloon shed shelter shop shrine skyscraper stable stairs store studio subway supermarket temple terrace tower town track tunnel villa village warehouse well wharf windmill ship yacht train plane
+"""
+# rooms and grounds that could be used as something else
+rooms = """
+attic backyard balcony barn basement bathroom bedroom cafeteria church classroom courtyard field garage garden greenhouse gym hall kitchen library lobby park parking_lot playground pool porch rooftop school
+stadium station theater toilet
 """
 # concrete words that nothing turns into and nobody carries
 no_props = "cocaine heroin marijuana opium morphine drug pill cigarette gun bomb weapon bullet missile grenade throat vagina penis breast buttock corpse coffin grave feces chess mars venus jupiter saturn art food clothing equipment furniture dinner lunch breakfast supper meal movie film game football baseball basketball golf hockey soccer tennis toilet litter surface piece part side end item object unit"
@@ -84,7 +89,7 @@ adorn afford age appropriate assume auction award ban base belong benefit bid bo
 desire detail discard discover display distribute dominate dot edge edit employ empty endorse enjoy ensure evaluate exceed export expose face feature finance fine fit found frame fund furnish gear grade guarantee host import
 incorporate insure introduce invent invest judge justify kill lack last lease license line litter log long lower maintain manufacture mark match mean mention mimic mount murder name note obtain offset order own patent pay
 peak pose post predict prefer price prime procure prove punish purchase quote rank rape recall recommend redeem reduce refer register reinvent rely rent replace require resemble retail rid rival scan scare seem select sex single
-slate sort specialize specify sponsor stain star strip study sue suit supply surround symbolize tax tend tout translate treasure undertake unite unveil upgrade upset slit ram shove swab electrocute impound scrap bench dismantle stab strangle choke smuggle snort inject molest abuse torture utilize vary violate vote wage warrant weigh wholesale witness worry
+slate sort specialize specify sponsor stain star strip study sue suit supply surround symbolize tax tend tout translate treasure undertake unite unveil upgrade upset slit ram shove swab electrocute impound scrap flock bench dismantle stab strangle choke smuggle snort inject molest abuse torture utilize vary violate vote wage warrant weigh wholesale witness worry
 """
 # what somebody has that may be so
 has = """
@@ -108,6 +113,14 @@ purposes = """
 reduce increase improve help save make develop create design invent build find prevent stop protect encourage teach keep get give allow enable ensure provide solve fight avoid lower raise boost promote support change turn use
 clean collect bring attract motivate persuade convince cut fix
 """
+# what is thrown away: for a purpose about it things may be made of what one can eat
+left_over = "litter waste garbage trash rubbish plastic packaging pollution recycling plate cup straw bag"
+# things that could do something useful while one uses them: the thing, ":", when that is
+carriers = """
+shoes: while you walk; bicycles: while you ride them; swings: while children play; carpets: whenever somebody steps on them; doors: whenever somebody goes through them; buses: on their way; umbrellas: when it rains;
+chairs: while you sit on them; beds: while you sleep; backpacks: on the way to school; kites: in the wind; skateboards: while you ride them; street lamps: at night; roofs: when the sun shines; dog leashes: while you walk the dog;
+elevators: on the way down; benches: while you rest; hats: while you wear them
+"""
 # what no invention is asked for: to do somebody harm
 harm = """
 kill murder hurt harm injure wound poison attack bomb rob steal cheat torture blackmail kidnap stalk spy hack explode shoot stab beat bully threaten deceive trick scam humiliate insult abuse rape molest enslave blow_up
@@ -119,16 +132,18 @@ wheels; wings; legs; pockets; a motor; a propeller; a tail; headlights; an alarm
 springs; claws; an antenna; a trunk; gills; a shell; whiskers; a drawer; a leash; a microphone
 """
 voices = """
-sings; tells a joke; applauds; plays music; lights up; changes color; purrs; says thank you; smells of cookies; counts how often; takes a picture; hands out candy; glows in the dark; warms your hands; blows bubbles; whistles; tells a story
+sings; tells a joke; applauds; plays music; lights up; changes color; purrs; says thank you; smells of cookies; keeps count; takes a picture; hands out candy; glows in the dark; warms your hands; blows bubbles; whistles; tells a story
 """
+alarms = "screams; whistles; rings; takes a picture; turns red; sings; sprays water; calls your mother; plays loud music; honks"
 fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee; sugar; heartbeats; waves"
 helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
+vermin = "mosquito cockroach tick flea fly louse maggot worm leech snake spider rat"  # nobody wants a machine to work the way they do
 rewards = "a lottery ticket; a free meal; a song; points for a game; a coin; a round of applause; a cinema ticket; a seed to plant; a joke; a ride on the bus"
 eaten = "chocolate bread cheese candy popcorn spaghetti bubblegum rice seaweed sugar"
 # what somebody can be set to do with things
 chores = """
-collect; pick up; sort; recycle; clean; clean up; carry; pull; push; guard; count; deliver; dispose of; throw away; gather; haul; sweep; plant; repair; share; warm; cool; feed; fix; wash; ride; board; steer; brake; slow; stop;
-climb; save; generate; store; harness; reuse; remove; sweep up; load; unload; drive; park; avoid; dodge; walk; protect; rescue; find; fetch; burn; compost; bury; crush; melt; reduce; measure; test; teach; light; charge
+collect; pick up; sort; recycle; clean; clean up; carry; pull; push; guard; count; deliver; dispose of; throw away; gather; haul; sweep; plant; repair; share; warm; cool; feed; fix; wash; ride; steer; brake; slow; stop;
+climb; save; generate; store; harness; reuse; remove; sweep up; avoid; dodge; walk; protect; find; fetch; burn; compost; bury; crush; melt; reduce; measure; test; teach; light; charge
 """
 # where something is on it and not in it
 on = """

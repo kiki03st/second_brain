@@ -4,8 +4,10 @@ The lists by hand stand in `stage.toml` (source: design). Who does what to what 
 with what from the norms and ConceptNet.
 """
 
+import random
 import re
 import tomllib
+from collections.abc import Sequence
 from functools import lru_cache
 
 from brain.calc.creative.forms import ONE, an, many
@@ -23,7 +25,7 @@ def named(key: str) -> tuple[str, ...]:
     return tuple(" ".join(x.split()) for x in text.split(";")) if ";" in text else tuple(w.replace("_", " ") for w in text.split())
 
 
-STUFFS, TWINS, SINGLE, NO_ANIMALS, NO_PROPS, UNSEEN = (frozenset(named(k)) for k in ("stuffs", "twins", "single", "no_animals", "no_props", "unseen"))
+STUFFS, TWINS, SINGLE, NO_ANIMALS, NO_PROPS, UNSEEN, HARM = (frozenset(named(k)) for k in ("stuffs", "twins", "single", "no_animals", "no_props", "unseen", "harm"))
 BUILT = frozenset(named("buildings"))
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
 OUT = frozenset("up down out off away over behind".split())  # small words that stand behind the thing: "switch it off"
@@ -35,7 +37,12 @@ def several(memory: Memory, thing: int) -> bool:
     last = memory.texts[thing].split(" ")[-1]
     if last in TWINS or last in STUFFS or last.endswith("ss"):
         return False
-    return last in ONE or last.endswith("s") and any(memory.noun[memory.ids[s]] > 0.4 for s in singulars(last) if s in memory.ids)
+    return last in ONE or last.endswith("s") and any(memory.noun[memory.ids[s]] > 0.2 for s in singulars(last) if s in memory.ids)
+
+
+def some(rng: random.Random, of: Sequence, n: int) -> list:
+    """So many of them by chance, or all where there are no more."""
+    return rng.sample(of, min(n, len(of)))
 
 
 def known(memory: Memory, words) -> tuple[int, ...]:
@@ -145,7 +152,7 @@ def heads(memory: Memory, text: str) -> tuple[int, ...]:
             k += 2
             continue
         i = noun(memory, words[k])
-        if i is not None and words[k] not in GRAMMAR and memory.noun[i] > 0.5 and memory.conc[i] > 3:
+        if i is not None and words[k] not in GRAMMAR and memory.noun[i] > (0.5 if memory.texts[i] == words[k] else 0.3) and memory.conc[i] > 3:
             out.append(i)
         k += 1
     return tuple(dict.fromkeys(out))
@@ -172,7 +179,7 @@ def acts(memory: Memory, thing: int) -> tuple[tuple[float, str], ...]:
     for act, w in memory.deeds("done", memory.texts[thing]).items():
         verb, *rest = act.split(" ")
         i = memory.ids.get(verb)
-        if i is not None and verb not in UNSEEN and memory.conc[i] >= 3.0 and memory.freq[i] > 1.4 and memory.noun[i] < 0.8:
+        if i is not None and verb not in UNSEEN and verb not in HARM and memory.conc[i] >= 3.0 and memory.freq[i] > 1.4 and memory.noun[i] < 0.8:
             out.append((min(1.0, w / 5), act))
     return tuple(out)
 

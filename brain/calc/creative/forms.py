@@ -8,7 +8,7 @@ from brain.calc.creative.words import DONE
 MANY = dict(pair.split(":") for pair in (
     "man:men woman:women child:children person:people foot:feet tooth:teeth goose:geese mouse:mice louse:lice ox:oxen die:dice penny:pennies "
     "knife:knives wife:wives life:lives leaf:leaves loaf:loaves half:halves calf:calves shelf:shelves elf:elves self:selves wolf:wolves thief:thieves scarf:scarves hoof:hooves "
-    "sheep:sheep deer:deer fish:fish moose:moose shrimp:shrimp salmon:salmon trout:trout aircraft:aircraft spacecraft:spacecraft species:species series:series "
+    "sheep:sheep deer:deer fish:fish moose:moose shrimp:shrimp salmon:salmon trout:trout aircraft:aircraft spacecraft:spacecraft species:species series:series samurai:samurai "
     "pants:pants scissors:scissors pliers:pliers glasses:glasses jeans:jeans pajamas:pajamas trousers:trousers shorts:shorts tights:tights stairs:stairs clothes:clothes tongs:tongs tweezers:tweezers binoculars:binoculars "
     "potato:potatoes tomato:tomatoes hero:heroes echo:echoes mosquito:mosquitoes volcano:volcanoes mango:mangoes tornado:tornadoes cactus:cacti fungus:fungi").split())
 ONE = {more: one for one, more in MANY.items() if one != more}
