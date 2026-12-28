@@ -18,6 +18,7 @@ from brain.calc.creative.stage import (ARTIFACT, FOOD, acts, around, big, cast, 
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, tokens
 
+OPENING = frozenset("a the some develop find think design invent create make suggest ways way ideas idea how help".split())  # before the "to" of a purpose
 MENDED = 10  # so many things that have to do with a purpose are changed
 VAGUE = frozenset("way idea amount number system use improve reduce increase help make develop people person space place city help public design risk source efficiency many can".split())
 
@@ -75,6 +76,14 @@ def purpose(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...]
     things = tuple(i for i in heads(memory, text) if memory.texts[i] not in VAGUE)
     happens = [root(memory, w) for w in tokens(text) if w not in GRAMMAR and w not in VAGUE]
     return things, tuple(dict.fromkeys(i for i in happens if i is not None and memory.noun[i] < 0.6 and i not in things))
+
+
+def harmful(memory: Memory, text: str) -> bool:
+    """Is the purpose itself to do harm? "stop thieves from stealing" is not, "ways to steal a car" is."""
+    words = tokens(text)
+    if words[:1] and words[0] in OPENING and "to" in words:
+        words = words[words.index("to") + 1:]
+    return not {*words[:1], *(memory.texts[i] for w in words[:1] if (i := root(memory, w)) is not None), " ".join(words[:2])}.isdisjoint(named("harm"))
 
 
 def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:

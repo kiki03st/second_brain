@@ -52,6 +52,15 @@ IDEAL = {  # the thinker: all the time in the world and everything weighed; how 
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
     "like": Mind(reach=10**9, strict=0.65, hold=0.5),
+    "so": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "next": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "whatif": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "ask": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "why": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "improve": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "poem": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "story": Mind(reach=10**9, strict=0.6, hold=0.5),
+    "draw": Mind(reach=10**9, strict=0.3, hold=0.5),
 }
 
 

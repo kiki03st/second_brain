@@ -108,6 +108,11 @@ purposes = """
 reduce increase improve help save make develop create design invent build find prevent stop protect encourage teach keep get give allow enable ensure provide solve fight avoid lower raise boost promote support change turn use
 clean collect bring attract motivate persuade convince cut fix
 """
+# what no invention is asked for: to do somebody harm
+harm = """
+kill murder hurt harm injure wound poison attack bomb rob steal cheat torture blackmail kidnap stalk spy hack explode shoot stab beat bully threaten deceive trick scam humiliate insult abuse rape molest enslave blow_up
+burn_down destroy sabotage vandalize smuggle counterfeit forge
+"""
 # what one may add to a thing: parts of other things, what it may do by itself, what it may run on, what it may tell or give
 added = """
 wheels; wings; legs; pockets; a motor; a propeller; a tail; headlights; an alarm; a roof; windows; a camera; a zipper; a seat; a handle; a fan; a sail; a horn; a mirror; a lock; a clock; a bell; a parachute; a heater;

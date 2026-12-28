@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
 
-from brain.calc.creative import ask, improve, onward, poem, so, story, whatif, why
+from brain.calc.creative.kinds import MAKERS
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.words import LISTS
@@ -32,8 +32,6 @@ NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
-MAKERS = {"so": so.made, "next": onward.made, "whatif": whatif.made, "ask": ask.made, "why": why.made, "improve": improve.made, "poem": poem.made,
-          "story": lambda memory, text, rng: story.made(memory, text.split("-"), rng)}
 CUES = {
     "so": "heavy loud sharp slow sticky cold round bright tiny old rough quiet sour fast hairy shiny dark hot flat noisy bitter light deep empty strong clean dirty long straight hollow",
     "next": """At the circus we...; When the lights went out...; My neighbor knocked on the door and...; When we were in the elevator...; On my way to the bakery...; When I looked under my bed...; The train stopped and...;

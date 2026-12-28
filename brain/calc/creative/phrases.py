@@ -31,9 +31,13 @@ class Made:
 @dataclass(frozen=True)
 class Answer:
     time: int  # the turn, from 1
-    way: str
-    text: str
-    worth: float  # 0 to 1
+    made: Made
+    sure: float  # the chance that it makes sense
+    worth: float  # how original it is, less what was said before; both 0 to 1
+
+    @property
+    def text(self) -> str:
+        return self.made.text
 
 
 def learned(path=LISTS / "frames.tsv") -> dict[tuple[str, str], dict[str, float]]:
@@ -76,4 +80,4 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
         mind = replace(mind, own=own)
     task = Task(ways, lambda n: weighed(kind, "worth", every[n]), lambda a, b: alike(memory, every[a], every[b]),
                 works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE)
-    return [Answer(f.time, f.way, every[f.word].text, f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]
+    return [Answer(f.time, every[f.word], weighed(kind, "sense", every[f.word]), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

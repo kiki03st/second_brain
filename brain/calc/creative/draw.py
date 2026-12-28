@@ -26,6 +26,7 @@ SHEET = 384.0  # one side of it
 STEPS, POINTS = 88, 12  # a stroke is cut into so many steps, and a piece of it is compared by so many points
 PIECES = (8, 6, 4, 3, 2, 1)  # how many steps two points of a piece are apart: from the whole stroke down to an eighth of it
 SHORT = 20.0  # what is shorter says nothing
+DETAIL = 0.25  # nor does a line shorter than this share of the longest
 OFF = 0.04  # so much of its form may differ
 TILT = math.tan(math.radians(20))  # so far a thing may lean over
 AIM = math.cos(math.radians(42))  # and so far the end of a piece may lie elsewhere from its start than that of a given line, its form differing a little
@@ -74,6 +75,40 @@ def doodles(path=LISTS / "doodles.tsv") -> dict[str, tuple[Doodle, ...]]:
             raw = [bytes.fromhex(s) for s in strokes.split(" ")]
             out.setdefault(thing, []).append(Doodle(thing, tuple(tuple(map(complex, r[::2], r[1::2])) for r in raw), float(sure)))
     return {thing: tuple(d) for thing, d in out.items()}
+
+
+def read(text: str) -> list[Line]:
+    """Lines from a file: one for every row, its points as x,y from 0 to 383, to the right and down."""
+    out = []
+    for n, row in enumerate(text.splitlines(), 1):
+        if row.strip() and not row.startswith("#"):
+            try:
+                line = [complex(*map(float, point.split(","))) for point in row.split()]
+            except (ValueError, TypeError) as e:
+                raise ValueError(f"line {n}: points are written as x,y with a space between them") from e
+            if len(line) < 2 or not all(0 <= p.real < SHEET and 0 <= p.imag < SHEET for p in line):
+                raise ValueError(f"line {n}: a line has two points or more, from 0 to {SHEET - 1:.0f}")
+            out.append(line)
+    if not out or max(map(length, out)) < SHORT:
+        raise ValueError(f"there has to be a line of {SHORT:.0f} or longer")
+    return out
+
+
+@lru_cache(maxsize=1)
+def beginnings() -> dict[str, list[Line]]:
+    """Lines to begin with, by name (source: design)."""
+    def round_(middle: complex, wide: float, high: float, start: float, end: float) -> Line:
+        return [middle + complex(wide * math.cos(math.radians(a)), high * math.sin(math.radians(a))) for a in (start + (end - start) * k / 36 for k in range(37))]
+
+    return {
+        "arc": [round_(192 + 215j, 72, 72, 190, 350)],
+        "angle": [[140 + 130j, 195 + 235j, 250 + 130j]],
+        "bars": [[165 + 125j, 165 + 255j], [220 + 125j, 220 + 255j]],
+        "circle": [round_(192 + 192j, 58, 58, 0, 360)],
+        "hook": [[215 + 110j, 215 + 215j, *round_(185 + 215j, 30, 34, 0, 170)]],
+        "roof": [[125 + 205j, 192 + 130j, 259 + 205j], [150 + 205j, 150 + 262j]],
+        "wave": [[complex(110 + 5 * k, 192 - 30 * math.sin(k / 33 * 2 * math.pi)) for k in range(34)]],
+    }
 
 
 def length(line: Line) -> float:
@@ -200,8 +235,11 @@ def fits(doodle: Doodle, wanted: Sequence[Form], along: Sequence[complex]) -> Se
 
 
 def seen(given: Sequence[Line], table: Mapping[str, Sequence[Doodle]]) -> dict[str, tuple[float, list[Seen]]]:
-    """What there is to see in the lines: for every thing the share of its doodles that run through them, and those, the best first."""
-    wanted, along, out = forms(given), dense(given, 7), {}
+    """What there is to see in the lines: for every thing the share of its doodles that run through them, and those, the best first.
+    Lines much shorter than the longest are details. They stay on the sheet, and nothing has to run through them."""
+    most = max(map(length, given))
+    lines = [line for line in given if length(line) >= DETAIL * most]
+    wanted, along, out = forms(lines), dense(lines, 7), {}
     for thing, some in table.items():
         found = [s for d in some if (s := fits(d, wanted, along))]
         if found:
@@ -286,6 +324,7 @@ class Drawing:
     thing: str
     beside: tuple[str, ...]
     lines: tuple[tuple[complex, ...], ...]  # what was drawn, without the lines that were given
+    sure: float = 0.0  # the chance that the thing is recognised
 
     @property
     def title(self) -> str:
@@ -307,7 +346,7 @@ def scene(memory: Memory, given: Sequence[Line], what: Seen, table: Mapping[str,
             ink += dense(new, 8)
             names.append(other)
             del others[other]
-    return Drawing(thing, tuple(names), tuple(map(tuple, lines)))
+    return Drawing(thing, tuple(names), tuple(map(tuple, lines)), sure(what))
 
 
 def sure(what: Seen) -> float:
@@ -338,11 +377,14 @@ def imagine(memory: Memory, given: Sequence[Line], mind: Mind, time: float = mat
     return [scene(memory, given, best[f.word], table, luck, beside) for f in think(task, mind, time, rng, enough, cut) if f.said]
 
 
-def svg(given: Sequence[Line], drawing: Drawing) -> str:
-    """The picture as a file for any browser: the given lines thick, what was drawn thin."""
-    def path(line: Line) -> str:
-        return "M" + " L".join(f"{p.real:.1f} {p.imag:.1f}" for p in line)
+def sheet(given: Sequence[Line], drawings: Sequence[Drawing], across: int = 3) -> str:
+    """The pictures side by side as a file for any browser: the given lines thick, what was drawn thin, and below what it is."""
+    def ink(lines: Iterable[Line], width: int) -> str:
+        d = " ".join("M" + " L".join(f"{p.real:.1f} {p.imag:.1f}" for p in line) for line in lines)
+        return f'<path d="{d}" fill="none" stroke="black" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
 
-    draw = lambda lines, width: f'<path d="{" ".join(map(path, lines))}" fill="none" stroke="black" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SHEET:.0f} {SHEET:.0f}" width="600" height="600"><title>{drawing.title}</title>'
-            f'<rect width="100%" height="100%" fill="white"/>{draw(drawing.lines, 2)}{draw(given, 5)}</svg>\n')
+    side, high, across = int(SHEET), int(SHEET) + 30, min(across, max(1, len(drawings)))
+    cells = "".join(f'<g transform="translate({n % across * side} {n // across * high})"><rect width="{side}" height="{high}" fill="white" stroke="#ccc"/>{ink(d.lines, 2)}{ink(given, 5)}'
+                    f'<text x="{side // 2}" y="{high - 12}" font-family="sans-serif" font-size="16" text-anchor="middle">{d.title}</text></g>' for n, d in enumerate(drawings))
+    wide, tall = across * side, -(-len(drawings) // across) * high
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide} {tall}" width="{wide}" height="{tall}">{cells}</svg>\n'

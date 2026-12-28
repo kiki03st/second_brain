@@ -5,6 +5,18 @@
     python -m brain create link cottage swiss cake   one word that goes with all of them
     python -m brain create apart                     ten words as different from each other as possible
     python -m brain create free 의자                 the first words that come to mind
+
+These are answered with sentences, in English, which is what the memory was made of:
+
+    python -m brain create so 큰                     what is so, said unusually
+    python -m brain create next "When I opened my closet"        how it goes on
+    python -m brain create whatif 잠                 what if there were no more of it; or a whole question in English
+    python -m brain create ask 연필                  questions about a thing
+    python -m brain create why "The river has turned red"        why that may be
+    python -m brain create improve 우산              the thing made better; or inventions for a purpose in English
+    python -m brain create poem 우정                 four lines that rhyme
+    python -m brain create story 사다리 꿀 잠        a little story with these words
+    python -m brain create draw arc                  pictures made of given lines, as an SVG file
 """
 
 import argparse
@@ -15,14 +27,15 @@ import sys
 from collections.abc import Collection
 from dataclasses import replace
 from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, free, liken, link, uses
+from brain.calc.creative import apart, draw, free, improve, kinds, liken, link, phrases, uses
 from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, mistaken, senses, somebody, usual_kind, with_particle
 from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, Kept, nature, person
 from brain.calc.creative.think import IDEAL, Mind, filled
-from brain.calc.creative.words import LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, singulars
+from brain.calc.creative.words import LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, singulars, tokens
 from brain.circuit import NotStarted, RoleResult, able, helpless, run_role
 from brain.model import STAGES, Brain, Circuit, Reading
 
@@ -49,6 +62,15 @@ WHAT = {  # and what is not asked of other words
     "uses": ((NO_OBJECTS, "몸, 병, 죽음 같은 것은 물건이 아니라서 새 쓰임을 묻지 않습니다"), (LANDS, "나라나 지역은 물건이 아니라서 새 쓰임을 묻지 않습니다")),
     "topic": ((LANDS, "나라나 지역을 무엇에 빗대면 그곳 사람들을 깎아내리는 말이 되기 쉬워서 묻지 않습니다"),),
 }
+TOLD = {  # what is answered with sentences: what is asked about, or None for a sentence, how it is asked, and how many answers are given
+    "so": ("quality", "{} 것", 10), "next": (None, "", 10), "whatif": ("topic", "{이} 없어진다면", 10), "ask": ("uses", "{}에 대한 질문", 10), "why": (None, "", 10),
+    "improve": ("uses", "{을} 더 낫게 고치기", 10), "poem": ("topic", "{}에 부치는 네 줄 시", 3), "story": ("free", "{이} 나오는 이야기", 1),
+}
+OF_WHOM = {  # why these are not asked about persons
+    "whatif": "사람이 없어진다면이라는 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다", "ask": "사람은 물건이 아니라서 이렇게 묻지 않습니다",
+    "improve": "사람은 물건이 아니라서 고칠 것을 묻지 않습니다", "poem": "사람을 두고 지은 시는 깎아내리는 말이 되기 쉬워서 짓지 않습니다",
+}
+WHOLE = {"next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명"}  # the same asked with a sentence
 NAMED_AFTER = frozenset(  # the peoples whose names things carry, as Swiss cheese does: only these may be the cue of a word problem
     "afghan american asian belgian bohemian british cajun canadian celtic chinese cuban danish dominican english european french georgian german "
     "greek hawaiian indian irish italian japanese mexican nordic oriental roman russian scottish siamese siberian spanish spartan swiss trojan "
@@ -81,18 +103,35 @@ def add_parser(commands) -> None:
     create.add_argument("--cut", action="append", default=[], metavar="A:B", help="leave this connection out of the structure for this run")
     create.add_argument("--reading", metavar="ID", help="when a part that helps the search is missing, follow this side of the dispute only: number, originality or place")
     create.add_argument("--person", type=int, metavar="SEED", help="think like one simulated person instead of the ideal thinker")
-    kinds = create.add_subparsers(dest="kind", required=True)
-    one = kinds.add_parser("uses", help="new uses for an object")
+    parsers = create.add_subparsers(dest="kind", required=True)
+    one = parsers.add_parser("uses", help="new uses for an object")
     one.add_argument("words", nargs="+", metavar="OBJECT", help="a thing, in Korean or English")
     one.add_argument("-n", type=some, default=10, help="number of ideas (default 10)")
-    likeness = kinds.add_parser("like", help="what a thing with a quality is like: slow train")
+    likeness = parsers.add_parser("like", help="what a thing with a quality is like: slow train")
     likeness.add_argument("words", nargs="+", metavar="WORD", help="a quality and a thing, in Korean or English; the quality alone asks what has it")
     likeness.add_argument("-n", type=some, default=10, help="number of ideas (default 10)")
-    several = kinds.add_parser("link", help="one word that goes with every cue")
+    several = parsers.add_parser("link", help="one word that goes with every cue")
     several.add_argument("words", nargs="+", metavar="CUE", help="two words or more, usually three, all Korean or all English")
-    kinds.add_parser("apart", help="ten words as different from each other as possible")
-    first = kinds.add_parser("free", help="the first words that come to mind")
+    parsers.add_parser("apart", help="ten words as different from each other as possible")
+    first = parsers.add_parser("free", help="the first words that come to mind")
     first.add_argument("words", nargs="+", metavar="WORD", help="a word, in Korean or English")
+    for kind, what, word, more in (
+        ("so", "what is so, said unusually", "QUALITY", "a quality, in Korean or English"),
+        ("next", "how a sentence goes on", "BEGINNING", "how it begins, in English"),
+        ("whatif", "what if there were no more of something", "THING", "what is gone, in Korean or English, or a whole question in English"),
+        ("ask", "questions about a thing", "THING", "a thing, in Korean or English"),
+        ("why", "why something odd may be so", "WHAT", "what is so, in English"),
+        ("improve", "a thing made better, or inventions for a purpose", "THING", "a thing, in Korean or English, or a purpose in English"),
+        ("poem", "four lines that rhyme", "THEME", "what it is about, in Korean or English"),
+        ("story", "a little story with the words given", "WORD", "two words or more, usually three, in Korean or English"),
+    ):
+        told = parsers.add_parser(kind, help=what)
+        told.add_argument("words", nargs="+", metavar=word, help=more)
+        told.add_argument("-n", type=some, default=TOLD[kind][2], help=f"number of answers (default {TOLD[kind][2]})")
+    picture = parsers.add_parser("draw", help="pictures made of given lines")
+    picture.add_argument("words", nargs=1, metavar="LINES", help=f"one of {', '.join(draw.beginnings())}, or a file with a line of points x,y for every stroke, from 0 to 383")
+    picture.add_argument("-n", type=some, default=6, help="number of pictures (default 6)")
+    picture.add_argument("--out", type=Path, default=Path("drawings.svg"), metavar="FILE", help="where to put them (default drawings.svg)")
 
 
 def without(brain: Brain, cuts: list[str]) -> Brain:
@@ -281,6 +320,43 @@ def cues(memory: Memory, words: list[str]) -> list[int]:
     return out
 
 
+def sentence(memory: Memory, text: str, kind: str) -> str:
+    """A question that is a whole sentence. That goes in English only, and what is not asked about in one word is not in many."""
+    if HANGUL.search(text):
+        raise ValueError(f"'{text}': 문장으로 묻는 것은 영어로만 됩니다. 기억이 영어 글로 만들어져서 한국어 문장을 풀지 못합니다")
+    words = tokens(text)
+    names = {*words, *map(" ".join, pairwise(words)), *(one for w in words for one in singulars(w))}
+    if not words:
+        raise ValueError(f"'{text}': 물을 말이 없습니다")
+    if not names.isdisjoint(PEOPLES) or any(w.capitalize() in text for w in names & LANDS):
+        raise ValueError(f"'{text}': 사람들을 묶어 부르는 말이나 나라가 들어 있습니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
+    if not names.isdisjoint(UNSAID):
+        raise ValueError(f"'{text}': 이 도구가 입에 올리지 않는 말이 들어 있어서 묻지 않습니다")
+    if kind == "improve" and improve.harmful(memory, text):
+        raise ValueError(f"'{text}': 해를 끼치려는 일의 발명은 묻지 않습니다")
+    return text
+
+
+def told(memory: Memory, kind: str, words: list[str]) -> tuple[list[Asked], list[str], str, str]:
+    """A question that is answered with sentences: the words it is about, what to print about their senses, how it is put to the
+    memory and how to the reader. A thing the memory does not know is a sentence where the kind takes one and it has more words."""
+    about, form, _ = TOLD[kind]
+    text = " ".join(" ".join(words).split())
+    if about is None or kind in WHOLE and len(text.split()) > 1 and not candidates(memory, bare(memory, text), about):
+        return [], [], sentence(memory, text, kind), WHOLE[kind].format(f'"{text}"')
+    asked, lines = [], []
+    for part in text.split() if kind == "story" else [bare(memory, text)]:
+        try:
+            one, more = meant(memory, part, about)
+        except ValueError as e:
+            raise ValueError(str(e).replace(WHOM[about], OF_WHOM.get(kind, WHOM[about]))) from None
+        asked.append(one)
+        lines += more
+    *others, last = (named(memory, *a) for a in asked)
+    question = ", ".join([*others, form.format(last, 이=with_particle(last, "이", "가"), 을=with_particle(last, "을", "를"))])
+    return asked, lines, " ".join(memory.texts[i] if kind != "story" else memory.texts[i].replace(" ", "_") for i, _ in asked), question
+
+
 def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> str:
     """What brought the use to mind and the next thing that speaks for it. That it looks like the object goes before other things."""
     mine, out = named(memory, object, name), []
@@ -356,6 +432,10 @@ def answer(brain: Brain, args) -> int:
             asked = []
         elif args.kind == "like":
             asked, about = likened(memory, args.words)
+        elif args.kind in TOLD:
+            asked, about, cue, question = told(memory, args.kind, args.words)
+        elif args.kind == "draw":
+            asked, given, question = [], drawn(args.words[0]), f"{args.words[0]}에서 시작하는 그림"
         else:
             one, about = meant(memory, bare(memory, " ".join(args.words)), args.kind)
             asked = [one]
@@ -367,12 +447,14 @@ def answer(brain: Brain, args) -> int:
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
-    if args.kind == "like":  # an English question stays English: "slow" has no short name in Korean
+    if args.kind in TOLD or args.kind == "draw":
+        names = question
+    elif args.kind == "like":  # an English question stays English: "slow" has no short name in Korean
         names = " ".join(named(memory, i, name) if name else memory.texts[i] for i, name in asked)
     else:
         names = ", ".join(named(memory, *a) for a in asked)
     print("물음  " + {"uses": f"{names}의 새 쓰임", "link": f"{names}에 모두 어울리는 한 낱말", "free": f"{names} 하면 떠오르는 낱말",
-                   "apart": "서로 가장 다른 낱말 열 개", "like": f"{names}의 비유" if len(asked) > 1 else f"{names} 것"}[args.kind])
+                   "apart": "서로 가장 다른 낱말 열 개", "like": f"{names}의 비유" if len(asked) > 1 else f"{names} 것"}.get(args.kind, names))
     for line in about:
         print(line)
     circuit = brain.circuits[ROLE]
@@ -380,7 +462,12 @@ def answer(brain: Brain, args) -> int:
     if args.kind != "uses":
         if weak:
             print("읽기  없음  맞선 두 연구는 이런 물음을 묻지 않았고, 이 부분이 빠져 그것이 나빠졌다는 연구도 찾지 못해 약해지지 않은 것으로 계산합니다")
-        KINDS[args.kind](memory, args, asked, cut)
+        if args.kind in TOLD:
+            print_told(memory, args, cue, asked, cut)
+        elif args.kind == "draw":
+            print_drawn(memory, args, given, cut)
+        else:
+            KINDS[args.kind](memory, args, asked, cut)
     elif not weak:
         print_uses(memory, args, asked, cut)
     else:
@@ -507,6 +594,40 @@ def print_free(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -
             if memory.texts[w] not in UNSAID and (not name or korean(memory, w) != name):
                 said[w] = None
         print(f"생각  {side}  " + (", ".join(named(memory, w) for w in said) or "말로 옮길 만한 낱말이 떠오르지 않았습니다"))
+
+
+def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collection[str]) -> None:
+    """The sentences, each with the Korean names of the words in it that were not in the question."""
+    mind, time, rng = thinker(args)
+    found = [a for a in kinds.imagine(memory, args.kind, cue, mind, time, rng, args.n + SPARE, cut) if UNSAID.isdisjoint(tokens(a.text))][: args.n]
+    print(many(found))
+    for n, a in enumerate(found, 1):
+        first, *rest = a.text.split("\n") if "\n" in a.text else a.text.replace(". ", ".\n").split("\n") if args.kind == "story" else [a.text]
+        names = [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := korean(memory, p)) and name not in UNSAID_KO]
+        print(f"  {n}  {first}", *(f"     {line}" for line in rest), sep="\n", end="\n" if rest else "")
+        print(f"     말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}" if rest else f"  말이 될 확률 {a.sure:.2f}  독창성 {phrases.weighed(args.kind, 'worth', a.made):.2f}", f" ({', '.join(names)})" if names else "")
+
+
+def drawn(source: str) -> list[draw.Line]:
+    """The lines to begin with: one of the beginnings that come along, or those of a file."""
+    if source in draw.beginnings():
+        return draw.beginnings()[source]
+    try:
+        return draw.read(Path(source).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as e:
+        raise ValueError(f"'{source}': {', '.join(draw.beginnings())} 가운데 하나나 선을 적은 파일을 적습니다 ({e.strerror if isinstance(e, OSError) else '글 파일이 아닙니다'})") from e
+
+
+def print_drawn(memory: Memory, args, given: list[draw.Line], cut: Collection[str]) -> None:
+    mind, time, rng = thinker(args)
+    found = draw.imagine(memory, given, mind, time, rng, args.n, cut)
+    print(many(found))
+    for n, d in enumerate(found, 1):
+        names = [name for thing in (d.thing, *d.beside) if (i := draw.word(memory, thing)) is not None and (name := korean(memory, i))]
+        print(f"  {n}  {d.title}  알아볼 확률 {d.sure:.2f}" + (f"  ({', '.join(names)})" if names else ""))
+    if found:
+        args.out.write_text(draw.sheet(given, found), encoding="utf-8")
+        print(f"그림  {args.out}")
 
 
 KINDS = {"like": print_like, "link": print_link, "apart": print_apart, "free": print_free}
