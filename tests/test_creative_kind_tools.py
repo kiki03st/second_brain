@@ -218,6 +218,27 @@ def test_a_cue_that_was_taken_out_counts_no_more(folder, monkeypatch):
     assert before == {"The bed is wet.", "The moon looks bigger."} and {r["cue"] for r, _, _ in learn_frames.rows("why", folder, "sense")} == {"The bed is wet."}
 
 
+def test_the_questions_the_engine_was_built_by_are_practiced_on_and_no_others(tmp_path, world_file, monkeypatch):
+    def questions(name, confirm):
+        assert not confirm, "the other part is read once"
+        return {"why": ["The bed is wet at night."], "poems": ["choice", "love"]}.get(name, [])
+
+    monkeypatch.setattr(learn_frames.cr_kinds, "questions", questions)
+    learn_frames.ask_all(Memory(world_file), tmp_path / "built", 40, {"why": ()}, test=True)
+    learn_frames.lists(tmp_path / "built", 40)
+    assert {r["cue"] for r in json.loads((tmp_path / "built" / "why.json").read_text())} == {"The bed is wet at night."} and learn_frames.built("poem") == ["love"]
+    (tmp_path / "built" / "sense.one.json").write_text(json.dumps([[*a, 1.0] for a in json.loads((tmp_path / "built" / "sense.json").read_text())]))
+    assert learn_frames.rows("why", tmp_path / "built", "sense")
+
+
+def test_without_the_data_of_the_test_there_is_nothing_to_practice_on(monkeypatch):
+    def questions(name, confirm):
+        raise FileNotFoundError
+
+    monkeypatch.setattr(learn_frames.cr_kinds, "questions", questions)
+    assert learn_frames.built("whatif") == []
+
+
 def test_a_yes_begins_where_a_model_tells_good_from_spoilt_and_who_cannot_tell_does_not_teach(folder, monkeypatch):
     monkeypatch.setattr(learn_frames, "CUT", {"mild": {"why": 2.0}, "blind": {"why": None}})
     for judge in ("mild", "blind", "fair"):

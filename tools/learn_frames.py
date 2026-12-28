@@ -2,15 +2,17 @@
 
     python tools/learn_frames.py ask .cache/creative/frames [N]     N phrases of every kind about the cues below, for marking
                                      [--only KIND=FRAME,FRAME …]    of these frames alone, where some are new
+                                     [--built]                      about the questions of the building part of the test instead
     python tools/learn_frames.py ask .cache/creative/more [N] --said    what the engine says itself to other cues, with the weights it has
     python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames; needs numpy
 
-The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
+The engine makes its phrases about cues of its own, which no test asks about, and about the questions of the building part of
+`bench/cr_kinds.py`, the only ones of the test it was built by. Small open language models say of each whether it makes sense
 (`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality and the same models how original it is
 (`bench/cr_ocsai.py` and `cr_sense.py --original`, `original.json` and `original.JUDGE.json`). What is learned is how much each clue of a phrase,
-its frame and every direction in which the meaning of its words may lie speak for that, and nothing of any phrase. People's answers to other
-questions of such tests, those of the building part of `bench/cr_kinds.py`, have a part in it only through `CUT`, where a yes begins for a model
-that says yes to nearly everything, and through `PEOPLE`, how original they are on the mean.
+its frame and every direction in which the meaning of its words may lie speak for that, and nothing of any phrase. People's answers to the
+questions of the building part have a part in it only through `CUT`, where a yes begins for a model that says yes to nearly everything, and
+through `PEOPLE`, how original they are on the mean.
 """
 
 import argparse
@@ -23,8 +25,9 @@ import sys
 from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[1] / "bench")]
 
+import cr_kinds
 from brain.calc.creative.kinds import MAKERS, imagine
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made, meanings, words_of
@@ -138,10 +141,19 @@ def cues(kind: str, of: Mapping[str, str | list[str]] | None = None) -> list[str
     return [" ".join(c.split()) for c in given]
 
 
-def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = (), about: str = "") -> list[tuple[str, Made]]:
-    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones, to all cues or to those `about` something."""
+def built(kind: str) -> list[str]:
+    """The questions of the building part, where the data of the test are here."""
+    name = "what if" if kind == "whatif" else NAMES[kind]
+    try:
+        return [q for q in cr_kinds.questions(name, confirm=False) if q != "choice"]  # poems about what one liked
+    except FileNotFoundError:
+        return []
+
+
+def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = (), about: str = "", asked: Collection[str] | None = None) -> list[tuple[str, Made]]:
+    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones, to all cues or to those `about` something, or to those `asked`."""
     rng, each = random.Random(f"frames {kind}{about}"), {}
-    for cue in [c for c in cues(kind) if re.search(about, c)]:
+    for cue in [c for c in (cues(kind) if asked is None else asked) if re.search(about, c)]:
         for m in {m.text: m for m in MAKERS[kind](memory, cue, rng)}.values():
             if not only or m.way in only:
                 each.setdefault(m.way, {}).setdefault(cue, []).append(m)
@@ -164,13 +176,13 @@ def said(memory: Memory, kind: str, many: int) -> list[tuple[str, Made]]:
     return [(cue, a.made) for cue in asked for a in imagine(memory, kind, cue, IDEAL[kind], enough=min(EACH, max(1, many // len(asked))))]
 
 
-def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None, itself: bool = False, about: str = "") -> None:
+def ask_all(memory: Memory, folder: Path, many: int, only: Mapping[str, Collection[str]] | None = None, itself: bool = False, about: str = "", test: bool = False) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for kind in MAKERS:
         if only and kind not in only:
             (folder / f"{kind}.json").write_text("[]", encoding="utf-8")
             continue
-        made = said(memory, kind, many) if itself else sampled(memory, kind, many, [w for w in (only or {}).get(kind, ()) if w], about)
+        made = said(memory, kind, many) if itself else sampled(memory, kind, many, [w for w in (only or {}).get(kind, ()) if w], about, built(kind) if test else None)
         rows = [{"cue": cue, "text": m.text, "way": m.way, "strong": round(m.strong, 4), "clues": {c: round(x, 4) for c, x in m.clues.items()}} for cue, m in made]
         (folder / f"{kind}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
         print(kind, len(rows), "phrases,", len({r["way"] for r in rows}), "frames")
@@ -207,7 +219,7 @@ def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
     """The phrases of a kind with what every judge says of them, 0 to 1. For sense that is how sure it is of a yes. For originality it is how far the phrase
     stands above what people say on the mean, in standard deviations of the judge's marks for the phrases and on the scale of `soft`. A cue that is
     not among those above does not count: some were taken out because they came near to what a test asks."""
-    mine = {*cues(kind), *cues(kind, MORE)}
+    mine = {*cues(kind), *cues(kind, MORE), *built(kind)}
     every = [(r, *question(kind, r["cue"], r["way"])) for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8")) if r["cue"] in mine]
     asked = [(name, BETTER.format(q) if what == "worth" and name == "things made better" else q, r["text"]) for r, name, q in every]
     out = []
@@ -305,11 +317,12 @@ def main() -> int:
     parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME")
     parser.add_argument("--about", default="", metavar="REGEX", help="only the cues in which this is found")
     parser.add_argument("--said", action="store_true", help="what the engine says itself to other cues")
+    parser.add_argument("--built", action="store_true", help="about the questions of the building part of the test")
     parser.add_argument("--memory", type=Path, default=MEMORY)
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     if args.what == "ask":
-        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said, args.about)
+        ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said, args.about, args.built)
         lists(args.folder, SLOWER)
         return 0
     weights, tastes = learn(Memory(args.memory), args.folder)
