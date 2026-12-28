@@ -273,6 +273,9 @@ alarms = "screams; whistles; rings; takes a picture; turns red; sings; sprays wa
 fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee; sugar; heartbeats; waves"
 helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
 vermin = "mosquito cockroach tick flea fly louse maggot worm leech snake spider rat"  # nobody wants a machine to work the way they do
+prized = "most beautiful; strangest; longest; softest; heaviest; loudest"  # what there could be a contest for
+garments = "hat scarf glove raincoat helmet ribbon sweater sock cape umbrella"  # what one could put on whatever is new
+mending = "glue; tape; a needle; honey; cement; a hot iron; bubblegum; butter; a hammer; string"
 teachers = """
 puppet show: children; board game: families; soap opera: grandparents; rap song: teenagers; cartoon: toddlers; escape room: tourists; comic book: children; video game: teenagers; musical: whole schools; circus: children;
 crossword puzzle: grandparents; cooking show: celebrities; fairy tale: children; karaoke night: neighbors

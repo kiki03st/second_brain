@@ -160,6 +160,10 @@ def test_a_question_in_a_sentence_is_about_what_is_gone_in_it(world):
     assert by_way(made(world, "whatif", asked)) == by_way(made(world, "whatif", "sleep"))
 
 
+def test_an_ability_that_is_named_is_gone(world):
+    assert world.texts[whatif.topic(world, "the ability to sleep")] == "sleep" and whatif.topic(world, "the ability of cats") is None
+
+
 def test_who_worked_with_it_looks_for_other_work(world):
     ways = by_way(made(world, "whatif", "sleep"))
     assert ways["out of work"] == {"nurses would have to look for other work"} and "nobody would sleep in beds any more" in ways["no more"]
@@ -197,6 +201,18 @@ def test_what_somebody_has_all_of_a_sudden_is_used_like_any_other_thing(world):
     one, none = (by_way(made(world, "whatif", asked)) for asked in ("What if cats had umbrellas?", "What if it rained honey?"))
     assert "the umbrellas would be used as parachutes" in one["serves"] and all("umbrellas, too" in text for text in one.get("envy", ())) and all(" steal them " in text for text in one["stolen"])
     assert all(" steal it " in text for text in none["stolen"]) and "envy" not in none
+    assert "there would be a contest for the strangest umbrellas" in one["prized"] and "there would be a contest for the strangest honey" in none["prized"]
+
+
+def test_whatever_somebody_has_new_is_dressed_but_not_in_itself(world):
+    ways = [by_way(made(world, "whatif", f"What if cats had {what}?")) for what in ("pillows", "umbrellas", "honey")]
+    assert ways[0]["dressed"] == {"shops would sell umbrellas for pillows"} and "dressed" not in ways[1] and "dressed" not in ways[2]
+
+
+def test_what_is_made_of_something_new_is_mended_and_made_into_what_is_made_of_it(world):
+    bed, moon = (by_way(made(world, "whatif", asked)) for asked in ("What if umbrellas were made of chocolate?", "What if the moon were made of chocolate?"))
+    assert bed["old ones"] == {"old umbrellas would be turned into bins"} and len(bed["mended"]) == 5 and all(text.startswith("people would mend their umbrellas with ") for text in bed["mended"])
+    assert {"old ones", "mended"}.isdisjoint(moon)  # there is one of it for all
 
 
 def test_only_what_is_made_of_food_is_eaten(world):

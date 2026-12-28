@@ -130,9 +130,13 @@ def guessed(memory: Memory, object: int, thing: int) -> float:
 
 
 def odds(memory: Memory, object: int, thing: int) -> float:
-    """For the object doing as the thing against its not doing so, a natural logarithm: known by heart, or else guessed."""
-    known = memory.tried(object).get(thing)
-    return guessed(memory, object, thing) if known is None else known
+    """For the object doing as the thing against its not doing so, a natural logarithm: known by heart, or else guessed. Who knows an
+    object well trusts a guess about it no more than guesses proved right where they were tried."""
+    known = memory.tried(object)
+    if thing in known:
+        return known[thing]
+    start, trust = memory.about["tried"] if known else (0.0, 1.0)
+    return start + trust * guessed(memory, object, thing)
 
 
 @lru_cache(maxsize=1 << 18)

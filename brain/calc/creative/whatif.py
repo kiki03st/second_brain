@@ -250,12 +250,12 @@ VAGUE = frozenset("nobody none no-one more any sense ability need use result end
 def topic(memory: Memory, text: str) -> int | None:
     """What is gone: the word itself, or in a sentence the first noun after "no", "lost" and the like, else the first one. What one can do no
     more goes by the noun of it: "to read" and "nobody could read" by "reading". A word that is more often a verb, "sleep", is taken for a
-    noun when there is no other. None where a sentence tells of no loss."""
+    noun when there is no other. None where a sentence tells of no loss. "The ability to sing" is no sentence, and gone."""
     whole = memory.ids.get(" ".join(text.lower().split()))
     if whole is not None:
         return whole
     words = tokens(suppose.said(text))
-    if " " in text.strip() and suppose.LESS.isdisjoint(words):
+    if " " in text.strip() and suppose.LESS.isdisjoint(words) and words[:3] != ["the", "ability", "to"]:
         return None
     after = next((k for k, w in enumerate(words) if w in GONE), -1)
     for least, rest in ((0.3, words[after + 1:]), (0.1, words[after + 1:]), (0.3, words)):

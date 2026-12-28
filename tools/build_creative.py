@@ -30,7 +30,8 @@ committed. Tables:
                                                       looks behind it; works: whether an object does as a thing, the start, the
                                                       weight of every sign and which side of the thing's meaning and looks goes
                                                       with which of the object's; sense: the same, without looks, for whether it
-                                                      makes sense that a thing is so and so
+                                                      makes sense that a thing is so and so; tried: what to add to a guess about an
+                                                      object known by heart, and how much of the guess to trust
 """
 
 import argparse
@@ -578,8 +579,8 @@ def spelt(memory: Memory) -> dict[int, int]:
 
 def tried(m: Draft) -> None:
     """Whether a common object does as a thing, by the marks of two models for just that, from the table `creative_stock.py` made. They
-    are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs. However the object is
-    spelt, the same is known of it."""
+    are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs. How far the guess goes
+    with them is kept for what nobody was asked about. However the object is spelt, the same is known of it."""
     memory, pairs, marks = Memory(m.path), [], []
     for line in TRIED.read_text(encoding="utf-8").splitlines():
         object, *told = line.split("\t")
@@ -595,6 +596,8 @@ def tried(m: Draft) -> None:
         other, known = spelt(memory), {o for o, _ in pairs}
         rows += [(other[o], t, y) for o, t, y in rows if other.get(o, o) not in known]
         m.db.executemany("insert into tried values (?, ?, ?)", rows)
+        trust, start = statistics.linear_regression(guess, [y for _, _, y in rows[: len(pairs)]])
+        m.db.execute("insert into about values ('tried', ?)", (json.dumps([start, trust]),))
         m.db.commit()
 
 

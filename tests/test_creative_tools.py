@@ -610,7 +610,10 @@ def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_pa
     assert statistics.fmean(known.values()) == pytest.approx(statistics.fmean(guess), abs=1e-2) and statistics.pstdev(known.values()) == pytest.approx(statistics.pstdev(guess), abs=1e-2)
     say = lambda name: uses.odds(m, brick, m.find(name))
     assert say("doorstop") > say("wall") > say("house") and say("doorstop") == known[brick, m.find("doorstop")]
-    assert say("hat") == uses.guessed(m, brick, m.find("hat"))  # nobody was asked about that
+    trust, start = statistics.linear_regression(guess, list(known.values()))
+    assert abs(trust) < 1 and say("hat") == pytest.approx(start + trust * uses.guessed(m, brick, m.find("hat")), abs=1e-3)  # nobody was asked about that
+    cake = m.find("cake")
+    assert uses.odds(m, cake, m.find("hat")) == uses.guessed(m, cake, m.find("hat"))  # nor of anything a cake might do as
 
 
 def test_what_is_known_by_heart_is_known_however_it_is_spelt(memory_file, alter, tmp_path, monkeypatch):

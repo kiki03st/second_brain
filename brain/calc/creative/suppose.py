@@ -154,6 +154,11 @@ def has(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) 
             put("others do", f"{more(memory, w)} would {with_it(verb, f'the {them}')}", (w, *known(memory, [verb])), fit, fit=fit, tie=tied(memory, w, y), far=far(memory, w, (y,)))
         put("forbidden", f"it would be forbidden to {with_it(verb, f'the {them}')}", known(memory, [verb]), 0.6 * fit, fit=fit)
         trade(memory, y, 2, lambda i, near: put("for a living", f"{more(memory, i)} would {with_it(verb, f'the {them}')} for a living", (i, *known(memory, [verb])), fit * near, fit=fit, near=near))
+    for most in named("prized"):
+        put("prized", f"there would be a contest for the {most} {them}", known(memory, most.split(" ")[-1:]), 0.4)
+    for i in known(memory, named("garments")) if not mass else ():
+        if i != y:
+            put("dressed", f"shops would sell {more(memory, i)} for {them}", (i,), 0.4, near=max(0.0, memory.near(i, y)), far=far(memory, i, (y,)))
     for near, i in siblings(memory, x, 14) if x is not None else ():
         put("envy", f"{more(memory, i)} would want {them}, too", (i,), near, near=near)
     for w in some(rng, cast(memory), 12):
@@ -176,6 +181,12 @@ def made_of(memory: Memory, new: New, put: Callable[..., None], rng: random.Rand
         put("breakfast", f"people would have {them} for breakfast", (), 0.4)
     for ends in (e for key in ("melts", "breaks", "dissolves") if y in named(key) for e in named(f"it_{key}")):
         put("undone", f"{them} would {ends}", known(memory, ends.split(" ")[-1:]), 0.5)
+    of_it = sorted((i for i in memory.into("made", stuff) if plain(memory, i) and i != x and counted(memory, i)), key=lambda i: (-memory.freq[i], i))
+    for i in of_it[:8] if not lone else ():
+        put("old ones", f"old {them} would be turned into {more(memory, i)}", (i,), 0.4, far=far(memory, i, (x,)))
+    for mends in some(rng, named("mending"), 5) if not lone else ():
+        by = known(memory, mends.split(" ")[-1:])
+        put("mended", f"people would mend their {them} with {mends}", by, 0.35, near=max((max(0.0, memory.near(stuff, i)) for i in by), default=0.0))
     trade(memory, stuff, 8, lambda i, near: put("other makers", f"{more(memory, i)} would {'repair' if lone else 'make'} {them}", (i,), near, near=near))
     beside = {i: min(1.0, w / 0.1) for i, w in memory.out("assoc", stuff).items() if i != x and plain(memory, i) and memory.near(stuff, i) > 0.3}
     for i in sorted(beside, key=lambda i: (-beside[i], i))[:10]:
