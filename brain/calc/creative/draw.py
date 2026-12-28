@@ -10,14 +10,16 @@ Points are complex numbers, to the right and down. The doodles were drawn by peo
 
 import math
 import random
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import accumulate, pairwise
 from operator import mul
 
 from brain.calc.creative.forms import an
-from brain.calc.creative.memory import Memory
+from brain.calc.creative.memory import PERSON, Memory
+from brain.calc.creative.stage import ANIMAL, FOOD, PLANT
+from brain.calc.creative.think import TASTE, Mind, Task, soft, think
 from brain.calc.creative.words import LISTS
 
 SHEET = 384.0  # one side of it
@@ -35,6 +37,9 @@ CALLED = {  # doodles whose name the memory does not know
     "stop sign": "sign", "string bean": "bean", "teddy-bear": "teddy", "tennis racquet": "racket", "The Eiffel Tower": "tower", "waterslide": "slide",
 }
 ABOVE = frozenset("airplane,angel,bat,bee,bird,butterfly,cloud,dragon,feather,helicopter,hot air balloon,lightning,mosquito,moon,owl,parachute,parrot,rainbow,star,sun,snowflake,flying saucer".split(","))
+FIELDS = {ANIMAL: "animal", PERSON: "somebody", FOOD: "food", PLANT: "plant"}  # where to look; everything else is a thing
+SURE = 1.0, -0.3, -2.0, 0.5  # how surely a thing is recognised: the start, and what the misses, the looseness of the fit and the doodle's own clearness add
+COMMON = 0.5  # how fast it takes from the worth of a thing that many of its doodles run through the lines
 CELL = 8  # the width of the squares by which it is seen at once whether a doodle runs near a point
 BESIDE, EDGE, TRIES = (70.0, 150.0), 9.0, 140  # how large what goes with it is drawn, how much room it wants around it, how often a place for it is tried
 Line = Sequence[complex]
@@ -44,6 +49,7 @@ Line = Sequence[complex]
 class Doodle:
     thing: str
     lines: tuple[tuple[complex, ...], ...]
+    sure: float = 0.5  # how surely it is taken for what it is
 
 
 @dataclass(frozen=True)
@@ -64,9 +70,9 @@ def doodles(path=LISTS / "doodles.tsv") -> dict[str, tuple[Doodle, ...]]:
     out: dict[str, list[Doodle]] = {}
     for row in path.read_text(encoding="utf-8").splitlines():
         if row and not row.startswith("#"):
-            thing, strokes = row.split("\t")
+            thing, sure, strokes = row.split("\t")
             raw = [bytes.fromhex(s) for s in strokes.split(" ")]
-            out.setdefault(thing, []).append(Doodle(thing, tuple(tuple(map(complex, r[::2], r[1::2])) for r in raw)))
+            out.setdefault(thing, []).append(Doodle(thing, tuple(tuple(map(complex, r[::2], r[1::2])) for r in raw), float(sure)))
     return {thing: tuple(d) for thing, d in out.items()}
 
 
@@ -232,12 +238,13 @@ def pulled(what: Seen, given: Sequence[Line]) -> list[list[complex]]:
     return out
 
 
+def word(memory: Memory, thing: str) -> int | None:
+    return memory.find(CALLED.get(thing, thing.lower()))
+
+
 def goes(memory: Memory, thing: str, table: Iterable[str]) -> dict[str, float]:
     """What of all one could draw goes with the thing, and how much."""
-    def word(name: str) -> int | None:
-        return memory.find(CALLED.get(name, name.lower()))
-
-    x, names = word(thing), {i: name for name in table if name != thing and (i := word(name)) is not None}
+    x, names = word(memory, thing), {i: name for name in table if name != thing and (i := word(memory, name)) is not None}
     if x is None:
         return {}
     out: dict[str, float] = {}
@@ -301,6 +308,34 @@ def scene(memory: Memory, given: Sequence[Line], what: Seen, table: Mapping[str,
             names.append(other)
             del others[other]
     return Drawing(thing, tuple(names), tuple(map(tuple, lines)))
+
+
+def sure(what: Seen) -> float:
+    """The chance that the thing is recognised in the picture, 0 to 1."""
+    start, off, loose, plain = SURE
+    clear = min(0.999, max(0.001, what.doodle.sure))
+    return soft(start + off * what.miss + loose * what.vague + plain * math.log(clear / (1 - clear)))
+
+
+def imagine(memory: Memory, given: Sequence[Line], mind: Mind, time: float = math.inf, rng: random.Random | None = None, enough: int | None = None,
+            cut: Collection[str] = (), beside: int = 3, table: Mapping[str, Sequence[Doodle]] | None = None) -> list[Drawing]:
+    """Pictures in the order they come to mind. A way is a field of things here, and the fewer doodles of a thing run through the lines the
+    more original it is to see it in them."""
+    table = doodles() if table is None else table
+    found = seen(given, table)
+    every = dict(enumerate(sorted(found), 1))
+    words = {n: word(memory, thing) for n, thing in every.items()}
+    best = {n: max(found[thing][1], key=sure) for n, thing in every.items()}
+    ways: dict[str, dict[int, float]] = {}
+    for n, thing in every.items():
+        ways.setdefault(FIELDS.get(memory.cat.get(words[n]), "thing"), {})[n] = found[thing][0]
+    most = max((share for share, _ in found.values()), default=1.0)
+    if mind.own is not None:
+        mind = replace(mind, own={n: mind.own.get(i, 1.0) for n, i in words.items()})
+    task = Task(ways, lambda n: 1 - (found[every[n]][0] / most) ** COMMON, lambda a, b: max(0.0, memory.near(words[a], words[b])) if words[a] and words[b] else 0.0,
+                works=lambda n: sure(best[n]), taste=TASTE)
+    luck = rng or random.Random(0)
+    return [scene(memory, given, best[f.word], table, luck, beside) for f in think(task, mind, time, rng, enough, cut) if f.said]
 
 
 def svg(given: Sequence[Line], drawing: Drawing) -> str:

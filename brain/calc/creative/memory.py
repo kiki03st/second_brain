@@ -35,7 +35,7 @@ create index ko_text on ko (text);
 create index ko_en on ko (en);
 """
 
-LAYOUT = 10  # goes up when the tables or what stands in them change, so that an older file is told from a new one
+LAYOUT = 11  # goes up when the tables or what stands in them change, so that an older file is told from a new one
 Vector = list[float]
 SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
 MADE, ATTRIBUTE, PERSON = 6, 7, 18  # WordNet's fields of nouns for things people made, for colours, sizes and the like, and for people

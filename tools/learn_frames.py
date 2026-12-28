@@ -1,15 +1,17 @@
 """How well the phrases of the engine make sense and how original they are, learned from marks: `brain/data/creative/frames.tsv`.
 
     python tools/learn_frames.py ask .cache/creative/frames [N]     N phrases of every kind about the cues below, for marking
-    python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames
+    python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames; needs numpy
 
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
-(`bench/cr_sense.py`), a published judge of originality how original it is (`bench/cr_ocsai.py`). What is learned is how much each clue of
-a phrase and its frame speak for that, and nothing of any phrase. People's answers have no part in it.
+(`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality how original it is
+(`bench/cr_ocsai.py`, `original.json` and `original.out.json`). What is learned is how much each clue of a phrase and its frame speak for
+that, and nothing of any phrase. People's answers have no part in it.
 """
 
 import argparse
 import json
+import math
 import random
 import sys
 from pathlib import Path
@@ -25,6 +27,11 @@ from brain.calc.creative.words import LISTS
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
 OUT = LISTS / "frames.tsv"
+NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth. Made by tools/learn_frames.py: kind, what, clue, weight.\n"
+NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories"}
+BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
+SLOWER = 300  # phrases of every kind for the judge of originality
+COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
 MAKERS = {"so": so.made, "next": onward.made, "whatif": whatif.made, "ask": ask.made, "why": why.made, "improve": improve.made, "poem": poem.made,
           "story": lambda memory, text, rng: story.made(memory, text.split("-"), rng)}
 CUES = {
@@ -82,15 +89,116 @@ def ask_all(memory: Memory, folder: Path, many: int) -> None:
         print(kind, len(rows), "phrases,", len({r["way"] for r in rows}), "frames")
 
 
+def question(kind: str, cue: str, way: str) -> tuple[str, str]:
+    """What the raters are told was asked: the kind by its name in `bench/cr_sense.py`, and the question."""
+    if kind == "whatif":
+        return "what if", f"What would be the result if everyone suddenly lost {cue}?" if cue.startswith("the ability") else f"What would be the result if there were no more {cue}?"
+    if kind == "improve" and not way.startswith("goal"):
+        return "things made better", cue
+    return NAMES[kind], cue
+
+
+def lists(folder: Path, many: int) -> None:
+    """All phrases for the raters of sense, up to `many` of every kind, all frames alike, for the slower judge of originality."""
+    every = {kind: json.loads((folder / f"{kind}.json").read_text(encoding="utf-8")) for kind in MAKERS}
+    asked = [[*question(kind, r["cue"], r["way"]), r["text"]] for kind, rows in every.items() for r in rows]
+    (folder / "sense.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
+    rng, asked = random.Random("original"), []
+    for kind, rows in every.items():
+        ways: dict[str, list] = {}
+        for r in rows:
+            name, q = question(kind, r["cue"], r["way"])
+            ways.setdefault(r["way"], []).append([name, BETTER.format(q) if name == "things made better" else q, r["text"]])
+        for way in sorted(ways):
+            asked += rng.sample(ways[way], min(len(ways[way]), max(12, many // len(ways))))
+    (folder / "original.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
+
+
+def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float]]:
+    """The phrases of a kind with their marks, 0 to 1: the share of the raters that say yes, each as sure as it is, or how original."""
+    if what == "sense":
+        marks = [{(k, q, a): 1 / (1 + math.exp(-x)) for k, q, a, x in json.loads(p.read_text(encoding="utf-8"))} for p in sorted(folder.glob("sense.*.json"))]
+    else:
+        marks = [{(k, "" if k == "things made better" else q, a): (x - 1) / 4 for k, q, a, x in json.loads((folder / "original.out.json").read_text(encoding="utf-8"))}]
+    out = []
+    for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8")):
+        name, q = question(kind, r["cue"], r["way"])
+        key = name, "" if what == "worth" and name == "things made better" else q, r["text"]
+        if given := [m[key] for m in marks if key in m]:
+            out.append((r, sum(given) / len(given)))
+    return out
+
+
+def fit(x, y, cost):
+    """Weights for which `soft` of the weighted sum comes nearest to the marks, each weight at its cost."""
+    import numpy as np
+
+    w = np.zeros(x.shape[1])
+    for _ in range(40):
+        p = 1 / (1 + np.exp(-x @ w))
+        step = np.linalg.solve((x * (p * (1 - p))[:, None]).T @ x + np.diag(cost), x.T @ (y - p) - cost * w)
+        w += step
+        if abs(step).max() < 1e-8:
+            break
+    return w
+
+
+def columns(some: list[tuple[dict, float]]) -> list[str]:
+    """The start, every frame, every clue, and every clue within a frame."""
+    ways, clues = sorted({r["way"] for r, _ in some}), sorted({c for r, _ in some for c in r["clues"]})
+    within = sorted({f"{r['way']}/{c}" for r, _ in some for c in r["clues"]}) if len(ways) > 1 else []
+    return ["", *(f"={w}" for w in ways if len(ways) > 1), *clues, *within]
+
+
+def table(some: list[tuple[dict, float]], names: list[str]):
+    import numpy as np
+
+    at = {name: k for k, name in enumerate(names)}
+    x = np.zeros((len(some), len(names)))
+    for line, (r, _) in zip(x, some):
+        line[0] = 1.0
+        for name, value in ((f"={r['way']}", 1.0), *((c, v) for c, v in r["clues"].items()), *((f"{r['way']}/{c}", v) for c, v in r["clues"].items())):
+            if name in at:
+                line[at[name]] += value
+    return x
+
+
+def learn(folder: Path) -> list[tuple[str, str, str, float]]:
+    import numpy as np
+
+    out = []
+    for kind in MAKERS:
+        for what in ("sense", "worth"):
+            some = rows(kind, folder, what)
+            names = columns(some)
+            x, y = table(some, names), np.array([m for _, m in some])
+            cost = np.array([1e-6 if not n else COSTS[0] if n[0] == "=" else COSTS[2] if "/" in n else COSTS[1] for n in names])
+            told, parts = np.zeros(len(y)), [r["cue"] for r, _ in some]
+            for cue in set(parts):  # what is said of a cue comes from the others
+                out_ = np.array([p == cue for p in parts])
+                told[out_] = 1 / (1 + np.exp(-x[out_] @ fit(x[~out_], y[~out_], cost)))
+            print(f"{kind:7} {what:5} {len(some):5} phrases, marks {y.mean():.2f}, cues it never saw r = {np.corrcoef(told, y)[0, 1]:.2f}")
+            for way in sorted({r["way"] for r, _ in some}):
+                of = np.array([r["way"] == way for r, _ in some])
+                print(f"        {way:15} {of.sum():4}  {y[of].mean():.2f}")
+            out += [(kind, what, n, w) for n, w in zip(names, fit(x, y, cost)) if abs(w) >= 0.005]
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("what", choices=("ask", "learn"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("many", type=int, nargs="?", default=1000)
     parser.add_argument("--memory", type=Path, default=MEMORY)
+    parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     if args.what == "ask":
         ask_all(Memory(args.memory), args.folder, args.many)
+        lists(args.folder, SLOWER)
+        return 0
+    args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in learn(args.folder)), encoding="utf-8")
+    print(f"wrote {args.out}")
     return 0
 
 

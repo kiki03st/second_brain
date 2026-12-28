@@ -37,7 +37,7 @@ class Answer:
 
 
 def learned(path=LISTS / "frames.tsv") -> dict[tuple[str, str], dict[str, float]]:
-    """(kind, "sense" or "worth") -> the weight of every clue and of every frame."""
+    """(kind, "sense" or "worth") -> the weight of every clue, in all frames and in one, and of every frame."""
     out: dict[tuple[str, str], dict[str, float]] = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -53,7 +53,7 @@ WEIGHTS = learned()
 def weighed(kind: str, what: str, made: Made) -> float:
     """How well it makes sense, or how original it is, 0 to 1."""
     weights = WEIGHTS.get((kind, what), {})
-    return soft(weights.get("", 0.0) + weights.get(f"={made.way}", 0.0) + sum(weights.get(c, 0.0) * x for c, x in made.clues.items()))
+    return soft(weights.get("", 0.0) + weights.get(f"={made.way}", 0.0) + sum((weights.get(c, 0.0) + weights.get(f"{made.way}/{c}", 0.0)) * x for c, x in made.clues.items()))
 
 
 def alike(memory: Memory, a: Made, b: Made) -> float:

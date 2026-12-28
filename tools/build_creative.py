@@ -20,6 +20,8 @@ committed. Tables:
     job     word, length                              length of the row of what the object served as in texts
     skill   action, vec, spread                       the direction of meaning in which a thing allows the action, and how
                                                       far things spread along it
+    deed    kind, a, b, w                             who does what to what in texts (`count_deeds.py` names the kinds), w being
+                                                      how telling it is; under `alone` the verbs that need nothing after them
     about   key, value                                middle: mean meaning of the things; new: how original people find an idea,
                                                       the start, the weight of every sign and the direction of meaning and of
                                                       looks behind it; works: whether an object does as a thing, the start, the
@@ -74,9 +76,9 @@ KINDS = {
     "anti": "the quality a is the opposite of the quality b",
 }
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, RATED, RATED_MORE, RATED_LIKES = (
+SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, DEEDS, RATED, RATED_MORE, RATED_LIKES = (
     Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv"
-    for name in ("served", "turned", "similes", "likened", "popular", "looks", "rated", "rated_more", "rated_likes")
+    for name in ("served", "turned", "similes", "likened", "popular", "looks", "deeds", "rated", "rated_more", "rated_likes")
 )
 SMALL = 10.0  # keeps the weights of originality small
 RATERS = 2  # who marked every idea
@@ -512,6 +514,34 @@ def popular(m: Draft, src: Path) -> None:
     m.db.executemany("update thing set popular = ? where word = ?", ((int(n), m.ids[name]) for name, _, n in lines if name in m.ids))
 
 
+def deeds(m: Draft, src: Path) -> None:
+    """Who does what to what, from the table `count_deeds.py` made."""
+    for line in DEEDS.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("#"):
+            kind, of, *told = line.split("\t")
+            m.db.executemany("insert into deed values (?, ?, ?, ?)", ((kind, of, b, int(w) / 10) for b, _, w in (x.rpartition(":") for x in told)))
+    m.db.executemany("insert into deed values ('alone', '', ?, 1)", ((v,) for v in sorted(alone(zipfile.ZipFile(src / "wordnet.zip")))))
+
+
+def alone(z: zipfile.ZipFile) -> set[str]:
+    """The verbs that need nothing after them: WordNet says of what they mean first of all "Something ----s" or "Somebody ----s"."""
+    fits: dict[str, set[str]] = {}  # by sense the verbs that go into either sentence
+    for line in z.read("wordnet/data.verb").decode().splitlines():
+        if not line.startswith(" "):
+            sense, _, _, many, *rest = line.split(" | ")[0].split()
+            names, rest = [w.lower() for w in rest[: 2 * int(many, 16) : 2]], rest[2 * int(many, 16) :]
+            rest = rest[1 + 4 * int(rest[0]) :]  # after the links to other senses
+            whom = {int(rest[k + 2], 16) for k in range(1, len(rest), 3) if int(rest[k + 1]) in (1, 2)}  # which of the verbs, 0 being all
+            fits[sense] = set(names) if 0 in whom else {names[k - 1] for k in whom}
+    out = set()
+    for line in z.read("wordnet/index.verb").decode().splitlines():
+        if not line.startswith(" "):
+            verb, *rest = line.split()
+            if "_" not in verb and verb in fits[next(x for x in rest if len(x) == 8 and x.isdigit())]:
+                out.add(verb)
+    return out
+
+
 def newness(m: Draft) -> None:
     """How original people find an idea, learned from their marks for the answers to nine objects and from blind raters' marks."""
     m.db.execute("insert into about values ('new', ?)", (json.dumps(original(Memory(m.path))),))
@@ -710,7 +740,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, looks, skills, served, popular):
+    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, looks, skills, served, popular, deeds):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)
