@@ -28,7 +28,7 @@ import sys
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
-from itertools import groupby, zip_longest
+from itertools import accumulate, groupby, zip_longest
 from pathlib import Path
 
 import numpy as np
@@ -78,6 +78,7 @@ WORK = (
 ).split(",")
 TAKERS, MOST = 200, 12  # people it stands for, and uses it is asked for at most
 SURE = 12.0  # log odds beyond that say no more
+ROOM = 1000  # tokens it reads at once
 FEW = 0.15  # a rater who says yes or no to fewer lines than that does not tell them apart by a yes
 SOME = 60  # of the things people named for an object, to check a rater
 OFTEN = 5  # sets of answers in which a thing has to be named to tell how useful it is whatever the object
@@ -151,14 +152,15 @@ class Model:
             asked = [(pair, self.tokens(text.format(*pair))) for pair in group]
             start = shared([t for _, t in asked])
             self.begin(asked[0][1][:start])
-            for n in range(0, len(asked), self.width):
-                items, last = [], []
-                for whose, (_, tokens) in enumerate(asked[n : n + self.width], 1):
+            while asked:  # as many side by side as it can read at once
+                many = max(1, sum(so_far <= ROOM for so_far in accumulate(len(t) - start for _, t in asked[: self.width])))
+                part, asked, items, last = asked[:many], asked[many:], [], []
+                for whose, (_, tokens) in enumerate(part, 1):
                     self.c.llama_memory_seq_cp(self.memory, 0, whose, -1, -1)
                     items += [(t, place, whose, place == len(tokens) - 1) for place, t in enumerate(tokens[start:], start)]
                     last.append(len(items) - 1)
                 self.read(items)
-                for whose, ((pair, _), item) in enumerate(zip(asked[n:], last), 1):
+                for whose, ((pair, _), item) in enumerate(zip(part, last), 1):
                     out[pair] = [round(float(x), 3) for x in self.after(item)[first]]
                     self.forget(whose)
         return [out[pair] for pair in pairs]

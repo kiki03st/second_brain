@@ -1,0 +1,79 @@
+"""Answers that are more than one word: a frame, and words from memory that fill it.
+
+What a pillow could be used as is one word, and so is what is as soft as a pillow. "What if nobody had to sleep any more" wants a
+sentence. Each kind of question makes its own candidates (`Made`); how they are searched, judged, valued and left is for all of
+them the one way of `think`. A way is a frame here, and two answers are alike when they came by the same frame or are about like
+things. How well a candidate makes sense and how original it is comes from its clues, by weights learned from marks
+(`tools/learn_frames.py`).
+"""
+
+import math
+import random
+from collections.abc import Collection, Iterable, Mapping
+from dataclasses import dataclass, field, replace
+
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.think import TASTE, Mind, Task, soft, think
+from brain.calc.creative.words import LISTS
+
+FRAME = 0.35  # how much two answers are one because they came by the same frame
+
+
+@dataclass(frozen=True)
+class Made:
+    text: str
+    way: str  # the frame
+    parts: tuple[int, ...]  # the words that fill it
+    strong: float  # how easily it comes to mind, more than 0
+    clues: Mapping[str, float] = field(default_factory=dict)  # what tells whether it makes sense and how original it is, each 0 to 1
+
+
+@dataclass(frozen=True)
+class Answer:
+    time: int  # the turn, from 1
+    way: str
+    text: str
+    worth: float  # 0 to 1
+
+
+def learned(path=LISTS / "frames.tsv") -> dict[tuple[str, str], dict[str, float]]:
+    """(kind, "sense" or "worth") -> the weight of every clue and of every frame."""
+    out: dict[tuple[str, str], dict[str, float]] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                kind, what, clue, weight = line.split("\t")
+                out.setdefault((kind, what), {})[clue] = float(weight)
+    return out
+
+
+WEIGHTS = learned()
+
+
+def weighed(kind: str, what: str, made: Made) -> float:
+    """How well it makes sense, or how original it is, 0 to 1."""
+    weights = WEIGHTS.get((kind, what), {})
+    return soft(weights.get("", 0.0) + weights.get(f"={made.way}", 0.0) + sum(weights.get(c, 0.0) * x for c, x in made.clues.items()))
+
+
+def alike(memory: Memory, a: Made, b: Made) -> float:
+    """How much two answers are one idea, 0 to 1."""
+    if a.text == b.text:
+        return 1.0
+    near = max((max(0.0, (memory.near(x, y) - 0.4) / 0.6) if x != y else 1.0 for x in a.parts for y in b.parts), default=0.0)
+    return min(1.0, near + FRAME * (a.way == b.way))
+
+
+def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
+            enough: int | None = None, cut: Collection[str] = ()) -> list[Answer]:
+    """Answers in the order they are said."""
+    every = {n: m for n, m in enumerate(sorted({m.text: m for m in made}.values(), key=lambda m: m.text), 1)}
+    ways: dict[str, dict[int, float]] = {}
+    for n, m in every.items():
+        ways.setdefault(m.way, {})[n] = m.strong
+    if mind.own is not None:  # what comes easily to this mind makes the phrases about it come easily
+        own = {n: math.prod(mind.own.get(p, 1.0) for p in m.parts) ** (1 / max(1, len(m.parts))) for n, m in every.items()}
+        mind = replace(mind, own=own)
+    task = Task(ways, lambda n: weighed(kind, "worth", every[n]), lambda a, b: alike(memory, every[a], every[b]),
+                works=lambda n: weighed(kind, "sense", every[n]), taste=TASTE)
+    return [Answer(f.time, f.way, every[f.word].text, f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]

@@ -47,6 +47,14 @@ class Mind:
     own: Field | None = None  # how much more easily each thing comes to this mind than to others, along every way
 
 
+IDEAL = {  # the thinker: all the time in the world and everything weighed; how sure one must be differs with what is judged
+    "uses": Mind(reach=10**9, strict=0.8, hold=0.5),
+    "link": Mind(reach=10**9, strict=0.0, hold=0.0),
+    "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
+    "like": Mind(reach=10**9, strict=0.65, hold=0.5),
+}
+
+
 @dataclass(frozen=True)
 class Task:
     ways: Mapping[str, Field]  # where to look

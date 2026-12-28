@@ -1,0 +1,216 @@
+# What the sentences the engine says are peopled and furnished with, by hand (source: design). Read by brain/calc/creative/stage.py.
+# The memory knows some thousand animals, things and places on its own. Here stands what it does not tell: who may turn up where
+# nobody expects them, which nouns are said without "a", and what is done for fun. Nobody is listed for what they are by birth,
+# belief or land.
+
+# beings of tales, and persons one knows by what they do or wear
+beings = """
+alien angel ballerina butler caveman clown cowboy detective dragon dwarf elf fairy genie ghost giant gnome goblin jester juggler
+king knight magician mermaid mime monster mummy ninja ogre pharaoh pirate princess queen robot samurai scarecrow snowman troll
+unicorn vampire viking werewolf witch wizard yeti zombie
+"""
+trades = """
+acrobat astronaut baker barber beekeeper burglar butcher carpenter chef dentist farmer firefighter fisherman gardener hairdresser
+janitor judge lifeguard librarian locksmith mechanic nurse opera_singer painter photographer pilot plumber postman referee sailor
+scientist shepherd surgeon tailor teacher waiter
+"""
+# nouns of the field of animals that name a part, a group, a meat or a use, and not one animal
+no_animals = """
+antler ass bacon bacteria bait bass beak beast beef bird_of_prey bitch bovine brood calf canine carcass cattle claw clutch cock cod
+coral cow_pie creature critter cub cur egg feather feline fin fish_stick flock foal fowl fur game germ ham herd hide hoof hook hookworm
+horn horseback insect kelp kitten lamb larva livestock maggot mammal mane mare microbe mollusk mount mutt native nit nude pack parasite pet
+piggy plankton pork poultry predator prey primate pup puppy pussy quarry reptile ringworm rodent roundworm rump runt scale seafood seaweed shell
+shellfish snout spawn sponge steed stock stray swarm swine tail tapeworm thoroughbred trunk tusk udder veal vermin virus whisker wing wool worm
+"""
+# said without "a": stuffs, and what one does not count
+stuffs = """
+acne air alcohol ale aluminum amber ammonia ammunition arsenic art asbestos ash asphalt bacon baggage bamboo bark barley basil beef beer
+blood booze bran brandy brass bread breakfast brie broccoli bronze bubblegum butter cabbage caffeine calcium carbon cardboard cash cattle caviar
+cedar celery cement cereal chalk champagne charcoal cheddar cheese chess chewing_gum chicken chili china chocolate chow chrome cider cinnamon cinnamon clay
+clothing coal cocoa coffee coke cola compost concrete copper cork corn cotton cream crepe custard dandruff darkness daylight debris denim dew dill
+dinner dirt dough driftwood dung dust earth electricity embroidery equipment fabric fiber filth fire firewood flesh flint flour fluff foam fog foliage food
+frost fuel fudge fur furniture garbage garlic gasoline gauze gin ginger glass glitter glue gold gossip grain granite graphite grass gravel gravy grease ham hail hair
+hay helium herb homework honey ice incense ink insulation iron ivory ivy jade jam jelly jewelry juice kelp kerosene ketchup lace laundry lava lead leather
+lemonade lettuce licorice light lightning lime linen linoleum liquor lipstick litter lumber luggage luck macaroni mail makeup manure marble marijuana marmalade mayo mayonnaise meat mercury
+metal milk mint cargo confetti mist moisture mold money moonlight moss mud music mustard nectar nickel night nylon oatmeal oil paint paper parchment parsley pasta paste paperwork peat pepper
+perfume petroleum plaster plastic platinum plumbing plywood pollen polyester popcorn porcelain pork porridge pottery powder pudding quicksand rain rice rosemary rubber rubbish rubble rum rust
+saliva salmon salt sand sandpaper satin sauce sauerkraut sawdust scotch seafood seaweed seating shade shampoo sherry silk silver silverware skin slate slime smog smoke snow soap soda soil soot
+soup soy spaghetti spice spinach starch steam steel stone straw string stuff suede sugar sunlight sunshine sushi sweat syrup tableware taffeta tape tar tea tequila thread thunder
+thyme timber tin tinfoil tobacco tofu toast tomato_sauce toothpaste traffic trash treasure turf tweed twine underwear urine vanilla varnish velcro velvet venom vinegar vinyl vodka vomit wallpaper water wax weather
+wheat whiskey wicker wind wine wood wool yarn yeast yogurt zinc
+"""
+# said as more than one although it is one thing
+twins = """
+binoculars blinds chopsticks clothes curtains dominoes earmuffs earrings fries glasses gloves goggles groceries headphones jeans leftovers mittens overalls pajamas pants pliers remains scissors
+shoes shorts skates skis slippers socks stairs sunglasses suspenders sweatpants tights tongs trousers tweezers whiskers
+"""
+# there is one of it where one is: "the fridge", not "my fridges"
+single = """
+attic backyard balcony barn basement bathroom bathtub bedroom bench board building bus cafeteria car ceiling church classroom closet corridor counter couch courtyard desk door driveway elevator fence field
+fireplace floor freezer fridge furnace garage garden gate ground gym hall hallway harbor heater house kitchen ladder lake lawn library lobby moon oven park playground pool porch refrigerator river roof room
+school sea shower sidewalk sink sky sofa stage staircase station stove street sun tent theater toilet tub wall window yard blackboard chimney steeple stadium
+"""
+# buildings and what is built into the ground: nobody lends them or carries them away
+buildings = """
+airport apartment arena bakery bank bar bridge bungalow cabin cafe canal casino castle cathedral cinema clinic condo cottage courthouse dam diner dock dungeon factory farm fort fortress freeway gallery hangar highway
+hospital hotel hut inn jail laboratory lighthouse lodge mall mansion market mill mine monastery monument motel museum nursery office palace penthouse pharmacy pier plaza prison pub pyramid railroad railway ranch resort
+restaurant road ruin runway saloon shed shelter shop shrine skyscraper stable stairs store studio subway supermarket temple terrace tower town track tunnel villa village warehouse well wharf windmill ship yacht train plane
+"""
+# concrete words that nothing turns into and nobody carries
+no_props = "cocaine heroin marijuana opium morphine drug pill cigarette gun bomb weapon bullet missile grenade throat vagina penis breast buttock corpse coffin grave feces chess mars venus jupiter saturn art food clothing equipment furniture dinner lunch breakfast supper meal movie film game football baseball basketball golf hockey soccer tennis toilet litter surface piece part side end item object unit"
+# nouns that say too little to be asked about
+weak = "lot lots day thing stuff way time kind bit piece type sort amount number part place side end use need want name word person people man woman guy life year week hour minute moment fact case point"
+# not said in a poem
+low = "pee poop poo urine vomit snot turd crap phlegm armpit toilet dung manure garbage sewage diarrhea fart burp puke spit booger pimple wart"
+# what somebody may be busy with where one does not expect it
+play = """
+play cards; have a party; drink tea; play chess; sing opera; play the drums; knit scarves; read the newspaper; dance the tango; roast marshmallows; eat ice cream; play hide and seek;
+write love letters; bake bread; do yoga; paint portraits; hold a meeting; celebrate a wedding; practice karate; play the violin; do homework; build a snowman; wait for the bus; tell jokes
+"""
+# what anything might begin to do that never does
+alive = "dance sing snore whisper giggle yawn argue sneeze hum cry laugh gossip march sulk"
+heard = "sing snore whisper giggle yawn argue sneeze hum cry laugh gossip"  # those of them that are heard, not seen
+# what anything might be made of that never is
+made_of = "chocolate cheese glass paper jelly ice candy wool marble butter bread rubber cardboard cotton gold sugar soap honey velvet clay spaghetti popcorn bubblegum feathers mirrors"
+tiny = "thimble ant pea button coin raisin marble peanut ladybug acorn crumb bean matchstick mushroom mouse"
+vast = "mountain whale elephant skyscraper ship planet castle volcano stadium dinosaur cathedral iceberg"
+places = """
+desert jungle ocean forest beach swamp glacier volcano castle museum circus casino zoo theater airport cathedral market canyon planetarium vineyard aquarium carnival monastery subway harbor waterfall battlefield
+"""
+weather = "rain snow storm wind thunder hail fog lightning sky cloud"
+# what one does with a thing that nobody can see somebody do with it at that moment, or that is no nice thing to say
+unseen = """
+adorn afford age appropriate assume auction award ban base belong benefit bid border breed brew charm claim class coat collar command complement contain contest cost couple dare decorate default defend deplete deserve
+desire detail discard discover display distribute dominate dot edge edit employ empty endorse enjoy ensure evaluate exceed export expose face feature finance fine fit found frame fund furnish gear grade guarantee host import
+incorporate insure introduce invent invest judge justify kill lack last lease license line litter log long lower maintain manufacture mark match mean mention mimic mount murder name note obtain offset order own patent pay
+peak pose post predict prefer price prime procure prove punish purchase quote rank rape recall recommend redeem reduce refer register reinvent rely rent replace require resemble retail rid rival scan scare seem select sex single
+slate sort specialize specify sponsor stain star strip study sue suit supply surround symbolize tax tend tout translate treasure undertake unite unveil upgrade upset slit ram shove swab electrocute impound scrap bench dismantle stab strangle choke smuggle snort inject molest abuse torture utilize vary violate vote wage warrant weigh wholesale witness worry
+"""
+# what somebody has that may be so
+has = """
+fur belly ear tail nose paw tongue breath skin feather beard hair hand foot heart eye voice shell teeth wing hug kiss stomach armpit cheek lip toe sneeze snore yawn shadow dream sock shoe boot hat
+pillow blanket coat scarf glove sweater slipper underwear towel shirt nest cave bed crown cloak armor lunch dinner birthday_cake garbage bathtub toilet toothbrush umbrella imagination
+"""
+# how one may do what one always does
+how = "under water; in space; with your feet; in the dark; upside down; with your eyes closed; on the moon; in a storm; backwards; without hands; in your sleep; on horseback; with one finger"
+little = "ant mouse bee snail frog hamster gnome beetle spider hedgehog squirrel cricket ladybug sparrow fairy elf"
+built = "raft bridge house boat tower castle fence ladder tent wall staircase tunnel cage igloo sculpture nest throne chair tree"
+# what the living do or feel, asked of a thing
+minds = "get lonely; have a favorite owner; know what it is for; get tired; ever sleep; mind being used; have a secret; get jealous; feel cold; dream at night; have a birthday"
+# who is big or mighty enough to bring anything about
+mighty = "giant dragon god alien whale dinosaur elephant monster troll ogre octopus king wizard witch"
+# who may have ordered it, who may have put a spell on them, whom one had better not wake
+rulers = "king queen emperor pharaoh mayor god"
+spells = "witch wizard hypnotist genie ghost alien vampire"
+sleepers = "dragon giant monster ghost dinosaur troll bear baby werewolf"
+# how a purpose begins, and no name of a thing does
+purposes = """
+reduce increase improve help save make develop create design invent build find prevent stop protect encourage teach keep get give allow enable ensure provide solve fight avoid lower raise boost promote support change turn use
+clean collect bring attract motivate persuade convince cut fix
+"""
+# what one may add to a thing: parts of other things, what it may do by itself, what it may run on, what it may tell or give
+added = """
+wheels; wings; legs; pockets; a motor; a propeller; a tail; headlights; an alarm; a roof; windows; a camera; a zipper; a seat; a handle; a fan; a sail; a horn; a mirror; a lock; a clock; a bell; a parachute; a heater;
+springs; claws; an antenna; a trunk; gills; a shell; whiskers; a drawer; a leash; a microphone
+"""
+voices = """
+sings; tells a joke; applauds; plays music; lights up; changes color; purrs; says thank you; smells of cookies; counts how often; takes a picture; hands out candy; glows in the dark; warms your hands; blows bubbles; whistles; tells a story
+"""
+fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee; sugar; heartbeats; waves"
+helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
+rewards = "a lottery ticket; a free meal; a song; points for a game; a coin; a round of applause; a cinema ticket; a seed to plant; a joke; a ride on the bus"
+eaten = "chocolate bread cheese candy popcorn spaghetti bubblegum rice seaweed sugar"
+# what somebody can be set to do with things
+chores = """
+collect; pick up; sort; recycle; clean; clean up; carry; pull; push; guard; count; deliver; dispose of; throw away; gather; haul; sweep; plant; repair; share; warm; cool; feed; fix; wash; ride; board; steer; brake; slow; stop;
+climb; save; generate; store; harness; reuse; remove; sweep up; load; unload; drive; park; avoid; dodge; walk; protect; rescue; find; fetch; burn; compost; bury; crush; melt; reduce; measure; test; teach; light; charge
+"""
+# where something is on it and not in it
+on = """
+wrist wall floor bed table roof beach road street cheek lip neck finger shoulder shore rug mat hill farm board shelf plate stage ceiling desk sofa couch porch deck island lawn moon sidewalk track tray stove page back
+chest knee skin face nose leg arm belly counter bench bus train ship boat ground carpet door ladder bridge coast dock pier planet earth bike horse tongue toe foot ankle forehead chin chair altar balcony barge blackboard branch
+bun burger cake calendar cross driveway envelope fence field finger freeway fridge gravestone grill headstone highway leash leaf menu mountain napkin necklace palm patio pillow pizza platform platter playground
+raft railroad rail ranch river rooftop runway saddle sailboat salad screen shirt sidewalk skateboard sled sleeve slope stair staircase stick stool surface sweater swing throne ticket toast tractor trail tree trunk t_shirt yacht
+"""
+# what one may find something in
+hosts = "whale coconut cake pumpkin teapot watermelon loaf_of_bread clock mattress statue snowman shark egg melon piano"
+# where somebody keeps what nobody should see
+hideouts = "suitcase shoebox teapot jar piano hat wardrobe cookie_jar drawer sock bathtub birdcage lunchbox basement chimney"
+# the verbs one thinks of when there is no more of something: without sleep nobody sleeps, dreams or naps
+[deeds]
+sleep = "sleep dream nap snore"
+food = "eat cook feed chew"
+money = "pay buy spend sell"
+music = "sing play dance"
+gravity = "fall drop"
+electricity = "charge plug"
+fire = "burn smoke cook"
+rain = "rain"
+snow = "ski"
+hair = "shave comb brush"
+color = "paint dye"
+colour = "paint dye"
+reading = "read write spell"
+writing = "write read spell"
+language = "speak talk translate"
+water = "drink swim wash"
+balance = "balance walk"
+night = "sleep dream"
+light = "light glow"
+school = "teach learn study"
+work = "work"
+war = "fight shoot"
+wind = "blow sail"
+wood = "carve saw"
+paper = "write print fold"
+death = "die bury kill"
+pain = "hurt ache"
+sport = "play win"
+love = "love kiss marry"
+
+# a change: the words that tell of it, and what somebody may be doing that brings it about
+[changes.gone]
+signs = "disappear vanish miss missing gone lose lost fewer empty stolen fade"
+acts = "steal; hide; eat; swallow; collect; blow out; switch off; pick; borrow; wash away; wipe off; pack up; paint over; catch"
+[changes.hole]
+signs = "hole pit crater burrow gap"
+acts = "dig; drill; punch; burn; bite; bore; shoot"
+[changes.there]
+signs = "full appear many everywhere cover"
+acts = "plant; drop; lose; spill; throw away; lay; pour out; leave behind; bake; collect"
+[changes.hot]
+signs = "warm warmer hot hotter heat boil melt"
+acts = "heat; boil; cook; bathe in; swim in; brew; stir"
+[changes.cold]
+signs = "cold colder cool freeze frozen ice"
+acts = "freeze; breathe on; cool; pour ice into; stir"
+[changes.loud]
+signs = "loud noise noisy ring bang howl hum buzz sing"
+acts = "practice on; play; shake; hit; wake; tickle; scratch; kick"
+[changes.wet]
+signs = "wet flood flooded damp leak drip"
+acts = "wash; water; cry on; spill tea on; spit on; swim in; sweat on"
+[changes.broken]
+signs = "broken break crack cracked torn"
+acts = "sit on; kick; bite; step on; drop; chew; punch; wrestle with"
+[changes.moved]
+signs = "move moved shake swing slide roll"
+acts = "push; tickle; carry; kick; pull; chase; shake; ride"
+[changes.bigger]
+signs = "bigger grow big huge swell tall taller"
+acts = "feed; blow up; pump; water; stretch"
+[changes.smaller]
+signs = "smaller shrink small thin tiny"
+acts = "wash too hot; nibble; squeeze; bite; starve"
+[changes.coloured]
+signs = "red blue green yellow purple pink orange black white color colour"
+acts = "paint; dye; spill ink on; kiss; color in; bathe in"
+[changes.smelly]
+signs = "smell stink smelly"
+acts = "cook; sit on; wear; sleep in; sneeze on"
+[changes.bright]
+signs = "glow light bright shine"
+acts = "polish; light; switch on; burn; kiss"
+[changes.stopped]
+signs = "stuck stop stopped late slow quiet silent"
+acts = "glue; block; hold; sit on; hypnotize; put {} to sleep"

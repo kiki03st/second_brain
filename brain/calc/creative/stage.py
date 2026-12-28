@@ -1,0 +1,231 @@
+"""What a sentence is peopled and furnished with: who may turn up in it, what is there, how a thing is named.
+
+The lists by hand stand in `stage.toml` (source: design). Who does what to what comes from web text (`Memory.deeds`), what goes
+with what from the norms and ConceptNet.
+"""
+
+import re
+import tomllib
+from functools import lru_cache
+
+from brain.calc.creative.forms import ONE, an, many
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars, tokens
+
+ANIMAL, ARTIFACT, BODY, FOOD, PLACE, NATURE, PLANT, STUFF = 5, 6, 8, 13, 15, 17, 20, 27  # WordNet's fields of nouns
+SOLID = {ARTIFACT, BODY, FOOD, PLACE, NATURE, PLANT}
+NAMES = tomllib.loads((LISTS / "stage.toml").read_text(encoding="utf-8"))
+
+
+def named(key: str) -> tuple[str, ...]:
+    """The words of one list, "_" standing for a space, or its phrases where they are set apart by ";"."""
+    text = NAMES[key]
+    return tuple(" ".join(x.split()) for x in text.split(";")) if ";" in text else tuple(w.replace("_", " ") for w in text.split())
+
+
+STUFFS, TWINS, SINGLE, NO_ANIMALS, NO_PROPS, UNSEEN = (frozenset(named(k)) for k in ("stuffs", "twins", "single", "no_animals", "no_props", "unseen"))
+BUILT = frozenset(named("buildings"))
+OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
+OUT = frozenset("up down out off away over behind".split())  # small words that stand behind the thing: "switch it off"
+
+
+@lru_cache(maxsize=65536)
+def several(memory: Memory, thing: int) -> bool:
+    """Is the word itself more than one of something, as "trunks" and "teeth" are?"""
+    last = memory.texts[thing].split(" ")[-1]
+    if last in TWINS or last in STUFFS or last.endswith("ss"):
+        return False
+    return last in ONE or last.endswith("s") and any(memory.noun[memory.ids[s]] > 0.4 for s in singulars(last) if s in memory.ids)
+
+
+def known(memory: Memory, words) -> tuple[int, ...]:
+    return tuple(dict.fromkeys(i for w in words if (i := memory.ids.get(w)) is not None))
+
+
+@lru_cache(maxsize=8)
+def tales(memory: Memory) -> tuple[int, ...]:
+    """Beings of tales and persons one knows by their trade."""
+    return known(memory, named("beings") + named("trades"))
+
+
+@lru_cache(maxsize=8)
+def animals(memory: Memory) -> tuple[int, ...]:
+    """Animals everybody can picture."""
+    return tuple(i for i, cat in memory.cat.items() if cat == ANIMAL and memory.noun[i] > 0.7 and memory.freq[i] > 1.8 and memory.conc[i] > 4.4
+                 and " " not in memory.texts[i] and memory.texts[i] not in UNSAID | PERSONS | NO_ANIMALS and not several(memory, i))
+
+
+@lru_cache(maxsize=8)
+def cast(memory: Memory) -> tuple[int, ...]:
+    """Everybody who may turn up."""
+    return tuple(dict.fromkeys(tales(memory) + animals(memory)))
+
+
+@lru_cache(maxsize=8)
+def workers(memory: Memory) -> tuple[int, ...]:
+    """Persons one is by trade: "she works as a …"."""
+    return tuple(i for w in memory.deeds("job", "") if (i := memory.ids.get(w)) and memory.freq[i] > 1.5 and memory.conc[i] > 3.4 and w not in UNSAID | PERSONS)
+
+
+def countable(memory: Memory, thing: int) -> str:
+    """"one", or "mass" where it takes no article, or "many" where one of it is said like more."""
+    last = memory.texts[thing].split(" ")[-1]
+    return "many" if last in TWINS else "mass" if last in STUFFS or memory.texts[thing] in STUFFS else "one"
+
+
+def one(memory: Memory, thing: int) -> str:
+    text = memory.texts[thing]
+    return an(text) if countable(memory, thing) == "one" else text
+
+
+def more(memory: Memory, thing: int) -> str:
+    text = memory.texts[thing]
+    return many(text) if countable(memory, thing) == "one" else text
+
+
+def big(memory: Memory, thing: int) -> bool:
+    """Is there one of it where one is?"""
+    last = memory.texts[thing].split(" ")[-1]
+    return memory.cat[thing] == PLACE or last in SINGLE or last in BUILT
+
+
+@lru_cache(maxsize=65536)
+def numerous(memory: Memory, thing: int) -> bool:
+    """Is there mostly more than one of it?"""
+    return countable(memory, thing) == "one" and memory.deeds("several", "").get(memory.texts[thing], 0.0) > 0.45
+
+
+def ours(memory: Memory, thing: int, own: str) -> str:
+    """The thing as belonging to who is told of: "the fridge", "my shoes", "our tent"."""
+    text = memory.texts[thing]
+    return f"the {text}" if big(memory, thing) else f"{own} {many(text) if numerous(memory, thing) else text}"
+
+
+def plain(memory: Memory, thing: int) -> bool:
+    """A thing one can see or touch, by a word that is mostly a noun and that everybody knows."""
+    text = memory.texts[thing]
+    return (memory.cat[thing] in SOLID and memory.noun[thing] > 0.6 and memory.conc[thing] > 4.2 and memory.freq[thing] > 1.8
+            and text not in UNSAID and text not in PERSONS and text not in NO_PROPS and not text.endswith("ing") and not several(memory, thing))
+
+
+@lru_cache(maxsize=8)
+def props(memory: Memory) -> tuple[int, ...]:
+    """The plain things among those something can be turned into."""
+    return tuple(i for i in memory.things if plain(memory, i))
+
+
+def root(memory: Memory, word: str) -> int | None:
+    """The verb of a form of it: "raining" is of "rain"."""
+    for end in ("ing", "ed", "es", "s"):
+        if word.endswith(end) and len(word) > len(end) + 2:
+            stem = word[: -len(end)]
+            for form in (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem):
+                if form in memory.ids:
+                    return memory.ids[form]
+    return memory.ids.get(word)
+
+
+def noun(memory: Memory, word: str) -> int | None:
+    """The word as a noun, more than one of it as one."""
+    if word in ONE and ONE[word] in memory.ids:
+        return memory.ids[ONE[word]]
+    i = memory.find(word)
+    if word.endswith("s") and not word.endswith("ss") and word not in TWINS and word not in STUFFS:
+        return next((memory.ids[s] for s in singulars(word) if s in memory.ids and memory.noun[memory.ids[s]] > 0.4), i)
+    return i
+
+
+def heads(memory: Memory, text: str) -> tuple[int, ...]:
+    """The things a text is about, names of two words as one."""
+    words, out, k = tokens(text), [], 0
+    while k < len(words):
+        pair = memory.ids.get(" ".join(words[k:k + 2])) if k + 1 < len(words) else None
+        if pair is not None and pair in memory.things:
+            out.append(pair)
+            k += 2
+            continue
+        i = noun(memory, words[k])
+        if i is not None and words[k] not in GRAMMAR and memory.noun[i] > 0.5 and memory.conc[i] > 3:
+            out.append(i)
+        k += 1
+    return tuple(dict.fromkeys(out))
+
+
+@lru_cache(maxsize=4096)
+def around(memory: Memory, thing: int) -> dict[int, float]:
+    """What is there where the thing is, 0 to 1."""
+    out: dict[int, float] = {}
+    for text, w in memory.deeds("in", memory.texts[thing]).items():
+        if (i := memory.ids.get(text)) is not None:
+            out[i] = min(1.0, w / 6) * 0.9
+    for kind, full in (("rel", 8.0), ("assoc", 0.2), ("part", 1.0)):
+        for field in (memory.into(kind, thing), memory.out(kind, thing)):
+            for i, w in field.items():
+                out[i] = max(out.get(i, 0.0), min(1.0, w / full))
+    return {i: w for i, w in out.items() if i != thing and plain(memory, i) and memory.cat[i] != ANIMAL and memory.reminders.get(i, 0.0) > 0.1}
+
+
+@lru_cache(maxsize=16384)
+def acts(memory: Memory, thing: int) -> tuple[tuple[float, str], ...]:
+    """What one could see somebody do with the thing, with how much it is done with it and not with others, 0 to 1."""
+    out = []
+    for act, w in memory.deeds("done", memory.texts[thing]).items():
+        verb, *rest = act.split(" ")
+        i = memory.ids.get(verb)
+        if i is not None and verb not in UNSEEN and memory.conc[i] >= 3.0 and memory.freq[i] > 1.4 and memory.noun[i] < 0.8:
+            out.append((min(1.0, w / 5), act))
+    return tuple(out)
+
+
+def with_it(act: str, thing: str) -> str:
+    """The act done with what is named: "huddle under" an umbrella, "switch off" the lamp, "switch" it "off", "put {} to sleep"."""
+    if "{}" in act:
+        return act.format(thing)
+    verb, _, small = act.partition(" ")
+    return f"{verb} {thing} {small}" if small in OUT and thing in ("it", "them") else f"{act} {thing}"
+
+
+@lru_cache(maxsize=65536)
+def tied(memory: Memory, who: int, thing: int) -> float:
+    """How much a being has to do with a thing, 0 to 1."""
+    known = max((min(1.0, max(memory.out(kind, who).get(thing, 0.0), memory.into(kind, who).get(thing, 0.0)) / full)
+                 for kind, full in (("assoc", 0.1), ("rel", 3.0), ("part", 1.0), ("act", 0.3))), default=0.0)
+    told = min(1.0, memory.deeds("with", memory.texts[who]).get(memory.texts[thing], 0.0) / 4)
+    return max(known, told, min(1.0, max(0.0, memory.near(who, thing) - 0.25) / 0.35))
+
+
+def far(memory: Memory, i: int, others) -> float:
+    """How little it has to do with any of the others, 0 to 1."""
+    return 1.0 - max((max(0.0, memory.near(i, o)) for o in others), default=0.0)
+
+
+@lru_cache(maxsize=2048)
+def lookalikes(memory: Memory, thing: int) -> tuple[int, ...]:
+    """What looks like it and means something quite different, the likest first."""
+    if memory.look(thing) is None:
+        return ()
+    got = []
+    for i in props(memory) + animals(memory):
+        if i != thing and memory.conc[i] > 4.4 and memory.freq[i] > 2 and memory.reminders.get(i, 0.0) > 0.3 and (like := memory.looks(thing, i)) is not None:
+            near = max(0.0, memory.near(thing, i))
+            if near <= 0.38:
+                got.append((like - 0.5 * near, i))
+    return tuple(i for _, i in sorted(got, key=lambda g: (-g[0], g[1]))[:40])
+
+
+def shape(text: str) -> str:
+    """What is missing at the end of a beginning: a "verb" after "we", a "that" clause after "to tell me", else a "clause"."""
+    words = tokens(text)
+    if words and words[-1] in ("we", "i", "they", "he", "she", "it", "you"):
+        return "verb"
+    return "that" if words and (words[-1] == "that" or "tell" in words[-3:] or words[-1] in ("said", "says", "say")) else "clause"
+
+
+def owner(text: str) -> str:
+    """Whose the things are that the beginning tells of."""
+    return next((OWN[w] for w in reversed(tokens(text)) if w in OWN), "the")
+
+
+def clean(text: str) -> str:
+    """One space between words."""
+    return re.sub(r"\s+", " ", text).strip()

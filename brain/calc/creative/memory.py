@@ -24,6 +24,7 @@ create table thing (word integer primary key, size real, rare real, easy real, p
 create table job (word integer primary key, length real);
 create table served (source text, thing integer, use integer, n integer, primary key (source, thing, use)) without rowid;
 create table skill (action text primary key, vec blob, spread real);
+create table deed (kind text, a text, b text, w real, primary key (kind, a, b)) without rowid;
 create table about (key text primary key, value text);
 """
 INDEX = """
@@ -92,6 +93,7 @@ class Memory:
         self.served = lru_cache(maxsize=65536)(self._served)
         self.jobs = lru_cache(maxsize=256)(self._jobs)
         self.doing = lru_cache(maxsize=256)(self._doing)
+        self.deeds = lru_cache(maxsize=16384)(self._deeds)
 
     def find(self, text: str) -> int | None:
         """The word's id. What the memory does not have as it is written is looked up without its spaces, then as a plural."""
@@ -186,6 +188,11 @@ class Memory:
     def _served(self, source: str, thing: int) -> dict[int, int]:
         """What the object served as, with the number of texts or of people's answers that say so."""
         return dict(self.db.execute("select use, n from served where source = ? and thing = ?", (source, thing)))
+
+    def _deeds(self, kind: str, of: str) -> dict[str, float]:
+        """What texts tell of who does what to what, the most telling first (`tools/count_deeds.py` names the kinds): how much more
+        often than chance, as a natural logarithm that counts less where few texts say so."""
+        return dict(self.db.execute("select b, w from deed where kind = ? and a = ? order by w desc, b", (kind, of)))
 
     def _jobs(self, thing: int) -> dict[int, float]:
         """How far others did the same jobs, 0 to 1: brick and book both held doors open. What nearly everything

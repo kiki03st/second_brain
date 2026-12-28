@@ -21,19 +21,13 @@ from brain.calc.creative import apart, free, liken, link, uses
 from brain.calc.creative.korean import HANGUL, Known, Sense, described, korean, mistaken, senses, somebody, usual_kind, with_particle
 from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, Kept, nature, person
-from brain.calc.creative.think import Mind, filled
+from brain.calc.creative.think import IDEAL, Mind, filled
 from brain.calc.creative.words import LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, singulars
 from brain.circuit import NotStarted, RoleResult, able, helpless, run_role
 from brain.model import STAGES, Brain, Circuit, Reading
 
 ROLE = "creative_thinking"
 MEMORY = Path(__file__).resolve().parents[1] / ".cache" / "creative" / "memory.sqlite"
-IDEAL = {  # all the time in the world and everything weighed; how sure one must be differs with what is judged
-    "uses": Mind(reach=10**9, strict=0.8, hold=0.5),
-    "link": Mind(reach=10**9, strict=0.0, hold=0.0),
-    "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
-    "like": Mind(reach=10**9, strict=0.65, hold=0.5),
-}
 TURNS = 60  # what a simulated person gets: 8 turns are 15 seconds, so about two minutes
 STAGE_NAMES = {"search": "떠올리기", "judge": "쓸모 평가", "value": "가치 매기기", "switch": "방향 바꾸기"}
 FREE = (("흔한 쪽", 2.0), ("보통", 1.0), ("드문 쪽", 0.2))  # how closely the middle person's first word follows the strongest links

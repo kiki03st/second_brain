@@ -1,0 +1,51 @@
+"""Things that are so: "huge" … "an elephant's bathtub", "a kid's imagination".
+
+What is so comes from the norms, from what people think of when they hear the word, from what texts liken to it and from the
+words it stands before in books. Two frames (source: design): the thing itself, and what belongs to somebody who is so or who has much of it.
+"""
+
+import random
+
+from brain.calc.creative.forms import an
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.phrases import Made
+from brain.calc.creative.stage import ANIMAL, BODY, cast, far, known, named, one, tied
+from brain.calc.creative.words import PERSONS, UNSAID
+
+# how far each source makes sure that a thing is so when it says it with all its weight, and the weight that is all
+TOLD = (("as", True, 0.0, 90.0, 0.8), ("prop", False, 0.0, 0.4, 0.8), ("assoc", False, 0.0, 0.12, 0.6), ("pair", True, 1.4, 2.2, 0.6), ("pair", False, 2.0, 2.5, 0.4))
+
+
+def bearers(memory: Memory, quality: int) -> dict[int, float]:
+    """What is so, with how sure that is, 0 to 1. Each source adds to what the others leave open."""
+    left: dict[int, float] = {}
+    for kind, out, start, full, most in TOLD:
+        for i, w in (memory.out if out else memory.into)(kind, quality).items():
+            text = memory.texts[i]
+            if memory.noun[i] >= 0.5 and memory.freq[i] >= 1.4 and len(text) > 2 and text not in UNSAID and text not in PERSONS:
+                left[i] = left.get(i, 1.0) * (1.0 - most * min(1.0, max(0.0, w - start) / full))
+    return {i: 1.0 - w for i, w in left.items() if w < 1.0}
+
+
+def made(memory: Memory, quality: str, rng: random.Random) -> list[Made]:
+    q = memory.find(quality)
+    if q is None:
+        return []
+    sure, out = bearers(memory, q), []
+    for i, s in sure.items():
+        said = min(1.0, (memory.into("assoc", q).get(i, 0.0) + memory.out("assoc", q).get(i, 0.0)) / 0.08)
+        solid = memory.conc[i] >= 3.4
+        out.append(Made(one(memory, i) if solid else memory.texts[i], "thing" if solid else "idea", (i,), s * min(1.0, memory.freq[i] / 3) + 1e-6,
+                        {"sure": s, "new": 1.0 - said, "far": far(memory, i, (q,)), "solid": memory.conc[i] / 5}))
+    who = cast(memory)
+    top = [w for w in sorted(who, key=lambda w: (-sure.get(w, 0.0), w))[:14] if sure.get(w, 0.0) > 0.05]
+    has = known(memory, named("has"))
+    fit = {p: sure.get(p, 0.0) + 0.5 * max(0.0, memory.near(q, p)) for p in has}
+    for p in sorted(has, key=lambda p: (-fit[p], p))[:12]:
+        for w in dict.fromkeys(top + rng.sample(who, 10)):
+            tie = tied(memory, w, p)
+            if memory.cat[p] == BODY and tie < 0.15 and memory.cat[w] != ANIMAL:
+                continue
+            out.append(Made(f"{an(memory.texts[w])}'s {memory.texts[p]}", "belonging", (w, p), (fit[p] + 0.6 * sure.get(w, 0.0)) * (0.4 + 0.6 * tie) * 0.5 + 1e-6,
+                            {"sure": min(1.0, fit[p]), "who": sure.get(w, 0.0), "tie": tie, "far": far(memory, w, (q,))}))
+    return out
