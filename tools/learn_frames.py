@@ -8,7 +8,9 @@
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
 (`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality and the same models how original it is
 (`bench/cr_ocsai.py` and `cr_sense.py --original`, `original.json` and `original.JUDGE.json`). What is learned is how much each clue of a phrase,
-its frame and every direction in which the meaning of its words may lie speak for that, and nothing of any phrase. People's answers have a part in it only through `CUT`: where a yes begins for a model that says yes to nearly everything.
+its frame and every direction in which the meaning of its words may lie speak for that, and nothing of any phrase. People's answers to other
+questions of such tests, those of the building part of `bench/cr_kinds.py`, have a part in it only through `CUT`, where a yes begins for a model
+that says yes to nearly everything, and through `PEOPLE`, how original they are on the mean.
 """
 
 import argparse
@@ -46,6 +48,11 @@ CUT = {  # from which mark on a yes counts as one, where not at even odds: who f
     "ministral": {"next": None, "poem": None},  # and who cannot tell those apart does not teach the kind
     "phi": {"so": 2.3, "next": 4.6, "improve": 4.2, "story": 2.4, "poem": 3.5},
 }
+PEOPLE = {  # what a judge of originality gives people's own answers to such questions on the mean: a phrase is original that is more so than those
+    "published": {"so": 3.06, "next": 2.93, "whatif": 1.6, "ask": 2.36, "why": 2.33, "improve": 2.23, "poem": 2.48, "story": 2.89},
+    "gemma": {"so": 1.95, "next": 2.74, "whatif": 1.81, "ask": 1.85, "why": 1.68, "improve": 1.66, "poem": 1.55, "story": 1.57},
+    "ministral": {"next": 3.21, "whatif": 2.76, "why": 2.76, "improve": 2.8, "story": 3.02},
+}
 LEAST = 0.01  # and how strict a judge is: next to nothing, but enough that all of them together are neither strict nor mild
 CUES = {
     "so": "heavy loud sharp slow sticky cold round bright tiny old rough quiet sour fast hairy shiny dark hot flat noisy bitter light deep empty strong clean dirty long straight hollow",
@@ -74,7 +81,15 @@ CUES = {
         Develop ideas to protect a village from floods.;Develop ideas to reduce loneliness among old people.;Develop ideas to stop bullying.;Develop ideas to reduce unemployment.;Develop ideas to prevent burglaries.;
         Develop ideas to help people save money.;Develop ideas to help people quit smoking.;Develop ideas to shorten the waiting time at the dentist.;Develop ideas to help people in wheelchairs visit castles.;
         Develop ideas to reduce the risk of falls among old people.;Develop ideas to help students concentrate.;Develop ideas to increase the use of bicycles.;Develop ideas to fight corruption.;
-        Develop ideas to help prisoners find work.;Develop ideas to increase the number of blood donors.""",
+        Develop ideas to help prisoners find work.;Develop ideas to increase the number of blood donors.;Develop ideas to help deaf people talk to strangers.;
+        Develop ideas to help blind children play with a ball.;Develop ideas to help deaf people follow a play in the theater.;Develop ideas to help blind people enjoy a museum.;
+        Develop ideas to increase the use of public libraries.;Develop ideas to reduce the stress of nurses.;Develop ideas to reduce the time children spend in front of screens.;
+        Develop ideas to promote tourism in small villages.;Develop ideas to help people sleep better.;Develop ideas to reduce poverty in old age.;
+        Develop ideas to help forgetful people take their medicine.;Develop ideas to increase the number of organ donors.;Develop ideas to reduce crime in subways.;
+        Develop ideas to make people share their cars.;Develop ideas to help people with arthritis open jars.;Develop ideas to increase the number of volunteers in nursing homes.;
+        Develop ideas to reduce the risk of infections at work.;Develop ideas to help people with color blindness choose clothes.;Develop ideas to reduce the consumption of sugar.;
+        Develop ideas to encourage the reuse of old furniture.;Develop ideas to help people who stutter speak in public.;Develop ideas to reduce the cost of weddings.;
+        Develop ideas to increase the trust between neighbors.""",
     "poem": "winter friendship hope anger music rain silence fear home love freedom time sleep summer war patience luck truth hunger night".split(),
     "story": """ladder-honey-sleep key-ocean-laugh violin-snow-hide clock-soup-dance shoe-moon-steal bridge-secret-whisper king-potato-fly candle-map-run hat-thunder-swim mirror-bread-forget bell-shadow-climb egg-train-cry
         umbrella-desert-wait button-star-paint letter-goat-drive tower-milk-jump doctor-kite-dig garden-robot-sing boat-pillow-argue wind-spoon-win silence-bakery-borrow
@@ -190,8 +205,8 @@ def lists(folder: Path, many: int) -> None:
 
 def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
     """The phrases of a kind with what every judge says of them, 0 to 1. For sense that is how sure it is of a yes. For originality it is how far the phrase
-    stands above the mean of its kind, in the judge's own standard deviations and on the scale of `soft`. A cue that is not among those above does
-    not count: some were taken out because they came near to what a test asks."""
+    stands above what people say on the mean, in standard deviations of the judge's marks for the phrases and on the scale of `soft`. A cue that is
+    not among those above does not count: some were taken out because they came near to what a test asks."""
     mine = {*cues(kind), *cues(kind, MORE)}
     every = [(r, *question(kind, r["cue"], r["way"])) for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8")) if r["cue"] in mine]
     asked = [(name, BETTER.format(q) if what == "worth" and name == "things made better" else q, r["text"]) for r, name, q in every]
@@ -201,7 +216,11 @@ def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float, str]]:
         for name in sorted({a[0] for a in asked}):
             of = {k: marks[a] for k, a in enumerate(asked) if a[0] == name and a in marks}
             judge = path.name.split(".")[1]
-            middle, wide = (CUT.get(judge, {}).get(kind, 0.0), 1.0) if what == "sense" or not of else (statistics.fmean(of.values()), statistics.pstdev(of.values()) or 1.0)
+            if what == "sense" or not of:
+                middle, wide = CUT.get(judge, {}).get(kind, 0.0), 1.0
+            else:  # nobody was asked to make a thing better, so there the phrases are measured by each other
+                middle = PEOPLE.get(judge, {}).get(kind) if name != "things made better" else None
+                middle, wide = statistics.fmean(of.values()) if middle is None else middle, statistics.pstdev(of.values()) or 1.0
             if middle is None:
                 continue
             out += [(every[k][0], soft((x - middle) / wide), judge) for k, x in of.items()]

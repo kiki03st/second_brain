@@ -18,11 +18,12 @@ from functools import lru_cache
 
 from brain.calc.creative.memory import Memory, Vector
 from brain.calc.creative.stage import verbs
-from brain.calc.creative.think import TASTE, Mind, Task, soft, think
+from brain.calc.creative.think import TASTE, Mind, Task, choosy, soft, think
 from brain.calc.creative.words import GRAMMAR, LISTS, singulars, tokens
 
 AGAIN = 0.8  # what has so many of its words from another is the same idea said again
 FORM = 0.7  # what is said in the same form is alike by at least so much, whatever it is about
+PLAIN = 0.5  # what an answer is worth that makes sense and is no more original than people's; who is more original is worth all
 
 
 @dataclass(frozen=True)
@@ -39,8 +40,8 @@ class Answer:
     time: int  # the turn, from 1
     made: Made
     sure: float  # the chance that it makes sense
-    original: float  # how original it is, 0 to 1
-    worth: float  # how surely it is both, less what is like something said before
+    original: float  # the chance that it is more original than what people say on the mean
+    worth: float  # nothing if it makes no sense, `PLAIN` if it does, all if it is original too, and less if it is like something said before
 
     @property
     def text(self) -> str:
@@ -132,5 +133,6 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
     asked = words_of(question)
     again = lambda a, b: float(shared(every[a].text, every[b].text, asked) >= AGAIN)
     sure, original = (lru_cache(maxsize=None)(lambda n, what=what: weighed(memory, kind, what, every[n], asked)) for what in ("sense", "worth"))
-    task = Task(ways, lambda n: sure(n) * original(n), again, works=sure, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))
-    return [Answer(f.time, every[f.word], sure(f.word), original(f.word), f.worth) for f in think(task, mind, time, rng, enough, cut) if f.said]
+    task = Task(ways, lambda n: sure(n) * (PLAIN + (1.0 - PLAIN) * original(n)), again, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))
+    found = think(task, mind, time, rng, enough, cut) if rng or enough is None else choosy(task, mind, enough, time, cut)
+    return [Answer(f.time, every[f.word], sure(f.word), original(f.word), f.worth) for f in found if f.said]

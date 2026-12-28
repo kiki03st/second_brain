@@ -624,6 +624,50 @@ def test_nobody_is_shown_how_who_is_not_there_or_has_nothing_to_do(dressed, purp
     assert {"goal shown", "goal company"}.isdisjoint(by_way(made(dressed, "improve", purpose)))
 
 
+@pytest.mark.parametrize("purpose, whom, do, alone, brought", [
+    ("Help old nurses open umbrellas.", "old nurses", "open umbrellas", "open umbrellas", True), ("Encourage nurses to ride their bicycles.", "nurses", "ride their bicycles", "ride their bicycles", True),
+    ("Teach nurses how to ride bicycles.", "nurses", "ride bicycles", "ride bicycles", True), ("Help nurses with umbrellas ride bicycles.", "nurses with umbrellas", "ride bicycles", "ride bicycles", True),
+    ("Help nurses who snore sleep better.", "nurses who snore", "sleep better", "sleep better", True), ("Make it easier for nurses to ride bicycles.", "nurses", "ride bicycles", "ride bicycles", True),
+    ("Make riding bicycles less boring.", "people", "ride bicycles", "ride bicycles", True), ("Promote riding bicycles.", "people", "ride bicycles", "ride bicycles", True),
+    ("Encourage the reuse of umbrellas.", "people", "reuse umbrellas", "reuse umbrellas", True), ("Reduce the consumption of honey.", "people", "consume less honey", "consume less honey", True),
+    ("Increase the number of nurses in castles.", "people", "become nurses in castles", "become a nurse in castles", True), ("Increase the number of umbrellas.", "people", "increase the number of umbrellas", "increase the number of umbrellas", False),
+    ("Clean the umbrellas.", "people", "clean the umbrellas", "clean the umbrellas", False), ("Help nurses in the castle.", "people", "help nurses in the castle", "help nurses in the castle", False),
+    ("Make nurses happy.", "people", "make nurses happy", "make nurses happy", False), ("umbrella", "", "", "", False),
+])
+def test_who_is_to_do_something_themselves(world_file, alter, purpose, whom, do, alone, brought):
+    m = Memory(alter(world_file, *(f"insert or replace into deed values ('doer', '{verb}', 'nurse', 5)" for verb in ("open", "ride", "sleep", "reuse", "consume", "snore")),
+                     *(f"insert or ignore into word select {910 + k}, '{verb}', 0.1, 0, 3.0, 3.0, vec from word where text = 'open'" for k, verb in enumerate(("reuse", "consume", "snore")))))
+    assert improve.their_part(m, purpose) == (whom, do, alone, brought)
+
+
+def test_people_are_brought_to_do_it_themselves(world_file, alter):
+    m = Memory(alter(world_file, "insert or replace into deed values ('doer', 'open', 'nurse', 5)"))
+    ways = by_way(made(m, "improve", "Help old nurses open their umbrellas."))
+    assert ways["goal earn"] == {"a game in which old nurses earn points whenever they open their umbrellas"} and ways["goal hunted"] == {"an app that turns opening your umbrellas into a treasure hunt"}
+    assert ways["goal song"] == {"a song that makes old nurses want to open their umbrellas"} and "a children's book about a crow that opens its umbrellas" in ways["goal book"]
+    assert ways["goal cartoon"] and all(re.fullmatch(r"a cartoon about an? \w+ who opens their umbrellas", text) for text in ways["goal cartoon"])
+    assert not {way for way, _ in improve.MOVES} - {way.removeprefix("goal ") for way in ways}
+
+
+def test_nobody_does_alone_what_takes_two_or_who_is_told_of_with_who(world_file, alter):
+    m = Memory(alter(world_file, "insert or replace into deed values ('doer', 'open', 'nurse', 5)", "insert or replace into deed values ('doer', 'sleep', 'nurse', 5)"))
+    assert {"goal cartoon", "goal book"}.isdisjoint(by_way(made(m, "improve", "Help nurses open each other."))) and "goal song" in by_way(made(m, "improve", "Help nurses open each other."))
+    assert {"goal musical", "goal parade", "goal club"}.isdisjoint(ways := by_way(made(m, "improve", "Help nurses who snore sleep better."))) and "goal video" in ways
+
+
+def test_who_joins_a_number_of_people_becomes_one_of_them(world):
+    ways = by_way(made(world, "improve", "Increase the number of nurses in castles."))
+    assert ways["goal earn"] == {"a game in which people earn points whenever they become nurses in castles"} and ways["goal day"] == {"a holiday on which everybody has to become a nurse in castles"}
+
+
+@pytest.mark.parametrize("purpose", ["Increase the trust between nurses.", "Reduce candles in a nursing home."])
+def test_a_noun_that_looks_like_a_verb_is_no_deed(world_file, alter, purpose):
+    m = Memory(alter(world_file, "insert into deed values ('taker', 'trust', 'nurse', 5), ('taker', 'nurse', 'home', 5)", "insert or ignore into word select 920, 'trust', 0.5, 0, 3.0, 2.5, vec from word where text = 'open'",
+                     "insert or ignore into word select 921, 'nursing home', 1, 6, 3.0, 4.5, vec from word where text = 'castle'", "insert or ignore into word select 922, 'home', 1, 6, 3.0, 4.5, vec from word where text = 'castle'",
+                     "update word set noun = 0.5 where text = 'nurse'"))
+    assert improve.wanted(m, purpose) == []
+
+
 def test_what_one_sense_does_not_bring_another_can(dressed):
     blind, deaf, neither = (by_way(made(dressed, "improve", f"Help {who} open umbrellas.")).get("goal senses", set()) for who in ("blind nurses", "deaf nurses", "nurses"))
     assert blind and all(re.fullmatch(r"(a hat that turns|gloves that turn) (colors|pictures|faces|street signs) into (music|sounds|vibrations|smells)", text) for text in blind)
@@ -1008,6 +1052,20 @@ def test_what_makes_no_sense_is_not_said_and_the_most_original_comes_first(world
     assert "c" in {a.text for a in phrases.imagine(world, "so", THREE, IDEAL, cut={"judge"})}
 
 
+def test_what_makes_sense_is_worth_half_and_what_is_original_too_is_worth_all(world, monkeypatch):
+    chances = {"plain": (0.9, 0.0), "new": (0.9, 1.0), "mad": (0.1, 1.0)}
+    monkeypatch.setattr(phrases, "weighed", lambda memory, kind, what, made, asked: chances[made.text][what == "worth"])
+    said = phrases.imagine(world, "so", [Made(text, text, (), 1.0) for text in chances], Mind(reach=10**9, strict=0.0, hold=0.0))
+    assert {a.text: round(a.worth, 9) for a in said} == {"plain": 0.45, "new": 0.9, "mad": 0.1}
+
+
+def test_who_is_asked_for_few_answers_says_the_best_ones_whatever_their_form(world, monkeypatch):
+    chances = {f"{n}": (n / 10, 1.0) for n in range(4, 10)}
+    monkeypatch.setattr(phrases, "weighed", lambda memory, kind, what, made, asked: chances[made.text][what == "worth"])
+    asked = lambda n: {a.text for a in phrases.imagine(world, "so", [Made(text, text, (), 1.0) for text in chances], Mind(reach=10**9, strict=0.5, hold=0.5), enough=n)}
+    assert asked(1) == {"9"} and asked(2) == {"8", "9"} and asked(4) == {"6", "7", "8", "9"} and asked(None) == asked(9) == {"5", "6", "7", "8", "9"}
+
+
 def test_two_answers_about_like_things_or_in_the_same_words_are_alike(world):
     bed, pillow, crow = (world.ids[w] for w in ("bed", "pillow", "crow"))
     one, like, other = Made("a bed sleeps", "f", (bed,), 1.0), Made("the pillow snores", "g", (pillow,), 1.0), Made("the crow hums", "g", (crow,), 1.0)
@@ -1033,7 +1091,7 @@ def test_words_of_the_question_are_no_sign_that_two_answers_are_alike(world, mon
 def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {})
     made_ = [Made("nobody would open umbrellas any more", "f", (), 1.0), Made("nobody would ride bicycles any more", "f", (), 1.0), Made("the moon would howl", "g", (), 1.0)]
-    said = phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.5, hold=0.5))
+    said = phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.3, hold=0.5))
     first, second = (a for a in said if a.made.way == "f")
     assert len(said) == 3 and second.sure == first.sure and second.worth < first.worth
 
@@ -1041,7 +1099,7 @@ def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monk
 def test_every_question_begins_with_another_way_and_the_same_one_with_the_same(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {})
     made_ = [Made(f"{word} would howl", word, (), 1.0) for word in ("bees", "cats", "owls", "nurses", "whales", "umbrellas")]
-    order = lambda question: [a.made.way for a in phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.5, hold=0.5), question=question)]
+    order = lambda question: [a.made.way for a in phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.3, hold=0.5), question=question)]
     assert order("sad") == order("sad") and len({order(question)[0] for question in ("sad", "loud", "slow", "deep", "round", "salty", "wet", "old")}) > 2
 
 

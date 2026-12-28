@@ -43,7 +43,7 @@ from brain.calc.creative.words import tokens
 ENGINE = {  # our kinds by the command that answers them
     "things that are so": "so", "how it goes on": "next", "what if": "whatif", "questions": "ask", "why": "why", "designs": "improve", "stories": "story", "poems": "poem",
 }
-OWN, PEOPLE, SPOILT, FIRST = 20, 30, 10, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
+OWN, PEOPLE, SPOILT, FIRST = 10, 30, 10, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
 PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there
 FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
 JUDGE = "published"

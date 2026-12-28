@@ -29,13 +29,14 @@ to choose from in the same time.
 import math
 import random
 from collections.abc import Callable, Collection, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 Field = Mapping[int, float]  # things and how strongly they come to mind
 PULL = 38.0  # how much more easily something comes to mind when everyone says it after the thing before, one word after another
 WIDER = 0.22  # how fast search spreads out from the strongest links, switch by switch once something was found
 ROOT = 0.75  # how fast strength grows with the counts, 1 being as fast as they do
 TASTE = 1.0  # how far people are apart in what they think of a thing, on the scale of `soft` (docs/bench/creativity.md)
+STEPS = 20  # so finely does who is choosy tell good ideas from better ones
 
 
 @dataclass(frozen=True)
@@ -52,14 +53,14 @@ IDEAL = {  # the thinker: all the time in the world and everything weighed; how 
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
     "like": Mind(reach=10**9, strict=0.65, hold=0.5),
-    "so": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "next": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "whatif": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "ask": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "why": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "improve": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "poem": Mind(reach=10**9, strict=0.7, hold=0.5),
-    "story": Mind(reach=10**9, strict=0.7, hold=0.5),
+    "so": Mind(reach=10**9, strict=0.5, hold=0.5),  # for all that is said in sentences this is the least; `choosy` asks for more
+    "next": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "whatif": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "ask": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "why": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "improve": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "poem": Mind(reach=10**9, strict=0.5, hold=0.5),
+    "story": Mind(reach=10**9, strict=0.5, hold=0.5),
     "draw": Mind(reach=10**9, strict=0.5, hold=0.5),
     "tune": Mind(reach=10**9, strict=0.7, hold=0.5),
 }
@@ -185,6 +186,19 @@ def think(
             turn += 1
             wide += paid > 0
     return out
+
+
+def choosy(task: Task, mind: Mind, enough: int, time: float = math.inf, cut: Collection[str] = ()) -> list[Find]:
+    """The strictest thinking that still says as many ideas as are wanted, and never less strict than this mind is. Who wants few can wait for
+    the good ones (source: design)."""
+    works = sorted(map(task.works or task.worth, {w for field in task.ways.values() for w in field}), reverse=True)
+    most = 1.0 if "judge" in cut else (works[enough - 1 : enough] or [0.0])[0]  # any stricter, and there are too few
+    for strict in (n / STEPS for n in range(STEPS - 1, 0, -1)):
+        if mind.strict < strict <= most:
+            found = think(task, replace(mind, strict=strict), time, None, enough, cut)
+            if sum(f.said for f in found) >= enough:
+                return found
+    return think(task, mind, time, None, enough, cut)
 
 
 def filled(time: int, blank: float, rng: random.Random | None) -> int:

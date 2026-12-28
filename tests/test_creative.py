@@ -10,7 +10,7 @@ import pytest
 from brain.calc.creative import apart, free, judge, liken, link, served, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.people import MOST, OWN, SHARED, nature, person
-from brain.calc.creative.think import PULL, Mind, Task, filled, moved, soft, strength, think
+from brain.calc.creative.think import PULL, Mind, Task, choosy, filled, moved, soft, strength, think
 from brain.calc.creative.words import GRAMMAR, LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, participles
 
 IDEAL = Mind(reach=10**9, strict=0.3, hold=0.5)
@@ -189,6 +189,25 @@ def test_what_is_so_like_what_was_said_that_it_no_longer_does_is_never_said():
     alike = lambda a, b: float({a, b} == {1, 2})
     ways = task({"a": {1: 1, 2: 1, 3: 1}}, {1: 0.9, 2: 0.8, 3: 0.7}.get, alike)
     assert said(think(ways, Mind(reach=9, strict=0.6, hold=0.5))) == [1, 3]
+
+
+def test_who_wants_few_ideas_waits_for_the_good_ones():
+    """Three ways take turns. Who asks for two ideas gets the best two and not one of the first two ways."""
+    ways, mind = task({"a": {1: 1}, "b": {2: 1}, "c": {3: 1, 4: 1}}, {1: 0.9, 2: 0.42, 3: 0.8, 4: 0.6}.get), Mind(reach=9, strict=0.4, hold=0.0)
+    assert said(think(ways, mind, enough=2)) == [1, 2] and said(choosy(ways, mind, 2)) == [1, 3] and set(said(choosy(ways, mind, 3))) == {1, 3, 4}
+    assert set(said(choosy(ways, mind, 9))) == {1, 2, 3, 4} and set(said(choosy(ways, replace(mind, strict=0.5), 9))) == {1, 3, 4}
+    assert said(choosy(ways, mind, 0)) == [] == said(choosy(task({"a": {}}, {}.get), mind, 1))
+
+
+def test_who_judges_nothing_is_not_choosy():
+    ways, mind = task({"a": {1: 1}, "b": {2: 1}}, {1: 0.4, 2: 0.9}.get), Mind(reach=9, strict=0.3, hold=0.0)
+    assert said(choosy(ways, mind, 1, cut={"judge"})) == [1] and said(choosy(ways, mind, 1)) == [2]
+
+
+def test_what_is_the_same_again_counts_less_for_who_is_choosy_too():
+    alike = lambda a, b: float({a, b} == {1, 2})
+    ways = task({"a": {1: 1, 2: 1, 3: 1}}, {1: 0.9, 2: 0.8, 3: 0.55}.get, alike)
+    assert said(choosy(ways, Mind(reach=9, strict=0.3, hold=0.5), 2)) == [1, 3]
 
 
 def test_time_is_counted_in_turns_and_more_reach_finds_the_best_sooner():

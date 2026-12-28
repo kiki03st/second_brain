@@ -292,6 +292,18 @@ def test_every_judge_of_originality_counts_alike_whatever_its_scale(folder):
     assert min(both["wide"]) < 0.5 < max(both["wide"])
 
 
+def test_a_phrase_is_original_that_is_more_so_than_what_people_say_on_the_mean(folder, monkeypatch):
+    """Where people's own answers were marked by the same judge. Without that a phrase is held against the others."""
+    asked = json.loads((folder / "original.json").read_text())
+    (folder / "original.wide.json").write_text(json.dumps([[*a, 3.0 + len(a[2]) % 3] for a in asked]))
+    share = lambda: {round(y, 6) for _, y, _ in learn_frames.rows("ask", folder, "worth")}
+    assert min(share()) < 0.5 < max(share())
+    monkeypatch.setitem(learn_frames.PEOPLE, "wide", {"ask": 3.0})
+    assert min(share()) == 0.5
+    monkeypatch.setitem(learn_frames.PEOPLE, "wide", {"so": 3.0})
+    assert min(share()) < 0.5
+
+
 def test_a_strict_judge_that_marks_only_some_frames_does_not_make_these_look_bad(folder):
     asked = [a for a in json.loads((folder / "sense.json").read_text()) if a[0] == "questions"]
     way = {(r["cue"], r["text"]): r["way"] for r in json.loads((folder / "ask.json").read_text())}
