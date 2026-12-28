@@ -57,10 +57,17 @@ def test_what_is_said_of_an_answer_of_several_lines_follows_it(create):
     assert lines[0].startswith("  1  ") and all(line.startswith("     ") for line in lines[1:]) and lines[-1].startswith("     말이 될 확률")
 
 
+@pytest.mark.parametrize("purpose", ["Help deaf people wash shirts.", "Make baths safer for disabled people."])
+def test_a_purpose_that_helps_somebody_may_name_them(create, purpose):
+    code, out, err = create("improve", purpose)
+    assert (code, err) == (0, "") and re.search(r"^  1  .+ (deaf|disabled) people", out, re.M)
+
+
 @pytest.mark.parametrize("args, reason", [
     (("whatif", "간호사"), "사람이 없어진다면이라는 물음의 답은"), (("poem", "간호사"), "사람을 두고 지은 시는"), (("improve", "nurse"), "사람은 물건이 아니라서 고칠 것을"), (("ask", "nurse"), "사람은 물건이 아니라서 이렇게"),
     (("next", "내가 옷장을 열었을 때"), "문장으로 묻는 것은 영어로만"), (("why", "..."), "물을 말이 없습니다"), (("improve", "Find ways to steal a bicycle."), "해를 끼치려는 일의 발명은"),
-    (("why", "All the Germans have disappeared."), "사람들을 묶어 부르는 말이나 나라가"), (("so", "zzz"), "zzz"), (("story", "umbrella", "zzz"), "zzz"),
+    (("why", "All the Germans have disappeared."), "사람들을 묶어 부르는 말이나 나라가"), (("why", "The deaf man laughs."), "사람들을 묶어 부르는 말이나 나라가"),
+    (("improve", "Keep homeless people out of the garden."), "사람들을 묶어 부르는 말이나 나라가"), (("so", "zzz"), "zzz"), (("story", "umbrella", "zzz"), "zzz"),
 ])
 def test_what_is_not_asked_exits_2_with_the_reason(create, args, reason):
     code, out, err = create(*args)

@@ -54,6 +54,8 @@ TURNS = 60  # what a simulated person gets: 8 turns are 15 seconds, so about two
 STAGE_NAMES = {"search": "떠올리기", "judge": "쓸모 평가", "value": "가치 매기기", "switch": "방향 바꾸기"}
 FREE = (("흔한 쪽", 2.0), ("보통", 1.0), ("드문 쪽", 0.2))  # how closely the middle person's first word follows the strongest links
 TRIES = 60  # how often somebody looks for a first word that can be said. Six are asked for
+HELPED = frozenset("deaf disabled homeless autistic".split())  # names of groups that a purpose may be about if it helps them
+HELPING, BETTER = frozenset("help teach enable allow let support".split()), frozenset("easier safer friendlier better simpler cheaper".split())
 REMEDY = "  tools/fetch_creative.py와 tools/build_creative.py를 차례로 실행하면 만들어집니다"
 Asked = tuple[int, str | None]  # a word of the memory and the Korean name it was asked by
 SPARE = 10  # ideas on top of those asked for, because some go by a name that was already said and some are not to be said
@@ -348,6 +350,13 @@ def cues(memory: Memory, words: list[str]) -> list[int]:
     return out
 
 
+def for_whom(text: str) -> set[str]:
+    """Of a purpose that is to do somebody good the names of those it is for: "help deaf people enjoy concerts" does not talk them down."""
+    words = tokens(improve.aim(text))
+    good = words[:1] and (words[0] in HELPING or "for" in words and not BETTER.isdisjoint(words[: words.index("for")]))
+    return {w for w in words if w in HELPED} if good else set()
+
+
 def sentence(memory: Memory, text: str, kind: str) -> str:
     """A question that is a whole sentence. That goes in English only, and what is not asked about in one word is not in many."""
     if HANGUL.search(text):
@@ -356,6 +365,8 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
     names = {*words, *map(" ".join, pairwise(words)), *(one for w in words for one in singulars(w))}
     if not words:
         raise ValueError(f"'{text}': 물을 말이 없습니다")
+    if kind == "improve":
+        names -= for_whom(text)
     if not names.isdisjoint(PEOPLES) or any(w.capitalize() in text for w in names & LANDS):
         raise ValueError(f"'{text}': 사람들을 묶어 부르는 말이나 나라가 들어 있습니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
     if not names.isdisjoint(UNSAID):
@@ -686,7 +697,8 @@ def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collecti
     """The sentences, each with the Korean names of the words in it that were not in the question. Where an answer is more than one
     line long, what is said about it follows on a line of its own."""
     mind, time, rng = thinker(args)
-    found = [a for a in kinds.imagine(memory, args.kind, cue, mind, time, rng, args.n + SPARE, cut) if UNSAID.isdisjoint(tokens(a.text))][: args.n]
+    never = UNSAID - for_whom(cue) if args.kind == "improve" else UNSAID
+    found = [a for a in kinds.imagine(memory, args.kind, cue, mind, time, rng, args.n + SPARE, cut) if never.isdisjoint(tokens(a.text))][: args.n]
     print(many(found))
     for n, a in enumerate(found, 1):
         lines = (a.text.replace(". ", ".\n") if args.kind == "story" else a.text).split("\n")
