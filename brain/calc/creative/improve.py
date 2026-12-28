@@ -40,6 +40,8 @@ AIMS = tuple(tuple(f.split(": ", 1)) for f in named("aims"))  # the frames for a
 FILLED = re.compile(r"\{(a_)?(helper|being|hero|person|beast|giant|thing|post|form)(s?)\}")  # and who or what fills it
 FORMS = 5  # so many forms of what serves a purpose are thought of, those that have most to do with it
 TOLD, TELLING = 0.6, 6  # what serves a purpose at least so surely tells how it is served, and so many deeds of that kind are thought of
+SERVING = 0.7  # to scrub is as near to cleaning as this, and to guide somebody to helping them
+TOUCHED = 4.0  # what one can touch: anything of that kind can be scrubbed or carried
 FOR = frozenset("help encourage make let allow enable teach get motivate promote support".split())  # what comes after it is to be done
 AGAINST = frozenset("stop prevent avoid reduce fight discourage against lower remove eliminate eradicate minimize combat tackle limit restrict overcome cure ease relieve less fewer without".split())  # what comes after it is to be stopped
 OTHERS = frozenset("encourage make get motivate teach promote".split())  # and is for others to do: children who are to read are not helped by somebody who reads
@@ -184,6 +186,17 @@ def roots(memory: Memory, x: int) -> tuple[tuple[float, int], ...]:
     return tuple(sorted(((min(1.0, w / 0.1), i) for w, i in told if w >= ROOT and memory.conc[i] > 4.2 and memory.noun[i] > 0.6 and memory.texts[i] not in UNSAID), key=lambda c: (-c[0], c[1])))
 
 
+@lru_cache(maxsize=1024)
+def doer(memory: Memory, x: int) -> int | None:
+    """Who does it: the burglar of a burglary, the bully of bullying."""
+    word = memory.texts[x]
+    if len(word) < 5 or memory.cat[x] == PERSON:
+        return None
+    like = {i: memory.near(x, i) for text, i in memory.ids.items() if text[:5] == word[:5] and i != x and memory.cat[i] == PERSON and " " not in text}
+    best = max(like, key=lambda i: (like[i], -i), default=None)
+    return best if best is not None and like[best] > 0.4 else None
+
+
 def first_named(memory: Memory, words: Sequence[str]) -> tuple[str, int | None]:
     """What the words begin with, "bicycles" or "their old shopping bags", and what it is."""
     name, known_ = [], None
@@ -216,35 +229,39 @@ def elsewhere(memory: Memory, act: str) -> tuple[tuple[float, int, int], ...]:
 
 
 def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) -> list[tuple[float, str, str, int, str]]:
-    """Deeds that would serve the purpose and that somebody or something does elsewhere: how surely each does, what it is, to what, and how one
-    came to it. Against noise one can do what texts say is done against it ("told"), or to what brings it about ("root"), what is asked for
-    itself ("asked") or what is much the same, as to haul is to carry ("near"), and what no text tells of may be meant as in a poem ("loose"):
-    boredom is chased away."""
+    """Deeds that would serve the purpose: how surely each does, what it is, to what, and how one came to it. Against noise one can do what texts
+    say is done against it, and against a burglary what is done against burglars; what is to be clean can be scrubbed, whoever is to be helped
+    can be guided ("told"). One can do it to what brings the trouble about ("root"), do what is asked for itself ("asked") or what is much the
+    same, as to mount is to climb ("near"), and what no text tells of may be meant as in a poem ("loose"): boredom is chased away."""
     out: dict[tuple[str, int], tuple[float, str, str]] = {}
-    words, serves = tokens(aim(text)), {a: frozenset(told.split(", ")) for a, told in (x.split(": ") for x in named("serves"))}
+    words = tokens(aim(text))
+    serves, always = ({a: told.split(", ") for a, told in (x.split(": ") for x in named(key))} for key in ("serves", "serves_all"))
     if words[:3] == ["make", "people", "use"]:  # who wants more bicycles to be used need not store them
         return []
     if words[:1] in (["keep"], ["make"]) and (k := next((k for k, w in enumerate(words) if w in KEPT or w.removesuffix("er") in KEPT or w.removesuffix("r") in KEPT), 0)):  # to keep a room cool is to cool it
         deeds = [*deeds, (0.9, next(KEPT[w] for w in (words[k], words[k].removesuffix("er"), words[k].removesuffix("r")) if w in KEPT), " ".join(words[1:k]))]
 
     def add(act: str, name: str, w: float, x: int, how: str = "told") -> None:
-        if act not in VAGUE | FOR | AGAINST | frozenset(named("vague")) and elsewhere(memory, act):
+        if act not in VAGUE | FOR | AGAINST | frozenset(named("vague")) and f"{act} {memory.texts[x]}" not in named("idioms") and (how == "told" or elsewhere(memory, act)):
             sure, said, before = out.get((act, x), (0.0, "", how))
             out[act, x] = max(sure, w), max(said, name, key=len), before  # "birds from windows" says more than "birds"
 
     bad, unseen = frozenset(named("unwanted")) | frozenset(named("harm")), lambda i: memory.cat[i] in (*QUALITY[:-1], 14, 18)
 
     away = words[:1] == ["keep"] and "away" in words  # to keep birds away is to chase them away
+    off = words.index("from") if words and words[0] in named("shielding") and "from" in words and not away else -1  # and a village is safe from a flood that is held back
     for k, w in enumerate(words):
         better = w in named("more_of")
-        name, x = first_named(memory, words[k + 1:]) if w in AGAINST or better or away and k == 0 else ("", None)
+        name, x = first_named(memory, words[k + 1:]) if w in AGAINST or better or away and k == 0 or k == off else ("", None)
         if w in ("less", "without") and x is None and words[k + 1:] and (x := quality(memory, words[k + 1])) is not None:
             name = memory.texts[x]
         if x is None:
             continue
-        for act, told in memory.deeds("done", memory.texts[x]).items():
-            if act in named("toward" if better else "against"):
-                add(act, name, min(1.0, told / 4), x)
+        fit, who = named("fending" if k == off else "saving" if w == "save" else "toward" if better else "against"), doer(memory, x) if w in AGAINST else None
+        i, it = (x, name) if who is None else (who, more(memory, who))
+        for act, told in memory.deeds("done", memory.texts[i]).items():
+            if act in fit and (memory.cat[i] in (ANIMAL, PERSON) or act not in named("to_the_living")):
+                add(act, it, min(1.0, told / 4), i)
         for act in named("fetching" if better else "banishing") if unseen(x) else ():
             add(act.replace("_", " "), name, 0.5, x, "loose")
         for w_, cause in roots(memory, x)[:6] if not better and not away else ():
@@ -254,15 +271,26 @@ def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) 
                     add(act, it, w_ * min(1.0, 0.4 + told / 8), cause, "root")
             for act in named("banishing") if not big(memory, cause) else ():
                 add(act.replace("_", " "), it, 0.4 * w_, cause, "root")
+    helped, x = first_named(memory, words[1:]) if words and words[0] in FOR else ("", None)
+    for act in named("helping") if x is not None and (memory.cat[x] == PERSON or memory.texts[x] == "person" and helped != "people") else ():  # old people, but not just people
+        add(act, helped, SERVING, x)
+    for k, w in enumerate(words):  # one finds what one sniffs out
+        name, x = first_named(memory, words[k + 1:]) if w in always and (w in named("more_of") or w not in {act for _, act, _ in deeds}) else ("", None)
+        for act in always[w] if x is not None and memory.conc[x] > TOUCHED else ():
+            add(act, name, 0.9 * SERVING, x)
     for w, act, name in deeds:
         x, verb = first_named(memory, tokens(name))[1], memory.ids.get(act)
         if x is None or act in FOR | AGAINST or act in named("more_of") or noun(memory, name.split(" ")[-1]) != x and act in VAGUE | frozenset(named("vague")):  # "make medicine taste better" is not to make medicine
             continue
         add(act, name, w, x, "asked")
-        for other in memory.deeds("done", memory.texts[x]):
+        told, all_ = memory.deeds("done", memory.texts[x]), always.get(act, ()) if memory.conc[x] > TOUCHED else ()
+        for other in (*(o for o in all_ if o not in told), *told):
+            if other in all_ or other in serves.get(act, ()):
+                add(other, name, w * SERVING, x)
+                continue
             i = memory.ids.get(other)
             opposite = None not in (i, verb) and (i in memory.out("anti", verb) or verb in memory.out("anti", i))
-            close = max(MUCH if other in serves.get(act, ()) else 0.0, memory.near(i, verb) if None not in (i, verb) and not opposite else 0.0)
+            close = memory.near(i, verb) if None not in (i, verb) and not opposite else 0.0
             if other != act and close >= MUCH and other not in named("against") and (other.split(" ")[0] not in bad or act.split(" ")[0] in bad):  # who protects does no harm
                 add(other, name, w * close, x, "near")
     return [(sure, act, name, x, how) for (act, x), (sure, name, how) in out.items()]
@@ -309,7 +337,8 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     mends = mending(memory, text, deeds)
     telling = {(act, x): (w, act, name) for w, act, name, x, came in mends if came in ("told", "near") and w >= TOLD}
     done = {(act, first_named(memory, tokens(name))[1]) for _, act, name in deeds}  # snow is removed, and it is melted
-    deeds += sorted((d for by, d in telling.items() if by not in done and not whole.lower().startswith(" ".join(d[1:]))), key=lambda d: (-d[0], d[1:]))[:TELLING]
+    how = sorted(d for by, d in telling.items() if by not in done and not whole.lower().startswith(" ".join(d[1:])))
+    deeds += sorted(some(rng, how, len(how)), key=lambda d: -d[0])[:TELLING]  # which of those as sure as each other is by chance
     pools = {"helper": helpers, "being": beings, "hero": beings + helpers, "person": sorted(i for i in set(cast(memory)) if memory.cat[i] == PERSON), "beast": beasts, "giant": known(memory, named("mighty")), "post": [i for i in posts if i not in written],
              "thing": known(memory, named("talking")), "form": sorted(known(memory, named("forms")), key=lambda i: (-max((memory.near(i, a) for a in about if a != i), default=0.0), i))[:FORMS]}
     for w, act, name in deeds:

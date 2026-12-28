@@ -583,7 +583,7 @@ def test_a_purpose_is_also_served_by_telling_how(world_file, alter):
     ways = by_way(told)
     assert ways["goal hunt"] == {f"an app that turns it into a treasure hunt to {act} litter" for act in ("reduce the", "pick up", "trap the")}
     assert {x.clues["told"] for x in told if x.way == "goal hunt" and "trap" in x.text} == {1.0} and {x.clues["told"] for x in told if x.way == "goal hunt" and "reduce" in x.text} == {0.0}
-    assert ways["goal into"] and all(re.fullmatch(rf"a robot \w+ that traps the litter and turns it into ({'|'.join(stage.named('into'))})", text) for text in ways["goal into"])
+    assert ways["goal into"] and all(re.fullmatch(rf"a robot \w+ that (traps the|picks up) litter and turns it into ({'|'.join(stage.named('into'))})", text) for text in ways["goal into"])
     assert not any("hush" in x.text for x in told)  # what is hardly ever done to it tells nothing
 
 
@@ -595,7 +595,43 @@ def test_what_is_alive_is_not_made_into_anything(world_file, alter):
 
 def test_nobody_is_helped_to_help(world):
     helped, reduced = (by_way(made(world, "improve", text)) for text in ("Help nurses sleep.", "Reduce the litter."))
-    assert "goal shoes" not in helped and "magic shoes that help you reduce the litter" in reduced["goal shoes"]
+    assert not any("help you help" in text for text in helped["goal shoes"]) and "magic shoes that help you reduce the litter" in reduced["goal shoes"]
+
+
+def told(world, purpose):
+    """What the makers of designs hold for a way to serve the purpose."""
+    return {f"{act} {name}" for sure, act, name, _, how in improve.mending(world, purpose, [(0.9, *improve.aim(purpose).split(" ", 1))]) if how == "told" and sure >= improve.TOLD}
+
+
+def test_against_what_somebody_does_one_does_something_to_who_does_it(world_file, alter):
+    """Who wants fewer burglaries chases burglars. A burglary itself one cannot chase, whatever a text says."""
+    orders = [f"insert into word select {n}, '{w}', 1, {cat}, 3.0, 4.5, vec from word where text = 'king'" for n, w, cat in ((900, "burglar", 18), (901, "burglary", 4), (902, "burglar alarm", 6))]
+    m = Memory(alter(world_file, *orders, "insert into deed values ('done', 'burglar', 'chase', 5), ('done', 'burglary', 'catch', 5), ('done', 'burglar', 'melt', 1), ('done', 'burglary', 'commit', 9)"))
+    assert m.texts[improve.doer(m, 901)] == "burglar" and improve.doer(m, 900) is None and improve.doer(m, m.ids["bin"]) is None
+    assert told(m, "Prevent burglaries.") == {"chase burglars"}
+
+
+def test_what_comes_after_from_is_held_back_and_what_comes_before_it_guarded(world_file, alter):
+    m = Memory(alter(world_file, "insert into deed values ('done', 'river', 'dam', 5), ('done', 'river', 'clean', 5), ('done', 'river', 'drink', 5)"))
+    assert told(m, "Protect the castle from the river.") == {"dam the river"} | {f"{act} the castle from the river" for act in ("guard", "shield", "hide")}
+
+
+@pytest.mark.parametrize("purpose, how", [
+    ("Help old nurses open umbrellas.", {"guide old nurses", "coach old nurses", "accompany old nurses", "cheer on old nurses"}),
+    ("Find lost umbrellas.", {"sniff out lost umbrellas", "spot lost umbrellas", "dig up lost umbrellas"}),
+    ("Save honey.", {f"{act} honey" for act in ("store", "recycle", "reuse", "hoard", "collect")}),
+    ("Clean a castle.", {f"{act} a castle" for act in ("scrub", "polish", "lick", "wipe", "brush")}),
+    ("Clean a nightmare.", set()),  # one cannot touch it
+    ("Decorate a castle.", set()),
+])
+def test_a_deed_is_served_by_more_telling_ones(world, purpose, how):
+    assert told(world, purpose) == how
+
+
+@pytest.mark.parametrize("what, act, is_told", [("moth", "scare", True), ("litter", "scare", False), ("litter", "trap", True), ("fire", "catch", False), ("fire", "smother", True)])
+def test_a_thing_is_not_scared_and_who_catches_fire_puts_none_out(world_file, alter, what, act, is_told):
+    m = Memory(alter(world_file, "insert into word select 900, 'fire', 1, 11, 3.0, 4.5, vec from word where text = 'candle'", f"insert into deed values ('done', '{what}', '{act}', 5)"))
+    assert (f"{act} {what}" in {x.replace("moths", "moth") for x in told(m, f"Reduce {'moths' if what == 'moth' else what}.")}) is is_told
 
 
 def test_a_deed_is_named_in_the_words_of_the_purpose(world):

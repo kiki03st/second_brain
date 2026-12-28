@@ -323,9 +323,9 @@ fuels = "sunlight; rain; laughter; body heat; footsteps; wind; noise; old coffee
 helpers = "crow pigeon rat dog monkey dolphin parrot ant bee elephant octopus squirrel goat pig beaver"
 # what one may do against what there should be less of
 against = """
-absorb; ban; block; block out; bury; burn; catch; chase; chase away; clean; clean up; clear; collect; crush; cure; dampen; deaden; digest; dissolve; drown; drown out; ease; eat; fend off; filter; filter out;
-gather; halt; hush; keep out; lessen; mask; melt; muffle; pick up; prevent; quench; relieve; remove; repel; scare; scare away; shrink; silence; slow; soak up; soften; soothe; stop; suck up; suppress; swallow; sweep;
-sweep up; tame; trap; pull; uproot; smother; lick; vacuum up; shovel; haul away; scrape; dodge; bury; outsmart; hunt; hypnotize; disperse; divert; drain; pump out; tune out; vacuum; ward off; wash away; wash off; wipe; wipe off; wipe out; recycle; compost; bounce; calm; chew; guard; hold; hold back; push back; stamp out; untangle; unclog; extinguish; douse
+absorb; block; block out; bury; burn; catch; chase; chase away; clean; clean up; clear; collect; crush; cure; dampen; deaden; digest; dissolve; drown; drown out; ease; eat; fend off; filter; filter out;
+gather; halt; hush; keep out; mask; melt; muffle; pick up; prevent; quench; relieve; remove; repel; scare; scare away; shrink; silence; slow; soak up; soften; soothe; stop; suck up; suppress; swallow; sweep;
+sweep up; tame; trap; pull; uproot; smother; lick; vacuum up; shovel; haul away; scrape; outsmart; hunt; hypnotize; disperse; divert; drain; pump out; tune out; vacuum; ward off; wash away; wash off; wipe; wipe off; wipe out; recycle; compost; bounce; calm; chew; guard; hold; hold back; push back; stamp out; untangle; unclog; extinguish; douse; erase; paint over; scrub; scrub off
 """
 # what one may do as in a poem with what one cannot touch, there should be less of or more of
 banishing = "absorb swallow chase_away wash_away melt filter soak_up sweep catch"
@@ -338,14 +338,30 @@ miss lose forget neglect ignore avoid destroy damage waste break endanger abando
 more_of = "increase improve create produce generate save promote boost support spread share enjoy use"
 toward = """
 harness; generate; store; conserve; collect; harvest; capture; produce; spread; gather; pump; deliver; carry; transmit; conduct; distribute; supply; catch; trap; feed; grow; plant; attract; recycle; absorb;
-reflect; concentrate; filter; purify; refresh; ignite; spark; nourish; water; sow; share; pour; channel; release; emit; multiply; stimulate; strengthen; warm; brighten; light; clean; guard; protect
+reflect; concentrate; filter; purify; refresh; ignite; spark; nourish; water; sow; share; pour; channel; release; emit; multiply; stimulate; strengthen; warm; brighten; light; clean; guard; protect; lure; invite; tempt; welcome; sweeten; spice up; liven up; freshen up
 """
-# deeds that serve a more general one
+# deeds that serve a more general one, where texts tell of them for the thing
 serves = """
-clean: sweep, wash, lick, brush, wipe, scrub, polish, rinse, filter, vacuum, mop, dust; carry: haul, transport, lift, pull, lug, push, cart, tow; protect: guard, shield, cover, hide, scare away, watch, scare;
-find: catch, detect, smell, trap, attract, spot, sniff; teach: guide, feed, coach, lead; cook: heat, stir, roast, boil, grill; cool: fan, freeze, chill; warm: heat;
-feed: water, nourish; meet: attract, gather, greet, lure, catch, invite; make: attract, gather, invite, lure; climb: mount, scale; read: devour, digest, swallow; learn: absorb, digest, swallow; cross: bridge, jump
+teach: guide, coach, lead; cook: heat, stir, roast, boil, grill; feed: water, nourish; meet: attract, gather, greet, lure, invite; make: attract, gather, invite, lure; climb: mount, scale;
+read: devour, digest, swallow; learn: absorb, digest, swallow; cross: bridge, jump; find: attract; protect: cover, shield; clean: filter, dredge, drain, wash, sweep, vacuum, rinse, dust, mop
 """
+# and those that serve it whatever the thing is, if one can touch it
+serves_all = """
+clean: scrub, polish, lick, wipe, brush; carry: haul, lift, pull, push; protect: guard, shield, hide; find: sniff out, spot, dig up; cool: fan, chill; warm: heat; save: store, recycle, reuse, hoard, collect
+"""
+# what can be done for whoever is to be helped
+helping = "guide; coach; accompany; cheer on"
+# before "from" there is one who has to be kept safe, and after it what to keep off
+shielding = "protect guard shield defend save rescue keep"
+fending = """
+absorb; block; block out; catch; chase away; divert; drain; drown out; extinguish; douse; fend off; hold back; keep out; pump out; push back; quench; repel; scare away; smother; soak up; suck up; swallow; tame; trap; ward off; cover; dam
+"""
+# what saves something, for it is not saved by whoever makes or spends it
+saving = "conserve; store; recycle; reuse; guard; hoard; hide; count; ration; collect; capture; harvest"
+# what is done only to those that live
+to_the_living = "hypnotize; tempt; outsmart; scare; scare away; tame; hunt; lure; invite; welcome; cheer on"
+# what texts say of it, and mean something else
+idioms = "catch fire; catch cold; wish birthday; collect unemployment; mask complexity; catch interest; catch concert"
 vague = "keep stuff get eliminate minimize maximize optimize handle manage lose mean provide require offer include involve affect cause feature"  # what they do can be anything
 stored = "data information statistics content image file website email message"  # where they are, a cookie is no biscuit and a cell no part of a body
 sensed = "sound noise odor smell stench glare color taste light heat warmth cold oxygen sweat"  # one cannot touch it, and still can picture that something is done to it
