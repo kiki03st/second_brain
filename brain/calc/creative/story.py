@@ -36,7 +36,7 @@ def role(memory: Memory, word: str) -> tuple[str, int] | None:
 def chore(memory: Memory, verb: int) -> str:
     """What one does, with something it is done to where the verb wants one: "sleep", but "send letters"."""
     name = memory.texts[verb]
-    if name in memory.deeds("alone", "") or name in named("moves"):
+    if name in memory.deeds("alone", "") or name in named("moves") or name in named("unaided"):
         return name
     for text in memory.deeds("taker", name):
         i = memory.ids.get(text)

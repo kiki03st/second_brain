@@ -42,7 +42,9 @@ CALLED = {  # doodles whose name the memory does not know
 UNCOUNTED = frozenset("asparagus,bread,broccoli,drums,eyeglasses,flip flops,grapes,ice cream,lightning,lipstick,matches,peas,rollerskates,toothpaste".split(","))  # said without "a"
 ABOVE = frozenset("airplane,angel,bat,bee,bird,butterfly,cloud,dragon,feather,helicopter,hot air balloon,lightning,mosquito,moon,owl,parachute,parrot,rainbow,star,sun,snowflake,flying saucer".split(","))
 FIELDS = {ANIMAL: "animal", PERSON: "somebody", FOOD: "food", PLANT: "plant"}  # where to look; everything else is a thing
-SURE = 1.0, -0.3, -2.0, 0.5  # how surely a thing is recognised: the start, and what the misses, the looseness of the fit and the doodle's own clearness add
+# How surely a thing is recognised: the start, and what the looseness of the fit, the doodle's own clearness and the share of the picture that was given add. Learned from 833
+# drawings on beginnings of our own: whether a model of pictures and words took them for the thing sooner than for all but four of 305 (docs/bench/creativity.md).
+SURE = 1.95, -3.9, 0.38, -3.3
 COMMON = 0.5  # how fast it takes from the worth of a thing that many of its doodles run through the lines
 CELL = 8  # the width of the squares by which it is seen at once whether a doodle runs near a point
 BESIDE, EDGE, TRIES = (70.0, 150.0), 9.0, 140  # how large what goes with it is drawn, how much room it wants around it, how often a place for it is tried
@@ -372,14 +374,15 @@ def scene(memory: Memory, given: Sequence[Line], what: Seen, table: Mapping[str,
             ink += dense(new, 8)
             names.append(other)
             del others[other]
-    return Drawing(thing, tuple(names), tuple(map(tuple, lines)), sure(what))
+    return Drawing(thing, tuple(names), tuple(map(tuple, lines)), sure(what, given))
 
 
-def sure(what: Seen) -> float:
-    """The chance that the thing is recognised in the picture, 0 to 1."""
-    start, off, loose, plain = SURE
+def sure(what: Seen, given: Iterable[Line]) -> float:
+    """The chance that the thing is recognised in the picture, 0 to 1. Who draws little more than what was given shows little of it."""
+    start, loose, plain, bare = SURE
     clear = min(0.999, max(0.001, what.doodle.sure))
-    return soft(start + off * what.miss + loose * what.vague + plain * math.log(clear / (1 - clear)))
+    share = sum(map(length, given)) / (abs(what.turn) * sum(map(length, what.doodle.lines)))
+    return soft(start + loose * what.vague + plain * math.log(clear / (1 - clear)) + bare * share)
 
 
 def imagine(memory: Memory, given: Sequence[Line], mind: Mind, time: float = math.inf, rng: random.Random | None = None, enough: int | None = None,
@@ -390,7 +393,7 @@ def imagine(memory: Memory, given: Sequence[Line], mind: Mind, time: float = mat
     found = seen(given, table)
     every = dict(enumerate(sorted(found), 1))
     words = {n: word(memory, thing) for n, thing in every.items()}
-    best = {n: max(found[thing][1], key=sure) for n, thing in every.items()}
+    best = {n: max(found[thing][1], key=lambda s: sure(s, given)) for n, thing in every.items()}
     ways: dict[str, dict[int, float]] = {}
     for n, thing in every.items():
         ways.setdefault(FIELDS.get(memory.cat.get(words[n]), "thing"), {})[n] = found[thing][0]
@@ -398,7 +401,7 @@ def imagine(memory: Memory, given: Sequence[Line], mind: Mind, time: float = mat
     if mind.own is not None:
         mind = replace(mind, own={n: mind.own.get(i, 1.0) for n, i in words.items()})
     task = Task(ways, lambda n: 1 - (found[every[n]][0] / most) ** COMMON, lambda a, b: max(0.0, memory.near(words[a], words[b])) if words[a] and words[b] else 0.0,
-                works=lambda n: sure(best[n]), taste=TASTE)
+                works=lambda n: sure(best[n], given), taste=TASTE)
     luck = rng or random.Random(0)
     return [scene(memory, given, best[f.word], table, luck, beside) for f in think(task, mind, time, rng, enough, cut) if f.said]
 

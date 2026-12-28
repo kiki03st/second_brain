@@ -20,6 +20,8 @@ import cr_kinds
 import cr_sense
 import creative_kinds
 
+from brain.calc.creative.memory import Memory
+
 
 # ---- people's answers
 
@@ -107,29 +109,56 @@ def test_marking_goes_on_where_it_stopped(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def lists(tmp_path, monkeypatch):
+def lists(tmp_path, monkeypatch, world_file):
     """Two questions. People's answers make sense and moved ones do not; every second of the thinker's does, and they are more original."""
     monkeypatch.setattr(creative_kinds.cr_data, "SRC", tmp_path)
-    lines = []
+    monkeypatch.setattr(creative_kinds, "memory", lambda: Memory(world_file))
+    lines, number = [], lambda x: int(x["answer"].split()[-1])
     for q, other in (("q1", "q2"), ("q2", "q1")):
         lines += [{"kind": "why", "question": q, "answer": f"{q} people {n}", "whose": "people", "mark": 10 + n} for n in range(20)]
         lines += [{"kind": "why", "question": other, "answer": f"{q} people {n}", "whose": "moved"} for n in range(20)]
         lines += [{"kind": "why", "question": q, "answer": f"{q} thinker {n}", "whose": "thinker", "way": "a frame"} for n in range(10)]
     to = creative_kinds.folder("built")
+
+    def write(name, value, some=lines):
+        (to / name).write_text(json.dumps([[*creative_kinds.key(x), value(x)] for x in some]))
+
     (to / "key.json").write_text(json.dumps(lines))
-    sense = lambda x: 2.0 if x["whose"] == "people" and int(x["answer"].split()[-1]) != 0 or x["whose"] == "thinker" and int(x["answer"].split()[-1]) % 2 else -2.0
-    (to / "sense.good.json").write_text(json.dumps([[x["kind"], x["question"], x["answer"], sense(x)] for x in lines]))
-    (to / "sense.blind.json").write_text(json.dumps([[x["kind"], x["question"], x["answer"], 1.0] for x in lines]))
-    (to / "original.out.json").write_text(json.dumps([[x["kind"], x["question"], x["answer"], 4.0 if x["whose"] == "thinker" else 1 + int(x["answer"].split()[-1]) / 10] for x in lines if x["whose"] != "moved"]))
+    write("sense.good.json", lambda x: 2.0 if x["whose"] == "people" and number(x) != 0 or x["whose"] == "thinker" and number(x) % 2 else -2.0)
+    write("sense.blind.json", lambda x: 1.0)
+    asked = [x for x in lines if x["whose"] != "moved"]
+    write("original.published.json", lambda x: 4.0 if x["whose"] == "thinker" else 1 + number(x) / 10, asked)
+    write("original.good.json", lambda x: 0.0 if x["whose"] == "thinker" else 1 + number(x) / 10, asked)
+    write("original.blind.json", lambda x: 5.0 if x["whose"] == "thinker" else 1 + number(x) % 2, asked)
     return to
 
 
 def test_the_engine_is_held_against_people_by_the_raters_that_know_people(lists):
     found = creative_kinds.measure("built")["why"]
-    assert found["raters that count"] == ["good"] and found["people's own answers more often than moved ones"]["blind"][0] == 0
-    assert found["sense"]["people"] == 0.95 and found["sense"]["thinker"] == 0.5 and found["sense"]["moved"] == 0 and found["sense"]["difference"][0] == -0.45
-    assert found["original, 1 to 5"]["difference"][0] == pytest.approx(4.0 - 1.95) and found["good"]["thinker"] == 0.5 and found["good"]["people"] == 0.5
-    assert found["the judge with people's marks"] == 1.0 and found["frames"] == {"a frame": 20}
+    assert found["raters of sense that count"] == ["good"] and found["people's own answers more often than moved ones"]["blind"][0] == 0
+    assert found["sense"]["people"] == 0.95 and found["sense"]["thinker"] == 0.5 and found["sense"]["difference"][0] == -0.45
+    assert found["frames"] == {"a frame": 20} and found["answers"] == {"people": 40, "thinker": 20}
+
+
+def test_what_is_good_is_read_by_the_published_judge_and_by_the_raters_apart(lists):
+    found = creative_kinds.measure("built")["why"]
+    judges = found["judges of originality"]
+    assert judges["published"]["with people's marks"][0] == 1.0 and judges["published"]["mean mark"] == {"people": 1.95, "thinker": 4.0}
+    assert found["raters of originality that count"] == ["good"] and judges["blind"]["with people's marks"][1] < 0
+    assert found["good by the published judge"]["people"] == 0.5 and found["good by the published judge"]["thinker"] == 0.5
+    assert found["good by the raters"]["people"] == 0.5 and found["good by the raters"]["thinker"] == 0
+
+
+def test_a_rater_that_goes_by_something_else_does_not_count_and_without_any_there_is_no_answer(lists):
+    (lists / "sense.good.json").unlink()
+    found = creative_kinds.measure("built")["why"]
+    assert found["raters of sense that count"] == [] and found["sense"] is None and found["good by the published judge"] is None and found["good by the raters"] is None
+
+
+def test_who_says_the_same_over_and_over_is_near_to_himself(lists):
+    kind = creative_kinds.Kind([{"question": "q", "answer": a, "whose": whose} for whose, some in (("people", ("bed", "moon", "crow")), ("thinker", ("bed", "a bed", "the pillow"))) for a in some])
+    near = creative_kinds.varied(kind)
+    assert near["thinker"] > near["people"]
 
 
 def test_an_interval_holds_the_number_and_narrows_with_more_answers():
@@ -138,7 +167,7 @@ def test_an_interval_holds_the_number_and_narrows_with_more_answers():
 
 
 def test_marks_go_together_within_the_questions_only():
-    assert creative_kinds.agree([(1, 1, "a"), (2, 2, "a"), (11, 1, "b"), (12, 2, "b")]) == 1.0
+    assert creative_kinds.agree([(1, 1, "a"), (2, 2, "a"), (11, 1, "b"), (12, 2, "b")]) == [1.0, 1.0, 1.0]
     assert creative_kinds.agree([(1, 5, "a"), (1, 6, "a")]) is None
 
 
