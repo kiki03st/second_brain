@@ -1112,7 +1112,7 @@ def test_a_small_model_goes_through_a_blind_list_as_a_rater(blind):
     assert blind_rating.marked("unasked", ["small"])[1] == [[(1.0, 2.0), (0.0, -1.5)]]
 
 
-@pytest.mark.parametrize("said, marks", [([3.0, 1.0, -1.0, 2.0], [1, 1, 0, 1]), ([-1.0, -3.0, -2.0, -4.0], [1, 0, 1, 0]), ([4.0, 1.0, 3.0, 2.0], [1, 0, 1, 0])])
+@pytest.mark.parametrize("said, marks", [([3.0, 1.0, -1.0, 2.0], [1, 1, 0, 1]), ([-1.0, -3.0, -2.0, -4.0], [1, 0, 1, 0]), ([40.0, 14.0, 30.0, 20.0], [1, 0, 1, 0])])
 def test_a_rater_who_says_the_same_of_all_lines_is_read_at_its_own_middle(blind, said, marks):
     import creative_model
 

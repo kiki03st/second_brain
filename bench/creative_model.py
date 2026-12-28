@@ -274,10 +274,11 @@ def answers(name: str, path: Path | None, parts: Iterable[str]) -> dict[str, dic
 
 def rate(model: Model, name: str, part: str) -> None:
     """Goes through a blind list as the two larger raters did. The second of its marks is how sure it is, in odds. One that says the
-    same of nearly all lines tells nothing apart, so for it a line works when it is surer of it than of half of them."""
+    same of nearly all lines tells nothing apart, so for it a line works when it is surer of it than of half of them. It may be surer
+    of most of them than SURE, so here nothing is cut off."""
     place = blind_rating.folder(part)
     lines = [line.split("\t") for line in (place / "list.tsv").read_text(encoding="utf-8").splitlines()]
-    said = [odds(mark) for mark in model.marks("works", [(object, text) for _, object, text in lines])]
+    said = [yes - no for yes, no in model.marks("works", [(object, text) for _, object, text in lines])]
     share = mean(y > 0 for y in said)
     least = 0.0 if FEW <= share <= 1 - FEW else statistics.median(said)
     (place / f"rater_{name}.tsv").write_text("".join(f"{n}\t{int(y > least)}\t{y:.3f}\n" for (n, *_), y in zip(lines, said)), encoding="utf-8")

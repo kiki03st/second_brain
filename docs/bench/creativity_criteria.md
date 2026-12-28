@@ -2525,3 +2525,15 @@ good more often than a person's answer by +0.098 for +0.117, and "known" lies fa
 
 **The chance it prints** (`될 확률`) stays as it is while the lists are made. After the reading it is set to what those that count
 say of the thinker's ideas on the mean. That is a matter of what the number means and no criterion.
+
+**A fault of the bench, found at the reading and written down before anything was read.** All three raters count: over 1,005 things
+that people had named, their marks go with people's for use by 0.180 [0.090, 0.270] (Qwen3), 0.188 [0.122, 0.258] (Granite) and 0.183
+[0.115, 0.244] (OLMo), the engine's judge by 0.183 [0.104, 0.253] (`runs/creative/raters.json`). Qwen3 says yes to 0.94 and 0.91 of the
+lines of the two lists. So it has to be read at its own middle, as the rule says. But the bench had cut off its odds at 12, and it was
+surer than that of more than half of the lines. So none of them lay above its middle, and it seemed to say yes to nothing. I noticed
+when the reading stopped at a step that cannot be worked out for a rater who says the same of every line. Up to then I had seen what
+one of the teachers says of the sources, and of the three only how often each says yes to all lines together.
+
+Qwen3 gets the same lines once more, and its odds are no longer cut off. That gives nobody a second chance. A model's mark hangs on
+its file and on the line and on nothing else, and that the two sets of marks are the same up to the cut is checked. For the other two
+nothing changes, because they are read by their yes.
