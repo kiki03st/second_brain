@@ -209,10 +209,21 @@ def test_a_frame_that_makes_no_sense_is_learned_as_that(folder, capsys):
     bad = max(set(way.values()), key=list(way.values()).count)
     told = [[k, q, a, -3.0 if k == "questions" and way[q, a] == bad else 3.0 + rng.random()] for k, q, a in asked]
     (folder / "sense.small.json").write_text(json.dumps(told))
-    (folder / "original.out.json").write_text(json.dumps([[*a, 1 + 4 * (len(a[2]) > 40)] for a in json.loads((folder / "original.json").read_text())]))
+    (folder / "original.published.json").write_text(json.dumps([[*a, 1 + 4 * (len(a[2]) > 40)] for a in json.loads((folder / "original.json").read_text())]))
     learned = {(kind, what, clue): w for kind, what, clue, w in learn_frames.learn(folder)}
     others = [w for (kind, what, clue), w in learned.items() if (kind, what) == ("ask", "sense") and clue.startswith("=") and clue != f"={bad}"]
     assert learned["ask", "sense", f"={bad}"] < min(others) and "ask     sense" in capsys.readouterr().out
+
+
+def test_every_judge_of_originality_counts_alike_whatever_its_scale(folder):
+    asked = json.loads((folder / "original.json").read_text())
+    wide = [[*a, float(len(a[2]) % 5 + 1)] for a in asked]
+    (folder / "original.wide.json").write_text(json.dumps(wide))
+    one = learn_frames.rows("ask", folder, "worth")
+    (folder / "original.narrow.json").write_text(json.dumps([[*a, 2.5 + x / 100] for *a, x in wide]))
+    both = learn_frames.rows("ask", folder, "worth")
+    assert one and [y for _, y in both] == pytest.approx([y for _, y in one])
+    assert min(y for _, y in one) < 0.5 < max(y for _, y in one)
 
 
 def test_weights_come_nearest_to_the_marks_and_cost_what_they_cost():

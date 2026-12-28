@@ -118,6 +118,7 @@ def lists(tmp_path, monkeypatch, world_file):
         lines += [{"kind": "why", "question": q, "answer": f"{q} people {n}", "whose": "people", "mark": 10 + n} for n in range(20)]
         lines += [{"kind": "why", "question": other, "answer": f"{q} people {n}", "whose": "moved"} for n in range(20)]
         lines += [{"kind": "why", "question": q, "answer": f"{q} thinker {n}", "whose": "thinker", "way": "a frame"} for n in range(10)]
+        lines += [{"kind": "why", "question": q, "answer": f"{q} first {n}", "whose": "first", "way": "another"} for n in range(4)]
     to = creative_kinds.folder("built")
 
     def write(name, value, some=lines):
@@ -127,7 +128,7 @@ def lists(tmp_path, monkeypatch, world_file):
     write("sense.good.json", lambda x: 2.0 if x["whose"] == "people" and number(x) != 0 or x["whose"] == "thinker" and number(x) % 2 else -2.0)
     write("sense.blind.json", lambda x: 1.0)
     asked = [x for x in lines if x["whose"] != "moved"]
-    write("original.published.json", lambda x: 4.0 if x["whose"] == "thinker" else 1 + number(x) / 10, asked)
+    write("original.published.json", lambda x: 4.0 if x["whose"] == "thinker" else 1.0 if x["whose"] == "first" else 1 + number(x) / 10, asked)
     write("original.good.json", lambda x: 0.0 if x["whose"] == "thinker" else 1 + number(x) / 10, asked)
     write("original.blind.json", lambda x: 5.0 if x["whose"] == "thinker" else 1 + number(x) % 2, asked)
     return to
@@ -147,6 +148,7 @@ def test_what_is_good_is_read_by_the_published_judge_and_by_the_raters_apart(lis
     assert found["raters of originality that count"] == ["good"] and judges["blind"]["with people's marks"][1] < 0
     assert found["good by the published judge"]["people"] == 0.5 and found["good by the published judge"]["thinker"] == 0.5
     assert found["good by the raters"]["people"] == 0.5 and found["good by the raters"]["thinker"] == 0
+    assert found["good by the published judge"]["first to mind"]["difference"][0] == 0.5 and found["sense"]["first to mind"]["first"] == 0
 
 
 def test_a_rater_that_goes_by_something_else_does_not_count_and_without_any_there_is_no_answer(lists):

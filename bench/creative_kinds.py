@@ -13,7 +13,8 @@ A rater sees the task and one answer and not whose it is. For sense it counts on
 to the same answers given to another question of that kind; where a kind has one question, nothing can be moved, and it counts if it does for the
 others. For originality it counts only where its marks go with those that people gave the answers. An answer is good that makes sense and is more
 original than people's mean answer to the question. The published judge learned from marks of people and taught the engine, the raters did neither,
-so what is good is read twice, by the one and by the others.
+so what is good is read twice, by the one and by the others. Beside the thinker stands what comes to mind first: the same phrases without its
+judge and without its value.
 """
 
 import argparse
@@ -40,7 +41,7 @@ from brain.calc.creative.words import tokens
 ENGINE = {  # our kinds by the command that answers them
     "things that are so": "so", "how it goes on": "next", "what if": "whatif", "questions": "ask", "why": "why", "designs": "improve", "stories": "story", "poems": "poem",
 }
-OWN, PEOPLE, MOVED = 20, 40, 20  # answers to a question: the thinker's first, people's, and people's given to another question
+OWN, PEOPLE, MOVED, FIRST = 20, 40, 20, 10  # answers to a question: the thinker's, people's, people's given to another question, and the first to come to mind
 JUDGE = "published"
 DRAWS = 2000
 FREE = "choice"  # poems about whatever one likes; the thinker is given themes of our own
@@ -66,8 +67,9 @@ def drawn(part: str) -> list[dict]:
             if others := [p for p in questions if p != q]:
                 out += [{"kind": kind, "question": rng.choice(others), "answer": x.answer, "whose": "moved"} for x in some[:MOVED]]
             for cue in THEMES if kind == "poems" and q == FREE else (q,):
-                said = imagine(m, command, cue, IDEAL[command], enough=OWN)
-                out += [{"kind": kind, "question": asked, "answer": a.text, "whose": "thinker", "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
+                for whose, many, cut in (("thinker", OWN, ()), ("first", FIRST, ("judge", "value"))):
+                    said = imagine(m, command, cue, IDEAL[command], enough=many, cut=cut)
+                    out += [{"kind": kind, "question": asked, "answer": a.text, "whose": whose, "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
             print(kind, "|", q[:60], "|", len(some), "of people,", sum(x["whose"] == "thinker" and x["question"] == asked and x["kind"] == kind for x in out), "of the thinker", flush=True)
     return out
 
@@ -75,7 +77,7 @@ def drawn(part: str) -> list[dict]:
 def save(part: str) -> None:
     lines, to = drawn(part), folder(part)
     (to / "key.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0), encoding="utf-8")
-    for name, whose in (("sense", ("people", "moved", "thinker")), ("original", ("people", "thinker"))):
+    for name, whose in (("sense", ("people", "moved", "thinker", "first")), ("original", ("people", "thinker", "first"))):
         asked = sorted({(x["kind"], x["question"], x["answer"]) for x in lines if x["whose"] in whose})  # in the order of the alphabet, whoever said it
         (to / f"{name}.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
 
@@ -111,6 +113,11 @@ class Kind:
         both = list(map(list, zip(self.of(one, value), self.of(other, value))))
         return {other: self.share(other, value), one: self.share(one, value), "difference": spread(both, lambda means: means[0] - means[1])}
 
+    def good(self, value: Callable[[dict], float]) -> dict:
+        """The thinker beside people, and beside what comes to mind first."""
+        first = {"first to mind": self.pair(value, other="first")} if any(x["whose"] == "first" for x in self.lines) else {}
+        return self.pair(value) | first
+
 
 def key(x: dict) -> Asked:
     return x["kind"], x["question"], x["answer"]
@@ -128,7 +135,7 @@ def originality(kind: Kind, said: dict[Asked, float], works: Callable[[dict], fl
         "with people's marks": agree([(said[key(x)], x["mark"], x["question"]) for x in kind.lines if x["whose"] == "people"]),
         "mean mark": {w: kind.share(w, lambda x: said[key(x)]) for w in ("people", "thinker")},
         "more than people's mean answer": kind.pair(new)["difference"],
-        "good": kind.pair(lambda x: works(x) * (new(x) > 0)) if works else None,
+        "good": kind.good(lambda x: works(x) * (new(x) > 0)) if works else None,
     }
 
 
@@ -151,7 +158,8 @@ def measure(part: str) -> dict:
     out: dict = {}
     for name in ENGINE:
         kind = Kind([x for x in lines if x["kind"] == name])
-        if not any(x["whose"] == "thinker" for x in kind.lines):
+        own = [x for x in kind.lines if x["whose"] == "thinker"]
+        if not own:
             continue
         yes = {rater: (lambda x, said=said: float(said[key(x)] > 0)) for rater, said in sense.items()}
         can = any(x["whose"] == "moved" for x in kind.lines)
@@ -161,16 +169,16 @@ def measure(part: str) -> dict:
         found = {judge: originality(kind, said, works) for judge, said in original.items()}
         fit = [judge for judge, x in found.items() if judge != JUDGE and x["with people's marks"] and x["with people's marks"][1] > 0]
         out[name] = {
-            "questions": len(kind.questions), "answers": {w: sum(x["whose"] == w for x in kind.lines) for w in ("people", "thinker")},
+            "questions": len(kind.questions), "answers": {"people": sum(x["whose"] == "people" for x in kind.lines), "thinker": len(own)},
             "raters of sense that count": count, "people's own answers more often than moved ones": apart,
-            "sense": kind.pair(works) if works else None, "sense by rater, people and thinker": {rater: [kind.share("people", f), kind.share("thinker", f)] for rater, f in yes.items()},
+            "sense": kind.good(works) if works else None, "sense by rater, people and thinker": {rater: [kind.share("people", f), kind.share("thinker", f)] for rater, f in yes.items()},
             "judges of originality": found, "raters of originality that count": fit,
             "good by the published judge": found[JUDGE]["good"] if JUDGE in found else None,
             "good by the raters": together(kind, [original[judge] for judge in fit], works) if fit and works else None,
             "likeness of two answers": varied(kind),
             "by question": {q[:80]: {w: round(statistics.fmean(v), 2) if (v := [works(x) for x in kind.lines if x["whose"] == w and x["question"] == q]) else None for w in ("people", "thinker")}
                             for q in kind.questions} if works else None,
-            "frames": dict(sorted(((w, sum(x.get("way") == w for x in kind.lines)) for w in {x["way"] for x in kind.lines if "way" in x}), key=lambda kv: (-kv[1], kv[0]))),
+            "frames": dict(sorted(((w, sum(x.get("way") == w for x in own)) for w in {x["way"] for x in own if "way" in x}), key=lambda kv: (-kv[1], kv[0]))),
         }
     return out
 
@@ -178,7 +186,7 @@ def measure(part: str) -> dict:
 def together(kind: Kind, judges: list[dict[Asked, float]], works: Callable[[dict], float]) -> dict:
     """What is good by several judges of originality, each of which says for itself what is above people's mean answer."""
     mean = [{q: statistics.fmean(v) for q, v in zip(kind.questions, kind.of("people", lambda x: said[key(x)]))} for said in judges]
-    return kind.pair(lambda x: works(x) * statistics.fmean(said[key(x)] > m[x["question"]] for said, m in zip(judges, mean)))
+    return kind.good(lambda x: works(x) * statistics.fmean(said[key(x)] > m[x["question"]] for said, m in zip(judges, mean)))
 
 
 def agree(rows: list[tuple[float, float, str]]) -> list[float] | None:
@@ -214,7 +222,9 @@ def main() -> int:
     (OUT / f"kinds_{args.part}.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for kind, x in found.items():
         show = lambda name: "{people} {thinker} {difference}".format(**x[name]) if x[name] else "-"
-        print(f"{kind:20s} sense {show('sense')}   good {show('good by the published judge')}   by the raters {show('good by the raters')}   likeness {list(x['likeness of two answers'].values())}")
+        first = lambda name: x[name].get("first to mind", {}).get("difference") if x[name] else "-"
+        print(f"{kind:20s} sense {show('sense')}   good {show('good by the published judge')}   by the raters {show('good by the raters')}   likeness {list(x['likeness of two answers'].values())}"
+              f"   more than what comes first {first('good by the published judge')} {first('good by the raters')}")
     return 0
 
 

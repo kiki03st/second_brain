@@ -4,24 +4,25 @@
     python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames; needs numpy
 
 The engine makes its phrases about cues of its own, which no test asks about. Small open language models say of each whether it makes sense
-(`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality how original it is
-(`bench/cr_ocsai.py`, `original.json` and `original.out.json`). What is learned is how much each clue of a phrase and its frame speak for
-that, and nothing of any phrase. People's answers have no part in it.
+(`bench/cr_sense.py` reads `sense.json` and writes `sense.MODEL.json`), a published judge of originality and the same models how original it is
+(`bench/cr_ocsai.py` and `cr_sense.py --original`, `original.json` and `original.JUDGE.json`). What is learned is how much each clue of a phrase
+and its frame speak for that, and nothing of any phrase. People's answers have no part in it.
 """
 
 import argparse
 import json
 import math
 import random
+import statistics
 import sys
 from pathlib import Path
-
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
 
 from brain.calc.creative.kinds import MAKERS
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
+from brain.calc.creative.think import soft
 from brain.calc.creative.words import LISTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,18 +115,22 @@ def lists(folder: Path, many: int) -> None:
 
 
 def rows(kind: str, folder: Path, what: str) -> list[tuple[dict, float]]:
-    """The phrases of a kind with their marks, 0 to 1: the share of the raters that say yes, each as sure as it is, or how original."""
-    if what == "sense":
-        marks = [{(k, q, a): 1 / (1 + math.exp(-x)) for k, q, a, x in json.loads(p.read_text(encoding="utf-8"))} for p in sorted(folder.glob("sense.*.json"))]
-    else:
-        marks = [{(k, "" if k == "things made better" else q, a): (x - 1) / 4 for k, q, a, x in json.loads((folder / "original.out.json").read_text(encoding="utf-8"))}]
-    out = []
-    for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8")):
-        name, q = question(kind, r["cue"], r["way"])
-        key = name, "" if what == "worth" and name == "things made better" else q, r["text"]
-        if given := [m[key] for m in marks if key in m]:
-            out.append((r, sum(given) / len(given)))
-    return out
+    """The phrases of a kind with their marks, 0 to 1. Sense is the share of the raters that say yes, each as sure as it is. Originality is how far a phrase stands
+    above the mean of its kind, in standard deviations and on the scale of `soft`, all judges alike."""
+    every = [(r, *question(kind, r["cue"], r["way"])) for r in json.loads((folder / f"{kind}.json").read_text(encoding="utf-8"))]
+    asked = [(name, BETTER.format(q) if what == "worth" and name == "things made better" else q, r["text"]) for r, name, q in every]
+    given: list[list[float]] = [[] for _ in every]
+    for path in sorted(folder.glob(f"{'sense' if what == 'sense' else 'original'}.*.json")):
+        marks = {tuple(a): x for *a, x in json.loads(path.read_text(encoding="utf-8"))}
+        for name in {a[0] for a in asked}:
+            of = {k: marks[a] for k, a in enumerate(asked) if a[0] == name and a in marks}
+            if what == "worth":
+                middle, wide = statistics.fmean(of.values() or [0.0]), statistics.pstdev(of.values() or [0.0]) or 1.0
+                of = {k: (x - middle) / wide for k, x in of.items()}
+            for k, x in of.items():
+                given[k].append(soft(x) if what == "sense" else x)
+    of_all = statistics.fmean if what == "sense" else lambda xs: soft(statistics.fmean(xs))
+    return [(r, of_all(xs)) for (r, _, _), xs in zip(every, given) if xs]
 
 
 def fit(x, y, cost):
