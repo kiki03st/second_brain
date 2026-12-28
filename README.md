@@ -18,7 +18,9 @@ python -m brain relay <kind> <content> [--gate REGION=open|closed ...] [--focus 
                                                # pass an outside input through its thalamic relay
 python -m brain create [--cut A:B ...] [--reading number|originality|place] [--person SEED] [--memory PATH]
                        uses OBJECT [-n N] | like QUALITY [THING] [-n N] | link CUE CUE ... | apart | free WORD
-                                               # think of something new, in Korean or English
+                       | so QUALITY | next "BEGINNING" | whatif THING | ask THING | why "WHAT IS ODD" | improve THING
+                       | poem THEME | story WORD ... | draw LINES [-n N] [--out PICTURES.svg] | tune NOTE ... [-n N] [--out TUNES.wav]
+                                               # think of something new, asked in Korean or English
 python -m brain --data DIR <command>           # use another data directory
 python -m pytest -q
 ```
@@ -79,6 +81,16 @@ an illness or a country as an object, a person or a country likened to something
 cue or for a first word. Things that carry a people's name can be asked about,
 `link swiss cottage cake`.
 
+The other ten answer what tests of creativity ask besides, by the same process: `so` names what is red or loud, `next` ends a sentence
+that was begun ("When I opened my closet..."), `whatif` says what would happen if there were no more of something or if a sentence
+were true, `ask` asks questions about a thing, `why` guesses what may be behind something odd ("The river has turned red."), `improve`
+makes a thing better, or invents something for a purpose ("Develop ideas to save water at home."), `poem` writes four lines that
+rhyme, `story` a little story with given words, `draw` pictures that take up given lines (`arc`, `angle`, `bars`, `circle`, `hook`,
+`roof`, `wave`, or a file of lines of points), and `tune` what comes after the first bar of a tune (`C C G G A A G2` or
+`도 도 솔 솔 라 라 솔2`, a number after a note for how many eighths it lasts). A word may be asked about in Korean or English, a whole
+sentence in English, and what is said is English, with the Korean for its words beside it. The forms of the sentences were written by
+hand, what fills them comes from the memory. Of each answer the chance that it makes sense is printed and how unusual it is.
+
 `--memory PATH` is the threat learning role's memory, a JSON file kept outside the structure. The
 role reads it, and after the run a cue that arrived together with a failure in the record (a blocked
 or failed relay, a failed attention route, another role's failure) is paired, and a learned cue that
@@ -110,6 +122,12 @@ brain/data/
   creative/rated.tsv             generated: how many blind raters, two larger language models, say that an object would do as a thing
   creative/rated_more.tsv        generated: how sure two small open language models are of that, for 25,137 more pairs
   creative/rated_likes.tsv       generated: how many of them say that it makes sense to liken one thing to another
+  creative/deeds.tsv             generated: who does what to what, where and with what in web text, out of C4 (ODC-BY 1.0)
+  creative/causes.tsv            generated: what brings about what, out of CauseNet (CC BY 4.0)
+  creative/sounds.tsv            generated: how words end when they are said, out of the CMU Pronouncing Dictionary (its own notice)
+  creative/doodles.tsv           generated: 315 things as people drew them, out of Quick, Draw! (CC BY 4.0)
+  creative/tunes.tsv             generated: which note comes after which in three tune books of 1782 to 1903
+  creative/stage.toml            who and what may turn up in a sentence, by hand
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
   creative/unsaid.txt            words that are never said, chosen by hand (unsaid_ko.txt: Korean names that are not given)
   creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand (persons_ko.txt: Korean)
@@ -252,12 +270,17 @@ python tools/count_likened.py          # makes likened.tsv again, the same way
 python tools/count_turned.py           # makes turned.tsv again, needs pyarrow
 python tools/count_popular.py          # makes popular.tsv again: reads 7 MB
 python tools/embed_looks.py            # makes looks.tsv again: reads 494 MB, 40 minutes, needs numpy and tokenizers
+python tools/count_deeds.py            # makes deeds.tsv again: reads 1,024 files of C4 as a stream, hours, needs numpy and a C compiler
+python tools/count_causes.py …         # makes causes.tsv again out of CauseNet; what these four read is told in their first lines
+python tools/build_sounds.py …         # makes sounds.tsv again
+python tools/choose_doodles.py         # makes doodles.tsv again, needs numpy, tokenizers and pillow
+python tools/build_tunes.py …          # makes tunes.tsv again, needs numpy
 python bench/creative_settings.py uses like # makes rated.tsv and rated_likes.tsv again out of runs/creative/
 python bench/creative_teachers.py table # makes rated_more.tsv again out of what the two small models said (`mark` asks them)
 ```
 
 The memory is built from public data, some of it under licences that forbid passing it on, so it stays out of the repository.
-`served.tsv`, `similes.tsv` and `likened.tsv` hold counts of word pairs only. They contain information from
+`served.tsv`, `similes.tsv`, `likened.tsv` and `deeds.tsv` hold counts of words that stand together only. They contain information from
 [C4](https://huggingface.co/datasets/allenai/c4), which is made available under the
 [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). `turned.tsv` holds counts out of
 [ATOMIC 2020](https://github.com/allenai/comet-atomic-2020), which is licensed under CC-BY. `popular.tsv` holds counts out of
@@ -268,5 +291,10 @@ under the MIT license ([Radford and others 2021](https://proceedings.mlr.press/v
 [Cherti and others 2023](https://arxiv.org/abs/2212.07143)). The model itself is read once to make the table and never when
 the command runs. The same holds for the two models behind `rated_more.tsv`,
 [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf) and
-[Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF), both under the Apache 2.0 license. How
-well the calculation does against people is in `docs/bench/creativity.md`.
+[Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF), both under the Apache 2.0 license. `causes.tsv` holds
+shares counted in [CauseNet](https://doi.org/10.5281/zenodo.3876154) (Heindorf and others 2020) and `doodles.tsv` doodles out of
+[The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset) by Google, both under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `sounds.tsv` comes from the
+[CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) and carries its notice. `tunes.tsv` was counted in three old tune
+books as they come with [music21](https://github.com/cuthbertLab/music21). How well the calculation does against people is in
+`docs/bench/creativity.md`.

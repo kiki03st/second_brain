@@ -613,6 +613,19 @@ def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_pa
     assert say("hat") == uses.guessed(m, brick, m.find("hat"))  # nobody was asked about that
 
 
+def test_what_is_known_by_heart_is_known_however_it_is_spelt(memory_file, alter, tmp_path, monkeypatch):
+    """A cup cake has no marks of its own and gets those of the cupcake, a doorstop has some and keeps them."""
+    other = "insert into word select (select max(id) + 1 from word), ?, noun, cat, freq, conc, vec from word where text = ?"
+    alter(memory_file, (other, ("cup cake", "cake")), (other, ("cupcake", "cake")), (other, ("door stop", "doorstop")))
+    monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
+    build_creative.TRIED.write_text("cupcake\that:4.0\twall:-3.0\ndoorstop\that:1.0/1.0\ndoor stop\that:-2.0\twall:2.0/1.5\n", encoding="utf-8")
+    build_creative.tried(SimpleNamespace(path=memory_file, db=sqlite3.connect(memory_file)))
+    m = Memory(memory_file)
+    known = {name: m.tried(m.find(name)) for name in ("cup cake", "cupcake", "door stop", "doorstop", "cake")}
+    assert known["cup cake"] == known["cupcake"] and len(known["cupcake"]) == 2 and known["cake"] == {}
+    assert len(known["door stop"]) == 2 and len(known["doorstop"]) == 1 and known["door stop"][m.find("hat")] < known["doorstop"][m.find("hat")]
+
+
 def test_a_name_of_two_words_is_as_frequent_as_books_say(tmp_path):
     m = build_creative.Draft(tmp_path / "memory.sqlite")
     for word in ("coffee", "table", "coffee table", "step stool"):

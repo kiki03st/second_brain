@@ -13,9 +13,9 @@ from brain.calc.creative.memory import INDEX, LAYOUT, SCHEMA, Memory, blob, unit
 
 @pytest.fixture
 def data(tmp_path):
-    """A writable copy of the packaged data directory."""
+    """A writable copy of the packaged data directory, without the tables of creative thinking, which are read from the package only."""
     copy = tmp_path / "data"
-    shutil.copytree(DATA_DIR, copy)
+    shutil.copytree(DATA_DIR, copy, ignore=shutil.ignore_patterns("creative"))
     return copy
 
 

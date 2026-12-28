@@ -570,9 +570,16 @@ def usefulness(m: Draft) -> None:
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
 
 
+def spelt(memory: Memory) -> dict[int, int]:
+    """Words that are written as one or as two, "lightbulb" and "light bulb": either, and the other one."""
+    twice = {i: memory.ids[one] for text, i in memory.ids.items() if (one := text.replace(" ", "")) != text and one in memory.ids}
+    return twice | {one: i for i, one in twice.items()}
+
+
 def tried(m: Draft) -> None:
     """Whether a common object does as a thing, by the marks of two models for just that, from the table `creative_stock.py` made. They
-    are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs."""
+    are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs. However the object is
+    spelt, the same is known of it."""
     memory, pairs, marks = Memory(m.path), [], []
     for line in TRIED.read_text(encoding="utf-8").splitlines():
         object, *told = line.split("\t")
@@ -584,8 +591,10 @@ def tried(m: Draft) -> None:
     if pairs:
         guess = [uses.guessed(memory, *pair) for pair in pairs]
         middle, wide = statistics.fmean(guess), statistics.pstdev(guess)
-        rows = ((o, t, round(middle + wide * x, 3)) for (o, t), x in zip(pairs, agreed(marks)))
-        m.db.executemany("insert into tried values (?, ?, ?)", list(rows))
+        rows = [(o, t, round(middle + wide * x, 3)) for (o, t), x in zip(pairs, agreed(marks))]
+        other, known = spelt(memory), {o for o, _ in pairs}
+        rows += [(other[o], t, y) for o, t, y in rows if other.get(o, o) not in known]
+        m.db.executemany("insert into tried values (?, ?, ?)", rows)
         m.db.commit()
 
 
