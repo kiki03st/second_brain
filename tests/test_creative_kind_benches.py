@@ -74,6 +74,18 @@ def test_a_rater_is_told_the_task_and_the_answer_and_nothing_else():
     assert heard == [("What if it rained soup? Name something that would happen.", "umbrellas would smell"), ("Name something that is huge.", "a whale")]
 
 
+def test_a_rater_can_be_asked_how_original_an_answer_is():
+    """Its mark is the one it would give on the mean."""
+    questions = []
+
+    def marks(question, pairs):
+        questions.append(question)
+        return [[-9.0, -9.0, 0.0, 0.0, -9.0] for _ in pairs]
+
+    out = cr_sense.sense(SimpleNamespace(marks=marks), [("why", "The lake boils.", "a dragon")], original=True)
+    assert questions == ["original"] and out["why", "The lake boils.", "a dragon"] == pytest.approx(3.5, abs=0.01)
+
+
 def test_the_raters_know_a_task_for_every_kind_the_engine_answers():
     from learn_frames import NAMES
 
