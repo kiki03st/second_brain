@@ -398,7 +398,7 @@ founded = "founded a band; opened a bakery; written an opera; planned a bank rob
 behind = """
 plan: it is part of a secret plan of the {beings}; traveler: a time traveler has been there; wish: {a_being} wished for it on a shooting star; practice: {a_mage} is practicing magic on {them};
 test: {a_tester} is testing a new invention on {them}; signal: it is a secret signal for {beings}; trick: it is a trick to distract {a_being};
-gone wrong: a spell of {a_mage} has gone wrong; mixed up: {a_mage} has mixed up two spells
+gone wrong: a spell of {a_mage} has gone wrong; mixed up: {a_mage} has mixed up two spells; experiment: an experiment of {a_tester} has gone wrong
 """
 testers = "scientist inventor professor"
 

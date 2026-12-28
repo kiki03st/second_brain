@@ -397,6 +397,11 @@ def test_whatever_somebody_has_new_is_dressed_but_not_in_itself(world):
     assert ways[0]["dressed"] == {"shops would sell umbrellas for pillows"} and "dressed" not in ways[1] and "dressed" not in ways[2]
 
 
+def test_the_places_that_were_there_for_it_are_empty(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 906, 'theater', 1, 6, 3.0, 4.8, vec from word where text = 'closet'", "insert into edge values ('act', 906, (select id from word where text = 'umbrella'), 0.6)"))
+    assert by_way(made(m, "whatif", "umbrella"))["empty"] == {"the theaters would be empty"} and "empty" not in by_way(made(m, "whatif", "pillow"))
+
+
 def test_what_is_made_of_something_new_is_mended_and_made_into_what_is_made_of_it(world):
     bed, moon = (by_way(made(world, "whatif", asked)) for asked in ("What if umbrellas were made of chocolate?", "What if the moon were made of chocolate?"))
     assert bed["old ones"] == {"old umbrellas would be turned into bins"} and len(bed["mended"]) == 5 and all(text.startswith("people would mend their umbrellas with ") for text in bed["mended"])
@@ -483,6 +488,22 @@ def test_a_wish_is_promised_to_the_living_for_what_they_do_or_never_do(world_fil
     assert "a wizard has promised them a wish for it" in ways[0]["reward"] and "reward" not in ways[1]
 
 
+def test_the_living_may_be_under_a_spell_of_their_own(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
+    cats, nurse, river = (by_way(made(m, "why", text)) for text in ("The cats never sleep.", "The nurse howls every night.", "The river has turned red."))
+    assert "a wizard has hypnotized them" in cats["hypnotized"] and cats["potion"] == {"they have drunk a magic potion"}
+    assert "a wizard has hypnotized them" in nurse["hypnotized"] and nurse["potion"] == {"the nurse has drunk a magic potion"}
+    assert not {"hypnotized", "potion"} & set(river)
+
+
+def test_a_town_does_what_its_people_do_but_its_clocks_do_not(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 905, 'town', 1, 15, 3.0, 4.5, vec from word where text = 'closet'"))
+    town, bicycles, cats = (why.odd(m, why.matter(text)) for text in ("The town never sleeps.", "The bicycles in the town have vanished.", "The cats of the town howl."))
+    assert town.living == (905,) and town.deed == "sleep"
+    assert bicycles.living == () and 905 in bicycles.things and m.texts[bicycles.x] == "bicycle"
+    assert m.ids["cat"] in cats.living
+
+
 def test_a_flock_is_many_though_it_is_called_like_one(world_file, alter):
     m = Memory(alter(world_file, "update word set text = 'sheep' where text = 'cat'"))
     many_, one_ = (why.odd(m, why.matter(text)) for text in ("The sheep in the closet howl.", "A sheep in the closet howls."))
@@ -498,6 +519,7 @@ def test_one_who_never_does_it_is_spoken_of_as_one_and_as_somebody(world):
     ("plan", r"it is part of a secret plan of the \w+"), ("traveler", "a time traveler has been there"), ("wish", r"an? \w+ wished for it on a shooting star"), ("signal", r"it is a secret signal for \w+"),
     ("trick", r"it is a trick to distract an? \w+"), ("test", r"an? inventor is testing a new invention on (it|them)"), ("practice", r"an? (wizard|alien) is practicing magic on (it|them)"),
     ("gone wrong", r"a spell of an? (wizard|alien) has gone wrong"), ("mixed up", r"an? (wizard|alien) has mixed up two spells"),
+    ("experiment", r"an experiment of an? inventor has gone wrong"),
 ])
 def test_what_may_lie_behind_anything_odd(world_file, alter, way, said):
     m = Memory(alter(world_file, "insert into word select 903, 'inventor', 1, 18, 3.0, 4.5, vec from word where text = 'nurse'", "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))

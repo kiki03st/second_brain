@@ -341,6 +341,7 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
     places = sorted((i for i in there if memory.texts[i] in ROOMS), key=lambda i: (-there[i], i))
     for i in list(dict.fromkeys(places + [i for i in rank if memory.texts[i] in ROOMS]))[:12]:
         sure, near = max(there.get(i, 0.0), hang.get(i, (0.0, 0.0))[0]), max(0.0, memory.near(x, i))
+        put("empty", f"the {many(memory.texts[i])} would be empty", (i,), sure, sure=sure, near=near, meant=there.get(i, 0.0))
         for k, other in enumerate(o for o in lookalikes(memory, i) if memory.texts[o] in ROOMS):
             if k < 5:
                 put("new place", f"{many(memory.texts[i])} would be turned into {many(memory.texts[other])}", (i, other), sure * (1 - 0.1 * k), sure=sure, near=near,

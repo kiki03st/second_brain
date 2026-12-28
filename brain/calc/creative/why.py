@@ -40,6 +40,7 @@ WHOSE = re.compile(r"\b(?:(?:the|a|an|your|my|our|their|his|her|one) )?(?!it|he|
 NAMED = re.compile(r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\b(?:january|february|april|june|july|august|september|october|november|december|christmas|easter|halloween)\b")
 ALL = frozenset("nobody everybody everyone anybody people villagers".split())  # those who live there, whoever they are
 DULL = frozenset("run go come get take make do turn keep look stand give put leave have become stay".split())  # that somebody does it says next to nothing
+PEOPLED = frozenset(("town", "village", "class"))  # these do what the people in them do
 OF_DEEDS = frozenset(("loud", "moved", "stopped"))  # changes that are deeds
 SOAKED = frozenset(("coloured", "smelly", "hot", "cold", "bright", "loud", "wet"))  # changes that what is inside brings about
 EMPTY = frozenset("one two see seem outside night day evening morning time look way every each all some many never always".split())
@@ -151,7 +152,7 @@ def split(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...], 
         if word.endswith("ing") and verb is not None and memory.texts[verb] != word and memory.noun[verb] < 0.7:
             happens.append(verb)
         elif i is not None and (memory.noun[i] > 0.55 or word in TWINS or named_) and memory.conc[i] > 3.3:
-            (living if memory.cat[i] in (ANIMAL, PERSON) or not PERSONS.isdisjoint((word, memory.texts[i])) or memory.texts[i] in ("town", "village", "class") else things).append(i)
+            (living if memory.cat[i] in (ANIMAL, PERSON) or not PERSONS.isdisjoint((word, memory.texts[i])) or memory.texts[i] in PEOPLED else things).append(i)
         elif verb is not None and memory.noun[verb] < 0.7:
             happens.append(verb)
     return tuple(dict.fromkeys(things)), tuple(dict.fromkeys(living)), tuple(dict.fromkeys(happens))
@@ -176,6 +177,8 @@ def odd(memory: Memory, text: str) -> Odd | None:
         x = memory.ids.get("person") if not ALL.isdisjoint(about) else next((i for w in about + said if (i := noun(memory, w)) in things + living), None)
     if x is None:
         return None
+    if x not in living and all(memory.texts[i] in PEOPLED for i in living):  # the clocks of a town are no people
+        things, living = things + living, ()
     signs = known(memory, [w for w in said if w in {s for k in kinds for s in NAMES["changes"][k]["signs"].split()}])
     name = memory.texts[x]
     flock = name in named("flocks") and not re.search(rf"\b(?:a|an|one|every|each|this|that) (?:[a-z]+ )?{name}\b", text)  # the sheep are many
@@ -409,8 +412,11 @@ def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Mad
             yield Made(words.format(one(memory, w), **they), way, (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
     for w in guests(memory, what.x, 6, rng) if what.several else ():
         yield Made(f"they are planning a surprise party for {one(memory, w)}", "party", (w,), 0.25, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
-    for w in known(memory, named("spells")) if what.deed else ():
-        yield Made(f"{one(memory, w)} has promised {they['them']} a wish for it", "reward", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
+    for w in known(memory, named("spells")):
+        if what.deed:
+            yield Made(f"{one(memory, w)} has promised {they['them']} a wish for it", "reward", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
+        yield Made(f"{one(memory, w)} has hypnotized {they['them']}", "hypnotized", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
+    yield Made(f"{it} {they['has']} drunk a magic potion", "potion", (), 0.3, {"beasts": beasts})
     done = [(what.happens[0], what.deed)] if what.deed else [(e, memory.texts[e]) for e in what.happens if memory.texts[e] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[e])]
     for event, act in done:
         long, there = float(" " in act), "" if " " in act else " there"
