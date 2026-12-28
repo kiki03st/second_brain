@@ -1457,6 +1457,11 @@ def test_the_second_model_is_asked_what_the_first_says_yes_to(stock, teachers):
     stock.table("long", "no")
     lines = [line for line in stock.TRIED.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
     assert lines == ["brick\tdoorstop:3.0/-8.2\that:-2.0\twall:-1.0", "stone\that:-2.0"]
+    with pytest.raises(SystemExit, match="brick as doorstop"):  # the third has not been asked
+        stock.table("long", "no", "third")
+    stock.keep("tried third", {"brick": {"doorstop": 1.5}})
+    stock.table("long", "no", "third")
+    assert "brick\tdoorstop:3.0/-8.2/1.5\that:-2.0\twall:-1.0\n" in stock.TRIED.read_text(encoding="utf-8")
 
 
 def test_of_the_rest_of_the_stock_only_what_the_thinker_might_say_is_asked(stock, teachers, monkeypatch):

@@ -1,8 +1,8 @@
-"""What two small open language models say of the ideas for the commonest objects, one by one: brain/data/creative/tried.tsv.
+"""What three small open language models say of the ideas for the commonest objects, one by one: brain/data/creative/tried.tsv.
 
     python bench/creative_stock.py pairs [N]             which ideas for the N commonest objects deserve a mark of their own
     python bench/creative_stock.py mark MODEL.gguf       a model marks all of them, or with --own only what the thinker would say or might
-    python bench/creative_stock.py mark MODEL.gguf --of FIRST    a second one those that the first says yes to
+    python bench/creative_stock.py mark MODEL.gguf --of FIRST    each of the others those that the first says yes to
     python bench/creative_stock.py table                 writes the table anew: build the memory again
 
 The judge of use learned from marks for other objects, and what it finds best out of hundreds holds its mistakes, too (the fifteenth
@@ -46,9 +46,10 @@ STRICT, LOOSE = 0.8, 0.55  # how sure the judge is of what the thinker says, and
 BEST, NEXT, SUREST, SAID, CROWD, EACH = 14, 18, 14, 44, 40, 5  # so many of each kind, the last from so many simulated people with so many ideas each
 OWN = BEST + NEXT  # what the thinker would say and what it might stands first in a pool, and is no more than this
 YES = 0.0  # the odds from which on the first model is said to approve
+RATERS = ("gemma-4-E4B_q4_0-it", "Ministral-3-8B-Instruct-2512-Q4_K_M", "SmolLM3-Q4_K_M")
 NOTICE = (
-    "# How sure two small language models are that the object would do as the thing, in odds: Gemma 4 E4B, and Ministral 3 8B of what the first says yes to.\n"
-    "# Both are published under the Apache License 2.0. Made by bench/creative_stock.py. object, then every thing with the marks.\n"
+    "# How sure three small language models are that the object would do as the thing, in odds: Gemma 4 E4B, and Ministral 3 8B and SmolLM3 3B of\n"
+    "# what the first says yes to. All are published under the Apache License 2.0. Made by bench/creative_stock.py. object, then every thing with the marks.\n"
 )
 
 
@@ -117,15 +118,17 @@ def mark(path: Path, of: str | None, own: bool) -> None:
         print(f"{len(marks)} of {len(asked)} objects, {(time.time() - began) / done:.3f} s a pair", flush=True)
 
 
-def table(first: str, second: str) -> None:
-    ours, theirs = kept(f"tried {first}"), kept(f"tried {second}")
-    rows = []
+def table(first: str, *others: str) -> None:
+    ours, theirs = kept(f"tried {first}"), [kept(f"tried {name}") for name in others]
+    rows, all_ = [], 0
     for object in sorted(ours):
-        twice = theirs.get(object, {})
-        said = {t: [y, twice[t]] if t in twice else [y] for t, y in sorted(ours[object].items())}
+        said = {t: [y, *(marks[object][t] for marks in theirs if t in marks.get(object, {}))] for t, y in sorted(ours[object].items())}
+        if half := [t for t, marks in said.items() if 1 < len(marks) <= len(others)]:
+            raise SystemExit(f"{object} as {half[0]} is not marked by all yet")
+        all_ += sum(len(marks) > 1 for marks in said.values())
         rows.append(f"{object}\t" + "\t".join(f"{t}:" + "/".join(f"{y:.1f}" for y in marks) for t, marks in said.items()) + "\n")
     TRIED.write_text(NOTICE + "".join(rows), encoding="utf-8")
-    print(f"{TRIED.name}: {len(rows)} objects, {sum(map(len, ours.values()))} things, {sum(map(len, theirs.values()))} marked twice")
+    print(f"{TRIED.name}: {len(rows)} objects, {sum(map(len, ours.values()))} things, {all_} marked by all")
 
 
 def main() -> int:
@@ -137,15 +140,14 @@ def main() -> int:
     asks.add_argument("--of", metavar="FIRST", help="only what this model says yes to, by its file's name without .gguf")
     asks.add_argument("--own", action="store_true", help="only what the thinker would say or might say")
     writes = steps.add_parser("table")
-    writes.add_argument("first", nargs="?", default="gemma-4-E4B_q4_0-it")
-    writes.add_argument("second", nargs="?", default="Ministral-3-8B-Instruct-2512-Q4_K_M")
+    writes.add_argument("raters", nargs="*", default=RATERS, metavar="RATER", help="the first and the others, by their files' names without .gguf")
     args = parser.parse_args()
     if args.step == "pairs":
         pairs(args.n)
     elif args.step == "mark":
         mark(args.model, args.of, args.own)
     else:
-        table(args.first, args.second)
+        table(*args.raters)
     return 0
 
 

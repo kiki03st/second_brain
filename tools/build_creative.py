@@ -580,7 +580,7 @@ def spelt(memory: Memory) -> dict[int, int]:
 
 
 def tried(m: Draft) -> None:
-    """Whether a common object does as a thing, by the marks of two models for just that, from the table `creative_stock.py` made. They
+    """Whether a common object does as a thing, by the marks of three models for just that, from the table `creative_stock.py` made. They
     are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs. How far the guess goes
     with them is kept for what nobody was asked about. However the object is spelt, the same is known of it."""
     memory, pairs, marks = Memory(m.path), [], []
@@ -604,13 +604,13 @@ def tried(m: Draft) -> None:
 
 
 def agreed(marks: Sequence[Sequence[float]]) -> list[float]:
-    """What two raters say on the mean, each on a scale of its own, 0 being the middle and 1 the spread of all. The second was only asked
-    about what the first approves of. What it would have said of the rest is told by the first."""
-    both = [m for m in marks if len(m) > 1]
-    first, second = ([m[k] for m in both] for k in (0, 1))
-    slope, start = statistics.linear_regression(first, second)
-    full = [(m[0], m[1] if len(m) > 1 else start + slope * m[0]) for m in marks]
-    scaled = [[(y - statistics.fmean(column)) / (statistics.pstdev(column) or 1.0) for y in column] for column in zip(*full)]
+    """What several raters say on the mean, each on a scale of its own, 0 being the middle and 1 the spread of all. All but the first were
+    only asked about what the first approves of. What they would have said of the rest is told by the first."""
+    columns = [[m[0] for m in marks]]
+    for k in range(1, max(map(len, marks))):
+        slope, start = statistics.linear_regression(*zip(*((m[0], m[k]) for m in marks if len(m) > k)))
+        columns.append([m[k] if len(m) > k else start + slope * m[0] for m in marks])
+    scaled = [[(y - statistics.fmean(column)) / (statistics.pstdev(column) or 1.0) for y in column] for column in columns]
     mean = [statistics.fmean(x) for x in zip(*scaled)]
     spread = statistics.pstdev(mean) or 1.0
     return [x / spread for x in mean]

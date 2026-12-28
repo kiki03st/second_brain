@@ -587,6 +587,15 @@ def test_how_easily_anything_does_as_a_thing_is_its_mean_over_the_objects_with_m
     assert all(easy[t] == pytest.approx((x - middle) / wide, abs=1e-3) for t, x in zip(m.things, mean)) and easy[m.find("wall")] > 1 > 0 > easy[m.find("cake")]
 
 
+def test_a_third_rater_counts_as_much_as_the_second():
+    marks = [[1, 10, 6], [3, 30, 2], [2, 20, 4], [-1], [-5]]
+    third = [6, 2, 4, 10, 18]  # of the last two it was not asked, and what it says falls by two for every one of the first
+    scaled = lambda column: [(y - statistics.fmean(column)) / statistics.pstdev(column) for y in column]
+    mean = [statistics.fmean(x) for x in zip(scaled([1, 3, 2, -1, -5]), scaled([10, 30, 20, -10, -50]), scaled(third))]
+    assert build_creative.agreed(marks) == pytest.approx([x / statistics.pstdev(mean) for x in mean])
+    assert build_creative.agreed([[1], [3], [2]]) == pytest.approx(scaled([1, 3, 2]))
+
+
 def test_what_two_raters_say_is_put_together_each_on_a_scale_of_its_own():
     """The second says ten times as much as the first, and is only asked about what the first likes."""
     marks = [[1, 10], [3, 30], [2, 20], [-1], [-5]]
