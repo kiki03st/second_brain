@@ -13,9 +13,9 @@ of a plate.
 
 The judge asks whether the object would work as the thing. Of common objects it knows that by heart, and else it guesses. People, who
 have a minute, say of what works what they find most original, and rather what belongs to this object than what they have for any. The
-thinker has the time to weigh the two against each other. To it an idea is worth the one times the other, as Simonton (2021) defines
-creativity by a product: the share of people's own answers that are less sure to work, times the chance that people find it more original
-than what they say themselves.
+thinker has the time to weigh. To it an idea is worth the product of three things, as Simonton (2021) defines creativity: the share of
+people's own answers that are less sure to work, the chance that people find it more original than what they say themselves, and how little
+one knew that it would work before one had looked at the object. Anything does as a sculpture.
 """
 
 import math
@@ -151,6 +151,12 @@ def sure(memory: Memory, object: int, thing: int) -> float:
     return soft(steep * (odds(memory, object, thing) - theirs))
 
 
+def beforehand(memory: Memory, thing: int) -> float:
+    """The same of an object one has not looked at: what anything does as one is sure of anyway."""
+    (theirs, steep), (middle, wide) = PEOPLES, memory.about["easy"]
+    return soft(steep * (middle + wide * memory.easy[thing] - theirs))
+
+
 def new(memory: Memory, object: int, thing: int) -> float:
     """How original people would find it."""
     return judge.new(memory, object, memory.texts[thing])
@@ -203,7 +209,8 @@ def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng
     alike = lru_cache(maxsize=None)(lambda a, b: like(memory, a, b))
     if rng is None:  # the thinker
         apt, novel = asked("works", sure), asked("new", original)
-        task = Task(ways, lambda t: apt(t) * novel(t), alike)
+        known = lambda t: 0.0 if "works" in cut or "new" in cut else beforehand(memory, t)  # it takes both to be surprised that something works
+        task = Task(ways, lambda t: apt(t) * novel(t) * (1 - known(t)), alike)
         found = think(task, mind, time, None, None, cut) if enough is None else choosy(task, mind, enough, time, cut, FINELY)
     else:
         task = Task(ways, lambda t: worth(memory, object, t, "new" not in cut), alike, lambda t: memory.out("assoc", t), asked("works", works), TASTE, PULL, OFTEN if among is None else None, dry=True)

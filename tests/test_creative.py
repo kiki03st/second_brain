@@ -321,6 +321,7 @@ def test_to_people_a_use_has_to_work_and_the_best_of_what_works_is_said(memory, 
 
 def test_the_thinker_weighs_how_well_an_idea_works_against_how_original_it_is(memory, monkeypatch):
     brick = memory.find("brick")
+    monkeypatch.setattr(uses, "beforehand", lambda m, thing: 0.0)
     apt, new = {"hat": 0.3, "paperweight": 0.8, "anvil": 1.0}, {"hat": 0.9, "paperweight": 0.8, "anvil": 0.1}
     for name, table in (("sure", apt), ("original", new)):
         monkeypatch.setattr(uses, name, lambda m, object, thing, table=table: table.get(m.texts[thing], 0.0))
@@ -439,6 +440,19 @@ def test_how_sure_and_how_original_a_use_is_is_said_beside_the_answers_of_people
     assert uses.sure(memory, brick, anvil) == pytest.approx(soft(1.0))
     start, steep = uses.FRESH
     assert uses.original(memory, brick, anvil) == pytest.approx(soft(start + steep * new)) and start > 0 < steep  # what people name is above the mean more often than not
+
+
+def test_that_anything_does_as_a_thing_is_known_before_one_has_looked_at_the_object(memory, monkeypatch):
+    """So it is no surprise, and to the thinker it is worth the less. Who does not know what works or what is new is not surprised either."""
+    brick, anvil, doorstop, shelf = (memory.find(w) for w in ("brick", "anvil", "doorstop", "shelf"))
+    monkeypatch.setitem(memory.about, "easy", [-1.0, 1.0])
+    assert [uses.beforehand(memory, t) for t in (anvil, doorstop, shelf)] == pytest.approx([soft(1.0), 0.5, soft(-1.0)])
+    monkeypatch.setattr(uses, "sure", lambda *_: 0.8)
+    monkeypatch.setattr(uses, "original", lambda *_: 0.5)
+    said = lambda cut=(): {i.thing: i.worth for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.0, hold=0.0), cut=cut)}
+    all_three = said()
+    assert [all_three[t] for t in ("anvil", "doorstop", "shelf")] == pytest.approx([0.4 * soft(-1.0), 0.2, 0.4 * soft(1.0)])
+    assert set(said(("new",)).values()) == {0.8} and set(said(("works",)).values()) == {0.5}
 
 
 def test_a_thing_with_a_common_word_needs_more_to_speak_for_it(memory):

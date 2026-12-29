@@ -68,7 +68,8 @@ def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory)
     assert len(things) == 5
     assert numbers(out, "쓸모") == [round(uses.sure(memory, brick, t), 2) for t in things]
     assert numbers(out, "독창성") == [round(uses.original(memory, brick, t), 2) for t in things]
-    assert min(uses.sure(memory, brick, t) * uses.original(memory, brick, t) for t in things) >= IDEAL["uses"].strict > 0
+    assert numbers(out, "뜻밖임") == [round(1 - uses.beforehand(memory, t), 2) for t in things]
+    assert min(uses.sure(memory, brick, t) * uses.original(memory, brick, t) * (1 - uses.beforehand(memory, t)) for t in things) >= IDEAL["uses"].strict > 0
 
 
 def test_the_same_question_in_english_gets_the_same_ideas(create):

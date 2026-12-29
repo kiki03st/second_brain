@@ -581,14 +581,16 @@ def test_how_easily_anything_does_as_a_thing_is_its_mean_over_the_objects_with_m
     likes = {"start": 0.0, "signs": dict.fromkeys(uses.clues(m, m.find("brick"), m.find("wall")), 0.0), "pairs": [[building, 0, 0, 0, 0]] + [[0.0] * 5] * 4}  # buildings do well as buildings
     monkeypatch.setattr(build_creative, "yes", lambda memory, marks, key: likes)
     db = sqlite3.connect(likeness_file)
-    db.execute("delete from about where key in ('works', 'sense')")
+    db.execute("delete from about where key in ('works', 'sense', 'easy')")
     db.commit()
     build_creative.usefulness(SimpleNamespace(path=likeness_file, db=db))
     db.commit()
-    easy = Memory(likeness_file).easy
+    done = Memory(likeness_file)
+    easy = done.easy
     mean = [m.vector(t)[0] for t in m.things]
     middle, wide = statistics.fmean(mean), statistics.pstdev(mean)
     assert all(easy[t] == pytest.approx((x - middle) / wide, abs=1e-3) for t, x in zip(m.things, mean)) and easy[m.find("wall")] > 1 > 0 > easy[m.find("cake")]
+    assert done.about["easy"] == pytest.approx([middle, wide])  # so that one can tell the odds again
 
 
 def agreed(marks):

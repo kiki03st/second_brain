@@ -876,6 +876,7 @@ def useful(monkeypatch):
     monkeypatch.setattr(creative_useful.uses, "itself", lambda m, object, thing: object == thing)
     for name, told in {"works": works, "sure": works, "original": new, "new": new}.items():
         monkeypatch.setattr(creative_useful.uses, name, lambda m, object, thing, told=told: told[thing])
+    monkeypatch.setattr(creative_useful.uses, "beforehand", lambda m, thing: 0.0)
     return words
 
 

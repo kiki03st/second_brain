@@ -115,6 +115,7 @@ JUDGES = {  # what they go by here, whatever they last learned from people
     "sense": {"start": 1.0, "signs": {"known": 0.3, "said": 0.3, "rather": 0.3, "nearer": 2.5, "close": -7.5}, "pairs": [[0.0] * 5] * 5},
 }
 EASY = {"anvil": 2.0, "doorstop": 1.0}  # what anything does as here, standard deviations above the average thing
+COMMON = [-6.0, 1.0]  # the odds that an object does as the average thing, and what a standard deviation adds
 
 
 @pytest.fixture
@@ -137,7 +138,7 @@ def memory_file(tmp_path):
     rare = lambda t: math.log(40 / (1 + sum(b == t for _, b, _ in told)))  # as if forty things had served as something
     db.executemany("insert into thing values (?, ?, ?, ?, 0)", [(ids[t], math.hypot(*profile(vectors[t])), rare(t), EASY.get(t, 0.0)) for t in THINGS])
     db.executemany("insert into job values (?, ?)", [(ids[x], math.hypot(*(math.log1p(n) * rare(b) for a, b, n in told if a == x))) for x in {a for a, _, _ in told}])
-    db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in {"layout": LAYOUT, "middle": middle, **JUDGES}.items()])
+    db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in {"layout": LAYOUT, "middle": middle, "easy": COMMON, **JUDGES}.items()])
     db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in KOREAN.items()])
     db.executemany("insert into ko values (?, '명사', ?, ?, ?, '', ?, ?)", [(ko, level, sense, en, gloss, en) for ko, level, sense, en, gloss in SENSES])
     nouns = {ko: n for n, ko in enumerate(("김치", "된장", "배추", "부대", "찌개"), len(ids) + 1)}
@@ -230,7 +231,7 @@ def world_file(tmp_path):
     db.executemany("insert into served values (?, ?, ?, ?)", [(who, ids[a], ids[b], n) for who, a, b, n in served])
     db.executemany("insert into job values (?, 1)", [(ids[x],) for x in {a for who, a, _, _ in served if who == "text"}])
     wider = {"new": {"meaning": [0.0] * 8}, "works": {"pairs": [[0.0] * 8] * 8}}
-    about = {"layout": LAYOUT, "middle": [0.0] * 5, **{key: JUDGES[key] | wider.get(key, {}) for key in JUDGES}}
+    about = {"layout": LAYOUT, "middle": [0.0] * 5, "easy": COMMON, **{key: JUDGES[key] | wider.get(key, {}) for key in JUDGES}}
     db.executemany("insert into about values (?, ?)", [(k, json.dumps(v)) for k, v in about.items()])
     names = {"umbrella": "우산", "cat": "고양이", "butler": "집사", "huge": "거대한", "love": "사랑", "nurse": "간호사", "sleep": "잠", "honey": "꿀", "moth": "나방", "shirt": "셔츠"}
     db.executemany("insert into name values (?, ?)", [(ids[en], ko) for en, ko in names.items()])

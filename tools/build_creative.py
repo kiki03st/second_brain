@@ -578,6 +578,7 @@ def usefulness(m: Draft) -> Memory:
     mean = {t: math.fsum(uses.odds(memory, object, t) for object in asked) / len(asked) for t in memory.things}
     middle, wide = statistics.fmean(mean.values()), statistics.pstdev(mean.values())
     m.db.executemany("insert into about values (?, ?)", ((key, json.dumps(memory.about[key])) for key in marks))  # only now: what is written may lock the reader out
+    m.db.execute("insert into about values ('easy', ?)", (json.dumps([middle, wide]),))
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
     m.db.commit()
     return memory
