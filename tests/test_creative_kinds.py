@@ -769,6 +769,7 @@ def test_what_comes_after_from_is_held_back_and_what_comes_before_it_guarded(wor
 
 @pytest.mark.parametrize("purpose, how", [
     ("Help old nurses open umbrellas.", {"guide old nurses", "coach old nurses", "accompany old nurses", "cheer on old nurses"}),
+    ("Make old nurses open umbrellas.", set()),  # who is to be made to do something is not guided for that
     ("Find lost umbrellas.", {"sniff out lost umbrellas", "spot lost umbrellas", "dig up lost umbrellas"}),
     ("Save honey.", {f"{act} honey" for act in ("store", "recycle", "reuse", "hoard", "collect")}),
     ("Clean a castle.", {f"{act} a castle" for act in ("scrub", "polish", "lick", "wipe", "brush")}),
@@ -783,6 +784,13 @@ def test_a_deed_is_served_by_more_telling_ones(world, purpose, how):
 def test_a_thing_is_not_scared_and_who_catches_fire_puts_none_out(world_file, alter, what, act, is_told):
     m = Memory(alter(world_file, "insert into word select 900, 'fire', 1, 11, 3.0, 4.5, vec from word where text = 'candle'", f"insert into deed values ('done', '{what}', '{act}', 5)"))
     assert (f"{act} {what}" in {x.replace("moths", "moth") for x in told(m, f"Reduce {'moths' if what == 'moth' else what}.")}) is is_told
+
+
+def test_what_one_collects_from_the_state_is_not_picked_up(world_file, alter, monkeypatch):
+    """One collects litter, and who collects unemployment is out of work."""
+    collected = lambda m, what: any(re.search(f"collects? {what}", x.text) for seed in range(3) for x in improve.invented(m, f"Reduce {what}.", random.Random(seed)))
+    monkeypatch.setattr(improve, "named", lambda key: (*stage.named(key), "collect honey") if key == "idioms" else stage.named(key))
+    assert collected(Memory(alter(world_file, "insert into deed values ('done', 'litter', 'collect', 5)")), "litter") and not collected(Memory(alter(world_file, "insert into deed values ('done', 'honey', 'collect', 5)")), "honey")
 
 
 def test_a_deed_is_named_in_the_words_of_the_purpose(world):

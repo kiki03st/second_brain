@@ -397,7 +397,7 @@ saving = "conserve; store; recycle; reuse; guard; hoard; hide; count; ration; co
 # what is done only to those that live
 to_the_living = "hypnotize; tempt; outsmart; scare; scare away; tame; hunt; lure; invite; welcome; cheer on"
 # what texts say of it, and mean something else
-idioms = "catch fire; catch cold; wish birthday; collect unemployment; mask complexity; catch interest; catch concert"
+idioms = "catch fire; catch cold; wish birthday; collect unemployment; mask complexity; catch interest; catch concert; melt sugar"
 vague = "keep stuff get eliminate minimize maximize optimize handle manage lose mean provide require offer include involve affect cause feature"  # what they do can be anything
 stored = "data information statistics content image file website email message"  # where they are, a cookie is no biscuit and a cell no part of a body
 sensed = "sound noise odor smell stench glare color taste light heat warmth cold oxygen sweat"  # one cannot touch it, and still can picture that something is done to it

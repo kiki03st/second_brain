@@ -283,7 +283,7 @@ def mending(memory: Memory, text: str, deeds: Sequence[tuple[float, str, str]]) 
                     add(act, it, w_ * min(1.0, 0.4 + told / 8), cause, "root")
             for act in named("banishing") if not big(memory, cause) else ():
                 add(act.replace("_", " "), it, 0.4 * w_, cause, "root")
-    helped, x = first_named(memory, words[1:]) if words and words[0] in FOR else ("", None)
+    helped, x = first_named(memory, words[1:]) if words and words[0] in FOR - OTHERS else ("", None)  # who is to be made to read is not guided for that
     for act in named("helping") if x is not None and (memory.cat[x] == PERSON or memory.texts[x] == "person" and helped != "people") else ():  # old people, but not just people
         add(act, helped, SERVING, x)
     for k, w in enumerate(words):  # one finds what one sniffs out
@@ -433,7 +433,7 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     cared = {noun(memory, name.split(" ")[-1]) for _, name, wish in asked if wish}  # what one saves one need not fetch as well
     for h in [h for h in things if countable(memory, h) == "mass" and h not in cared and h not in parts] or (things[:1] if not deeds else ()):  # one can set to work on litter or on energy
         name = written.get(h, more(memory, h))
-        chores = [(w, a) for w, a in acts(memory, h) if a.split(" ")[0] in named("chores") or a in named("chores")]
+        chores = [(w, a) for w, a in acts(memory, h) if (a.split(" ")[0] in named("chores") or a in named("chores")) and f"{a} {memory.texts[h]}" not in named("idioms")]
         if h in fought:  # who wants fewer fires does not light them
             chores = [(w, a) for w, a in chores if a.split(" ")[0] in named("against") or a in named("against")]
         deeds += [(w, a, name) for w, a in chores[:6]]
