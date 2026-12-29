@@ -48,6 +48,7 @@ from run_creative import OUT, memory, rounded
 import brain.create as create
 from brain.calc.creative import uses
 from brain.calc.creative.people import person
+from brain.calc.creative.think import soft
 from brain.calc.creative.words import PERSONS, UNSAID
 
 PLACES = frozenset("""person;animal;body part;location;building;room;facility;geological formation;body of water;region;area;establishment;structure;institution;social group;organization;way;weather;
@@ -98,7 +99,7 @@ def pool(object: str) -> list[str]:
     m = memory()
     o = m.find(object)
     every = {t for field in uses.fields(m, o).values() for t in field if m.texts[t] not in UNSAID}
-    works, worth = ({t: of(m, o, t) for t in every} for of in (uses.works, uses.worth))
+    works, worth = ({t: of(m, o, t) for t in every} for of in (lambda *use: soft(uses.odds(*use)), uses.worth))
     dear, sure = sorted(every, key=lambda t: -worth[t]), sorted(every, key=lambda t: -works[t])
     crowd: collections.Counter = collections.Counter()
     for n in range(CROWD):

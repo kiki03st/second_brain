@@ -329,7 +329,8 @@ def test_the_thinker_weighs_how_well_an_idea_works_against_how_original_it_is(me
     says = lambda enough, *cut: [i.thing for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.05, hold=0.0), enough=enough, cut=cut, among=among)]
     assert says(1) == ["paperweight"] and says(9) == ["paperweight", "hat", "anvil"]  # a wall is worth nothing
     assert says(3, "works") == ["hat", "paperweight", "anvil"] and says(3, "new") == ["anvil", "paperweight", "hat"]
-    assert [i.worth for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.05, hold=0.0), among=among)] == pytest.approx([0.64, 0.27, 0.1])
+    worth = [new[x] ** (1 / 2) * apt[x] ** (1 / 6) for x in ("paperweight", "hat", "anvil")]  # and all of them come as a surprise
+    assert [i.worth for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.05, hold=0.0), among=among)] == pytest.approx(worth)
 
 
 def test_what_people_said_about_the_object_itself_is_left_out(memory):
@@ -451,8 +452,31 @@ def test_that_anything_does_as_a_thing_is_known_before_one_has_looked_at_the_obj
     monkeypatch.setattr(uses, "original", lambda *_: 0.5)
     said = lambda cut=(): {i.thing: i.worth for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.0, hold=0.0), cut=cut)}
     all_three = said()
-    assert [all_three[t] for t in ("anvil", "doorstop", "shelf")] == pytest.approx([0.4 * soft(-1.0), 0.2, 0.4 * soft(1.0)])
-    assert set(said(("new",)).values()) == {0.8} and set(said(("works",)).values()) == {0.5}
+    assert [all_three[t] for t in ("anvil", "doorstop", "shelf")] == pytest.approx([0.5 ** (1 / 2) * surprise ** (1 / 3) * 0.8 ** (1 / 6) for surprise in (soft(-1.0), 0.5, soft(1.0))])
+    assert set(said(("new",)).values()) == {0.8} and set(said(("works",)).values()) == {0.5} and set(said(("new", "works")).values()) == {1.0}
+
+
+def test_to_the_thinker_an_original_idea_that_may_not_work_is_worth_more_than_a_plain_one_that_does(memory, monkeypatch):
+    """Of two ideas with the same two chances the wrong way round. But what cannot work is worth nothing, however original it is."""
+    brick, anvil, doorstop, shelf = (memory.find(w) for w in ("brick", "anvil", "doorstop", "shelf"))
+    chances = {anvil: (0.4, 0.8), doorstop: (0.8, 0.4), shelf: (0.0, 1.0)}
+    monkeypatch.setattr(uses, "beforehand", lambda *_: 0.0)
+    monkeypatch.setattr(uses, "sure", lambda memory, object, thing: chances.get(thing, (0.0, 0.0))[0])
+    monkeypatch.setattr(uses, "original", lambda memory, object, thing: chances.get(thing, (0.0, 0.0))[1])
+    assert [i.thing for i in uses.imagine(memory, brick, IDEAL, enough=3)] == ["anvil", "doorstop"]
+
+
+def test_people_guess_at_a_glance_what_the_thinker_has_tried(memory, monkeypatch):
+    """The thinker knows by heart that the brick makes no anvil. Whoever has a minute for the brick says so all the same."""
+    brick, anvil = memory.find("brick"), memory.find("anvil")
+    crowd = lambda: [i.thing for n in range(40) for i in uses.imagine(memory, brick, person(random.Random(n)), rng=random.Random(n), enough=2)]
+    glance, guess, sure, before = uses.works(memory, brick, anvil), uses.guessed(memory, brick, anvil), uses.sure(memory, brick, anvil), crowd()
+    thinker = lambda: [i.thing for i in uses.imagine(memory, brick, IDEAL, enough=3)]
+    assert "anvil" in before and "anvil" in thinker()
+    monkeypatch.setattr(memory, "tried", lambda object: {anvil: guess - 9.0} if object == brick else {})
+    uses.works.cache_clear()
+    assert uses.odds(memory, brick, anvil) == guess - 9.0 and uses.sure(memory, brick, anvil) < sure
+    assert "anvil" not in thinker() and uses.works(memory, brick, anvil) == glance and crowd() == before
 
 
 def test_a_thing_with_a_common_word_needs_more_to_speak_for_it(memory):

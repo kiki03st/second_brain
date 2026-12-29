@@ -14,13 +14,15 @@ Each line of the list is a thing or an answer, and nobody can tell from it whose
 * forty answers of people as they wrote them, spread over their marks; and every thing that anybody named.
 
 Whether a line works is what the raters say, on the mean. How original it is says the judge, the same for the engine and for people, or,
-of what people named, people themselves.
+of what people named, people themselves. The judge marks the same idea lower when there is nothing but a name than when it is a whole
+answer, so it gets the names as "use it as a doorstop", whoever said them.
 """
 
 import argparse
 import collections
 import json
 import random
+import re
 import statistics
 import sys
 from collections.abc import Callable, Mapping, Sequence
@@ -66,6 +68,20 @@ def told() -> dict[str, dict[str, float]]:
     return {object: {a: mean(x) for a, x in sorted(marks[object].items()) if blind_rating.readable(a)} for object in OBJECTS}
 
 
+def bare(object: str, answer: str) -> str | None:
+    """The thing, where an answer is no more than its name."""
+    m, plain = memory(), lambda text: re.sub(r"^(?:an?|the) |[^a-z]", "", text.lower())
+    things = cr_fresh.names(answer, object, m)
+    if len(things) == 1 and not uses.itself(m, m.find(object), things[0]) and plain(answer) == plain(name := m.texts[things[0]]):
+        return name
+    return None
+
+
+def put(object: str, text: str, thing: str | None = None) -> str:
+    """A line as the judge of originality gets it."""
+    return f"use it as {blind_rating.phrase(thing)}" if (thing := thing or bare(object, text)) else text
+
+
 def named(object: str) -> dict[str, list[tuple[str, float]]]:
     """Every thing that somebody named, and the answers that name it, with their marks."""
     m, out = memory(), collections.defaultdict(list)
@@ -92,9 +108,9 @@ def draw(before: Path | None) -> None:
         for text, _ in blind_rating.spread_out(list(told()[object].items()), HEARD, lines.rng):
             lines.answer(object, text)
     lines.write()
-    asked = sorted([*{(object, text) for (object, text), line in lines.items() if any(source != "named" for source, _ in line["from"])}])
-    (blind_rating.folder(PART) / "original.json").write_text(json.dumps([["uses", *pair] for pair in asked], ensure_ascii=False), encoding="utf-8")
-    print(len(asked), "lines for the judge of originality")
+    pairs = sorted({(object, put(object, text, line.get("thing"))) for (object, text), line in lines.items() if any(source != "named" for source, _ in line["from"])})
+    (blind_rating.folder(PART) / "original.json").write_text(json.dumps([["uses", *pair] for pair in pairs], ensure_ascii=False), encoding="utf-8")
+    print(len(pairs), "lines for the judge of originality")
 
 
 # ---- what comes of it
@@ -117,12 +133,13 @@ def judged() -> dict[tuple[str, str], float]:
 def by_source(key: Sequence[dict], raters: Sequence, new: Mapping[tuple[str, str], float]) -> dict[str, dict[str, list[tuple[float, float, float]]]]:
     """Source -> object -> does it work, how original it is beside people's mean answer, and both at once. Of an engine its first ideas only,
     and where it has none for an object, as many that do not work."""
-    middle = {o: mean(new[o, k["text"]] for k in key if k["object"] == o and any(s == "people" for s, _ in k["from"])) for o in OBJECTS}
+    mark = lambda k: new[k["object"], put(k["object"], k["text"], k.get("thing"))]
+    middle = {o: mean(mark(k) for k in key if k["object"] == o and any(s == "people" for s, _ in k["from"])) for o in OBJECTS}
     out: dict = {s: {o: [] for o in OBJECTS} for s in (*SOURCES, "people")}
     for n, k in enumerate(key):
         o, does = k["object"], works(raters, n)
         for source in {s for s, place in k["from"] if s != "named" and (s not in SOURCES[:2] or place < OWN)}:
-            ahead = new[o, k["text"]] - middle[o]
+            ahead = mark(k) - middle[o]
             out[source][o].append((does, ahead, does * (ahead > 0)))
     for source in SOURCES[:2]:
         if any(out[source].values()):  # an engine that has no idea for an object has none there that works
@@ -163,7 +180,7 @@ def measure_named(pool, key: Sequence[dict], raters: Sequence) -> dict:
         "things named, objects": [sum(map(len, where.values())), len(where)],
         "good": {k: interval(row, mean) for k, row in share.items()},
         "the thinker's picks are good more often than": {k: interval(less(k), mean) for k in share if k != "the thinker"},
-        "works": {k: interval({o: mean(does[o, m.texts[t]] for t in picks[o][k]) for o in CLEAN}, mean) for k in ASKS} | {"all things people named": interval({o: mean(does[o, t] for t in where[o]) for o in CLEAN}, mean)},
+        "works": {k: interval(per_object({o: [does[o, m.texts[t]] for t in picks[o][k]] for o in CLEAN}), mean) for k in ASKS} | {"all things people named": interval({o: mean(does[o, t] for t in where[o]) for o in CLEAN}, mean)},
         "of its own twenty first ideas so many had somebody had": sum(map(len, own.values())) / (FIRST * len(CLEAN)),
         "these are good more often than what people named": interval({o: [x - everything[o] for x in row] for o, row in own.items() if row}, lambda c: mean(x for g in c for x in g)) if any(own.values()) else None,
     }
@@ -172,7 +189,7 @@ def measure_named(pool, key: Sequence[dict], raters: Sequence) -> dict:
 def read(by: Sequence[str] = ()) -> dict:
     key, raters = blind_rating.marked(PART, by)
     new, marks = judged(), told()
-    checked = {o: correlation([(new[o, a], mark) for a, mark in marks[o].items() if (o, a) in new]) for o in OBJECTS}
+    checked = {o: correlation([(new[o, put(o, a)], mark) for a, mark in marks[o].items() if (o, put(o, a)) in new]) for o in OBJECTS}
     rows = by_source(key, raters, new)
     with ProcessPoolExecutor(4) as pool:
         picks = measure_named(pool, key, raters)
@@ -181,8 +198,7 @@ def read(by: Sequence[str] = ()) -> dict:
         "lines, objects, untaught": [len(key), len(OBJECTS), len(CLEAN)], "raters": list(names), "between raters": blind_rating.between(raters),
         "the judge of originality goes with people": interval({o: r for o, r in checked.items() if r is not None}, mean),
         "all objects": measure_ideas(rows, OBJECTS), "those it had learned nothing about from people": measure_ideas(rows, CLEAN), "named": picks,
-        "by rater, works": {name: {s: mean(raters[r][n][0] for n, k in enumerate(key) if any(f == s and (f not in SOURCES[:2] or place < OWN) for f, place in k["from"])) for s in (*SOURCES, "people")
-                                   if any(f == s for k in key for f, _ in k["from"])} for r, name in enumerate(names)},
+        "by rater, works": {name: {s: mean(x[0] for row in of.values() for x in row) for s, of in by_source(key, [marks], new).items() if of} for name, marks in zip(names, raters)},
         "by object, works": {o: [mean(x[0] for x in rows[s][o]) for s in ("thinker", "people")] for o in OBJECTS},
     }
 

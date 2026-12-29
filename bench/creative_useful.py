@@ -29,7 +29,7 @@ import statistics
 import sys
 from collections.abc import Callable, Collection, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
@@ -46,6 +46,7 @@ from run_creative import IDEAL, OUT, centred, correlation, memory, rounded, slop
 import cr_data
 
 from brain.calc.creative import uses
+from brain.calc.creative.think import soft
 
 FIRST = ("brick", "fork", "paperclip", "towel")  # what was looked at before the criteria were written
 TO_SEVEN = ("frisbee", "bubble wrap")  # the scale of these goes up to 7, that of all others up to 5
@@ -123,7 +124,7 @@ def measure_judge(where: Mapping[Cell, Named], more: Mapping[str, Callable[[int,
     And what do `more` judges say?"""
     m = memory()
     judges = {
-        "the engine": lambda o, t, got: uses.works(m, o, t),
+        "the engine": lambda o, t, got: soft(uses.odds(m, o, t)),
         "how near the two are in meaning": lambda o, t, got: m.near(o, t),
         "how common the word is": lambda o, t, got: m.freq[t],
         "how often people name it": lambda o, t, got: math.log(len(got)),
@@ -176,9 +177,12 @@ def measure_raters(where: Mapping[Cell, Named]) -> dict:
 
 
 def pick(job: tuple[str, tuple[int, ...]]) -> dict[str, list[int]]:
-    """What the thinker says when just these come to its mind, each as easily as the others."""
+    """What the thinker says when just these come to its mind, each as easily as the others. Where it leaves something out of account it says as
+    many, whatever they are worth."""
     (object, things), m = job, memory()
-    return {k: [m.ids[x.thing] for x in uses.imagine(m, m.find(object), IDEAL, enough=TOP, cut=cut, among=things)] for k, cut in ASKS.items()}
+    say = lambda mind, enough, cut: [m.ids[x.thing] for x in uses.imagine(m, m.find(object), mind, enough=enough, cut=cut, among=things)]
+    whole = say(IDEAL, TOP, ())
+    return {k: say(replace(IDEAL, strict=0.0), len(whole), cut) if cut else whole for k, cut in ASKS.items()}
 
 
 def measure_picks(pool, where: Mapping[Cell, Named], given: Mapping[Cell, Sequence[Marked]]) -> dict:

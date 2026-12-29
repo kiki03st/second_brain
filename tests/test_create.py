@@ -8,6 +8,7 @@ import re
 import sqlite3
 import statistics
 import tomllib
+from dataclasses import replace
 
 import pytest
 
@@ -20,7 +21,9 @@ from brain.create import BELITTLING, IDEAL, MEMORY, NAMED_AFTER, WHAT, WHOM, can
 
 
 @pytest.fixture
-def create(cli, memory_file):
+def create(cli, memory_file, monkeypatch):
+    """In the small world hardly anything is worth as much as the thinker asks of a use."""
+    monkeypatch.setitem(IDEAL, "uses", replace(IDEAL["uses"], strict=0.4))
     return lambda *args: cli("create", "--memory", str(memory_file), *args)
 
 
@@ -69,7 +72,8 @@ def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory)
     assert numbers(out, "쓸모") == [round(uses.sure(memory, brick, t), 2) for t in things]
     assert numbers(out, "독창성") == [round(uses.original(memory, brick, t), 2) for t in things]
     assert numbers(out, "뜻밖임") == [round(1 - uses.beforehand(memory, t), 2) for t in things]
-    assert min(uses.sure(memory, brick, t) * uses.original(memory, brick, t) * (1 - uses.beforehand(memory, t)) for t in things) >= IDEAL["uses"].strict > 0
+    worth = lambda t: uses.original(memory, brick, t) ** (1 / 2) * (1 - uses.beforehand(memory, t)) ** (1 / 3) * uses.sure(memory, brick, t) ** (1 / 6)
+    assert min(map(worth, things)) >= IDEAL["uses"].strict > 0
 
 
 def test_the_same_question_in_english_gets_the_same_ideas(create):

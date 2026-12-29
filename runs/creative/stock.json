@@ -1,0 +1,45 @@
+{
+ "works": {
+  "a mark of the three on one scale, for a guess of nothing and for one more in its odds": [
+   -0.9509,
+   0.5804
+  ],
+  "objects, answers of people": [
+   11,
+   440
+  ],
+  "their odds on the mean, and how steeply the share of them rises that is less sure": [
+   4.0379,
+   0.6568
+  ],
+  "odds on the mean by who said it": {
+   "people": 4.0379,
+   "the engine before": 1.3266,
+   "thinker": 2.2218
+  },
+  "people, by object": {
+   "book": 2.744,
+   "bottle": 4.5931,
+   "box": 4.7365,
+   "brick": 4.8921,
+   "fork": 2.544,
+   "pants": 2.9906,
+   "rope": 6.2708,
+   "shoe": 3.6241,
+   "shovel": 4.2157,
+   "table": 4.1977,
+   "tire": 3.6088
+  }
+ },
+ "original": {
+  "objects, things": [
+   8,
+   2331
+  ],
+  "above the mean": 0.6079,
+  "odds where the judge says 0, and how steeply they rise": [
+   0.5151,
+   1.1379
+  ]
+ }
+}

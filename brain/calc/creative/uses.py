@@ -11,16 +11,17 @@ It is one memory: what people would turn things into also comes to mind more eas
 round. And whatever looks somewhat like the object comes to mind more easily, too, along every way: a frisbee makes one think
 of a plate.
 
-The judge asks whether the object would work as the thing. Of common objects it knows that by heart, and else it guesses. People, who
-have a minute, say of what works what they find most original, and rather what belongs to this object than what they have for any. The
-thinker has the time to weigh. To it an idea is worth the product of three things, as Simonton (2021) defines creativity: the share of
-people's own answers that are less sure to work, the chance that people find it more original than what they say themselves, and how little
-one knew that it would work before one had looked at the object. Anything does as a sculpture.
+The judge asks whether the object would work as the thing. People, who have a minute, guess it. Of what works they say what they find most
+original, and rather what belongs to this object than what they have for any. The thinker has the time to try things out: how common objects
+do it knows by heart. And it weighs. To it an idea is worth the product of three things, as Simonton (2021) defines creativity: the chance that
+people find it more original than what they say themselves, how little one knew that it would work before one had looked at the object, for
+anything does as a sculpture, and the share of people's own answers that are less sure to work. The brain, too, values an idea by a balance of
+how original and how apt it is, and who gives originality the larger share is the more creative (Moreno-Rodriguez et al. 2025).
 """
 
 import math
 import random
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -38,9 +39,10 @@ PULL = 130.0  # one use brings the next to mind, more than one word does the nex
 OFTEN = {"text": 0.30, "people": 0.14, "traits": 0.10, "broad": 0.46}  # how often people take each way: so the uses of simulated people come by them in the shares that people's do
 EASY = 0.15  # and how much less original it counts the more easily anything does as it, on the same scale
 ALIKE = 0.35  # from here on a thing is said to look like the object: of a hundred things one does
-PEOPLES = 4.9, 0.46  # the odds that an object does as what people themselves say, on the mean, and how steeply the share of their answers rises that are less sure (docs/bench/creativity.md)
+PEOPLES = 4.0, 0.66  # the odds that an object does as what people themselves say, on the mean, and how steeply the share of their answers rises that are less sure (docs/bench/creativity.md)
 FRESH = 0.52, 1.14  # the odds that people find an idea more original than their mean answer if the judge of that says 0, and how steeply they rise with what it says
-FINELY = tuple(n / 100 for n in range(99, 0, -1))  # both together are seldom worth much, so whoever is choosy tells them finely
+COUNTS = 3, 2, 1  # what an idea is worth to the thinker: how original it is counts so much, how surprising that it works, and how sure it is to work
+FINELY = tuple(n / 100 for n in range(99, 0, -1))  # so finely does whoever is choosy tell what uses are worth
 
 
 @dataclass(frozen=True)
@@ -141,8 +143,8 @@ def odds(memory: Memory, object: int, thing: int) -> float:
 
 @lru_cache(maxsize=1 << 18)
 def works(memory: Memory, object: int, thing: int) -> float:
-    """Chance that the object would do as the thing."""
-    return soft(odds(memory, object, thing))
+    """Chance that the object would do as the thing, at a glance: with a minute for an object nobody tries what comes to mind."""
+    return soft(guessed(memory, object, thing))
 
 
 def sure(memory: Memory, object: int, thing: int) -> float:
@@ -172,6 +174,14 @@ def worth(memory: Memory, object: int, thing: int, noticed: bool = True) -> floa
     """What the thing is worth as a use of the object, 0 to 1: the more original the more, and the less the more easily any
     other object does as it. Where nobody notices that, what works best is worth most."""
     return soft(NEWER * (new(memory, object, thing) - EASY * memory.easy[thing])) if noticed else works(memory, object, thing)
+
+
+def weighed(memory: Memory, object: int, cut: Collection[str] = ()) -> Callable[[int], float]:
+    """The same to whoever has the time to weigh: the mean of three things, each counting as much as `COUNTS` says, and nothing where one of them is
+    0. What nobody asks does not count, and it takes both, that it works and that it is new, to be surprised."""
+    asks = (original, {"new"}), (lambda m, _, t: 1 - beforehand(m, t), {"new", "works"}), (sure, {"works"})
+    parts = [(of, count) for (of, needs), count in zip(asks, COUNTS) if not needs & {*cut}]
+    return lambda t: math.prod(of(memory, object, t) ** (count / sum(n for _, n in parts)) for of, count in parts)
 
 
 def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
@@ -205,14 +215,12 @@ def imagine(memory: Memory, object: int, mind: Mind, time: float = math.inf, rng
     """Ideas in the order they are said. Besides what `think` knows, "works" can be cut, and "new": that an idea works or is new counts for
     nothing. With `among` only these things come to mind, each as easily as the others."""
     ways = fields(memory, object) if among is None else {"among": dict.fromkeys(among, 1.0)}
-    asked = lambda what, of: (lambda t: 1.0) if what in cut else lru_cache(maxsize=None)(lambda t: of(memory, object, t))
     alike = lru_cache(maxsize=None)(lambda a, b: like(memory, a, b))
     if rng is None:  # the thinker
-        apt, novel = asked("works", sure), asked("new", original)
-        known = lambda t: 0.0 if "works" in cut or "new" in cut else beforehand(memory, t)  # it takes both to be surprised that something works
-        task = Task(ways, lambda t: apt(t) * novel(t) * (1 - known(t)), alike)
+        task = Task(ways, lru_cache(maxsize=None)(weighed(memory, object, cut)), alike)
         found = think(task, mind, time, None, None, cut) if enough is None else choosy(task, mind, enough, time, cut, FINELY)
     else:
-        task = Task(ways, lambda t: worth(memory, object, t, "new" not in cut), alike, lambda t: memory.out("assoc", t), asked("works", works), TASTE, PULL, OFTEN if among is None else None, dry=True)
+        easily = lambda t: 1.0 if "works" in cut else works(memory, object, t)
+        task = Task(ways, lambda t: worth(memory, object, t, "new" not in cut), alike, lambda t: memory.out("assoc", t), easily, TASTE, PULL, OFTEN if among is None else None, dry=True)
         found = think(task, mind, time, rng, enough, cut)
     return [Idea(f.time, f.way, memory.texts[f.word], f.worth, new(memory, object, f.word)) for f in found if f.said]

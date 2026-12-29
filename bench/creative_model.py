@@ -408,7 +408,7 @@ def closer(pool) -> dict:
 def measure_judge(said: Mapping[str, Mapping[Pair, Sequence[float]]]) -> dict:
     """The engine as it is, and with what the model says in its judge's place: by each of the two questions the model alone and both
     together, weighed as the two raters' marks of the blind list want it."""
-    m, engine = memory(), uses.odds
+    m, engine = memory(), uses.guessed
     at = lambda pair: (m.find(pair[0]), m.ids[pair[1]])
     theirs = np.array([(a[0] + b[0]) / 2 for *_, a, b in listed()])
     ways, out = {"the engine": ((1.0, 0.0, 0.0), {})}, {}
@@ -417,11 +417,11 @@ def measure_judge(said: Mapping[str, Mapping[Pair, Sequence[float]]]) -> dict:
         direct = {at(pair): number(mark) for pair, mark in said["judge" + question].items()}
         ways["both" + question], ways["the model alone" + question] = (weights(rows, theirs), direct), ((0.0, *weights(rows[:, 1:], theirs)), direct)
     for name, ((a, b, c), direct) in ways.items():
-        uses.odds = lambda memory, o, t: a * engine(memory, o, t) + b * direct[o, t] + c if (o, t) in direct else engine(memory, o, t)
+        uses.guessed = lambda memory, o, t: a * engine(memory, o, t) + b * direct[o, t] + c if (o, t) in direct else engine(memory, o, t)
         uses.works.cache_clear()
         with ProcessPoolExecutor(4) as pool:
             out[name] = {"weights": [float(a), float(b), float(c)], **closer(pool)}
-    uses.odds = engine
+    uses.guessed = engine
     uses.works.cache_clear()
     return out
 

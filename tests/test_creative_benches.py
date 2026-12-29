@@ -868,13 +868,14 @@ def test_the_fast_twin_that_learns_the_population_says_what_the_brain_says(monke
 def useful(monkeypatch):
     """Four things by number that a made-up memory knows. What works and what is new the engine is told here."""
     words = {w: n for n, w in enumerate("hat boat drum brick frisbee".split(), 1)}
-    works, new = {1: 0.9, 2: 0.05, 3: 0.8}, {1: 0.3, 2: 0.9, 3: 0.6}
+    works, new = {1: 0.9, 2: 0.02, 3: 0.8}, {1: 0.4, 2: 0.9, 3: 0.6}
     m = SimpleNamespace(find=words.get, ids=words, texts={n: w for w, n in words.items()}, freq=dict.fromkeys(words.values(), 1.0), near=lambda a, b: 0.0)
     monkeypatch.setattr(creative_useful, "memory", lambda: m)
     monkeypatch.setattr(creative_useful, "called", lambda object, m: object)
     monkeypatch.setattr(cr_fresh, "names", lambda answer, object, m: tuple(words[w] for w in answer.split() if w in words))
     monkeypatch.setattr(creative_useful.uses, "itself", lambda m, object, thing: object == thing)
-    for name, told in {"works": works, "sure": works, "original": new, "new": new}.items():
+    odds = {thing: math.log(x / (1 - x)) for thing, x in works.items()}
+    for name, told in {"works": works, "odds": odds, "sure": works, "original": new, "new": new}.items():
         monkeypatch.setattr(creative_useful.uses, name, lambda m, object, thing, told=told: told[thing])
     monkeypatch.setattr(creative_useful.uses, "beforehand", lambda m, thing: 0.0)
     return words
@@ -902,9 +903,11 @@ def test_every_thing_counts_the_same_however_many_name_it(useful):
 
 
 def test_the_thinker_picks_from_what_people_named_and_either_question_can_be_left_out(useful):
+    """The boat is worth too little to be said. Without one of the questions there are as many picks and no more."""
     assert creative_useful.pick(("brick", (1, 2, 3))) == {
-        "the thinker": [3, 1], "without asking whether it works": [2, 3, 1], "without asking whether it is new": [1, 3],
+        "the thinker": [3, 1], "without asking whether it works": [2, 3], "without asking whether it is new": [1, 3],
     }
+    assert set(map(len, creative_useful.pick(("brick", (2,))).values())) == {0}
 
 
 def test_what_the_thinker_picks_and_what_it_says_itself_is_held_against_all_that_people_named(useful, monkeypatch):
@@ -1132,7 +1135,7 @@ def test_a_rater_is_checked_by_what_people_find_useful(monkeypatch):
     words = {1: "hat", 2: "boat", 3: "paperweight", 4: "brick", 5: "fork"}
     m = SimpleNamespace(texts=words, find=lambda name: next(i for i, w in words.items() if w == name), near=lambda a, b: a, freq=collections.defaultdict(float))
     monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_useful, "memory", lambda: m)
-    monkeypatch.setattr(creative_useful.uses, "works", lambda m, o, t: t)
+    monkeypatch.setattr(creative_useful.uses, "odds", lambda m, o, t: t)
     named = {t: [marked((t,), float(len(words[t])), 0.0, False)] for t in (1, 2, 3)}
     monkeypatch.setattr(creative_model, "things_people_named", lambda: {("english", "brick"): named, ("english", "fork"): named})
     says = lambda question, pairs: [[len(t) if o == "brick" else -len(t), 0.0] for o, t in pairs if question == "works"]
@@ -1242,12 +1245,12 @@ def test_the_engines_judge_is_replaced_for_the_pairs_that_were_asked_and_put_bac
     odds = lambda memory, object, thing: {2: 1.0, 3: -1.0, 4: 0.5}[thing]
     lines = [["brick", "hat", [["thinker", 0]], [0, 3], [0, 3]], ["brick", "boat", [["thinker", 1]], [1, 3], [1, 3]], ["brick", "hat", [["thinker", 0]], [0, 3], [1, 3]]]
     monkeypatch.setattr(creative_model, "memory", lambda: m), monkeypatch.setattr(creative_model, "listed", lambda: lines)
-    monkeypatch.setattr(creative_model.uses, "odds", odds)
-    monkeypatch.setattr(creative_model, "closer", lambda pool: {t: creative_model.uses.odds(m, 1, ids[t]) for t in ("hat", "boat", "lamp")})
+    monkeypatch.setattr(creative_model.uses, "guessed", odds)
+    monkeypatch.setattr(creative_model, "closer", lambda pool: {t: creative_model.uses.guessed(m, 1, ids[t]) for t in ("hat", "boat", "lamp")})
     does, useful = {("brick", "hat"): [0.0, 1.0], ("brick", "boat"): [1.0, 0.0]}, {("brick", "hat"): [0.0] * 5, ("brick", "boat"): [0.0] * 5}
     got = creative_model.measure_judge({"raters": does, "judge": does, "raters, how useful": useful, "judge, how useful": useful})
     creative_model.uses.works.cache_clear()
-    assert creative_model.uses.odds is odds
+    assert creative_model.uses.guessed is odds
     assert got["the engine"] == {"weights": [1, 0, 0], "hat": 1.0, "boat": -1.0, "lamp": 0.5}
     alone, same = got["the model alone"], got["the model alone, how useful"]
     assert alone["weights"][0] == 0 and alone["boat"] > 2 and alone["hat"] < 0.01 and alone["lamp"] == got["both"]["lamp"] == 0.5
@@ -1553,14 +1556,31 @@ def test_the_list_holds_what_everybody_said_and_not_who(good):
     assert [(object, text) for _, object, text in lines] == [(k["object"], k["text"]) for k in key] and all(len(line) == 3 for line in lines)
     asked = json.loads((folder / "original.json").read_text(encoding="utf-8"))
     alone = {(k["object"], k["text"]) for k in key if {s for s, _ in k["from"]} == {"named"}}
-    assert {(o, t) for _, o, t in asked} == {(k["object"], k["text"]) for k in key} - alone  # of these people's own marks tell
+    assert {(o, t) for _, o, t in asked} == {(k["object"], good.put(k["object"], k["text"], k.get("thing"))) for k in key if (k["object"], k["text"]) not in alone}  # of these people's own marks tell
+
+
+def test_the_judge_of_originality_gets_the_name_of_a_thing_the_same_way_whoever_said_it(good, monkeypatch):
+    """A person who writes no more than "an anvil" is marked like the engine's anvil. Whoever says more than the name keeps their words, and the
+    raters get every line as it was said."""
+    phrase = "use it as an anvil"
+    assert [good.put("brick", a) for a in ("an anvil", "Anvil", "the anvil", "an anvil for elves", "use it as a wall", "a brick")] == [phrase] * 3 + ["an anvil for elves", "use it as a wall", "a brick"]
+    assert good.put("brick", "anvil", "anvil") == good.put("brick", phrase, "anvil") == phrase
+    monkeypatch.setattr(good, "told", lambda: {"brick": {"an anvil": 3.0, "hat for a dog": 4.5}, "stone": {"a hammer": 3.0}})
+    good.draw(None)
+    folder = blind_rating.folder("good")
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+    original = [(o, t) for _, o, t in json.loads((folder / "original.json").read_text(encoding="utf-8"))]
+    assert original.count(("brick", phrase)) == 1 and {("brick", "hat for a dog"), ("stone", "use it as a hammer")} <= {*original}
+    assert ("brick", "an anvil") in {(k["object"], k["text"]) for k in key} and ("brick", "an anvil") not in original
+    rows = good.by_source(key, [[(1.0, 0.0)] * len(key)], {pair: 4.0 if pair[1] == phrase else 2.0 for pair in original})
+    assert sorted(ahead for _, ahead, _ in rows["people"]["brick"]) == [-1.0, 1.0]
 
 
 def mark_good(good, says, new):
     folder = blind_rating.folder("good")
     key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
     (folder / "rater_it.tsv").write_text("".join(f"{n}\t{int(says(k))}\t0.0\n" for n, k in enumerate(key, 1)), encoding="utf-8")
-    (folder / "original.out.json").write_text(json.dumps([["uses", k["object"], k["text"], new(k)] for k in key]), encoding="utf-8")
+    (folder / "original.out.json").write_text(json.dumps([["uses", k["object"], good.put(k["object"], k["text"], k.get("thing")), new(k)] for k in key]), encoding="utf-8")
     return key
 
 
