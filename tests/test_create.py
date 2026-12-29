@@ -66,9 +66,9 @@ def test_the_numbers_beside_an_idea_are_those_of_the_calculation(create, memory)
     out, brick = create("uses", "벽돌")[1], memory.find("brick")
     things = [memory.find(re.sub(r".*\((.*)\)", r"\1", name)) for name in ideas(out)]
     assert len(things) == 5
-    assert numbers(out, "될 확률") == [round(uses.sure(memory, brick, t), 2) for t in things]
-    assert numbers(out, "독창성") == [round(uses.new(memory, brick, t), 1) for t in things]
-    assert min(uses.works(memory, brick, t) for t in things) >= IDEAL["uses"].strict > 0
+    assert numbers(out, "쓸모") == [round(uses.sure(memory, brick, t), 2) for t in things]
+    assert numbers(out, "독창성") == [round(uses.original(memory, brick, t), 2) for t in things]
+    assert min(uses.sure(memory, brick, t) * uses.original(memory, brick, t) for t in things) >= IDEAL["uses"].strict > 0
 
 
 def test_the_same_question_in_english_gets_the_same_ideas(create):
@@ -120,7 +120,7 @@ def test_a_cut_connection_takes_only_the_stage_that_needs_it(create):
 
 def test_without_the_judge_what_does_not_work_is_said_too(create, memory):
     out = create("--cut", "ctx-10r:ctx-10d", "uses", "벽돌")[1]
-    assert "쓸모 평가=꺼짐" in out and min(numbers(out, "될 확률")) < 0.1
+    assert "쓸모 평가=꺼짐" in out and min(numbers(out, "쓸모")) < 0.1
     out = create("--cut", "ctx-10r:ctx-10d", "link", "cottage", "swiss", "cake")[1]
     goes, _ = link.known(memory, ["cottage", "swiss", "cake"])
     names = [re.sub(r".*\((.*)\)", r"\1", name) for name in ideas(out)]

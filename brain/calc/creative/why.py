@@ -275,7 +275,7 @@ def by_somebody(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]
         ties = sorted(everybody, key=lambda w: (-tied(memory, w, other), w))[:6]
         for w in some(rng, ties, 2) + some(rng, mighty, 1):
             yield Made(f"{one(memory, w)} needs {it} as {kind_of(other)}", "needs", (w, other), 0.6 * works,
-                       {"works": works, "new": idea.worth, "tie": tied(memory, w, other), "far": far(memory, w, what.about)})
+                       {"works": works, "new": uses.worth(memory, x, other), "tie": tied(memory, w, other), "far": far(memory, w, what.about)})
 
 
 def by_itself(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:

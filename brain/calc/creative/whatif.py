@@ -326,7 +326,7 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
         for idea in uses.imagine(memory, i, IDEAL["uses"], enough=4) if k < SERVE else ():
             other = memory.ids[idea.thing]
             to = more(memory, other) if countable(memory, i) != "mass" else one(memory, other)
-            put("serves", f"{them} would be used as {to}", (i, other), sure, works=uses.sure(memory, i, other), new=idea.worth, **clues)
+            put("serves", f"{them} would be used as {to}", (i, other), sure, works=uses.sure(memory, i, other), new=uses.worth(memory, i, other), **clues)
         for fit, act in acts(memory, i)[:8]:  # without soap nobody rinses out shampoo any more, but one still buys it
             verb = known(memory, act.split(" ")[:1])
             tie = max((1.0 if a == b else max(0.0, memory.near(a, b)) for a in (x, *deeds) for b in verb), default=0.0)

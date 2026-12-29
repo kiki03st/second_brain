@@ -432,7 +432,7 @@ def test_only_what_is_made_of_food_is_eaten(world):
 
 def test_questions_are_about_what_one_does_with_the_thing_and_what_it_could_serve_as(world):
     ways = by_way(made(world, "ask", "umbrella"))
-    assert ways["first"] == {"who was the first person to open an umbrella?"} and ways["serves"] == {"would an umbrella make a good parachute?"}
+    assert ways["first"] == {"who was the first person to open an umbrella?"} and "would an umbrella make a good parachute?" in ways["serves"]
     assert "how many umbrellas would it take to build a tent?" in ways["how many"] and all(m.text.endswith("?") for m in made(world, "ask", "umbrella"))
 
 

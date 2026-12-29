@@ -51,7 +51,7 @@ import statistics
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
@@ -589,9 +589,8 @@ def spelt(memory: Memory) -> dict[int, int]:
     return twice | {one: i for i, one in twice.items()}
 
 
-def stock(memory: Memory) -> dict[tuple[int, int], float]:
-    """Whether a common object does as a thing, by the marks of three models for just that, from the table `creative_stock.py` made: 0 is
-    the middle of all, 1 their spread."""
+def said_of(memory: Memory) -> dict[tuple[int, int], list[float]]:
+    """What the models said of common objects doing as things, from the table that `creative_stock.py` made."""
     marks = {}
     for line in TRIED.read_text(encoding="utf-8").splitlines():
         object, *told = line.split("\t")
@@ -599,39 +598,42 @@ def stock(memory: Memory) -> dict[tuple[int, int], float]:
             for name, _, said in (x.rpartition(":") for x in told):
                 if memory.ids.get(name) in memory.things:
                     marks[o, memory.ids[name]] = [float(y) for y in said.split("/")]
-    return dict(zip(marks, agreed(list(marks.values())))) if marks else {}
+    return marks
+
+
+def stock(memory: Memory) -> dict[tuple[int, int], float]:
+    """Whether a common object does as a thing, by the marks of three models for just that: 0 is the middle of all, 1 their spread."""
+    marks = said_of(memory)
+    return dict(zip(marks, map(together(list(marks.values())), marks.values()))) if marks else {}
 
 
 def tried(m: Draft, memory: Memory) -> None:
-    """The marks of the stock are kept, so that they are known by heart, on the scale of the judge: as many things seem to work as by its
-    guess, and only which ones differs. How far a guess goes with such marks is kept for what nobody was asked about. That is told by every
-    second object and a judge who was not taught by these. However the object is spelt, the same is known of it."""
+    """The marks of the stock are kept, so that they are known by heart, in the odds of the judge: a thing with marks is as sure as a guess
+    has to be for things to get such marks on the mean. What a guess is good for is told by every second object and a judge who was not
+    taught by these. However the object is spelt, the same is known of it. The scale is kept beside it, for whoever has more such marks."""
     if heard := stock(memory):
-        guess = [uses.guessed(memory, *pair) for pair in heard]
-        middle, wide = statistics.fmean(guess), statistics.pstdev(guess)
-        known = {pair: round(middle + wide * x, 3) for pair, x in heard.items()}
-        other, all_ = spelt(memory), sorted({o for o, _ in known})
-        rows = [(o, t, y) for (o, t), y in known.items()]
+        other, all_ = spelt(memory), sorted({o for o, _ in heard})
         kept = frozenset(all_[::2])
         memory.about["works"] = yes(memory, [{pair: y for pair, y in marks.items() if n < STOCK or pair[0] not in kept} for n, marks in enumerate(teaching(memory)["works"])], "works")
         judge.mark.cache_clear()
-        trust, start = statistics.linear_regression(*zip(*((uses.guessed(memory, o, t), y) for o, t, y in rows if o in kept)))
+        steep, start = statistics.linear_regression(*zip(*((uses.guessed(memory, o, t), x) for (o, t), x in heard.items() if o in kept)))
+        rows = [(o, t, round((x - start) / steep, 3)) for (o, t), x in heard.items()]
         m.db.executemany("insert into tried values (?, ?, ?)", rows + [(other[o], t, y) for o, t, y in rows if other.get(o, o) not in all_])
-        m.db.execute("insert into about values ('tried', ?)", (json.dumps([start, trust]),))
+        m.db.execute("insert into about values ('tried', ?)", (json.dumps([start, steep]),))
         m.db.commit()
 
 
-def agreed(marks: Sequence[Sequence[float]]) -> list[float]:
-    """What several raters say on the mean, each on a scale of its own, 0 being the middle and 1 the spread of all. All but the first were
-    only asked about what the first approves of. What they would have said of the rest is told by the first."""
-    columns = [[m[0] for m in marks]]
-    for k in range(1, max(map(len, marks))):
-        slope, start = statistics.linear_regression(*zip(*((m[0], m[k]) for m in marks if len(m) > k)))
-        columns.append([m[k] if len(m) > k else start + slope * m[0] for m in marks])
-    spreads = [(statistics.fmean(column), statistics.pstdev(column) or 1.0) for column in columns]
-    mean = [statistics.fmean((y - middle) / wide for y, (middle, wide) in zip(row, spreads)) for row in zip(*columns)]
-    spread = statistics.pstdev(mean) or 1.0
-    return [x / spread for x in mean]
+def together(marks: Sequence[Sequence[float]]) -> Callable[[Sequence[float]], float]:
+    """What several raters say on the mean, each on a scale of its own, 0 being the middle and 1 the spread of all these marks. All but the
+    first were only asked about what the first approves of. What they would have said of the rest is told by the first."""
+    tells = []
+    for k in range(max(map(len, marks))):
+        slope, start = statistics.linear_regression(*zip(*((m[0], m[k]) for m in marks if len(m) > k))) if k else (1.0, 0.0)
+        column = [m[k] if len(m) > k else start + slope * m[0] for m in marks]
+        tells.append((slope, start, statistics.fmean(column), statistics.pstdev(column) or 1.0))
+    mean = lambda mark: statistics.fmean(((mark[k] if len(mark) > k else start + slope * mark[0]) - middle) / wide for k, (slope, start, middle, wide) in enumerate(tells))
+    spread = statistics.pstdev(map(mean, marks)) or 1.0
+    return lambda mark: mean(mark) / spread
 
 
 Marks = Mapping[tuple[int, int, str], float]  # what was asked about, a thing, and the whole question: a mark

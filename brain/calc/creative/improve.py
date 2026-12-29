@@ -75,9 +75,9 @@ def changed(memory: Memory, x: int, rng: random.Random, name: str = "") -> list[
     for idea in uses.imagine(memory, x, IDEAL["uses"], enough=12):
         other = memory.ids[idea.thing]
         works = uses.sure(memory, x, other)
-        put("second job", f"{it} that can also be used as {one(memory, other)}", (other,), works, works=works, new=idea.worth)
+        put("second job", f"{it} that can also be used as {one(memory, other)}", (other,), works, works=works, new=uses.worth(memory, x, other))
         if countable(memory, other) == "one" and countable(memory, x) == "one":
-            put("folds out", f"{it} that folds out into {one(memory, other)}", (other,), 0.7 * works, works=works, new=idea.worth)
+            put("folds out", f"{it} that folds out into {one(memory, other)}", (other,), 0.7 * works, works=works, new=uses.worth(memory, x, other))
     for stuff in some(rng, named("made_of"), 10):
         i = memory.ids.get(stuff)
         if i is not None and i not in memory.out("made", x):

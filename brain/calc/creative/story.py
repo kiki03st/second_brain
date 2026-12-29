@@ -67,7 +67,7 @@ def made(memory: Memory, words: list[str], rng: random.Random) -> list[Made]:
     tools = sorted(near, key=lambda t: (-near[t], t))[:TOOLS] or [i for i in things if i in memory.things]
     if not heroes or not known(memory, named("hideouts")) or not known(memory, named("hosts")):
         return []
-    works = {t: [(i, uses.sure(memory, t, i), idea.worth) for idea in uses.imagine(memory, t, IDEAL["uses"], enough=IDEAS) for i in [memory.ids[idea.thing]]]
+    works = {t: [(i, uses.sure(memory, t, i), uses.worth(memory, t, i)) for idea in uses.imagine(memory, t, IDEAL["uses"], enough=IDEAS) for i in [memory.ids[idea.thing]]]
              for t in dict.fromkeys((*tools, *things)) if t in memory.things}
     dear = max(things, key=lambda i: memory.conc[i], default=None)  # what one can see is missed most
     missed = [] if dear is None else phrases.imagine(memory, "whatif", whatif.made(memory, memory.texts[dear], rng), IDEAL["whatif"], enough=FEARS)

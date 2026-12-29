@@ -174,7 +174,7 @@ def has(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) 
     for idea in uses.imagine(memory, y, IDEAL["uses"], enough=20):
         other = memory.ids[idea.thing]
         to = one(memory, other) if mass else more(memory, other)
-        put("serves", f"the {them} would be used as {to}", (y, other), 0.6, works=uses.sure(memory, y, other), new=idea.worth)
+        put("serves", f"the {them} would be used as {to}", (y, other), 0.6, works=uses.sure(memory, y, other), new=uses.worth(memory, y, other))
     for fit, verb in [x for x in acts(memory, y) if " " not in x[1]][:12]:
         does = [i for name in memory.deeds("doer", verb) if (i := memory.ids.get(name)) is not None and i in cast(memory) and i != x]
         for w in some(rng, does or cast(memory), 3):

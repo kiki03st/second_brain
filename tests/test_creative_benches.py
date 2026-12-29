@@ -868,14 +868,14 @@ def test_the_fast_twin_that_learns_the_population_says_what_the_brain_says(monke
 def useful(monkeypatch):
     """Four things by number that a made-up memory knows. What works and what is new the engine is told here."""
     words = {w: n for n, w in enumerate("hat boat drum brick frisbee".split(), 1)}
-    works, worth = {1: 0.9, 2: 0.2, 3: 0.8}, {1: 0.3, 2: 0.9, 3: 0.6}
-    m = SimpleNamespace(find=words.get, texts={n: w for w, n in words.items()}, freq=dict.fromkeys(words.values(), 1.0), near=lambda a, b: 0.0)
+    works, new = {1: 0.9, 2: 0.05, 3: 0.8}, {1: 0.3, 2: 0.9, 3: 0.6}
+    m = SimpleNamespace(find=words.get, ids=words, texts={n: w for w, n in words.items()}, freq=dict.fromkeys(words.values(), 1.0), near=lambda a, b: 0.0)
     monkeypatch.setattr(creative_useful, "memory", lambda: m)
     monkeypatch.setattr(creative_useful, "called", lambda object, m: object)
     monkeypatch.setattr(cr_fresh, "names", lambda answer, object, m: tuple(words[w] for w in answer.split() if w in words))
     monkeypatch.setattr(creative_useful.uses, "itself", lambda m, object, thing: object == thing)
-    monkeypatch.setattr(creative_useful.uses, "works", lambda m, object, thing: works[thing])
-    monkeypatch.setattr(creative_useful.uses, "worth", lambda m, object, thing, noticed: worth[thing] if noticed else works[thing])
+    for name, told in {"works": works, "sure": works, "original": new, "new": new}.items():
+        monkeypatch.setattr(creative_useful.uses, name, lambda m, object, thing, told=told: told[thing])
     return words
 
 
@@ -1396,17 +1396,17 @@ def test_objects_to_teach_with_were_in_no_test_and_before_no_rater(teachers, mon
 
 
 def test_a_teacher_is_asked_what_the_engine_would_say_and_about_things_of_all_kinds(teachers, monkeypatch):
-    """The thinker is asked once for every strictness, and six simulated people."""
+    """The thinker is asked once, and six simulated people."""
     asked = []
 
     def imagine(m, object, mind, rng=None, enough=None):
-        asked.append((mind.strict, enough))
+        asked.append((rng is None, enough))
         return [SimpleNamespace(thing=t) for t in ("hat", "wall" if rng else "doorstop", "someone")]
 
     monkeypatch.setattr(teachers.uses, "imagine", imagine)
     monkeypatch.setattr(teachers, "UNSAID", {"someone"})
     assert teachers.said("brick") == ["hat", "doorstop", "wall"]
-    assert asked[: len(teachers.STRICT)] == [(strict, teachers.FIRST) for strict in teachers.STRICT] and [n for _, n in asked[len(teachers.STRICT) :]] == [teachers.EACH] * teachers.PEOPLE
+    assert asked == [(True, teachers.FIRST)] + [(False, teachers.EACH)] * teachers.PEOPLE
 
 
 def test_things_of_all_kinds_are_each_there_once_and_never_the_object_itself(teachers, monkeypatch):
@@ -1469,6 +1469,57 @@ def test_of_the_rest_of_the_stock_only_what_the_thinker_might_say_is_asked(stock
     stock.keep("stock", {"brick": ["hat", "wall", "doorstop"], "stone": ["hat"]})
     stock.mark(Path("long.gguf"), None, True)
     assert teachers.asked == [("brick", "hat"), ("brick", "wall"), ("stone", "hat")]
+
+
+def test_the_second_time_it_is_asked_what_the_judge_is_sure_of_and_people_would_find_new(stock, monkeypatch):
+    """Of the things nobody was asked about, and of the crowd's in the first list, which stand behind those of the thinker."""
+    m = stock.memory()
+    brick, name = m.find("brick"), m.texts.__getitem__
+    monkeypatch.setattr(stock, "OWN", 1), monkeypatch.setattr(stock, "MORE", 2)
+    monkeypatch.setattr(stock.uses, "new", lambda m, object, thing: -1.0 if name(thing) in ("wall", "rack") else 1.0)
+    monkeypatch.setattr(stock.uses, "guessed", lambda m, object, thing: {"rack": 9.0, "anvil": 8.0, "shelf": 7.0, "house": 6.0}.get(name(thing), 0.0))
+    monkeypatch.setattr(m, "tried", lambda object: {m.ids["anvil"]: 1.0} if object == brick else {})
+    assert stock.anew("brick", ["doorstop", "hammer", "wall", "no thing"]) == ["shelf", "house", "hammer"]
+
+
+def test_who_was_asked_again_goes_on_with_the_pairs_not_yet_marked(stock, teachers):
+    stock.keep("stock again", {"brick": ["hat", "doorstop"], "stone": ["hat", "coffee table"]})
+    stock.keep("tried long", {"brick": {"doorstop": 3.0}, "stone": {}})
+    stock.mark(Path("long.gguf"), None, False, True)
+    assert teachers.asked == [("brick", "hat"), ("stone", "hat"), ("stone", "coffee table")]
+    assert stock.kept("tried long") == {"brick": {"doorstop": 3.0, "hat": -2}, "stone": {"hat": -2, "coffee table": 7}}
+    stock.keep("tried long", {"brick": {"doorstop": 1.5, "hat": -2}, "stone": {"hat": -2, "coffee table": 7}})
+    stock.mark(Path("no.gguf"), "long", False, True)
+    assert teachers.asked[3:] == [("stone", "coffee table")]  # the second time a yes has to be a clear one
+
+
+def test_where_peoples_answers_lie_is_told_in_the_odds_of_the_judge(stock, monkeypatch):
+    """The three say of them what they said of the stock's pairs, one of which a guess of 0 gets on the mean, and the other one of 3."""
+    stock.TRIED.write_text("brick\thouse:0.0/0.0/0.0\tdoorstop:3.0/6.0/9.0\n", encoding="utf-8"), monkeypatch.setattr(sys.modules["build_creative"], "TRIED", stock.TRIED)
+    m = stock.memory()
+    monkeypatch.setitem(m.about, "tried", [-1.0, 2 / 3])  # on the scale of the three these two are -1 and 1
+    key = [{"object": o, "from": [[s, 0] for s in sources]} for o, sources in (("stone", ["people"]), ("stone", ["thinker"]), ("hat", ["people", "thinker"]))]
+    marks = [(0.0, 0.0, 0.0), (1.0, 2.0, 3.0), (3.0, 6.0, 9.0)]
+    monkeypatch.setattr(stock.blind_rating, "marked", lambda part, by: (key, [[(0.0, row[n]) for row in marks] for n in range(3)]))
+    got = stock.beside_people("both")
+    assert got["odds on the mean by who said it"] == pytest.approx({"people": 1.5, "thinker": 2.0}) and got["people, by object"] == pytest.approx({"stone": 0.0, "hat": 3.0})
+    mean, steep = got["their odds on the mean, and how steeply the share of them rises that is less sure"]
+    assert mean == pytest.approx(1.5) and steep == pytest.approx(math.pi / math.sqrt(3) / 1.5)
+
+
+def test_how_often_people_find_what_they_name_original_is_told_by_what_the_judge_says(stock, monkeypatch):
+    """Of eight things for which the judge says 1 seven are above the mean, of eight for which it says 0 three, and the objects of the reading are left out."""
+    m = stock.memory()
+    names = sorted(m.texts[t] for t in m.things if t != m.find("brick"))[:16]
+    high = [*[True] * 7, False, *[True] * 3, *[False] * 5]
+    monkeypatch.setattr(stock, "KEPT", {"brick", "stone"}), monkeypatch.setattr(stock, "OBJECTS", ["stone"])
+    monkeypatch.setattr(stock, "ratings", lambda unseen=False: [] if unseen else [("brick", w, 5.0 if up else 1.0) for w, up in zip(names, high)] + [("stone", "hat", 1.0)])
+    monkeypatch.setattr(stock, "named_by", lambda answer, ids: answer)
+    monkeypatch.setattr(stock.uses, "new", lambda m, object, thing: float(names.index(m.texts[thing]) < 8))
+    got = stock.beside_the_mean()
+    assert got["objects, things"] == [1, 16] and got["above the mean"] == 0.625
+    start, steep = got["odds where the judge says 0, and how steeply they rise"]
+    assert [1 / (1 + math.exp(-x)) for x in (start, start + steep)] == pytest.approx([3 / 8, 7 / 8], abs=0.01)
 
 
 # ---- are its ideas as good as people's

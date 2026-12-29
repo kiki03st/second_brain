@@ -8,7 +8,7 @@ import pytest
 
 from brain import DATA_DIR
 from brain.__main__ import main
-from brain.calc.creative import phrases
+from brain.calc.creative import phrases, uses
 from brain.calc.creative.memory import INDEX, LAYOUT, SCHEMA, Memory, blob, unit
 
 
@@ -16,6 +16,12 @@ from brain.calc.creative.memory import INDEX, LAYOUT, SCHEMA, Memory, blob, unit
 def no_tastes(monkeypatch):
     """The small worlds of the tests have a few directions of meaning, and the tastes that come along are for three hundred."""
     monkeypatch.setattr(phrases, "TASTES", {})
+
+
+@pytest.fixture(autouse=True)
+def small_people(monkeypatch):
+    """In the small worlds of the tests little speaks for any use, and no more for those that people have."""
+    monkeypatch.setattr(uses, "PEOPLES", (0.0, 1.0))
 
 
 @pytest.fixture

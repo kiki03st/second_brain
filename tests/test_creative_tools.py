@@ -591,23 +591,28 @@ def test_how_easily_anything_does_as_a_thing_is_its_mean_over_the_objects_with_m
     assert all(easy[t] == pytest.approx((x - middle) / wide, abs=1e-3) for t, x in zip(m.things, mean)) and easy[m.find("wall")] > 1 > 0 > easy[m.find("cake")]
 
 
+def agreed(marks):
+    return list(map(build_creative.together(marks), marks))
+
+
 def test_a_third_rater_counts_as_much_as_the_second():
     marks = [[1, 10, 6], [3, 30, 2], [2, 20, 4], [-1], [-5]]
     third = [6, 2, 4, 10, 18]  # of the last two it was not asked, and what it says falls by two for every one of the first
     scaled = lambda column: [(y - statistics.fmean(column)) / statistics.pstdev(column) for y in column]
     mean = [statistics.fmean(x) for x in zip(scaled([1, 3, 2, -1, -5]), scaled([10, 30, 20, -10, -50]), scaled(third))]
-    assert build_creative.agreed(marks) == pytest.approx([x / statistics.pstdev(mean) for x in mean])
-    assert build_creative.agreed([[1], [3], [2]]) == pytest.approx(scaled([1, 3, 2]))
+    assert agreed(marks) == pytest.approx([x / statistics.pstdev(mean) for x in mean])
+    assert agreed([[1], [3], [2]]) == pytest.approx(scaled([1, 3, 2]))
 
 
 def test_what_two_raters_say_is_put_together_each_on_a_scale_of_its_own():
     """The second says ten times as much as the first, and is only asked about what the first likes."""
     marks = [[1, 10], [3, 30], [2, 20], [-1], [-5]]
-    got = build_creative.agreed(marks)
+    got = agreed(marks)
     assert statistics.fmean(got) == pytest.approx(0) and statistics.pstdev(got) == pytest.approx(1)
     assert got == pytest.approx([k * m for m in (1, 3, 2, -1, -5) for k in [1 / statistics.pstdev((1, 3, 2, -1, -5))]])  # their mean is 0
-    split = build_creative.agreed([[1, 30], [3, 10], [2, 20], [-1], [-5]])
+    split = agreed([[1, 30], [3, 10], [2, 20], [-1], [-5]])
     assert split[0] == pytest.approx(split[1]) and split[3] != pytest.approx(got[3])
+    assert build_creative.together(marks)([4, 40]) == pytest.approx(4 / statistics.pstdev((1, 3, 2, -1, -5)))  # the scale holds for marks of other things, too
 
 
 @pytest.fixture
@@ -618,25 +623,23 @@ def same_judge(monkeypatch):
     return marks
 
 
-def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_path, monkeypatch, same_judge):
+def test_what_is_known_by_heart_has_the_odds_of_a_guess_that_would_get_such_marks(memory_file, tmp_path, monkeypatch, same_judge):
+    """Of what the judge was not taught the marks rise ten times as fast as its guesses. So ten more is one more in its odds, whoever gets it."""
     monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
-    build_creative.TRIED.write_text("# marks\nbrick\thouse:-3.0\tdoorstop:4.0/1.0\twall:1.0/-2.0\tnothing known:5.0\nunknown\twall:1.0\nstone\twall:2.0/3.0\that:-1.0\n", encoding="utf-8")
-    db = sqlite3.connect(memory_file)
-    build_creative.tried(SimpleNamespace(path=memory_file, db=db), Memory(memory_file))
     m = Memory(memory_file)
-    brick, stone = m.find("brick"), m.find("stone")
-    known = {(o, t): y for o in (brick, stone) for t, y in m.tried(o).items()}
-    assert {m.texts[t] for o, t in known if o == brick} == {"house", "doorstop", "wall"}
-    guess = [uses.guessed(m, o, t) for o, t in known]
-    assert statistics.fmean(known.values()) == pytest.approx(statistics.fmean(guess), abs=1e-2) and statistics.pstdev(known.values()) == pytest.approx(statistics.pstdev(guess), abs=1e-2)
-    say = lambda name: uses.odds(m, brick, m.find(name))
-    assert say("doorstop") > say("wall") > say("house") and say("doorstop") == known[brick, m.find("doorstop")]
-    first, theirs = min(brick, stone), [{o for o, *_ in marks} for marks in same_judge[-1]]
-    trust, start = statistics.linear_regression(*zip(*((uses.guessed(m, o, t), y) for (o, t), y in known.items() if o == first)))  # told by an object the judge was not taught by
-    assert theirs[2] == {brick, stone} - {first} and same_judge[-1][:2] == build_creative.teaching(m)["works"][:2]
-    assert say("hat") == pytest.approx(start + trust * uses.guessed(m, brick, m.find("hat")), abs=1e-3)  # nobody was asked about that
-    cake = m.find("cake")
-    assert uses.odds(m, cake, m.find("hat")) == uses.guessed(m, cake, m.find("hat"))  # nor of anything a cake might do as
+    first, second = sorted((m.find("brick"), m.find("stone")))
+    odds = {(o, t): uses.guessed(m, o, m.find(t)) for o in (first, second) for t in ("house", "doorstop", "wall")}
+    odds[second, "wall"] += 0.7
+    rows = [m.texts[o] + "".join(f"\t{t}:{7 + 10 * x:.6f}" for (who, t), x in odds.items() if who == o) for o in (first, second)]
+    build_creative.TRIED.write_text("# marks\nunknown\twall:1.0\n" + "\tnothing known:5.0\n".join(rows) + "\n", encoding="utf-8")
+    build_creative.tried(SimpleNamespace(path=memory_file, db=sqlite3.connect(memory_file)), Memory(memory_file))
+    m = Memory(memory_file)
+    assert {(o, m.texts[t]): y for o in (first, second) for t, y in m.tried(o).items()} == pytest.approx(odds, abs=1e-3)
+    assert all(uses.odds(m, o, m.find(t)) == pytest.approx(x, abs=1e-3) for (o, t), x in odds.items())
+    theirs = [{o for o, *_ in marks} for marks in same_judge[-1]]
+    assert theirs[2] == {second} and same_judge[-1][:2] == build_creative.teaching(m)["works"][:2]
+    hat, cake = m.find("hat"), m.find("cake")
+    assert uses.odds(m, first, hat) == uses.guessed(m, first, hat) and uses.odds(m, cake, hat) == uses.guessed(m, cake, hat)  # nobody was asked about that
 
 
 def test_the_judge_is_taught_by_the_stock_too(memory_file, tmp_path, monkeypatch):

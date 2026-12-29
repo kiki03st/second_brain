@@ -4,32 +4,46 @@
     python bench/creative_stock.py mark MODEL.gguf       a model marks all of them, or with --own only what the thinker would say or might
     python bench/creative_stock.py mark MODEL.gguf --of FIRST    each of the others those that the first says yes to
     python bench/creative_stock.py table                 writes the table anew: build the memory again
+    python bench/creative_stock.py people LIST           where people's own answers in a blind list lie beside it, to runs/creative/stock.json: PEOPLES and FRESH in `uses`
+    python bench/creative_stock.py pairs --again         and what else then? `mark` with --again asks that, the first of all, the others
+                                                         of what the first says a clear yes to; then `table` and the memory once more
 
 The judge of use learned from marks for other objects, and what it finds best out of hundreds holds its mistakes, too (the fifteenth
 round of docs/bench/creativity_criteria.md). People know from handling a brick what it does as. So for common objects the engine has it by
 heart: for each what the thinker might say, what the judge is surest of, and what simulated people say. The objects are chosen by how many
-texts say that they served as something, and no test had a say in it.
+texts say that they served as something, and no test had a say in it. The judge learns from these marks and is a better one then. So it
+is asked again, for things nobody was asked about that it is sure of and that people would find more original than what they say themselves.
 
 Needs numpy, and `mark` llama-cpp-python. What the models said stays in .cache/creative/test/model until `table`.
 """
 
 import argparse
 import collections
+import json
+import math
 import random
+import statistics
 import sys
 import time
 import zipfile
+from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+import numpy as np
+
+import blind_rating
 import cr_data
 import creative_model
-from build_creative import TRIED, noun_senses
+from build_creative import TRIED, noun_senses, said_of, together
+from creative_answers import KEPT, ratings
+from creative_answers import thing as named_by
+from creative_good import OBJECTS
 from creative_teachers import ASKED, keep, kept
-from run_creative import memory
+from run_creative import OUT, memory, rounded
 
 import brain.create as create
 from brain.calc.creative import uses
@@ -45,7 +59,8 @@ TOLD, CLEAR = 40, 4.4  # texts that say what it served as, and how clearly one p
 STRICT, LOOSE = 0.8, 0.55  # how sure the judge is of what the thinker says, and of what it might say
 BEST, NEXT, SUREST, SAID, CROWD, EACH = 14, 18, 14, 44, 40, 5  # so many of each kind, the last from so many simulated people with so many ideas each
 OWN = BEST + NEXT  # what the thinker would say and what it might stands first in a pool, and is no more than this
-YES = 0.0  # the odds from which on the first model is said to approve
+YES, CLEARLY = 0.0, 2.0  # the odds from which on the first model is said to approve, and to approve clearly
+MORE = 40  # things a second round asks about that the first did not
 RATERS = ("gemma-4-E4B_q4_0-it", "Ministral-3-8B-Instruct-2512-Q4_K_M", "SmolLM3-Q4_K_M")
 NOTICE = (
     "# How sure three small language models are that the object would do as the thing, in odds: Gemma 4 E4B, and Ministral 3 8B and SmolLM3 3B of\n"
@@ -93,21 +108,33 @@ def pool(object: str) -> list[str]:
     return list(dict.fromkeys([m.texts[t] for t in own] + [thing for thing, _ in crowd.most_common(SAID)]))
 
 
-def pairs(n: int) -> None:
-    names = objects(n)
+def anew(object: str, before: Sequence[str]) -> list[str]:
+    """Of what people would find more original than their mean answer: what the judge is surest of by now and nobody was asked about,
+    and what stood in the pool before but was not for the thinker."""
+    m = memory()
+    o = m.find(object)
+    original = {t for field in uses.fields(m, o).values() for t in field if m.texts[t] not in UNSAID and uses.new(m, o, t) > 0}
+    others = sorted((t for t in original if t not in m.tried(o)), key=lambda t: -uses.guessed(m, o, t))[:MORE]
+    return list(dict.fromkeys([m.texts[t] for t in others] + [thing for thing in before[OWN:] if m.ids.get(thing) in original]))
+
+
+def pairs(n: int, again: bool) -> None:
+    before = kept("stock")
+    names = list(before) if again else objects(n)
     with ProcessPoolExecutor(4) as workers:
-        out = dict(zip(names, workers.map(pool, names, chunksize=5)))
-    keep("stock", out)
+        out = dict(zip(names, workers.map(anew, names, before.values(), chunksize=5) if again else workers.map(pool, names, chunksize=5)))
+    keep("stock again" if again else "stock", out)
     print(f"{len(out)} objects with {sum(map(len, out.values()))} things wait to be marked")
 
 
-def mark(path: Path, of: str | None, own: bool) -> None:
-    name, asked = f"tried {path.stem}", {object: things[:OWN] if own else things for object, things in kept("stock").items()}
+def mark(path: Path, of: str | None, own: bool, again: bool = False) -> None:
+    name, asked = f"tried {path.stem}", {object: things[:OWN] if own else things for object, things in kept("stock again" if again else "stock").items()}
     if of:
-        first = kept(f"tried {of}")
-        asked = {object: [t for t in things if first[object].get(t, YES) > YES] for object, things in asked.items() if object in first}
+        first, least = kept(f"tried {of}"), CLEARLY if again else YES
+        asked = {object: [t for t in things if first[object].get(t, least) > least] for object, things in asked.items() if object in first}
     marks = kept(name)
-    left = [object for object, things in asked.items() if things and object not in marks]
+    asked = {object: [t for t in things if t not in marks.get(object, {})] for object, things in asked.items()}
+    left = [object for object, things in asked.items() if things]
     model, began, done = creative_model.Model(path) if left else None, time.time(), 0
     for some in (left[k : k + 5] for k in range(0, len(left), 5)):
         both = [(object, thing) for object in some for thing in asked[object]]
@@ -115,7 +142,7 @@ def mark(path: Path, of: str | None, own: bool) -> None:
             marks.setdefault(object, {})[thing] = round(creative_model.odds(expects), 3)
         keep(name, marks)
         done += len(both)
-        print(f"{len(marks)} of {len(asked)} objects, {(time.time() - began) / done:.3f} s a pair", flush=True)
+        print(f"{done} of {sum(map(len, asked.values()))} pairs, {(time.time() - began) / done:.3f} s a pair", flush=True)
 
 
 def table(first: str, *others: str) -> None:
@@ -131,23 +158,63 @@ def table(first: str, *others: str) -> None:
     print(f"{TRIED.name}: {len(rows)} objects, {sum(map(len, ours.values()))} things, {all_} marked by all")
 
 
+def beside_people(part: str) -> dict:
+    """The odds of the judge that people's own answers in a blind list have by the marks of the three, and how steeply the share of them rises
+    that is less sure: that of a logistic curve as wide as they are."""
+    (key, raters), (start, steep) = blind_rating.marked(part, RATERS), memory().about["tried"]
+    of, by = together(list(said_of(memory()).values())), collections.defaultdict(lambda: collections.defaultdict(list))
+    for n, k in enumerate(key):
+        for source in {s for s, _ in k["from"]}:
+            by[source][k["object"]].append((of([marks[n][1] for marks in raters]) - start) / steep)
+    theirs = [x for row in by["people"].values() for x in row]
+    return {
+        "a mark of the three on one scale, for a guess of nothing and for one more in its odds": [start, steep], "objects, answers of people": [len(by["people"]), len(theirs)],
+        "their odds on the mean, and how steeply the share of them rises that is less sure": [statistics.fmean(theirs), math.pi / math.sqrt(3) / statistics.pstdev(theirs)],
+        "odds on the mean by who said it": {s: statistics.fmean(x for row in rows.values() for x in row) for s, rows in by.items()},
+        "people, by object": {o: statistics.fmean(row) for o, row in sorted(by["people"].items())},
+    }
+
+
+def beside_the_mean() -> dict:
+    """How often people found a thing that they named more original than their mean answer, by what the judge of that says. Told by objects from
+    whose marks it did not learn, and not by those of the sixteenth round."""
+    m, named = memory(), collections.defaultdict(lambda: collections.defaultdict(list))
+    middle = collections.defaultdict(list)
+    for object, answer, mark in [*ratings(), *ratings(True)]:
+        if object in KEPT and object not in OBJECTS:
+            middle[object].append(mark)
+            if (t := m.ids.get(named_by(answer, m.ids))) in m.things and m.texts[t] != object:
+                named[object][t].append(mark)
+    rows = [(uses.new(m, m.find(o), t), statistics.fmean(marks) > statistics.fmean(middle[o])) for o, things in named.items() for t, marks in things.items()]
+    steep, start = creative_model.weights(np.array([[x] for x, _ in rows]), np.array([float(y) for _, y in rows]))
+    return {"objects, things": [len(named), len(rows)], "above the mean": statistics.fmean(y for _, y in rows), "odds where the judge says 0, and how steeply they rise": [start, steep]}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     steps = parser.add_subparsers(dest="step", required=True)
-    steps.add_parser("pairs").add_argument("n", type=int, nargs="?", default=800)
+    lists = steps.add_parser("pairs")
+    lists.add_argument("n", type=int, nargs="?", default=800)
+    lists.add_argument("--again", action="store_true", help="for the same objects what the judge, taught by the first marks, is sure of")
     asks = steps.add_parser("mark")
     asks.add_argument("model", type=Path)
     asks.add_argument("--of", metavar="FIRST", help="only what this model says yes to, by its file's name without .gguf")
     asks.add_argument("--own", action="store_true", help="only what the thinker would say or might say")
+    asks.add_argument("--again", action="store_true", help="the second list")
     writes = steps.add_parser("table")
     writes.add_argument("raters", nargs="*", default=RATERS, metavar="RATER", help="the first and the others, by their files' names without .gguf")
+    steps.add_parser("people").add_argument("list", help="a blind list with answers of people that the three have marked")
     args = parser.parse_args()
     if args.step == "pairs":
-        pairs(args.n)
+        pairs(args.n, args.again)
     elif args.step == "mark":
-        mark(args.model, args.of, args.own)
-    else:
+        mark(args.model, args.of, args.own, args.again)
+    elif args.step == "table":
         table(*args.raters)
+    else:
+        got = rounded({"works": beside_people(args.list), "original": beside_the_mean()})
+        (OUT / "stock.json").write_text(json.dumps(got, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(got, indent=1))
     return 0
 
 

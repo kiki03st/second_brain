@@ -49,9 +49,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         other = memory.ids[idea.thing]
         sure, name = uses.sure(memory, x, other), one(memory, other)
         put("serves", f"would {it} make a good {memory.texts[other]}?" if countable(memory, other) == "one" else f"could one use {it} as {name}?", (other,), sure,
-            works=sure, new=idea.worth)
+            works=sure, new=uses.worth(memory, x, other))
         for w in some(rng, little, 1):
-            put("serves who", f"could {one(memory, w)} use {it} as {name}?", (other, w), 0.8 * sure, works=sure, new=idea.worth)
+            put("serves who", f"could {one(memory, w)} use {it} as {name}?", (other, w), 0.8 * sure, works=sure, new=uses.worth(memory, x, other))
     if countable(memory, x) == "one":
         for b in known(memory, named("built")):
             if b != x:

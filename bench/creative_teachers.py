@@ -6,15 +6,14 @@
 
 The judge had learned from two larger language models. Whoever picks the best out of hundreds by a judge picks the mistakes of the
 judge, too, and raters who had taught it nothing saw them (the fourteenth round of docs/bench/creativity_criteria.md). So most of
-what the small ones are asked is what the thinker itself would say, easy to please or strict, and what simulated people would say.
-Nobody had been asked about these objects, and no test has them.
+what the small ones are asked is what the thinker itself would say, and what simulated people would say. When the table was made the
+thinker had a fixed bar and was asked with a low one and with a high one. Nobody had been asked about these objects, and no test has them.
 
 Needs numpy, and `mark` llama-cpp-python. What the models said stays in .cache/creative/test/model.
 """
 
 import argparse
 import collections
-import dataclasses
 import json
 import random
 import statistics
@@ -39,7 +38,7 @@ from brain.calc.creative.think import soft
 from brain.calc.creative.words import UNSAID
 
 ASKED = "works, the idea last"  # what stands before the idea is the same for all things of an object and is read once
-STRICT, FIRST = (0.6, 0.75, 0.8, 0.85, 0.9), 9  # how sure the thinker has to be, and how many ideas it is asked for each time
+FIRST = 20  # ideas of the thinker
 PEOPLE, EACH = 6, 2  # simulated people, and how many ideas each of them has
 ANY, BEST, DRAWN, AROUND = 40, 12, 14, 8  # things of all kinds: how many, of these from the best sixty, as they come to mind, from all that could come to mind
 MADE, GROWN = ({6}, 4.2), ({13, 17, 20, 27}, 4.6)  # WordNet's fields of artifacts, and of food, natural things, plants and substances, and how clearly one pictures them
@@ -87,8 +86,7 @@ def said(object: str) -> list[str]:
     """What the thinker would say, and what simulated people would."""
     m, out = memory(), []
     o = m.find(object)
-    for strict in STRICT:
-        out += uses.imagine(m, o, dataclasses.replace(IDEAL, strict=strict), enough=FIRST)
+    out += uses.imagine(m, o, IDEAL, enough=FIRST)
     for n in range(PEOPLE):
         rng = random.Random(f"policy {object} {n}")
         out += uses.imagine(m, o, person(rng), rng=rng, enough=EACH)

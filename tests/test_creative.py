@@ -309,13 +309,26 @@ def test_uses_come_best_first_and_never_name_the_object_itself(memory):
     assert all(w == sorted(w, reverse=True) for w in worth.values())
 
 
-def test_a_use_has_to_work_and_the_best_of_what_works_is_said(memory, monkeypatch):
-    brick = memory.find("brick")
+def test_to_people_a_use_has_to_work_and_the_best_of_what_works_is_said(memory, monkeypatch):
+    brick, rng = memory.find("brick"), random.Random(1)
+    monkeypatch.setattr(uses, "TASTE", 0.0)
     monkeypatch.setattr(uses, "works", lambda m, object, thing: float(m.texts[thing] != "hat"))
     monkeypatch.setattr(uses, "worth", lambda m, object, thing, new: {"hat": 0.9, "paperweight": 0.8}.get(m.texts[thing], 0.1))
-    ideas = uses.imagine(memory, brick, IDEAL)
-    assert "hat" not in [i.thing for i in ideas]
-    assert next(i.thing for i in ideas if i.way == "people") == "paperweight"
+    among = [memory.find(w) for w in ("anvil", "hat", "paperweight", "wall")]
+    assert [i.thing for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.5, hold=0.0), 40, rng, among=among)][0] == "paperweight"
+    assert "hat" not in [i.thing for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.5, hold=0.0), 40, rng)]
+
+
+def test_the_thinker_weighs_how_well_an_idea_works_against_how_original_it_is(memory, monkeypatch):
+    brick = memory.find("brick")
+    apt, new = {"hat": 0.3, "paperweight": 0.8, "anvil": 1.0}, {"hat": 0.9, "paperweight": 0.8, "anvil": 0.1}
+    for name, table in (("sure", apt), ("original", new)):
+        monkeypatch.setattr(uses, name, lambda m, object, thing, table=table: table.get(m.texts[thing], 0.0))
+    among = [memory.find(w) for w in ("anvil", "hat", "paperweight", "wall")]
+    says = lambda enough, *cut: [i.thing for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.05, hold=0.0), enough=enough, cut=cut, among=among)]
+    assert says(1) == ["paperweight"] and says(9) == ["paperweight", "hat", "anvil"]  # a wall is worth nothing
+    assert says(3, "works") == ["hat", "paperweight", "anvil"] and says(3, "new") == ["anvil", "paperweight", "hat"]
+    assert [i.worth for i in uses.imagine(memory, brick, Mind(reach=10**9, strict=0.05, hold=0.0), among=among)] == pytest.approx([0.64, 0.27, 0.1])
 
 
 def test_what_people_said_about_the_object_itself_is_left_out(memory):
@@ -417,13 +430,15 @@ def test_a_kind_of_the_object_is_no_new_use(memory):
     assert not itself("hat", "chat") and not itself("sandbox", "sand") and not itself("bulb", "box")
 
 
-def test_an_idea_that_was_picked_is_said_with_less_certainty_than_the_judge_has(memory):
-    brick, stated, found = memory.find("brick"), [], []
-    for idea in uses.imagine(memory, brick, IDEAL):
-        stated.append(uses.sure(memory, brick, memory.ids[idea.thing]))
-        found.append(uses.works(memory, brick, memory.ids[idea.thing]))
-    odds = lambda p: math.log(p / (1 - p))
-    assert [odds(a) - odds(b) for a, b in zip(found, stated)] == pytest.approx([uses.OVERRATED] * len(found)) and uses.OVERRATED > 0
+def test_how_sure_and_how_original_a_use_is_is_said_beside_the_answers_of_people(memory, monkeypatch):
+    brick, anvil = memory.find("brick"), memory.find("anvil")
+    odds, new = uses.odds(memory, brick, anvil), uses.new(memory, brick, anvil)
+    monkeypatch.setattr(uses, "PEOPLES", (odds, 0.5))
+    assert uses.sure(memory, brick, anvil) == 0.5  # half of what people say is less sure
+    monkeypatch.setattr(uses, "PEOPLES", (odds - 2.0, 0.5))
+    assert uses.sure(memory, brick, anvil) == pytest.approx(soft(1.0))
+    start, steep = uses.FRESH
+    assert uses.original(memory, brick, anvil) == pytest.approx(soft(start + steep * new)) and start > 0 < steep  # what people name is above the mean more often than not
 
 
 def test_a_thing_with_a_common_word_needs_more_to_speak_for_it(memory):
@@ -494,7 +509,7 @@ def test_one_use_pulls_the_next_harder_than_one_word_of_ten_does_the_next(memory
     seen = []
     for module in (uses, apart):
         monkeypatch.setattr(module, "think", lambda task, *_: seen.append(task) or [])
-    uses.imagine(memory, memory.find("brick"), Mind())
+    uses.imagine(memory, memory.find("brick"), Mind(), 1, random.Random(1))
     apart.name(memory, Mind())
     assert seen[0].pull == uses.PULL > PULL and seen[1].pull is None
 

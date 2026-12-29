@@ -602,10 +602,10 @@ def print_uses(memory: Memory, args, asked: list[Asked], cut: Collection[str], b
     ideas = said(math.inf)
     if blank and ideas:  # a weak search gets as long as the whole one took for as many
         ideas = said(filled(ideas[-1].time, blank, None if args.person is None else random.Random(f"empty turns {args.person}")))
-    print(many(ideas))
+    print(many(ideas) + ("  쓸모는 사람들의 답 가운데 이보다 덜 통할 몫이고, 독창성은 사람들이 보통 답보다 새롭다고 볼 확률입니다" if ideas else ""))
     for n, idea in enumerate(ideas, 1):
         thing = memory.ids[idea.thing]
-        print(f"  {n}  {named(memory, thing)}  될 확률 {uses.sure(memory, object, thing):.2f}  독창성 {idea.new:+.1f}  {because(memory, object, name, idea)}")
+        print(f"  {n}  {named(memory, thing)}  쓸모 {uses.sure(memory, object, thing):.2f}  독창성 {uses.original(memory, object, thing):.2f}  {because(memory, object, name, idea)}")
 
 
 def print_like(memory: Memory, args, asked: list[Asked], cut: Collection[str]) -> None:

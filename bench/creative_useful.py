@@ -29,7 +29,7 @@ import statistics
 import sys
 from collections.abc import Callable, Collection, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
@@ -46,14 +46,11 @@ from run_creative import IDEAL, OUT, centred, correlation, memory, rounded, slop
 import cr_data
 
 from brain.calc.creative import uses
-from brain.calc.creative.think import Mind, Task, think
 
 FIRST = ("brick", "fork", "paperclip", "towel")  # what was looked at before the criteria were written
 TO_SEVEN = ("frisbee", "bubble wrap")  # the scale of these goes up to 7, that of all others up to 5
 HEARD = ("belt", "stick", "tape")  # of these the judge had learned what the two language models said, of the twelve others not
-ASKS = {  # how sure the thinker has to be that an idea works, and whether it notices how new it is
-    "the thinker": (IDEAL, True), "without asking whether it works": (replace(IDEAL, strict=0.0), True), "without asking whether it is new": (IDEAL, False),
-}
+ASKS = {"the thinker": (), "without asking whether it works": ("works",), "without asking whether it is new": ("new",)}  # what it leaves out of account
 mean = statistics.fmean
 
 
@@ -179,15 +176,9 @@ def measure_raters(where: Mapping[Cell, Named]) -> dict:
 
 
 def pick(job: tuple[str, tuple[int, ...]]) -> dict[str, list[int]]:
-    """What it says when just these come to its mind, each as easily as the others."""
+    """What the thinker says when just these come to its mind, each as easily as the others."""
     (object, things), m = job, memory()
-    o = m.find(object)
-
-    def says(mind: Mind, notices: bool) -> list[int]:
-        task = Task({"told": dict.fromkeys(things, 1.0)}, lambda t: uses.worth(m, o, t, notices), lambda a, b: uses.like(m, a, b), works=lambda t: uses.works(m, o, t))
-        return [x.word for x in think(task, mind, enough=TOP) if x.said]
-
-    return {k: says(*asks) for k, asks in ASKS.items()}
+    return {k: [m.ids[x.thing] for x in uses.imagine(m, m.find(object), IDEAL, enough=TOP, cut=cut, among=things)] for k, cut in ASKS.items()}
 
 
 def measure_picks(pool, where: Mapping[Cell, Named], given: Mapping[Cell, Sequence[Marked]]) -> dict:
