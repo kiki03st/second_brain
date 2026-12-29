@@ -2501,6 +2501,8 @@ which are the same. The change stays in the engine only if N1 is met and none of
 before. Otherwise the engine goes back to the memory and the strictness of the eleventh round. If N2, N3 or N4 is missed, it is
 written down as missed. After that nothing the engine says is changed any more in this work.
 
+(Later: this rule was given up for the sixteenth round, see there. The four that were missed since the eleventh round stay missed.)
+
 **What I know of these already.** They were measured with the engine of 9c990d6 before this was written
 (`runs/creative/again.json`), each on the same answers as in the eleventh round:
 
@@ -2563,6 +2565,8 @@ its interval ends 0.002 below 0.
 
 N1 is met and no other yardstick broke, so the new judge stays in the engine. Nothing the engine says is changed any more.
 
+(Later: it was changed again in the sixteenth round.)
+
 By rater (`rerated_unmet.json`, `rerated_both.json`). The mean of the three that had taught nothing decides. The two teachers are
 no criterion:
 
@@ -2604,3 +2608,526 @@ What the numbers say, and what they do not:
 0.56, and 0.36, 0.39, 0.46 and 0.50 of them work. For what simulated people say 1.9 would fit. The order that the judge gives goes
 with the three raters by 0.74 for the things of the fixed list (rank correlation), by 0.65 for what simulated people say and by
 0.19 for what the thinker picked, where the judge is sure of everything.
+
+## Sixteenth round: uses as good as people's, eight more kinds of answers, drawings and tunes
+
+Written before any of the questions below was read and before any of the raters was asked. The engine is that of commit 1ed6ba6,
+the bench that of the commit that holds this text.
+
+**Why.** Two things stood open. The first is depth: of what the thinker says for an object fewer things work than of what people
+say (0.38 for 0.58 on eleven objects), and four criteria since the eleventh round were missed, W2, W3, P4 and N4. The second is
+breadth. Fifteen rounds were about five tasks, new uses, likenesses, the word that goes with three others, words far apart and
+first words. Nobody would call that all of creativity. The test most used for it, Torrance's, asks people to ask, to guess
+causes, to guess what would follow, to make a product better, to find unusual uses and unusual questions, to suppose something
+that cannot be, and to make pictures out of given lines. Of all this the engine could do one thing.
+
+**A rule is given up.** The fifteenth round ended with the words "After that nothing the engine says is changed any more in this
+work". That was to keep me from changing it until some test is passed by luck. It is changed here again. What stands against
+luck now is this. Every criterion is asked once. The engine has never been put the questions for the sentences, the beginnings
+of the drawings and the bars for the tunes, but for two slips that are told below. None of the raters that count was ever asked
+about the objects for the uses, and these raters taught the engine nothing. The judges of the drawings and of the tunes were at
+hand while I chose, so what is new there are the questions and people's answers to them. What was missed stays missed. Where a
+question is asked anew in a milder form it says so.
+
+**What the engine can do now.** Everything goes the one way of `think`: search, judge, value, switch.
+
+| | the question | how it is answered | in Torrance's test |
+|---|---|---|---|
+| `so` | things that are huge, soft, loud | 6 frames: the thing itself, somebody's, a part of it, made of or full of others, an idea or a feeling | |
+| `next` | "It started raining and …" | 26 frames: who comes, what falls out, what it turned into, what is found, swapped, dreamt or not allowed | |
+| `whatif` | no more sleep; half as much light; cats that can talk; a moon of cheese | 103 frames: what nobody does any more, who is out of work, what is used instead, sold, hoarded, forgotten, painted from memory | guessing consequences, just suppose |
+| `ask` | questions about a pencil | 16 frames: who, how, how many, is it alive, would it float in soup | asking, unusual questions |
+| `why` | the stars go out one by one | 75 frames: what brings such things about, whose trick, wish, bet, trade or spell it is, whom one likes and what for | guessing causes |
+| `improve` | a better umbrella; less litter in the parks | 83 frames: made of, folded into, crossed with, for whom, and for a purpose how it is served, what does the like elsewhere, what is trained, dressed up or bewitched for it, what could bring people to do it themselves, and what sets others to look for a way | product improvement |
+| `story` | a story with three given words | 9 plots | |
+| `poem` | a poem about a theme | 7 forms, six with rhymes and a haiku | |
+| `draw` | a picture out of given lines | 305 things from doodles of people, laid onto the lines and pulled along them | picture completion, picture construction, lines and circles |
+| `tune` | how a tune goes on after its first bar | thirteen ways of making a second bar out of the first | |
+
+- *The frames are by hand* (source: design): "a … was …ing my …", "nobody would … any more". What fills them, who does what with
+  what, what hangs on what, what belongs where, comes from the memory. The engine makes no sentence of its own beyond them.
+- *What texts tell of deeds and causes* is new in the memory: who does what to what out of web text (`deeds.tsv`, C4), what
+  brings what about (`causes.tsv`, CauseNet), how words end when they are said (`sounds.tsv`, the CMU dictionary), doodles
+  (`doodles.tsv`, Quick, Draw!), and which note follows which in three tune books of 1782 to 1903 (`tunes.tsv`).
+- *Two things that are said are alike* when their words are near in meaning. What was in the question does not count for that,
+  or every answer about litter would be like every other. Two that share four fifths of their words are the same. What wears an
+  answer down is every like one that was said, not the likest alone, and so does one said in the same frame. A second answer in
+  the same frame also has to make more sense than the first had to, by a seventh (source: design). Before that ten answers to a
+  purpose came in eight frames, three of them robots of one kind or another, now in nine or ten. On answers whose marks were
+  known this cost no sense over all kinds, and two answers are less alike for it.
+- *A purpose is said plainly* before it goes into a sentence, by a list of fourteen wordings: to "reduce the risk of" something
+  is to prevent it. And a design does not only say again what is wanted. Texts tell what is done to a thing, and of that what
+  serves the purpose is taken by lists (source: design): fires are smothered, snow is melted, burglars are chased to have fewer
+  burglaries, what is to be clean is scrubbed, whoever is to be helped is guided. Of the first 58 purposes of my own 45 have
+  such a deed.
+- *How a purpose is served* I wrote down looking at those 58 only: the lists say that who is to be warm is heated, and that who
+  guards, shields or hides something protects it. For a purpose they do not know the deeds of the like elsewhere are asked, and
+  there the engine knows less.
+- *Some things people have to do themselves.* Nobody else can save their money, read their books or become a blood donor for
+  them. A robot that does it makes little sense. So a purpose is also read for who is to do what: "increase the number of blood
+  donors" is for people to become blood donors. Twenty-seven frames say what could bring them to it, a game in which one earns
+  points, an escape room, a song, a contest between schools, a cartoon about a vampire who becomes an organ donor (source:
+  design).
+- *Ten frames would serve any purpose there is.* They set others to look for a way or spread what is known: a contest in which
+  children invent machines, a robot that tries out a new way every day, fortune cookies with tips, a lottery whose winners get
+  to choose how (source: design). The judges take them for nearly every purpose. So they would be the answer to every question,
+  and they say little about the purpose itself. Therefore only four of the ten come to mind for a purpose, by chance, and the
+  reading tells how many of the answers were of this kind.
+- `question` takes any of these in one's own words, in Korean or English, and finds the kind by the ways of asking.
+
+**How the sentences came about.** The makers were built on cues of my own (`tools/learn_frames.py` lists them, 20 to 62 for a
+kind and 6 to 26 more) and on the questions of the building part. Some 770 frames were tried. 325 are in use, the plots and the
+forms of poems among them. The others were dropped because small language models found too little sense in what they gave.
+16,487 phrases were marked for sense: all of them by Gemma 4 E4B, Phi-4-mini and SmolLM3 3B, and about 9,300 by Ministral 3 8B.
+7,288 were marked for originality, by Gemma, Ministral and Ocsai 2. Among them are the engine's own answers to the second set of
+cues. What is learned is how much three things speak for either, each judge having a start of its own: the clues of a phrase,
+its frame (`frames.tsv`) and what its words mean (`tastes.tsv`). For cues it never saw that tells sense by 0.43 on the mean over
+kinds and judges (0.25 to 0.75) and originality by 0.53 (-0.28 to 0.84) (r).
+
+- *What the words mean* came in last. The meaning of a word is a point in 300 directions. Every direction has a weight, and a
+  phrase gets the mean over its words, without those of grammar and those of the question. With the three teachers of then that
+  brought most for how it goes on (from 0.37 to 0.47 for sense) and for what is original in an explanation (from 0.35 to 0.48).
+  Twelve more clues from the words alone were tried, how concrete, how long, how much alike they are and the like. They brought
+  next to nothing.
+- *Where a yes begins.* Phi says yes to nearly everything, Gemma to nearly every story and poem. There a yes counts only from
+  the mark on that tells people's own answers best from spoilt ones, the same rule by which the raters are read below. These
+  marks were found on the building part. Ministral cannot tell the two apart in "how it goes on" and in poems and does not teach
+  these. This is all that people's answers have to do with the weights.
+- *A strict judge.* Before they taught anything, Phi and SmolLM3 were each asked in the place of a rater, on answers to the
+  building part. Phi put the engine about where Gemma had put it. SmolLM3 did not:
+
+  | makes sense, thinker minus people | so | how it goes on | what if | questions | why | designs | stories | poems |
+  |---|---|---|---|---|---|---|---|---|
+  | Phi, untaught | +0.06 | -0.30 | -0.16 | +0.08 | -0.05 | -0.27 | +0.07 | -0.02 |
+  | SmolLM3, untaught | -0.09 | -0.41 | -0.38 | -0.15 | -0.44 | -0.60 | -0.23 | -0.02 |
+
+  So a judge can be strict and have a point. What it turned down in designs only said again what was wanted ("a genie in a
+  locket who saves energy"). In the round before OLMo had been that kind of rater. Therefore about 150 more frames were tried
+  with SmolLM3, Phi and Gemma on cues of my own. Of those that did no worse with SmolLM3 than what was there 17 came in. The
+  others of them said the same again in other words (a curse, a magic wand, magic dust) or nothing (people would get used to
+  it). Designs got their *how*, and SmolLM3 marked all practice phrases, too. It teaches now, and nobody untaught is left to
+  rehearse with. What can be done is to leave one of the four out and ask that one. The table under *The sentences* below shows
+  what came out for three of them.
+- *What an answer is worth.* Nothing if it makes no sense, half if it does and is no more original than what people say on the
+  mean, all if it is more original as well: sure × (1 + original) / 2. Until the last day of this work the engine counted as
+  original what was more so than its own other phrases. That is not what is asked below. Now it is measured by what people say
+  on the mean, and for that people's answers to the building part were marked by the same judges, 80 to 160 for a kind. It
+  turned out that nine of ten of the engine's phrases are above people's mean anyway in every kind but things that are so (0.54
+  by Ocsai 2) and what if (0.85). There sense decides, not originality.
+- *How sure it has to be.* No longer one number for a kind. The thinker takes the strictest bar at which it still has as many
+  answers as are wanted, and never one below even odds (source: design). It was compared on 24 cues of my own with one number
+  for a kind, with a bar on sense alone, with one on being good, and with choosing all answers at once without ways. Choosing
+  without ways lost most sense, the others lay close together. Therefore the lists below ask for ten answers and no longer for
+  twenty: who may keep the best ten of what they thought of is compared with all that people said. For uses the same is done
+  with what a use is worth, see below.
+- *Purposes like those of the test.* With a strict judge the engine's designs for the building part did far worse than those for
+  my own purposes. Mine were things to be done with one's hands, clearing snow and cleaning a lake. The test asks for less
+  traffic, more recycling, fewer accidents. So 19 purposes of that kind of my own were added to the practice, and the
+  twenty-seven frames above came out of what the old ones lacked there: of 52 tried 27 were taken, by what Gemma, Phi and
+  SmolLM3 said of them. It was not enough. For purposes such as fewer accidents SmolLM3 still took one design in five, whatever
+  robot, genie or drone was to bring it about. 55 frames that would serve any purpose were tried on 43 purposes of my own, and
+  ten of them were taken.
+- *What kind of purpose it is.* A genie who helps somebody up the stairs passes for an answer. A genie who dissolves the traffic
+  of a city does not. So which frame makes sense depends on what is wanted, and every phrase for a purpose now carries whether
+  somebody is to be helped and where the purpose lies in the ten directions of meaning in which the purposes of practice differ
+  most. With some purposes and one of the four models left out at once, the ten best phrases for a purpose make sense to it in
+  0.84 of cases instead of 0.83 (SmolLM3 0.71 for 0.68, Phi 0.81 for 0.80, Gemma 0.92 for 0.90, Ministral 0.93 for 0.91). That
+  is little, and the same way for all four. In the other kinds of answers it brought nothing and was left out.
+- *What would explain anything.* Six of ten reasons for a riddle were of one kind: a wizard has put a spell on it, has mixed up
+  two spells, is practicing. Sixteen frames of that kind fit whatever is odd. As with the purposes four of them come to mind for
+  one riddle now, by chance. For the building part the answers make sense as often as before to the three models that were left
+  out of the teaching in turn.
+- *The questions of the building part were practiced on in the end.* Until then all marks were for phrases about cues of my own.
+  For eight purposes of the building part SmolLM3 finds sense in 0.34 of the phrases that name the whole purpose, for my own in
+  0.58. So the test's purposes are harder than mine, and 1,159 phrases about the questions of the building part were marked and
+  learned from like the others. The rehearsal below was made after that, so it flatters the engine a little. With one of the
+  eight purposes left out the other seven help next to nothing with it (0.79 for 0.78), so nobody should expect much of this. I
+  had also read these eight purposes and some of people's answers to them when I thought up the last frames, and the engine's
+  own answers to them beside SmolLM3's yes and no. Two faults that I saw there were mended: beasts were said to have soft
+  feathers that have none, and somebody had saved a dog from something harmless. The ten frames for any purpose, the kind of
+  purpose and the higher bar for a second answer in the same frame came out of what I saw there, too.
+- *Some frames that came in late* were not marked for originality any more. How original they are is told by their clues and
+  their words alone.
+- *Which frame comes first* is drawn by lot for every question, the same for the same question. Until shortly before this was
+  written it was the alphabet, and whoever asked for three answers always got the same three frames.
+
+*What was known of the test, and what was done about it.*
+
+- The collection was split into a building part and a part to be read once when it came in. The split (`bench/cr_kinds.py`) was
+  committed with the first state of the makers, 83c3e34, and is the same since. The names of the questions to be read were known
+  while the frames were written. Their answers were not, and nobody has read them here.
+- The engine was never run on them, with two exceptions. The poem command was tried on eight themes to see whether the articles
+  come out right, and two of the eight, childhood and joy, turned out to be among them. I had looked at two poems each. And the
+  command that puts every question to one word was tried with the Korean word for a clock, which is one of the four things to
+  ask about. I saw three questions about it. Nothing was changed for either.
+- Five entries of the table of deeds by hand were about food, money, reading, writing and balance, which the questions to be
+  read name. They were taken out before anything was learned.
+- Practice cues that came near one of those questions were taken out or replaced. For the purposes, whose questions I do not
+  know, a script told me only whether a cue shares a word with one of them and how near it comes in meaning. Of 69 checked that
+  way 25 shared a word or came too near and were left out. Whoever sees which were left out can guess at some of the questions,
+  and so could I. Nothing was built for what I guessed. Single words still occur in both, such as laugh, fly and school.
+- One question of the building part, gravity cut in half, got its own entry in a table and was put among the practice cues. What
+  is measured there says nothing about new questions.
+
+**What it knows by heart.** People know from handling a brick what it does as. So for the 800 things that most texts say served
+as something the engine has marks for just that (`tried.tsv`), from three small models that were asked twice
+(`creative_stock.py`).
+
+- *The first time* Gemma was asked about what the thinker of then would say or might say for each of them, and for the 345
+  commonest also about what simulated people say. Ministral and SmolLM3 were asked about those the first said yes to. The first
+  two had taught the judge of the fifteenth round. The third came in because it is the strictest and goes best with OLMo, the
+  strictest of the three raters (r 0.61 on the lists of the fifteenth round, Gemma 0.52, Ministral 0.58; all three together
+  0.63).
+- *The second time* a judge that these marks had taught named for each object the forty things it was surest of. Only such were
+  named as nobody had been asked about and as it thought more original than the mean answer. Gemma was asked about these, and
+  the other two about what Gemma had clearly said yes to.
+- In all these are 77,404 things, 31,869 of them marked by all three.
+
+The three are put on one scale and their mean is brought to the scale of the judge: the odds with which the judge would have
+guessed something that gets such marks on the mean. Every second object and a judge that these marks did not teach tell how. So
+what is known and what is guessed can be held side by side, and no factor is needed any more that says how far a guess is to be
+trusted. The judge itself is taught by the marks, too, each counting a quarter of a mark of the two larger models of the earlier
+rounds. On lists read before, and with none of the objects of these lists among those it was taught by, it goes with the three
+raters that taught nothing by 0.58 instead of 0.55 (r), and with people's own marks of use by 0.20 instead of 0.18 (15 objects).
+
+The objects were chosen by a rule that does not look at any test. But I had looked where the objects of the tests stand before I
+set the number to 800. 19 of the 24 below are among them by the same name. Two more, the light bulb and the paper clip, are
+among them written as two words, and that is why what is known of a word now holds for its other spelling, too. The rule does
+not find the barrel, the fence and the football, and they were left out. What people answered for the 24 objects was shown to
+none of the three models. The two larger models of the earlier rounds had seen some of it among other lines. The judge learns
+from what they marked, and 1,134 of their 4,086 marks are about 19 of these 24 objects. They are for ideas of earlier engines
+and of the fixed list, and none is for a thing that only people had named.
+
+**What a use is worth.** Until now a use had to be sure enough to work, and of those that were the one people would find most
+original was said first. That is what the simulated people still do. They have a minute, and they guess at a glance. The thinker
+has the time to try things out and to weigh. That creativity is a product of originality, use and surprise, and nothing where
+one of them is missing, is how Simonton defines it, c = (1 - p) u (1 - v), where v is what was known of the use before
+(10.3389/fpsyg.2021.721104). And the brain does value ideas by a balance of how original and how apt they are: what 38 people
+liked was told best by (α original^δ + (1 - α) apt^δ)^(1/δ), with α 0.46 ± 0.04 and δ 0.44 ± 0.21 on the mean, and those with a
+larger α and a smaller δ did better in tests of creativity (Moreno-Rodriguez et al. 2025, 10.1038/s42003-024-07427-4). When δ
+goes to 0 this becomes a product of powers. So the two go together, and the thinker's formula is
+
+> worth = original^(1/2) × (1 - beforehand)^(1/3) × sure^(1/6)
+
+where *original* is the chance that people find the idea more original than what they say on the mean, *sure* the share of
+people's own answers that are less sure to work, and *beforehand* the same as *sure* for an object one has not looked at. So how
+original an idea is counts three times, how surprising it is that it works twice, and how sure it is to work once. How the three
+are measured is mine, and so are these weights (source: design). They do not tell how much each of the three decides. How sure
+an idea is runs from 0 to 1, how original only from about a half to nine tenths among those that come into question.
+
+The thinker takes the strictest bar on this worth at which it still has as many ideas as are wanted, but says nothing that is
+worth less than 0.54. That is the highest number at which it still found ten ideas for each of 59 practice objects. What is
+alike wears down as always. Two pairs of numbers go into it, and `creative_stock.py people` measures both
+(`runs/creative/stock.json`). The third factor needs no number of its own. The memory knows how sure the judge is of a thing on
+the mean over objects, and anything does as a sculpture, a doorstop or a barrier.
+
+- *How sure people's own answers are* the three models tell. They were shown 440 answers of people to eleven objects of the
+  earlier rounds, mixed with the engine's and without a word on whose they are. On the scale of the judge these have the odds
+  4.04 on the mean, and the share of them that is less sure rises with a steepness of 0.66.
+- *How often people find an idea original* people tell. Of 2,331 things that they named for eight objects whose marks the judge
+  had not learned from 0.61 are more original than the mean answer, for what the judge gives a 0 the odds are 0.52, and they
+  rise by 1.14 with every point.
+
+**Who is asked.** The same three small open models as in the fifteenth round, Qwen3 8B, Granite 4.2 8B and OLMo 3 7B Instruct.
+They taught nothing here. What they had said of the lists of the earlier rounds was used for four things: to see how marks of
+several raters are best put together, which small model to ask as the third about common objects, whether the marks for these
+teach the judge something, and why the first rehearsal of the uses below went badly and which way of weighing them would do
+better. All four are told where they belong. No number that the engine goes by was learned from them any more. One had been, in
+the fifteenth round (by how much the judge overrates its own favourites), and it is gone. For the sentences, the drawings and
+the tunes nothing was chosen with their help.
+
+*Uses.* As before: each counts because its marks go with people's marks for use (`raters.json`), one that says yes to less than
+0.15 or more than 0.85 of a list is read at its own middle, and the mean of the three decides.
+
+*Answers in sentences.* Each is asked whether an answer makes sense as an answer to its question: one can tell what is meant,
+and it has to do with what was asked. It may be made up, funny, magical or impossible.
+
+- *Which of them count.* Among the answers are spoilt ones: answers that people gave to another question of the kind, and for
+  stories and poems also such as are put together from pieces of several people's. A rater counts for a kind only if it says yes
+  to people's own answers more often than to spoilt ones, by an interval above 0 over the questions.
+- *How a yes is read.* One that says yes to less than 0.15 or more than 0.85 of all lines of a kind is read at the point that
+  tells people's own answers from spoilt ones best.
+- *How original* an answer is, is told twice. By Ocsai 2, a published judge that learned from people's marks. Its marks taught
+  the engine what is original, though, and it may have seen the very answers of people that are used here, for its training data
+  are of the same collection. And by those of the three that count: a rater counts for the originality of a kind only if its
+  marks go with people's marks within the questions, by an interval above 0. A criterion is met only if both say so.
+- An answer is *good* when it makes sense and is more original than the mean of people's own answers to the question.
+- Where the engine says nothing to a question, or has no use for an object, that counts as if none of its answers were good.
+- *How varied* answers are is told by the vectors of their words, the thinker's ten answers beside people's. That says nothing
+  of the form of the sentences. There people are ahead by far, see below, and I ask no criterion about what I know to be so.
+- *One question goes unread.* `improve` also makes a thing better, an umbrella or a chair, as Torrance's test asks. No open data
+  at hand hold people's answers to that, so nothing here tells how good these answers are.
+
+**The lists.**
+
+- *Uses for twenty-four objects* (`creative_good.py`), all of those with people's answers at hand that no counting rater was
+  asked about in earlier rounds. People's answers to them had been read in earlier rounds for other questions. For each the
+  thinker's first twenty ideas, of which ten are held against people's answers, as many of the thinker of the fifteenth round,
+  forty answers of people, every thing that people named, an idea each of twenty simulated people, and ten things of the fixed
+  list. From the things that people named the thinker picks up to twenty, and as many without the judge and without the value.
+  The raters get every line as it was said, and things are worded as people word theirs, mostly by the bare name, as in the
+  earlier rounds. The judge of originality gets what is only the name of a thing the same way whoever said it, "use it as a
+  doorstop". It marks the same idea lower when there is nothing but the name: 154 answers of people get 2.79 as they wrote them,
+  their things 2.49 by name alone and 2.69 as "use it as a …". Against the engine, which says nothing but names, that was held
+  in the earlier rounds. I tried the same for the raters. Phi then said yes to 0.85 of all lines and not to 0.64, and could no
+  longer tell what the judge of use adds, so it was left as it was. Whatever has to do with originality is asked of the nineteen
+  objects that Ocsai's authors and the engine's own judge of originality did not learn from.
+- *Eight kinds of answers in sentences* (`creative_kinds.py`), the questions of MuCE that were set aside when the collection
+  came in: five things that are so, four suppositions, four things to ask about, five beginnings, twelve purposes, four riddles,
+  five times three words, and two themes for a poem, 41 in all. For each up to ten answers of the thinker, thirty of people, ten
+  spoilt ones, and ten answers of the same makers without judge and value, that is, what comes to mind first.
+- *Thirteen beginnings of drawings* (`creative_draw.py`), twelve pictures each.
+- *Up to forty first bars* (`creative_tunes.py`), of which more below.
+
+Everything is mixed and carries no sign of where it comes from.
+
+**Tunes** (`creative_tunes.py`). A bar is given and a second one is asked for.
+
+*What the engine does.* It knows which note comes after which, where in the bar, and how bars are divided, out of 3,799 pairs of
+bars from the beginnings of the tunes in three old tune books (`tunes.tsv`). Thirteen ways of going on, chosen by hand, make
+second bars: the same with another end, moved up or down, turned over, backwards, other notes in the same rhythm or in one like
+it, coming home, a leap, half as fast, twice as fast, with ornaments, in another rhythm. Then as always: it judges whether a bar
+belongs to the first by clues whose weights tell the books' own second bars from spoilt ones (0.85 of pairs), it values what is
+little expected, and what it has said wears down what is like it.
+
+*Whose tunes.* In March 2019 whoever opened a search page could write two bars, and Google gave them to everybody (Bach Doodle,
+192 shards). Many people began with the same bar and went on each in their own way. A first bar that at least twenty people went
+on from, none of these ways being the way of more than half of them, is a question, and what came after it are people's answers.
+Up to forty such bars.
+
+*Who judges.* No open data say how creative people find a tune, and I looked for them. The makers were asked how they liked what
+the page had made of their tune, and that has nothing to do with how little their own second bar was to be expected (0.49, where
+0.5 is chance). So the yardstick is weaker than those for words and drawings. Two judges say whether a second bar belongs to the
+first, and how little it was to be expected, in bits a note. One learned from 136,647 tunes of other people that opened the
+page, the other from 133,772 phrases of songs and dances. A bar belongs when the judge holds it for the one that came after
+rather than for one from another tune. Neither knows the engine, and the engine learned from neither. Of people's own second
+bars in the shards I built with they say so of 0.88 and 0.72, of second bars that people wrote after other bars of 0.39 and
+0.29.
+
+A second bar is *good* when it belongs to the first and is less to be expected than people's second bars are on the mean.
+
+*What was seen while choosing*, on four shards (40 first bars, 1,215 answers of people):
+
+| how sure it has to be | 0.5 | 0.6 | 0.7 |
+|---|---|---|---|
+| answers to a bar | 20.0 | 19.7 | 8.1 |
+| belongs, minus people's, by the public | -0.083 [-0.148, -0.025] | -0.049 [-0.101, -0.002] | +0.016 [-0.039, 0.078] |
+| by the songs | +0.039 [-0.035, 0.118] | +0.108 [0.037, 0.179] | +0.157 [0.090, 0.223] |
+| good, minus people's, by the public | +0.095 [0.026, 0.164] | +0.109 [0.031, 0.192] | +0.119 [0.036, 0.213] |
+| by the songs | +0.012 [-0.059, 0.083] | -0.048 [-0.111, 0.011] | +0.006 [-0.065, 0.076] |
+
+0.7 was taken. The table was first made from the songs, until I saw that their terms are unclear, and then from tunes of the
+public out of four other shards. With that one more of the second bars belonged by the public's judge (+0.09) and fewer by the
+songs' (-0.20). The old books do well by both. What is read once are four shards that had not been fetched when this was
+written, 00101 to 00104. Well-known bars will come again (the page offered two songs to begin with), other people's answers to
+them will not.
+
+**What was seen while choosing**, all of it on questions, answers and lists read before, or on cues of the engine's own.
+
+*Several raters see more than one.* On the lists of the fifteenth round, how far the marks of the teachers go with the yes of
+the three raters that taught nothing (r over all lines, and over the thinker's own):
+
+| | the judge | Gemma asked for just that | Ministral | the mean of both | with the judge |
+|---|---|---|---|---|---|
+| all lines | 0.563 | 0.636 | 0.650 | 0.709 | 0.719 |
+| what the thinker had said | 0.192 | 0.443 | 0.489 | 0.549 | 0.551 |
+
+Of the thinker's ideas for eleven objects that both teachers put above their own middle 0.81 work in the eyes of the three, of
+all 0.38. Of people's answers that is 0.82 and 0.58. So asking for each idea by itself, of two, is what the judge lacked.
+
+*Uses: the first rehearsal went badly.* With the marks of the first asking and a fixed bar the engine named ten ideas for each
+of the eleven objects of the fifteenth round. Phi-4-mini, which has taught nothing about uses, was asked in the place of the
+raters. It found that 0.61 of these ideas work and 0.82 of people's answers (-0.21 [-0.28, -0.15]). The old yes of the three
+raters on 604 lines about the same objects showed why. The marks of the three teachers tell it well (r 0.78 with the object left
+out), and by them what had been asked about at first works with a chance of 0.38 on the mean, and only four things an object
+have an even chance or better. The judge of then had picked them and had looked for the unusual. The bar was a place among these
+things and not one among people's answers. And of all that passes a bar the most original was said first, which is mostly what
+has just passed it.
+
+*What was changed.* The judge that had learned from the first marks named new things. On 20 practice objects the ten it was
+surest of had a chance of 0.50, the next ten 0.40, the last twenty of sixty 0.29, and so forty an object were asked about. And
+the thinker weighs. Ways of doing that were compared on 60 practice objects, the chances told by the raters' old yes and by
+people's marks for originality, with ten ideas each. (One of the 60 is an umbrella, and that is one of the 24 objects of the
+reading. I found that out afterwards. It went into the means, I have not seen its ideas, and since then it is left out.)
+
+| | works | how original, by the judge | works and is more original than people's mean answer |
+|---|---|---|---|
+| a fixed bar on working (0.89), the most original first | 0.45 | +0.26 | 0.31 |
+| the strictest bar on working, the most original first | 0.55 | -0.08 | 0.34 |
+| sure × (1 + original) / 2, the strictest bar on that | 0.52 | +0.20 | 0.35 |
+| the chance of the raters' yes × original | 0.53 | +0.22 | 0.37 |
+| the share of people's answers that are less sure × original | 0.53 | +0.21 | 0.36 |
+| the same with that share squared | 0.56 | +0.08 | 0.36 |
+| what people answered to the eleven objects | 0.58 | | 0.30 |
+
+So a product was taken, and that was chosen with the raters' help. The numbers in it are not from them.
+
+*The same for every object.* No rater can see that, for each is asked about one object at a time. With these two factors alone
+the thinker said "sculpture" for 42 of the 60 practice objects, and of its first eight ideas for each 0.44 were different ones
+over all objects. People do not mind: what they name for twelve objects and anything does as lies above the mean in their marks
+at least as often as the rest (0.66 of 340 pairs, 0.60 of 2,359). With the third factor it is 18 objects and 0.50, and by the
+numbers of the table it costs nothing (works 0.54, good 0.36). Where the factor was the chance that any object would do at all,
+and not that it would do as well as what people say, 0.64 were different, but good fell to 0.31. So it was left at that.
+
+*How much each of the three counts.* At first all three counted the same. Then an old yardstick was missed that asks for
+originality alone, U5, on answers read before. People's marks of those ideas of the thinker that somebody had, too, lay 0.04
+below those of a thing picked at random, where more than 0 is asked and the engine of the fifteenth round had 0.10. So other
+weights were compared, about fifteen in all, on the eleven objects of the fifteenth round and on 59 practice objects, with what
+the memory knows since the second asking. These are some of them:
+
+| original : surprising : sure | works, 11 and 59 objects | how original, by the judge | works and is more original | different ones among the first eight, 59 objects | U5 |
+|---|---|---|---|---|---|
+| 1 : 1 : 1 | 0.68, 0.56 | +0.21, +0.12 | 0.46, 0.37 | 0.52 | -0.035 [-0.101, 0.039] |
+| 2 : 1 : 1 | 0.66, 0.54 | +0.29, +0.26 | 0.46, 0.37 | 0.49 | +0.031 [-0.050, 0.122] |
+| 2 : 2 : 1 | 0.64, 0.53 | +0.29, +0.25 | 0.45, 0.36 | 0.52 | +0.035 [-0.033, 0.111] |
+| 3 : 1 : 1 | 0.65, 0.52 | +0.33, +0.36 | 0.46, 0.36 | 0.43 | +0.080 [0.009, 0.165] |
+| 3 : 2 : 1, taken | 0.63, 0.50 | +0.35, +0.35 | 0.44, 0.35 | 0.47 | +0.077 [0.010, 0.153] |
+| 4 : 2 : 1 | 0.61, 0.48 | +0.40, +0.42 | 0.44, 0.34 | 0.42 | +0.135 [0.062, 0.218] |
+| what people answered to the eleven | 0.58 | 0 | 0.30 | | |
+
+The first three columns of numbers are again what the raters' old yes and the judge of originality lead to expect. U5 rises with
+how much originality counts, and ideas work less often. 3 : 2 : 1 is the mildest of these at which U5 lies above 0 with its
+whole interval and no idea comes for every other object. On 70 objects of an old list 2 : 1 : 1 and 3 : 1 : 1 said "sculpture"
+for 40, 3 : 2 : 1 says nothing for more than 15. So the weights were chosen on answers that had been read, and U5 in the last
+table below says nothing new. Two of the 24 objects of the reading, the belt and the paper clip, are among the 139 of U5. Even
+so it repeats itself more than before. On four old lists 0.64, 0.58, 0.40 and 0.75 of the first eight ideas are different ones
+(25, 25, 70 and 11 objects), with the thinker of the fifteenth round it was 0.64, 0.68, 0.50 and 0.75.
+
+*A minute is too short to try.* At first the simulated people, too, knew by heart what the thinker knows. Their list for one of
+the four objects of U2, the can of the Polish children, got worse by it, and U2 fell to 0.48, where 0.50 is asked; with twenty
+other crowds in their place 4 reached it. Now they guess, as they did in the fifteenth round, and it is 0.56 and 10 of 20. This,
+too, was seen on answers read before.
+
+*Uses: the second rehearsal went well.* The eleven objects of the fifteenth round once more, 3,081 lines, with Phi in the place
+of the raters:
+
+| | works | more original than people's mean by | works and is more original |
+|---|---|---|---|
+| the thinker's first ten | 0.86 [0.79, 0.92] | +0.42 [0.22, 0.60] | 0.65 [0.49, 0.79] |
+| people's answers | 0.82 [0.77, 0.86] | 0 | 0.41 [0.34, 0.48] |
+| simulated people | 0.81 | -0.05 | 0.35 |
+| the fixed list | 0.75 | +0.22 | 0.43 |
+
+The first difference is +0.04 [-0.06, 0.13], the last +0.24 [0.10, 0.36]. What it picks from all that people named is good in
+0.69 of cases, all of it in 0.44, what it picks without the judge in 0.48 and without the value in 0.60 (by +0.24 [0.17, 0.32],
++0.21 [0.15, 0.28] and +0.09 [0.05, 0.14]). Of its own first twenty ideas somebody had had 0.46, and these are good more often
+than what people named by +0.28 [0.18, 0.38]. So all four criteria below would be met. Three things speak against counting on
+it. The weights were chosen on these very objects. Phi is mild, it says yes to 0.64 of all lines, and OLMo is not. And the other
+fifty-nine practice objects give the thinker less to choose from than these eleven. One thing speaks for it. The thinker says
+nothing but names, and people write sentences. Of people's answers that name just one thing Phi takes 0.80 as they were written
+and 0.69 by the name of the thing.
+
+*The sentences.* The 24 questions of the building part, ten answers to each. Every column is an engine that was taught by three
+of the four small models only, and the one left out reads it (sense, thinker minus people):
+
+| left out of the teaching, and asked | so | how it goes on | what if | questions | why | designs | stories | poems |
+|---|---|---|---|---|---|---|---|---|
+| SmolLM3 | -0.21 | -0.13 | -0.33 | +0.20 | -0.42 | -0.42 | -0.21 | +0.20 |
+| Gemma | +0.04 | +0.16 | +0.18 | +0.15 | +0.11 | +0.01 | -0.10 | +0.23 |
+| Phi | +0.12 | +0.02 | +0.07 | +0.08 | -0.01 | -0.06 | +0.07 | +0.13 |
+| the mean | -0.02 | +0.02 | -0.03 | +0.14 | -0.11 | -0.16 | -0.08 | +0.19 |
+
+So with a strict judge the thinker makes less sense than people, with a mild one more. What the three raters below will say lies
+somewhere in between, I cannot tell where. Ministral is not in the table, because it cannot tell people's answers from spoilt
+ones in two of the kinds. With all four as teachers there is nobody left to ask.
+
+*How much alike two answers are.* In meaning as much as two of people's (0.01 [-0.01, 0.03] more, where 1 would be the same
+answer). But the shorter of two answers shares 0.28 of its words with the other, and in people's answers 0.13. The engine has
+its frames and people have none. Two answers in one frame, "a game in which children earn points whenever they …" and "a contest
+between schools to …" beside the next contest, sound alike long before they mean the same. It is told to say few in the same
+frame, and still whoever reads ten answers sees the frames.
+
+*Few frames are sure.* Of the 256 frames of which five phrases or more were marked 51 give phrases that make sense to three of
+the four models nine times out of ten. The thinker goes back to these again and again when it wants to be sure.
+
+*The drawings.* How much is drawn beside the first thing and how sure one has to be were chosen on eight beginnings: three
+companions and 0.5. The judge of originality learned from people's marks for these eight, for each from the other seven only,
+and goes with people's marks by 0.52 [0.41, 0.60] within a beginning. By it 0.74 [0.65, 0.83] of people's drawings with about as
+much ink lie below the engine's, and of the same strokes thrown about 0.45 [0.36, 0.54]. SigLIP finds what was meant among its
+likeliest five in 0.72 [0.57, 0.85], in doodles of people drawn without given lines in 0.65, and in the engine's without the
+given lines in 0.62.
+
+*Tried without gain.* "Known" (P4) stands where it was. Of a hundred things that simulated people name 62 were named by somebody
+of the marked study, of a group of people's 78. Gemma was asked how likely people are to name a thing for an object, and its
+answer was put into how easily the thing comes to simulated people's mind. On four objects read before this lifts "known" from
+-0.182 to -0.123, but only because simulated people then say the same things too often (two ideas the same in 0.045 of pairs, in
+people 0.031 at most). With as much variety as before nothing is left of it (-0.185). So P4 stays missed and is not asked again.
+
+**What is not covered.** Longer texts and longer pieces of music, harmony, dance, acting. Names for things and new words,
+titles, two things joined for a goal, planning an experiment, what to do in a fix: the collection has people's answers to these,
+too, some only in German or Italian, and the engine has no maker for them. One kind of the collection asks for ways to harm
+somebody. That one is left out on purpose. The sentences are English, with the Korean for their words beside them. The frames
+are by hand, so the engine never finds a new *form* of answer by itself. It fills those it was given.
+
+**What is asked.** 30 things. The code of the four benches decides (`criteria` in each), I do not. "Good" is said above. A
+difference is the thinker's share minus people's, by question, and its interval holds 95 of 100 draws of the questions. "Both"
+means by the published judge and by the raters that taught nothing, each for itself.
+
+| | asked | met when | my guess |
+|---|---|---|---|
+| **uses** | | | |
+| D1 | its ideas work as often as people's answers, 24 objects | lower end above -0.10 | 0.5 |
+| D2 | they work and are more original than people's mean more often than people's own answers do, 19 objects | lower end above 0 | 0.7 |
+| D3 | what it picks from all that people named is good more often than all of it, than without the judge and than without the value | three lower ends above 0 | 0.75 |
+| D4 | of its own ideas those that somebody had, too, are good more often than what people named | lower end above 0 | 0.8 |
+| **sentences** | | | |
+| for each of the eight kinds | its answers are good as often as people's | both lower ends above -0.10 | so 0.5, how it goes on 0.9, what if 0.8, questions 0.8, why 0.65, designs 0.8, stories 0.8, poems 0.75 |
+| for each of the eight kinds | they make sense as often as people's | the difference itself above -0.10 | so 0.8, how it goes on 0.8, what if 0.7, questions 0.95, why 0.45, designs 0.35, stories 0.6, poems 0.9 |
+| V1 | over all kinds they are good more often than people's | both lower ends above 0 | 0.85 |
+| V2 | over all kinds they are good more often than what comes to mind first | both lower ends above 0 | 0.85 |
+| V3 | two of its answers to a question differ in meaning as much as two of people's, the question's own words left out | mean nearness (0 to 1) minus people's, upper end below 0.05 | 0.95 |
+| **drawings** | | | |
+| G1 | one can tell what is drawn as often as in people's doodles, among five guesses | lower end above theirs less 0.10 | 0.75 |
+| G2 | the given lines help to tell it | lower end above 0 | 0.8 |
+| G3 | they are more original than people's drawings with as much ink | more than half of those lie below, by the lower end | 0.95 |
+| G4 | and than the same strokes thrown about | lower end above 0 | 0.95 |
+| **tunes** | | | |
+| T1 | its second bars belong to the first as often as people's | both judges, lower end above -0.10 | 0.85 |
+| T2 | they are good as often as people's | both judges, lower end above -0.10 | 0.8 |
+| T3 | they are good more often than what comes to mind first | both judges, lower end above 0 | 0.95 |
+
+*How it is written down.* Where no rater can tell sense from nonsense, or a judge of originality does not go with people's
+marks, the bench says that nobody can tell. That is no pass. My guesses add up to 23 of the 30. That all of them are met I hold
+for next to impossible, and whatever is missed is written down as missed. The lists are drawn once, by the commit that holds
+this text, and nothing is asked a second time unless a program stops half way. Should that happen it is told below.
+
+*How these go with the four that were missed.* D2 asks what N4 asked, of other objects. D3 and D4 ask what W2 and W3 asked,
+there of people's marks for eleven objects, here of three raters for 24. D1 was never a criterion. It is milder than to be
+better than people, and it is asked because on eleven objects the thinker was behind by 0.20. P4 is not asked again.
+
+*What an answer to all this would show.* That on questions of these kinds what comes out is about as often sensible and out of
+the ordinary as what people write down in such tests. Not that it is as creative as a person. People find questions by
+themselves, know what matters to somebody, and work on one thing for years.
+
+**What must not break.** What the engine did in earlier rounds, measured again on answers read before (`--now` of
+`creative_fair.py`, `creative_useful.py` and `creative_alike.py`, `runs/creative/again.json`):
+
+| | asked | fifteenth round | now |
+|---|---|---|---|
+| U1 people's answers come up more for their own object than for others | above 0 | +0.154 [0.119, 0.182] | +0.154 [0.119, 0.182] |
+| U2 how much of what one group of people says the crowd covers, beside another group | 0.50 or more | 0.565 | 0.563 |
+| U3 more of it than the most popular things alone | above 0 | +0.103 [0.077, 0.128] | +0.093 [0.072, 0.114] |
+| U5 its ideas that somebody had are more original than things picked at random | above 0 | +0.102 [0.027, 0.180] | +0.077 [0.010, 0.154] |
+| the same in the cells nobody had read | above 0 | +0.040 | +0.008 |
+| S1 what is lost without search | above 0 | +0.298 [0.187, 0.409] | +0.306 [0.196, 0.415] |
+| S2 what is lost without the judge | above 0 | +0.058 [0.036, 0.080] | +0.050 [0.023, 0.081] |
+| S3 what is lost without value | above 0 | +0.019 [0.013, 0.025] | +0.018 [0.012, 0.024] |
+| S4 what is lost without switch | above 0 | +0.033 [0.020, 0.046] | +0.031 [0.018, 0.044] |
+| K1 without a part that helps, by number: ideas, distance, originality lost | .66–.81, above .98, below .02 | 0.757, 0.996, 0.006 | 0.756, 0.996, 0.006 |
+| K2 by place: distance, ideas | below 1, .97–1.03 | 0.984 [0.981, 0.988], 0.982 | 0.984 [0.980, 0.988], 0.991 |
+| O1 change with every idea, in both forms | [0.0038, 0.0206] | +0.0053, +0.0053 | +0.0055, +0.0054 |
+| O2 neighbours more alike, in both forms | [0.0141, 0.0285] | +0.0240, +0.0214 | +0.0246, +0.0222 |
+| W1 its judge goes with people's marks for use | above 0 | +0.114 [0.057, 0.183] | +0.139 [0.084, 0.203] |
+| W2 its picks are good more often than all things named, than without the judge, than without the value | three above 0 | +0.05 [0.01, 0.09]; -0.01 [-0.11, 0.08]; +0.06 [-0.03, 0.15] **missed** | +0.11 [0.06, 0.16]; +0.01 [-0.05, 0.07]; +0.10 [0.04, 0.16] **missed** |
+| W3 its own ideas that somebody had are good more often than what people named | above 0 | +0.01 [-0.05, 0.09] **missed** | +0.12 [0.04, 0.22] |
+| P4 what simulated people name is known to others as often as what people name | ±0.098 | -0.182 **missed** | -0.174 **missed** |
+
+Nothing that had been met is missed now. With forty other thousands of simulated people U2 is 0.51 on the mean, and 21 of the 40
+reach 0.50 (before 0.52 and 29). For thirty beginnings of my own the likenesses are the same to the letter, so L1 to L4 and B3
+stand as they were.
+
+W2, W3 and P4 were missed when they were read for the first time, and they stay missed. That W3 would be met now and W2 comes
+nearer is by people's own marks for use and for originality, the first sign that the change does something for people and not
+only for language models. But these marks had been read before, and the weights were chosen with some of them, those for
+originality that U5 goes by. So it tests nothing. And W2 is not asked quite as it was: where the thinker leaves something out of
+account it now picks as many things as the whole one.
