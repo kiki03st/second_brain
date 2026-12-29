@@ -572,6 +572,7 @@ def test_the_marks_are_read_for_the_words_the_memory_knows(likeness_file, tmp_pa
 
 def test_how_easily_anything_does_as_a_thing_is_its_mean_over_the_objects_with_marks(likeness_file, monkeypatch):
     m, asked = Memory(likeness_file), ("brick", "stone")
+    monkeypatch.setattr(build_creative, "stock", lambda memory: {})
     monkeypatch.setattr(build_creative, "rated", lambda memory, path: {(m.find(o), m.find(t), o): share for o in asked for t, share in (("wall", 1.0), ("cake", 0.0), ("hat", 0.5))})
     building = 2 / sum(m.vector(m.find(o))[0] for o in asked)  # so that on average it counts once
     likes = {"start": 0.0, "signs": dict.fromkeys(uses.clues(m, m.find("brick"), m.find("wall")), 0.0), "pairs": [[building, 0, 0, 0, 0]] + [[0.0] * 5] * 4}  # buildings do well as buildings
@@ -606,7 +607,15 @@ def test_what_two_raters_say_is_put_together_each_on_a_scale_of_its_own():
     assert split[0] == pytest.approx(split[1]) and split[3] != pytest.approx(got[3])
 
 
-def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_path, monkeypatch):
+@pytest.fixture
+def same_judge(monkeypatch):
+    """Whatever marks it is taught by, the judge stays what it is. Gives the marks it was last taught by."""
+    marks = []
+    monkeypatch.setattr(build_creative, "yes", lambda memory, theirs, key: marks.append(theirs) or memory.about[key])
+    return marks
+
+
+def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_path, monkeypatch, same_judge):
     monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
     build_creative.TRIED.write_text("# marks\nbrick\thouse:-3.0\tdoorstop:4.0/1.0\twall:1.0/-2.0\tnothing known:5.0\nunknown\twall:1.0\nstone\twall:2.0/3.0\that:-1.0\n", encoding="utf-8")
     db = sqlite3.connect(memory_file)
@@ -619,12 +628,25 @@ def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_pa
     assert statistics.fmean(known.values()) == pytest.approx(statistics.fmean(guess), abs=1e-2) and statistics.pstdev(known.values()) == pytest.approx(statistics.pstdev(guess), abs=1e-2)
     say = lambda name: uses.odds(m, brick, m.find(name))
     assert say("doorstop") > say("wall") > say("house") and say("doorstop") == known[brick, m.find("doorstop")]
-    trust, start = statistics.linear_regression(guess, list(known.values()))
-    assert abs(trust) < 1 and say("hat") == pytest.approx(start + trust * uses.guessed(m, brick, m.find("hat")), abs=1e-3)  # nobody was asked about that
+    first, theirs = min(brick, stone), [{o for o, *_ in marks} for marks in same_judge[-1]]
+    trust, start = statistics.linear_regression(*zip(*((uses.guessed(m, o, t), y) for (o, t), y in known.items() if o == first)))  # told by an object the judge was not taught by
+    assert theirs[2] == {brick, stone} - {first} and same_judge[-1][:2] == build_creative.teaching(m)["works"][:2]
+    assert say("hat") == pytest.approx(start + trust * uses.guessed(m, brick, m.find("hat")), abs=1e-3)  # nobody was asked about that
     cake = m.find("cake")
     assert uses.odds(m, cake, m.find("hat")) == uses.guessed(m, cake, m.find("hat"))  # nor of anything a cake might do as
 
 
+def test_the_judge_is_taught_by_the_stock_too(memory_file, tmp_path, monkeypatch):
+    monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
+    build_creative.TRIED.write_text("brick\tdoorstop:4.0/1.0\twall:-2.0/-3.0\tnothing known:5.0\nstone\twall:1.0/-1.0\n", encoding="utf-8")
+    m = Memory(memory_file)
+    *_, last = build_creative.teaching(m)["works"]
+    brick, stone, wall = (m.find(w) for w in ("brick", "stone", "wall"))
+    assert set(last) == {(brick, m.find("doorstop"), "brick"), (brick, wall, "brick"), (stone, wall, "stone")}
+    assert last[brick, m.find("doorstop"), "brick"] > 0.9 > 0.5 > last[stone, wall, "stone"] - 0.4 and last[brick, wall, "brick"] < 0.1 and build_creative.STOCK == 2
+
+
+@pytest.mark.usefixtures("same_judge")
 def test_what_is_known_by_heart_is_known_however_it_is_spelt(memory_file, alter, tmp_path, monkeypatch):
     """A cup cake has no marks of its own and gets those of the cupcake, a doorstop has some and keeps them."""
     other = "insert into word select (select max(id) + 1 from word), ?, noun, cat, freq, conc, vec from word where text = ?"

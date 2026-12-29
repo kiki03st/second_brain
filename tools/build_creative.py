@@ -64,6 +64,7 @@ from emit import CACHE
 
 from brain.calc.creative import judge, liken, uses
 from brain.calc.creative.memory import INDEX, LAYOUT, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
+from brain.calc.creative.think import soft
 from brain.calc.creative.words import GRAMMAR
 
 KINDS = {
@@ -92,6 +93,8 @@ RATERS = 2  # who marked every idea
 YES = {"works": (uses.clues, "whole"), "sense": (liken.clues, "vector")}
 FREELY = 1.5  # how freely the two sides tell it together, a clue being 1
 LESS = 0.25  # what a mark of the smaller raters counts: more of it does nothing for raters who taught nothing and costs the two larger ones
+STOCK = 2  # the third marks of what works, those of the stock
+APART = 2.0  # the spread of the odds that these marks are read as
 PARTS = 4  # processes that learn side by side
 ANY = 100.0  # lets the start be anything
 OBJECTS = 40  # of the rated ones, by which it is told how easily anything does as a thing
@@ -579,26 +582,34 @@ def spelt(memory: Memory) -> dict[int, int]:
     return twice | {one: i for i, one in twice.items()}
 
 
-def tried(m: Draft) -> None:
-    """Whether a common object does as a thing, by the marks of three models for just that, from the table `creative_stock.py` made. They
-    are put on the scale of the judge: as many things seem to work as by its guess, and only which ones differs. How far the guess goes
-    with them is kept for what nobody was asked about. However the object is spelt, the same is known of it."""
-    memory, pairs, marks = Memory(m.path), [], []
+def stock(memory: Memory) -> dict[tuple[int, int], float]:
+    """Whether a common object does as a thing, by the marks of three models for just that, from the table `creative_stock.py` made: 0 is
+    the middle of all, 1 their spread."""
+    marks = {}
     for line in TRIED.read_text(encoding="utf-8").splitlines():
         object, *told = line.split("\t")
         if not line.startswith("#") and (o := memory.find(object)) is not None:
             for name, _, said in (x.rpartition(":") for x in told):
                 if memory.ids.get(name) in memory.things:
-                    pairs.append((o, memory.ids[name]))
-                    marks.append([float(y) for y in said.split("/")])
-    if pairs:
-        guess = [uses.guessed(memory, *pair) for pair in pairs]
+                    marks[o, memory.ids[name]] = [float(y) for y in said.split("/")]
+    return dict(zip(marks, agreed(list(marks.values())))) if marks else {}
+
+
+def tried(m: Draft) -> None:
+    """The marks of the stock are kept, so that they are known by heart, on the scale of the judge: as many things seem to work as by its
+    guess, and only which ones differs. How far a guess goes with such marks is kept for what nobody was asked about. That is told by every
+    second object and a judge who was not taught by these. However the object is spelt, the same is known of it."""
+    memory = Memory(m.path)
+    if heard := stock(memory):
+        guess = [uses.guessed(memory, *pair) for pair in heard]
         middle, wide = statistics.fmean(guess), statistics.pstdev(guess)
-        rows = [(o, t, round(middle + wide * x, 3)) for (o, t), x in zip(pairs, agreed(marks))]
-        other, known = spelt(memory), {o for o, _ in pairs}
-        rows += [(other[o], t, y) for o, t, y in rows if other.get(o, o) not in known]
-        m.db.executemany("insert into tried values (?, ?, ?)", rows)
-        trust, start = statistics.linear_regression(guess, [y for _, _, y in rows[: len(pairs)]])
+        known = {pair: round(middle + wide * x, 3) for pair, x in heard.items()}
+        other, all_ = spelt(memory), sorted({o for o, _ in known})
+        rows = [(o, t, y) for (o, t), y in known.items()]
+        m.db.executemany("insert into tried values (?, ?, ?)", rows + [(other[o], t, y) for o, t, y in rows if other.get(o, o) not in all_])
+        stranger, kept = Memory(m.path), frozenset(all_[::2])
+        stranger.about["works"] = yes(stranger, [{pair: y for pair, y in marks.items() if n < STOCK or pair[0] not in kept} for n, marks in enumerate(teaching(stranger)["works"])], "works")
+        trust, start = statistics.linear_regression(*zip(*((uses.guessed(stranger, o, t), y) for o, t, y in rows if o in kept)))
         m.db.execute("insert into about values ('tried', ?)", (json.dumps([start, trust]),))
         m.db.commit()
 
@@ -620,8 +631,9 @@ Marks = Mapping[tuple[int, int, str], float]  # what was asked about, a thing, a
 
 
 def teaching(memory: Memory) -> dict[str, list[Marks]]:
-    """The marks that tell what works and what makes sense, those of the two larger raters first."""
-    return {"works": [rated(memory, RATED), rated(memory, RATED_MORE)], "sense": [rated(memory, RATED_LIKES)]}
+    """The marks that tell what works and what makes sense, those of the two larger raters first and those of the stock, `STOCK`, last."""
+    known = {(o, t, memory.texts[o]): soft(APART * y) for (o, t), y in stock(memory).items()}
+    return {"works": [rated(memory, RATED), rated(memory, RATED_MORE), known], "sense": [rated(memory, RATED_LIKES)]}
 
 
 def rated(memory: Memory, path: Path, mark: int = 0) -> Marks:
