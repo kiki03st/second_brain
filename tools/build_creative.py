@@ -56,6 +56,11 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
 
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import ridge
@@ -662,12 +667,13 @@ class Shared:
         self.kinds, self.rows, self.signs = kinds, rows, list(zip(*rows))
         ends = [*(n for n, a in enumerate(asked) if not n or a != asked[n - 1]), len(asked)]
         self.runs = [slice(*run) for run in zip(ends, ends[1:])]
-        about = [asked[run.start] for run in self.runs]
-        self.near = [[FREELY**2 * math.sumprod(sides[a], sides[b]) for b in about] for a in about]
-        cut = [{i: v[n::PARTS] for i, v in sides.items()} for n in range(PARTS)]
-        self.things = [[[part[t] for t in things[run]] for run in self.runs] for part in cut]
-        self.columns = [[list(zip(*theirs)) for theirs in part] for part in self.things]
         self.own = [ANY + math.sumprod(row, row) + FREELY**2 * math.sumprod(sides[a], sides[a]) * math.sumprod(sides[t], sides[t]) for row, a, t in zip(rows, asked, things)]
+        self.lay([sides[asked[run.start]] for run in self.runs], [sides[t] for t in things])
+
+    def lay(self, about: Sequence[Sequence[float]], things: Sequence[Sequence[float]]) -> None:
+        self.near = [[FREELY**2 * math.sumprod(a, b) for b in about] for a in about]
+        self.things = [[[side[n::PARTS] for side in things[run]] for run in self.runs] for n in range(PARTS)]
+        self.columns = [[list(zip(*theirs)) for theirs in part] for part in self.things]
 
     def across(self, part: int, counts: Sequence[float]) -> list[float]:
         """For every mark what its sides have in common with those of all, each as often as it counts, on a part of the sides."""
@@ -687,6 +693,20 @@ class Shared:
         return [start[kind] + math.sumprod(signs, row) + math.fsum(sides) for kind, row, *sides in zip(self.kinds, self.rows, *parts)]
 
 
+class Quick(Shared):
+    """The same gone through by numpy, if there is one. That takes minutes for what takes hours without."""
+
+    def lay(self, about: Sequence[Sequence[float]], things: Sequence[Sequence[float]]) -> None:
+        self.kind, self.row, self.side, about = np.array(self.kinds), np.array(self.rows), np.array(things), np.array(about)
+        self.near = FREELY**2 * about @ about.T
+        self.begins, self.which = [run.start for run in self.runs], np.repeat(np.arange(len(self.runs)), [run.stop - run.start for run in self.runs])
+
+    def times(self, pool: ProcessPoolExecutor, counts: Sequence[float]) -> list[float]:
+        counts = np.array(counts)
+        mixed = self.near @ np.add.reduceat(self.side * counts[:, None], self.begins)
+        return (ANY * np.bincount(self.kind, counts)[self.kind] + self.row @ (self.row.T @ counts) + np.einsum("ij,ij->i", self.side, mixed[self.which])).tolist()
+
+
 def hold(table: Shared) -> None:
     """Every process that helps has the table for itself."""
     global TABLE
@@ -697,7 +717,7 @@ def held(part: int, counts: Sequence[float]) -> list[float]:
     return TABLE.across(part, counts)
 
 
-def yes(memory: Memory, marks: Sequence[Marks], key: str, table: type[Shared] = Shared) -> dict:
+def yes(memory: Memory, marks: Sequence[Marks], key: str, table: type[Shared] = Quick if np else Shared) -> dict:
     """What tells best how many raters say yes to a thing for what was asked about: the clues, and which side of the one goes with
     which side of the other. That is more numbers than marks, so it is learned by what the marks have in common. The first marks
     set how often it says yes. Those of further raters count less, and how often they say yes is their own."""

@@ -528,8 +528,11 @@ def test_further_raters_teach_what_goes_together_and_not_how_often_it_works(like
     assert of_buildings["alone"] == pytest.approx(0, abs=0.1) and of_buildings["both"] > 0.5
 
 
-def test_what_marks_have_in_common_is_gone_through_without_a_table_of_every_two():
+@pytest.mark.parametrize("table", ["Shared", "Quick"])
+def test_what_marks_have_in_common_is_gone_through_without_a_table_of_every_two(table):
     """Two objects, five things, two kinds of raters, and sides that lie in different parts."""
+    if table == "Quick":
+        pytest.importorskip("numpy")
     rng = random.Random(3)
     asked, things, kinds = (1, 1, 1, 2, 2), (3, 4, 5, 3, 5), (0, 1, 0, 1, 1)
     sides = {i: [rng.gauss(0, 1) for _ in range(7)] for i in range(1, 6)}
@@ -537,7 +540,7 @@ def test_what_marks_have_in_common_is_gone_through_without_a_table_of_every_two(
     every = lambda a, b: math.sumprod(sides[asked[a]], sides[asked[b]]) * math.sumprod(sides[things[a]], sides[things[b]])
     whole = [[build_creative.ANY * (kinds[a] == kinds[b]) + math.sumprod(rows[a], rows[b]) + build_creative.FREELY**2 * every(a, b) for b in range(5)] for a in range(5)]
     counts, here = [0.5, -1.0, 2.0, 0.0, 1.5], SimpleNamespace(map=lambda f, *lists: map(f, *lists))
-    shared = build_creative.Shared(kinds, rows, asked, things, sides)
+    shared = getattr(build_creative, table)(kinds, rows, asked, things, sides)
     build_creative.hold(shared)
     assert shared.own == pytest.approx([row[n] for n, row in enumerate(whole)])
     assert shared.times(here, counts) == pytest.approx([math.sumprod(row, counts) for row in whole])

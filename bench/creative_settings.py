@@ -30,7 +30,7 @@ import numpy as np
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
 import cr_data
-from build_creative import ANY, RATED, RATED_LIKES, Shared, marked, original, rated, teaching, yes
+from build_creative import RATED, RATED_LIKES, marked, original, rated, teaching, yes
 from creative_answers import KEPT, KEPT_QUALITIES, thing
 from creative_crowd import MINUTE, twice
 from creative_fair import written, wrote
@@ -329,28 +329,13 @@ TAUGHT = {
 }
 
 
-class Quick(Shared):
-    """The same gone through by numpy, which the build does without."""
-
-    def __init__(self, kinds, rows, asked, things, sides) -> None:
-        super().__init__(kinds, rows, asked, things, sides)
-        self.kind, self.row, self.close = np.array(kinds), np.array(rows), np.array(self.near)
-        self.begins, self.which = [run.start for run in self.runs], np.repeat(np.arange(len(self.runs)), [run.stop - run.start for run in self.runs])
-        self.side = np.array([sides[t] for t in things])
-
-    def times(self, pool, counts: Sequence[float]) -> list[float]:
-        counts = np.array(counts)
-        mixed = self.close @ np.add.reduceat(self.side * counts[:, None], self.begins)
-        return (ANY * np.bincount(self.kind, counts)[self.kind] + self.row @ (self.row.T @ counts) + np.einsum("ij,ij->i", self.side, mixed[self.which])).tolist()
-
-
 def by_the_rest(job: tuple[str, int]) -> list[tuple[tuple[int, int, str], float]]:
     """The chances of the ideas for a tenth of the questions, by what the marks for the others teach."""
     (name, part), m = job, memory()
     taught, (marks, *more) = TAUGHT[name], teaching(m)[name]
     asked = sorted({question for *_, question in marks})
     fold = {q: n % FOLDS for n, q in enumerate(random.Random(0).sample(asked, len(asked)))}
-    m.about[name] = yes(m, [{k: y for k, y in marks.items() if fold[k[2]] != part}, *more], name, Quick)
+    m.about[name] = yes(m, [{k: y for k, y in marks.items() if fold[k[2]] != part}, *more], name)
     judge.mark.cache_clear()
     uses.works.cache_clear()
     return [((about, t, q), taught.works(m, about, t)) for about, t, q in marks if fold[q] == part]
