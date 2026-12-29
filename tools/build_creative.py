@@ -561,9 +561,9 @@ def newness(m: Draft) -> None:
     m.db.commit()
 
 
-def usefulness(m: Draft) -> None:
+def usefulness(m: Draft) -> Memory:
     """Whether an object would do as a thing and whether a likeness makes sense, learned from the marks of blind raters, and how
-    easily anything does as a thing."""
+    easily anything does as a thing. The memory that was taught is given back, for it has gone through all clues."""
     memory = Memory(m.path)
     marks = teaching(memory)
     for key, theirs in marks.items():
@@ -574,6 +574,8 @@ def usefulness(m: Draft) -> None:
     middle, wide = statistics.fmean(mean.values()), statistics.pstdev(mean.values())
     m.db.executemany("insert into about values (?, ?)", ((key, json.dumps(memory.about[key])) for key in marks))  # only now: what is written may lock the reader out
     m.db.executemany("update thing set easy = ? where word = ?", ((round((x - middle) / wide, 4), t) for t, x in mean.items()))
+    m.db.commit()
+    return memory
 
 
 def spelt(memory: Memory) -> dict[int, int]:
@@ -595,21 +597,21 @@ def stock(memory: Memory) -> dict[tuple[int, int], float]:
     return dict(zip(marks, agreed(list(marks.values())))) if marks else {}
 
 
-def tried(m: Draft) -> None:
+def tried(m: Draft, memory: Memory) -> None:
     """The marks of the stock are kept, so that they are known by heart, on the scale of the judge: as many things seem to work as by its
     guess, and only which ones differs. How far a guess goes with such marks is kept for what nobody was asked about. That is told by every
     second object and a judge who was not taught by these. However the object is spelt, the same is known of it."""
-    memory = Memory(m.path)
     if heard := stock(memory):
         guess = [uses.guessed(memory, *pair) for pair in heard]
         middle, wide = statistics.fmean(guess), statistics.pstdev(guess)
         known = {pair: round(middle + wide * x, 3) for pair, x in heard.items()}
         other, all_ = spelt(memory), sorted({o for o, _ in known})
         rows = [(o, t, y) for (o, t), y in known.items()]
+        kept = frozenset(all_[::2])
+        memory.about["works"] = yes(memory, [{pair: y for pair, y in marks.items() if n < STOCK or pair[0] not in kept} for n, marks in enumerate(teaching(memory)["works"])], "works")
+        judge.mark.cache_clear()
+        trust, start = statistics.linear_regression(*zip(*((uses.guessed(memory, o, t), y) for o, t, y in rows if o in kept)))
         m.db.executemany("insert into tried values (?, ?, ?)", rows + [(other[o], t, y) for o, t, y in rows if other.get(o, o) not in all_])
-        stranger, kept = Memory(m.path), frozenset(all_[::2])
-        stranger.about["works"] = yes(stranger, [{pair: y for pair, y in marks.items() if n < STOCK or pair[0] not in kept} for n, marks in enumerate(teaching(stranger)["works"])], "works")
-        trust, start = statistics.linear_regression(*zip(*((uses.guessed(stranger, o, t), y) for o, t, y in rows if o in kept)))
         m.db.execute("insert into about values ('tried', ?)", (json.dumps([start, trust]),))
         m.db.commit()
 
@@ -811,8 +813,7 @@ def main() -> int:
     closed(m)
     m.write()
     newness(m)
-    usefulness(m)
-    tried(m)
+    tried(m, usefulness(m))
     m.close()
     os.replace(partial, args.out)
     print(f"wrote {args.out}  {args.out.stat().st_size / 1e6:.0f} MB")

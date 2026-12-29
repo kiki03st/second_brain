@@ -619,7 +619,7 @@ def test_what_is_known_by_heart_is_on_the_scale_of_the_judge(memory_file, tmp_pa
     monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
     build_creative.TRIED.write_text("# marks\nbrick\thouse:-3.0\tdoorstop:4.0/1.0\twall:1.0/-2.0\tnothing known:5.0\nunknown\twall:1.0\nstone\twall:2.0/3.0\that:-1.0\n", encoding="utf-8")
     db = sqlite3.connect(memory_file)
-    build_creative.tried(SimpleNamespace(path=memory_file, db=db))
+    build_creative.tried(SimpleNamespace(path=memory_file, db=db), Memory(memory_file))
     m = Memory(memory_file)
     brick, stone = m.find("brick"), m.find("stone")
     known = {(o, t): y for o in (brick, stone) for t, y in m.tried(o).items()}
@@ -653,7 +653,7 @@ def test_what_is_known_by_heart_is_known_however_it_is_spelt(memory_file, alter,
     alter(memory_file, (other, ("cup cake", "cake")), (other, ("cupcake", "cake")), (other, ("door stop", "doorstop")))
     monkeypatch.setattr(build_creative, "TRIED", tmp_path / "tried.tsv")
     build_creative.TRIED.write_text("cupcake\that:4.0\twall:-3.0\ndoorstop\that:1.0/1.0\ndoor stop\that:-2.0\twall:2.0/1.5\n", encoding="utf-8")
-    build_creative.tried(SimpleNamespace(path=memory_file, db=sqlite3.connect(memory_file)))
+    build_creative.tried(SimpleNamespace(path=memory_file, db=sqlite3.connect(memory_file)), Memory(memory_file))
     m = Memory(memory_file)
     known = {name: m.tried(m.find(name)) for name in ("cup cake", "cupcake", "door stop", "doorstop", "cake")}
     assert known["cup cake"] == known["cupcake"] and len(known["cupcake"]) == 2 and known["cake"] == {}
