@@ -64,12 +64,16 @@ one word that goes with all the cues, `apart` ten words as different from each o
 `free` the first words that come to mind. It prints the question (`물음`), the sense it took a Korean
 word in (`뜻`) and the others (`다른 뜻`), and the other Korean words that are the same word in English,
 which the memory cannot tell apart (`같이 묶인 말`). Then come one line per segment of the role, which of
-the four stages of the calculation are on (`계산`), and the ideas (`생각`) with the chance that they
-work, how original people would find them and what brought them to mind. For a use that chance
-(`될 확률`) was learned from the marks of four language models and then set to be right on the mean for
-three small ones that had taught it nothing. It hardly tells how useful people find the idea. For a
-likeness (`어울릴 확률`) it is how sure two language models, whose marks it was learned from, would be
-that it makes sense. `link` prints a chance for three English cues only, because it was measured on
+the four stages of the calculation are on (`계산`), and the ideas (`생각`) with what
+brought them to mind. A use comes with three numbers. The first (`쓸모`) is the share of people's own
+answers that are less sure to work, in the eyes of the language models whose marks it was learned
+from. For the 800 things that most texts say served as something three small ones were asked about the
+ideas one by one. It hardly tells how useful people find the idea. The second (`독창성`) is the chance
+that people find it more original than what they say on the mean. The third (`뜻밖임`) is how little one
+knew that it would work before looking at the object: anything does as a sculpture. An idea is worth
+the product of the three, in which the second counts three times and the third twice as much as the
+first. A likeness comes with one number (`어울릴 확률`), how sure two language models, whose
+marks it was learned from, would be that it makes sense. `link` prints a chance for three English cues only, because it was measured on
 nothing else. `uses -n N` sets how many ideas are wanted. `--cut ctx-10d:ctx-10v` leaves a
 connection out for this run, and the stage that needs it is off. A part that only helps the search
 is different: what is lost without it is disputed, so `uses` gives the ideas under every reading of
@@ -80,7 +84,8 @@ model runs and nothing is sent anywhere. It needs a memory file, which the repos
 does not know it exits 2 with the reason. So it does for what is not asked about: a person, a body,
 an illness or a country as an object, a person or a country likened to something, and a people as a
 cue or for a first word. Things that carry a people's name can be asked about,
-`link swiss cottage cake`.
+`link swiss cottage cake`, and a purpose may name whom it helps, `improve "Help deaf people enjoy
+concerts."`, but not whom it is against.
 
 The other ten answer what tests of creativity ask besides, by the same process: `so` names what is red or loud, `next` ends a sentence
 that was begun ("When I opened my closet..."), `whatif` says what would happen if there were no more of something, if somebody could
@@ -129,6 +134,9 @@ brain/data/
   creative/rated.tsv             generated: how many blind raters, two larger language models, say that an object would do as a thing
   creative/rated_more.tsv        generated: how sure two small open language models are of that, for 25,137 more pairs
   creative/rated_likes.tsv       generated: how many of them say that it makes sense to liken one thing to another
+  creative/tried.tsv             generated: what three small open models say of the ideas for the 800 commonest objects, one by one
+  creative/frames.tsv            generated: how much every clue and frame of a sentence speaks for its sense and its originality
+  creative/tastes.tsv            generated: the same for what its words mean, a weight for each of 300 directions
   creative/deeds.tsv             generated: who does what to what, where and with what in web text, out of C4 (ODC-BY 1.0)
   creative/causes.tsv            generated: what brings about what, out of CauseNet (CC BY 4.0)
   creative/sounds.tsv            generated: how words end when they are said, out of the CMU Pronouncing Dictionary (its own notice)
@@ -270,7 +278,7 @@ that the committed files match.
 
 ```
 python tools/fetch_creative.py         # reads 15 GB, keeps 1.3 GB of word norms, vectors and dictionaries in .cache/creative/src/
-python tools/build_creative.py         # .cache/creative/memory.sqlite, 15 minutes, 262 MB
+python tools/build_creative.py         # .cache/creative/memory.sqlite, 20 minutes with numpy at hand and hours without, 288 MB
 python tools/fetch_creative.py --tests # the data of people that the benches check against
 python tools/count_served.py           # makes served.tsv again: reads 1,024 files of C4 as a stream, hours, needs a C compiler
 python tools/count_similes.py          # makes similes.tsv again, the same way
@@ -285,6 +293,8 @@ python tools/choose_doodles.py         # makes doodles.tsv again, needs numpy, t
 python tools/build_tunes.py …          # makes tunes.tsv again, needs numpy
 python bench/creative_settings.py uses like # makes rated.tsv and rated_likes.tsv again out of runs/creative/
 python bench/creative_teachers.py table # makes rated_more.tsv again out of what the two small models said (`mark` asks them)
+python bench/creative_stock.py table   # makes tried.tsv again, the same way
+python tools/learn_frames.py learn …   # makes frames.tsv and tastes.tsv again out of marks for phrases the engine made (`ask` makes them), needs numpy
 ```
 
 The memory is built from public data, some of it under licences that forbid passing it on, so it stays out of the repository.
@@ -299,7 +309,10 @@ under the MIT license ([Radford and others 2021](https://proceedings.mlr.press/v
 [Cherti and others 2023](https://arxiv.org/abs/2212.07143)). The model itself is read once to make the table and never when
 the command runs. The same holds for the two models behind `rated_more.tsv`,
 [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf) and
-[Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF), both under the Apache 2.0 license. `causes.tsv` holds
+[Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF), for these two and
+[SmolLM3 3B](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) behind `tried.tsv`, all three under the Apache 2.0 license, and for the five
+behind `frames.tsv` and `tastes.tsv`: these three, [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct) under the MIT license,
+and [Ocsai 2](https://huggingface.co/massivetexts/ocsai2-qwen-9B-paper-lora), a judge of originality, under the Apache 2.0 license. `causes.tsv` holds
 shares counted in [CauseNet](https://doi.org/10.5281/zenodo.3876154) (Heindorf and others 2020) and `doodles.tsv` doodles out of
 [The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset) by Google, both under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `sounds.tsv` comes from the

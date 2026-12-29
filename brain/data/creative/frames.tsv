@@ -1,0 +1,3405 @@
+# How much every clue of a phrase and its frame speak for its sense and its worth: kind, what, clue, weight.
+# Learned from what small language models said of phrases the engine had made: Gemma 4 E4B, Ministral 3 8B, SmolLM3 3B and Ocsai 2, published under the Apache
+# License 2.0, and Phi-4-mini, published under the MIT license. Made by tools/learn_frames.py.
+so	sense		0.841
+so	sense	=belonging	0.224
+so	sense	=full of	0.020
+so	sense	=idea	0.523
+so	sense	=made of	-0.300
+so	sense	=somebody's	-0.332
+so	sense	=thing	-0.136
+so	sense	common	-1.925
+so	sense	far	-1.251
+so	sense	meaning	2.850
+so	sense	new	-0.067
+so	sense	solid	0.847
+so	sense	sure	1.213
+so	sense	tie	1.085
+so	sense	who	0.464
+so	sense	belonging/common	0.236
+so	sense	belonging/far	-0.362
+so	sense	belonging/meaning	0.146
+so	sense	belonging/sure	-0.335
+so	sense	belonging/tie	-0.275
+so	sense	belonging/who	0.046
+so	sense	full of/common	-0.561
+so	sense	full of/far	0.177
+so	sense	full of/meaning	-0.358
+so	sense	full of/sure	0.037
+so	sense	idea/common	0.248
+so	sense	idea/far	-0.294
+so	sense	idea/meaning	0.468
+so	sense	idea/new	-0.217
+so	sense	idea/solid	-0.196
+so	sense	idea/sure	0.069
+so	sense	made of/common	0.021
+so	sense	made of/far	0.589
+so	sense	made of/meaning	-0.232
+so	sense	made of/sure	-0.301
+so	sense	somebody's/common	0.224
+so	sense	somebody's/far	0.008
+so	sense	somebody's/meaning	0.063
+so	sense	somebody's/sure	0.258
+so	sense	somebody's/tie	0.383
+so	sense	thing/common	-0.359
+so	sense	thing/far	-0.243
+so	sense	thing/meaning	0.197
+so	sense	thing/new	0.211
+so	sense	thing/solid	0.280
+so	sense	thing/sure	0.393
+so	worth		-0.057
+so	worth	=belonging	0.176
+so	worth	=full of	0.137
+so	worth	=idea	-0.495
+so	worth	=made of	0.250
+so	worth	=somebody's	0.196
+so	worth	=thing	-0.264
+so	worth	common	0.038
+so	worth	far	1.195
+so	worth	meaning	-0.362
+so	worth	new	0.182
+so	worth	solid	-0.647
+so	worth	sure	-0.271
+so	worth	tie	-0.833
+so	worth	who	-0.059
+so	worth	belonging/common	0.055
+so	worth	belonging/far	0.033
+so	worth	belonging/meaning	0.039
+so	worth	belonging/sure	-0.055
+so	worth	belonging/tie	-0.028
+so	worth	belonging/who	-0.006
+so	worth	full of/common	-0.039
+so	worth	full of/far	0.153
+so	worth	full of/meaning	-0.090
+so	worth	full of/sure	0.104
+so	worth	idea/common	-0.143
+so	worth	idea/far	-0.131
+so	worth	idea/meaning	-0.034
+so	worth	idea/new	0.042
+so	worth	idea/solid	0.080
+so	worth	idea/sure	-0.121
+so	worth	made of/common	0.160
+so	worth	made of/far	0.108
+so	worth	made of/meaning	0.075
+so	worth	made of/sure	0.191
+so	worth	somebody's/common	0.037
+so	worth	somebody's/far	0.070
+so	worth	somebody's/meaning	-0.052
+so	worth	somebody's/sure	-0.121
+so	worth	somebody's/tie	-0.055
+so	worth	thing/common	-0.067
+so	worth	thing/far	-0.113
+so	worth	thing/meaning	0.025
+so	worth	thing/new	-0.024
+so	worth	thing/solid	-0.145
+so	worth	thing/sure	-0.026
+next	sense		-0.663
+next	sense	=alive	-0.105
+next	sense	=another time	-0.424
+next	sense	=asks	-1.387
+next	sense	=became	0.086
+next	sense	=crowd	0.395
+next	sense	=dreams	0.232
+next	sense	=egg	0.125
+next	sense	=elsewhere	0.848
+next	sense	=everything	1.090
+next	sense	=fall	-0.088
+next	sense	=floats	1.143
+next	sense	=intruder	-0.871
+next	sense	=job	-0.572
+next	sense	=jumps out	-0.075
+next	sense	=leaves	0.155
+next	sense	=letter	-0.120
+next	sense	=lives in	-0.511
+next	sense	=loan	-0.562
+next	sense	=made of	-0.120
+next	sense	=map	0.030
+next	sense	=not allowed	0.068
+next	sense	=other size	0.891
+next	sense	=size	0.682
+next	sense	=swapped	-0.418
+next	sense	=turned	-0.198
+next	sense	=voice	-0.295
+next	sense	far	-0.420
+next	sense	fit	0.526
+next	sense	food	0.242
+next	sense	like	0.695
+next	sense	sure	0.241
+next	sense	tie	0.309
+next	sense	alive/sure	-0.035
+next	sense	alive/tie	0.269
+next	sense	asks/sure	-0.347
+next	sense	became/far	0.025
+next	sense	crowd/far	0.069
+next	sense	dreams/far	-0.115
+next	sense	egg/far	0.159
+next	sense	elsewhere/far	-0.077
+next	sense	everything/far	0.325
+next	sense	fall/far	0.057
+next	sense	fall/food	0.024
+next	sense	floats/sure	-0.315
+next	sense	intruder/far	-0.214
+next	sense	intruder/fit	0.053
+next	sense	intruder/sure	0.429
+next	sense	intruder/tie	0.238
+next	sense	job/far	-0.301
+next	sense	jumps out/far	-0.070
+next	sense	jumps out/sure	0.238
+next	sense	jumps out/tie	-0.288
+next	sense	leaves/sure	-0.193
+next	sense	letter/far	0.066
+next	sense	letter/sure	0.120
+next	sense	letter/tie	-0.011
+next	sense	lives in/far	0.048
+next	sense	lives in/sure	0.238
+next	sense	lives in/tie	-0.127
+next	sense	loan/far	-0.102
+next	sense	loan/tie	-0.050
+next	sense	made of/far	-0.182
+next	sense	made of/sure	-0.078
+next	sense	map/far	-0.032
+next	sense	not allowed/far	0.127
+next	sense	other size/far	-0.121
+next	sense	swapped/far	0.099
+next	sense	turned/far	-0.018
+next	sense	turned/like	0.069
+next	sense	turned/sure	0.135
+next	sense	voice/far	0.212
+next	sense	voice/sure	-0.166
+next	worth		1.284
+next	worth	=alive	-0.078
+next	worth	=another time	-0.241
+next	worth	=asks	0.478
+next	worth	=became	0.276
+next	worth	=crowd	0.213
+next	worth	=dreams	0.134
+next	worth	=elsewhere	-0.047
+next	worth	=everything	0.158
+next	worth	=fall	-0.665
+next	worth	=intruder	-0.037
+next	worth	=job	-0.110
+next	worth	=jumps out	-0.486
+next	worth	=leaves	0.290
+next	worth	=letter	-0.105
+next	worth	=lives in	-0.015
+next	worth	=loan	-0.170
+next	worth	=made of	-0.053
+next	worth	=not allowed	-0.412
+next	worth	=other size	0.167
+next	worth	=size	0.642
+next	worth	=swapped	0.791
+next	worth	=turned	-0.017
+next	worth	=voice	-0.712
+next	worth	far	0.472
+next	worth	fit	-0.452
+next	worth	food	0.142
+next	worth	like	-0.313
+next	worth	sure	0.175
+next	worth	tie	-0.685
+next	worth	alive/sure	-0.091
+next	worth	alive/tie	-0.032
+next	worth	asks/sure	0.102
+next	worth	became/far	0.046
+next	worth	crowd/far	0.074
+next	worth	dreams/far	-0.014
+next	worth	everything/far	0.084
+next	worth	fall/far	-0.208
+next	worth	fall/food	0.014
+next	worth	intruder/far	0.010
+next	worth	intruder/fit	-0.045
+next	worth	intruder/sure	0.076
+next	worth	intruder/tie	0.041
+next	worth	job/far	-0.048
+next	worth	jumps out/far	-0.045
+next	worth	jumps out/sure	-0.076
+next	worth	jumps out/tie	-0.217
+next	worth	leaves/sure	0.019
+next	worth	letter/far	-0.057
+next	worth	letter/sure	0.040
+next	worth	letter/tie	0.112
+next	worth	lives in/far	0.007
+next	worth	lives in/sure	0.081
+next	worth	lives in/tie	0.043
+next	worth	loan/far	-0.042
+next	worth	loan/sure	0.129
+next	worth	loan/tie	-0.016
+next	worth	made of/sure	0.013
+next	worth	not allowed/far	-0.012
+next	worth	other size/far	0.229
+next	worth	swapped/far	0.133
+next	worth	turned/like	-0.031
+next	worth	turned/sure	0.039
+next	worth	voice/far	-0.115
+next	worth	voice/sure	-0.313
+whatif	sense		0.958
+whatif	sense	=about	1.186
+whatif	sense	=asleep	0.258
+whatif	sense	=auction	0.474
+whatif	sense	=away	0.377
+whatif	sense	=beside	-0.356
+whatif	sense	=blamed	-0.996
+whatif	sense	=books	0.872
+whatif	sense	=boxes	-0.825
+whatif	sense	=breakfast	0.699
+whatif	sense	=brought	0.494
+whatif	sense	=charge	0.870
+whatif	sense	=complain	0.600
+whatif	sense	=contest	0.618
+whatif	sense	=die out	-1.188
+whatif	sense	=does it for them	-0.056
+whatif	sense	=dreamt of	-0.348
+whatif	sense	=dressed	0.504
+whatif	sense	=eaten	0.543
+whatif	sense	=empty	-0.848
+whatif	sense	=envy	-0.865
+whatif	sense	=every other day	-0.397
+whatif	sense	=every second	0.162
+whatif	sense	=exhibits	-0.678
+whatif	sense	=famous	1.117
+whatif	sense	=floats	0.878
+whatif	sense	=for a living	-0.256
+whatif	sense	=forbidden	0.143
+whatif	sense	=fortune	-1.344
+whatif	sense	=from memory	-0.022
+whatif	sense	=guarded	-0.679
+whatif	sense	=half as fast	0.293
+whatif	sense	=haunted	-0.055
+whatif	sense	=hoarded	-0.376
+whatif	sense	=how it was	0.033
+whatif	sense	=hugs	-0.424
+whatif	sense	=instead	-0.756
+whatif	sense	=invented	0.308
+whatif	sense	=jumps over	-0.308
+whatif	sense	=less effect	-0.296
+whatif	sense	=lessons	0.253
+whatif	sense	=license	0.554
+whatif	sense	=licked	0.375
+whatif	sense	=lost word	-2.867
+whatif	sense	=made anew	0.186
+whatif	sense	=made of another	0.257
+whatif	sense	=mended	-1.571
+whatif	sense	=mends	0.452
+whatif	sense	=moved	1.158
+whatif	sense	=moved in	-0.373
+whatif	sense	=museum	0.030
+whatif	sense	=naps beside	-0.384
+whatif	sense	=new place	-1.041
+whatif	sense	=new trade	0.459
+whatif	sense	=no effect	-0.965
+whatif	sense	=no effect, no work	-0.898
+whatif	sense	=no longer	0.157
+whatif	sense	=no more	-0.970
+whatif	sense	=no more of it	0.310
+whatif	sense	=nobel	-0.490
+whatif	sense	=not made	0.250
+whatif	sense	=not special	-0.345
+whatif	sense	=not to eat	0.932
+whatif	sense	=old ones	1.136
+whatif	sense	=on one finger	-0.334
+whatif	sense	=opera	0.703
+whatif	sense	=other makers	-0.900
+whatif	sense	=others do	-0.254
+whatif	sense	=out of work	-1.203
+whatif	sense	=palace	-0.071
+whatif	sense	=posters	0.410
+whatif	sense	=prize	0.433
+whatif	sense	=prized	0.629
+whatif	sense	=queue	0.523
+whatif	sense	=rather	-0.381
+whatif	sense	=rationed	0.719
+whatif	sense	=refuses	-0.057
+whatif	sense	=sad song	-0.115
+whatif	sense	=school	1.101
+whatif	sense	=serves	-1.320
+whatif	sense	=shared	0.068
+whatif	sense	=shows off	0.844
+whatif	sense	=sign	0.355
+whatif	sense	=smells	0.400
+whatif	sense	=smuggled	-0.381
+whatif	sense	=sold	-1.050
+whatif	sense	=sold abroad	0.367
+whatif	sense	=sounds	0.464
+whatif	sense	=stands in	0.420
+whatif	sense	=stolen	-0.138
+whatif	sense	=taught again	-0.865
+whatif	sense	=there	0.032
+whatif	sense	=they instead	0.075
+whatif	sense	=tickles	-0.343
+whatif	sense	=tied down	0.994
+whatif	sense	=told of	-0.640
+whatif	sense	=treasure	0.465
+whatif	sense	=undone	0.774
+whatif	sense	=used up	0.506
+whatif	sense	=watched	1.305
+whatif	sense	=whispered	0.323
+whatif	sense	=wished for	-0.856
+whatif	sense	=works of art	1.045
+whatif	sense	core	1.778
+whatif	sense	far	-0.477
+whatif	sense	fit	-0.356
+whatif	sense	force	-0.345
+whatif	sense	lives	0.172
+whatif	sense	look	0.796
+whatif	sense	meant	0.128
+whatif	sense	minded	2.129
+whatif	sense	near	1.738
+whatif	sense	new	-0.357
+whatif	sense	sure	0.386
+whatif	sense	tie	0.755
+whatif	sense	works	0.671
+whatif	sense	about/sure	0.258
+whatif	sense	auction/far	0.108
+whatif	sense	auction/tie	-0.198
+whatif	sense	barefoot/far	0.014
+whatif	sense	barefoot/tie	-0.019
+whatif	sense	beside/sure	0.026
+whatif	sense	blamed/far	-0.246
+whatif	sense	blamed/tie	-0.018
+whatif	sense	boxes/far	-0.195
+whatif	sense	boxes/tie	-0.078
+whatif	sense	brought/sure	0.191
+whatif	sense	contest/far	0.122
+whatif	sense	contest/tie	0.053
+whatif	sense	die out/near	-0.100
+whatif	sense	die out/sure	0.107
+whatif	sense	does it for them/fit	-0.080
+whatif	sense	dressed/far	0.209
+whatif	sense	dressed/near	-0.040
+whatif	sense	eaten/far	0.119
+whatif	sense	eaten/tie	0.088
+whatif	sense	empty/meant	0.034
+whatif	sense	empty/near	0.195
+whatif	sense	empty/sure	0.065
+whatif	sense	envy/near	-0.140
+whatif	sense	every second/fit	0.156
+whatif	sense	every second/force	-0.153
+whatif	sense	exhibits/meant	-0.078
+whatif	sense	exhibits/near	-1.028
+whatif	sense	exhibits/sure	-0.858
+whatif	sense	floats/far	0.251
+whatif	sense	for a living/fit	0.134
+whatif	sense	for a living/near	-0.056
+whatif	sense	forbidden/fit	0.143
+whatif	sense	fortune/near	0.105
+whatif	sense	fortune/works	-0.092
+whatif	sense	guarded/far	-0.070
+whatif	sense	guarded/tie	-0.204
+whatif	sense	half as fast/fit	0.195
+whatif	sense	half as fast/force	0.118
+whatif	sense	haunted/tie	-0.006
+whatif	sense	hugs/far	-0.161
+whatif	sense	jumps over/far	-0.151
+whatif	sense	less effect/minded	0.118
+whatif	sense	less effect/near	0.169
+whatif	sense	less effect/sure	-0.038
+whatif	sense	lessons/far	0.107
+whatif	sense	lessons/tie	0.023
+whatif	sense	lost word/core	0.178
+whatif	sense	lost word/near	0.297
+whatif	sense	lost word/sure	0.318
+whatif	sense	made anew/far	-0.045
+whatif	sense	made anew/look	0.080
+whatif	sense	made of another/far	0.283
+whatif	sense	made of another/near	-0.353
+whatif	sense	mended/near	-0.124
+whatif	sense	moved in/far	-0.147
+whatif	sense	moved in/tie	0.234
+whatif	sense	naps beside/far	-0.106
+whatif	sense	new place/far	-0.311
+whatif	sense	new place/meant	-0.098
+whatif	sense	new place/near	0.327
+whatif	sense	new place/sure	0.111
+whatif	sense	new trade/near	0.198
+whatif	sense	no effect, no work/fit	0.140
+whatif	sense	no effect, no work/near	-0.079
+whatif	sense	no effect, no work/sure	-0.149
+whatif	sense	no effect/minded	0.095
+whatif	sense	no effect/near	0.174
+whatif	sense	no effect/sure	-0.036
+whatif	sense	no longer/fit	-0.196
+whatif	sense	no more of it/fit	0.045
+whatif	sense	no more/fit	-0.063
+whatif	sense	no more/meant	0.220
+whatif	sense	no more/near	0.403
+whatif	sense	no more/sure	0.051
+whatif	sense	no more/tie	0.223
+whatif	sense	not made/near	0.089
+whatif	sense	not special/sure	0.028
+whatif	sense	old ones/far	0.306
+whatif	sense	on one finger/far	-0.051
+whatif	sense	other makers/near	-0.028
+whatif	sense	others do/far	-0.136
+whatif	sense	others do/fit	0.053
+whatif	sense	others do/tie	0.016
+whatif	sense	out of work/lives	0.017
+whatif	sense	out of work/near	0.584
+whatif	sense	out of work/sure	0.303
+whatif	sense	serves/meant	-0.065
+whatif	sense	serves/near	-0.422
+whatif	sense	serves/new	-0.036
+whatif	sense	serves/sure	-0.338
+whatif	sense	serves/works	0.064
+whatif	sense	sign/far	-0.163
+whatif	sense	stands in/far	0.136
+whatif	sense	stands in/works	0.096
+whatif	sense	stolen/far	-0.099
+whatif	sense	stolen/tie	-0.030
+whatif	sense	they instead/fit	-0.561
+whatif	sense	tickles/far	-0.097
+whatif	sense	tied down/far	0.276
+whatif	worth		0.889
+whatif	worth	=about	-0.627
+whatif	worth	=asleep	-0.108
+whatif	worth	=away	-0.015
+whatif	worth	=barefoot	0.307
+whatif	worth	=beside	-0.243
+whatif	worth	=blamed	0.439
+whatif	worth	=books	-0.111
+whatif	worth	=boxes	0.253
+whatif	worth	=breakfast	-0.222
+whatif	worth	=brought	-0.309
+whatif	worth	=charge	0.054
+whatif	worth	=complain	-0.442
+whatif	worth	=contest	0.319
+whatif	worth	=die out	-0.153
+whatif	worth	=dreamt of	0.782
+whatif	worth	=dressed	-0.377
+whatif	worth	=eaten	-0.174
+whatif	worth	=envy	0.152
+whatif	worth	=every other day	-0.218
+whatif	worth	=every second	0.147
+whatif	worth	=exhibits	0.878
+whatif	worth	=famous	-0.539
+whatif	worth	=floats	0.008
+whatif	worth	=for a living	0.501
+whatif	worth	=forbidden	-0.244
+whatif	worth	=fortune	-0.195
+whatif	worth	=from memory	0.638
+whatif	worth	=guarded	0.381
+whatif	worth	=half as fast	-0.245
+whatif	worth	=haunted	0.154
+whatif	worth	=how it was	0.224
+whatif	worth	=hugs	0.234
+whatif	worth	=instead	-0.063
+whatif	worth	=invented	-0.105
+whatif	worth	=jumps over	0.044
+whatif	worth	=less effect	-0.629
+whatif	worth	=lessons	-0.021
+whatif	worth	=license	-0.320
+whatif	worth	=licked	-0.203
+whatif	worth	=lost word	0.583
+whatif	worth	=made anew	0.113
+whatif	worth	=made of another	-0.038
+whatif	worth	=mended	0.076
+whatif	worth	=mends	-0.099
+whatif	worth	=moved	-0.432
+whatif	worth	=moved in	0.078
+whatif	worth	=museum	0.316
+whatif	worth	=naps beside	0.178
+whatif	worth	=new place	0.031
+whatif	worth	=new trade	0.278
+whatif	worth	=no effect	-0.456
+whatif	worth	=no effect, no work	-0.199
+whatif	worth	=no longer	-0.591
+whatif	worth	=no more	0.212
+whatif	worth	=nobel	0.347
+whatif	worth	=not made	-0.475
+whatif	worth	=not special	0.423
+whatif	worth	=not to eat	-0.034
+whatif	worth	=old ones	-0.064
+whatif	worth	=on one finger	0.201
+whatif	worth	=opera	-0.098
+whatif	worth	=other makers	-0.196
+whatif	worth	=others do	-0.562
+whatif	worth	=out of work	-0.247
+whatif	worth	=palace	0.161
+whatif	worth	=posters	-0.091
+whatif	worth	=prize	-0.541
+whatif	worth	=prized	0.099
+whatif	worth	=queue	-0.096
+whatif	worth	=rather	-0.022
+whatif	worth	=rationed	-0.559
+whatif	worth	=refuses	0.349
+whatif	worth	=sad song	-0.227
+whatif	worth	=school	-0.008
+whatif	worth	=serves	0.356
+whatif	worth	=shared	-0.023
+whatif	worth	=shows off	-0.130
+whatif	worth	=sign	-0.414
+whatif	worth	=smells	-0.378
+whatif	worth	=smuggled	1.095
+whatif	worth	=sold	0.997
+whatif	worth	=sold abroad	-0.132
+whatif	worth	=sounds	-0.141
+whatif	worth	=stands in	-0.461
+whatif	worth	=stolen	-0.070
+whatif	worth	=taught again	0.813
+whatif	worth	=there	-0.182
+whatif	worth	=they instead	0.683
+whatif	worth	=tickles	0.174
+whatif	worth	=tied down	-0.145
+whatif	worth	=told of	0.033
+whatif	worth	=treasure	0.787
+whatif	worth	=undone	-0.433
+whatif	worth	=used up	-0.319
+whatif	worth	=watched	-0.444
+whatif	worth	=whispered	0.132
+whatif	worth	=wished for	-0.113
+whatif	worth	=works of art	-0.046
+whatif	worth	core	0.663
+whatif	worth	far	0.904
+whatif	worth	fit	-0.058
+whatif	worth	lives	-0.150
+whatif	worth	look	-0.171
+whatif	worth	meant	-0.079
+whatif	worth	minded	-0.561
+whatif	worth	near	-0.374
+whatif	worth	new	0.658
+whatif	worth	sure	0.017
+whatif	worth	tie	-0.641
+whatif	worth	works	-0.387
+whatif	worth	about/sure	-0.128
+whatif	worth	barefoot/far	0.079
+whatif	worth	barefoot/tie	0.017
+whatif	worth	beside/sure	-0.097
+whatif	worth	blamed/far	0.118
+whatif	worth	blamed/tie	0.006
+whatif	worth	boxes/far	0.065
+whatif	worth	boxes/tie	0.016
+whatif	worth	brought/sure	-0.072
+whatif	worth	contest/far	0.087
+whatif	worth	die out/near	-0.009
+whatif	worth	die out/sure	-0.058
+whatif	worth	dressed/far	-0.132
+whatif	worth	dressed/near	0.007
+whatif	worth	eaten/far	-0.073
+whatif	worth	every second/fit	0.022
+whatif	worth	exhibits/meant	0.014
+whatif	worth	exhibits/near	0.128
+whatif	worth	exhibits/sure	0.152
+whatif	worth	for a living/fit	0.143
+whatif	worth	for a living/near	0.037
+whatif	worth	forbidden/fit	-0.040
+whatif	worth	fortune/near	-0.019
+whatif	worth	fortune/works	-0.032
+whatif	worth	guarded/far	0.071
+whatif	worth	guarded/tie	0.028
+whatif	worth	half as fast/fit	-0.077
+whatif	worth	haunted/far	0.035
+whatif	worth	haunted/tie	0.007
+whatif	worth	hugs/far	0.069
+whatif	worth	jumps over/far	0.014
+whatif	worth	less effect/minded	-0.050
+whatif	worth	less effect/near	-0.106
+whatif	worth	less effect/sure	-0.046
+whatif	worth	lessons/far	-0.027
+whatif	worth	lessons/tie	0.027
+whatif	worth	lost word/core	0.066
+whatif	worth	lost word/near	0.061
+whatif	worth	lost word/sure	0.070
+whatif	worth	made anew/far	0.025
+whatif	worth	made anew/look	-0.017
+whatif	worth	made of another/far	-0.035
+whatif	worth	made of another/near	0.047
+whatif	worth	mended/near	0.006
+whatif	worth	moved in/tie	0.021
+whatif	worth	naps beside/far	0.047
+whatif	worth	new place/meant	-0.038
+whatif	worth	new place/near	0.030
+whatif	worth	new place/sure	0.072
+whatif	worth	new trade/near	0.035
+whatif	worth	no effect, no work/fit	-0.054
+whatif	worth	no effect, no work/near	-0.022
+whatif	worth	no effect/minded	-0.006
+whatif	worth	no effect/near	-0.070
+whatif	worth	no effect/sure	0.021
+whatif	worth	no longer/fit	-0.048
+whatif	worth	no more/fit	0.039
+whatif	worth	no more/meant	0.012
+whatif	worth	no more/near	-0.091
+whatif	worth	no more/sure	-0.133
+whatif	worth	no more/tie	-0.059
+whatif	worth	not made/near	-0.074
+whatif	worth	not special/sure	0.097
+whatif	worth	old ones/far	-0.016
+whatif	worth	on one finger/far	0.063
+whatif	worth	other makers/near	-0.021
+whatif	worth	others do/far	-0.098
+whatif	worth	others do/fit	-0.136
+whatif	worth	others do/tie	-0.148
+whatif	worth	out of work/lives	-0.015
+whatif	worth	out of work/near	-0.086
+whatif	worth	out of work/sure	-0.051
+whatif	worth	serves/near	0.108
+whatif	worth	serves/new	0.066
+whatif	worth	serves/sure	0.175
+whatif	worth	serves/works	0.054
+whatif	worth	sign/far	-0.087
+whatif	worth	stands in/far	-0.098
+whatif	worth	stands in/works	-0.061
+whatif	worth	stolen/far	-0.029
+whatif	worth	stolen/tie	0.006
+whatif	worth	they instead/fit	0.145
+whatif	worth	tickles/far	0.045
+whatif	worth	tied down/far	-0.040
+ask	sense		1.571
+ask	sense	=are there	-1.104
+ask	sense	=does it mind	-0.794
+ask	sense	=first	-1.371
+ask	sense	=fit into	0.753
+ask	sense	=float	1.030
+ask	sense	=how	-0.258
+ask	sense	=how many	-0.068
+ask	sense	=instead of	-0.489
+ask	sense	=made of	2.365
+ask	sense	=really	-1.144
+ask	sense	=serves	-0.440
+ask	sense	=serves who	-1.068
+ask	sense	=what would	0.995
+ask	sense	=who	0.018
+ask	sense	=wonder	0.565
+ask	sense	=would say	1.011
+ask	sense	far	-1.057
+ask	sense	fit	0.784
+ask	sense	like	1.867
+ask	sense	new	0.266
+ask	sense	tie	0.601
+ask	sense	works	2.439
+ask	sense	first/fit	-0.290
+ask	sense	fit into/far	0.041
+ask	sense	float/far	0.036
+ask	sense	how many/far	-0.185
+ask	sense	how many/works	0.172
+ask	sense	how/fit	0.128
+ask	sense	instead of/far	-0.140
+ask	sense	instead of/tie	-0.033
+ask	sense	made of/far	0.544
+ask	sense	really/far	-0.488
+ask	sense	really/like	0.187
+ask	sense	serves who/new	0.377
+ask	sense	serves who/works	-0.117
+ask	sense	serves/new	-0.350
+ask	sense	serves/works	0.189
+ask	sense	what would/far	-0.020
+ask	sense	what would/tie	0.050
+ask	sense	who/far	0.106
+ask	sense	who/fit	0.240
+ask	sense	who/tie	-0.057
+ask	sense	would say/tie	0.100
+ask	worth		1.611
+ask	worth	=are there	-0.309
+ask	worth	=does it mind	0.542
+ask	worth	=first	-0.142
+ask	worth	=fit into	-0.676
+ask	worth	=float	-0.051
+ask	worth	=how	0.066
+ask	worth	=how many	-0.169
+ask	worth	=instead of	-0.168
+ask	worth	=made of	0.149
+ask	worth	=really	0.012
+ask	worth	=serves	-0.185
+ask	worth	=serves who	0.702
+ask	worth	=what would	-0.638
+ask	worth	=who	0.254
+ask	worth	=wonder	-0.098
+ask	worth	=would say	0.711
+ask	worth	far	0.774
+ask	worth	fit	-0.476
+ask	worth	like	-0.632
+ask	worth	new	0.879
+ask	worth	tie	0.095
+ask	worth	works	-0.996
+ask	worth	first/fit	-0.060
+ask	worth	fit into/far	-0.139
+ask	worth	float/far	0.027
+ask	worth	how many/far	0.035
+ask	worth	how many/works	-0.094
+ask	worth	how/fit	-0.075
+ask	worth	instead of/far	-0.045
+ask	worth	instead of/tie	-0.016
+ask	worth	made of/far	0.105
+ask	worth	really/far	0.048
+ask	worth	really/like	-0.063
+ask	worth	serves who/new	-0.013
+ask	worth	serves who/works	0.032
+ask	worth	serves/new	0.101
+ask	worth	serves/works	-0.038
+ask	worth	what would/far	-0.051
+ask	worth	what would/tie	-0.053
+ask	worth	who/far	0.099
+ask	worth	who/fit	0.087
+ask	worth	would say/tie	0.083
+why	sense		1.107
+why	sense	=bet	0.402
+why	sense	=caught	-0.673
+why	sense	=contest	0.604
+why	sense	=dust	0.727
+why	sense	=eaten	0.316
+why	sense	=experiment	1.295
+why	sense	=fear	-0.084
+why	sense	=feels	-0.824
+why	sense	=filled	-0.898
+why	sense	=for art	-0.228
+why	sense	=for entrance	0.202
+why	sense	=for exam	0.096
+why	sense	=for film	0.386
+why	sense	=for map	0.165
+why	sense	=for meeting	-0.511
+why	sense	=for monument	-0.355
+why	sense	=for music	-0.185
+why	sense	=for race	-0.204
+why	sense	=for trap	0.099
+why	sense	=for welcome	0.201
+why	sense	=gone wrong	0.864
+why	sense	=hypnotized	0.278
+why	sense	=impress	-0.255
+why	sense	=in love	-1.161
+why	sense	=liked bedtime	0.725
+why	sense	=liked chief	-0.231
+why	sense	=liked dances	-0.297
+why	sense	=liked disguise	-0.275
+why	sense	=liked dreamt	0.014
+why	sense	=liked earlier life	0.307
+why	sense	=liked feeds	1.561
+why	sense	=liked foundling	0.586
+why	sense	=liked grants	0.350
+why	sense	=liked kin	-0.148
+why	sense	=liked language	0.327
+why	sense	=liked laughs	-0.149
+why	sense	=liked mistaken	-0.932
+why	sense	=liked old friend	-0.163
+why	sense	=liked pockets	-0.410
+why	sense	=liked reminds	0.444
+why	sense	=liked saved	0.931
+why	sense	=liked scent	-0.235
+why	sense	=liked sings	0.355
+why	sense	=liked whispers	0.466
+why	sense	=lure	0.448
+why	sense	=mixed up	0.812
+why	sense	=needs	-0.493
+why	sense	=of its own	-0.545
+why	sense	=only like it	-0.473
+why	sense	=order	0.843
+why	sense	=paid	-0.155
+why	sense	=party	-0.501
+why	sense	=plan	-0.345
+why	sense	=potion	0.453
+why	sense	=practice	-0.889
+why	sense	=promised	-0.029
+why	sense	=raised	-0.360
+why	sense	=really	-0.121
+why	sense	=really somebody	-0.727
+why	sense	=reward	0.287
+why	sense	=sign	-0.364
+why	sense	=signal	-0.371
+why	sense	=somebody	-0.361
+why	sense	=spell	0.399
+why	sense	=swallowed	-0.450
+why	sense	=taught	-0.296
+why	sense	=tax	-0.194
+why	sense	=test	0.289
+why	sense	=traveler	-0.080
+why	sense	=trick	-0.250
+why	sense	=wake	0.255
+why	sense	=wand	0.304
+why	sense	=wants to look like	-0.720
+why	sense	=whoever	-0.085
+why	sense	=wish	0.235
+why	sense	alive	0.025
+why	sense	beasts	0.676
+why	sense	far	-1.013
+why	sense	fit	0.557
+why	sense	like	0.069
+why	sense	long	0.216
+why	sense	look	0.405
+why	sense	mighty	0.190
+why	sense	near	0.014
+why	sense	new	-0.248
+why	sense	sure	0.156
+why	sense	thing	0.147
+why	sense	tie	-0.083
+why	sense	works	0.105
+why	sense	bet/far	-0.025
+why	sense	bet/thing	-0.417
+why	sense	bet/tie	0.135
+why	sense	caught/far	-0.176
+why	sense	caught/fit	-0.241
+why	sense	caught/tie	-0.021
+why	sense	contest/beasts	0.062
+why	sense	contest/long	0.037
+why	sense	dust/far	0.249
+why	sense	dust/thing	0.147
+why	sense	dust/tie	-0.172
+why	sense	eaten/far	0.071
+why	sense	eaten/long	-0.119
+why	sense	eaten/tie	0.024
+why	sense	experiment/far	0.309
+why	sense	experiment/thing	0.287
+why	sense	experiment/tie	0.022
+why	sense	fear/beasts	0.413
+why	sense	fear/far	0.192
+why	sense	fear/tie	-0.249
+why	sense	feels/far	-0.123
+why	sense	feels/fit	0.064
+why	sense	feels/tie	-0.230
+why	sense	filled/far	-0.243
+why	sense	filled/sure	0.261
+why	sense	for art/far	-0.057
+why	sense	for art/tie	-0.150
+why	sense	for entrance/far	0.055
+why	sense	for entrance/tie	0.064
+why	sense	for exam/far	-0.036
+why	sense	for exam/tie	-0.080
+why	sense	for film/far	0.141
+why	sense	for film/tie	0.044
+why	sense	for map/far	0.119
+why	sense	for map/tie	-0.221
+why	sense	for meeting/far	-0.117
+why	sense	for meeting/tie	0.032
+why	sense	for monument/far	-0.079
+why	sense	for monument/tie	0.029
+why	sense	for music/far	-0.137
+why	sense	for music/tie	-0.045
+why	sense	for race/far	-0.046
+why	sense	for race/tie	0.210
+why	sense	for trap/far	-0.031
+why	sense	for trap/tie	0.030
+why	sense	for welcome/far	0.059
+why	sense	for welcome/tie	0.019
+why	sense	gone wrong/far	0.262
+why	sense	gone wrong/thing	0.149
+why	sense	gone wrong/tie	0.038
+why	sense	hypnotized/beasts	0.041
+why	sense	hypnotized/far	0.068
+why	sense	hypnotized/tie	0.009
+why	sense	impress/far	-0.211
+why	sense	impress/thing	-0.892
+why	sense	impress/tie	0.292
+why	sense	liked feeds/far	0.371
+why	sense	liked mistaken/far	-0.080
+why	sense	liked old friend/far	-0.040
+why	sense	liked pockets/far	-0.233
+why	sense	liked reminds/far	0.096
+why	sense	liked saved/far	0.210
+why	sense	liked scent/far	-0.044
+why	sense	lure/far	0.130
+why	sense	lure/sure	0.012
+why	sense	mixed up/far	0.224
+why	sense	mixed up/thing	0.047
+why	sense	mixed up/tie	-0.030
+why	sense	needs/new	-0.025
+why	sense	needs/tie	-0.247
+why	sense	needs/works	0.011
+why	sense	of its own/far	-0.096
+why	sense	of its own/tie	0.102
+why	sense	only like it/far	-0.183
+why	sense	only like it/look	-0.040
+why	sense	order/beasts	-0.355
+why	sense	order/far	0.086
+why	sense	order/tie	0.383
+why	sense	paid/beasts	-0.342
+why	sense	paid/far	0.259
+why	sense	paid/long	-0.052
+why	sense	paid/tie	-0.370
+why	sense	party/beasts	-0.223
+why	sense	party/far	-0.092
+why	sense	party/tie	-0.049
+why	sense	plan/far	-0.174
+why	sense	plan/thing	0.043
+why	sense	plan/tie	0.277
+why	sense	potion/beasts	0.060
+why	sense	practice/far	-0.225
+why	sense	practice/thing	0.106
+why	sense	practice/tie	-0.151
+why	sense	promised/long	-0.237
+why	sense	promised/tie	0.044
+why	sense	raised/far	-0.147
+why	sense	raised/sure	-0.168
+why	sense	really somebody/far	0.068
+why	sense	really somebody/like	0.007
+why	sense	really somebody/look	-0.148
+why	sense	really/far	-0.149
+why	sense	really/look	0.402
+why	sense	really/sure	0.193
+why	sense	reward/beasts	0.164
+why	sense	reward/far	0.083
+why	sense	reward/tie	-0.012
+why	sense	sign/beasts	-0.028
+why	sense	sign/far	-0.083
+why	sense	sign/long	0.182
+why	sense	sign/tie	-0.027
+why	sense	signal/far	-0.210
+why	sense	signal/thing	0.077
+why	sense	signal/tie	0.174
+why	sense	somebody/far	-0.530
+why	sense	somebody/fit	0.226
+why	sense	somebody/mighty	0.019
+why	sense	spell/far	0.184
+why	sense	spell/thing	0.219
+why	sense	spell/tie	0.108
+why	sense	swallowed/far	0.150
+why	sense	swallowed/sure	-0.279
+why	sense	taught/far	-0.120
+why	sense	taught/fit	0.008
+why	sense	taught/long	-0.058
+why	sense	tax/beasts	0.190
+why	sense	tax/far	-0.035
+why	sense	tax/long	-0.067
+why	sense	test/far	0.075
+why	sense	test/thing	0.232
+why	sense	test/tie	0.032
+why	sense	traveler/thing	0.187
+why	sense	trick/far	0.015
+why	sense	trick/thing	-0.343
+why	sense	trick/tie	0.173
+why	sense	wake/beasts	0.085
+why	sense	wake/far	0.043
+why	sense	wake/tie	0.060
+why	sense	wand/far	0.153
+why	sense	wand/thing	-0.034
+why	sense	wand/tie	-0.193
+why	sense	wants to look like/look	-0.173
+why	sense	whoever/far	0.079
+why	sense	whoever/long	0.335
+why	sense	wish/far	-0.128
+why	sense	wish/thing	0.206
+why	sense	wish/tie	-0.066
+why	worth		1.635
+why	worth	=bet	0.323
+why	worth	=caught	0.426
+why	worth	=contest	-0.216
+why	worth	=eaten	0.020
+why	worth	=fear	-0.381
+why	worth	=feels	0.560
+why	worth	=filled	0.210
+why	worth	=for art	0.094
+why	worth	=for entrance	0.150
+why	worth	=for exam	0.092
+why	worth	=for film	-0.327
+why	worth	=for map	0.161
+why	worth	=for meeting	-0.259
+why	worth	=for monument	-0.029
+why	worth	=for music	0.011
+why	worth	=for race	0.007
+why	worth	=for trap	-0.028
+why	worth	=for welcome	-0.087
+why	worth	=impress	-0.082
+why	worth	=in love	0.474
+why	worth	=liked bedtime	-0.157
+why	worth	=liked chief	0.086
+why	worth	=liked dances	0.066
+why	worth	=liked disguise	0.106
+why	worth	=liked dreamt	-0.041
+why	worth	=liked earlier life	0.057
+why	worth	=liked feeds	-0.244
+why	worth	=liked foundling	0.114
+why	worth	=liked grants	0.044
+why	worth	=liked kin	-0.039
+why	worth	=liked laughs	0.040
+why	worth	=liked mistaken	0.044
+why	worth	=liked old friend	-0.019
+why	worth	=liked pockets	-0.091
+why	worth	=liked reminds	0.042
+why	worth	=liked saved	-0.074
+why	worth	=liked sings	-0.042
+why	worth	=liked whispers	0.009
+why	worth	=lure	-0.430
+why	worth	=needs	0.184
+why	worth	=of its own	0.103
+why	worth	=only like it	0.188
+why	worth	=order	-0.782
+why	worth	=plan	0.221
+why	worth	=practice	0.060
+why	worth	=promised	0.071
+why	worth	=raised	-0.176
+why	worth	=really	0.173
+why	worth	=really somebody	-0.170
+why	worth	=signal	0.192
+why	worth	=somebody	-0.506
+why	worth	=spell	-0.448
+why	worth	=swallowed	0.082
+why	worth	=taught	0.018
+why	worth	=test	-0.445
+why	worth	=traveler	0.390
+why	worth	=trick	0.180
+why	worth	=wake	-0.104
+why	worth	=wants to look like	-0.204
+why	worth	=whoever	0.073
+why	worth	=wish	0.307
+why	worth	alive	-0.408
+why	worth	beasts	0.469
+why	worth	far	0.533
+why	worth	fit	-0.223
+why	worth	like	-0.278
+why	worth	long	-0.259
+why	worth	look	-0.154
+why	worth	mighty	1.056
+why	worth	near	0.476
+why	worth	new	0.444
+why	worth	sure	0.134
+why	worth	thing	0.327
+why	worth	tie	-0.303
+why	worth	works	0.095
+why	worth	bet/far	0.093
+why	worth	bet/tie	-0.008
+why	worth	caught/far	0.099
+why	worth	caught/fit	0.138
+why	worth	caught/tie	0.034
+why	worth	contest/beasts	-0.114
+why	worth	fear/beasts	0.021
+why	worth	fear/far	0.025
+why	worth	fear/tie	-0.161
+why	worth	feels/far	0.162
+why	worth	feels/fit	0.041
+why	worth	feels/tie	0.084
+why	worth	filled/far	0.053
+why	worth	filled/sure	0.038
+why	worth	for art/far	0.021
+why	worth	for art/tie	0.006
+why	worth	for entrance/far	0.037
+why	worth	for entrance/tie	0.021
+why	worth	for exam/far	0.024
+why	worth	for exam/tie	0.028
+why	worth	for film/far	-0.075
+why	worth	for film/tie	-0.013
+why	worth	for map/far	0.037
+why	worth	for map/tie	0.025
+why	worth	for meeting/far	-0.069
+why	worth	for meeting/tie	-0.057
+why	worth	for monument/far	-0.008
+why	worth	for race/tie	0.013
+why	worth	for trap/tie	0.012
+why	worth	for welcome/far	-0.021
+why	worth	for welcome/tie	-0.011
+why	worth	impress/tie	-0.067
+why	worth	in love/near	0.048
+why	worth	liked feeds/far	-0.063
+why	worth	liked mistaken/far	0.008
+why	worth	liked pockets/far	-0.023
+why	worth	liked reminds/far	0.009
+why	worth	liked saved/far	-0.016
+why	worth	lure/far	-0.086
+why	worth	lure/sure	-0.091
+why	worth	needs/far	0.034
+why	worth	needs/new	0.044
+why	worth	needs/tie	0.039
+why	worth	needs/works	0.009
+why	worth	of its own/far	0.197
+why	worth	of its own/tie	-0.161
+why	worth	only like it/far	0.055
+why	worth	only like it/look	0.012
+why	worth	order/beasts	0.175
+why	worth	order/far	-0.165
+why	worth	order/tie	-0.061
+why	worth	plan/far	0.033
+why	worth	plan/thing	0.017
+why	worth	plan/tie	0.050
+why	worth	practice/thing	-0.020
+why	worth	practice/tie	0.041
+why	worth	promised/far	0.008
+why	worth	promised/long	-0.026
+why	worth	promised/tie	0.051
+why	worth	raised/far	-0.050
+why	worth	raised/sure	0.076
+why	worth	really somebody/far	-0.033
+why	worth	really somebody/like	-0.028
+why	worth	really somebody/look	-0.006
+why	worth	really/far	0.051
+why	worth	really/look	-0.027
+why	worth	really/sure	0.020
+why	worth	signal/far	0.032
+why	worth	signal/thing	0.046
+why	worth	signal/tie	0.037
+why	worth	somebody/far	-0.140
+why	worth	somebody/fit	-0.146
+why	worth	somebody/mighty	0.106
+why	worth	spell/far	-0.117
+why	worth	spell/thing	-0.027
+why	worth	spell/tie	-0.024
+why	worth	swallowed/alive	-0.041
+why	worth	swallowed/far	0.011
+why	worth	swallowed/sure	0.037
+why	worth	taught/far	0.035
+why	worth	taught/fit	-0.055
+why	worth	test/far	-0.123
+why	worth	test/thing	-0.141
+why	worth	traveler/thing	0.077
+why	worth	trick/far	0.033
+why	worth	trick/thing	0.024
+why	worth	trick/tie	0.034
+why	worth	wake/beasts	-0.035
+why	worth	wake/far	-0.015
+why	worth	wake/tie	-0.032
+why	worth	wants to look like/far	-0.060
+why	worth	wants to look like/look	0.005
+why	worth	wants to look like/sure	-0.067
+why	worth	whoever/far	0.018
+why	worth	wish/far	0.053
+why	worth	wish/thing	0.056
+why	worth	wish/tie	0.083
+improve	sense		-0.034
+improve	sense	=big	0.393
+improve	sense	=crossed	0.649
+improve	sense	=does	1.316
+improve	sense	=folds out	1.141
+improve	sense	=for	0.326
+improve	sense	=goal alarm	0.227
+improve	sense	=goal army	0.309
+improve	sense	=goal asks	-0.449
+improve	sense	=goal board	-0.435
+improve	sense	=goal book	-0.161
+improve	sense	=goal box	-0.291
+improve	sense	=goal brain	0.110
+improve	sense	=goal butler	-0.146
+improve	sense	=goal calendar	-0.347
+improve	sense	=goal camp	-0.269
+improve	sense	=goal cards	-0.686
+improve	sense	=goal cartoon	-0.475
+improve	sense	=goal championship	-0.011
+improve	sense	=goal children	0.808
+improve	sense	=goal cities	0.258
+improve	sense	=goal club	-1.030
+improve	sense	=goal comic	-0.513
+improve	sense	=goal company	-0.110
+improve	sense	=goal cookies	0.024
+improve	sense	=goal craziest	0.877
+improve	sense	=goal crossword	-0.062
+improve	sense	=goal day	-0.642
+improve	sense	=goal day without	0.882
+improve	sense	=goal detector	-0.452
+improve	sense	=goal drawings	-0.164
+improve	sense	=goal dressed	0.222
+improve	sense	=goal drives	-0.097
+improve	sense	=goal drone	0.141
+improve	sense	=goal earn	0.118
+improve	sense	=goal escape	-0.310
+improve	sense	=goal families	-0.559
+improve	sense	=goal famous	-0.726
+improve	sense	=goal form	-0.456
+improve	sense	=goal friendly	-0.023
+improve	sense	=goal garden	-0.887
+improve	sense	=goal gauge	-0.464
+improve	sense	=goal genie	0.037
+improve	sense	=goal grandparents	0.484
+improve	sense	=goal helped	0.148
+improve	sense	=goal hunted	0.036
+improve	sense	=goal into	-0.030
+improve	sense	=goal inventors	-0.481
+improve	sense	=goal like	-0.900
+improve	sense	=goal lottery	0.028
+improve	sense	=goal magic	0.495
+improve	sense	=goal musical	-0.341
+improve	sense	=goal nobody	0.060
+improve	sense	=goal parade	-0.221
+improve	sense	=goal pet	0.102
+improve	sense	=goal players	0.354
+improve	sense	=goal points	-0.050
+improve	sense	=goal puppets	-0.369
+improve	sense	=goal rap	-0.488
+improve	sense	=goal retired	-0.139
+improve	sense	=goal robot	-0.576
+improve	sense	=goal ruler	0.147
+improve	sense	=goal schools	0.270
+improve	sense	=goal senses	-0.394
+improve	sense	=goal ship	-0.756
+improve	sense	=goal shoes	0.538
+improve	sense	=goal shown	0.232
+improve	sense	=goal song	-0.449
+improve	sense	=goal sun	-0.189
+improve	sense	=goal superhero	0.098
+improve	sense	=goal talking	0.671
+improve	sense	=goal teaches	-0.544
+improve	sense	=goal trained	-0.211
+improve	sense	=goal tries	0.792
+improve	sense	=goal truck	-0.249
+improve	sense	=goal vending	-0.258
+improve	sense	=goal video	-0.092
+improve	sense	=goal wants	-0.591
+improve	sense	=made of	1.095
+improve	sense	=runs on	1.609
+improve	sense	=second job	0.384
+improve	sense	=small	0.205
+improve	sense	=with	1.506
+improve	sense	big	-0.069
+improve	sense	brought	0.903
+improve	sense	far	-0.675
+improve	sense	fit	0.238
+improve	sense	help	-0.925
+improve	sense	lies 1	-0.337
+improve	sense	lies 10	0.299
+improve	sense	lies 2	-0.265
+improve	sense	lies 3	0.674
+improve	sense	lies 4	0.080
+improve	sense	lies 5	0.374
+improve	sense	lies 6	0.215
+improve	sense	lies 7	-0.275
+improve	sense	lies 8	0.045
+improve	sense	lies 9	0.217
+improve	sense	look	0.437
+improve	sense	loose	-0.183
+improve	sense	near	1.776
+improve	sense	new	1.373
+improve	sense	post	-0.059
+improve	sense	real	1.019
+improve	sense	root	-1.118
+improve	sense	same	0.303
+improve	sense	sure	0.537
+improve	sense	tie	-0.087
+improve	sense	told	0.536
+improve	sense	whole	0.135
+improve	sense	works	1.836
+improve	sense	big/far	0.028
+improve	sense	big/sure	0.131
+improve	sense	crossed/far	0.118
+improve	sense	crossed/look	0.044
+improve	sense	crossed/sure	0.216
+improve	sense	does/fit	0.526
+improve	sense	does/sure	0.439
+improve	sense	folds out/new	0.076
+improve	sense	folds out/sure	0.295
+improve	sense	folds out/works	0.100
+improve	sense	for/far	0.152
+improve	sense	for/sure	0.138
+improve	sense	for/tie	-0.143
+improve	sense	goal alarm/lies 1	0.011
+improve	sense	goal alarm/lies 10	0.013
+improve	sense	goal alarm/lies 2	0.052
+improve	sense	goal alarm/lies 3	0.043
+improve	sense	goal alarm/lies 4	0.052
+improve	sense	goal alarm/lies 5	-0.026
+improve	sense	goal alarm/lies 6	-0.005
+improve	sense	goal alarm/lies 9	-0.024
+improve	sense	goal alarm/real	0.050
+improve	sense	goal alarm/sure	0.034
+improve	sense	goal army/far	0.140
+improve	sense	goal army/fit	0.128
+improve	sense	goal army/help	0.463
+improve	sense	goal army/lies 1	0.395
+improve	sense	goal army/lies 10	-0.036
+improve	sense	goal army/lies 2	1.208
+improve	sense	goal army/lies 3	-0.265
+improve	sense	goal army/lies 4	0.038
+improve	sense	goal army/lies 5	-0.293
+improve	sense	goal army/lies 6	-0.261
+improve	sense	goal army/lies 7	-0.321
+improve	sense	goal army/lies 8	-0.202
+improve	sense	goal army/lies 9	0.212
+improve	sense	goal army/real	-0.184
+improve	sense	goal army/tie	0.055
+improve	sense	goal army/whole	-0.370
+improve	sense	goal asks/brought	-0.096
+improve	sense	goal asks/far	-0.110
+improve	sense	goal asks/fit	-0.120
+improve	sense	goal asks/help	-0.466
+improve	sense	goal asks/lies 1	0.201
+improve	sense	goal asks/lies 10	-0.123
+improve	sense	goal asks/lies 2	0.339
+improve	sense	goal asks/lies 3	-0.076
+improve	sense	goal asks/lies 4	-0.365
+improve	sense	goal asks/lies 5	0.291
+improve	sense	goal asks/lies 6	-0.031
+improve	sense	goal asks/lies 7	-0.185
+improve	sense	goal asks/lies 8	-0.070
+improve	sense	goal asks/lies 9	-0.697
+improve	sense	goal asks/real	0.254
+improve	sense	goal asks/tie	0.117
+improve	sense	goal board/brought	-0.179
+improve	sense	goal board/fit	-0.116
+improve	sense	goal board/help	-0.366
+improve	sense	goal board/lies 1	0.094
+improve	sense	goal board/lies 10	0.047
+improve	sense	goal board/lies 2	-0.548
+improve	sense	goal board/lies 3	0.205
+improve	sense	goal board/lies 4	0.136
+improve	sense	goal board/lies 5	-0.027
+improve	sense	goal board/lies 6	0.260
+improve	sense	goal board/lies 7	0.049
+improve	sense	goal board/lies 8	0.155
+improve	sense	goal board/lies 9	-0.356
+improve	sense	goal board/real	0.071
+improve	sense	goal book/brought	0.019
+improve	sense	goal book/far	-0.353
+improve	sense	goal book/fit	-0.043
+improve	sense	goal book/help	-0.383
+improve	sense	goal book/lies 1	0.023
+improve	sense	goal book/lies 10	0.215
+improve	sense	goal book/lies 2	-0.282
+improve	sense	goal book/lies 3	-0.083
+improve	sense	goal book/lies 4	-0.589
+improve	sense	goal book/lies 5	-0.080
+improve	sense	goal book/lies 6	0.291
+improve	sense	goal book/lies 7	-0.099
+improve	sense	goal book/lies 8	0.299
+improve	sense	goal book/lies 9	-0.132
+improve	sense	goal book/real	0.092
+improve	sense	goal book/tie	-0.116
+improve	sense	goal box/brought	-0.210
+improve	sense	goal box/fit	-0.078
+improve	sense	goal box/help	0.041
+improve	sense	goal box/lies 1	-0.261
+improve	sense	goal box/lies 10	0.271
+improve	sense	goal box/lies 2	-0.174
+improve	sense	goal box/lies 3	-0.328
+improve	sense	goal box/lies 4	-0.005
+improve	sense	goal box/lies 5	0.430
+improve	sense	goal box/lies 6	0.027
+improve	sense	goal box/lies 7	0.387
+improve	sense	goal box/lies 8	0.471
+improve	sense	goal box/lies 9	-0.073
+improve	sense	goal box/real	0.054
+improve	sense	goal brain/far	0.041
+improve	sense	goal brain/fit	0.267
+improve	sense	goal brain/help	0.614
+improve	sense	goal brain/lies 1	0.024
+improve	sense	goal brain/lies 10	-0.376
+improve	sense	goal brain/lies 2	0.602
+improve	sense	goal brain/lies 3	0.348
+improve	sense	goal brain/lies 4	0.117
+improve	sense	goal brain/lies 5	-0.093
+improve	sense	goal brain/lies 6	-0.573
+improve	sense	goal brain/lies 7	-0.257
+improve	sense	goal brain/lies 8	-0.010
+improve	sense	goal brain/lies 9	0.645
+improve	sense	goal brain/real	-0.161
+improve	sense	goal brain/sure	-0.359
+improve	sense	goal brain/tie	0.137
+improve	sense	goal brain/told	0.110
+improve	sense	goal brain/whole	0.187
+improve	sense	goal butler/fit	0.051
+improve	sense	goal butler/help	0.524
+improve	sense	goal butler/lies 1	-0.220
+improve	sense	goal butler/lies 10	0.009
+improve	sense	goal butler/lies 2	0.328
+improve	sense	goal butler/lies 3	0.257
+improve	sense	goal butler/lies 4	0.083
+improve	sense	goal butler/lies 5	0.424
+improve	sense	goal butler/lies 6	-0.342
+improve	sense	goal butler/lies 7	-0.086
+improve	sense	goal butler/lies 8	-0.227
+improve	sense	goal butler/lies 9	-0.013
+improve	sense	goal butler/real	-0.330
+improve	sense	goal butler/told	0.061
+improve	sense	goal butler/whole	-0.209
+improve	sense	goal calendar/brought	-0.364
+improve	sense	goal calendar/fit	-0.093
+improve	sense	goal calendar/help	-0.151
+improve	sense	goal calendar/lies 1	-0.227
+improve	sense	goal calendar/lies 10	0.119
+improve	sense	goal calendar/lies 2	-0.034
+improve	sense	goal calendar/lies 3	-0.027
+improve	sense	goal calendar/lies 4	-0.375
+improve	sense	goal calendar/lies 5	0.239
+improve	sense	goal calendar/lies 6	0.190
+improve	sense	goal calendar/lies 7	0.211
+improve	sense	goal calendar/lies 8	0.300
+improve	sense	goal calendar/lies 9	-0.117
+improve	sense	goal calendar/real	0.083
+improve	sense	goal camp/brought	0.126
+improve	sense	goal camp/fit	-0.072
+improve	sense	goal camp/help	-0.342
+improve	sense	goal camp/lies 1	-0.428
+improve	sense	goal camp/lies 10	-0.075
+improve	sense	goal camp/lies 2	-0.433
+improve	sense	goal camp/lies 3	0.214
+improve	sense	goal camp/lies 4	-0.144
+improve	sense	goal camp/lies 5	-0.198
+improve	sense	goal camp/lies 6	-0.012
+improve	sense	goal camp/lies 7	0.009
+improve	sense	goal camp/lies 8	-0.032
+improve	sense	goal camp/lies 9	0.094
+improve	sense	goal camp/real	0.117
+improve	sense	goal cards/brought	-0.139
+improve	sense	goal cards/fit	-0.183
+improve	sense	goal cards/help	-0.257
+improve	sense	goal cards/lies 1	0.145
+improve	sense	goal cards/lies 10	-0.198
+improve	sense	goal cards/lies 2	-0.497
+improve	sense	goal cards/lies 3	0.380
+improve	sense	goal cards/lies 4	-0.032
+improve	sense	goal cards/lies 5	0.041
+improve	sense	goal cards/lies 6	0.310
+improve	sense	goal cards/lies 7	-0.139
+improve	sense	goal cards/lies 8	0.013
+improve	sense	goal cards/lies 9	-0.386
+improve	sense	goal cards/real	-0.043
+improve	sense	goal cartoon/brought	0.170
+improve	sense	goal cartoon/far	0.016
+improve	sense	goal cartoon/fit	-0.127
+improve	sense	goal cartoon/help	-0.690
+improve	sense	goal cartoon/lies 1	-0.182
+improve	sense	goal cartoon/lies 10	0.096
+improve	sense	goal cartoon/lies 2	-0.431
+improve	sense	goal cartoon/lies 3	-0.133
+improve	sense	goal cartoon/lies 4	-0.260
+improve	sense	goal cartoon/lies 5	0.446
+improve	sense	goal cartoon/lies 6	0.412
+improve	sense	goal cartoon/lies 7	0.051
+improve	sense	goal cartoon/lies 8	0.044
+improve	sense	goal cartoon/lies 9	0.206
+improve	sense	goal cartoon/real	0.243
+improve	sense	goal cartoon/tie	-0.309
+improve	sense	goal championship/fit	0.016
+improve	sense	goal championship/help	-0.178
+improve	sense	goal championship/lies 10	0.242
+improve	sense	goal championship/lies 2	-0.161
+improve	sense	goal championship/lies 3	-0.009
+improve	sense	goal championship/lies 4	0.325
+improve	sense	goal championship/lies 5	-0.200
+improve	sense	goal championship/lies 6	0.148
+improve	sense	goal championship/lies 7	-0.043
+improve	sense	goal championship/lies 8	0.315
+improve	sense	goal championship/real	0.069
+improve	sense	goal championship/whole	0.146
+improve	sense	goal children/fit	0.215
+improve	sense	goal children/help	0.023
+improve	sense	goal children/lies 1	0.360
+improve	sense	goal children/lies 10	0.092
+improve	sense	goal children/lies 2	-0.133
+improve	sense	goal children/lies 3	-0.117
+improve	sense	goal children/lies 4	0.056
+improve	sense	goal children/lies 5	-0.379
+improve	sense	goal children/lies 7	-0.013
+improve	sense	goal children/lies 8	0.221
+improve	sense	goal children/lies 9	0.095
+improve	sense	goal children/real	0.079
+improve	sense	goal children/whole	0.269
+improve	sense	goal cities/help	-0.457
+improve	sense	goal cities/lies 1	0.286
+improve	sense	goal cities/lies 10	0.048
+improve	sense	goal cities/lies 2	-0.735
+improve	sense	goal cities/lies 3	-0.195
+improve	sense	goal cities/lies 4	0.172
+improve	sense	goal cities/lies 5	-0.422
+improve	sense	goal cities/lies 6	0.049
+improve	sense	goal cities/lies 7	0.154
+improve	sense	goal cities/lies 8	0.251
+improve	sense	goal cities/lies 9	0.318
+improve	sense	goal cities/real	0.278
+improve	sense	goal cities/whole	0.680
+improve	sense	goal club/brought	0.164
+improve	sense	goal club/fit	-0.275
+improve	sense	goal club/help	-0.403
+improve	sense	goal club/lies 1	-0.096
+improve	sense	goal club/lies 10	0.209
+improve	sense	goal club/lies 2	-0.279
+improve	sense	goal club/lies 3	0.230
+improve	sense	goal club/lies 4	0.027
+improve	sense	goal club/lies 5	-0.149
+improve	sense	goal club/lies 6	0.458
+improve	sense	goal club/lies 7	0.042
+improve	sense	goal club/lies 8	0.568
+improve	sense	goal club/lies 9	0.015
+improve	sense	goal club/real	0.310
+improve	sense	goal comic/brought	0.038
+improve	sense	goal comic/far	-0.163
+improve	sense	goal comic/fit	-0.137
+improve	sense	goal comic/help	-0.599
+improve	sense	goal comic/lies 1	0.108
+improve	sense	goal comic/lies 10	0.055
+improve	sense	goal comic/lies 2	-0.370
+improve	sense	goal comic/lies 3	0.395
+improve	sense	goal comic/lies 4	-0.235
+improve	sense	goal comic/lies 5	-0.247
+improve	sense	goal comic/lies 6	0.649
+improve	sense	goal comic/lies 7	0.216
+improve	sense	goal comic/lies 8	0.228
+improve	sense	goal comic/lies 9	-0.257
+improve	sense	goal comic/real	0.253
+improve	sense	goal comic/tie	0.135
+improve	sense	goal company/help	-0.037
+improve	sense	goal company/lies 1	0.059
+improve	sense	goal company/lies 10	-0.039
+improve	sense	goal company/lies 2	-0.165
+improve	sense	goal company/lies 3	0.058
+improve	sense	goal company/lies 4	0.009
+improve	sense	goal company/lies 5	0.114
+improve	sense	goal company/lies 6	-0.430
+improve	sense	goal company/lies 7	-0.156
+improve	sense	goal company/lies 8	0.112
+improve	sense	goal company/lies 9	0.260
+improve	sense	goal company/real	0.099
+improve	sense	goal company/tie	-0.153
+improve	sense	goal cookies/fit	0.006
+improve	sense	goal cookies/help	0.126
+improve	sense	goal cookies/lies 1	-0.207
+improve	sense	goal cookies/lies 10	0.098
+improve	sense	goal cookies/lies 2	-0.271
+improve	sense	goal cookies/lies 3	0.385
+improve	sense	goal cookies/lies 4	0.083
+improve	sense	goal cookies/lies 5	0.324
+improve	sense	goal cookies/lies 6	-0.112
+improve	sense	goal cookies/lies 7	0.281
+improve	sense	goal cookies/lies 8	-0.134
+improve	sense	goal cookies/lies 9	-0.018
+improve	sense	goal cookies/whole	0.008
+improve	sense	goal craziest/fit	0.234
+improve	sense	goal craziest/help	-0.327
+improve	sense	goal craziest/lies 1	0.500
+improve	sense	goal craziest/lies 10	0.020
+improve	sense	goal craziest/lies 2	-0.063
+improve	sense	goal craziest/lies 3	-0.221
+improve	sense	goal craziest/lies 4	-0.195
+improve	sense	goal craziest/lies 5	-0.220
+improve	sense	goal craziest/lies 6	0.037
+improve	sense	goal craziest/lies 7	-0.055
+improve	sense	goal craziest/lies 8	0.212
+improve	sense	goal craziest/lies 9	0.096
+improve	sense	goal craziest/real	0.097
+improve	sense	goal craziest/whole	0.292
+improve	sense	goal crossword/fit	-0.016
+improve	sense	goal crossword/help	-0.022
+improve	sense	goal crossword/lies 1	-0.035
+improve	sense	goal crossword/lies 10	0.102
+improve	sense	goal crossword/lies 2	-0.414
+improve	sense	goal crossword/lies 3	0.190
+improve	sense	goal crossword/lies 4	-0.005
+improve	sense	goal crossword/lies 5	-0.037
+improve	sense	goal crossword/lies 6	-0.054
+improve	sense	goal crossword/lies 7	0.254
+improve	sense	goal crossword/lies 8	0.045
+improve	sense	goal crossword/lies 9	-0.161
+improve	sense	goal crossword/real	-0.056
+improve	sense	goal crossword/whole	-0.021
+improve	sense	goal day without/lies 1	0.582
+improve	sense	goal day without/lies 10	0.338
+improve	sense	goal day without/lies 2	-0.103
+improve	sense	goal day without/lies 3	-0.259
+improve	sense	goal day without/lies 4	0.031
+improve	sense	goal day without/lies 5	-0.072
+improve	sense	goal day without/lies 6	0.074
+improve	sense	goal day without/lies 7	0.054
+improve	sense	goal day without/lies 8	0.145
+improve	sense	goal day without/lies 9	-0.017
+improve	sense	goal day without/real	-0.170
+improve	sense	goal day/brought	-0.073
+improve	sense	goal day/fit	-0.171
+improve	sense	goal day/help	-0.591
+improve	sense	goal day/lies 1	-0.202
+improve	sense	goal day/lies 10	-0.130
+improve	sense	goal day/lies 2	-0.149
+improve	sense	goal day/lies 3	-0.045
+improve	sense	goal day/lies 4	0.052
+improve	sense	goal day/lies 5	0.225
+improve	sense	goal day/lies 6	0.287
+improve	sense	goal day/lies 7	-0.170
+improve	sense	goal day/lies 8	0.239
+improve	sense	goal day/lies 9	-0.124
+improve	sense	goal day/real	-0.107
+improve	sense	goal detector/lies 1	0.222
+improve	sense	goal detector/lies 10	-0.104
+improve	sense	goal detector/lies 2	0.438
+improve	sense	goal detector/lies 3	-0.221
+improve	sense	goal detector/lies 4	-0.266
+improve	sense	goal detector/lies 5	0.394
+improve	sense	goal detector/lies 6	0.062
+improve	sense	goal detector/lies 7	-0.120
+improve	sense	goal detector/lies 8	0.018
+improve	sense	goal detector/lies 9	-0.171
+improve	sense	goal detector/near	-0.093
+improve	sense	goal detector/real	-0.257
+improve	sense	goal drawings/fit	-0.044
+improve	sense	goal drawings/help	-0.239
+improve	sense	goal drawings/lies 1	0.304
+improve	sense	goal drawings/lies 10	-0.083
+improve	sense	goal drawings/lies 2	-0.366
+improve	sense	goal drawings/lies 3	0.215
+improve	sense	goal drawings/lies 4	0.194
+improve	sense	goal drawings/lies 5	-0.126
+improve	sense	goal drawings/lies 6	0.190
+improve	sense	goal drawings/lies 7	0.018
+improve	sense	goal drawings/lies 8	0.135
+improve	sense	goal drawings/lies 9	-0.313
+improve	sense	goal drawings/real	-0.079
+improve	sense	goal drawings/whole	-0.055
+improve	sense	goal dressed/far	-0.161
+improve	sense	goal dressed/fit	0.084
+improve	sense	goal dressed/help	0.653
+improve	sense	goal dressed/lies 1	-0.171
+improve	sense	goal dressed/lies 10	-0.012
+improve	sense	goal dressed/lies 2	0.275
+improve	sense	goal dressed/lies 3	0.384
+improve	sense	goal dressed/lies 4	0.219
+improve	sense	goal dressed/lies 5	-0.222
+improve	sense	goal dressed/lies 6	-0.057
+improve	sense	goal dressed/lies 7	-0.037
+improve	sense	goal dressed/lies 8	-0.831
+improve	sense	goal dressed/lies 9	0.340
+improve	sense	goal dressed/real	-0.024
+improve	sense	goal dressed/tie	-0.091
+improve	sense	goal dressed/whole	-0.269
+improve	sense	goal drives/far	-0.289
+improve	sense	goal drives/fit	0.072
+improve	sense	goal drives/help	0.214
+improve	sense	goal drives/lies 1	0.429
+improve	sense	goal drives/lies 10	-0.422
+improve	sense	goal drives/lies 2	0.230
+improve	sense	goal drives/lies 3	0.150
+improve	sense	goal drives/lies 4	0.174
+improve	sense	goal drives/lies 5	-0.613
+improve	sense	goal drives/lies 6	-0.301
+improve	sense	goal drives/lies 7	-0.284
+improve	sense	goal drives/lies 8	0.276
+improve	sense	goal drives/lies 9	0.344
+improve	sense	goal drives/real	0.104
+improve	sense	goal drives/sure	-0.316
+improve	sense	goal drives/tie	-0.022
+improve	sense	goal drives/told	-0.089
+improve	sense	goal drives/whole	0.802
+improve	sense	goal drone/far	0.074
+improve	sense	goal drone/fit	0.230
+improve	sense	goal drone/help	0.860
+improve	sense	goal drone/lies 1	0.055
+improve	sense	goal drone/lies 10	-0.351
+improve	sense	goal drone/lies 2	1.230
+improve	sense	goal drone/lies 3	-0.287
+improve	sense	goal drone/lies 4	-0.372
+improve	sense	goal drone/lies 5	-0.115
+improve	sense	goal drone/lies 6	-0.701
+improve	sense	goal drone/lies 7	-0.606
+improve	sense	goal drone/lies 8	-0.907
+improve	sense	goal drone/lies 9	0.196
+improve	sense	goal drone/real	-0.435
+improve	sense	goal drone/tie	-0.007
+improve	sense	goal drone/told	0.194
+improve	sense	goal drone/whole	0.249
+improve	sense	goal earn/brought	0.151
+improve	sense	goal earn/fit	0.032
+improve	sense	goal earn/help	-0.253
+improve	sense	goal earn/lies 1	0.336
+improve	sense	goal earn/lies 10	-0.116
+improve	sense	goal earn/lies 2	-0.388
+improve	sense	goal earn/lies 3	-0.156
+improve	sense	goal earn/lies 4	0.248
+improve	sense	goal earn/lies 5	0.307
+improve	sense	goal earn/lies 6	0.120
+improve	sense	goal earn/lies 7	-0.043
+improve	sense	goal earn/lies 8	-0.256
+improve	sense	goal earn/lies 9	-0.375
+improve	sense	goal earn/real	0.203
+improve	sense	goal escape/brought	0.076
+improve	sense	goal escape/fit	-0.083
+improve	sense	goal escape/help	-0.559
+improve	sense	goal escape/lies 1	0.185
+improve	sense	goal escape/lies 10	0.063
+improve	sense	goal escape/lies 2	-0.362
+improve	sense	goal escape/lies 3	0.106
+improve	sense	goal escape/lies 4	0.143
+improve	sense	goal escape/lies 5	0.359
+improve	sense	goal escape/lies 6	-0.029
+improve	sense	goal escape/lies 7	0.012
+improve	sense	goal escape/lies 8	-0.263
+improve	sense	goal escape/lies 9	-0.529
+improve	sense	goal escape/real	-0.061
+improve	sense	goal families/brought	0.132
+improve	sense	goal families/fit	-0.149
+improve	sense	goal families/help	-0.872
+improve	sense	goal families/lies 1	-0.185
+improve	sense	goal families/lies 10	0.138
+improve	sense	goal families/lies 2	-0.580
+improve	sense	goal families/lies 3	-0.123
+improve	sense	goal families/lies 4	0.334
+improve	sense	goal families/lies 5	-0.076
+improve	sense	goal families/lies 6	0.159
+improve	sense	goal families/lies 7	0.258
+improve	sense	goal families/lies 8	0.154
+improve	sense	goal families/lies 9	0.028
+improve	sense	goal families/real	-0.080
+improve	sense	goal famous/brought	0.107
+improve	sense	goal famous/fit	-0.194
+improve	sense	goal famous/help	-0.875
+improve	sense	goal famous/lies 1	-0.074
+improve	sense	goal famous/lies 10	0.443
+improve	sense	goal famous/lies 2	-0.726
+improve	sense	goal famous/lies 3	0.021
+improve	sense	goal famous/lies 4	0.016
+improve	sense	goal famous/lies 5	-0.291
+improve	sense	goal famous/lies 6	0.389
+improve	sense	goal famous/lies 7	0.069
+improve	sense	goal famous/lies 8	0.075
+improve	sense	goal famous/lies 9	0.013
+improve	sense	goal famous/real	-0.013
+improve	sense	goal form/far	0.101
+improve	sense	goal form/fit	0.070
+improve	sense	goal form/help	0.472
+improve	sense	goal form/lies 1	-0.067
+improve	sense	goal form/lies 10	-0.928
+improve	sense	goal form/lies 2	0.921
+improve	sense	goal form/lies 3	0.096
+improve	sense	goal form/lies 4	-0.415
+improve	sense	goal form/lies 5	0.910
+improve	sense	goal form/lies 6	-0.204
+improve	sense	goal form/lies 7	0.006
+improve	sense	goal form/lies 8	-0.259
+improve	sense	goal form/lies 9	0.585
+improve	sense	goal form/real	0.150
+improve	sense	goal form/sure	0.090
+improve	sense	goal form/tie	0.571
+improve	sense	goal form/told	0.008
+improve	sense	goal form/whole	-0.147
+improve	sense	goal friendly/far	0.071
+improve	sense	goal friendly/fit	0.067
+improve	sense	goal friendly/help	0.977
+improve	sense	goal friendly/lies 1	-0.410
+improve	sense	goal friendly/lies 10	-0.322
+improve	sense	goal friendly/lies 2	0.248
+improve	sense	goal friendly/lies 3	0.215
+improve	sense	goal friendly/lies 4	0.016
+improve	sense	goal friendly/lies 5	-0.403
+improve	sense	goal friendly/lies 6	0.083
+improve	sense	goal friendly/lies 7	0.037
+improve	sense	goal friendly/lies 8	-0.374
+improve	sense	goal friendly/lies 9	0.178
+improve	sense	goal friendly/real	0.042
+improve	sense	goal friendly/tie	-0.630
+improve	sense	goal friendly/told	-0.356
+improve	sense	goal friendly/whole	-0.029
+improve	sense	goal garden/brought	-0.023
+improve	sense	goal garden/fit	-0.237
+improve	sense	goal garden/help	-0.298
+improve	sense	goal garden/lies 10	0.074
+improve	sense	goal garden/lies 2	0.109
+improve	sense	goal garden/lies 3	-0.392
+improve	sense	goal garden/lies 4	0.017
+improve	sense	goal garden/lies 5	0.418
+improve	sense	goal garden/lies 6	0.068
+improve	sense	goal garden/lies 7	0.245
+improve	sense	goal garden/lies 8	0.155
+improve	sense	goal garden/lies 9	-0.148
+improve	sense	goal garden/real	-0.249
+improve	sense	goal gauge/lies 1	0.407
+improve	sense	goal gauge/lies 10	0.022
+improve	sense	goal gauge/lies 2	0.308
+improve	sense	goal gauge/lies 3	-0.293
+improve	sense	goal gauge/lies 4	-0.147
+improve	sense	goal gauge/lies 5	0.291
+improve	sense	goal gauge/lies 6	-0.099
+improve	sense	goal gauge/lies 7	-0.078
+improve	sense	goal gauge/lies 8	-0.040
+improve	sense	goal gauge/lies 9	0.013
+improve	sense	goal gauge/near	-0.078
+improve	sense	goal gauge/real	-0.564
+improve	sense	goal genie/far	0.193
+improve	sense	goal genie/fit	0.110
+improve	sense	goal genie/help	0.715
+improve	sense	goal genie/lies 1	-0.339
+improve	sense	goal genie/lies 10	0.122
+improve	sense	goal genie/lies 2	0.132
+improve	sense	goal genie/lies 3	-0.180
+improve	sense	goal genie/lies 4	0.184
+improve	sense	goal genie/lies 5	-0.081
+improve	sense	goal genie/lies 6	-0.151
+improve	sense	goal genie/lies 7	0.063
+improve	sense	goal genie/lies 8	0.062
+improve	sense	goal genie/lies 9	0.216
+improve	sense	goal genie/real	-0.241
+improve	sense	goal genie/sure	-0.302
+improve	sense	goal genie/tie	-0.212
+improve	sense	goal genie/told	-0.033
+improve	sense	goal genie/whole	-0.076
+improve	sense	goal grandparents/brought	0.099
+improve	sense	goal grandparents/fit	0.129
+improve	sense	goal grandparents/help	-0.805
+improve	sense	goal grandparents/lies 1	-0.061
+improve	sense	goal grandparents/lies 10	0.704
+improve	sense	goal grandparents/lies 2	-0.194
+improve	sense	goal grandparents/lies 3	-0.485
+improve	sense	goal grandparents/lies 4	0.185
+improve	sense	goal grandparents/lies 5	0.081
+improve	sense	goal grandparents/lies 6	0.425
+improve	sense	goal grandparents/lies 7	0.491
+improve	sense	goal grandparents/lies 8	0.288
+improve	sense	goal grandparents/lies 9	-0.260
+improve	sense	goal grandparents/real	0.321
+improve	sense	goal helped/big	-0.139
+improve	sense	goal helped/far	-0.238
+improve	sense	goal helped/help	0.532
+improve	sense	goal helped/lies 1	-0.159
+improve	sense	goal helped/lies 10	-0.173
+improve	sense	goal helped/lies 2	0.228
+improve	sense	goal helped/lies 3	-0.055
+improve	sense	goal helped/lies 4	0.345
+improve	sense	goal helped/lies 5	0.184
+improve	sense	goal helped/lies 6	-1.068
+improve	sense	goal helped/lies 7	-0.184
+improve	sense	goal helped/lies 8	-0.861
+improve	sense	goal helped/lies 9	0.251
+improve	sense	goal helped/loose	-0.175
+improve	sense	goal helped/near	-0.189
+improve	sense	goal helped/post	-0.184
+improve	sense	goal helped/real	0.107
+improve	sense	goal helped/root	0.225
+improve	sense	goal helped/same	0.025
+improve	sense	goal helped/sure	-0.642
+improve	sense	goal helped/typical	0.248
+improve	sense	goal hologram/fit	0.142
+improve	sense	goal hologram/help	0.557
+improve	sense	goal hologram/lies 1	-0.510
+improve	sense	goal hologram/lies 10	-0.101
+improve	sense	goal hologram/lies 2	0.106
+improve	sense	goal hologram/lies 3	0.178
+improve	sense	goal hologram/lies 4	0.355
+improve	sense	goal hologram/lies 5	0.202
+improve	sense	goal hologram/lies 6	-0.618
+improve	sense	goal hologram/lies 7	0.044
+improve	sense	goal hologram/lies 8	-0.651
+improve	sense	goal hologram/lies 9	-0.230
+improve	sense	goal hologram/real	-0.204
+improve	sense	goal hologram/tie	0.312
+improve	sense	goal hologram/told	-0.070
+improve	sense	goal hologram/whole	-0.311
+improve	sense	goal hunted/brought	0.398
+improve	sense	goal hunted/fit	0.010
+improve	sense	goal hunted/help	-0.191
+improve	sense	goal hunted/lies 1	-0.181
+improve	sense	goal hunted/lies 10	0.865
+improve	sense	goal hunted/lies 2	-0.007
+improve	sense	goal hunted/lies 3	-0.066
+improve	sense	goal hunted/lies 4	-0.070
+improve	sense	goal hunted/lies 5	0.031
+improve	sense	goal hunted/lies 6	0.220
+improve	sense	goal hunted/lies 7	0.267
+improve	sense	goal hunted/lies 8	0.044
+improve	sense	goal hunted/lies 9	-0.082
+improve	sense	goal hunted/real	0.165
+improve	sense	goal into/fit	0.197
+improve	sense	goal into/help	0.178
+improve	sense	goal into/lies 1	-0.501
+improve	sense	goal into/lies 10	-0.348
+improve	sense	goal into/lies 2	0.599
+improve	sense	goal into/lies 3	0.122
+improve	sense	goal into/lies 4	0.104
+improve	sense	goal into/lies 5	0.396
+improve	sense	goal into/lies 6	0.333
+improve	sense	goal into/lies 7	0.141
+improve	sense	goal into/lies 8	-0.718
+improve	sense	goal into/lies 9	0.180
+improve	sense	goal into/real	-0.347
+improve	sense	goal inventors/fit	-0.128
+improve	sense	goal inventors/help	0.032
+improve	sense	goal inventors/lies 1	-0.350
+improve	sense	goal inventors/lies 10	0.104
+improve	sense	goal inventors/lies 2	-0.640
+improve	sense	goal inventors/lies 3	-0.244
+improve	sense	goal inventors/lies 4	0.366
+improve	sense	goal inventors/lies 5	0.086
+improve	sense	goal inventors/lies 7	0.317
+improve	sense	goal inventors/lies 8	0.153
+improve	sense	goal inventors/lies 9	0.038
+improve	sense	goal inventors/real	0.018
+improve	sense	goal inventors/whole	-0.160
+improve	sense	goal like/big	0.132
+improve	sense	goal like/far	0.124
+improve	sense	goal like/help	0.459
+improve	sense	goal like/lies 1	0.086
+improve	sense	goal like/lies 10	-0.536
+improve	sense	goal like/lies 2	0.080
+improve	sense	goal like/lies 3	-0.205
+improve	sense	goal like/lies 4	0.515
+improve	sense	goal like/lies 5	0.113
+improve	sense	goal like/lies 6	-0.251
+improve	sense	goal like/lies 7	0.185
+improve	sense	goal like/lies 8	-0.583
+improve	sense	goal like/lies 9	0.541
+improve	sense	goal like/loose	0.157
+improve	sense	goal like/near	0.036
+improve	sense	goal like/post	0.178
+improve	sense	goal like/real	0.604
+improve	sense	goal like/root	-0.337
+improve	sense	goal like/same	0.006
+improve	sense	goal like/sure	0.053
+improve	sense	goal like/typical	-0.248
+improve	sense	goal lottery/fit	0.007
+improve	sense	goal lottery/help	-0.263
+improve	sense	goal lottery/lies 1	0.464
+improve	sense	goal lottery/lies 10	0.247
+improve	sense	goal lottery/lies 2	-0.316
+improve	sense	goal lottery/lies 3	-0.075
+improve	sense	goal lottery/lies 4	0.116
+improve	sense	goal lottery/lies 5	-0.448
+improve	sense	goal lottery/lies 7	0.127
+improve	sense	goal lottery/lies 8	0.354
+improve	sense	goal lottery/lies 9	0.314
+improve	sense	goal lottery/real	0.067
+improve	sense	goal lottery/whole	0.009
+improve	sense	goal magic/far	-0.175
+improve	sense	goal magic/fit	0.185
+improve	sense	goal magic/help	0.530
+improve	sense	goal magic/lies 1	-0.273
+improve	sense	goal magic/lies 10	-0.103
+improve	sense	goal magic/lies 2	0.607
+improve	sense	goal magic/lies 3	-0.096
+improve	sense	goal magic/lies 4	-0.178
+improve	sense	goal magic/lies 5	-0.166
+improve	sense	goal magic/lies 6	-0.423
+improve	sense	goal magic/lies 8	-0.331
+improve	sense	goal magic/lies 9	0.270
+improve	sense	goal magic/real	-0.062
+improve	sense	goal magic/tie	0.056
+improve	sense	goal magic/told	0.040
+improve	sense	goal magic/whole	-0.138
+improve	sense	goal musical/brought	-0.167
+improve	sense	goal musical/fit	-0.091
+improve	sense	goal musical/help	-0.291
+improve	sense	goal musical/lies 1	-0.114
+improve	sense	goal musical/lies 10	0.295
+improve	sense	goal musical/lies 2	-0.756
+improve	sense	goal musical/lies 3	0.173
+improve	sense	goal musical/lies 4	-0.483
+improve	sense	goal musical/lies 5	-0.315
+improve	sense	goal musical/lies 6	0.324
+improve	sense	goal musical/lies 7	-0.206
+improve	sense	goal musical/lies 8	-0.027
+improve	sense	goal musical/lies 9	0.154
+improve	sense	goal musical/real	-0.160
+improve	sense	goal nobody/lies 2	0.014
+improve	sense	goal nobody/lies 3	0.012
+improve	sense	goal nobody/lies 4	0.014
+improve	sense	goal nobody/lies 5	-0.007
+improve	sense	goal nobody/lies 9	-0.006
+improve	sense	goal nobody/real	0.013
+improve	sense	goal parade/brought	0.123
+improve	sense	goal parade/fit	-0.059
+improve	sense	goal parade/help	-0.801
+improve	sense	goal parade/lies 1	0.012
+improve	sense	goal parade/lies 10	0.169
+improve	sense	goal parade/lies 2	-0.299
+improve	sense	goal parade/lies 3	0.143
+improve	sense	goal parade/lies 4	-0.160
+improve	sense	goal parade/lies 5	-0.545
+improve	sense	goal parade/lies 6	0.501
+improve	sense	goal parade/lies 7	-0.378
+improve	sense	goal parade/lies 8	0.043
+improve	sense	goal parade/lies 9	0.066
+improve	sense	goal parade/real	0.286
+improve	sense	goal pet/brought	0.171
+improve	sense	goal pet/far	-0.266
+improve	sense	goal pet/fit	0.027
+improve	sense	goal pet/help	0.150
+improve	sense	goal pet/lies 1	0.410
+improve	sense	goal pet/lies 10	0.147
+improve	sense	goal pet/lies 2	-0.186
+improve	sense	goal pet/lies 3	0.144
+improve	sense	goal pet/lies 4	0.057
+improve	sense	goal pet/lies 5	0.378
+improve	sense	goal pet/lies 6	0.006
+improve	sense	goal pet/lies 7	0.161
+improve	sense	goal pet/lies 8	0.254
+improve	sense	goal pet/lies 9	-0.053
+improve	sense	goal pet/real	0.160
+improve	sense	goal pet/tie	0.068
+improve	sense	goal players/fit	0.094
+improve	sense	goal players/help	-0.117
+improve	sense	goal players/lies 1	0.074
+improve	sense	goal players/lies 10	-0.084
+improve	sense	goal players/lies 2	-0.259
+improve	sense	goal players/lies 3	0.151
+improve	sense	goal players/lies 4	0.150
+improve	sense	goal players/lies 5	-0.124
+improve	sense	goal players/lies 6	-0.009
+improve	sense	goal players/lies 7	0.155
+improve	sense	goal players/lies 8	0.134
+improve	sense	goal players/lies 9	-0.227
+improve	sense	goal players/real	-0.038
+improve	sense	goal players/whole	0.118
+improve	sense	goal points/fit	-0.020
+improve	sense	goal points/help	0.140
+improve	sense	goal points/lies 1	0.073
+improve	sense	goal points/lies 10	-0.333
+improve	sense	goal points/lies 2	-0.533
+improve	sense	goal points/lies 3	0.270
+improve	sense	goal points/lies 4	-0.030
+improve	sense	goal points/lies 5	0.317
+improve	sense	goal points/lies 6	0.149
+improve	sense	goal points/lies 7	-0.061
+improve	sense	goal points/lies 8	-0.149
+improve	sense	goal points/lies 9	-0.217
+improve	sense	goal points/real	-0.018
+improve	sense	goal points/whole	0.066
+improve	sense	goal puppets/brought	-0.124
+improve	sense	goal puppets/fit	-0.098
+improve	sense	goal puppets/help	-0.266
+improve	sense	goal puppets/lies 1	-0.093
+improve	sense	goal puppets/lies 10	-0.086
+improve	sense	goal puppets/lies 2	-0.507
+improve	sense	goal puppets/lies 3	0.794
+improve	sense	goal puppets/lies 4	-0.209
+improve	sense	goal puppets/lies 5	0.102
+improve	sense	goal puppets/lies 6	0.647
+improve	sense	goal puppets/lies 7	0.059
+improve	sense	goal puppets/lies 8	-0.087
+improve	sense	goal puppets/lies 9	-0.580
+improve	sense	goal puppets/real	0.007
+improve	sense	goal rap/brought	0.074
+improve	sense	goal rap/fit	-0.130
+improve	sense	goal rap/help	-0.397
+improve	sense	goal rap/lies 1	-0.143
+improve	sense	goal rap/lies 10	0.337
+improve	sense	goal rap/lies 2	-0.342
+improve	sense	goal rap/lies 3	0.487
+improve	sense	goal rap/lies 4	-0.392
+improve	sense	goal rap/lies 5	0.043
+improve	sense	goal rap/lies 6	0.379
+improve	sense	goal rap/lies 7	0.303
+improve	sense	goal rap/lies 8	0.140
+improve	sense	goal rap/lies 9	-0.211
+improve	sense	goal rap/real	0.260
+improve	sense	goal retired/far	-0.180
+improve	sense	goal retired/fit	-0.167
+improve	sense	goal retired/help	0.827
+improve	sense	goal retired/lies 1	0.011
+improve	sense	goal retired/lies 10	-0.178
+improve	sense	goal retired/lies 2	0.290
+improve	sense	goal retired/lies 3	0.268
+improve	sense	goal retired/lies 4	-0.046
+improve	sense	goal retired/lies 5	-0.343
+improve	sense	goal retired/lies 6	-0.164
+improve	sense	goal retired/lies 7	-0.517
+improve	sense	goal retired/lies 8	-0.149
+improve	sense	goal retired/lies 9	0.100
+improve	sense	goal retired/real	-0.127
+improve	sense	goal retired/tie	-0.008
+improve	sense	goal retired/whole	0.063
+improve	sense	goal robot/far	0.239
+improve	sense	goal robot/fit	0.283
+improve	sense	goal robot/help	0.834
+improve	sense	goal robot/lies 1	-0.658
+improve	sense	goal robot/lies 10	-0.134
+improve	sense	goal robot/lies 2	0.463
+improve	sense	goal robot/lies 3	-0.357
+improve	sense	goal robot/lies 4	0.370
+improve	sense	goal robot/lies 5	-0.210
+improve	sense	goal robot/lies 6	-0.486
+improve	sense	goal robot/lies 7	-0.115
+improve	sense	goal robot/lies 8	-0.237
+improve	sense	goal robot/lies 9	0.229
+improve	sense	goal robot/real	-0.526
+improve	sense	goal robot/tie	0.350
+improve	sense	goal robot/told	0.253
+improve	sense	goal robot/whole	0.492
+improve	sense	goal ruler/fit	0.039
+improve	sense	goal ruler/help	-0.241
+improve	sense	goal ruler/lies 1	0.091
+improve	sense	goal ruler/lies 10	0.110
+improve	sense	goal ruler/lies 2	-0.088
+improve	sense	goal ruler/lies 3	0.266
+improve	sense	goal ruler/lies 4	0.209
+improve	sense	goal ruler/lies 5	0.369
+improve	sense	goal ruler/lies 6	0.156
+improve	sense	goal ruler/lies 7	0.239
+improve	sense	goal ruler/lies 8	0.032
+improve	sense	goal ruler/lies 9	-0.016
+improve	sense	goal ruler/real	0.005
+improve	sense	goal ruler/whole	0.049
+improve	sense	goal schools/brought	-0.104
+improve	sense	goal schools/fit	0.072
+improve	sense	goal schools/help	-0.957
+improve	sense	goal schools/lies 1	0.540
+improve	sense	goal schools/lies 10	0.126
+improve	sense	goal schools/lies 2	0.065
+improve	sense	goal schools/lies 3	-0.415
+improve	sense	goal schools/lies 4	0.334
+improve	sense	goal schools/lies 5	-0.287
+improve	sense	goal schools/lies 6	-0.083
+improve	sense	goal schools/lies 7	-0.186
+improve	sense	goal schools/lies 8	0.451
+improve	sense	goal schools/lies 9	0.177
+improve	sense	goal schools/real	0.443
+improve	sense	goal senses/help	-0.131
+improve	sense	goal senses/lies 1	0.250
+improve	sense	goal senses/lies 10	-0.020
+improve	sense	goal senses/lies 2	-0.160
+improve	sense	goal senses/lies 3	-0.172
+improve	sense	goal senses/lies 5	-0.385
+improve	sense	goal senses/lies 6	-0.126
+improve	sense	goal senses/lies 7	-0.154
+improve	sense	goal senses/lies 8	-0.212
+improve	sense	goal senses/lies 9	-0.165
+improve	sense	goal senses/near	0.165
+improve	sense	goal senses/real	-0.243
+improve	sense	goal ship/fit	-0.199
+improve	sense	goal ship/help	0.489
+improve	sense	goal ship/lies 1	0.203
+improve	sense	goal ship/lies 10	-0.450
+improve	sense	goal ship/lies 2	0.567
+improve	sense	goal ship/lies 3	-0.441
+improve	sense	goal ship/lies 4	-0.027
+improve	sense	goal ship/lies 5	-0.916
+improve	sense	goal ship/lies 6	-0.476
+improve	sense	goal ship/lies 7	-0.546
+improve	sense	goal ship/lies 8	0.238
+improve	sense	goal ship/lies 9	0.701
+improve	sense	goal ship/real	-0.300
+improve	sense	goal ship/told	-0.049
+improve	sense	goal ship/whole	0.108
+improve	sense	goal shoes/fit	0.274
+improve	sense	goal shoes/help	-0.020
+improve	sense	goal shoes/lies 1	0.232
+improve	sense	goal shoes/lies 10	-0.133
+improve	sense	goal shoes/lies 2	0.689
+improve	sense	goal shoes/lies 3	0.107
+improve	sense	goal shoes/lies 4	0.196
+improve	sense	goal shoes/lies 5	0.387
+improve	sense	goal shoes/lies 6	-0.180
+improve	sense	goal shoes/lies 7	-0.101
+improve	sense	goal shoes/lies 8	-0.193
+improve	sense	goal shoes/lies 9	0.094
+improve	sense	goal shoes/real	-0.215
+improve	sense	goal shoes/whole	-0.435
+improve	sense	goal shown/help	0.077
+improve	sense	goal shown/lies 1	-0.099
+improve	sense	goal shown/lies 10	0.052
+improve	sense	goal shown/lies 2	-0.012
+improve	sense	goal shown/lies 3	-0.156
+improve	sense	goal shown/lies 4	-0.134
+improve	sense	goal shown/lies 5	0.291
+improve	sense	goal shown/lies 6	-0.080
+improve	sense	goal shown/lies 7	0.252
+improve	sense	goal shown/lies 8	0.019
+improve	sense	goal shown/lies 9	0.159
+improve	sense	goal shown/near	0.212
+improve	sense	goal shown/real	0.201
+improve	sense	goal song/brought	-0.285
+improve	sense	goal song/fit	-0.120
+improve	sense	goal song/help	-0.521
+improve	sense	goal song/lies 1	-0.119
+improve	sense	goal song/lies 10	0.088
+improve	sense	goal song/lies 2	-0.289
+improve	sense	goal song/lies 3	0.128
+improve	sense	goal song/lies 4	-0.367
+improve	sense	goal song/lies 5	-0.083
+improve	sense	goal song/lies 7	0.097
+improve	sense	goal song/lies 8	0.219
+improve	sense	goal song/lies 9	-0.221
+improve	sense	goal song/real	0.168
+improve	sense	goal sun/far	0.151
+improve	sense	goal sun/fit	0.067
+improve	sense	goal sun/help	0.335
+improve	sense	goal sun/lies 1	-0.165
+improve	sense	goal sun/lies 10	-0.528
+improve	sense	goal sun/lies 2	0.574
+improve	sense	goal sun/lies 3	-0.486
+improve	sense	goal sun/lies 4	-0.483
+improve	sense	goal sun/lies 5	-0.711
+improve	sense	goal sun/lies 6	-0.503
+improve	sense	goal sun/lies 7	-0.047
+improve	sense	goal sun/lies 8	1.128
+improve	sense	goal sun/lies 9	0.149
+improve	sense	goal sun/real	-0.419
+improve	sense	goal sun/tie	-0.022
+improve	sense	goal sun/told	0.227
+improve	sense	goal sun/whole	0.168
+improve	sense	goal superhero/far	-0.114
+improve	sense	goal superhero/fit	0.171
+improve	sense	goal superhero/help	0.601
+improve	sense	goal superhero/lies 1	-0.194
+improve	sense	goal superhero/lies 10	0.045
+improve	sense	goal superhero/lies 2	0.409
+improve	sense	goal superhero/lies 3	0.489
+improve	sense	goal superhero/lies 4	-0.113
+improve	sense	goal superhero/lies 5	-0.413
+improve	sense	goal superhero/lies 6	-0.184
+improve	sense	goal superhero/lies 7	0.006
+improve	sense	goal superhero/lies 8	-0.316
+improve	sense	goal superhero/lies 9	-0.049
+improve	sense	goal superhero/real	-0.158
+improve	sense	goal superhero/sure	0.027
+improve	sense	goal superhero/told	-0.106
+improve	sense	goal superhero/whole	-0.411
+improve	sense	goal talking/far	-0.061
+improve	sense	goal talking/fit	0.177
+improve	sense	goal talking/help	0.920
+improve	sense	goal talking/lies 1	-0.219
+improve	sense	goal talking/lies 10	-0.342
+improve	sense	goal talking/lies 2	0.336
+improve	sense	goal talking/lies 3	0.247
+improve	sense	goal talking/lies 4	0.051
+improve	sense	goal talking/lies 5	-0.353
+improve	sense	goal talking/lies 6	-0.183
+improve	sense	goal talking/lies 7	-0.023
+improve	sense	goal talking/lies 8	-0.058
+improve	sense	goal talking/lies 9	0.151
+improve	sense	goal talking/real	-0.358
+improve	sense	goal talking/sure	-0.174
+improve	sense	goal talking/tie	0.298
+improve	sense	goal talking/told	-0.107
+improve	sense	goal talking/whole	-0.010
+improve	sense	goal teaches/fit	-0.077
+improve	sense	goal teaches/help	-0.171
+improve	sense	goal teaches/lies 1	-0.195
+improve	sense	goal teaches/lies 10	0.530
+improve	sense	goal teaches/lies 2	-0.465
+improve	sense	goal teaches/lies 3	-0.019
+improve	sense	goal teaches/lies 4	0.033
+improve	sense	goal teaches/lies 5	-0.027
+improve	sense	goal teaches/lies 6	-0.189
+improve	sense	goal teaches/lies 7	-0.038
+improve	sense	goal teaches/lies 8	0.452
+improve	sense	goal teaches/lies 9	-0.633
+improve	sense	goal teaches/real	-0.360
+improve	sense	goal teaches/whole	0.022
+improve	sense	goal trained/far	0.053
+improve	sense	goal trained/fit	-0.299
+improve	sense	goal trained/help	1.163
+improve	sense	goal trained/lies 1	0.480
+improve	sense	goal trained/lies 10	-0.536
+improve	sense	goal trained/lies 2	0.768
+improve	sense	goal trained/lies 3	-0.700
+improve	sense	goal trained/lies 4	0.633
+improve	sense	goal trained/lies 5	0.045
+improve	sense	goal trained/lies 6	0.186
+improve	sense	goal trained/lies 7	-0.450
+improve	sense	goal trained/lies 8	-0.188
+improve	sense	goal trained/lies 9	0.297
+improve	sense	goal trained/real	-0.163
+improve	sense	goal trained/tie	-0.364
+improve	sense	goal trained/whole	-0.265
+improve	sense	goal tries/fit	0.211
+improve	sense	goal tries/help	0.174
+improve	sense	goal tries/lies 10	0.156
+improve	sense	goal tries/lies 2	0.229
+improve	sense	goal tries/lies 3	0.055
+improve	sense	goal tries/lies 4	-0.103
+improve	sense	goal tries/lies 5	0.147
+improve	sense	goal tries/lies 6	-0.031
+improve	sense	goal tries/lies 7	0.069
+improve	sense	goal tries/lies 8	-0.043
+improve	sense	goal tries/lies 9	0.049
+improve	sense	goal tries/real	0.269
+improve	sense	goal tries/whole	0.264
+improve	sense	goal truck/fit	-0.381
+improve	sense	goal truck/help	0.142
+improve	sense	goal truck/lies 1	-0.484
+improve	sense	goal truck/lies 10	0.312
+improve	sense	goal truck/lies 2	-0.359
+improve	sense	goal truck/lies 3	-0.297
+improve	sense	goal truck/lies 4	-0.060
+improve	sense	goal truck/lies 5	-0.129
+improve	sense	goal truck/lies 6	0.018
+improve	sense	goal truck/lies 7	0.407
+improve	sense	goal truck/lies 8	-0.557
+improve	sense	goal truck/lies 9	-0.179
+improve	sense	goal truck/real	0.095
+improve	sense	goal truck/told	-0.030
+improve	sense	goal truck/whole	-0.324
+improve	sense	goal vending/fit	-0.078
+improve	sense	goal vending/help	0.147
+improve	sense	goal vending/lies 1	-0.441
+improve	sense	goal vending/lies 10	-0.023
+improve	sense	goal vending/lies 2	0.217
+improve	sense	goal vending/lies 3	-0.608
+improve	sense	goal vending/lies 4	-0.112
+improve	sense	goal vending/lies 5	0.885
+improve	sense	goal vending/lies 6	0.141
+improve	sense	goal vending/lies 7	0.138
+improve	sense	goal vending/lies 8	-0.013
+improve	sense	goal vending/lies 9	0.234
+improve	sense	goal vending/real	0.158
+improve	sense	goal vending/whole	-0.750
+improve	sense	goal video/brought	0.255
+improve	sense	goal video/fit	-0.024
+improve	sense	goal video/help	-0.209
+improve	sense	goal video/lies 1	0.338
+improve	sense	goal video/lies 10	0.147
+improve	sense	goal video/lies 2	-0.176
+improve	sense	goal video/lies 3	0.507
+improve	sense	goal video/lies 4	-0.247
+improve	sense	goal video/lies 5	0.172
+improve	sense	goal video/lies 6	0.578
+improve	sense	goal video/lies 7	0.013
+improve	sense	goal video/lies 8	0.339
+improve	sense	goal video/lies 9	-0.587
+improve	sense	goal video/real	0.309
+improve	sense	goal wants/brought	-0.249
+improve	sense	goal wants/far	0.073
+improve	sense	goal wants/fit	-0.158
+improve	sense	goal wants/help	-0.319
+improve	sense	goal wants/lies 1	0.035
+improve	sense	goal wants/lies 10	0.177
+improve	sense	goal wants/lies 2	0.566
+improve	sense	goal wants/lies 3	-0.076
+improve	sense	goal wants/lies 4	-0.135
+improve	sense	goal wants/lies 5	0.428
+improve	sense	goal wants/lies 6	0.113
+improve	sense	goal wants/lies 7	-0.216
+improve	sense	goal wants/lies 8	0.197
+improve	sense	goal wants/lies 9	-0.364
+improve	sense	goal wants/real	0.545
+improve	sense	goal wants/sure	-0.402
+improve	sense	goal wants/tie	-0.034
+improve	sense	made of/far	0.407
+improve	sense	made of/sure	-0.029
+improve	sense	runs on/sure	0.536
+improve	sense	second job/new	0.061
+improve	sense	second job/sure	-0.006
+improve	sense	second job/works	0.084
+improve	sense	small/far	0.065
+improve	sense	small/sure	0.068
+improve	sense	with/near	0.124
+improve	sense	with/sure	0.254
+improve	worth		1.601
+improve	worth	=big	0.083
+improve	worth	=crossed	-0.132
+improve	worth	=does	-0.267
+improve	worth	=for	-0.619
+improve	worth	=goal alarm	0.366
+improve	worth	=goal army	0.382
+improve	worth	=goal asks	0.354
+improve	worth	=goal board	0.200
+improve	worth	=goal book	-0.059
+improve	worth	=goal brain	0.538
+improve	worth	=goal cartoon	-0.327
+improve	worth	=goal children	0.077
+improve	worth	=goal club	-0.032
+improve	worth	=goal cookies	0.005
+improve	worth	=goal craziest	0.190
+improve	worth	=goal crossword	-0.225
+improve	worth	=goal day	-0.261
+improve	worth	=goal drawings	-0.037
+improve	worth	=goal dressed	-0.187
+improve	worth	=goal drone	0.006
+improve	worth	=goal earn	-0.293
+improve	worth	=goal families	-0.011
+improve	worth	=goal famous	-0.188
+improve	worth	=goal form	-0.725
+improve	worth	=goal friendly	0.063
+improve	worth	=goal genie	0.468
+improve	worth	=goal helped	0.215
+improve	worth	=goal hologram	0.157
+improve	worth	=goal hunted	0.580
+improve	worth	=goal inventors	-0.177
+improve	worth	=goal like	0.614
+improve	worth	=goal lottery	0.102
+improve	worth	=goal magic	-0.066
+improve	worth	=goal musical	-0.014
+improve	worth	=goal parade	0.041
+improve	worth	=goal players	0.012
+improve	worth	=goal retired	-0.008
+improve	worth	=goal robot	0.221
+improve	worth	=goal ruler	-0.044
+improve	worth	=goal schools	-0.164
+improve	worth	=goal song	-0.181
+improve	worth	=goal superhero	0.178
+improve	worth	=goal talking	-0.179
+improve	worth	=goal teaches	-0.075
+improve	worth	=goal trained	0.231
+improve	worth	=goal tries	0.009
+improve	worth	=goal video	0.079
+improve	worth	=goal wants	0.175
+improve	worth	=made of	-0.734
+improve	worth	=runs on	0.299
+improve	worth	=second job	-0.290
+improve	worth	=small	-0.277
+improve	worth	=with	-0.073
+improve	worth	big	0.095
+improve	worth	brought	-0.202
+improve	worth	far	0.755
+improve	worth	fit	0.408
+improve	worth	help	0.144
+improve	worth	lies 1	0.245
+improve	worth	lies 10	0.295
+improve	worth	lies 2	0.059
+improve	worth	lies 3	-0.228
+improve	worth	lies 4	0.312
+improve	worth	lies 5	0.050
+improve	worth	lies 6	0.227
+improve	worth	lies 7	0.218
+improve	worth	lies 8	0.081
+improve	worth	lies 9	-0.108
+improve	worth	look	-0.662
+improve	worth	loose	0.354
+improve	worth	near	-0.631
+improve	worth	new	0.631
+improve	worth	post	0.523
+improve	worth	real	0.643
+improve	worth	root	0.395
+improve	worth	same	0.149
+improve	worth	sure	-0.750
+improve	worth	tie	0.100
+improve	worth	told	0.467
+improve	worth	typical	-0.124
+improve	worth	whole	0.067
+improve	worth	works	-1.034
+improve	worth	big/far	0.067
+improve	worth	big/sure	0.028
+improve	worth	crossed/far	0.009
+improve	worth	crossed/look	-0.066
+improve	worth	crossed/sure	-0.044
+improve	worth	does/fit	-0.112
+improve	worth	does/sure	-0.089
+improve	worth	folds out/new	0.058
+improve	worth	folds out/works	-0.058
+improve	worth	for/far	-0.131
+improve	worth	for/sure	-0.206
+improve	worth	for/tie	-0.017
+improve	worth	goal alarm/lies 1	0.018
+improve	worth	goal alarm/lies 10	0.021
+improve	worth	goal alarm/lies 2	0.084
+improve	worth	goal alarm/lies 3	0.070
+improve	worth	goal alarm/lies 4	0.084
+improve	worth	goal alarm/lies 5	-0.042
+improve	worth	goal alarm/lies 6	-0.009
+improve	worth	goal alarm/lies 8	0.008
+improve	worth	goal alarm/lies 9	-0.039
+improve	worth	goal alarm/real	0.080
+improve	worth	goal alarm/sure	0.076
+improve	worth	goal army/far	0.105
+improve	worth	goal army/fit	0.095
+improve	worth	goal army/help	0.052
+improve	worth	goal army/lies 1	-0.035
+improve	worth	goal army/lies 3	0.015
+improve	worth	goal army/lies 4	0.006
+improve	worth	goal army/lies 5	0.005
+improve	worth	goal army/lies 6	-0.010
+improve	worth	goal army/lies 7	0.009
+improve	worth	goal army/real	0.097
+improve	worth	goal army/tie	0.015
+improve	worth	goal army/whole	0.089
+improve	worth	goal asks/brought	0.090
+improve	worth	goal asks/far	0.096
+improve	worth	goal asks/fit	0.094
+improve	worth	goal asks/help	0.076
+improve	worth	goal asks/lies 1	-0.021
+improve	worth	goal asks/lies 2	-0.033
+improve	worth	goal asks/lies 3	0.027
+improve	worth	goal asks/lies 4	-0.021
+improve	worth	goal asks/lies 7	0.009
+improve	worth	goal asks/lies 9	-0.008
+improve	worth	goal asks/real	0.101
+improve	worth	goal board/brought	-0.078
+improve	worth	goal board/fit	0.053
+improve	worth	goal board/help	-0.093
+improve	worth	goal board/lies 1	0.042
+improve	worth	goal board/lies 2	0.042
+improve	worth	goal board/lies 3	-0.065
+improve	worth	goal board/lies 4	-0.013
+improve	worth	goal board/lies 5	-0.088
+improve	worth	goal board/lies 6	0.013
+improve	worth	goal board/lies 7	-0.017
+improve	worth	goal board/lies 9	-0.010
+improve	worth	goal board/real	0.041
+improve	worth	goal book/brought	-0.012
+improve	worth	goal book/far	-0.019
+improve	worth	goal book/fit	-0.016
+improve	worth	goal book/help	0.042
+improve	worth	goal book/lies 1	0.023
+improve	worth	goal book/lies 10	0.027
+improve	worth	goal book/lies 2	-0.058
+improve	worth	goal book/lies 3	0.062
+improve	worth	goal book/lies 4	-0.009
+improve	worth	goal book/lies 5	0.058
+improve	worth	goal book/lies 6	-0.030
+improve	worth	goal book/lies 7	0.037
+improve	worth	goal book/lies 9	0.015
+improve	worth	goal book/real	-0.059
+improve	worth	goal brain/far	0.072
+improve	worth	goal brain/fit	0.132
+improve	worth	goal brain/help	0.089
+improve	worth	goal brain/lies 1	0.030
+improve	worth	goal brain/lies 10	-0.005
+improve	worth	goal brain/lies 2	0.060
+improve	worth	goal brain/lies 3	-0.019
+improve	worth	goal brain/lies 4	-0.070
+improve	worth	goal brain/lies 5	0.010
+improve	worth	goal brain/lies 6	-0.019
+improve	worth	goal brain/lies 8	0.011
+improve	worth	goal brain/lies 9	0.024
+improve	worth	goal brain/real	0.138
+improve	worth	goal brain/sure	0.157
+improve	worth	goal brain/tie	0.049
+improve	worth	goal brain/told	0.028
+improve	worth	goal brain/whole	0.091
+improve	worth	goal cartoon/brought	-0.024
+improve	worth	goal cartoon/far	-0.109
+improve	worth	goal cartoon/fit	-0.087
+improve	worth	goal cartoon/help	-0.032
+improve	worth	goal cartoon/lies 1	-0.099
+improve	worth	goal cartoon/lies 10	-0.012
+improve	worth	goal cartoon/lies 2	0.010
+improve	worth	goal cartoon/lies 3	-0.074
+improve	worth	goal cartoon/lies 4	-0.007
+improve	worth	goal cartoon/lies 5	-0.081
+improve	worth	goal cartoon/lies 6	-0.055
+improve	worth	goal cartoon/lies 7	-0.029
+improve	worth	goal cartoon/lies 8	-0.031
+improve	worth	goal cartoon/lies 9	-0.022
+improve	worth	goal cartoon/real	-0.075
+improve	worth	goal children/fit	0.021
+improve	worth	goal children/help	0.036
+improve	worth	goal children/lies 1	-0.023
+improve	worth	goal children/lies 2	-0.048
+improve	worth	goal children/lies 3	0.037
+improve	worth	goal children/lies 4	-0.033
+improve	worth	goal children/lies 5	-0.037
+improve	worth	goal children/lies 6	0.016
+improve	worth	goal children/lies 8	-0.007
+improve	worth	goal children/lies 9	0.006
+improve	worth	goal children/real	0.022
+improve	worth	goal children/whole	0.026
+improve	worth	goal club/brought	0.026
+improve	worth	goal club/fit	-0.009
+improve	worth	goal club/help	-0.034
+improve	worth	goal club/lies 1	-0.039
+improve	worth	goal club/lies 2	-0.007
+improve	worth	goal club/lies 3	-0.132
+improve	worth	goal club/lies 4	0.017
+improve	worth	goal club/lies 5	0.006
+improve	worth	goal club/lies 6	-0.070
+improve	worth	goal club/lies 7	-0.014
+improve	worth	goal club/lies 8	-0.019
+improve	worth	goal club/lies 9	-0.017
+improve	worth	goal club/real	0.030
+improve	worth	goal cookies/help	0.033
+improve	worth	goal cookies/lies 10	0.009
+improve	worth	goal cookies/lies 2	0.019
+improve	worth	goal cookies/lies 3	0.018
+improve	worth	goal cookies/lies 4	-0.049
+improve	worth	goal cookies/lies 5	-0.009
+improve	worth	goal cookies/lies 7	-0.035
+improve	worth	goal cookies/lies 8	0.017
+improve	worth	goal cookies/real	-0.011
+improve	worth	goal craziest/fit	0.051
+improve	worth	goal craziest/help	-0.011
+improve	worth	goal craziest/lies 1	0.010
+improve	worth	goal craziest/lies 10	-0.011
+improve	worth	goal craziest/lies 2	-0.012
+improve	worth	goal craziest/lies 3	0.011
+improve	worth	goal craziest/lies 4	-0.011
+improve	worth	goal craziest/lies 5	-0.025
+improve	worth	goal craziest/lies 7	-0.010
+improve	worth	goal craziest/lies 8	0.006
+improve	worth	goal craziest/lies 9	0.006
+improve	worth	goal craziest/real	0.031
+improve	worth	goal craziest/whole	0.063
+improve	worth	goal crossword/fit	-0.060
+improve	worth	goal crossword/help	-0.096
+improve	worth	goal crossword/lies 1	0.061
+improve	worth	goal crossword/lies 10	-0.040
+improve	worth	goal crossword/lies 2	0.143
+improve	worth	goal crossword/lies 3	-0.016
+improve	worth	goal crossword/lies 4	0.027
+improve	worth	goal crossword/lies 5	0.005
+improve	worth	goal crossword/lies 7	0.009
+improve	worth	goal crossword/lies 8	0.022
+improve	worth	goal crossword/lies 9	0.060
+improve	worth	goal crossword/real	-0.044
+improve	worth	goal crossword/whole	-0.075
+improve	worth	goal day/fit	-0.069
+improve	worth	goal day/help	-0.007
+improve	worth	goal day/lies 10	-0.019
+improve	worth	goal day/lies 3	-0.015
+improve	worth	goal day/lies 5	0.033
+improve	worth	goal day/lies 6	0.015
+improve	worth	goal day/lies 7	-0.016
+improve	worth	goal day/lies 8	0.013
+improve	worth	goal day/lies 9	-0.014
+improve	worth	goal day/real	-0.047
+improve	worth	goal drawings/fit	-0.010
+improve	worth	goal drawings/help	0.030
+improve	worth	goal drawings/lies 1	0.026
+improve	worth	goal drawings/lies 2	-0.040
+improve	worth	goal drawings/lies 3	-0.037
+improve	worth	goal drawings/lies 4	-0.034
+improve	worth	goal drawings/lies 5	0.023
+improve	worth	goal drawings/lies 6	-0.012
+improve	worth	goal drawings/lies 7	0.036
+improve	worth	goal drawings/lies 8	0.023
+improve	worth	goal drawings/lies 9	0.016
+improve	worth	goal drawings/real	-0.009
+improve	worth	goal drawings/whole	-0.012
+improve	worth	goal dressed/far	-0.034
+improve	worth	goal dressed/fit	-0.045
+improve	worth	goal dressed/help	-0.014
+improve	worth	goal dressed/lies 1	0.033
+improve	worth	goal dressed/lies 10	-0.026
+improve	worth	goal dressed/lies 2	0.017
+improve	worth	goal dressed/lies 3	0.025
+improve	worth	goal dressed/lies 4	0.025
+improve	worth	goal dressed/lies 5	0.015
+improve	worth	goal dressed/lies 6	-0.035
+improve	worth	goal dressed/lies 7	-0.040
+improve	worth	goal dressed/lies 8	0.013
+improve	worth	goal dressed/lies 9	-0.018
+improve	worth	goal dressed/real	-0.057
+improve	worth	goal dressed/tie	-0.021
+improve	worth	goal dressed/whole	-0.071
+improve	worth	goal drone/far	0.014
+improve	worth	goal drone/help	0.047
+improve	worth	goal drone/lies 1	-0.084
+improve	worth	goal drone/lies 10	-0.009
+improve	worth	goal drone/lies 2	-0.027
+improve	worth	goal drone/lies 3	0.024
+improve	worth	goal drone/lies 4	-0.017
+improve	worth	goal drone/lies 5	0.014
+improve	worth	goal drone/lies 6	0.008
+improve	worth	goal drone/lies 8	-0.012
+improve	worth	goal drone/lies 9	0.008
+improve	worth	goal drone/tie	0.006
+improve	worth	goal drone/whole	-0.064
+improve	worth	goal earn/brought	-0.105
+improve	worth	goal earn/fit	-0.078
+improve	worth	goal earn/help	-0.083
+improve	worth	goal earn/lies 1	0.067
+improve	worth	goal earn/lies 10	-0.041
+improve	worth	goal earn/lies 2	-0.014
+improve	worth	goal earn/lies 3	0.046
+improve	worth	goal earn/lies 4	-0.015
+improve	worth	goal earn/lies 5	-0.045
+improve	worth	goal earn/lies 6	-0.009
+improve	worth	goal earn/lies 7	-0.096
+improve	worth	goal earn/lies 9	0.028
+improve	worth	goal earn/real	-0.102
+improve	worth	goal families/brought	0.016
+improve	worth	goal families/help	-0.036
+improve	worth	goal families/lies 1	-0.029
+improve	worth	goal families/lies 10	-0.045
+improve	worth	goal families/lies 2	-0.052
+improve	worth	goal families/lies 3	0.011
+improve	worth	goal families/lies 4	-0.009
+improve	worth	goal families/lies 5	-0.029
+improve	worth	goal families/lies 6	0.026
+improve	worth	goal families/lies 7	-0.008
+improve	worth	goal families/lies 9	-0.067
+improve	worth	goal families/real	0.009
+improve	worth	goal famous/brought	-0.063
+improve	worth	goal famous/fit	-0.050
+improve	worth	goal famous/help	-0.025
+improve	worth	goal famous/lies 1	0.006
+improve	worth	goal famous/lies 10	-0.050
+improve	worth	goal famous/lies 2	0.035
+improve	worth	goal famous/lies 3	0.029
+improve	worth	goal famous/lies 4	-0.006
+improve	worth	goal famous/lies 5	-0.027
+improve	worth	goal famous/lies 6	-0.079
+improve	worth	goal famous/lies 7	0.031
+improve	worth	goal famous/lies 8	0.006
+improve	worth	goal famous/lies 9	-0.025
+improve	worth	goal famous/real	-0.077
+improve	worth	goal form/far	-0.228
+improve	worth	goal form/fit	-0.173
+improve	worth	goal form/help	0.022
+improve	worth	goal form/lies 1	-0.137
+improve	worth	goal form/lies 10	0.014
+improve	worth	goal form/lies 2	0.083
+improve	worth	goal form/lies 3	-0.079
+improve	worth	goal form/lies 4	-0.080
+improve	worth	goal form/lies 5	-0.042
+improve	worth	goal form/lies 6	-0.044
+improve	worth	goal form/lies 7	0.029
+improve	worth	goal form/lies 8	0.046
+improve	worth	goal form/lies 9	0.017
+improve	worth	goal form/real	-0.165
+improve	worth	goal form/sure	-0.029
+improve	worth	goal form/told	-0.033
+improve	worth	goal form/whole	-0.124
+improve	worth	goal friendly/far	0.016
+improve	worth	goal friendly/fit	0.017
+improve	worth	goal friendly/help	0.033
+improve	worth	goal friendly/lies 1	0.063
+improve	worth	goal friendly/lies 10	-0.013
+improve	worth	goal friendly/lies 2	-0.007
+improve	worth	goal friendly/lies 3	-0.067
+improve	worth	goal friendly/lies 4	0.013
+improve	worth	goal friendly/lies 5	0.026
+improve	worth	goal friendly/lies 6	0.041
+improve	worth	goal friendly/lies 7	0.047
+improve	worth	goal friendly/lies 8	0.006
+improve	worth	goal friendly/lies 9	0.020
+improve	worth	goal friendly/tie	0.013
+improve	worth	goal friendly/told	0.012
+improve	worth	goal friendly/whole	-0.009
+improve	worth	goal genie/far	0.065
+improve	worth	goal genie/fit	0.115
+improve	worth	goal genie/help	-0.031
+improve	worth	goal genie/lies 1	0.060
+improve	worth	goal genie/lies 10	-0.031
+improve	worth	goal genie/lies 2	0.079
+improve	worth	goal genie/lies 3	-0.022
+improve	worth	goal genie/lies 4	-0.014
+improve	worth	goal genie/lies 5	-0.016
+improve	worth	goal genie/lies 6	-0.028
+improve	worth	goal genie/lies 8	-0.024
+improve	worth	goal genie/lies 9	-0.026
+improve	worth	goal genie/real	0.104
+improve	worth	goal genie/sure	0.164
+improve	worth	goal genie/tie	0.090
+improve	worth	goal genie/told	0.023
+improve	worth	goal genie/whole	0.118
+improve	worth	goal helped/big	-0.066
+improve	worth	goal helped/far	0.079
+improve	worth	goal helped/help	0.119
+improve	worth	goal helped/lies 1	-0.011
+improve	worth	goal helped/lies 10	0.162
+improve	worth	goal helped/lies 2	-0.086
+improve	worth	goal helped/lies 3	0.093
+improve	worth	goal helped/lies 4	0.283
+improve	worth	goal helped/lies 5	0.062
+improve	worth	goal helped/lies 6	0.053
+improve	worth	goal helped/lies 7	0.019
+improve	worth	goal helped/lies 8	-0.160
+improve	worth	goal helped/lies 9	0.123
+improve	worth	goal helped/loose	0.052
+improve	worth	goal helped/near	-0.026
+improve	worth	goal helped/post	0.007
+improve	worth	goal helped/real	-0.042
+improve	worth	goal helped/root	0.036
+improve	worth	goal helped/same	0.037
+improve	worth	goal helped/sure	0.109
+improve	worth	goal helped/typical	-0.044
+improve	worth	goal hologram/far	0.031
+improve	worth	goal hologram/fit	0.039
+improve	worth	goal hologram/help	0.013
+improve	worth	goal hologram/lies 1	-0.021
+improve	worth	goal hologram/lies 10	0.018
+improve	worth	goal hologram/lies 2	0.046
+improve	worth	goal hologram/lies 3	0.023
+improve	worth	goal hologram/lies 4	-0.015
+improve	worth	goal hologram/lies 5	-0.012
+improve	worth	goal hologram/lies 6	0.011
+improve	worth	goal hologram/lies 7	0.010
+improve	worth	goal hologram/lies 8	0.022
+improve	worth	goal hologram/lies 9	-0.019
+improve	worth	goal hologram/real	0.038
+improve	worth	goal hologram/told	0.006
+improve	worth	goal hunted/brought	0.064
+improve	worth	goal hunted/fit	0.155
+improve	worth	goal hunted/help	0.054
+improve	worth	goal hunted/lies 2	-0.043
+improve	worth	goal hunted/lies 3	0.046
+improve	worth	goal hunted/lies 5	0.026
+improve	worth	goal hunted/lies 6	-0.017
+improve	worth	goal hunted/lies 7	-0.016
+improve	worth	goal hunted/lies 8	0.014
+improve	worth	goal hunted/lies 9	0.012
+improve	worth	goal hunted/real	0.123
+improve	worth	goal inventors/fit	-0.047
+improve	worth	goal inventors/help	-0.032
+improve	worth	goal inventors/lies 10	-0.011
+improve	worth	goal inventors/lies 2	0.009
+improve	worth	goal inventors/lies 3	0.026
+improve	worth	goal inventors/lies 4	-0.018
+improve	worth	goal inventors/lies 5	0.007
+improve	worth	goal inventors/lies 6	0.018
+improve	worth	goal inventors/lies 7	0.009
+improve	worth	goal inventors/lies 8	0.021
+improve	worth	goal inventors/lies 9	-0.027
+improve	worth	goal inventors/real	-0.040
+improve	worth	goal inventors/whole	-0.059
+improve	worth	goal like/big	0.075
+improve	worth	goal like/far	0.164
+improve	worth	goal like/help	0.108
+improve	worth	goal like/lies 1	-0.089
+improve	worth	goal like/lies 10	0.119
+improve	worth	goal like/lies 2	-0.078
+improve	worth	goal like/lies 3	-0.007
+improve	worth	goal like/lies 4	0.176
+improve	worth	goal like/lies 5	0.144
+improve	worth	goal like/lies 6	0.015
+improve	worth	goal like/lies 7	0.043
+improve	worth	goal like/lies 8	-0.029
+improve	worth	goal like/lies 9	0.024
+improve	worth	goal like/loose	-0.017
+improve	worth	goal like/near	0.006
+improve	worth	goal like/post	0.046
+improve	worth	goal like/real	0.026
+improve	worth	goal like/same	-0.022
+improve	worth	goal like/sure	0.110
+improve	worth	goal like/typical	0.031
+improve	worth	goal lottery/fit	0.027
+improve	worth	goal lottery/help	-0.145
+improve	worth	goal lottery/lies 1	0.067
+improve	worth	goal lottery/lies 10	-0.015
+improve	worth	goal lottery/lies 2	0.043
+improve	worth	goal lottery/lies 3	-0.031
+improve	worth	goal lottery/lies 4	0.005
+improve	worth	goal lottery/lies 5	0.020
+improve	worth	goal lottery/lies 6	0.016
+improve	worth	goal lottery/lies 7	-0.010
+improve	worth	goal lottery/lies 8	0.025
+improve	worth	goal lottery/real	0.033
+improve	worth	goal lottery/whole	0.034
+improve	worth	goal magic/far	0.009
+improve	worth	goal magic/fit	-0.021
+improve	worth	goal magic/help	-0.034
+improve	worth	goal magic/lies 1	0.099
+improve	worth	goal magic/lies 10	0.016
+improve	worth	goal magic/lies 2	-0.025
+improve	worth	goal magic/lies 3	-0.032
+improve	worth	goal magic/lies 4	-0.058
+improve	worth	goal magic/lies 5	-0.032
+improve	worth	goal magic/lies 6	0.055
+improve	worth	goal magic/lies 7	0.036
+improve	worth	goal magic/lies 8	0.036
+improve	worth	goal magic/lies 9	0.018
+improve	worth	goal magic/real	-0.022
+improve	worth	goal magic/sure	-0.019
+improve	worth	goal magic/tie	-0.058
+improve	worth	goal musical/brought	0.028
+improve	worth	goal musical/help	-0.084
+improve	worth	goal musical/lies 1	-0.033
+improve	worth	goal musical/lies 10	-0.010
+improve	worth	goal musical/lies 3	-0.047
+improve	worth	goal musical/lies 4	0.026
+improve	worth	goal musical/lies 5	-0.042
+improve	worth	goal musical/lies 6	0.018
+improve	worth	goal musical/lies 7	0.013
+improve	worth	goal musical/lies 8	-0.026
+improve	worth	goal musical/lies 9	-0.064
+improve	worth	goal musical/real	0.023
+improve	worth	goal parade/brought	0.040
+improve	worth	goal parade/fit	0.011
+improve	worth	goal parade/help	-0.006
+improve	worth	goal parade/lies 1	-0.026
+improve	worth	goal parade/lies 10	-0.012
+improve	worth	goal parade/lies 2	-0.045
+improve	worth	goal parade/lies 3	-0.012
+improve	worth	goal parade/lies 4	0.017
+improve	worth	goal parade/lies 5	0.069
+improve	worth	goal parade/lies 6	0.009
+improve	worth	goal parade/lies 7	0.026
+improve	worth	goal parade/lies 8	-0.011
+improve	worth	goal parade/lies 9	-0.031
+improve	worth	goal parade/real	0.033
+improve	worth	goal players/help	-0.039
+improve	worth	goal players/lies 1	0.063
+improve	worth	goal players/lies 10	0.006
+improve	worth	goal players/lies 2	-0.014
+improve	worth	goal players/lies 3	-0.025
+improve	worth	goal players/lies 4	-0.029
+improve	worth	goal players/lies 5	-0.024
+improve	worth	goal players/lies 6	0.010
+improve	worth	goal players/lies 7	-0.046
+improve	worth	goal players/lies 8	0.047
+improve	worth	goal players/lies 9	-0.006
+improve	worth	goal players/real	-0.037
+improve	worth	goal retired/far	0.011
+improve	worth	goal retired/help	-0.013
+improve	worth	goal retired/lies 1	-0.007
+improve	worth	goal retired/lies 10	-0.024
+improve	worth	goal retired/lies 2	-0.032
+improve	worth	goal retired/lies 3	-0.012
+improve	worth	goal retired/lies 5	-0.007
+improve	worth	goal retired/lies 6	0.034
+improve	worth	goal retired/lies 7	-0.015
+improve	worth	goal retired/lies 8	0.029
+improve	worth	goal retired/lies 9	0.032
+improve	worth	goal retired/tie	-0.007
+improve	worth	goal retired/whole	0.033
+improve	worth	goal robot/far	-0.121
+improve	worth	goal robot/fit	0.031
+improve	worth	goal robot/help	-0.007
+improve	worth	goal robot/lies 1	0.009
+improve	worth	goal robot/lies 10	-0.041
+improve	worth	goal robot/lies 2	0.099
+improve	worth	goal robot/lies 3	-0.019
+improve	worth	goal robot/lies 4	0.005
+improve	worth	goal robot/lies 5	-0.011
+improve	worth	goal robot/lies 6	-0.039
+improve	worth	goal robot/lies 7	-0.049
+improve	worth	goal robot/lies 8	-0.028
+improve	worth	goal robot/lies 9	-0.039
+improve	worth	goal robot/real	0.055
+improve	worth	goal robot/whole	-0.175
+improve	worth	goal ruler/fit	-0.012
+improve	worth	goal ruler/help	0.032
+improve	worth	goal ruler/lies 1	-0.057
+improve	worth	goal ruler/lies 10	-0.021
+improve	worth	goal ruler/lies 2	-0.030
+improve	worth	goal ruler/lies 3	0.020
+improve	worth	goal ruler/lies 5	0.044
+improve	worth	goal ruler/lies 6	0.012
+improve	worth	goal ruler/whole	-0.015
+improve	worth	goal schools/brought	-0.049
+improve	worth	goal schools/fit	-0.044
+improve	worth	goal schools/lies 1	0.032
+improve	worth	goal schools/lies 10	-0.033
+improve	worth	goal schools/lies 2	-0.039
+improve	worth	goal schools/lies 3	-0.014
+improve	worth	goal schools/lies 4	-0.018
+improve	worth	goal schools/lies 5	-0.011
+improve	worth	goal schools/lies 6	-0.058
+improve	worth	goal schools/lies 9	0.013
+improve	worth	goal schools/real	-0.057
+improve	worth	goal song/brought	-0.043
+improve	worth	goal song/fit	-0.048
+improve	worth	goal song/help	-0.086
+improve	worth	goal song/lies 1	0.051
+improve	worth	goal song/lies 10	-0.037
+improve	worth	goal song/lies 2	0.040
+improve	worth	goal song/lies 3	-0.013
+improve	worth	goal song/lies 4	-0.014
+improve	worth	goal song/lies 5	0.032
+improve	worth	goal song/lies 6	0.034
+improve	worth	goal song/lies 7	0.026
+improve	worth	goal song/lies 8	-0.008
+improve	worth	goal song/real	-0.067
+improve	worth	goal superhero/far	0.046
+improve	worth	goal superhero/fit	0.042
+improve	worth	goal superhero/help	0.053
+improve	worth	goal superhero/lies 1	0.017
+improve	worth	goal superhero/lies 3	-0.044
+improve	worth	goal superhero/lies 4	-0.015
+improve	worth	goal superhero/lies 6	-0.029
+improve	worth	goal superhero/lies 8	0.030
+improve	worth	goal superhero/lies 9	0.020
+improve	worth	goal superhero/real	0.042
+improve	worth	goal superhero/tie	0.016
+improve	worth	goal superhero/told	0.011
+improve	worth	goal superhero/whole	0.019
+improve	worth	goal talking/far	-0.032
+improve	worth	goal talking/fit	-0.050
+improve	worth	goal talking/help	0.034
+improve	worth	goal talking/lies 1	0.031
+improve	worth	goal talking/lies 10	0.022
+improve	worth	goal talking/lies 2	-0.032
+improve	worth	goal talking/lies 4	-0.070
+improve	worth	goal talking/lies 5	-0.008
+improve	worth	goal talking/lies 6	0.039
+improve	worth	goal talking/lies 7	-0.017
+improve	worth	goal talking/lies 8	0.021
+improve	worth	goal talking/lies 9	0.038
+improve	worth	goal talking/real	-0.048
+improve	worth	goal talking/sure	-0.060
+improve	worth	goal talking/tie	-0.058
+improve	worth	goal talking/whole	-0.066
+improve	worth	goal teaches/fit	-0.030
+improve	worth	goal teaches/help	0.102
+improve	worth	goal teaches/lies 1	0.045
+improve	worth	goal teaches/lies 10	0.027
+improve	worth	goal teaches/lies 2	0.015
+improve	worth	goal teaches/lies 3	0.065
+improve	worth	goal teaches/lies 4	-0.066
+improve	worth	goal teaches/lies 5	0.072
+improve	worth	goal teaches/lies 7	-0.057
+improve	worth	goal teaches/lies 8	0.019
+improve	worth	goal teaches/lies 9	0.020
+improve	worth	goal teaches/real	-0.079
+improve	worth	goal teaches/whole	0.093
+improve	worth	goal trained/far	0.096
+improve	worth	goal trained/fit	0.057
+improve	worth	goal trained/lies 1	-0.187
+improve	worth	goal trained/lies 10	0.110
+improve	worth	goal trained/lies 2	-0.017
+improve	worth	goal trained/lies 3	0.096
+improve	worth	goal trained/lies 4	0.037
+improve	worth	goal trained/lies 5	-0.062
+improve	worth	goal trained/lies 6	0.098
+improve	worth	goal trained/lies 7	0.104
+improve	worth	goal trained/lies 8	-0.028
+improve	worth	goal trained/lies 9	-0.085
+improve	worth	goal trained/real	0.037
+improve	worth	goal trained/tie	0.007
+improve	worth	goal trained/whole	0.102
+improve	worth	goal tries/lies 1	0.008
+improve	worth	goal tries/lies 10	0.005
+improve	worth	goal tries/lies 2	0.018
+improve	worth	goal tries/lies 3	0.039
+improve	worth	goal tries/lies 6	0.009
+improve	worth	goal tries/lies 8	-0.018
+improve	worth	goal tries/real	-0.009
+improve	worth	goal video/brought	0.081
+improve	worth	goal video/fit	0.021
+improve	worth	goal video/help	0.008
+improve	worth	goal video/lies 1	-0.057
+improve	worth	goal video/lies 10	-0.008
+improve	worth	goal video/lies 2	-0.013
+improve	worth	goal video/lies 3	-0.015
+improve	worth	goal video/lies 4	0.036
+improve	worth	goal video/lies 6	0.006
+improve	worth	goal video/lies 7	-0.016
+improve	worth	goal video/lies 8	-0.015
+improve	worth	goal video/lies 9	-0.034
+improve	worth	goal video/real	0.029
+improve	worth	goal wants/brought	0.007
+improve	worth	goal wants/far	0.036
+improve	worth	goal wants/fit	0.047
+improve	worth	goal wants/help	-0.060
+improve	worth	goal wants/lies 1	0.124
+improve	worth	goal wants/lies 10	-0.011
+improve	worth	goal wants/lies 2	-0.086
+improve	worth	goal wants/lies 3	-0.008
+improve	worth	goal wants/lies 4	-0.040
+improve	worth	goal wants/lies 5	-0.019
+improve	worth	goal wants/lies 6	0.012
+improve	worth	goal wants/lies 7	0.034
+improve	worth	goal wants/lies 8	-0.011
+improve	worth	goal wants/lies 9	0.037
+improve	worth	goal wants/real	0.021
+improve	worth	goal wants/sure	0.087
+improve	worth	goal wants/tie	-0.022
+improve	worth	made of/far	-0.131
+improve	worth	made of/sure	-0.245
+improve	worth	runs on/sure	0.100
+improve	worth	second job/new	0.005
+improve	worth	second job/sure	-0.097
+improve	worth	second job/works	-0.045
+improve	worth	small/far	-0.034
+improve	worth	small/sure	-0.092
+improve	worth	with/near	-0.044
+improve	worth	with/sure	-0.024
+poem	sense		-0.311
+poem	sense	=ask	0.089
+poem	sense	=came	0.259
+poem	sense	=haiku	-0.336
+poem	sense	=is	-0.056
+poem	sense	=there	0.521
+poem	sense	=without	-0.692
+poem	sense	=you	0.214
+poem	sense	apart	0.617
+poem	sense	far	-1.471
+poem	sense	first	-0.179
+poem	sense	least	0.641
+poem	sense	moves	0.081
+poem	sense	places	0.371
+poem	sense	strong	0.936
+poem	sense	true	0.205
+poem	sense	ask/apart	0.220
+poem	sense	ask/far	0.157
+poem	sense	ask/first	-0.062
+poem	sense	ask/least	-0.028
+poem	sense	ask/moves	-0.140
+poem	sense	ask/places	-0.006
+poem	sense	ask/strong	-0.066
+poem	sense	ask/true	-0.269
+poem	sense	came/apart	-0.296
+poem	sense	came/far	-0.279
+poem	sense	came/first	-0.080
+poem	sense	came/least	0.072
+poem	sense	came/moves	0.290
+poem	sense	came/places	0.404
+poem	sense	came/strong	0.163
+poem	sense	came/true	0.204
+poem	sense	haiku/apart	0.046
+poem	sense	haiku/far	0.090
+poem	sense	haiku/first	-0.234
+poem	sense	haiku/least	-0.119
+poem	sense	haiku/moves	-0.191
+poem	sense	haiku/places	-0.102
+poem	sense	haiku/strong	-0.082
+poem	sense	haiku/true	0.027
+poem	sense	is/apart	0.121
+poem	sense	is/far	0.226
+poem	sense	is/first	0.098
+poem	sense	is/least	-0.136
+poem	sense	is/moves	-0.159
+poem	sense	is/places	-0.212
+poem	sense	is/strong	0.158
+poem	sense	is/true	0.389
+poem	sense	there/apart	-0.133
+poem	sense	there/far	-0.182
+poem	sense	there/first	0.306
+poem	sense	there/least	0.326
+poem	sense	there/moves	0.597
+poem	sense	there/places	0.170
+poem	sense	there/strong	0.040
+poem	sense	there/true	-0.030
+poem	sense	without/apart	-0.092
+poem	sense	without/far	-0.088
+poem	sense	without/first	-0.341
+poem	sense	without/least	-0.175
+poem	sense	without/moves	-0.223
+poem	sense	without/places	-0.152
+poem	sense	without/strong	-0.160
+poem	sense	without/true	-0.189
+poem	sense	you/apart	0.195
+poem	sense	you/far	-0.070
+poem	sense	you/first	0.295
+poem	sense	you/least	0.124
+poem	sense	you/moves	-0.166
+poem	sense	you/places	-0.065
+poem	sense	you/strong	0.040
+poem	sense	you/true	-0.113
+poem	worth		1.559
+poem	worth	=ask	0.400
+poem	worth	=haiku	0.474
+poem	worth	=is	-0.158
+poem	worth	=there	-0.525
+poem	worth	=without	-0.029
+poem	worth	=you	-0.160
+poem	worth	apart	0.285
+poem	worth	far	1.305
+poem	worth	first	-0.318
+poem	worth	least	-0.432
+poem	worth	moves	-0.373
+poem	worth	places	-1.247
+poem	worth	strong	-0.670
+poem	worth	true	-0.134
+poem	worth	ask/apart	0.074
+poem	worth	ask/far	0.095
+poem	worth	ask/first	0.043
+poem	worth	ask/least	0.061
+poem	worth	ask/moves	0.047
+poem	worth	ask/places	0.038
+poem	worth	ask/strong	0.021
+poem	worth	ask/true	0.043
+poem	worth	came/apart	-0.015
+poem	worth	came/far	-0.049
+poem	worth	came/first	0.045
+poem	worth	came/least	0.064
+poem	worth	came/moves	0.048
+poem	worth	came/places	0.030
+poem	worth	came/strong	0.015
+poem	worth	came/true	-0.036
+poem	worth	haiku/apart	0.119
+poem	worth	haiku/far	0.121
+poem	worth	haiku/first	0.075
+poem	worth	haiku/least	0.070
+poem	worth	haiku/strong	0.016
+poem	worth	haiku/true	0.047
+poem	worth	is/apart	0.069
+poem	worth	is/far	0.065
+poem	worth	is/first	-0.083
+poem	worth	is/least	-0.075
+poem	worth	is/moves	-0.027
+poem	worth	is/places	-0.114
+poem	worth	is/strong	-0.038
+poem	worth	is/true	0.025
+poem	worth	there/apart	-0.091
+poem	worth	there/far	-0.052
+poem	worth	there/first	-0.062
+poem	worth	there/least	-0.134
+poem	worth	there/moves	-0.188
+poem	worth	there/places	-0.107
+poem	worth	there/strong	-0.046
+poem	worth	there/true	-0.044
+poem	worth	without/apart	-0.084
+poem	worth	without/far	-0.010
+poem	worth	without/first	-0.039
+poem	worth	without/least	-0.011
+poem	worth	without/moves	0.063
+poem	worth	without/places	0.018
+poem	worth	without/strong	-0.028
+poem	worth	without/true	-0.019
+poem	worth	you/apart	-0.042
+poem	worth	you/far	-0.039
+poem	worth	you/first	-0.010
+poem	worth	you/least	-0.019
+poem	worth	you/moves	0.021
+poem	worth	you/places	0.011
+poem	worth	you/strong	-0.007
+poem	worth	you/true	-0.029
+story	sense		1.458
+story	sense	=befalls	-0.091
+story	sense	=contest	-0.154
+story	sense	=gone	-0.242
+story	sense	=question	-0.405
+story	sense	=strange	-0.137
+story	sense	=stuck	0.152
+story	sense	=tired	0.469
+story	sense	=wish	0.634
+story	sense	=without	-0.224
+story	sense	able	-0.035
+story	sense	asked	-0.019
+story	sense	banned	-0.134
+story	sense	bet	0.198
+story	sense	deed	-0.613
+story	sense	does it mind	-0.477
+story	sense	dream	0.131
+story	sense	everybody must	-0.249
+story	sense	far	0.319
+story	sense	feared	0.358
+story	sense	hero in disguise	-0.008
+story	sense	in love	-0.126
+story	sense	inherited	0.259
+story	sense	kept	-0.050
+story	sense	mayor	-0.249
+story	sense	medal	-0.309
+story	sense	never seen	0.229
+story	sense	new	0.317
+story	sense	nobody dares	-0.713
+story	sense	offers	-0.797
+story	sense	postcards	-0.254
+story	sense	ran away	0.221
+story	sense	shown	-0.278
+story	sense	sold	0.125
+story	sense	still heard	0.191
+story	sense	stranger	-0.138
+story	sense	stuff	-0.042
+story	sense	swallowed	-0.317
+story	sense	thing in disguise	0.098
+story	sense	tie	-0.036
+story	sense	turned	-0.055
+story	sense	wakes	0.272
+story	sense	washed up	-0.107
+story	sense	works	0.318
+story	sense	works too	-0.471
+story	sense	befalls/banned	-0.013
+story	sense	befalls/bet	0.020
+story	sense	befalls/everybody must	-0.025
+story	sense	befalls/far	0.113
+story	sense	befalls/in love	-0.013
+story	sense	befalls/inherited	0.026
+story	sense	befalls/mayor	-0.025
+story	sense	befalls/medal	-0.031
+story	sense	befalls/never seen	0.023
+story	sense	befalls/new	-0.143
+story	sense	befalls/nobody dares	0.073
+story	sense	befalls/offers	-0.150
+story	sense	befalls/postcards	-0.025
+story	sense	befalls/ran away	0.022
+story	sense	befalls/shown	-0.028
+story	sense	befalls/sold	0.013
+story	sense	befalls/still heard	0.019
+story	sense	befalls/swallowed	-0.032
+story	sense	befalls/thing in disguise	0.010
+story	sense	befalls/tie	0.071
+story	sense	befalls/turned	-0.005
+story	sense	befalls/wakes	0.027
+story	sense	befalls/washed up	-0.011
+story	sense	befalls/works	-0.055
+story	sense	contest/deed	-0.047
+story	sense	contest/far	-0.245
+story	sense	contest/nobody dares	0.113
+story	sense	contest/offers	0.182
+story	sense	contest/tie	0.148
+story	sense	gone/deed	-0.094
+story	sense	gone/far	-0.136
+story	sense	gone/offers	0.122
+story	sense	gone/stranger	0.065
+story	sense	gone/tie	-0.025
+story	sense	question/deed	-0.087
+story	sense	question/does it mind	-0.048
+story	sense	question/far	-0.009
+story	sense	question/nobody dares	0.247
+story	sense	question/offers	0.139
+story	sense	question/tie	0.265
+story	sense	strange/deed	-0.046
+story	sense	strange/far	-0.014
+story	sense	strange/new	0.087
+story	sense	strange/nobody dares	-0.040
+story	sense	strange/offers	-0.040
+story	sense	strange/tie	-0.117
+story	sense	strange/works	-0.104
+story	sense	strange/works too	-0.047
+story	sense	stuck/deed	0.141
+story	sense	stuck/far	-0.049
+story	sense	stuck/tie	0.221
+story	sense	tired/deed	0.023
+story	sense	tired/dream	0.013
+story	sense	tired/far	0.199
+story	sense	tired/nobody dares	-0.256
+story	sense	tired/tie	-0.093
+story	sense	wish/deed	0.122
+story	sense	wish/far	-0.138
+story	sense	wish/new	0.088
+story	sense	wish/nobody dares	-0.282
+story	sense	wish/offers	-0.165
+story	sense	wish/stranger	-0.079
+story	sense	wish/tie	-0.040
+story	sense	wish/works	0.190
+story	sense	without/deed	-0.072
+story	sense	without/far	0.312
+story	sense	without/feared	0.036
+story	sense	without/nobody dares	0.072
+story	sense	without/offers	-0.163
+story	sense	without/tie	-0.433
+story	worth		4.388
+story	worth	=befalls	0.049
+story	worth	=contest	-0.216
+story	worth	=gone	0.053
+story	worth	=question	0.223
+story	worth	=strange	-0.110
+story	worth	=stuck	0.269
+story	worth	=tired	0.161
+story	worth	=wish	-0.589
+story	worth	=without	0.159
+story	worth	asked	0.089
+story	worth	banned	0.194
+story	worth	bet	-0.218
+story	worth	deed	-0.124
+story	worth	does it mind	0.092
+story	worth	dream	0.378
+story	worth	everybody must	0.139
+story	worth	far	-0.006
+story	worth	feared	0.305
+story	worth	hero in disguise	0.210
+story	worth	in love	0.136
+story	worth	inherited	0.228
+story	worth	kept	-0.010
+story	worth	mayor	0.119
+story	worth	medal	-0.680
+story	worth	never seen	-0.031
+story	worth	new	0.057
+story	worth	nobody dares	-0.068
+story	worth	offers	-0.384
+story	worth	postcards	0.010
+story	worth	ran away	0.235
+story	worth	shown	-0.435
+story	worth	sold	0.436
+story	worth	still heard	0.162
+story	worth	stranger	0.103
+story	worth	stuff	-0.180
+story	worth	swallowed	-0.289
+story	worth	thing in disguise	0.373
+story	worth	tie	-0.238
+story	worth	turned	0.210
+story	worth	wakes	0.126
+story	worth	washed up	0.257
+story	worth	works	-0.300
+story	worth	works too	-0.167
+story	worth	befalls/asked	0.009
+story	worth	befalls/banned	0.019
+story	worth	befalls/bet	-0.022
+story	worth	befalls/everybody must	0.014
+story	worth	befalls/far	0.007
+story	worth	befalls/hero in disguise	0.021
+story	worth	befalls/in love	0.014
+story	worth	befalls/inherited	0.023
+story	worth	befalls/mayor	0.012
+story	worth	befalls/medal	-0.068
+story	worth	befalls/new	0.080
+story	worth	befalls/nobody dares	0.078
+story	worth	befalls/offers	-0.048
+story	worth	befalls/ran away	0.023
+story	worth	befalls/shown	-0.043
+story	worth	befalls/sold	0.044
+story	worth	befalls/still heard	0.016
+story	worth	befalls/swallowed	-0.029
+story	worth	befalls/thing in disguise	0.037
+story	worth	befalls/tie	0.036
+story	worth	befalls/turned	0.021
+story	worth	befalls/wakes	0.013
+story	worth	befalls/washed up	0.026
+story	worth	befalls/works	0.025
+story	worth	contest/deed	-0.095
+story	worth	contest/far	-0.018
+story	worth	contest/nobody dares	-0.049
+story	worth	contest/offers	0.029
+story	worth	contest/stuff	-0.018
+story	worth	contest/tie	-0.079
+story	worth	gone/far	-0.027
+story	worth	gone/offers	-0.136
+story	worth	gone/tie	0.109
+story	worth	question/deed	0.065
+story	worth	question/does it mind	0.009
+story	worth	question/far	0.059
+story	worth	question/nobody dares	0.020
+story	worth	question/offers	0.034
+story	worth	question/tie	0.021
+story	worth	strange/deed	-0.037
+story	worth	strange/far	-0.019
+story	worth	strange/nobody dares	-0.010
+story	worth	strange/offers	0.015
+story	worth	strange/tie	-0.034
+story	worth	strange/works too	-0.017
+story	worth	stuck/deed	0.098
+story	worth	stuck/far	0.057
+story	worth	stuck/tie	0.043
+story	worth	tired/deed	0.050
+story	worth	tired/dream	0.038
+story	worth	tired/far	0.048
+story	worth	tired/nobody dares	-0.010
+story	worth	tired/offers	-0.013
+story	worth	wish/deed	-0.168
+story	worth	wish/far	-0.165
+story	worth	wish/new	-0.073
+story	worth	wish/nobody dares	-0.050
+story	worth	wish/offers	0.065
+story	worth	wish/stranger	0.013
+story	worth	wish/tie	-0.108
+story	worth	wish/works	-0.051
+story	worth	without/deed	0.075
+story	worth	without/far	0.056
+story	worth	without/feared	0.030
+story	worth	without/nobody dares	0.013
+story	worth	without/offers	0.016
+story	worth	without/tie	-0.007

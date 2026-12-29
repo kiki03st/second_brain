@@ -38,9 +38,11 @@ from brain.calc.creative.words import LISTS
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
 OUT = LISTS / "frames.tsv"
-NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth. Made by tools/learn_frames.py: kind, what, clue, weight.\n"
-TASTES = ("# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it, and at the end where purposes lie and in what directions "
-          "they differ most. Made by tools/learn_frames.py: kind, what, a number for every direction.\n")
+MARKS = ("# Learned from what small language models said of phrases the engine had made: Gemma 4 E4B, Ministral 3 8B, SmolLM3 3B and Ocsai 2, published under the Apache\n"
+         "# License 2.0, and Phi-4-mini, published under the MIT license. Made by tools/learn_frames.py.\n")
+NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth: kind, what, clue, weight.\n" + MARKS
+TASTES = ("# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it, and at the end where purposes lie and in what directions\n"
+          "# they differ most: kind, what, a number for every direction.\n") + MARKS
 NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories"}
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
