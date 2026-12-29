@@ -217,7 +217,9 @@ def test_all_kinds_together_count_alike_and_their_questions_are_drawn_anew():
 def test_a_criterion_is_met_only_when_both_readings_say_so():
     good = lambda least: {"difference": [0.1, least, 0.3], "by question": [0.1, 0.1], "first to mind": {"by question": [0.2]}}
     near = {"in meaning": {"by question": [0.02, 0.04]}, "in words": None}
-    kind = lambda one, other, sense: {"good by the published judge": good(one), "good by the raters": other and good(other), "sense": {"difference": [sense, sense - 0.3, 0.1]}, creative_kinds.ALIKE: near}
+    knows = lambda low: {creative_kinds.JUDGE: {"with people's marks": [0.4, low, 0.6]}}
+    kind = lambda one, other, sense: {"good by the published judge": good(one), "good by the raters": other and good(other), "sense": {"difference": [sense, sense - 0.3, 0.1]}, creative_kinds.ALIKE: near,
+                                      "judges of originality": knows(0.2)}
     found = {"why": kind(-0.05, -0.2, -0.05), "so": kind(-0.05, -0.09, -0.15), "poems": kind(0.1, None, 0.2)}
     whole = creative_kinds.together_with(found)
     asked = creative_kinds.criteria(found, whole)
@@ -225,6 +227,11 @@ def test_a_criterion_is_met_only_when_both_readings_say_so():
     assert [asked[f"{k}: makes sense as often as people's"] for k in found] == [True, False, True]
     assert whole["good by the raters"]["than people's"] == [0.1, 0.1, 0.1] and asked["all kinds: good more often than people's"] and asked["all kinds: good more often than what comes to mind first"]
     assert asked["all kinds: two answers differ in meaning as much as people's"] and whole["more alike than people's"]["in words"] is None
+    for low, told in (0.01, True), (0.0, None), (-0.2, None):  # what a judge says that does not go with people's marks tells nothing, though it says that all is good
+        found["so"]["judges of originality"] = knows(low)
+        assert creative_kinds.criteria(found, whole)["so: good as often as people's"] is told
+    found["so"]["judges of originality"] = {creative_kinds.JUDGE: {"with people's marks": None}}
+    assert creative_kinds.criteria(found, whole)["so: good as often as people's"] is None
     whole["good by the raters"]["than people's"][1], whole["more alike than people's"]["in meaning"][2] = 0.0, 0.05
     asked = creative_kinds.criteria(found, whole)
     assert not asked["all kinds: good more often than people's"] and not asked["all kinds: two answers differ in meaning as much as people's"]

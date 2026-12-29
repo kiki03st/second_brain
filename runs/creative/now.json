@@ -206,22 +206,22 @@
    ]
   },
   "G1 model": {
-   "uses and apart": 0.1399,
-   "apart and link": 0.1392,
-   "uses and link": 0.176
+   "uses and apart": 0.1765,
+   "apart and link": 0.0951,
+   "uses and link": 0.1736
   },
   "G1 model 95%": {
    "uses and apart": [
-    0.0804,
-    0.2011
+    0.1127,
+    0.2373
    ],
    "apart and link": [
-    0.0789,
-    0.2001
+    0.0342,
+    0.1569
    ],
    "uses and link": [
-    0.1132,
-    0.2399
+    0.1088,
+    0.2368
    ]
   },
   "J3 inside": 2

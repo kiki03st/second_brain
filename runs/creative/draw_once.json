@@ -1,0 +1,211 @@
+{
+ "beginnings": 13,
+ "drawings": 109,
+ "judge": {
+  "r with people's marks": {
+   "IncompleteShapes_0": 0.5785,
+   "IncompleteShapes_1": 0.5538,
+   "IncompleteShapes_4": 0.6051,
+   "IncompleteShapes_5": 0.4341,
+   "O1": 0.4075,
+   "O3": 0.4576,
+   "O4": 0.2428,
+   "O6": 0.5517,
+   "O7": 0.6316,
+   "StartingImage_13.jpg": 0.5062,
+   "StartingImage_3.jpg": 0.3633,
+   "StartingImage_4.jpg": 0.4784,
+   "StartingImage_56.jpg": 0.5826
+  },
+  "mean": [
+   0.4918,
+   0.4289,
+   0.5487
+  ]
+ },
+ "original": {
+  "people's drawings with as much ink below": [
+   0.7401,
+   0.635,
+   0.8444
+  ],
+  "of the same strokes thrown about": [
+   0.4656,
+   0.3779,
+   0.5535
+  ],
+  "better than thrown about, in marks": [
+   5.1616,
+   3.7954,
+   6.7148
+  ]
+ },
+ "recognised": {
+  "among five": [
+   0.6064,
+   0.4397,
+   0.7538
+  ],
+  "without the given lines": [
+   0.4949,
+   0.3218,
+   0.6436
+  ],
+  "what the given lines add": [
+   0.1115,
+   0.0244,
+   0.2115
+  ],
+  "doodles of people": 0.6689
+ },
+ "certain": {
+  "more than people's drawings, in standard deviations": [
+   -0.1553,
+   -0.3764,
+   0.0632
+  ]
+ },
+ "drawn": {
+  "IncompleteShapes_0": [
+   "book with hand, backpack, The Eiffel Tower",
+   "banana with monkey, asparagus, hamburger",
+   "horse with saw, dog, house",
+   "popsicle with banana, blueberry, paintbrush",
+   "whale with sheep, giraffe, dolphin",
+   "telephone with cell phone, radio, megaphone",
+   "eyeglasses with eye, bridge, binoculars",
+   "floor lamp with belt, table, power outlet",
+   "star with bat, castle, face",
+   "bowtie with hat",
+   "windmill with flamingo, lantern, The Eiffel Tower",
+   "ladder with The Eiffel Tower, fish"
+  ],
+  "IncompleteShapes_1": [
+   "ceiling fan with oven, tiger, table",
+   "flower with helmet, vase, car",
+   "rabbit with bear, pig, hedgehog",
+   "pear with tree, asparagus, vase",
+   "calculator with table, keyboard, lightning",
+   "mermaid with elephant, fish, angel",
+   "t-shirt",
+   "eyeglasses with bridge, eye, binoculars",
+   "ladder with matches, parachute, snake",
+   "house plant with cat, house, cactus",
+   "owl with swan, parrot, frog",
+   "donut with pizza, peanut, sandwich"
+  ],
+  "IncompleteShapes_4": [
+   "axe with scissors, saw, tree",
+   "ant with lion, duck, bear",
+   "sandwich with hamburger, steak, pig",
+   "pineapple with pizza, bread",
+   "mermaid with sea turtle, fish, owl",
+   "t-shirt",
+   "book with telephone, scorpion, jacket",
+   "cello with bridge, violin, trombone",
+   "skyscraper with The Eiffel Tower, windmill",
+   "paintbrush with broom, scissors, spoon",
+   "barn with door, horse, owl",
+   "parachute with helicopter, aircraft carrier, pants"
+  ],
+  "IncompleteShapes_5": [
+   "book with hand, paper clip, mug",
+   "calculator with hand, lightning, table",
+   "octopus with train, owl, butterfly",
+   "bat with owl, crab, nail",
+   "leaf with potato, asparagus, string bean",
+   "rollerskates with wheel, skateboard",
+   "skyscraper with The Eiffel Tower, windmill",
+   "sock with foot, house, shoe",
+   "angel with candle, shark, trumpet",
+   "ice cream with spoon, hamburger, birthday cake",
+   "elephant with sink, ear, trumpet",
+   "house plant with cat, cactus, house"
+  ],
+  "O1": [
+   "sea turtle with spider, fish, crab"
+  ],
+  "O3": [
+   "bee with owl, tree, duck",
+   "owl with feather, snake, monkey"
+  ],
+  "O4": [
+   "campfire with tent, stove, candle",
+   "angel with bear, moon, bird",
+   "flower with spider, car, bee",
+   "penguin with elephant, dragon, compass",
+   "sea turtle with moon, lion, penguin",
+   "pizza with birthday cake, oven, banana",
+   "skyscraper with The Eiffel Tower, windmill",
+   "television with star, house, bush",
+   "parachute with backpack, pants, airplane",
+   "windmill with feather, The Eiffel Tower, skyscraper",
+   "cello with clarinet, bridge, trumpet",
+   "carrot with crab, nose, cake"
+  ],
+  "O6": [
+   "calendar with book, church, moon",
+   "pig with horse, toilet, dog",
+   "lollipop with butterfly, spoon, strawberry",
+   "flower with moon, butterfly, candle",
+   "umbrella with arm, octopus, flashlight",
+   "snail with sea turtle, octopus, frog",
+   "teapot with snowman, vase, flying saucer",
+   "sea turtle with spider, dragon, cruise ship",
+   "onion with tree, spoon, potato",
+   "tennis racquet with shark, face, arm",
+   "bee with bracelet, tree, crab",
+   "eye with potato, camera, ear"
+  ],
+  "O7": [
+   "windmill with lighthouse, The Eiffel Tower, feather"
+  ],
+  "StartingImage_13.jpg": [
+   "book with hand, table, stop sign",
+   "cat with door, squirrel, mouse",
+   "cookie with blueberry, coffee cup, sandwich",
+   "bear with dragon, hand, panda"
+  ],
+  "StartingImage_3.jpg": [
+   "hand with door, cow, paper clip",
+   "bat with baseball, flower, squirrel",
+   "donut with cake, popsicle, bread",
+   "onion with banana, cup, broccoli",
+   "hat with bucket, cat, sweater",
+   "campfire with lantern, stove, tent",
+   "pig with duck, snake, bed",
+   "snail with house, moon",
+   "wheel with lantern, bucket, traffic light",
+   "bush with string bean, house, bird",
+   "eye with rabbit, face, cookie",
+   "soccer ball with baseball, basketball, hockey stick"
+  ],
+  "StartingImage_4.jpg": [
+   "eye with bat, snowman, mouse",
+   "snail with moon, snake, string bean",
+   "pineapple with fish, banana, carrot",
+   "cookie with cake, string bean, pizza",
+   "tent with hospital, bed, house",
+   "wheel with star, bucket, bicycle",
+   "hand with finger, arm, saw",
+   "bear with face, ant, snowman",
+   "onion with pear, asparagus, fish",
+   "cat with table, mouse, bed",
+   "spider with banana, crab, mosquito",
+   "sleeping bag with snake, dresser, string bean"
+  ],
+  "StartingImage_56.jpg": [
+   "computer with fan, sun, mouse",
+   "tornado with cloud, lightning, lantern",
+   "diamond with anvil, mountain, star",
+   "picture frame with sleeping bag, eye, dresser",
+   "tooth with elephant, dog, shark"
+  ]
+ },
+ "criteria": {
+  "one can tell what is drawn as often as in people's doodles": false,
+  "the given lines help to tell it": true,
+  "more original than people's drawings with as much ink": true,
+  "more original than the same strokes thrown about": true
+ }
+}

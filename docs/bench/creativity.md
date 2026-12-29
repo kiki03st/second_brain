@@ -3,25 +3,53 @@
 The criteria, the pass marks and the guesses were fixed before anything was measured: `creativity_criteria.md`. This file says
 what came out. `runs/creative/` holds the numbers. Nothing of the data of people is in the repository.
 
-The work went in fifteen rounds and the sections follow them. What one round found wrong, the next repaired and measured again.
-From the twelfth to the fourteenth nothing in the engine was changed. Two readings asked what had never been asked: whether people
-find its ideas useful, and whether simulated people pass for one more group of people. Then a small language model was asked what
-it makes of the ideas. The fifteenth changed once more what the engine takes for a use that works, and that engine is the one in
-use now. "In short", the last column of the first table, "What the default network adds", "Cuts in the structure" and "What this
-does not show" are about it. The sections of the rounds give the numbers of the engine of their time, and "the engine in use" is
-there the one of that round.
+The work went in sixteen rounds and the sections follow them. What one round found wrong, the next repaired and measured again.
+From the twelfth to the fourteenth nothing in the engine was changed. Two readings asked what had never been asked: whether
+people find its ideas useful, and whether simulated people pass for one more group of people. Then a small language model was
+asked what it makes of the ideas. The fifteenth changed once more what the engine takes for a use that works, and I wrote that
+nothing would be changed after it. The sixteenth went back on that, openly, because what was missed was still missed and because
+five tasks are not all of creativity. It asked about uses one by one, taught the thinker to weigh, and gave the engine ten more
+kinds of questions. That engine is the one in use now. "In short", the last column of the first table, "What the default network
+adds", "Cuts in the structure" and "What this does not show" are about it. The sections of the rounds give the numbers of the
+engine of their time, and "the engine in use" is there the one of that round.
 
-"Works" and "original" of the blind ratings are the marks of raters who saw one mixed list and were not told which line came from
-where. The raters are language models, up to the eleventh round two larger ones, in the fifteenth three small ones. Originality 0
-is the mean of people's answers for the same object, 1 is their spread.
+"Works" and "original" of the blind ratings are the marks of raters who saw one mixed list and were not told which line came
+from where. The raters are language models, up to the eleventh round two larger ones, in the fifteenth and the sixteenth three
+small ones. Originality 0 is the mean of people's answers for the same object, 1 is their spread.
 
 ## In short
 
-One process stands behind five things people do in tests of creativity: finding new uses for an object, saying what a thing is
-like, finding the one word that goes with three others, naming ten words that have nothing to do with each other, and saying the
-first word that comes to mind. No language model runs in it, nothing is paid, and nothing is sent anywhere. Language models had a
-part in making it. What it holds to be a use that works was learned from 4,086 marks of two larger ones and from 25,137 pairs that
-two small ones marked. What it holds to be a likeness that makes sense was learned from 3,058 marks of the two larger ones.
+One process stands behind fifteen things that people do in tests of creativity. Five have been there from the start: finding new
+uses for an object, saying what a thing is like, finding the one word that goes with three others, naming ten words that have
+nothing to do with each other, and saying the first word that comes to mind. Ten came with the sixteenth round: naming things
+that are so, saying how a sentence goes on, what would happen if, asking questions about a thing, guessing why, making a thing
+or a state of affairs better, a poem, a story, a picture on given lines, and the second bar of a tune. With them every kind of
+activity in Torrance's tests is among them. No language model runs in it, nothing is paid, and nothing is sent anywhere.
+Language models had a part in making it. What it holds to be a use that works was learned from 4,086 marks of two larger ones,
+from 25,137 pairs that two small ones marked, and from 77,404 things that three small ones were asked about one by one. What it
+holds to be a likeness that makes sense was learned from 3,058 marks of the two larger ones, and which of its sentences make
+sense and are out of the ordinary from marks of five models for 16,487 phrases.
+
+**The last round asked thirty things, and 26 of them are met.** Three are missed, and for one nobody can tell. The questions for
+the sentences, the drawings and the tunes were new to the engine, and the three raters had taught it nothing. I had expected 23.
+
+- *Uses as good as people's.* Of what the thinker names for 24 objects 0.68 works in the eyes of the three, of people's own
+  answers 0.57. A round earlier it had been 0.38 for 0.58. It works and is more original than people's mean answer in 0.53, with
+  people in 0.25. One of the three finds that people's ideas work more often. And for each of these objects some language model
+  had been asked before what it can be used as.
+- *Sentences.* In seven of the eight kinds its answers are good, that is sensible and more original than people's mean, no less
+  often than people's. For the poems nobody can tell. Over all kinds they are good in 0.30 to 0.33 more of the cases. What this
+  yardstick does not ask is whether an answer would solve anything, and many would not. "A robot squirrel that improves the
+  safety of pedestrian crossings" is original and makes sense, and does not say how.
+- *Drawings* are more original than people's with as much ink. *Tunes* go on in a way that belongs to the first bar as often as
+  people's.
+- *What is missed.* What would happen if something were lost it tells sensibly less often than people, 0.46 for 0.57. To pick
+  what is good from what people named, its sense for what works helps and its sense for what is new does not. And what it draws
+  is not surely recognised as often as a doodle, because where the given lines are a whole thing already one goes on seeing that
+  thing.
+
+The four that had been missed since the eleventh round stay missed as they were asked then. Asked again of other objects and
+other raters, two of them would be met now (`D2`, `D4`), one is missed again (`D3`), and one was not asked.
 
 **By the criteria that I wrote for the eleventh round all twenty yardsticks were met, for the first time and at the sixth try
 after a miss. By the rule of the seventh to the ninth round it is nineteen, and one of the nineteen is an even chance.** I had
@@ -40,14 +68,17 @@ thinker was no better than the one before. Fifteen yardsticks were asked in it, 
 on nothing but answers that were new. Five stand as the ninth round read them, because what the engine says there is the same to
 the last digit. "What this does not show" at the end belongs to this verdict.
 
-**Two readings after that asked more of the same engine, and most of it was not met.** Of eight criteria three are met, three are
-missed, and two could not tell people from a fixed list. With the engine in use all eight come out the same on the same answers.
+**Two readings after that asked more of the same engine, and most of it was not met.** Of eight criteria three are met, three
+are missed, and two could not tell people from a fixed list. On the same answers the engine in use would meet one more: its own
+ideas that somebody had are good to people more often than what people named. These answers had been read, so that tests nothing.
 
-- *What people find useful the engine hardly knows.* Whether an idea works only language models had said. Yet people had marked many
-  of the answers for use, too, and I had left these marks unused. On eleven objects the engine's chance that an idea works goes with
-  them by 0.09 [0.03, 0.16]. That is met. How often people name a thing tells more, 0.19. The two other criteria are missed. The
-  thinker's own ideas are good to people, useful and original at once, no more often than what people named, +0.01 [-0.11, 0.15].
-  They are more original than a person's answer and less useful. Teaching the engine such marks was tried and brought nothing.
+- *What people find useful the engine hardly knows.* Whether an idea works only language models had said. Yet people had marked
+  many of the answers for use, too, and I had left these marks unused. On eleven objects the engine's chance that an idea works
+  goes with them by 0.09 [0.03, 0.16]. That is met. How often people name a thing tells more, 0.19. The two other criteria are
+  missed. The thinker's own ideas are good to people, useful and original at once, no more often than what people named, +0.01
+  [-0.11, 0.15]. They are more original than a person's answer and less useful. Teaching the engine such marks was tried and
+  brought nothing. With the engine in use they are good more often than what people named, +0.12 [0.04, 0.22], and hardly less
+  useful than a person's answer, -0.10 [-0.40, 0.16] of a spread for -0.32 [-0.71, -0.02] before.
 - *Simulated people do not pass for one more group of people.* Of 100 things they name others had named 62, of 100 that a group of
   people names 78. In how useful and how original the rest is they lie between groups of people, but these lie far apart.
 
@@ -59,75 +90,76 @@ fewer than of the fixed list, 0.38, and of what simulated people say, 0.39. The 
 original than people's mean are more frequent than among people's own answers, by +0.056, but the interval, [-0.002, 0.114],
 reaches below 0. And people's own answers work more often, 0.58 for 0.38.
 
-What follows is about the engine in use. Where it stands against people it was measured on the answers of the eleventh round, and
+What follows is about the engine in use. But for the first two points it was measured on the answers of the eleventh round, and
 these had been read before this engine was made. So that tests nothing. It says that the change broke nothing.
 
-- **Its uses work as often as those of a fixed list, say three language models that taught it nothing.** Of its first ideas for
-  seventy objects no idea had been rated for 43% work, of a fixed list of popular ideas 38%. The three say yes to 60%, 39% and 29%
-  of its ideas. They agree with each other by 0.40. The two raters whose marks its judge had learned had said 79% and 70% of the
-  engine of the eleventh round and that list.
-- **Works and is new.** For eleven objects with people's answers at hand 35% of its ideas work and are more original than people's
-  mean, by a published judge that was trained on people's marks. Of people's own answers that is 30%, and it is not sure that this
-  is less.
-- **People themselves mark its ideas higher**, where they had them, too, than any thing that people named, by +0.10 [0.03, 0.18]
-  of a spread. The Chinese answers carry that, with +0.15 [0.04, 0.26] for 96 objects. In the eight other languages it is +0.04
-  [-0.07, 0.15] for 40, which may be chance. For a frisbee people mark its ideas lower. Above the mean answer of a person its
-  ideas are by +0.35 [0.27, 0.43], but a thing picked at random among all that people named is above that, too, by 0.18.
-- **They belong to the object.** The twenty things that 1,000 simulated people say most for an object cover 25% of what people say
-  about it and 10% of what they say about others. That is 0.57 of what half of a group of people knows of the other half, and 0.52
-  on the mean over forty other thousands of simulated people.
-- **It knows something that is not on everybody's lips.** What people say of anything covers 16% of the answers. Together with the
-  crowd's list it is 26%. By itself the crowd's list covers 25%, more than the popular one (+0.093 [0.053, 0.132]).
+- **Its uses work as often as people's, say two of three language models that taught it nothing.** For 24 objects 0.68 [0.60,
+  0.75] of its first ideas work, of people's own answers 0.57 [0.51, 0.63]. The three say yes to 0.80, 0.75 and 0.48 of its
+  ideas and to 0.56, 0.59 and 0.55 of people's. They agree with each other by 0.47. A fixed list of popular ideas gets 0.50, the
+  engine before 0.32.
+- **Works and is new.** For 19 of these objects, about which it had learned nothing from people, 0.53 of its ideas work and are
+  more original than people's mean, by a published judge that was trained on people's marks and goes with them here by 0.68. Of
+  people's own answers that is 0.25. All three raters say so.
+- **People themselves mark its ideas higher**, where they had them, too, than any thing that people named, by +0.08 [0.01, 0.15]
+  of a spread. The Chinese answers carry that, with +0.18 [0.08, 0.28] for 104 objects. In the eight other languages it is -0.02
+  [-0.10, 0.06] for 42, and that is nothing. For a frisbee people mark its ideas lower. Above the mean answer of a person its
+  ideas are by +0.34 [0.28, 0.40], but a thing picked at random among all that people named is above that, too, by 0.19.
+- **They belong to the object.** The twenty things that 1,000 simulated people say most for an object cover 26% of what people
+  say about it and 10% of what they say about others. That is 0.56 of what half of a group of people knows of the other half,
+  and 0.51 on the mean over forty other thousands of simulated people.
+- **It knows something that is not on everybody's lips.** What people say of anything covers 16% of the answers. Together with
+  the crowd's list it is 25%. By itself the crowd's list covers 26%, more than the popular one (+0.094 [0.054, 0.133]).
 - **It likens things more as people do than any table it reads**, by +0.04 at least, for 2,449 beginnings out of books and exams
   nobody had read. 77% of the thinker's likenesses make sense, of what the books had said themselves 58%. The topic counts for
   it, but for far less than for people.
 - **Ideas get more original as they do in people**, +0.005 with every idea, +0.005 at the places where people named a thing, in
-  people +0.008 [0.004, 0.021], and those that follow each other are as alike, +0.024 and +0.021, in people +0.021 [0.014, 0.029].
-  How original an idea is, is here the engine's own estimate, for people's ideas as for those of the crowd.
+  people +0.008 [0.004, 0.021], and those that follow each other are as alike, +0.025 and +0.022, in people +0.021 [0.014,
+  0.029]. How original an idea is, is here the engine's own estimate, for people's ideas as for those of the crowd.
 - **Every stage does its part, each by the one yardstick that was fixed for it.** Without the search the crowd says less of what
   people say, without the judge fewer ideas that people had, too, without the value or the switch ideas that people mark lower.
-  Value and switch have a price. Without them the crowd says more of what people say, 0.393 and 0.416 for 0.384. They lead away
+  Value and switch have a price. Without them the crowd says more of what people say, 0.393 and 0.412 for 0.386. They lead away
   from what everybody says.
 - **It connects what is far apart.** With all the time it wants it solves 92% of 144 remote associates problems. Its simulated
   people, who are held to the limits of people, solve 27% in half a minute, real people 54%. The sixth round's engine solved
   40%.
 - **What the default network adds is disputed, and every side of it runs.** Take out a part that helps the search, and the
   command gives the ideas under each reading of the studies, side by side.
-- **The good ideas are those of a thinker without limits.** Simulated people bring up a few things at a time and run out of time.
-  Of their first ideas 39% work, and by the engine's own estimate they are as original as people's answers. They have four to five
-  times as many in a minute as people write down.
+- **The good ideas are those of a thinker without limits.** Simulated people bring up a few things at a time and run out of
+  time. An idea of a simulated person works in 0.52 of the cases for a person's 0.57, and works and is more original than
+  people's mean in 0.26 for 0.23. They have four to five times as many in a minute as people write down.
 
-The sixth round was to be the last. Nine more followed, because each time something was missed and the goal was not reached. Every
-further try is another chance to pass by luck. Whatever a change could touch was asked again each time, and what had once been met
-was mostly met again: see the table. But less of that was asked of new answers than I first wrote. In the eleventh round two of
-the 16 objects of O1 and O2 are new, two of the 139 of S3 and S4 and two of the eleven sets in the second half of U5. The answers
-that B2 stands against had been read in the tenth. B1, B4, K1 and K2 need no answers of people. In the fifteenth no answer of
-people was new. New were three raters and seventy objects.
+The sixth round was to be the last. Ten more followed, because each time something was missed and the goal was not reached.
+Every further try is another chance to pass by luck. Whatever a change could touch was asked again each time, and what had once
+been met was mostly met again: see the table. But less of that was asked of new answers than I first wrote. In the eleventh
+round two of the 16 objects of O1 and O2 are new, two of the 139 of S3 and S4 and two of the eleven sets in the second half of
+U5. The answers that B2 stands against had been read in the tenth. B1, B4, K1 and K2 need no answers of people. In the fifteenth
+no answer of people was new. New were three raters and seventy objects. In the sixteenth the questions for the sentences, the
+drawings and the tunes were new, and so were people's answers to them. People's answers for the uses had been read.
 
 ## The rounds from the sixth to the eleventh, criterion by criterion
 
 Bold is a miss. Each column is the engine of that round, read once. The last column is the engine in use, on the answers of the
-eleventh round, measured before the fifteenth to see whether the change broke something. In the place of B1, B2 and B4 the
-fifteenth round asked other raters four things, N1 to N4.
+eleventh round, measured before the sixteenth to see whether the change broke something. In the place of B1, B2 and B4 the
+fifteenth and the sixteenth round asked other raters other things.
 
 | | what is asked | pass | sixth | seventh | eighth | ninth | tenth | eleventh | in use |
 |---|---|---|---|---|---|---|---|---|---|
 | U1 | the crowd's list covers more of the answers to its own object than of those to others | above 0 | +0.086 | +0.180 | +0.190 | +0.194 | +0.158 | +0.138 | +0.154 |
-| U2 | that as a part of what half of a group of people reach | 0.50 | **0.496** | 0.597 | 0.593 | 0.802 | **0.487** | 0.502 | 0.565 |
-| U3 | together with what is popular it covers more than that alone | above 0 | +0.034 | +0.134 | +0.124 | +0.113 | +0.093 | +0.094 | +0.103 |
-| U5 | the thinker's ideas are marked higher than any thing people named; on cells nobody had read | above 0, twice | **+0.050** | +0.110; **-0.010** | +0.137; **-0.006** | +0.166; +0.345 | +0.175; +0.386, the five new sets alone +0.416 | +0.136; +0.086, **the two new sets alone -0.238** | +0.102; +0.040, **the two sets of the eleventh round alone -0.15** |
-| S1 | what the crowd loses without the search | above 0 | 0.068 | 0.066 | 0.190 | 0.153 | 0.163 | 0.300 | 0.298 |
-| S2 | without the judge | above 0 | 0.035 | 0.035 | 0.073 | 0.038 | 0.055 | 0.079 | 0.058 |
-| S3 | without the value | above 0 | 0.016 | 0.019 | 0.015 | 0.015 | 0.017 | 0.016 | 0.020 |
-| S4 | without the switch | above 0 | 0.022 | 0.039 | 0.054 | 0.041 | 0.030 | 0.028 | 0.033 |
-| K1 | reading `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.749; 0.996; 0.006 | 0.753; 0.991; 0.019 | 0.760; 0.993; 0.011 | 0.752; 0.992; 0.013 | 0.756; 0.994; 0.010 | 0.761; 0.996; 0.008 | 0.757; 0.996; 0.006 |
-| K2 | reading `originality`: distance left; ideas left | below 1; 0.97 to 1.03 | 0.967; 1.001 | 0.975; 1.010 | 0.984; 1.020 | 0.987; 1.001 | 0.984; 0.991 | 0.990; 0.985 | 0.984; 0.982 |
+| U2 | that as a part of what half of a group of people reach | 0.50 | **0.496** | 0.597 | 0.593 | 0.802 | **0.487** | 0.502 | 0.563 |
+| U3 | together with what is popular it covers more than that alone | above 0 | +0.034 | +0.134 | +0.124 | +0.113 | +0.093 | +0.094 | +0.093 |
+| U5 | the thinker's ideas are marked higher than any thing people named; on cells nobody had read | above 0, twice | **+0.050** | +0.110; **-0.010** | +0.137; **-0.006** | +0.166; +0.345 | +0.175; +0.386, the five new sets alone +0.416 | +0.136; +0.086, **the two new sets alone -0.238** | +0.077; +0.008, **the two sets of the eleventh round alone -0.20** |
+| S1 | what the crowd loses without the search | above 0 | 0.068 | 0.066 | 0.190 | 0.153 | 0.163 | 0.300 | 0.306 |
+| S2 | without the judge | above 0 | 0.035 | 0.035 | 0.073 | 0.038 | 0.055 | 0.079 | 0.050 |
+| S3 | without the value | above 0 | 0.016 | 0.019 | 0.015 | 0.015 | 0.017 | 0.016 | 0.018 |
+| S4 | without the switch | above 0 | 0.022 | 0.039 | 0.054 | 0.041 | 0.030 | 0.028 | 0.031 |
+| K1 | reading `number`: ideas left; distance left; originality lost | 0.66 to 0.81; above 0.98; below 0.02 | 0.749; 0.996; 0.006 | 0.753; 0.991; 0.019 | 0.760; 0.993; 0.011 | 0.752; 0.992; 0.013 | 0.756; 0.994; 0.010 | 0.761; 0.996; 0.008 | 0.756; 0.996; 0.006 |
+| K2 | reading `originality`: distance left; ideas left | below 1; 0.97 to 1.03 | 0.967; 1.001 | 0.975; 1.010 | 0.984; 1.020 | 0.987; 1.001 | 0.984; 0.991 | 0.990; 0.985 | 0.984; 0.991 |
 | L1 | the crowd likens things as people do more than each table the engine reads, the smallest lead | above 0 | +0.21 | **0.003** | +0.08 | +0.04 | not asked again | not asked again | the same |
 | L2 | and more than with another topic | above 0 | +0.032 | **+0.014** | **+0.056** | +0.018 | not asked again | not asked again | the same |
 | L3 | people's marks go with what a likeness is worth to it | above 0 | +0.074 | the same | the same | the same | not asked again | not asked again | the same |
 | L4 | the thinker's likenesses are ones people had for this beginning | above 0 | +0.118 | +0.119 | +0.034 | +0.128 | not asked again | not asked again | the same |
 | O1 | rise of originality with every idea, crowd and people | inside people's interval | +0.001, +0.003 | +0.022, +0.021 | **+0.026, +0.017** | **+0.033, +0.015** | +0.012 and +0.009, +0.013 | +0.006 and +0.006, +0.008 | +0.005 and +0.005, +0.008 |
-| O2 | how much more alike ideas are that follow each other, crowd and people | the same | +0.011, +0.015 | **+0.013, +0.040** | +0.021, +0.023 | +0.023, +0.028 | +0.027 and +0.023, +0.024 | +0.024 and +0.020, +0.021 | +0.024 and +0.021, +0.021 |
+| O2 | how much more alike ideas are that follow each other, crowd and people | the same | +0.011, +0.015 | **+0.013, +0.040** | +0.021, +0.023 | +0.023, +0.028 | +0.027 and +0.023, +0.024 | +0.024 and +0.020, +0.021 | +0.025 and +0.022, +0.021 |
 | B1 | blind: the thinker's uses work | 0.70 | 0.772 | 0.743 | 0.765 | 0.808 | not asked again | 0.793 | asked otherwise |
 | B2 | blind: as original as people's answers; more of them work and are more original than people's mean | 0 or more, twice | does not count | +0.86; +0.14 | +0.48; +0.18 | +0.93; +0.24 | not asked again | +1.01; +0.225 | asked otherwise |
 | B3 | blind: its likenesses make sense | 0.50 | **0.490** | 0.746 | 0.820 | 0.769 | not asked again | not asked again | the same |
@@ -1047,7 +1079,112 @@ bound that I had put into the bench, so none of them lay above its middle. The b
 lines once more, and the fault was written into the criteria file. Nothing that any of the three says of the thinker or of the
 others had been seen by then.
 
-After this nothing is changed any more in what the engine says.
+After this nothing was to be changed any more in what the engine says. The sixteenth round went back on that.
+
+## The sixteenth round: more kinds of answers, and uses asked about one by one
+
+**What was missing.** Two things. Of what the thinker says for an object fewer things worked than of what people say, 0.38 for
+0.58 on eleven objects. And fifteen rounds had been about five tasks, of which the best known test of creativity asks one.
+Torrance's test lets people ask questions, guess causes and consequences, suppose what cannot be, make a product better, find
+unusual uses, and make pictures out of given lines.
+
+**What changed in the engine** (commit 1ed6ba6).
+
+- *It knows uses one by one where it can.* People know from handling a brick what it does as. For the 800 things that most texts
+  say served as something the memory now holds what three small models say of each idea by itself (`tried.tsv`, 77,404 things,
+  31,869 of them marked by all three). They were asked twice, the second time about what a judge taught by the first marks was
+  surest of. The marks are kept in the odds of that judge, so that what is known and what is guessed can be held side by side.
+  They taught the judge as well.
+- *The thinker weighs.* Before it said the most original of what was sure enough, and that is mostly what has just passed the
+  bar. Now an idea is worth the product of three things: the chance that people find it more original than what they say on the
+  mean, how little one knew that it would work before one had looked at the object, and the share of people's own answers that
+  are less sure to work. That creativity is a product of these three is Simonton's definition (10.3389/fpsyg.2021.721104). That
+  the brain values an idea by a balance of how original and how apt it is, and that those who give originality the larger share
+  do better in tests of creativity, is what Moreno-Rodriguez et al. measured (10.1038/s42003-024-07427-4). Here the first counts
+  three times, the second twice and the third once, original^(1/2) × surprising^(1/3) × sure^(1/6). These weights and how the
+  three are measured are mine (source: design). The thinker takes the strictest bar on that worth which still gives it as many
+  ideas as are wanted. Simulated people have a minute and judge at a glance, by what the judge guesses and not by what was tried
+  one by one. The one number that came from the raters of the fifteenth round is gone.
+- *Ten new kinds of questions* go the same way as the old ones, search, judge, value, switch: things that are so, how a sentence
+  goes on, what if, questions about a thing, why, what would be better, a poem, a story, a drawing on given lines and a tune.
+  The frames of the sentences are by hand, 325 of them. What fills them comes from the memory, which for this learned who does
+  what with what (C4), what brings about what (CauseNet), how words end (the CMU dictionary), how people draw things (Quick,
+  Draw!) and what follows which note (three tune books of 1782 to 1903).
+- *What makes sense and what is unusual is learned* from marks of small models for 16,487 phrases the makers had made, for cues
+  of my own and for the questions of the building part: how much each clue, each frame and the meaning of the words speak for
+  it. No answer of people is in that. People's answers to the building part decided two things, where on its own scale a model's
+  yes begins and from where on an answer is more original than what people say.
+- *An answer is worth nothing if it makes no sense*, half if it does, and all if it is more original than people's mean answer
+  as well. How sure the thinker has to be is no fixed number any more: it takes the strictest bar at which it still has as many
+  answers as are wanted (source: design).
+- *What people have to do themselves they are brought to do.* A robot that becomes a blood donor makes little sense. A game, a
+  song or a contest that brings people to it does.
+- *Ten frames would serve any purpose*, such as a contest in which children invent machines for it. Only four of them come to
+  mind for a purpose, by chance, or every question would get the same answers. In the same way four of the sixteen frames that
+  would explain anything come to mind for a riddle, or six of ten answers would be spells.
+- *A second answer in the same frame has to make more sense than the first had to.* Ten answers to a purpose come in nine or ten
+  frames that way, before in eight.
+- *Which answer makes sense depends on the kind of purpose*, whether somebody is to be helped and what it is about. That is
+  learned, too.
+
+**Read once** (`good.json`, `kinds_once.json`, `draw_once.json`, `tunes_once.json`). Good means that it makes sense, or works,
+and is more original than the mean of people's answers. A difference is the thinker's share less people's. What was asked, why,
+and what each number hangs on is in `creativity_criteria.md`.
+
+| | met when | my guess | measured | |
+|---|---|---|---|---|
+| uses work as often as people's answers | above -0.10 | 0.5 | +0.11 [0.05, 0.17] | met |
+| uses work and are more original than people's mean more often than people's answers | above 0 | 0.7 | +0.28 [0.21, 0.36] | met |
+| what it picks from all that people named is good more often than without the judge, than without the value, than all of it | three above 0 | 0.75 | +0.17 [0.12, 0.21]; -0.00 [-0.03, 0.03]; +0.16 [0.12, 0.20] | **missed** |
+| its own ideas that somebody had are good more often than what people named | above 0 | 0.8 | +0.21 [0.15, 0.26] | met |
+| things that are so: good as often as people's | two above -0.10 | 0.5 | +0.10 [-0.02, 0.22]; +0.10 [-0.00, 0.19] | met |
+| things that are so: make sense as often as people's | itself above -0.10 | 0.8 | -0.05 [-0.13, 0.04] (0.70 people, 0.65 thinker) | met |
+| how it goes on: good as often as people's | two above -0.10 | 0.9 | +0.39 [0.29, 0.48]; +0.35 [0.27, 0.44] | met |
+| how it goes on: make sense as often as people's | itself above -0.10 | 0.8 | +0.12 [0.04, 0.19] (0.65 people, 0.77 thinker) | met |
+| what if: good as often as people's | two above -0.10 | 0.8 | +0.05 [-0.07, 0.16]; +0.04 [-0.05, 0.14] | met |
+| what if: make sense as often as people's | itself above -0.10 | 0.7 | -0.11 [-0.21, -0.01] (0.57 people, 0.46 thinker) | **missed** |
+| questions: good as often as people's | two above -0.10 | 0.8 | +0.63 [0.53, 0.72]; +0.56 [0.47, 0.63] | met |
+| questions: make sense as often as people's | itself above -0.10 | 0.95 | +0.19 [0.12, 0.24] (0.79 people, 0.97 thinker) | met |
+| why: good as often as people's | two above -0.10 | 0.65 | +0.17 [0.04, 0.30]; +0.06 [-0.07, 0.21] | met |
+| why: make sense as often as people's | itself above -0.10 | 0.45 | -0.097 [-0.21, 0.01] (0.70 people, 0.60 thinker) | met |
+| designs: good as often as people's | two above -0.10 | 0.8 | +0.41 [0.34, 0.47]; +0.40 [0.34, 0.47] | met |
+| designs: make sense as often as people's | itself above -0.10 | 0.35 | +0.12 [0.06, 0.19] (0.62 people, 0.74 thinker) | met |
+| stories: good as often as people's | two above -0.10 | 0.8 | +0.39 [0.31, 0.47]; +0.40 [0.33, 0.47] | met |
+| stories: make sense as often as people's | itself above -0.10 | 0.6 | +0.01 [-0.06, 0.07] (0.77 people, 0.78 thinker) | met |
+| poems: good as often as people's | two above -0.10 | 0.75 | +0.52 [0.37, 0.66]; +0.52 [0.38, 0.66] | nobody can tell |
+| poems: make sense as often as people's | itself above -0.10 | 0.9 | +0.24 [0.11, 0.38] (0.61 people, 0.85 thinker) | met |
+| all kinds: good more often than people's | two above 0 | 0.85 | +0.33 [0.28, 0.38]; +0.30 [0.27, 0.34] | met |
+| all kinds: good more often than what comes to mind first | two above 0 | 0.85 | +0.12 [0.09, 0.15]; +0.10 [0.07, 0.14] | met |
+| two of its answers are no more alike than two of people's | upper end below 0.05 | 0.95 | -0.03 [-0.05, -0.02] | met |
+| one can tell what is drawn as often as in people's doodles | above theirs less 0.10 | 0.75 | 0.61 [0.44, 0.75] for 0.67 | **missed** |
+| the given lines help to tell it | above 0 | 0.8 | +0.11 [0.02, 0.21] | met |
+| more original than people's drawings with as much ink | above 0.50 | 0.95 | 0.74 [0.64, 0.84] | met |
+| more original than the same strokes thrown about | above 0 | 0.95 | +5.16 [3.80, 6.71] | met |
+| second bars belong to the first as often as people's | two above -0.10 | 0.85 | +0.01 [-0.05, 0.06]; +0.18 [0.10, 0.27] | met |
+| second bars are good as often as people's | two above -0.10 | 0.8 | +0.14 [0.05, 0.21]; +0.06 [-0.01, 0.13] | met |
+| second bars are good more often than the first that comes to mind | two above 0 | 0.95 | +0.22 [0.17, 0.28]; +0.16 [0.11, 0.22] | met |
+
+What the numbers say, and what they do not:
+
+- **More of its uses work.** The engine before gets 0.32 on this list, this one 0.68. Asking about each use by itself did that,
+  and weighing. All three raters see it. That it is ahead of people is the word of two of them.
+- **Some model had been asked about each of these objects before**, small ones for the memory (21 of the 24), larger ones in
+  earlier rounds (19), though never about an idea that only people had. How it does with an object that nobody asked about is
+  not told here.
+- **The value does not help to pick from what people named** (`D3`, and W2 before it). It makes the picks more original and
+  costs as much in what works.
+- **What if is behind.** Its frames say that a thing is gone and not what follows because of what it was for. Once it took the
+  wrong meaning, the balance of an account for the balance one stands by.
+- **Why is met by a hair**, -0.097 where -0.10 was asked. For riddles that are odd its reasons make more sense than people's,
+  for riddles with an everyday answer far less, for it tells of wizards there, too.
+- **Designs name somebody for the job and say the job again.** 12 of 120 came in one of the ten frames that would serve any
+  purpose, of the 40 reasons 15 in one of the sixteen that would explain anything. The yardstick did not ask how a design would
+  work.
+- **Its sentences are more alike in their form than people's**, by 0.13 [0.10, 0.16], though not in what they mean.
+- **The poems.** The published judge does not go with people's marks for poems, 0.20 [-0.23, 0.52], so whether they are good
+  nobody can tell. The bench had said that it is met. It was mended after the reading and says now what the criteria say.
+- **A step was made twice.** The container was stopped before the published judge had written anything of its last list, and
+  that step was run again.
 
 ## What the default network adds: every side of the dispute
 
@@ -1060,18 +1197,18 @@ for 60 simulated people and a minute with each of 29 objects:
 
 | reading | what is lost | ideas in a minute | distance from the object | originality |
 |---|---|---|---|---|
-| nothing cut | | 19.9 | 0.791 | -0.00 |
-| `number` (Shofty 2022) | in 26% of the turns nothing comes to mind | 15.0 | 0.788 | -0.01 |
-| `originality` (Bartoli 2024) | nobody notices that an idea is new | 19.5 | 0.778 | -0.09 |
+| nothing cut | | 20.2 | 0.792 | -0.00 |
+| `number` (Shofty 2022) | in 26% of the turns nothing comes to mind | 15.2 | 0.789 | -0.01 |
+| `originality` (Bartoli 2024) | nobody notices that an idea is new | 20.0 | 0.780 | -0.09 |
 | `place` | the angular gyrus costs number, the two medial parts originality | as one or the other | | |
 
-That the number falls to 76% says little, because the share of empty turns is taken from the study. What could have failed is the
-second reading. Nothing in it is fitted to a number, and with newness not counted the ideas move closer to the object: the
-distance falls to 0.984 [0.981, 0.988] of what it was, and the ideas stay about as many (0.98). The study's 0.94 out of 0.97 is on
-another scale, so only the direction can be compared and not the size. The effect was twice as large in the sixth round's engine,
-0.967. Since then a simulated person likes what is new for other reasons, too, and counting newness is only one of them. A
-simulated person has 20 ideas in a minute and the patients had 2.64. The model counts whatever comes to mind and passes the judge,
-not what somebody says aloud on an operating table, so its numbers mean something only as parts of each other.
+That the number falls to 76% says little, because the share of empty turns is taken from the study. What could have failed is
+the second reading. Nothing in it is fitted to a number, and with newness not counted the ideas move closer to the object: the
+distance falls to 0.984 [0.980, 0.988] of what it was, and the ideas stay about as many (0.99). The study's 0.94 out of 0.97 is
+on another scale, so only the direction can be compared and not the size. The effect was twice as large in the sixth round's
+engine, 0.967. Since then a simulated person likes what is new for other reasons, too, and counting newness is only one of them.
+A simulated person has 20 ideas in a minute and the patients had 2.64. The model counts whatever comes to mind and passes the
+judge, not what somebody says aloud on an operating table, so its numbers mean something only as parts of each other.
 
 **The two studies may both be right.** The first stimulated the outer side of the hemisphere that has language, the second mostly
 the medial prefrontal cortex. Magnetic pulses on the left angular gyrus, which lies on the outer side, cost ideas as well (Thakral
@@ -1096,63 +1233,69 @@ engine in use on the answers of the eleventh round).
 
 | cut | stages lost | what that costs |
 |---|---|---|
-| no connection, the hippocampus recalls by itself | search | 0.298 [0.187, 0.409] of the likeness to what people say, with one of the four ways of searching left |
-| `ctx-10r` - `ctx-10d` (medial to lateral prefrontal) | judge, value, switch | the judge alone: 0.058 [0.036, 0.080] of the ideas are no longer ones that people had, too |
-| `ctx-10d` - `ctx-10v` (medial prefrontal, ventral part) | value | 0.020 [0.014, 0.025] of a spread in people's marks |
-| no single connection, the way back is the way there | switch | 0.033 [0.020, 0.046] of a spread |
+| no connection, the hippocampus recalls by itself | search | 0.306 [0.196, 0.415] of the likeness to what people say, with one of the four ways of searching left |
+| `ctx-10r` - `ctx-10d` (medial to lateral prefrontal) | judge, value, switch | the judge alone: 0.050 [0.023, 0.081] of the ideas are no longer ones that people had, too |
+| `ctx-10d` - `ctx-10v` (medial prefrontal, ventral part) | value | 0.018 [0.012, 0.024] of a spread in people's marks |
+| no single connection, the way back is the way there | switch | 0.031 [0.018, 0.044] of a spread |
 
 What comes to mind first is mostly what others say, too. In this model the novelty comes from the choice and from how far the
 search has spread out. That is a property of the model and no finding about brains.
 
 ## What this does not show
 
-- **It is about uses, words, associations and likenesses.** It does not draw, compose, tell stories or solve problems of the
-  world.
+- **Fifteen kinds of questions are not all of creativity.** Every answer here is a thing, a line, four lines, a small picture or
+  a bar. Nothing is worked on for days, thrown away and begun again. It finds no question by itself and does not know what
+  matters to anybody. Names, new words and titles, one thing for two ends, experiments, advice for everyday life, longer texts
+  and longer pieces of music, dancing and acting are not in it. One of the sets of people's answers also asks for ideas that do
+  harm. That kind is left out on purpose.
 - **It carries over, it does not invent things.** Whatever it says, somebody made it out of something once. New is the pair of
-  object and use. The one idea that was to go further, the gaps, gave ideas of which 0.58 work.
+  object and use. The one idea that was to go further, the gaps, gave ideas of which 0.58 work. With the sentences it is the
+  same. Their forms are by hand, 325 of them, and what fills them was said of something before. New is what was put together.
 - **It does not take the object apart.** People who think aloud get their newest uses above all that way (Gilhooly 2007). A way
   of searching through the parts was tried twice and gave nothing, because the memory knows the parts of few objects.
 - **The raters are language models, and language models taught the engine what works and what makes sense.** The weights of the
-  engine were fitted to marks of the same kind. A taste that all of them share would not show. The three raters of the last round
-  had taught it nothing and come from other houses, but they are language models as well. They agree with each other by 0.40 on
-  what works, and with people's marks for use by 0.18. That more of its ideas work than before is their word, and no person was
-  asked.
+  engine were fitted to marks of the same kind. A taste that all of them share would not show. The three raters of the last two
+  rounds had taught it nothing and come from other houses, but they are language models as well. They agree with each other by
+  0.47 on what works, and with people's marks for use by 0.18. That more of its ideas work than before is their word, and no
+  person was asked.
 - **"Works" is what language models say, and people do not find useful the same things.** Asked of people's marks for use the
-  thinker's ideas are no better than what people named, and less useful than a person's answer. How original an idea is was tested
-  on people, where they had the idea, too, and by a published judge that had learned from people's marks and goes with them by
-  0.70 on 3,030 answers it had not learned from. On the 177 of these that are a bare thing it had not seen, and much of what the
-  thinker says is such a thing, it is 0.52. An idea that nobody had has no mark of people at all.
+  thinker's ideas were no better than what people named, and less useful than a person's answer. With the engine in use they are
+  better than what people named and hardly less useful than a person's answer, but that was counted on marks that had been read
+  before. How original an idea is was tested on people, where they had the idea, too, and by published judges that had learned
+  from people's marks. The one for uses goes with them by 0.70 on 3,030 answers it had not learned from. On the 177 of these
+  that are a bare thing it had not seen, and much of what the thinker says is such a thing, it is 0.52. An idea that nobody had
+  has no mark of people at all.
 - **What simulated people say was said by nobody of another group more often than what people say**, 38 of 100 things for 22, and
   that for the four objects that were looked at most. With the engine in use it is not fewer. A brick becomes a robot or a flag to
   them, a towel a napkin or a costume.
 - **The good ideas come from the thinker without limits.** Simulated people are a model of how people differ and of what is hard
-  for them. By the three raters 39% of their first ideas work.
+  for them. By the three raters 0.52 of what they say first works, of a person's answers 0.57.
 - **They have far too many ideas, and slow down far too late.** 20 in a minute, where people write four or five. People's pace
   halves after about seven ideas and the crowd's, over four objects, after more than a hundred.
-- **The thinker repeats itself.** Of its first eight ideas for each of 25 objects 0.67 are different ones, of the eight that
-  people were marked highest for 0.86. For the seventy objects of the last round it is 0.50. A planter comes for 18 of them, a
-  sculpture for 14, a musical instrument for 12. The engine before did so a little more, with 0.64 and 0.47. If what suits
-  anything counted for less, that would end, and people's marks for its ideas would go down with it. Each of them was asked about
-  one object and does not see the habit.
-- **By people's marks it is no better than the engines before it.** On the same answers people mark its ideas +0.10 above any
-  thing that they named, those of the eleventh round's thinker +0.14 and those of the tenth's +0.16. What got better is how many
-  of its ideas work in the eyes of raters. For a frisbee it says a hat, which people name for it more often than anything but a
-  plate and mark among the lowest.
+- **The thinker repeats itself.** Of its first eight ideas for each of 25 objects 0.58 are different ones, of the eight that
+  people were marked highest for 0.86. For the seventy objects of the fifteenth round it is 0.40. A hammock comes for 15 of
+  them, a planter and a sled for 14 each, a flowerpot for 13. That is more than the engine before repeated itself, which had
+  0.68 and 0.50. If what suits anything counted for less, that would end, and people's marks for its ideas would go down with
+  it. Each of them was asked about one object and does not see the habit.
+- **By people's marks its ideas are not more original than those of the engines before it.** On the same answers people mark its
+  ideas +0.08 above any thing that they named, those of the fifteenth round's thinker +0.10, of the eleventh's +0.14 and of the
+  tenth's +0.16. What got better is how many of its ideas work in the eyes of raters, and how useful they are by people's marks,
+  on answers that had been read. The hat that the engine before said for a frisbee, which people mark among the lowest, is gone.
 - **The order is right on the whole and not for every kind of list.** The ideas of the people who wrote in Chinese hardly get more
   original from one to the next, +0.006 [-0.004, 0.015], and are no more alike when they follow each other, -0.001 [-0.022,
   0.014]. For the same five objects the crowd of the eleventh round has +0.020 and +0.029. O1 and O2 are met by all lists
   together.
 - **It knows best what English-speaking people do with things.** Of what half of a group of people reach of the other half, its
-  crowd reaches 0.71 for English answers read in all rounds and 0.38 for Chinese ones, 0.39 for Polish and 0.50 for Russian ones.
-  Its memory was made of English texts. A part of the gap is not the engine's: with the twenty things that English-speaking people
-  name most in the crowd's place it would be 0.50 for the Chinese and for the Polish answers, 0.65 to 0.85 for the Dutch, German,
-  Italian and French ones (counted before the eleventh round).
-- **What simulated people say of some objects is odd.** A credit card becomes cash or a deposit, a toothbrush a ruler or a
-  bracelet, a hair dryer a doorstop, a pen a house. Nobody said that among the 355 to 3,092 answers of people to each of these.
+  crowd reaches 0.71 for English answers read in all rounds and 0.38 for Chinese ones, 0.39 for Polish and 0.49 for Russian
+  ones. Its memory was made of English texts. A part of the gap is not the engine's: with the twenty things that
+  English-speaking people name most in the crowd's place it would be 0.50 for the Chinese and for the Polish answers, 0.65 to
+  0.85 for the Dutch, German, Italian and French ones (counted before the eleventh round).
+- **What simulated people say of some objects is odd.** A box becomes a cake, a key a hammer, a shovel a gun, a trumpet a sword
+  or an earring, a carrot medicine. Nobody said that among the 1,032 to 7,193 answers of people to each of these.
 - **Looks come by name.** What a thing looks like was learned from pictures on the web and is looked up by its word, so a word
   with two senses has the looks of both.
-- **Some plain things it cannot say.** A telescope, a boomerang, a mop and a drill never come as ideas, because the dictionaries
-  it reads take the words for verbs or have no rating for them.
+- **Some plain things it cannot say.** A telescope, a boomerang, a mop, a drill, a rake, a saw and a whistle never come as uses,
+  because the dictionaries it reads take the words for verbs or have no rating for them.
 - **The topic of a likeness counts for less than with people.** Two who say how something is of the same topic liken it to the
   same thing in 36 of 100 pairs, of two topics in 6. For the crowd the own topic is worth 0.018 of a likeness of 0.168.
 - **How much opinions differ is a choice.** One unit was picked between two bounds and not measured in people.
@@ -1160,9 +1303,10 @@ search has spread out. That is a property of the model and no finding about brai
   command names the other Korean words that are the same word in English, so that one can see it.
 - **Some of its likenesses are thin.** For new shoes it has two, a fleet and a rocket. A tasty meal is like other sweet things
   to it, a cupcake or candy.
-- **Korean is a demonstration.** Questions and answers are translated by a dictionary and by 2,569 names given by hand. Link in
-  Korean runs on the compounds of the Korean dictionary. No public set of Korean problems with people's answers was found to check
-  it, and none of uses or likenesses.
+- **Korean is a demonstration.** Questions and answers are translated by a dictionary, by 2,569 names given by hand and by 148
+  verbs. Link in Korean runs on the compounds of the Korean dictionary. A question that is a whole sentence has to be put in
+  English, and the sentences it says are English with the Korean for their words beside them. No public set of Korean problems
+  with people's answers was found to check it, and none of uses or likenesses.
 - **The stages of the role are taken from studies of groups.** Which stage a connection carries is the document's reading of
   them. That a cut switches a stage off completely is a rule of the model; in people things get weaker.
 - **It does not settle the dispute** whether the default network adds the number of ideas or their originality. It shows what
@@ -1174,17 +1318,18 @@ search has spread out. That is a property of the model and no finding about brai
   eleventh round. The one in use has only been measured on the same answers again.
 - **U2 is not settled.** With other simulated people it was met every second time in the eleventh round: 43 of eighty other
   thousands reach 0.50 on the same answers. What is sure is the difference to the engine before, 0.322 to 0.401 with ten such
-  draws. The engine in use has 0.565 on these answers, but that is a lucky draw. Forty other thousands give 0.457 to 0.569, 0.522
-  on the mean, and 29 of them reach 0.50. And it is an average: 0.70 for the hanger, 0.68 for bubble wrap, 0.48 for the frisbee,
-  0.40 for the can of Polish children.
-- **No more answers were to be had for U2 and U5.** To settle these one needs answers of people that nobody here has read, for U5
-  with marks. After the eleventh round I looked for them once more. AGC-Bench holds 1,019 answers of 204 people to five objects,
-  but 5,505 of their 5,508 ideas are word for word in a set that was read in the eighth round. In 751 repositories of GitHub that
-  30 searches gave, in the descriptions of 2,601 data sets on OpenNeuro, and on Hugging Face, GitLab, Zenodo and in the
-  supplements of open articles there was nothing else that can be used. What lies on osf.io and data.mendeley.com cannot be
+  draws. The engine in use has 0.563 on these answers, but that is a lucky draw. Forty other thousands give 0.439 to 0.575,
+  0.509 on the mean, and 21 of them reach 0.50. And it is an average: 0.69 for the hanger, 0.68 for bubble wrap, 0.48 for the
+  frisbee, 0.40 for the can of Polish children.
+- **No more answers were to be had for U2 and U5.** To settle these one needs answers of people that nobody here has read, for
+  U5 with marks. After the eleventh round I looked for them once more. AGC-Bench holds 1,019 answers of 204 people to five
+  objects, but 5,505 of their 5,508 ideas are word for word in a set that was read in the eighth round. In 751 repositories of
+  GitHub that 30 searches gave, in the descriptions of 2,601 data sets on OpenNeuro, and on Hugging Face, GitLab, Zenodo and in
+  the supplements of open articles there was nothing else that can be used. What lies on osf.io and data.mendeley.com cannot be
   reached from here. So nothing was changed for U2 and U5 after the eleventh round. The answers that had been read showed no
   change that mends U5, and if they had, it could not have been confirmed. What was at hand and unread were people's marks for
-  use, and the two readings after that round are of these. The fifteenth round asked raters and no people for the same reason.
+  use, and the two readings after that round are of these. The fifteenth round asked raters and no people for the same reason,
+  and for the uses the sixteenth did so, too.
 
 ## What six reviews changed
 

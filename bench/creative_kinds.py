@@ -202,11 +202,13 @@ def together_with(found: dict) -> dict:
 
 
 def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
-    """What the sixteenth round of docs/bench/creativity_criteria.md asks: met or not, and None where no rater can tell."""
+    """What the sixteenth round of docs/bench/creativity_criteria.md asks: met or not, and None where no rater can tell, or where the marks of
+    the published judge do not go with people's. (That it checks the judge, too, was added after the reading: the text asks for it.)"""
     both = lambda of, least: all(x[k] > least for x, k in of) if all(x for x, _ in of) else None
     out = {}
     for name, x in found.items():
-        out[f"{name}: good as often as people's"] = both([((x[g] or {}).get("difference"), 1) for g in GOOD], -MARGIN)
+        knows = (x["judges of originality"].get(JUDGE) or {}).get("with people's marks")
+        out[f"{name}: good as often as people's"] = both([((x[g] or {}).get("difference"), 1) for g in GOOD], -MARGIN) if knows and knows[1] > 0 else None
         out[f"{name}: makes sense as often as people's"] = both([((x["sense"] or {}).get("difference"), 0)], -MARGIN)
     for beside in ("than people's", "than what comes to mind first"):
         out[f"all kinds: good more often {beside}"] = both([(whole[g][beside], 1) for g in GOOD], 0.0)

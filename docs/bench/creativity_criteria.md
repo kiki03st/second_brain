@@ -3131,3 +3131,131 @@ nearer is by people's own marks for use and for originality, the first sign that
 only for language models. But these marks had been read before, and the weights were chosen with some of them, those for
 originality that U5 goes by. So it tests nothing. And W2 is not asked quite as it was: where the thinker leaves something out of
 account it now picks as many things as the whole one.
+
+**What came out**, read once, on 2026-12-29 at the commit that holds the text above (`runs/creative/good.json`,
+`kinds_once.json`, `draw_once.json`, `tunes_once.json`). Of the 30 criteria 26 are met and three are missed: one of the uses,
+one of the suppositions, one of the drawings. For one, the originality of the poems, nobody can tell. My guesses had added up to
+23. The mean square of their errors is 0.14, and whoever says one half every time gets 0.25.
+
+*Two things about how it was read.* The container in which everything runs was stopped while the published judge was at its last
+list, the answers in sentences. Nothing of that list had been written. This one step was run again with the same files, and
+nothing that had been marked was asked again. And the bench had the poems down as good, too. The text above says that nobody can
+tell where a judge of originality does not go with people's marks, and with those for the poems the published judge goes by 0.20
+[-0.23, 0.52]. The code looked at that for the raters and not for the published judge. It was mended after the reading, and that
+verdict is the only thing that changed.
+
+| | met when | my guess | measured | |
+|---|---|---|---|---|
+| uses work as often as people's answers | above -0.10 | 0.5 | +0.11 [0.05, 0.17] | met |
+| uses work and are more original than people's mean more often than people's answers | above 0 | 0.7 | +0.28 [0.21, 0.36] | met |
+| what it picks from all that people named is good more often than without the judge, than without the value, than all of it | three above 0 | 0.75 | +0.17 [0.12, 0.21]; -0.00 [-0.03, 0.03]; +0.16 [0.12, 0.20] | **missed** |
+| its own ideas that somebody had are good more often than what people named | above 0 | 0.8 | +0.21 [0.15, 0.26] | met |
+| things that are so: good as often as people's | two above -0.10 | 0.5 | +0.10 [-0.02, 0.22]; +0.10 [-0.00, 0.19] | met |
+| things that are so: make sense as often as people's | itself above -0.10 | 0.8 | -0.05 [-0.13, 0.04] (0.70 people, 0.65 thinker) | met |
+| how it goes on: good as often as people's | two above -0.10 | 0.9 | +0.39 [0.29, 0.48]; +0.35 [0.27, 0.44] | met |
+| how it goes on: make sense as often as people's | itself above -0.10 | 0.8 | +0.12 [0.04, 0.19] (0.65 people, 0.77 thinker) | met |
+| what if: good as often as people's | two above -0.10 | 0.8 | +0.05 [-0.07, 0.16]; +0.04 [-0.05, 0.14] | met |
+| what if: make sense as often as people's | itself above -0.10 | 0.7 | -0.11 [-0.21, -0.01] (0.57 people, 0.46 thinker) | **missed** |
+| questions: good as often as people's | two above -0.10 | 0.8 | +0.63 [0.53, 0.72]; +0.56 [0.47, 0.63] | met |
+| questions: make sense as often as people's | itself above -0.10 | 0.95 | +0.19 [0.12, 0.24] (0.79 people, 0.97 thinker) | met |
+| why: good as often as people's | two above -0.10 | 0.65 | +0.17 [0.04, 0.30]; +0.06 [-0.07, 0.21] | met |
+| why: make sense as often as people's | itself above -0.10 | 0.45 | -0.097 [-0.21, 0.01] (0.70 people, 0.60 thinker) | met |
+| designs: good as often as people's | two above -0.10 | 0.8 | +0.41 [0.34, 0.47]; +0.40 [0.34, 0.47] | met |
+| designs: make sense as often as people's | itself above -0.10 | 0.35 | +0.12 [0.06, 0.19] (0.62 people, 0.74 thinker) | met |
+| stories: good as often as people's | two above -0.10 | 0.8 | +0.39 [0.31, 0.47]; +0.40 [0.33, 0.47] | met |
+| stories: make sense as often as people's | itself above -0.10 | 0.6 | +0.01 [-0.06, 0.07] (0.77 people, 0.78 thinker) | met |
+| poems: good as often as people's | two above -0.10 | 0.75 | +0.52 [0.37, 0.66]; +0.52 [0.38, 0.66] | nobody can tell |
+| poems: make sense as often as people's | itself above -0.10 | 0.9 | +0.24 [0.11, 0.38] (0.61 people, 0.85 thinker) | met |
+| all kinds: good more often than people's | two above 0 | 0.85 | +0.33 [0.28, 0.38]; +0.30 [0.27, 0.34] | met |
+| all kinds: good more often than what comes to mind first | two above 0 | 0.85 | +0.12 [0.09, 0.15]; +0.10 [0.07, 0.14] | met |
+| two of its answers are no more alike than two of people's | upper end below 0.05 | 0.95 | -0.03 [-0.05, -0.02] | met |
+| one can tell what is drawn as often as in people's doodles | above theirs less 0.10 | 0.75 | 0.61 [0.44, 0.75] for 0.67 | **missed** |
+| the given lines help to tell it | above 0 | 0.8 | +0.11 [0.02, 0.21] | met |
+| more original than people's drawings with as much ink | above 0.50 | 0.95 | 0.74 [0.64, 0.84] | met |
+| more original than the same strokes thrown about | above 0 | 0.95 | +5.16 [3.80, 6.71] | met |
+| second bars belong to the first as often as people's | two above -0.10 | 0.85 | +0.01 [-0.05, 0.06]; +0.18 [0.10, 0.27] | met |
+| second bars are good as often as people's | two above -0.10 | 0.8 | +0.14 [0.05, 0.21]; +0.06 [-0.01, 0.13] | met |
+| second bars are good more often than the first that comes to mind | two above 0 | 0.95 | +0.22 [0.17, 0.28]; +0.16 [0.11, 0.22] | met |
+
+*Uses.* More of what the thinker names works than of what people answered, 0.68 [0.60, 0.75] for 0.57 [0.51, 0.63], and so it is
+for 19 of the 24 objects. On eleven objects a round ago it had been 0.38 for 0.58. It is behind for the mirror, the candle, the
+brush, and by a little for the football and the fence.
+
+| | the three | Qwen3 | Granite | OLMo |
+|---|---|---|---|---|
+| works, 24 objects: the thinker | 0.68 | 0.80 | 0.75 | 0.48 |
+| the engine before | 0.32 | 0.45 | 0.38 | 0.15 |
+| simulated people | 0.52 | 0.64 | 0.53 | 0.38 |
+| the fixed list | 0.50 | 0.60 | 0.47 | 0.45 |
+| people's own answers | 0.57 | 0.56 | 0.59 | 0.55 |
+| the thinker minus people (D1) | +0.11 [0.05, 0.17] | +0.24 [0.18, 0.31] | +0.16 [0.09, 0.22] | -0.08 [-0.16, 0.01] |
+| works and is more original, 19 objects: the thinker | 0.53 | 0.65 | 0.58 | 0.35 |
+| people's own answers | 0.25 | 0.27 | 0.26 | 0.22 |
+| the thinker minus people (D2) | +0.28 [0.21, 0.36] | +0.39 [0.30, 0.47] | +0.33 [0.23, 0.42] | +0.14 [0.05, 0.22] |
+
+- *D1 is the word of two of the three.* OLMo finds that people's answers work more often, and by it alone D1 would be missed.
+  All three agree on D2, and on how far the engine before was behind.
+- *For the 19 objects* from which the engine learned nothing about originality its lead in what works is +0.07 [0.01, 0.14].
+- *D3 is missed, and for the same reason as W2 in part.* Of all that people named 0.24 is good, of what the thinker picks out of
+  it 0.40. Without the judge of use it picks what is good in 0.23. Without the value it does as well as with it, 0.40. The value
+  makes its picks more original and costs as much in what works, 0.67 for 0.77. So the judge earns its place on what people
+  named, and the value does not.
+- *D4.* Of its first twenty ideas somebody had had 0.23, and these are good more often than what people named by 0.21.
+- *What this rests on.* No teacher had seen people's answers, and the raters had taught nothing. But for each of these objects
+  one model or another had been asked before what it can be used as, small ones for the memory (21 of the 24), larger ones in
+  earlier rounds (19). How the thinker does with an object that nobody ever asked about is not told here.
+
+*Sentences.* By kind:
+
+| | makes sense: people, thinker | good by the published judge: people, thinker, the first to come to mind | good by the raters | two answers alike in words: people, thinker |
+|---|---|---|---|---|
+| things that are so | 0.70, 0.65 | 0.29, 0.39, 0.25 | 0.41, 0.50, 0.36 | 0.04, 0.24 |
+| how it goes on | 0.65, 0.77 | 0.36, 0.75, 0.55 | 0.37, 0.73, 0.53 | 0.12, 0.14 |
+| what if | 0.57, 0.46 | 0.26, 0.31, 0.33 | 0.29, 0.34, 0.35 | 0.10, 0.05 |
+| questions | 0.79, 0.97 | 0.32, 0.95, 0.83 | 0.40, 0.95, 0.85 | 0.13, 0.24 |
+| why | 0.70, 0.60 | 0.38, 0.55, 0.38 | 0.34, 0.40, 0.33 | 0.12, 0.19 |
+| designs | 0.62, 0.74 | 0.33, 0.74, 0.53 | 0.31, 0.71, 0.50 | 0.03, 0.31 |
+| stories | 0.77, 0.78 | 0.39, 0.78, 0.69 | 0.38, 0.78, 0.69 | 0.25, 0.41 |
+| poems | 0.61, 0.85 | 0.33, 0.85, 0.82 | 0.33, 0.85, 0.82 | 0.21, 0.47 |
+
+- *Where it says something new in a form that fits, it is ahead*: questions, beginnings, stories, poems. People's answers to
+  these are often plain, and plain is not good by this yardstick.
+- *What if is missed*, by a hundredth. It makes sense in 0.46 for people's 0.57. Looked at afterwards: from people who lose
+  their balance the thinker went to the balance of an account ("the banks would be empty", "children would ask what an account
+  was"). And its frames for a loss say that the thing is gone and not what it was good for: scientists would try to invent it
+  again, there would be posters that say "bring back money". People say what would no longer go. For money and for balance it is
+  behind by 0.26 and 0.23, for food it is ahead by 0.14.
+- *Why is met by three thousandths*, and its interval reaches down to -0.21. For the two riddles that are odd it is ahead (0.87
+  for 0.67, 0.83 for 0.72). For the two that have an everyday answer, students who sing in the hallways and one lake that is
+  warmer than another, it is far behind (0.33 for 0.81, 0.37 for 0.59), for it tells of wizards and giants there, too. Of its 40
+  reasons 15 came in one of the sixteen frames that would explain whatever is odd.
+- *Designs are good by this yardstick, and the yardstick asks little.* "A robot squirrel that improves the safety of pedestrian
+  crossings" makes sense to the raters and is original to the judge. It does not say how. Most of its designs name somebody or
+  something for the job and then say the job again. 12 of the 120 came in one of the ten frames that would serve any purpose.
+  Whether an answer would solve anything was not asked, and I think that it would often lose to people there.
+- *What comes to mind first* is worse than what the thinker says in the end, over all kinds by 0.12 and 0.10. For what if and
+  for the poems it is as good.
+- *Its forms wear thin.* In meaning two of its answers differ as much as two of people's. In words they are more alike, by 0.13
+  [0.10, 0.16], for the designs 0.31 for 0.03. I had said that beforehand and asked no criterion about it.
+- *Who counts.* Qwen3 says yes to nearly everything and was read at its own point for five of the eight kinds. For the poems
+  OLMo did not tell people's own from spoilt ones. For the originality OLMo did not count for what if, for why and for the
+  poems, Granite not for why and the poems.
+
+*Drawings.* What the engine draws is among the five likeliest names in 0.61 [0.44, 0.75] of its drawings, a doodle of people in
+0.67. The mean is near enough and the interval is not, so G1 is missed. Looked up afterwards by beginning: for the nine that are
+loose lines it is 0.77, for the four that are a whole thing already, an alarm clock, a pair of glasses, a compass and scissors,
+it is 0.23. Whoever has a clock before them goes on seeing a clock. For three of the four the engine had only one or two
+drawings that it was sure enough of, a sea turtle with the clock for its shell, an owl and a bee with the glasses on, a windmill
+made of the scissors. The judge of originality goes with people's marks by 0.49 [0.43, 0.55] within a beginning, on beginnings
+it had not learned from.
+
+*Tunes.* 37 first bars, 1,190 second bars of people, 8.3 of the thinker for each. By the judge that knows the public's tunes
+0.88 of the thinker's bars belong to the first, of people's 0.88, by the one that knows songs 0.88 and 0.70. Good are 0.46 and
+0.32 by the first, 0.24 and 0.17 by the second. Of what comes to mind first 0.24 and 0.08 are good. Two of the thinker's bars
+for one beginning share 0.18, two of people's 0.51. What this does not say is how they sound to somebody. No person was asked.
+
+**What this shows and what it does not.** On questions like these, what the engine says is about as often sensible and out of
+the ordinary as what people write down in such tests, by language models and by judges that learned from people's marks. It does
+so with sentences whose forms I wrote. It does not show that it solves problems, that it has something to say, or that a person
+would rather hear it than another person. The next thing to ask is whether its answers say how: how a design would work, what
+follows from a loss because of what the thing was for, and what everyday cause a riddle may have.

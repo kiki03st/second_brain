@@ -1,0 +1,549 @@
+{
+ "lines, objects, untaught": [
+  3744,
+  24,
+  19
+ ],
+ "raters": [
+  "Olmo-3-7B-Instruct-Q4_K_M",
+  "Qwen3-8B-Q4_K_M",
+  "granite-4.2-8b-Q4_K_M"
+ ],
+ "between raters": {
+  "works": 0.4694,
+  "original": 0.6044
+ },
+ "the judge of originality goes with people": [
+  0.6758,
+  0.6153,
+  0.7404
+ ],
+ "all objects": {
+  "by source": {
+   "thinker": {
+    "lines": 240,
+    "works": [
+     0.6764,
+     0.6,
+     0.7514
+    ],
+    "more original than people's mean answer by": [
+     0.2711,
+     0.1979,
+     0.3406
+    ],
+    "works and is more original than people's mean answer": [
+     0.5069,
+     0.4347,
+     0.5806
+    ]
+   },
+   "the engine before": {
+    "lines": 240,
+    "works": [
+     0.3222,
+     0.2583,
+     0.3889
+    ],
+    "more original than people's mean answer by": [
+     0.5282,
+     0.4498,
+     0.6102
+    ],
+    "works and is more original than people's mean answer": [
+     0.2875,
+     0.2264,
+     0.35
+    ]
+   },
+   "simulated people": {
+    "lines": 396,
+    "works": [
+     0.516,
+     0.4687,
+     0.5684
+    ],
+    "more original than people's mean answer by": [
+     0.1034,
+     0.0513,
+     0.1562
+    ],
+    "works and is more original than people's mean answer": [
+     0.2626,
+     0.2254,
+     0.2998
+    ]
+   },
+   "the fixed list": {
+    "lines": 240,
+    "works": [
+     0.5042,
+     0.4333,
+     0.5847
+    ],
+    "more original than people's mean answer by": [
+     0.1586,
+     0.0828,
+     0.2345
+    ],
+    "works and is more original than people's mean answer": [
+     0.2375,
+     0.1667,
+     0.3083
+    ]
+   },
+   "people": {
+    "lines": 947,
+    "works": [
+     0.5685,
+     0.5061,
+     0.6287
+    ],
+    "more original than people's mean answer by": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "works and is more original than people's mean answer": [
+     0.2323,
+     0.1994,
+     0.2674
+    ]
+   }
+  },
+  "minus people": {
+   "thinker": {
+    "works": [
+     0.1079,
+     0.0486,
+     0.1665
+    ],
+    "more original than people's mean answer by": [
+     0.2711,
+     0.1979,
+     0.3406
+    ],
+    "works and is more original than people's mean answer": [
+     0.2746,
+     0.2151,
+     0.3384
+    ]
+   },
+   "the engine before": {
+    "works": [
+     -0.2462,
+     -0.3095,
+     -0.185
+    ],
+    "more original than people's mean answer by": [
+     0.5282,
+     0.4498,
+     0.6102
+    ],
+    "works and is more original than people's mean answer": [
+     0.0552,
+     0.0017,
+     0.1059
+    ]
+   },
+   "simulated people": {
+    "works": [
+     -0.0525,
+     -0.1023,
+     0.003
+    ],
+    "more original than people's mean answer by": [
+     0.1034,
+     0.0513,
+     0.1562
+    ],
+    "works and is more original than people's mean answer": [
+     0.0303,
+     -0.0027,
+     0.0667
+    ]
+   },
+   "the fixed list": {
+    "works": [
+     -0.0643,
+     -0.1148,
+     -0.009
+    ],
+    "more original than people's mean answer by": [
+     0.1586,
+     0.0828,
+     0.2345
+    ],
+    "works and is more original than people's mean answer": [
+     0.0052,
+     -0.0546,
+     0.0653
+    ]
+   }
+  }
+ },
+ "those it had learned nothing about from people": {
+  "by source": {
+   "thinker": {
+    "lines": 190,
+    "works": [
+     0.6807,
+     0.586,
+     0.7667
+    ],
+    "more original than people's mean answer by": [
+     0.3237,
+     0.2628,
+     0.3895
+    ],
+    "works and is more original than people's mean answer": [
+     0.5298,
+     0.4491,
+     0.6175
+    ]
+   },
+   "the engine before": {
+    "lines": 190,
+    "works": [
+     0.3333,
+     0.2526,
+     0.4158
+    ],
+    "more original than people's mean answer by": [
+     0.5592,
+     0.472,
+     0.6562
+    ],
+    "works and is more original than people's mean answer": [
+     0.3,
+     0.2246,
+     0.3754
+    ]
+   },
+   "simulated people": {
+    "lines": 313,
+    "works": [
+     0.5218,
+     0.4607,
+     0.5868
+    ],
+    "more original than people's mean answer by": [
+     0.1144,
+     0.0578,
+     0.1702
+    ],
+    "works and is more original than people's mean answer": [
+     0.2684,
+     0.2302,
+     0.3061
+    ]
+   },
+   "the fixed list": {
+    "lines": 190,
+    "works": [
+     0.5404,
+     0.4579,
+     0.6298
+    ],
+    "more original than people's mean answer by": [
+     0.164,
+     0.0796,
+     0.2509
+    ],
+    "works and is more original than people's mean answer": [
+     0.2877,
+     0.2158,
+     0.3649
+    ]
+   },
+   "people": {
+    "lines": 747,
+    "works": [
+     0.6069,
+     0.5466,
+     0.6734
+    ],
+    "more original than people's mean answer by": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "works and is more original than people's mean answer": [
+     0.2468,
+     0.2094,
+     0.2899
+    ]
+   }
+  },
+  "minus people": {
+   "thinker": {
+    "works": [
+     0.0738,
+     0.0082,
+     0.1406
+    ],
+    "more original than people's mean answer by": [
+     0.3237,
+     0.2628,
+     0.3895
+    ],
+    "works and is more original than people's mean answer": [
+     0.2831,
+     0.2099,
+     0.3595
+    ]
+   },
+   "the engine before": {
+    "works": [
+     -0.2735,
+     -0.3509,
+     -0.1985
+    ],
+    "more original than people's mean answer by": [
+     0.5592,
+     0.472,
+     0.6562
+    ],
+    "works and is more original than people's mean answer": [
+     0.0532,
+     -0.016,
+     0.1189
+    ]
+   },
+   "simulated people": {
+    "works": [
+     -0.085,
+     -0.1366,
+     -0.0305
+    ],
+    "more original than people's mean answer by": [
+     0.1144,
+     0.0578,
+     0.1702
+    ],
+    "works and is more original than people's mean answer": [
+     0.0216,
+     -0.013,
+     0.0551
+    ]
+   },
+   "the fixed list": {
+    "works": [
+     -0.0665,
+     -0.1325,
+     0.0009
+    ],
+    "more original than people's mean answer by": [
+     0.164,
+     0.0796,
+     0.2509
+    ],
+    "works and is more original than people's mean answer": [
+     0.041,
+     -0.0252,
+     0.1073
+    ]
+   }
+  }
+ },
+ "named": {
+  "things named, objects": [
+   1522,
+   19
+  ],
+  "good": {
+   "the thinker": [
+    0.3989,
+    0.3488,
+    0.4513
+   ],
+   "without asking whether it works": [
+    0.2323,
+    0.1851,
+    0.285
+   ],
+   "without asking whether it is new": [
+    0.3994,
+    0.3433,
+    0.4552
+   ],
+   "all things people named": [
+    0.2411,
+    0.1979,
+    0.2923
+   ]
+  },
+  "the thinker's picks are good more often than": {
+   "without asking whether it works": [
+    0.1666,
+    0.1218,
+    0.2112
+   ],
+   "without asking whether it is new": [
+    -0.0005,
+    -0.0344,
+    0.0315
+   ],
+   "all things people named": [
+    0.1578,
+    0.1236,
+    0.2032
+   ]
+  },
+  "works": {
+   "the thinker": [
+    0.6687,
+    0.5958,
+    0.7442
+   ],
+   "without asking whether it works": [
+    0.2981,
+    0.231,
+    0.3674
+   ],
+   "without asking whether it is new": [
+    0.7716,
+    0.6953,
+    0.8407
+   ],
+   "all things people named": [
+    0.4382,
+    0.3754,
+    0.5084
+   ]
+  },
+  "of its own twenty first ideas so many had somebody had": 0.2289,
+  "these are good more often than what people named": [
+   0.2086,
+   0.15,
+   0.2643
+  ]
+ },
+ "by rater, works": {
+  "Olmo-3-7B-Instruct-Q4_K_M": {
+   "thinker": 0.4792,
+   "the engine before": 0.1458,
+   "simulated people": 0.3788,
+   "the fixed list": 0.45,
+   "people": 0.5544
+  },
+  "Qwen3-8B-Q4_K_M": {
+   "thinker": 0.8,
+   "the engine before": 0.4458,
+   "simulated people": 0.6414,
+   "the fixed list": 0.5958,
+   "people": 0.5565
+  },
+  "granite-4.2-8b-Q4_K_M": {
+   "thinker": 0.75,
+   "the engine before": 0.375,
+   "simulated people": 0.5278,
+   "the fixed list": 0.4667,
+   "people": 0.5945
+  }
+ },
+ "by object, works": {
+  "ball": [
+   0.7,
+   0.45
+  ],
+  "barrel": [
+   0.8,
+   0.6239
+  ],
+  "basket": [
+   0.8333,
+   0.7719
+  ],
+  "belt": [
+   0.8,
+   0.6752
+  ],
+  "brush": [
+   0.5667,
+   0.6581
+  ],
+  "bucket": [
+   0.8,
+   0.6417
+  ],
+  "candle": [
+   0.3333,
+   0.55
+  ],
+  "cardboard": [
+   1.0,
+   0.9083
+  ],
+  "fence": [
+   0.6333,
+   0.6417
+  ],
+  "football": [
+   0.4,
+   0.4298
+  ],
+  "hammer": [
+   0.5667,
+   0.5417
+  ],
+  "hat": [
+   0.6667,
+   0.4583
+  ],
+  "knife": [
+   0.7,
+   0.5667
+  ],
+  "lightbulb": [
+   0.5,
+   0.275
+  ],
+  "marble": [
+   0.6667,
+   0.5495
+  ],
+  "mirror": [
+   0.2,
+   0.4583
+  ],
+  "napkin": [
+   0.9333,
+   0.6667
+  ],
+  "paperclip": [
+   0.8333,
+   0.75
+  ],
+  "pen": [
+   0.7333,
+   0.3583
+  ],
+  "pencil": [
+   0.5333,
+   0.3583
+  ],
+  "sock": [
+   0.9,
+   0.7667
+  ],
+  "spoon": [
+   0.7667,
+   0.5417
+  ],
+  "toothbrush": [
+   0.6667,
+   0.4
+  ],
+  "umbrella": [
+   0.7,
+   0.6154
+  ]
+ },
+ "criteria": {
+  "works as often as people's answers": true,
+  "works and is more original than people's mean answer, more often than people's answers": true,
+  "what it picks from people's is good more often than all of it, than without the judge and than without the value": false,
+  "of its own ideas those that somebody had are good more often than what people named": true
+ }
+}
