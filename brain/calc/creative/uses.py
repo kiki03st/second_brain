@@ -13,8 +13,9 @@ of a plate.
 
 The judge asks whether the object would work as the thing. Of common objects it knows that by heart, and else it guesses. People, who
 have a minute, say of what works what they find most original, and rather what belongs to this object than what they have for any. The
-thinker has the time to weigh the two against each other. To it an idea is worth the share of people's own answers that are less sure to
-work, times the chance that people find it more original than what they say themselves.
+thinker has the time to weigh the two against each other. To it an idea is worth the one times the other, as Simonton (2021) defines
+creativity by a product: the share of people's own answers that are less sure to work, times the chance that people find it more original
+than what they say themselves.
 """
 
 import math
