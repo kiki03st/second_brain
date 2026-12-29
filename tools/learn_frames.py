@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[1] / "bench")]
 
 import cr_kinds
+from brain.calc.creative.improve import MIDDLE, PURPOSES, aim, placed
 from brain.calc.creative.kinds import MAKERS, imagine
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made, meanings, words_of
@@ -38,13 +39,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
 OUT = LISTS / "frames.tsv"
 NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth. Made by tools/learn_frames.py: kind, what, clue, weight.\n"
-TASTES = "# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it. Made by tools/learn_frames.py: kind, what, a weight for every direction.\n"
+TASTES = ("# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it, and at the end where purposes lie and in what directions "
+          "they differ most. Made by tools/learn_frames.py: kind, what, a number for every direction.\n")
 NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories"}
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
 EACH = 20  # answers to a cue at most where the engine says them itself
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
 TASTE = 1.0  # and of a direction of meaning
+LIES, WIDE = 10, 3.0  # the directions in which purposes differ most that are told apart, and what makes their numbers about as large as those of other clues
 PARTS = 10  # so many times some of the cues are left out to see how well the marks of phrases about cues never seen are foreseen
 CUT = {  # from which mark on a yes counts as one, where not at even odds: who finds sense in nearly everything says yes where it tells people's own answers best from spoilt ones
     "gemma": {"story": 1.6, "poem": 2.2},
@@ -281,15 +284,40 @@ def meant(memory: Memory, some: list[tuple[dict, float, str]]):
     return np.array([middle[id(r)] for r, *_ in some])
 
 
+def directions(memory: Memory, purposes: Collection[str]) -> dict[tuple[str, str], list[float]]:
+    """The middle of what the purposes mean, and the directions in which they differ most."""
+    import numpy as np
+
+    of = np.array([np.mean(words, axis=0) for p in sorted(purposes) if (words := meanings(memory, aim(p)))])
+    if not len(of):
+        return {}
+    middle = of.mean(axis=0)
+    _, apart, ways = np.linalg.svd(of - middle, full_matrices=False)
+    return {(PURPOSES, MIDDLE): middle.tolist()} | {(PURPOSES, f"lies {k}"): (WIDE * way).tolist() for k, way in enumerate(ways[apart > 1e-6][:LIES], start=1)}
+
+
+def told_apart(memory: Memory, some: list[tuple[dict, float, str]], lies: Mapping[tuple[str, str], list[float]]) -> list[tuple[dict, float, str]]:
+    """The phrases with what kind of purpose each serves, whatever they were asked about with."""
+    kinds = {cue: placed(memory, cue, lies) for cue in {r["cue"] for r, *_ in some}}
+    seen = {id(r): r if not serves(r) else {**r, "clues": {c: v for c, v in r["clues"].items() if not c.startswith("lies ")} | kinds[r["cue"]]} for r, *_ in some}
+    return [(seen[id(r)], mark, judge) for r, mark, judge in some]
+
+
+def serves(r: Mapping) -> bool:
+    """Whether a phrase serves a purpose and is no thing made better."""
+    return r["way"].startswith("goal ")
+
+
 def learn(memory: Memory, folder: Path) -> tuple[list[tuple[str, str, str, float]], list[tuple[str, str, list[float]]]]:
     """The weights of the clues and frames, and the tastes. How strict a judge is belongs to the judge. So each has a start of its own, and the
     engine gets what is between them."""
     import numpy as np
 
     out, tastes = [], []
+    lies = directions(memory, {r["cue"] for r, *_ in rows("improve", folder, "sense") if serves(r)})
     for kind in MAKERS:
         for what in ("sense", "worth"):
-            some = rows(kind, folder, what)
+            some = told_apart(memory, rows(kind, folder, what), lies)
             cost = columns(some)
             names, costs = list(cost), np.array([*cost.values(), *[TASTE] * len(memory.nothing[0])])
             x, y = np.hstack([table(some, names), meant(memory, some)]), np.array([m for _, m, _ in some])
@@ -306,7 +334,7 @@ def learn(memory: Memory, folder: Path) -> tuple[list[tuple[str, str, str, float
             weights = fit(x, y, costs).tolist()
             out += [(kind, what, n, w) for n, w in zip(names, weights) if abs(w) >= 0.005 and not n.startswith("@")]
             tastes.append((kind, what, weights[len(names):]))
-    return out, tastes
+    return out, tastes + [(*name, of) for name, of in lies.items()]
 
 
 def main() -> int:

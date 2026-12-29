@@ -664,6 +664,23 @@ def test_people_are_brought_to_do_it_themselves(world_file, alter):
     assert not {way for way, _ in improve.MOVES} - {way.removeprefix("goal ") for way in ways}
 
 
+def test_what_kind_of_purpose_it_is_is_told_with_every_answer(world, monkeypatch):
+    """Whether somebody is to be helped, and where the purpose lies on the way from a middle to what other purposes are about."""
+    from brain.calc.creative import improve
+
+    def lies(purpose):
+        return {(m.clues["help"], round(m.clues["lies 1"], 6)) for m in kinds.MAKERS["improve"](world, purpose, random.Random(0))}
+
+    of = [list(world.vector(world.ids[w])) for w in ("litter", "elephant")]
+    middle, way = [math.fsum(v) / 2 for v in zip(*of)], [a - b for a, b in zip(*of)]
+    monkeypatch.setattr(phrases, "TASTES", {("purposes", "middle"): middle, ("purposes", "lies 1"): way})
+    half = round(math.sumprod(way, way) / 2, 6)
+    assert lies("Develop ideas to reduce litter.") == {(0.0, half)} and improve.placed(world, "Help people find an elephant.", phrases.TASTES)["help"] == 1.0
+    assert improve.placed(world, "Think of ways to reduce litter for elephants.", phrases.TASTES)["lies 1"] < half
+    assert improve.placed(world, "Think of ways to reduce litter.", {}) == {"help": 0.0} and improve.placed(world, "do it", phrases.TASTES) == {"help": 0.0}
+    assert not {"help", "lies 1"} & {c for m in kinds.MAKERS["improve"](world, "umbrella", random.Random(0)) for c in m.clues}  # a thing is no purpose
+
+
 def test_a_few_of_what_would_serve_any_purpose_come_to_mind_by_chance(world):
     any_ = {f"goal {way}": frame.format(do="help nurses open umbrellas") for way, frame in improve.WHATEVER}
     drawn = [{x.way: x.text for x in made(world, "improve", "Help nurses open umbrellas.", seed) if x.way in any_} for seed in range(12)]

@@ -276,6 +276,17 @@ def test_the_phrases_for_the_raters_come_with_their_frame_and_clues(folder):
     assert better and all("change a" in q for q in better)
 
 
+def test_where_purposes_lie_is_learned_from_those_that_were_practiced_on(world_file):
+    memory, purposes = Memory(world_file), ["Reduce litter in parks.", "Protect elephants.", "Clean the closet.", "Help the king."]
+    lies = learn_frames.directions(memory, purposes)
+    assert ("purposes", "middle") in lies and 1 <= len(lies) - 1 <= 3 and learn_frames.directions(memory, []) == {}
+    at = np.array([[v for c, v in learn_frames.placed(memory, p, lies).items() if c != "help"] for p in purposes])
+    assert abs(at.sum(axis=0)).max() < 1e-6 and (np.ptp(at, axis=0) > 0).all()  # they lie around their middle
+    rows = [({"way": way, "cue": purposes[3], "clues": {"fit": 0.5, "lies 1": 9.0, "lies 77": 9.0}}, 0.7, "one") for way in ("goal robot", "with")]
+    told, thing = (r for r, _, _ in learn_frames.told_apart(memory, rows, lies))
+    assert told["clues"] == {"fit": 0.5} | learn_frames.placed(memory, purposes[3], lies) and told["clues"]["help"] == 1.0 and thing is rows[1][0]
+
+
 def test_a_frame_that_makes_no_sense_is_learned_as_that(folder, world_file, capsys):
     asked, rng = json.loads((folder / "sense.json").read_text()), random.Random(0)
     way = {(r["cue"], r["text"]): r["way"] for r in json.loads((folder / "ask.json").read_text())}
@@ -297,7 +308,8 @@ def test_a_meaning_that_makes_no_sense_wherever_it_comes_up_is_learned_as_a_tast
     (folder / "sense.homely.json").write_text(json.dumps([[k, q, a, -3.0 if beastly(q, a) else 3.0] for k, q, a in asked]))
     (folder / "original.published.json").write_text(json.dumps([[*a, 1 + len(a[2]) % 4] for a in json.loads((folder / "original.json").read_text())]))
     tastes = {(kind, what): of for kind, what, of in learn_frames.learn(memory, folder)[1]}
-    assert set(tastes) == {(kind, what) for kind in MAKERS for what in ("sense", "worth")} and {len(of) for of in tastes.values()} == {5}
+    assert {(kind, what) for kind, what in tastes if kind != "purposes"} == {(kind, what) for kind in MAKERS for what in ("sense", "worth")} and {len(of) for of in tastes.values()} == {5}
+    assert [what for kind, what in tastes if kind == "purposes"] == ["middle"]  # with a single purpose there is nothing to tell apart
     for kind in ("so", "next", "whatif", "why"):
         assert max(likes(tastes[kind, "sense"], w) for w in ("cat", "elephant", "whale")) < min(likes(tastes[kind, "sense"], w) for w in ("umbrella", "bicycle", "bed", "teapot")) - 1
 

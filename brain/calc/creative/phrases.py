@@ -60,7 +60,8 @@ def learned(path=LISTS / "frames.tsv") -> dict[tuple[str, str], dict[str, float]
 
 
 def tasted(path=LISTS / "tastes.tsv") -> dict[tuple[str, str], Vector]:
-    """(kind, "sense" or "worth") -> how much every direction of meaning speaks for an answer whose words lie in it."""
+    """(kind, "sense" or "worth") -> how much every direction of meaning speaks for an answer whose words lie in it. And what tells one purpose
+    from another (`improve.placed`)."""
     out = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():

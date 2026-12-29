@@ -8,18 +8,20 @@ volunteers in odd clothes, or by a thing that talks, flies or has a brain of its
 brought to do it themselves, by a game, a song or a contest (`brought_to`, source: design). Or others are set to look for a way, which serves
 any purpose there is, so that only a few of those come to mind (`whatever`, source: design). Or a deed that would serve it is taken over from
 where it is done already, as salt melts ice; that deed may also be done to what brings the trouble about. And what is to be stopped sets off
-an alarm.
+an alarm. Which of all that makes sense depends on the purpose: a genie may help somebody up the stairs, and is no answer to the traffic of
+a big city (`placed`).
 """
 
+import math
 import random
 import re
-from collections.abc import Collection, Iterator, Sequence
+from collections.abc import Collection, Iterator, Mapping, Sequence
 from functools import lru_cache
 from itertools import pairwise
 
-from brain.calc.creative import uses
+from brain.calc.creative import phrases, uses
 from brain.calc.creative.forms import an, does, doing, many
-from brain.calc.creative.memory import PERSON, Memory
+from brain.calc.creative.memory import PERSON, Memory, Vector
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NATURE, OWN, PLANT, STUFF, WEATHER, acts, animals, around, big, cast, clean, countable, far, heads, known, lookalikes, more, named, noun, one, plain,
                                        root, some, tales, tied, with_it)
@@ -45,6 +47,7 @@ MOVERS = frozenset("help make encourage get motivate teach let allow enable pers
 DEEDS = {"use": "use", "reuse": "reuse", "consumption": "consume", "purchase": "buy", "waste": "waste", "sale": "buy"}  # and what a purpose may call such a deed
 COMMON = frozenset("use find get take give go come keep put work start try make have do help need want".split())  # what everybody does with anything, of which the memory tells nothing
 ANY = 4  # so many of the frames that would serve any purpose come to mind
+PURPOSES, MIDDLE = "purposes", "middle"  # what `tastes.tsv` calls the directions in which purposes differ, and where they start from
 FORMS = 5  # so many forms of what serves a purpose are thought of, those that have most to do with it
 TOLD, TELLING = 0.6, 6  # what serves a purpose at least so surely tells how it is served, and so many deeds of that kind are thought of
 SERVING = 0.7  # to scrub is as near to cleaning as this, and to guide somebody to helping them
@@ -384,6 +387,17 @@ def for_them(memory: Memory, text: str, about: Collection[int], rng: random.Rand
                 yield "senses", f"{one(memory, i)} that {'turn' if countable(memory, i) == 'many' else 'turns'} {of} into {into}", (i, *known(memory, (of.split(" ")[-1], into))), {"near": max(0.0, near[of])}
 
 
+def placed(memory: Memory, text: str, tastes: Mapping[tuple[str, str], Vector]) -> dict[str, float]:
+    """What kind of purpose it is: whether somebody is to be helped, and where its meaning lies in the few directions in which the purposes
+    that were practiced on differ most."""
+    whole = aim(text)
+    out, of = {"help": float(whole.startswith("help "))}, phrases.meanings(memory, whole)
+    if of and (middle := tastes.get((PURPOSES, MIDDLE))):
+        apart = [math.fsum(v) / len(of) - m for *v, m in zip(*of, middle)]
+        out |= {what: math.sumprod(way, apart) for (kind, what), way in tastes.items() if kind == PURPOSES and what != MIDDLE}
+    return out
+
+
 def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     things, happens = purpose(memory, text)
     near: dict[int, float] = {}
@@ -405,8 +419,9 @@ def invented(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     out: list[Made] = []
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
-        out.append(Made(clean(said), "goal " + way, tuple(parts), max(1e-6, strong), clues))
+        out.append(Made(clean(said), "goal " + way, tuple(parts), max(1e-6, strong), clues | kind))
 
+    kind = placed(memory, text, phrases.TASTES)
     beasts, helpers, beings, written = animals(memory), known(memory, named("helpers")), tales(memory), {noun(memory, w): w for w in tokens(text)}
     posts = [i for i in rank if memory.cat[i] == ARTIFACT and countable(memory, i) == "one"][:8]  # things that could tell or do something there
     asked, whole = wanted(memory, text), aim(text)
