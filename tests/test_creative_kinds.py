@@ -1125,8 +1125,14 @@ def test_words_of_the_question_are_no_sign_that_two_answers_are_alike(world, mon
     assert phrases.shared(one, other) == 4 / 6 and phrases.shared(one, other, asked) == 2 / 4
     monkeypatch.setattr(phrases, "WEIGHTS", {})  # everything weighs 0.5
     two = [Made(f"a {beast} that reduces the litter in parks by howling", "f", (world.ids[beast],), 1.0) for beast in ("kite", "crow")]
-    mind = Mind(reach=10**9, strict=0.35, hold=0.5)
+    mind = Mind(reach=10**9, strict=0.3, hold=0.5)
     assert len(phrases.imagine(world, "so", two, mind)) == 1 and len(phrases.imagine(world, "so", two, mind, question="Reduce the litter in parks.")) == 2
+
+
+def test_a_second_answer_in_the_same_form_has_to_make_more_sense(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("so", "sense"): {"sure": 1.0}, ("so", "worth"): {"": 60.0}})  # all are original, and as sure as their clue says
+    said = lambda *sure: [a.text for a in phrases.imagine(world, "so", [Made(text, way, (), 1.0, {"sure": x}) for (text, way), x in zip((("a hill", "f"), ("the king", "f"), ("my teapot", "g")), sure)], think.IDEAL["so"], enough=2)]
+    assert set(said(2.0, 1.9, 1.7)) == {"a hill", "my teapot"} and set(said(2.0, 1.9, 0.6)) == {"a hill", "the king"}  # who is no worse in another form comes first
 
 
 def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monkeypatch):

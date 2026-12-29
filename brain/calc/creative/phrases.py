@@ -23,6 +23,7 @@ from brain.calc.creative.words import GRAMMAR, LISTS, singulars, tokens
 
 AGAIN = 0.8  # what has so many of its words from another is the same idea said again
 FORM = 0.7  # what is said in the same form is alike by at least so much, whatever it is about
+SURER = 0.25  # and has to make the more sense for it, as if it were by this much the same idea again
 PLAIN = 0.5  # what an answer is worth that makes sense and is no more original than people's; who is more original is worth all
 
 
@@ -132,7 +133,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
         mind = replace(mind, own=own)
     ways = dict((rng or random.Random(question)).sample(list(ways.items()), len(ways)))
     asked = words_of(question)
-    again = lambda a, b: float(shared(every[a].text, every[b].text, asked) >= AGAIN)
+    again = lambda a, b: 1.0 if shared(every[a].text, every[b].text, asked) >= AGAIN else SURER * (every[a].way == every[b].way)
     sure, original = (lru_cache(maxsize=None)(lambda n, what=what: weighed(memory, kind, what, every[n], asked)) for what in ("sense", "worth"))
     task = Task(ways, lambda n: sure(n) * (PLAIN + (1.0 - PLAIN) * original(n)), again, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))
     found = think(task, mind, time, rng, enough, cut) if rng or enough is None else choosy(task, mind, enough, time, cut)
