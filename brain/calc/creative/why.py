@@ -6,7 +6,7 @@ caught or swallowed something or for somebody's sake; somebody needs it as somet
 who live there are paid for it or have been taught by a frog. Whoever is liked was one of them in an earlier life. And where one asks
 what something is for, it is a trap for mermaids or part of a giant map. What brings about a change of that kind
 (`brain/data/creative/stage.toml`), who could do so, what else is like that, what it is mistaken for, what an animal eats and what goes
-with a feeling comes from memory.
+with a feeling comes from memory. What would explain anything, as that a wizard was practicing, comes to mind a few times only.
 """
 
 import random
@@ -49,6 +49,8 @@ LIKED, LIKED_THING, MEANT_FOR = (tuple(tuple(f.split(": ", 1)) for f in named(ke
 PURPOSE = re.compile(r"\bpurpose\b|\bwhat\b[^.!?]*\bfor\b[ ?]*$")  # one asks what it is for
 SERVING = frozenset(("needs", "somebody", "really somebody", "plan", "signal", "practice", "test", "trick"))  # of what lies behind anything odd this tells what it is for
 BEHIND = tuple(tuple(f.split(": ", 1)) for f in named("behind"))
+WHATEVER = ("spell", "reward", "hypnotized", "potion", *(way for way, _ in BEHIND))  # this would explain whatever is odd
+ANY = 4  # so many of those come to mind: what explains everything explains little
 FEELINGS = tuple(tuple(f.split(": ")) for f in named("feelings"))  # a feeling, and how it came about
 FELT = 0.3  # a feeling goes with a change by at least so much
 
@@ -450,4 +452,6 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return [*by_liking(memory, what, rng), *by_magic(memory, what)]
     if PURPOSE.search(text.lower()):
         return [*by_purpose(memory, what, rng), *(a for a in (*by_somebody(memory, what, rng), *by_anything(memory, what, rng)) if a.way in SERVING)]
-    return [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *(by_the_living(memory, what, rng) if what.living else ())]
+    ways = [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *(by_the_living(memory, what, rng) if what.living else ())]
+    come = frozenset(some(rng, WHATEVER, ANY))
+    return [a for a in ways if a.way in come or a.way not in WHATEVER]

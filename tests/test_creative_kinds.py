@@ -489,18 +489,34 @@ def test_a_deed_is_no_change_of_who_does_it(world):
     assert "swallowed" not in by_way(made(world, "why", "The nurse steals umbrellas."))
 
 
+@pytest.fixture
+def all_come(monkeypatch):
+    """Whatever would explain anything comes to mind."""
+    monkeypatch.setattr(why, "ANY", len(why.WHATEVER))
+
+
+@pytest.mark.usefixtures("all_come")
 def test_a_spell_may_be_on_anything_and_a_bet_is_lost_by_the_living_and_by_small_things(world):
     river, bicycles, nurse = (by_way(made(world, "why", text)) for text in ("The river has turned red.", "All the bicycles have vanished.", "The nurse howls."))
     assert all("spell" in ways for ways in (river, bicycles, nurse)) and "bet" not in river and "swallowed" not in river
     assert all(t.startswith("they have lost a bet with ") for t in bicycles["bet"]) and all(t.startswith("the nurse has lost a bet with ") for t in nurse["bet"])
 
 
+@pytest.mark.usefixtures("all_come")
 def test_a_wish_is_promised_to_the_living_for_what_they_do_or_never_do(world_file, alter):
     m = Memory(alter(world_file, "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
     ways = [by_way(made(m, "why", text)) for text in ("The nurse never sleeps.", "The river has turned red.")]
     assert "a wizard has promised them a wish for it" in ways[0]["reward"] and "reward" not in ways[1]
 
 
+def test_what_would_explain_anything_comes_to_mind_a_few_times_only(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
+    told = [set(by_way(made(m, "why", "The nurse never sleeps.", seed))) for seed in range(12)]
+    assert all(len(ways & set(why.WHATEVER)) == why.ANY < len(why.WHATEVER) for ways in told if {"order", "fear"} <= ways) and len(set(map(frozenset, told))) > 6
+    assert set().union(*told) >= set(why.WHATEVER) - {"test", "experiment"}  # nobody there invents anything
+
+
+@pytest.mark.usefixtures("all_come")
 def test_the_living_may_be_under_a_spell_of_their_own(world_file, alter):
     m = Memory(alter(world_file, "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
     cats, nurse, river = (by_way(made(m, "why", text)) for text in ("The cats never sleep.", "The nurse howls every night.", "The river has turned red."))
@@ -534,6 +550,7 @@ def test_one_who_never_does_it_is_spoken_of_as_one_and_as_somebody(world):
     ("gone wrong", r"a spell of an? (wizard|alien) has gone wrong"), ("mixed up", r"an? (wizard|alien) has mixed up two spells"),
     ("experiment", r"an experiment of an? inventor has gone wrong"), ("dust", r"an? (wizard|alien) has sprinkled magic dust on (it|them)"), ("wand", r"an? (wizard|alien) has touched (it|them) with a magic wand"),
 ])
+@pytest.mark.usefixtures("all_come")
 def test_what_may_lie_behind_anything_odd(world_file, alter, way, said):
     m = Memory(alter(world_file, "insert into word select 903, 'inventor', 1, 18, 3.0, 4.5, vec from word where text = 'nurse'", "insert into word select 904, 'wizard', 1, 18, 3.0, 4.5, vec from word where text = 'king'"))
     for odd in ("The moon is huge.", "The cats never sleep."):
