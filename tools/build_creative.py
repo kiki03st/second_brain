@@ -623,8 +623,8 @@ def agreed(marks: Sequence[Sequence[float]]) -> list[float]:
     for k in range(1, max(map(len, marks))):
         slope, start = statistics.linear_regression(*zip(*((m[0], m[k]) for m in marks if len(m) > k)))
         columns.append([m[k] if len(m) > k else start + slope * m[0] for m in marks])
-    scaled = [[(y - statistics.fmean(column)) / (statistics.pstdev(column) or 1.0) for y in column] for column in columns]
-    mean = [statistics.fmean(x) for x in zip(*scaled)]
+    spreads = [(statistics.fmean(column), statistics.pstdev(column) or 1.0) for column in columns]
+    mean = [statistics.fmean((y - middle) / wide for y, (middle, wide) in zip(row, spreads)) for row in zip(*columns)]
     spread = statistics.pstdev(mean) or 1.0
     return [x / spread for x in mean]
 
