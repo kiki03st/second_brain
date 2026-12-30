@@ -1,0 +1,137 @@
+"""What one could do about a problem of daily life: "Your neighbor plays the drums every night" … "record it and play it back at noon",
+"learn the drums as well and found a band".
+
+What people do after such a thing has happened comes from what they told of it (`needs.tsv`), and what serves a purpose from what they say
+things are there for. What is missing is stood in for, borrowed, swapped or made. What is to be done is done by somebody whose trade is near
+to it, by an animal that is trained for it, or for a reward. Who makes trouble is asked over, written to, bet with, joined or swapped places
+with, and what went wrong is passed off as art. These frames are by hand (source: design), in the tables `solve_` of `stage.toml`. Where
+others are to be brought to do something it is a purpose, and what serves one is thought of in `improve.py`.
+"""
+
+import random
+from collections.abc import Callable
+from functools import lru_cache
+
+from brain.calc.creative import improve, needed, uses
+from brain.calc.creative.forms import did, does, doing
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.phrases import Made
+from brain.calc.creative.scene import Deed, Scene, read
+from brain.calc.creative.slots import Fill, filled, frames, listed, meant
+from brain.calc.creative.stage import ARTIFACT, BUILT, PLACE, animals, big, clean, far, known, more, named, one, plain, some, tied, workers
+from brain.calc.creative.think import IDEAL
+from brain.calc.creative.words import PERSONS, UNSAID, tokens
+
+FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "mishap", "any")}
+MISHAPS = frozenset(named("mishaps"))
+OURS = {"your": "their", "yourself": "themselves", "you": "them"}  # what somebody else does is theirs
+ABLE = 0.12  # whose trade is no nearer to it has nothing to do with it
+
+
+@lru_cache(maxsize=1024)
+def able(memory: Memory, about: tuple[int, ...]) -> tuple[tuple[float, int], ...]:
+    """Whose trade has most to do with it."""
+    of = [i for i in about if memory.vector(i) is not None]
+    got = ((max(0.0, sum(memory.near(w, i) for i in of) / len(of)), w) for w in workers(memory)) if of else ()
+    return tuple(sorted((x for x in got if x[0] > ABLE), key=lambda x: (-x[0], x[1]))[:12])
+
+
+def theirs(text: str) -> str:
+    return " ".join(OURS.get(w, w) for w in text.split())
+
+
+def who_troubles(scene: Scene) -> tuple[str, Deed] | None:
+    """Who else in it does something, and what: what they do again and again before what they did once."""
+    done = sorted((d for d in scene.deeds if not d.you), key=lambda d: (not d.often, d.what is None))
+    return (scene.people[0][0], done[0]) if scene.people and done else None
+
+
+def mishaps(memory: Memory, scene: Scene) -> tuple[Deed, ...]:
+    """What went wrong: a cup is broken, a train is missed."""
+    return tuple(d for d in scene.deeds if d.verb in MISHAPS and d.what is not None and (d.you or not scene.people))
+
+
+def by_what_people_do(memory: Memory, scene: Scene, put: Callable[..., None]) -> None:
+    for d in mishaps(memory, scene):
+        for b in needed.beside(memory, "then", d.verb, memory.texts[d.what]):
+            if b.own >= 0.5 and b.near > 0.1 and len(b.act.split()) > 1:
+                put("people do", b.act, meant(memory, b.act), 0.2 + 0.6 * b.sure, **b.clues)
+
+
+def by_missing(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
+    """What could do instead of what is missing, and how to come by it."""
+    at_hand = [Fill(one(memory, i), (i,)) for i in (*(i for i in scene.things if plain(memory, i) and not big(memory, i)), *known(memory, named("solve_gifts")))]
+    for x in [x for x in scene.missing if memory.conc[x] > 4 and memory.cat[x] != PLACE and memory.texts[x].split(" ")[-1] not in BUILT and memory.texts[x] not in PERSONS][:2]:
+        it = Fill(one(memory, x), (x,))
+        for sure, i in needed.stand_ins(memory, x)[:10]:
+            put("instead", f"use {one(memory, i)} as {it.said}", (i, x), 0.2 + 0.8 * sure, works=sure, new=uses.worth(memory, i, x) if i in memory.things else 0.0)
+        stuff = [Fill(s, i, {"near": max((memory.near(j, x) for j in i), default=0.0)}) for s in named("made_of") if (i := known(memory, [s]))] if memory.cat[x] == ARTIFACT else []
+        filled(FRAMES["missing"], rng, {"it": [it], "its": [Fill(memory.texts[x], (x,))], "stuff": stuff, "good": at_hand}, put)
+
+
+def by_goal(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
+    """Who or what could do what is wanted."""
+    goal = next((g for g in scene.goals if g.split()[0] not in improve.MOVERS), "")
+    about = meant(memory, goal)
+    if not about:
+        return
+    first, _, rest = goal.partition(" ")
+    name, x = improve.first_named(memory, tokens(rest))
+    near = lambda i: max((memory.near(i, a) for a in about), default=0.0)
+    for sure, i in needed.serving(memory, first, memory.texts[x] if x is not None else ""):
+        if i not in about and i not in scene.missing and memory.cat[i] == ARTIFACT and not big(memory, i):
+            put("serves", f"use {one(memory, i)}", (i,), 0.2 + 0.6 * sure, sure=sure, near=near(i))
+    trades = [(Fill(one(memory, w), (w,), {"able": s}), Fill(more(memory, w), (w,), {"able": s})) for s, w in able(memory, about)]
+    beasts = [(Fill(one(memory, b), (b,), tie), Fill(more(memory, b), (b,), tie)) for b in some(rng, animals(memory), 40) for tie in ({"tie": max((tied(memory, b, a) for a in about), default=0.0)},)]
+    pools = {"do": [Fill(goal, about[:2])], "does": [Fill(does(goal), about[:2])], "doing": [Fill(f"{doing(first)} {rest}".strip(), about[:2])], "trade": [a for a, _ in trades], "trades": [b for _, b in trades],
+             "beast": [a for a, _ in beasts], "beasts": [b for _, b in beasts], "treat": listed(memory, "solve_treats"), "good": [Fill(one(memory, i), (i,)) for i in known(memory, named("solve_gifts"))]}
+    filled(FRAMES["goal"], rng, pools, put, 4)
+
+
+def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
+    """How to get on with who makes the trouble."""
+    if (trouble := who_troubles(scene)) is None:
+        return
+    who, d = trouble
+    said = theirs(d.said) if d.what is not None else d.verb
+    rest = said.partition(" ")[2]
+    about = tuple(i for i in (memory.ids.get(d.verb), d.what) if i is not None)
+    pools = {"who": [Fill(who)], "do": [Fill(" ".join("your" if w == "their" else w for w in said.split()), about)], "they_do": [Fill(said, about)], "does": [Fill(does(said), about)], "did": [Fill(did(said), about)],
+             "doing": [Fill(f"{doing(d.verb)} {rest}".strip(), about)], "treat": listed(memory, "solve_treats"), "chore": listed(memory, "solve_chores"),
+             "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in known(memory, named("beings"))],
+             "gift": [Fill(one(memory, i), (i,), {"near": max((memory.near(i, a) for a in about), default=0.0)}) for i in known(memory, named("solve_gifts"))]}
+    if d.what is not None:
+        pools |= {"thing": [Fill(memory.texts[d.what], (d.what,))], "things": [Fill(more(memory, d.what), (d.what,))]}
+    filled(FRAMES["people"], rng, pools, put)
+
+
+def by_mishap(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
+    """What to make of what is broken or spilled."""
+    for d in [d for d in mishaps(memory, scene) if plain(memory, d.what)][:1]:
+        x = d.what
+        pools = {"it": [Fill(memory.texts[x], (x,))], "being": [Fill(one(memory, i), (i,)) for i in known(memory, named("beings"))], "did": [Fill(did(d.said), (x,))],
+                 "doing": [Fill(f"{doing(d.verb)} {d.said.partition(' ')[2]}".strip(), (x,))]}
+        filled(FRAMES["mishap"], rng, pools, put)
+        for idea in uses.imagine(memory, x, IDEAL["uses"], enough=6) if x in memory.things else ():
+            other = memory.ids[idea.thing]
+            sure = uses.sure(memory, x, other)
+            put("use it as", f"use the {memory.texts[x]} as {one(memory, other)} from now on", (other,), 0.6 * sure, works=sure, new=uses.worth(memory, x, other))
+
+
+def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
+    scene, out = read(memory, text), []
+
+    def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
+        out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))
+
+    if move := next((g for g in scene.goals if g.split()[0] in improve.MOVERS), ""):
+        out += improve.made(memory, move, rng)
+    by_what_people_do(memory, scene, put)
+    by_missing(memory, scene, put, rng)
+    by_goal(memory, scene, put, rng)
+    by_people(memory, scene, put, rng)
+    by_mishap(memory, scene, put, rng)
+    about = [i for i in (*scene.things, *scene.missing) if plain(memory, i) and memory.texts[i] not in UNSAID]
+    pools = {"thing": [Fill(memory.texts[i], (i,)) for i in about], "things": [Fill(more(memory, i), (i,)) for i in about], "game": listed(memory, "solve_games"), "treat": listed(memory, "solve_treats")}
+    filled(FRAMES["any"], rng, pools, put, 2)
+    return out

@@ -17,7 +17,7 @@ from brain.calc.creative import uses
 from brain.calc.creative.forms import VERB, doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.stage import HARM, THE, countable, counted, known, more, named, noun, one, plain, props, root, some
-from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID
+from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID, tokens
 
 KIN = 0.72  # what is so near in meaning and of the same kind is needed for the same: a bike for a bicycle
 MANY = 24  # so many purposes of a thing come to mind
@@ -30,6 +30,7 @@ SAID = 3  # so many tell of it, and it is sure
 ITS_OWN = 0.4  # what goes with nearly every deed says nothing of this one
 FAR = 0.15  # what is no nearer to it in meaning is a purpose of something else that has the name
 SMALL = 0.25  # what stands in for a thing has to be so near in meaning
+SERVING = 16  # so many things are thought of that could serve a deed
 STANDING = 14  # so many things are thought of that could stand in for what is gone
 SPARED = re.compile(r"\b(?:no longer|not|never|nobody|no one|none|nothing|without|cannot|\w+n['’]t)\b(?: \w+){0,4} (?:need|needs|needed|needing|require|requires|required|have to|has to|had to|having to)\b|\bno (?:more )?need\b|\b(?:unnecessary|needless|superfluous)\b")
 THEIRS = {"yourself": "themselves", "yourselves": "themselves", "oneself": "themselves", "your": "their", "one's": "their", "you": "them", "my": "their", "our": "their", "himself": "themselves", "herself": "themselves",
@@ -145,6 +146,36 @@ def takes(memory: Memory, verb: str, what: str = "") -> tuple[tuple[float, int],
         if n and near > SMALL:
             got[i] = min(1.0, (n + 1) / 4) * min(1.0, near / 0.5)
     return tuple(sorted(((w, i) for i, w in got.items()), key=lambda x: (-x[0], x[1])))[:12]
+
+
+@lru_cache(maxsize=2)
+def told_uses(memory: Memory) -> dict[str, tuple[tuple[int, tuple[str, ...]], ...]]:
+    """What people say things are there for, by what one does with them: reach, a stool, high cupboards."""
+    out: dict[str, list[tuple[int, tuple[str, ...]]]] = {}
+    for i, text in memory.db.execute("select word, text from use order by word, text"):
+        said = [w for w in tokens(text) if w != "to"]
+        verb = next(iter(said), "")
+        if not verb or (v := root(memory, verb)) is None:
+            continue
+        out.setdefault(memory.texts[v], []).append((i, tuple(w for w in said[1:] if w not in GRAMMAR)))
+    return {verb: tuple(rows) for verb, rows in out.items()}
+
+
+@lru_cache(maxsize=4096)
+def serving(memory: Memory, verb: str, what: str = "") -> tuple[tuple[float, int], ...]:
+    """What could be used to do it, the surest first: what one needs for it, and what people say is there for that or for something like it."""
+    got = {i: w for w, i in takes(memory, verb, what)}
+    to = noun(memory, what.split(" ")[-1]) if what else None
+    said: dict[int, list[float]] = {}
+    for i, rest in told_uses(memory).get(verb, ()):
+        if not plain(memory, i) or memory.texts[i] in (verb, what):
+            continue
+        own = max((1.0 if j == to else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.3 if not rest else 0.0) if to is not None else 0.6
+        said.setdefault(i, []).append(own)
+    for i, owns in said.items():
+        near = max((max(0.0, memory.near(i, j)) for j in known(memory, (verb, what))), default=0.0)
+        got[i] = max(got.get(i, 0.0), min(1.0, max(owns) + 0.1 * (len(owns) - 1)) * min(1.0, 0.3 + near))
+    return tuple(sorted(((w, i) for i, w in got.items() if w > 0.1), key=lambda x: (-x[0], x[1])))[:SERVING]
 
 
 @lru_cache(maxsize=8)

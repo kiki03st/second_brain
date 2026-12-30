@@ -1,0 +1,47 @@
+"""The good side of something bad: "you missed the last bus" … "finally a walk under the stars".
+
+What it gives time for comes from what people do in their free time, what one needs then from what they told of it (`needs.tsv`). Whom one
+gets to know is whose trade is near to it. The frames are by hand (source: design), in the table `bright` of `stage.toml`: a story to tell,
+something new to buy, what one need not do any more, who is glad of it, that it could have been worse, and what one learns by it.
+"""
+
+import random
+
+from brain.calc.creative.forms import doing
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.phrases import Made
+from brain.calc.creative.scene import read
+from brain.calc.creative.slots import Fill, filled, frames, listed, meant
+from brain.calc.creative.solve import able
+from brain.calc.creative.stage import ARTIFACT, acts, animals, clean, far, known, more, named, one, plain, some, tied, with_it
+from brain.calc.creative.words import PERSONS, UNSAID
+
+FRAMES = frames("bright")
+MINE = {"their": "my", "them": "me", "themselves": "myself", "your": "my", "you": "me", "yourself": "myself", "somebody's": "a friend's"}
+
+
+def mine(act: str) -> str:
+    """Said of oneself: "walk their dog" is "walk my dog"."""
+    return " ".join(MINE.get(w, w) for w in act.split())
+
+
+def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
+    scene, out = read(memory, text), []
+    about = tuple(i for i in (*scene.missing, *scene.things) if memory.conc[i] > 3.5 and memory.texts[i] not in PERSONS | UNSAID)
+    owned = [i for i in about if plain(memory, i) and memory.cat[i] == ARTIFACT]
+    free = memory.deeds("leisure", "")
+    top = max(free.values(), default=1.0)
+    ties = {b: max((tied(memory, b, a) for a in about), default=0.0) for b in animals(memory)}
+    deeds = [mine(d.said) for d in scene.deeds if d.what is not None and d.you]
+    pools = {
+        "leisure": [Fill(mine(act), meant(memory, act), {"sure": n / top}) for act, n in free.items()], "a_leisure": [Fill(f"{doing(act.split()[0])} {mine(act).partition(' ')[2]}".strip(), meant(memory, act), {"sure": n / top}) for act, n in free.items()],
+        "new": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in owned], "a_new": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in owned],
+        "trade": [Fill(one(memory, w), (w,), {"able": s}) for s, w in able(memory, about)[:6]],
+        "chore": [Fill(with_it(act, more(memory, i)), (i,), {"sure": w}) for i in about for w, act in acts(memory, i)[:6]],
+        "glad": [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:10]],
+        "treat": listed(memory, "solve_treats"), "worse": listed(memory, "bright_worse"), "virtue": listed(memory, "bright_virtues"), "who": listed(memory, "bright_who"),
+        "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in some(rng, known(memory, named("beings")), 8)],
+        "again": [Fill(act, meant(memory, act)) for act in deeds],
+    }
+    filled(FRAMES, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 5)
+    return out

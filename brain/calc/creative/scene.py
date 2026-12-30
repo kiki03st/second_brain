@@ -1,0 +1,168 @@
+"""What a situation holds that is told in a few sentences: "You want to reach a book on the top shelf, but your ladder is broken." wants to
+reach the book and has no ladder.
+
+By rules (source: design). What is wanted stands after "want to", "how could you" or "ways to". What is missing stands after "without" or
+"forgot", or before "is broken". Who else is in it is told of as "your roommate", "a neighbor" or by a name. A deed is a verb and what it is
+done to, said of you or of somebody else, and what is said not to be done is none.
+"""
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+from brain.calc.creative.forms import VERB
+from brain.calc.creative.memory import PERSON, Memory
+from brain.calc.creative.stage import OWN, TIME, heads, noun, root
+from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
+
+WORD = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z]+)*")
+CLAUSE = re.compile(r"[.!?;:]\s*|,\s*(?:but|and|so|because|when|while|yet|then)?\s*|\s+(?:but|because|while|although|so that|and then|when|until|after|before)\s+|\s+and\s+(?=(?:you|he|she|they|it|your|the|his|her|their)\b)")
+WANTS = re.compile(r"\b(?:want|wants|wanted|need|needs|needed|have|has|had|like|love|wish|try|tries|tried|trying|plan|plans|planned|hope|hopes|supposed|about|promised|going|decide|decided|asked|able) to (?!be (?:a|an|the)\b)(?P<goal>[^.,;?!]+)", re.I)
+ASKS = re.compile(r"\b(?:how (?:else )?(?:can|could|do|would|might|will|should) (?:you|i|we|one|people|somebody|someone|they)|(?:ways?|ideas?|suggestions?|proposals?|solutions?)(?: \w+){0,4}? (?:to|how to|for)|what (?:else )?(?:can|could|would|should) "
+                  r"(?:you|i|we|one) (?:do|use|try)(?: \w+){0,3}? (?:to|so that you(?: can)?)|in order to) (?P<goal>[^.,;?!]+)", re.I)
+ASKED = re.compile(r"^\s*(?:please )?(?:name|list|give|find|think of|come up with|suggest)\b[^.?!]*?\b(?:to|how|for|of)\b", re.I)  # the request itself
+STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there))\b.*$", re.I)
+OF_IT = r"(?:the |a |an |any |your |my |our |his |her |their |some |enough |own |right |proper |only |last |old |new |little |more )*"
+MISSING = [re.compile(way, re.I) for way in (
+    rf"\bwithout (?:using |having )?{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)", rf"\b(?:forgot|forget|forgotten|lost|misplaced|lack|lacks|miss|left) {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
+    rf"\b(?:have|has|had|got|there (?:is|are|was|were)|is|are) no (?:more )?{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)", rf"\b(?:do not|don't|does not|doesn't|did not|didn't|cannot|can't|could not|couldn't) (?:have|find|get|own|afford|bring|see) {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
+    rf"\b(?:run|ran|is|are|be) out of {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
+    rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:is|are|was|were|has|have|got|gets|suddenly|just|has just|have just)(?: \w+)? ?(?:broken|broke|missing|gone|lost|stolen|empty|torn|dead|flat|out of order|disappeared|vanished|died|failed|closed|stopped working)\b",
+    rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:broke|breaks|doesn't work|does not work|won't start|isn't working|is not working|stopped working|died|ran out|tore|went out)\b",
+)]
+NOT = frozenset("not no never without cannot nobody nothing hardly neither nor".split())
+ALWAYS = frozenset("always never often keeps constantly every sometimes frequently usually".split())
+BEFORE_VERB = frozenset("i you he she they we to can could will would must should may might did does do".split())
+IN = frozenset("in on at under behind near inside above below between".split())  # "in its place lies a coin" tells of no deed
+YOU, THEY = frozenset(("you", "i", "we")), frozenset(("he", "she", "they"))
+SAID = frozenset("want need have wish try plan hope be do go come let seem think know feel say start begin decide lie stand sit".split())  # what tells little of a deed
+ONLY_WITH = frozenset("like love get keep tell ask stop make take give put leave".split())  # and what does so only with what it is done to
+NEAR = 5  # so many words at most stand between a verb and what it is done to
+FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher classmate brother sister mother father parent son daughter child kid baby cousin uncle aunt grandmother grandfather grandparent partner husband wife boyfriend girlfriend "
+                 "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
+
+
+@dataclass(frozen=True)
+class Deed:
+    verb: str
+    what: int | None  # what it is done to
+    said: str  # as it was told: "steal pizza"
+    word: str  # the form of the verb that stands there
+    you: bool  # done by you and not by somebody else
+    often: bool  # again and again
+
+
+@dataclass(frozen=True)
+class Scene:
+    goals: tuple[str, ...]  # what is wanted, "reach the book", the last that is asked for first
+    missing: tuple[int, ...]  # what is not there, or is broken
+    people: tuple[tuple[str, int | None], ...]  # who else is in it, as one calls them: "your roommate"
+    things: tuple[int, ...]  # what else is named
+    deeds: tuple[Deed, ...]
+
+
+def spoken(text: str) -> list[str]:
+    """The words as they are said, "grandmother's" as one of them."""
+    return [w.lower().replace("’", "'") for w in WORD.findall(text)]
+
+
+def wanted(text: str) -> tuple[str, ...]:
+    """What is asked for or wished, in the words of who tells it."""
+    found = [m["goal"] for m in ASKS.finditer(text)][::-1] + [m["goal"] for m in WANTS.finditer(text)]
+    said = (" ".join(STOPS.sub("", g).split()) for g in found)
+    return tuple(dict.fromkeys(g[0].lower() + g[1:] for g in said if g and g.split()[0].lower() not in ("be", "do", "have", "it", "this", "that", "solve", "go") or len(g.split()) > 2))
+
+
+def absent(memory: Memory, text: str) -> tuple[int, ...]:
+    """What there is none of, or what is of no use any more."""
+    out = []
+    for way in MISSING:
+        for m in way.finditer(text):
+            words = m["what"].lower().split()
+            if words[-1] in ("it", "he", "she", "they", "you", "i", "we", "there"):  # "in the morning it is gone"
+                continue
+            pair = memory.find(" ".join(words)) if len(words) > 1 else None
+            i = pair if pair is not None and memory.noun[pair] > 0.5 else next((i for w in (words if len(words) == 1 or words[1] in GRAMMAR else words[::-1]) if w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5), None)
+            if i is not None and memory.conc[i] > 2.5 and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID:
+                out.append(i)
+    return tuple(dict.fromkeys(out))
+
+
+def named_so(memory: Memory, name: str) -> bool:
+    """Is it nothing but a name? Lena is, Mango and Monday are not."""
+    i = memory.find(name.lower())
+    return i is None and name.lower() not in GRAMMAR and root(memory, name.lower()) is None
+
+
+def others(memory: Memory, text: str) -> tuple[tuple[str, int | None], ...]:
+    """Who else is told of: "your roommate", "a neighbor" as "the neighbor", or by a name."""
+    out: dict[str, int | None] = {}
+    first = {m[1] for m in re.finditer(r"(?:^|[.!?]\s+|\")([A-Z][a-z]{2,})\b(?=\s+(?:is|was|has|had|and|who|[a-z]+(?:s|ed))\b)", text)}  # a sentence begins with them
+    for name in dict.fromkeys(re.findall(r"\b[A-Z][a-z]{2,}\b", text)):
+        start = re.search(rf"(?:^|[.!?]\s+|\"){name}\b", text)
+        if (name in first if start else True) and named_so(memory, name) or re.search(rf"\b(?:named|called|friend|roommate|brother|sister|neighbor|colleague|coworker|boss|teacher) {name}\b", text):
+            out[name] = None
+    for m in re.finditer(r"\b(your|my|our|the|a|an) ((?:[a-z]+ )?[a-z]+['’]s?) ([a-z]+)\b", text.lower()):  # "the baker's daughter"
+        if (i := noun(memory, m[3])) is not None and memory.texts[i] in FOLK:
+            out[f"{'your' if m[1] in ('your', 'my', 'our') else 'the'} {m[2]} {m[3]}"] = i
+    words = [w for w in spoken(text) if not w.endswith(("'s", "s'"))]
+    for k, w in enumerate(words):
+        if w not in ("your", "my", "our", "the", "a", "an", "some", "another"):
+            continue
+        for word in words[k + 1 : k + 4]:
+            i = noun(memory, word) if word not in GRAMMAR else None
+            if i is None or memory.texts[i] in UNSAID or memory.texts[i] not in FOLK and (memory.cat[i] != PERSON or memory.noun[i] < 0.7 or memory.texts[i] in PERSONS or memory.conc[i] < 3.5):
+                continue
+            if i not in out.values():
+                out[f"{'your' if w in ('your', 'my', 'our') else 'the'} {word}"] = i
+            break
+    return tuple(out.items())
+
+
+def deeds(memory: Memory, text: str) -> tuple[Deed, ...]:
+    """Who does what to what. A verb is one that texts tell of as done by somebody or to something."""
+    out: list[Deed] = []
+    you = True
+    for clause in CLAUSE.split(text):
+        words = spoken(clause)
+        if not words or words[0] in IN:
+            continue
+        subject = next((w for w in words[:3] if w in YOU | THEY), None)
+        you = subject in YOU if subject else you if words[0] not in OWN.values() and words[0] not in ("the", "a", "an") else False
+        often = not ALWAYS.isdisjoint(words)
+        for k, w in enumerate(words):
+            verb = root(memory, w) if w not in GRAMMAR else None
+            before = words[k - 1] if k else ""
+            if verb is None or (name := memory.texts[verb]) in SAID or before in ("a", "an", "the", "its", "of", *OWN.values()):
+                continue
+            is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
+            if not is_verb or not (memory.deeds("feels", name) or memory.deeds("then", name) or memory.deeds("doer", name)) or any(b in NOT or b.endswith("n't") for b in words[:k]):
+                continue
+            what, said = done_to(memory, words[k + 1 : k + 1 + NEAR])
+            if what is None and name in ONLY_WITH:
+                continue
+            out.append(Deed(name, what, " ".join([name, *said]), w, you, often))
+    return tuple(dict.fromkeys(out))
+
+
+def done_to(memory: Memory, words: Sequence[str]) -> tuple[int | None, list[str]]:
+    """The first thing named after a verb, and the words up to it."""
+    for k, w in enumerate(words):
+        if w.endswith("'s"):
+            continue
+        i = noun(memory, w) if w not in GRAMMAR else None
+        follows = noun(memory, words[k + 1]) if k + 1 < len(words) and words[k + 1] not in GRAMMAR else None
+        if i is not None and memory.noun[i] > 0.55 and (follows is None or memory.noun[follows] < 0.55):
+            return i, list(words[: k + 1])
+        if w in ("to", "that", "who", "which", "and", "or") and k:
+            break
+    return None, []
+
+
+def read(memory: Memory, text: str) -> Scene:
+    people = others(memory, text)
+    who = {i for _, i in people}
+    missing, done = absent(memory, text), deeds(memory, text)
+    verbs = {noun(memory, d.word) for d in done}  # "leaves dirty cups" is about no leaf
+    things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] != PERSON and memory.texts[i] not in UNSAID)
+    return Scene(wanted(text), missing, people, things, done)

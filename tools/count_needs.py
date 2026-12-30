@@ -1,16 +1,19 @@
-"""Read what people need things for, what they do something for and what comes before and after it, for brain/data/creative/needs.tsv.
+"""Read what people need things for, what they do something for, what comes before and after it and how it feels, for brain/data/creative/needs.tsv.
 
     python tools/count_needs.py          needs pyarrow and the memory of `build_creative.py`
 
 ATOMIC 2020 holds what people said about some forty thousand things somebody does, "PersonX washes the dishes": what hinders it
-("PersonX is out of soap"), what is needed before ("to buy soap"), what it is done for ("to have a clean kitchen") and what comes
-after it ("dries their hands"). Out of that come five lists:
+("PersonX is out of soap"), what is needed before ("to buy soap"), what it is done for ("to have a clean kitchen"), what comes
+after it ("dries their hands"), and how they and others feel ("tired", "grateful"). Out of that come eight lists:
 
     needs    what one does with a thing and cannot do without it    soap              wash the dishes
     aims     what somebody does it for                              close window      keep warm
     then     what somebody does or wants to do after it             sneeze            wipe their nose
     led      what comes before it and makes somebody do it          run away          find a snake
     leisure  what is done for fun, to relax or to learn             (nothing)         go fishing
+    feels    how somebody feels who does it                         lose key          annoyed
+    felt     how somebody feels who has to do with a thing          exam              nervous
+    moves    what somebody does that others feel so about           amused            tell a joke
 
 What is done is said in its base form. "Their" and "they" is whoever does it, "somebody" anybody else. What names the thing itself is
 left out, nobody needs to be told that without soap one cannot buy soap. So is what is never said (brain/data/creative/unsaid.txt and
@@ -40,7 +43,7 @@ from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID
 
 TABLE = Path(__file__).resolve().parents[1] / "brain/data/creative/needs.tsv"
-NOTICE = "# Derived from ATOMIC 2020 (https://github.com/allenai/comet-atomic-2020, Hwang et al. 2021), which is licensed under CC-BY: what people need things for, what they do something for and what comes before and after it, counted.\n"
+NOTICE = "# Derived from ATOMIC 2020 (https://github.com/allenai/comet-atomic-2020, Hwang et al. 2021), which is licensed under CC-BY: what people need things for, what they do something for, what comes before and after it and how it feels, counted.\n"
 OF_IT = r"(?:the |a |an |any |our |your |their |his |her |its |my |some |enough |such |good |proper |sufficient |adequate |right |necessary |needed |working |own |more |anymore |another |new |extra |somebody's )*"
 THING = r"(?P<thing>[a-z-]+(?: [a-z-]+)?)"
 LACKING = [re.compile(way) for way in (  # ways to say that somebody has no soap
@@ -57,6 +60,9 @@ GETTING = re.compile(rf"^(?:to )?(?:have|get|buy|find|own|grab|obtain|bring|take
 BESIDE = frozenset("also really just finally always even quickly suddenly often usually never ever again already actually still simply too very soon now currently immediately".split())
 FIRST = frozenset("start begin decide want try love like need get have go keep be help learn hope plan continue".split())  # verbs that only say that somebody does what comes next
 FUN = re.compile(r"^(?:have (?:some |more |a lot of )?fun|have a good time|relax|unwind|enjoy .+|be (?:entertained|creative|active|adventurous|happy|relaxed)|learn .+|pass the time|get (?:some )?exercise|exercise|spend time .+|try something new)$")  # what makes a deed one of leisure
+MUCH = re.compile(r"^(?:(?:they|to|will|would|feels?|felt|feeling|gets?|getting|becomes?|is|are|be|being|very|really|so|too|a|an|little|bit|lot|extremely|incredibly|much|more|quite|sort of|kind of|like|sense of|also|about it|the) )+| (?:about it|now|too|also|again|because of it)$")  # what stands around the word for a feeling
+NO_FEELING = frozenset("none nothing one two fine ok okay normal neutral same different like used wanted needed heard dead rich poor smart smarter intelligent knowledgeable informed educated fast clean dirty wet full broke pretty attractive healthy sick ill good bad better great nice terrible horrible awful social popular productive successful efficient competent capable skilled talented important useful responsible helpful prepared ready involved included connected enjoy enjoying wanting".split())  # how somebody is, and not how they feel
+AT = frozenset(("at ease", "let down", "fed up", "out of control"))
 LONG = 7  # words of a deed at most
 MISSPELT = {"rid": "ride", "fee": "feed"}  # how ATOMIC writes "PersonX rides a bike" and "feeds the dog" when it puts them into the present
 FINITE = frozenset("is are was were has does did runs hurts gets feels goes becomes turns starts stops itches waters burns aches".split())  # what comes before one of them does it
@@ -158,6 +164,15 @@ class Plain:
         return f"{words[0]} {what}" if what else words[0]
 
 
+    def feeling(self, tail: str) -> str | None:
+        """How somebody feels: "nervous" of "They feel very nervous." None where it is no one word for that."""
+        said = MUCH.sub("", told(tail)).strip()
+        i = self.memory.ids.get(said)
+        if i is None or said in UNSAID or said in PEOPLES or said in PERSONS or said in NO_FEELING or " " in said and said not in AT:
+            return None
+        return said if self.memory.noun[i] < 0.6 or self.memory.cat[i] == stage.FEELING else None
+
+
 def lacking(tail: str, plain: Plain) -> str | None:
     """What somebody has not got, a thing or, where they cannot do something at all, the verb for it: "they can't swim"."""
     said = told(tail)
@@ -172,7 +187,19 @@ def count(said: Iterable[tuple[str, str, str]], plain: Plain) -> dict[tuple[str,
     """How many different phrases say what is needed for what, what is done for what, and what follows what."""
     seen: dict[tuple[str, str], dict[str, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
     for event, relation, tail in said:
-        if relation not in ("HinderedBy", "xNeed", "xIntent", "xEffect", "xWant") or (act := plain.deed(event)) is None:
+        if relation not in ("HinderedBy", "xNeed", "xIntent", "xEffect", "xWant", "xReact", "oReact") or (act := plain.deed(event)) is None:
+            continue
+        if relation in ("xReact", "oReact"):
+            if (feeling := plain.feeling(tail)) is None:
+                continue
+            if relation == "oReact":
+                if act.split()[0] not in EMPTY and not {"my", "me", "i"} & set(act.split()):
+                    seen["moves", feeling][WHEN.sub("", act)].add(event)
+                continue
+            for of in dict.fromkeys((plain.about(act), act.split()[0])):
+                seen["feels", of][feeling].add(event)
+            for thing in {plain.memory.texts[i] for w in act.split()[1:] if (i := plain.noun(w)) is not None and plain.memory.noun[i] > 0.6 and plain.memory.conc[i] > 2}:
+                seen["felt", thing][feeling].add(event)
             continue
         if relation in ("HinderedBy", "xNeed"):
             if relation == "HinderedBy":
@@ -205,7 +232,7 @@ def main() -> int:
     found = count(said("train"), Plain(Memory(args.memory)))
     lines = ("\t".join([kind, key, *(f"{what}:{n}" for what, n in sorted(by.items(), key=lambda x: (-x[1], x[0])))]) + "\n" for (kind, key), by in sorted(found.items()))
     args.out.write_text(NOTICE + "".join(lines), encoding="utf-8")
-    for kind in ("needs", "aims", "then", "led", "leisure"):
+    for kind in ("needs", "aims", "then", "led", "leisure", "feels", "felt", "moves"):
         some = [by for (k, _), by in found.items() if k == kind]
         print(f"{kind:6} {len(some)} words, {sum(map(len, some))} pairs, {sum(map(collections.Counter.total, some))} phrases")
     return 0
