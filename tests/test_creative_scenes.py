@@ -95,12 +95,12 @@ def test_the_same_luck_makes_the_same_and_another_makes_other_things(world, kind
 
 def test_every_place_of_a_frame_is_filled_by_its_maker():
     places = {
-        "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good"}, "solve_mishap": {"it", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
+        "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good"}, "solve_mishap": {"it", "small", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
         "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "combine": {"a", "b"},
         "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
-        "experiment": {"who", "x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
-        "title": {"who", "thing", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
-        "bright": {"leisure", "a_leisure", "new", "a_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
+        "experiment": {"who", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
+        "title": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
+        "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
         "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"},
     }
     for key, known in places.items():
@@ -134,8 +134,10 @@ def test_a_title_is_written_as_titles_are(world):
 
 def test_what_is_odd_there_is_asked_about_but_not_where_nobody_has_been(world):
     never = {way for way, _ in slots.frames("research_never")}
-    assert study.odd(world, KINDS["research"]) == ("sleep", True) and never & set(made(world, "research"))
-    assert study.odd(world, "You meet a cat that can open umbrellas.") == ("open umbrellas", False)
+    assert study.odd(world, KINDS["research"]) == ("sleep", True, None) and never & set(made(world, "research"))
+    cat = "You meet a cat that can open umbrellas."
+    assert study.odd(world, cat) == ("open umbrellas", False, world.ids["cat"])
+    assert not any(" there" in t for t in said(made(world, "research", cat)))  # no place is told of
     untouched = "You come to a castle that nobody has ever opened."
     assert study.odd(world, untouched) is None and not never & set(made(world, "research", untouched)) and not any("the people" in t for t in said(made(world, "research", untouched)))
 

@@ -28,6 +28,8 @@ NOUN_OF = dict(pair.split(" ") for pair in named("feel_nouns"))
 KINDS_OF = {name: adjective for adjective, name in reversed(NOUN_OF.items())} | {"laughter": "amused", "envy": "jealous", "astonishment": "surprised", "delight": "happy", "tears": "sad", "aggression": "angry"}
 FEW = 8  # so many images of a feeling are thought of
 SAME = {name.replace("_", " "): of for name, of in (pair.split(" ") for pair in named("feel_same"))}
+LIKENED = 0.3  # likened to it so often, it is half an image that everybody knows
+SICK = frozenset(named("feel_sick"))
 FEW_TOLD = 8.0  # what this many tell of a thing counts as much as what is told of everything
 LEAST = 0.15  # a feeling is named that is at least so likely beside the likeliest
 APART = 0.62  # two feelings nearer to each other than that are one twice
@@ -36,12 +38,23 @@ APART = 0.62  # two feelings nearer to each other than that are one twice
 @lru_cache(maxsize=512)
 def images(memory: Memory, feeling: int) -> tuple[tuple[float, int], ...]:
     """What the feeling is likened to in texts, and what a hand has put on a list of images."""
-    said = {i: w for i, w in liken.likened(memory, feeling).items() if plain(memory, i) or memory.conc[i] > 4 and memory.texts[i] not in UNSAID | PERSONS}
-    top = max(said.values(), default=1.0)
-    out = {i: 0.5 + 0.5 * w / top for i, w in sorted(said.items(), key=lambda x: (-x[1], x[0]))[: 2 * FEW]}
+    said: dict[int, float] = {}
+    for x, share in ((feeling, 1.0), *((i, 0.5) for i in akin(memory, feeling))):  # hardly anybody likens euphoria to anything, but joy
+        for i, w in liken.likened(memory, x).items():
+            if (plain(memory, i) or memory.conc[i] > 4 and memory.texts[i] not in UNSAID | PERSONS) and memory.texts[i] not in SICK:
+                said[i] = said.get(i, 0.0) + share * w
+    out = {i: w / (w + LIKENED) for i, w in sorted(said.items(), key=lambda x: (-x[1], x[0]))[: 2 * FEW]}
     for i in known(memory, named("feel_images")):
         out[i] = max(out.get(i, 0.0), 0.4 + 0.6 * max(0.0, memory.near(feeling, i)))
     return tuple(sorted(((w, i) for i, w in out.items() if i != feeling), key=lambda x: (-x[0], x[1])))
+
+
+def akin(memory: Memory, feeling: int) -> tuple[int, ...]:
+    """Other feelings that are nearly the same, by their names: joy for euphoria."""
+    name = memory.texts[feeling]
+    of = {n: SAME.get(n, n) for n in NOUN_OF}
+    mine = {of[n] for n, noun_ in NOUN_OF.items() if noun_ == name}
+    return tuple(dict.fromkeys(i for n, noun_ in NOUN_OF.items() if of[n] in mine and noun_ != name and (i := memory.ids.get(noun_)) is not None))
 
 
 def shares(memory: Memory, kind: str, of: str) -> dict[str, float]:

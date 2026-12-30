@@ -2,7 +2,8 @@
 
 What serves the purpose at all is what people need for it or say is there for it (`needed.serving`), and where they have told too little of it
 what is near to it in meaning. One of the two is that, or what could do
-as it by the judge of uses. The other holds it, lengthens it, moves it or lights it (the lists `joints_` of `stage.toml`, by hand, source: design),
+as it by the judge of uses. The other gives what the purpose calls for besides (`calls_`, `gives_`: something long where it is
+high, something with wheels where it is heavy) or holds it, lengthens it, moves it or lights it (`joints_`; all lists of `stage.toml`, by hand, source: design),
 or serves the same purpose in another way, as a towel and a hair dryer do.
 """
 
@@ -13,11 +14,14 @@ from brain.calc.creative import improve, needed, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.slots import Fill, filled, frames, meant
-from brain.calc.creative.stage import ARTIFACT, BUILT, FOOD, PLANT, STUFF, big, clean, known, named, one, plain, some
-from brain.calc.creative.words import tokens
+from brain.calc.creative.stage import ARTIFACT, BUILT, FOOD, PLANT, STUFF, big, clean, known, named, noun, one, plain, some
+from brain.calc.creative.words import GRAMMAR, tokens
 
 FRAMES = frames("combine")
 KEPT = dict(pair.split(" ") for pair in named("kept"))  # "keep the soup warm" is to warm it
+JOINED = frozenset(("with", "tied", "taped", "stuck", "hung"))
+CALLS = ("reach", "float", "roll", "hold", "see", "cover", "noise")
+PARTICLES = frozenset("up down out off away on in back together".split())
 CARRIED = (ARTIFACT, FOOD, PLANT, STUFF)
 TOOLS, STANDS = 8, 6  # so many tools are thought of, and so many things for each
 ALIKE = 0.62  # two things so near in meaning are one thing twice
@@ -30,10 +34,10 @@ def handy(memory: Memory, thing: int) -> bool:
 
 
 @lru_cache(maxsize=1024)
-def serving(memory: Memory, verb: str, what: str) -> tuple[tuple[float, int, int], ...]:
+def serving(memory: Memory, verb: str, what: str, about: tuple[int, ...] = ()) -> tuple[tuple[float, int, int], ...]:
     """What could serve it, how surely, and as what: a net, or a curtain as a net."""
     out: dict[int, tuple[float, int]] = {}
-    for sure, tool in [x for x in needed.serving(memory, verb, what) if handy(memory, x[1])][:TOOLS]:
+    for sure, tool in [x for x in needed.serving(memory, verb, what, about) if handy(memory, x[1])][:TOOLS]:
         out[tool] = max(out.get(tool, (0.0, tool)), (sure, tool))
         for w, i in [x for x in needed.stand_ins(memory, tool) if handy(memory, x[1])][:STANDS]:
             out[i] = max(out.get(i, (0.0, tool)), (sure * w, tool))
@@ -59,10 +63,14 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return []
     if words[0] == "keep" and (so := next((KEPT[w] for w in words[1:] if w in KEPT), None)) is not None:
         words = [so, *(w for w in words[1:] if w not in KEPT)]
+    if words[1:2] and words[1] in PARTICLES:  # "hang up a picture"
+        words = [words[0], *words[2:]]
     _, x = improve.first_named(memory, words[1:])
     about = meant(memory, text)
-    own = [(s, i, t) for s, i, t in serving(memory, words[0], memory.texts[x] if x is not None else "") if i not in about]
+    other = tuple(i for w in words[1:] if w not in GRAMMAR and (i := noun(memory, w)) is not None and i != x and memory.noun[i] > 0.6)
+    own = [(s, i, t) for s, i, t in serving(memory, words[0], memory.texts[x] if x is not None else "", other) if i not in about]
     joints = {way: [i for i in known(memory, named("joints_" + way)) if i not in about] for way, _ in FRAMES}
+    called = {i for key in CALLS if not set(words).isdisjoint(named("calls_" + key)) for i in known(memory, named("gives_" + key)) if i not in about}
     out: list[Made] = []
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
@@ -73,8 +81,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         new = uses.worth(memory, i, tool) if i != tool and i in memory.things else 0.0
         a = Fill(one(memory, i), (i,), {"sure": sure, "stands": float(i != tool), "new": new, "near": near(i)})
         for way, frame in some(rng, [f for f in FRAMES if f[0] == LOOSE or not big(memory, i)], 5):  # nobody hangs a stove from a kite
-            for j in some(rng, [j for j in joints[way] if j != i and memory.near(i, j) < ALIKE], 2):
-                b = Fill(one(memory, j), (j,), {"other": near(j), "tie": max(0.0, memory.near(i, j))})
+            with_it = [j for j in dict.fromkeys((*joints[way], *(called if way in JOINED else ()))) if j != i and memory.near(i, j) < ALIKE]
+            for j in dict.fromkeys((*some(rng, [j for j in with_it if j in called], 2), *some(rng, with_it, 1))):
+                b = Fill(one(memory, j), (j,), {"other": near(j), "tie": max(0.0, memory.near(i, j)), "helps": float(j in called)})
                 filled([(way, frame)], rng, {"a": [a], "b": [b]}, put, 1, 0.2 + 0.8 * sure)
     for n, (sure, i, tool) in enumerate(own):
         for other, j, tool_ in some(rng, own[n + 1 :], 3):

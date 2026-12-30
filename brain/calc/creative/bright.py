@@ -7,18 +7,34 @@ is no matter for a joke, an illness or an accident, there are others, in `bright
 """
 
 import random
+from functools import lru_cache
 
 from brain.calc.creative.forms import doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import grave, read, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
-from brain.calc.creative.solve import able
-from brain.calc.creative.stage import ARTIFACT, acts, animals, clean, far, known, more, named, one, plain, some, tied, with_it
+from brain.calc.creative.solve import MISHAPS, able
+from brain.calc.creative.stage import ARTIFACT, acts, animals, big, clean, far, known, more, named, one, plain, some, tied, with_it
 from brain.calc.creative.words import PERSONS, UNSAID
 
 FRAMES, GENTLE = frames("bright"), frames("bright_grave")
+CHORES = frozenset(named("bright_chores"))
+TIED = 0.2  # who has less to do with it is not glad of it
+FELT = frozenset("love like enjoy want need hate prefer appreciate have be".split())
+OFTEN, FEW = 12, 5  # so many tell of doing such a thing for fun, and nobody doubts it
 MINE = {"their": "my", "them": "me", "themselves": "myself", "your": "my", "you": "me", "yourself": "myself", "somebody's": "a friend's"}
+
+
+@lru_cache(maxsize=1)
+def fun(memory: Memory) -> tuple[tuple[str, float], ...]:
+    """What people do for fun, and how surely: what is of a kind with much else that they do for it, as all that one can play."""
+    told, kinds = memory.deeds("leisure", ""), {}
+    for act, n in told.items():
+        if act.split()[0] not in FELT:  # that they love books is nothing they go and do
+            kinds[act.split()[0]] = kinds.get(act.split()[0], 0.0) + n
+    least = min(FEW, max(kinds.values(), default=0.0))
+    return tuple((act, min(1.0, kinds[act.split()[0]] / OFTEN) * min(1.0, 0.4 + 0.2 * n)) for act, n in sorted(told.items()) if kinds.get(act.split()[0], 0.0) >= least)
 
 
 def mine(act: str) -> str:
@@ -31,17 +47,18 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     if unknown(memory, text):
         return out
     about = tuple(i for i in (*scene.missing, *scene.things) if memory.conc[i] > 3.5 and memory.texts[i] not in PERSONS | UNSAID)
-    owned = [i for i in about if plain(memory, i) and memory.cat[i] == ARTIFACT]
-    free = memory.deeds("leisure", "")
-    top = max(free.values(), default=1.0)
+    gone = {*scene.missing, *(d.what for d in scene.deeds if d.verb in MISHAPS)}
+    owned = [i for i in about if i in gone and plain(memory, i) and memory.cat[i] == ARTIFACT]
+    free = fun(memory)
     ties = {b: max((tied(memory, b, a) for a in about), default=0.0) for b in animals(memory)}
     deeds = [mine(d.said) for d in scene.deeds if d.what is not None and d.you]
     pools = {
-        "leisure": [Fill(mine(act), meant(memory, act), {"sure": n / top}) for act, n in free.items()], "a_leisure": [Fill(f"{doing(act.split()[0])} {mine(act).partition(' ')[2]}".strip(), meant(memory, act), {"sure": n / top}) for act, n in free.items()],
-        "new": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in owned], "a_new": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in owned],
+        "leisure": [Fill(mine(act), meant(memory, act), {"sure": n}) for act, n in free], "a_leisure": [Fill(f"{doing(act.split()[0])} {mine(act).partition(' ')[2]}".strip(), meant(memory, act), {"sure": n}) for act, n in free],
+        "new": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in owned], "a_new": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in owned if not big(memory, i)],
+        "more_new": [Fill(more(memory, i), (i,), {"told": 1.0}) for i in owned],
         "trade": [Fill(one(memory, w), (w,), {"able": s}) for s, w in able(memory, about)[:6]],
-        "chore": [Fill(with_it(act, more(memory, i)), (i,), {"sure": w}) for i in about for w, act in acts(memory, i)[:6]],
-        "glad": [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:10]],
+        "chore": [Fill(with_it(act, more(memory, i)), (i,), {"sure": w}) for i in about for w, act in acts(memory, i) if act in CHORES],
+        "glad": [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:10] if ties[b] > TIED],
         "treat": listed(memory, "solve_treats"), "worse": listed(memory, "bright_worse"), "virtue": listed(memory, "bright_virtues"), "who": listed(memory, "bright_who"),
         "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in some(rng, known(memory, named("beings")), 8)],
         "again": [Fill(act, meant(memory, act)) for act in deeds],

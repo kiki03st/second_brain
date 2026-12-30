@@ -11,10 +11,11 @@ import random
 from brain.calc.creative import liken
 from brain.calc.creative.forms import an, did, does, doing
 from brain.calc.creative.memory import Memory
+from brain.calc.creative.feel import NOUN_OF, felt
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import Deed, read
 from brain.calc.creative.slots import Fill, filled, frames
-from brain.calc.creative.stage import FEELING, NATURE, NO_PROPS, PLACE, SOLID, clean, countable, heads, more, plain
+from brain.calc.creative.stage import NATURE, NO_PROPS, PLACE, SOLID, clean, countable, heads, more, plain
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 FRAMES, PLAYS = frames("title"), frames("title_plays")
@@ -25,7 +26,7 @@ FEW = 5  # so many images of a thing are thought of
 def titled(text: str) -> str:
     """As titles are written: every word with a capital letter but the small ones between."""
     words = text.split()
-    return " ".join(w if 0 < k < len(words) - 1 and w.lower() in SMALL and not words[k - 1].endswith((":", "!", "?")) else w[0].upper() + w[1:] for k, w in enumerate(words) if w)
+    return " ".join(w if 0 < k < len(words) - 1 and w.lower() in SMALL - {"who"} and not words[k - 1].endswith((":", "!", "?")) else w[0].upper() + w[1:] for k, w in enumerate(words) if w)
 
 
 def against(memory: Memory, thing: int) -> tuple[tuple[int, str], ...]:
@@ -64,10 +65,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     done: list[Deed] = [d for d in scene.deeds if d.what is not None and memory.deeds("taker", d.verb).get(memory.texts[d.what])]  # what texts tell of
     images = [Fill(memory.texts[j], (j, i), {"image": min(1.0, w), "first": first[i]}) for i in about for j, w in sorted(liken.likened(memory, i).items(), key=lambda x: (-x[1], x[0]))[:FEW] if plain(memory, j) and j not in about]
     never = [Fill(f"{word} {memory.texts[i]}", (j, i), {"first": first[i]}) for i in about for j, word in against(memory, i)]
-    felt = {name: n for i in about for name, n in memory.deeds("felt", memory.texts[i]).items()}
-    feelings = [Fill(memory.texts[i], (i,)) for i in (memory.ids.get(f) for f in felt) if i is not None and memory.cat[i] == FEELING]
+    feelings = [Fill(NOUN_OF[name], (memory.ids[NOUN_OF[name]],), {"sure": w}) for name, w in sorted(felt(memory, text).items(), key=lambda x: (-x[1], x[0]))[:6] if NOUN_OF[name] in memory.ids]
     pools = {
-        "who": folk(scene.people), "thing": things, "things": [Fill(more(memory, i), (i,), {"first": first[i]}) for i in counted], "a_thing": [Fill(an(memory.texts[i]) if countable(memory, i) == "one" else memory.texts[i], (i,), {"first": first[i]}) for i in about],
+        "who": folk(scene.people), "thing": things, "only": [f for f in things if countable(memory, f.parts[0]) == "one"], "things": [Fill(more(memory, i), (i,), {"first": first[i]}) for i in counted], "a_thing": [Fill(an(memory.texts[i]) if countable(memory, i) == "one" else memory.texts[i], (i,), {"first": first[i]}) for i in about],
         "other": things[1:] or [], "image": images, "never": never, "feeling": feelings,
         "do": [Fill(deed(d), (d.what,)) for d in done], "did": [Fill(did(deed(d)), (d.what,)) for d in done], "does": [Fill(does(deed(d)), (d.what,)) for d in done], "doing": [Fill(f"{doing(d.verb)} {d.said.partition(' ')[2]}", (d.what,)) for d in done],
     }

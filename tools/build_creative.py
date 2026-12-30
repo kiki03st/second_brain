@@ -103,6 +103,8 @@ APART = 2.0  # the spread of the odds that these marks are read as
 PARTS = 4  # processes that learn side by side
 ANY = 100.0  # lets the start be anything
 OBJECTS = 40  # of the rated ones, by which it is told how easily anything does as a thing
+ALOUD = ("leisure", "moves")  # the deeds that are told as they stand
+LITERAL = 3  # what so many tell of having done is no saying
 COMMON = 100  # an action needs this many normed things to get a direction
 PURPOSE = re.compile(
     r"\b(?:used|serves?|designed|intended|suitable|worn|employed)\s+(?:especially |chiefly |mainly |primarily |usually |"
@@ -129,6 +131,7 @@ class Draft:
         self.ids: dict[str, int] = {}
         self.edges: dict[tuple[str, int, int], float] = {}
         self.korean: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+        self.sayings: set[str] = set()  # "bring home bacon", "blaze trail": a dictionary lists them, for they mean something else than their words
         self.never: set[int] = set()  # words no object should be turned into: a kind of person and nothing else, or harm
 
     def word(self, text: str, **values) -> None:
@@ -344,6 +347,8 @@ def conceptnet(m: Draft, src: Path) -> None:
                 name = plain(ko.split("/")[3])
                 if en.startswith("/c/en/") and HANGUL.fullmatch(name) and ko.split("/")[4:5] not in (["v"], ["r"]):
                     m.korean[plain(en.split("/")[3])][name] += 3 if relation == "/r/Synonym" else 1
+            if start.startswith("/c/en/") and start.count("_") and relation == "/r/ExternalURL" and "wiktionary.org" in end:
+                m.sayings.add(plain(start.split("/")[3]))
             if not (start.startswith("/c/en/") and end.startswith("/c/en/")):
                 continue
             a, b = plain(start.split("/")[3]), plain(end.split("/")[3])
@@ -537,7 +542,7 @@ def deeds(m: Draft, src: Path) -> None:
     for line in NEEDS.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             kind, of, *told = line.split("\t")
-            m.db.executemany("insert into deed values (?, ?, ?, ?)", ((kind, of, b, int(n)) for b, _, n in (x.rpartition(":") for x in told)))
+            m.db.executemany("insert into deed values (?, ?, ?, ?)", ((kind, of, b, int(n)) for b, _, n in (x.rpartition(":") for x in told) if kind not in ALOUD or not saying(b, int(n), m.sayings)))
     for line in CAUSES.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             of, *told = line.split("\t")
@@ -545,6 +550,13 @@ def deeds(m: Draft, src: Path) -> None:
             rows = [("lack", of[3:], b, w) for b, w in effects] if of.startswith("no ") else [("brings", of, b, w) for b, w in effects] + [("brought", b, of, w) for b, w in effects]
             m.db.executemany("insert into deed values (?, ?, ?, ?)", rows)
     m.db.executemany("insert into deed values ('alone', '', ?, 1)", ((v,) for v in sorted(alone(zipfile.ZipFile(src / "wordnet.zip")))))
+
+
+def saying(act: str, told: int, sayings: set[str]) -> bool:
+    """Is the deed a saying, as "bring home the bacon"? What many tell of is meant as it is said: a dog is walked."""
+    words = [w for w in act.split() if w not in ("a", "an", "the")]
+    whose = [{"somebody's": "someone's", "their": "one's", "somebody": "someone"}.get(w, w) for w in words]
+    return told < LITERAL and len(words) > 1 and not {" ".join(words), " ".join(whose), " ".join(w for w in whose if w != "one's")}.isdisjoint(sayings)
 
 
 def alone(z: zipfile.ZipFile) -> set[str]:

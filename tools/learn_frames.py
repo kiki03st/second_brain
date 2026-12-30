@@ -43,7 +43,9 @@ MARKS = ("# Learned from what small language models said of phrases the engine h
 NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth: kind, what, clue, weight.\n" + MARKS
 TASTES = ("# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it, and at the end where purposes lie and in what directions\n"
           "# they differ most: kind, what, a number for every direction.\n") + MARKS
-NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories"}
+NAMES = {"so": "things that are so", "next": "how it goes on", "ask": "questions", "why": "why", "improve": "designs", "poem": "poems", "story": "stories",
+         "solve": "what to do", "combine": "two things for a goal", "title": "titles of a plot", "research": "what to find out", "experiment": "how to test it", "bright": "another view",
+         "feeling": "words for a feeling", "feelings": "trials", "feels": "feelings", "evoke": "moving people", "nick": "nicknames"}
 BETTER = "Think of an unusual way to change a {} so that it becomes better or more fun."
 SLOWER = 300  # phrases of every kind for the judge of originality
 EACH = 20  # answers to a cue at most where the engine says them itself
@@ -102,6 +104,40 @@ CUES = {
     "story": """ladder-honey-sleep key-ocean-laugh violin-snow-hide clock-soup-dance shoe-moon-steal bridge-secret-whisper king-potato-fly candle-map-run hat-thunder-swim mirror-bread-forget bell-shadow-climb egg-train-cry
         umbrella-desert-wait button-star-paint letter-goat-drive tower-milk-jump doctor-kite-dig garden-robot-sing boat-pillow-argue wind-spoon-win silence-bakery-borrow
         envy-ticket-climb peace-engine-forget month-hour-travel hope-habit-dance profit-ghost-empty coffee-tea-pour patience-tunnel-agree doubt-prize-send law-shadow-refuse""".split(),
+    "solve": """Your roommate plays the trumpet every night and you cannot sleep.; You want to bake a cake for your sister, but you have no eggs.; Your neighbor's dog barks all day while nobody is at home.;
+        You are at a wedding and notice a big stain on your shirt.; Your grandmother always gives you sweaters that you do not like.; You locked yourself out of your house and it is raining.;
+        Your best friend borrows money and never pays it back.; You have to give a speech tomorrow, but you lost your voice.; Your little brother is afraid of the dark and comes into your bed every night.;
+        You want to move a piano to the third floor, but there is no elevator.; Your boss calls you every weekend.; Your coworker eats your lunch out of the refrigerator in the office.;
+        You want to learn to play the guitar, but you have no time.; Two of your friends had a fight and both want to come to your birthday party.; Your suitcase is too heavy for the airplane.;
+        You promised to water the plants of the neighbors and forgot it. Now they are dry.; You are in a tent and it is full of ants.; Your son does not want to eat vegetables.""",
+    "combine": """crack a nut;catch a butterfly;water a plant during the vacation;keep soup warm;carry a cat to the doctor;dry wet shoes;clean a chimney;wake somebody up;mark a trail in the forest;play music at a party;
+        protect a tent from the rain;hang up a picture;send a secret message;entertain a baby;light a dark room;cool a drink;scare a bear;cross a small river""",
+    "title": """An old fisherman finds a bottle with a letter in it. He sails across the sea to find the girl who wrote it.; A baker gives bread to a hungry dog every morning. One day the dog saves the bakery from a fire.;
+        Two brothers build a rocket in the garden. Their mother thinks it is a chicken coop.; A king cannot sleep, because somebody laughs in the castle every night. At last he finds a mouse that reads his letters.;
+        A piano is delivered to the wrong house. The family keeps it and nobody can play it, until the grandfather sits down.; A detective loses his glasses and arrests the wrong man. The man turns out to be a thief.;
+        The snow does not melt in one village. The children are happy, the farmers are not.; A nurse learns to dance at sixty. She wins a contest and gives the prize away.;
+        A boy plants a button in the garden. In spring a shirt grows there.; A train stops in the middle of the desert and the passengers begin to build a town.;
+        An actor forgets his text on the stage and tells the story of his life instead.; A clockmaker builds a clock that runs backwards. People wait in line to be young again.""",
+    "research": """You come to a town where all the clocks are wrong.; You find a cave full of old paintings.; Scientists have built a machine that can smell.; You discover a forest in which no bird sings.;
+        You meet a family that has lived on a ship for a hundred years.; There is a village on a mountain where nobody ever laughs.; You find an old library under the desert.; A new animal has been found under the city.;
+        You visit a school where the children teach the teachers.; There is a town in which it has not rained for fifty years.; You get to know people who live in trees.; You may spend a night alone in a museum.;
+        A volcano has come up in the middle of a lake.; You come to a castle where nobody sleeps.""",
+    "experiment": """You think that cows give more milk when they hear music.; You think that people are more honest in the dark.; You believe that dogs know when their owner is coming home.;
+        You think that children learn better when they stand.; You suspect that the coffee at work makes people nervous.; You think that plants grow faster when somebody talks to them.; You believe that red cars drive faster.;
+        You think that bread keeps longer in a wooden box.; You think that old people sleep less when the moon is full.; You suspect that your neighbor is a spy.;
+        You think that people buy more when the shop smells of bread.; You think that goldfish recognize faces.""",
+    "bright": """You missed your train.; It rains on the first day of your vacation.; Your phone fell into the toilet.; You have to work on your birthday.; Your cake burned.; You lost your wallet.;
+        The elevator is broken and you live on the tenth floor.; Nobody came to your party.; Your car does not start in the morning.; You broke your arm.; Your favorite restaurant has closed.; Your flight is five hours late.;
+        You did not get the job.; Your neighbor has bought a drum.; Your computer deleted your work.; You are sick on the day of the concert.""",
+    "feeling": "anger;happiness;envy;shame;hope;boredom;pride;loneliness;curiosity;gratitude;fear;jealousy;nostalgia;relief;disappointment;love;sadness;confusion",
+    "feelings": """You leave your old school for the last time.; You find a letter from your grandmother in an old book.; You missed the last bus home.; Your best friend moves to another city.;
+        You have to speak in front of two hundred people.; You win a race.; You break the favorite vase of your grandmother.; A stranger smiles at you on the bus.; You are alone at home and hear steps on the stairs.;
+        You get lost in a big city.; Your team loses the final.; You wait for the doctor.; Somebody takes your parking space.; You get a present that you do not like.; You forgot the birthday of your mother.""",
+    "feels": """You leave your old school for the last time.; You find a letter from your grandmother in an old book.; You missed the last bus home.; Your best friend moves to another city.;
+        You have to speak in front of two hundred people.; You win a race.; You break the favorite vase of your grandmother.; A stranger smiles at you on the bus.; You are alone at home and hear steps on the stairs.;
+        You get lost in a big city.; Your team loses the final.; You wait for the doctor.; Somebody takes your parking space.; You get a present that you do not like.; You forgot the birthday of your mother.""",
+    "evoke": "curious;scared;proud;nostalgic;disgusted;nervous;jealous;bored;confused;relaxed;hopeful;embarrassed",
+    "nick": "umbrella;bed;sandwich;ladder;cat;bicycle;coffee;lamp;shoe;refrigerator;cloud;carpet;mattress;toothbrush;cheese;bus;garden;snow;scissors;hat",
 }
 
 
@@ -136,11 +172,25 @@ MORE = {
         Develop as many design ideas as you can to make taxes less complicated.;Develop as many design ideas as you can to make public toilets cleaner.;Develop as many design ideas as you can to prevent fires in forests.;Develop as many design ideas as you can to improve the taste of medicine.""",
     "poem": "moonlight courage spring laughter memory rivers".split(),
     "story": "window-secret-bake island-letter-dig king-shoe-sneeze snow-clock-lend garden-ghost-count train-apple-sing".split(),
+    "solve": """Your upstairs neighbor walks around in heavy shoes every morning.; You want to paint the ceiling, but you have no ladder.; Your daughter lost her favorite doll on the train.; You have to wait four hours at the airport.;
+        Your friend always comes too late.; It is very hot and your fan is broken.; Your cat scratches the new sofa.; You want to give a party, but your apartment is very small.""",
+    "combine": "open a bottle;catch a mouse;collect rain;carry eggs home;amuse a child on a long drive;keep birds away from a cherry tree;sweep up broken glass;make a tent for one night",
+    "title": """A gardener falls in love with a scarecrow. In autumn the scarecrow walks away.; Three old women rob a bank to save their choir. The policeman sings in the same choir.;
+        A lighthouse keeper turns off the light for one night. In the morning a ship lies in his garden.; A girl finds a key that opens every door except her own.; A dog inherits a hotel. The guests have to sleep on the floor.;
+        A postman reads all the letters before he brings them. One day a letter is about him.""",
+    "research": "You come to a village where everybody has the same name.; You find a staircase that leads into the sea.; Somebody has built a house without windows.; You meet a man who has not eaten for a year.; A park has appeared in the city overnight.; The bees in one garden make blue honey.",
+    "experiment": "You think that chickens lay more eggs when they are happy.; You believe that people walk faster in the rain.; You think that yellow classrooms make children awake.; You suspect that your clock is slower at night.; You think that ants can count.; You believe that soup tastes better out of a big bowl.",
+    "bright": "Your umbrella broke in the storm.; You have to move out of your apartment.; Your sweater shrank in the wash.; You are stuck in a traffic jam.; The power went out in the evening.; Your dog ate your homework.; You came last in the race.",
+    "feeling": "guilt;delight;impatience;homesickness;tenderness;despair",
+    "feelings": "You move into your first apartment.; Your dog runs away.; You sing in front of the whole school.; You find money on the street.; Your little brother is born.; You have to say sorry to a friend.",
+    "feels": "You move into your first apartment.; Your dog runs away.; You sing in front of the whole school.; You find money on the street.; Your little brother is born.; You have to say sorry to a friend.",
+    "evoke": "worried;grateful;suspicious;excited;lonely;calm",
+    "nick": "broom;candle;chair;egg;piano;rain;glove;tree",
 }
 
 
 def cues(kind: str, of: Mapping[str, str | list[str]] | None = None) -> list[str]:
-    given = (of or CUES)[kind]
+    given = (of or CUES).get(kind, "")
     if isinstance(given, str):
         given = given.split(";") if ";" in given else given.split()
     return [" ".join(c.split()) for c in given]
@@ -320,6 +370,8 @@ def learn(memory: Memory, folder: Path) -> tuple[list[tuple[str, str, str, float
     for kind in MAKERS:
         for what in ("sense", "worth"):
             some = told_apart(memory, rows(kind, folder, what), lies)
+            if not some:  # nobody has marked any
+                continue
             cost = columns(some)
             names, costs = list(cost), np.array([*cost.values(), *[TASTE] * len(memory.nothing[0])])
             x, y = np.hstack([table(some, names), meant(memory, some)]), np.array([m for _, m, _ in some])

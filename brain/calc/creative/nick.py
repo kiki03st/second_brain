@@ -1,7 +1,7 @@
 """A nickname for a thing: "milk" … "moustache maker", "a meadow" … "cow buffet".
 
 It is made of two words. The first says whose it is, what is in it or on it, or what it is made of, the second what it looks like, what it is
-likened to or what it does. Both come from memory. What a thing with something in it is to that, a harbor for soap or a hotel for shoes, is on
+likened to or what somebody may do with what is in it. Both come from memory. What a thing with something in it is to that, a harbor for soap or a hotel for shoes, is on
 the lists `nick_` of `stage.toml` (by hand, source: design).
 """
 
@@ -11,14 +11,16 @@ from brain.calc.creative import liken
 from brain.calc.creative.forms import ends
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import acts, animals, around, countable, known, livers, lookalikes, named, noun, plain, some, tied
+from brain.calc.creative.stage import animals, around, countable, known, livers, lookalikes, named, noun, plain, some, tied
 from brain.calc.creative.words import tokens
 
 FEW = 10
 
 
 def doer(act: str) -> str:
-    """Who does it: "make" is a maker, "drink" a drinker, "carry" a carrier."""
+    """Who does it: "make" is a maker, "drink" a drinker, "carry" a carrier, "collect" a collector."""
+    if act.endswith("ct"):
+        return act + "or"
     return act[:-1] + "ier" if act.endswith("y") and act[-2] not in "aeiou" else ends(act, "er")
 
 
@@ -45,9 +47,6 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
                 put(f"{how} {what}", memory.texts[a], memory.texts[b], (a, b), 0.2 + 0.4 * (w + v), first=w, second=v, far=1.0 - max(0.0, memory.near(x, b)))
         for role in some(rng, named("nick_roles"), 4):
             put(f"{how} role", memory.texts[a], role, (a, *known(memory, (role,))), 0.2 + 0.6 * w, first=w)
-    for w, act in acts(memory, x)[:4]:
-        for v, b, what in some(rng, like, 2):
-            put("act", act.split()[0], memory.texts[b], (b,), 0.2 + 0.4 * (w + v), first=w, second=v)
     for w, a in near:
         for act in some(rng, named("nick_deeds"), 2):
             put("deed", memory.texts[a], doer(act), (a, *known(memory, (act,))), 0.2 + 0.5 * w, first=w)

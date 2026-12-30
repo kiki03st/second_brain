@@ -767,6 +767,7 @@ sponge hangover vacation cocktail symphony confetti cactus trampoline parachute
 """
 # how one feels, and what it is that one feels
 # other words people use for the same feelings
+feel_sick = "cancer amphetamine morphine heroin cocaine drug virus death tumor corpse"  # images one does not make light of
 feel_same = """
 accomplished proud; upset sad; pleased satisfied; interested curious; glad happy; hurt sad; thankful grateful; relief relieved; sorry regretful; unhappy sad; concerned worried; contented satisfied; lucky happy; joy joyful; enjoyment happy; intrigued curious; uncomfortable nervous;
 lost confused; exhilarated thrilled; defeated disappointed; regret regretful; frightened scared; afraid scared; fearful scared; cheerful joyful; sleepy tired; anticipation eager; joyous joyful; happier happy; stupid ashamed; alone lonely; alarmed scared; ecstatic elated;
@@ -800,8 +801,8 @@ feel_where = "in a supermarket; at the zoo; in a library; on a bus; in a museum;
 # ---- the good side of it, `bright.py`: {leisure} what there is time for, {new} what is gone or broken, {chore} what one need not do, {glad} who likes it
 bright = """
 time for: now there is time to {leisure}; finally: finally a chance to try {a_leisure}; story: that makes a good story for the grandchildren; buy: a good reason to buy {a_new} in a better color; meet: maybe I get to know {trade} that way; no more: no more need to {chore} today;
-glad: at least the {glad} are happy about it; worse: it could have been worse, {worse}; learn: next time I will be the one who gives advice; virtue: a free lesson in {virtue}; treat: somebody will surely bring me {treat} out of pity; bond: {who} and I will laugh about it for years;
-room: now there is room for something better than the {new}; lucky: whoever has bad luck today has used it up for the whole year; being: {being} would pay money for an adventure like that; without: people lived without {a_new} for thousands of years;
+glad: at least the {glad} are happy about it; somebody: at least it made {being} laugh; worse: it could have been worse, {worse}; learn: next time I will be the one who gives advice; virtue: a free lesson in {virtue}; treat: somebody will surely bring me {treat} out of pity; bond: {who} and I will laugh about it for years;
+room: now there is room for something better than the {new}; lucky: whoever has bad luck today has used it up for the whole year; being: {being} would pay money for an adventure like that; without: people lived without {more_new} for thousands of years;
 film: in a film this is the moment in which everything turns out well; invent: many inventions began like that; excuse: the best excuse in the world to {leisure}; exercise: that was my sport for today; never again: next time I will not {again}, that is something, too; friends: now I know who my friends are
 """
 bright_grave = """
@@ -810,18 +811,19 @@ somebody else: one day it will help somebody else who goes through the same; sma
 matters: one learns what really matters; rest: for once nobody expects anything of them but to get well; chapter: one day this will be the chapter in which everything turned for the better; closer: the family will be closer afterwards than before;
 a day: a day on which nothing happens will feel like a holiday; letters: finally somebody writes real letters again
 """
+bright_chores = "wash clean feed carry repair fix charge park polish dust iron fold water refuel fill sharpen insure oil scrub tidy mend sweep load unload pack unpack wind walk brush return lock"  # what one is glad to be spared
 bright_worse = "it could have been a Monday; nobody filmed it; there could have been a bear as well; I could have been wearing white; it could have happened on my wedding day; there could have been a quiz about it; the dog could have eaten my homework, too"
 bright_virtues = "patience; humility; juggling; improvising; calm; asking for help; letting go; balance"
 bright_who = "my mother; my best friend; the neighbors; my sister; my boss; the dog"
 # ---- nicknames, `nick.py`: what a thing can be to what is in it or on it, and what somebody may do with that
 nick_roles = "hotel harbor stage theater garage palace buffet landing_strip carousel taxi museum playground prison kingdom restaurant parking_lot airport hospital trampoline sauna"
-nick_deeds = "make hide catch carry hold polish wake warm swallow tickle chase guard paint collect"
+nick_deeds = "make hide catch carry hold polish wake warm swallow tickle chase keep paint collect tame"
 
 # ---- what one could study, and how to find out, `study.py`: {living} who lives there, {things}, {thing} and {it} what is there, {new} what is not
 research = """
 human: do the {living} there {human}; without: how do the {living} there get along without {lack}; dream: what do the {living} there dream of; see new: what would the {living} there do with {new}; before: what was there before the {things} came;
 oldest: how old is the oldest of the {things} there; nobody named: which of the {living} there does not have a name yet; dangerous: what are the {living} there afraid of; draw it: how would a child who grew up there draw {new}; mystery: {mystery};
-music: do the {things} there change when one sings to them; left there: what becomes of {new} that is left there for a year; who eats: who or what lives on the {things} there; at night: what do the {living} there do when nobody is looking;
+music: do the {things} there change when one sings to them; left there: what becomes of {new} that is left there for a year; left alone: what becomes of the {things} there when nobody looks after them; at night: what do the {living} there do when nobody is looking;
 teach: what could {trade} learn from the {living} there; tell apart: how do the {living} there tell each other apart; share: how do the {living} there share the {things}; made of: could one build a house out of the {things} there;
 taste: what do the {things} there taste of, and to whom; first: who was the first of the {living} to come there, and why; children: what games do the young {living} there play; quarrel: what do the {living} there quarrel about;
 lie: can the {living} there lie; time: how do the {living} there know what time it is; count: how many {things} does it take before the {living} there {count}; gone: what would become of the {living} there without the {things};
@@ -845,21 +847,21 @@ study_count = "take notice; get tired of them; start to fight; leave; get used t
 study_things = "umbrella mirror violin bicycle clock balloon book chair candle phone kite teapot pillow hat ladder lamp camera guitar toothbrush snowman ice_cream chocolate newspaper key ball drum"
 # {who} what the guess is about, {x} what it hangs on, {do} and {doing} what they do by it, {costume} one of them
 experiment = """
-two groups: take two groups of {who}, give only one of them {x}, and compare; take away: take the {x} away for a week and see what the {who} do; swap: swap the {solid} for something that only looks like it and see whether the {who} notice;
+two groups: take two groups of {who}, give only one of them {x}, and compare; take away: take {the_x} away for a week and see what the {able} do; without it: take {the_x} away for a week and see what becomes of the {who}; swap: swap the {solid} for something that only looks like it and see whether the {able} notice;
 choose: let the {who} choose between {x} and {new}; film: hide a camera and film the {who} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
-strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {who} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
-double: give the {who} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {who} to {do} for a cookie; blind: let somebody test the {who} who does not know which of them got {x};
-old and young: compare old {who} with young ones; interview: ask the {who} themselves, with drawings instead of words; fake: put {thing} among the {who} and see how long it takes until they notice; race: hold a race between {who} with {x} and {who} without;
+strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {able} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
+double: give the {who} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody test the {who} who does not know which of them got {x};
+old and young: compare old {able} with young ones; interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {who} and see how long it takes until they notice; race: hold a race between {who} with {x} and {who} without;
 bet: let people bet on what the {who} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}; living: compare the {who} with {living};
-half: see to it that {cond} for half of the {who} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {who} complain;
-in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {who} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {who} the same joke every day and count how often they react
+half: see to it that {cond} for half of the {who} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {able} complain;
+in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {who} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {able} the same joke every day and count how often they react
 """
 
 # ---- titles of stories, `title.py`: {who} the fisherman, {thing} and {other} what it is about, {a_thing}, {things}, {image} what it is likened to,
 # {never} what it never is ("cold fire"), {feeling} what one feels about it, {do}, {did}, {does}, {doing} what is done
 title = """
 and: {who} and the {thing}; two: the {thing} and the {other}; one word: {thing}; just: just {a_thing}; last: the last {thing}; wrong: the wrong {thing}; how: how {who} {did}; who does: {who} who {does}; never do: never {do}; of doing: the art of {doing};
-goodbye: goodbye, {thing}; dear: dear {thing}; secret: the secret of the {thing}; whose: whose {thing} is it anyway?; without: a world without {things}; until: until the {thing} comes; talk: if {things} could talk; hundred: a hundred {things} and no {other};
+goodbye: goodbye, {thing}; dear: dear {thing}; secret: the secret of the {thing}; whose: whose {only} is it anyway?; without: a world without {things}; until: until the {thing} comes; talk: if {things} could talk; hundred: a hundred {things} and no {other};
 image: {image}; the image: the {image} of {who}; never is: the {never}; diary: the diary of {a_thing}; between: between {thing} and {other}; where: where the {things} sleep; once more: {thing}, once more; more than: more than {a_thing};
 night: the night of the {thing}; feeling: {feeling} and {other}; full of: {a_thing} full of {feeling}; too many: one {thing} too many; dreams: {things} dream of {feeling}; lost: lost and {thing}; song: a song for {a_thing}
 """
@@ -884,6 +886,21 @@ joints_hung = "string rope wire balloon pole ladder hook coat_hanger fishing_rod
 joints_stuck = "stick broomstick pole spoon ruler shoe hat fan magnet umbrella bicycle fork"
 joints_wrapped = "blanket towel foil newspaper scarf sock plastic_bag curtain"
 joints_inside = "bucket basket sock box bag balloon jar backpack bowl"
+# what a purpose may call for besides, told by a word in it, and what gives it: something long where it is high or deep, something that floats on the water
+calls_reach = "high deep roof ceiling top chimney well tower shelf attic above far climb reach"
+gives_reach = "pole stick broomstick ladder rope fishing_rod drone kite balloon"
+calls_float = "river lake water sea pond float boat"
+gives_float = "barrel balloon tire surfboard raft plastic_bottle log"
+calls_roll = "carry move bring transport heavy drag push deliver"
+gives_roll = "skateboard sled wheelbarrow bicycle wagon cart roller_skate"
+calls_hold = "hang fix attach close tie catch hold stick mend"
+gives_hold = "rope tape glue wire string magnet hook nail net clothespin"
+calls_see = "dark night light mark show signal cave"
+gives_see = "mirror flashlight candle paint chalk ribbon"
+calls_cover = "rain snow sun wind cold warm protect dry hide wet"
+gives_cover = "umbrella blanket plastic_bag curtain foil towel tarp"
+calls_noise = "scare wake call warn dog bird bear"
+gives_noise = "whistle bell radio drum pot spoon"
 # what "to keep something so" is to do
 kept = "warm warm; hot heat; cool cool; cold cool; dry dry; clean clean; quiet calm; safe protect; awake wake; fresh cool; away scare; still hold; steady hold; closed close; shut close; together tie"
 
@@ -910,10 +927,11 @@ sign: put up a sign that says "no {doing}, sleeping dragon"; third: ask somebody
 """
 # {it} is what was broken, spilled or lost: cup
 solve_mishap = """
-art: hang up the {it} and call it modern art; blame: say that {being} did it; on purpose: say that you did it on purpose and start a fashion; museum: open a museum of things that went wrong; frame: write about it and sell the story;
-thank: thank the {it} for its service and bury it in the garden; laugh: laugh about it and tell it at every party
+art: hang up the {small} and call it modern art; blame: say that {being} did it; on purpose: say that you did it on purpose and start a fashion; museum: open a museum of things that went wrong; frame: write about it and sell the story;
+thank: thank the {small} for its service and bury it in the garden; laugh: laugh about it and tell it at every party
 """
 # whatever the problem is: {thing} and {things} are what it tells of
+solve_designs = "robot butler trained friendly genie magic talking hologram superhero song puppets form shoes drone brain sun points"  # and what one could invent for it
 solve_any = """
 game: turn it into {game}; sleep: sleep on it, the best ideas come in the bath; app: ask online, somebody had the same problem with their {thing}; ask a child: ask a child, children have the best ideas; coin: toss a coin and do what it says
 """

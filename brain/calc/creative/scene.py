@@ -21,7 +21,10 @@ WANTS = re.compile(r"\b(?:want|wants|wanted|need|needs|needed|have|has|had|like|
 ASKS = re.compile(r"\b(?:how (?:else )?(?:can|could|do|would|might|will|should) (?:you|i|we|one|people|somebody|someone|they)|(?:ways?|ideas?|suggestions?|proposals?|solutions?)(?: \w+){0,4}? (?:to|how to|for)|what (?:else )?(?:can|could|would|should) "
                   r"(?:you|i|we|one) (?:do|use|try)(?: \w+){0,3}? (?:to|so that you(?: can)?)|in order to) (?P<goal>[^.,;?!]+)", re.I)
 ASKED = re.compile(r"^\s*(?:please )?(?:name|list|give|find|think of|come up with|suggest)\b[^.?!]*?\b(?:to|how|for|of)\b", re.I)  # the request itself
-STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there))\b.*$", re.I)
+STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there|[a-z]+ed|forgot|lost|broke|left|fell|got|had|was|were|did))\b.*$", re.I)
+NOT_SO = re.compile(r"\b(?:does not|doesn't|do not|don't|did not|didn't|never|will not|won't|refuses?)\s*$", re.I)
+WHEN_SO = re.compile(r"(?: (?:today|tonight|tomorrow|now|soon|again)| (?:this|next|every|on|by) (?:day|week|weekend|month|year|morning|evening|afternoon|night|summer|winter|spring|fall|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)"
+                     r"| in the (?:morning|evening|afternoon))+$", re.I)  # "give a speech tomorrow"
 OF_IT = r"(?:the |a |an |any |your |my |our |his |her |their |some |enough |own |right |proper |only |last |old |new |little |more )*"
 MISSING = [re.compile(way, re.I) for way in (
     rf"\bwithout (?:using |having )?{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)", rf"\b(?:forgot|forget|forgotten|lost|misplaced|lack|lacks|miss|left) {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
@@ -32,6 +35,7 @@ MISSING = [re.compile(way, re.I) for way in (
 )]
 NOT = frozenset("not no never without cannot nobody nothing hardly neither nor".split())
 ALWAYS = frozenset("always never often keeps constantly every sometimes frequently usually".split())
+STATE = frozenset("is are was were be been being am".split())
 BEFORE_VERB = frozenset("i you he she they we to can could will would must should may might did does do".split())
 IN = frozenset("in on at under behind near inside above below between".split())  # "in its place lies a coin" tells of no deed
 YOU, THEY = frozenset(("you", "i", "we")), frozenset(("he", "she", "they"))
@@ -39,6 +43,7 @@ SAID = frozenset("want need have wish try plan hope be do go come let seem think
 ONLY_WITH = frozenset("like love get keep tell ask stop make take give put leave".split())  # and what does so only with what it is done to
 AFTER = frozenset(("the", "a", "an", *OWN.values()))  # what follows these is a thing: "the trumpet"
 NAMES = frozenset(named("first_names"))  # that are words as well: Rose, Mark, Jack
+EVERY = frozenset("every all each for this last next one two three four five six ten twenty thirty forty fifty hundred".split())  # what comes before how long or how often
 NEAR = 5  # so many words at most stand between a verb and what it is done to
 FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher classmate brother sister mother father parent son daughter child kid baby cousin uncle aunt grandmother grandfather grandparent partner husband wife boyfriend girlfriend "
                  "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
@@ -72,10 +77,18 @@ def spoken(text: str) -> list[str]:
     return [w.lower().replace("’", "'") for w in WORD.findall(text)]
 
 
-def wanted(text: str) -> tuple[str, ...]:
-    """What is asked for or wished, in the words of who tells it."""
-    found = [m["goal"] for m in ASKS.finditer(text)][::-1] + [m["goal"] for m in WANTS.finditer(text)]
-    said = (" ".join(STOPS.sub("", g).split()) for g in found)
+def wanted(memory: Memory, text: str, names: frozenset[str] = frozenset()) -> tuple[str, ...]:
+    """What is asked for or wished, in the words of who tells it. What others want is no goal of yours, but what they do not want may be one:
+    "your son does not want to eat vegetables" is told by somebody who would like to get their son to eat vegetables."""
+    found = [m["goal"] for m in ASKS.finditer(text)][::-1]
+    for m in WANTS.finditer(text):
+        before = CLAUSE.split(text[: m.start()])[-1]
+        if by_you(memory, spoken(before), names, True):
+            found.append(m["goal"])
+        elif (not_ := NOT_SO.search(before)) and m[0].split()[0].lower() in ("want", "like", "try", "plan", "need"):
+            who = before[: not_.start()].strip()
+            found.append(f"get {who if who.lower() in names else who[:1].lower() + who[1:]} to {m['goal']}")
+    said = (WHEN_SO.sub("", " ".join(STOPS.sub("", g).split())) for g in found)
     return tuple(dict.fromkeys(g[0].lower() + g[1:] for g in said if g and g.split()[0].lower() not in ("be", "do", "have", "it", "this", "that", "solve", "go") or len(g.split()) > 2))
 
 
@@ -153,6 +166,8 @@ def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset()) -> tup
         for k, w in enumerate(words):
             verb = root(memory, w) if w not in GRAMMAR else None
             before = words[k - 1] if k else ""
+            if before in STATE and not w.endswith("ing"):  # "they are dry", "it was stolen"
+                continue
             if verb is None or (name := memory.texts[verb]) in SAID or before in ("a", "an", "the", "its", "of", *OWN.values()):
                 continue
             is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
@@ -171,9 +186,15 @@ def done_to(memory: Memory, words: Sequence[str], names: frozenset[str] = frozen
     for k, w in enumerate(words):
         if w.endswith("'s") or w in names:
             continue
-        if w in ("it", "him", "them", "me", "us") and not k:  # "lose it in the park" is not done to the park
+        if w in ("you", "me", "us") and not k:  # "call you every weekend", but "give you a book"
+            if len(words) < 2 or words[1] not in AFTER and (noun(memory, words[1]) is None or words[1] in GRAMMAR):
+                return None, ["you"]
+            continue
+        if w in ("it", "him", "them") and not k:  # "lose it in the park" is not done to the park
             break
         i = noun(memory, w) if w not in GRAMMAR else None
+        if i is not None and memory.cat[i] == TIME and k and words[k - 1] in EVERY:  # "sing every night"
+            break
         follows = noun(memory, words[k + 1]) if k + 1 < len(words) and words[k + 1] not in GRAMMAR else None
         if i is not None and (memory.noun[i] > 0.55 or k and words[k - 1] in AFTER and memory.noun[i] > 0.4) and (follows is None or memory.noun[follows] < 0.55):
             return i, list(words[: k + 1])
@@ -189,7 +210,7 @@ def read(memory: Memory, text: str) -> Scene:
     missing, done = tuple(i for i in absent(memory, text) if i not in who), deeds(memory, text, names)
     verbs = {noun(memory, d.word) for d in done}  # "leaves dirty cups" is about no leaf
     things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID)
-    return Scene(wanted(text), missing, people, things, done)
+    return Scene(wanted(memory, text, names), missing, people, things, done)
 
 
 def unknown(memory: Memory, text: str) -> bool:

@@ -175,8 +175,9 @@ def likewise(memory: Memory, verb: str) -> tuple[tuple[float, str], ...]:
 
 
 @lru_cache(maxsize=4096)
-def serving(memory: Memory, verb: str, what: str = "") -> tuple[tuple[float, int], ...]:
-    """What could be used to do it, the surest first: what one needs for it, and what people say is there for that or for something like it."""
+def serving(memory: Memory, verb: str, what: str = "", about: tuple[int, ...] = ()) -> tuple[tuple[float, int], ...]:
+    """What could be used to do it, the surest first: what one needs for it, and what people say is there for that or for something like it.
+    What else the purpose names counts as well: against the rain a tent is protected by what protects others from the rain."""
     got = {i: w for w, i in takes(memory, verb, what)}
     to = noun(memory, what.split(" ")[-1]) if what else None
     said: dict[int, list[float]] = {}
@@ -184,11 +185,11 @@ def serving(memory: Memory, verb: str, what: str = "") -> tuple[tuple[float, int
         for i, rest in told_uses(memory).get(act, ()):
             if not plain(memory, i) or memory.texts[i] in (verb, what):
                 continue
-            own = max((1.0 if j == to else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.0) if to is not None else 0.6
+            own = max((1.0 if j == to or j in about else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.0) if to is not None else 0.6
             own = max(own, LIKELY)
             said.setdefault(i, []).append(own * alike)
     for i, owns in said.items():
-        near = max((max(0.0, memory.near(i, j)) for j in known(memory, (verb, what))), default=0.0)
+        near = max((max(0.0, memory.near(i, j)) for j in (*known(memory, (verb, what)), *(a for a in about if memory.vector(a) is not None))), default=0.0)
         got[i] = max(got.get(i, 0.0), min(1.0, max(owns) + 0.1 * (len(owns) - 1)) * min(1.0, 0.3 + near))
     return tuple(sorted(((w, i) for i, w in got.items() if w > 0.1), key=lambda x: (-x[0], x[1])))[:SERVING]
 

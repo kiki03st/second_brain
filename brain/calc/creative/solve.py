@@ -23,8 +23,8 @@ from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import PERSONS, UNSAID, tokens
 
 FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "mishap", "any")}
-MISHAPS = frozenset(named("mishaps"))
-OURS = {"your": "their", "yourself": "themselves", "you": "them"}  # what somebody else does is theirs
+MISHAPS, DESIGNS = frozenset(named("mishaps")), frozenset(named("solve_designs"))
+OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself": "themselves", "herself": "themselves", "itself": "themselves"}  # nobody is told whether somebody is a he or a she
 ABLE = 0.12  # whose trade is no nearer to it has nothing to do with it
 
 
@@ -77,8 +77,9 @@ def by_goal(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.
         return
     first, _, rest = goal.partition(" ")
     name, x = improve.first_named(memory, tokens(rest))
+    other = tuple(i for i in about if i != x and memory.noun[i] > 0.6)
     near = lambda i: max((memory.near(i, a) for a in about), default=0.0)
-    for sure, i in needed.serving(memory, first, memory.texts[x] if x is not None else ""):
+    for sure, i in needed.serving(memory, first, memory.texts[x] if x is not None else "", other):
         if i not in about and i not in scene.missing and memory.cat[i] == ARTIFACT and not big(memory, i):
             put("serves", f"use {one(memory, i)}", (i,), 0.2 + 0.6 * sure, sure=sure, near=near(i))
     trades = [(Fill(one(memory, w), (w,), {"able": s}), Fill(more(memory, w), (w,), {"able": s})) for s, w in able(memory, about)]
@@ -93,10 +94,10 @@ def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
     if (trouble := who_troubles(scene)) is None:
         return
     who, d = trouble
-    said = theirs(d.said) if d.what is not None else d.verb
+    said = theirs(d.said)
     rest = said.partition(" ")[2]
     about = tuple(i for i in (memory.ids.get(d.verb), d.what) if i is not None)
-    pools = {"who": [Fill(who)], "do": [Fill(" ".join("your" if w == "their" else w for w in said.split()), about)], "they_do": [Fill(said, about)], "does": [Fill(does(said), about)], "did": [Fill(did(said), about)],
+    pools = {"who": [Fill(who)], "do": [Fill(" ".join({"their": "your", "themselves": "yourself", "you": "them"}.get(w, w) for w in said.split()), about)], "they_do": [Fill(said, about)], "does": [Fill(does(said), about)], "did": [Fill(did(said), about)],
              "doing": [Fill(f"{doing(d.verb)} {rest}".strip(), about)], "treat": listed(memory, "solve_treats"), "chore": listed(memory, "solve_chores"),
              "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in known(memory, named("beings"))],
              "gift": [Fill(one(memory, i), (i,), {"near": max((memory.near(i, a) for a in about), default=0.0)}) for i in known(memory, named("solve_gifts"))]}
@@ -109,7 +110,7 @@ def by_mishap(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
     """What to make of what is broken or spilled."""
     for d in [d for d in mishaps(memory, scene) if plain(memory, d.what)][:1]:
         x = d.what
-        pools = {"it": [Fill(memory.texts[x], (x,))], "being": [Fill(one(memory, i), (i,)) for i in known(memory, named("beings"))], "did": [Fill(did(d.said), (x,))],
+        pools = {"it": [Fill(memory.texts[x], (x,))], "small": [] if big(memory, x) or memory.cat[x] == PLACE else [Fill(memory.texts[x], (x,))], "being": [Fill(one(memory, i), (i,)) for i in known(memory, named("beings"))], "did": [Fill(did(d.said), (x,))],
                  "doing": [Fill(f"{doing(d.verb)} {d.said.partition(' ')[2]}".strip(), (x,))]}
         filled(FRAMES["mishap"], rng, pools, put)
         for idea in uses.imagine(memory, x, IDEAL["uses"], enough=6) if x in memory.things else ():
@@ -127,7 +128,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))
 
     if move := next((g for g in scene.goals if g.split()[0] in improve.MOVERS), ""):
-        out += improve.made(memory, move, rng)
+        out += [m for m in improve.made(memory, move, rng) if m.way.removeprefix("goal ") in DESIGNS]
     by_what_people_do(memory, scene, put)
     by_missing(memory, scene, put, rng)
     by_goal(memory, scene, put, rng)

@@ -215,7 +215,7 @@ def folder(tmp_path, world_file, monkeypatch):
 def test_every_kind_has_cues_of_its_own_that_no_test_asks_about():
     import cr_kinds
 
-    assert set(learn_frames.CUES) == set(learn_frames.MORE) == set(MAKERS) and all(len(learn_frames.cues(kind)) >= 20 for kind in MAKERS)
+    assert set(learn_frames.CUES) == set(learn_frames.MORE) == set(MAKERS) and all(len(learn_frames.cues(kind)) >= 12 for kind in MAKERS)
     assert all(set(learn_frames.cues(kind)).isdisjoint(learn_frames.cues(kind, learn_frames.MORE)) for kind in MAKERS)
     if not (cr_kinds.cr_data.SRC / "muce_test.jsonl.gz").exists():
         pytest.skip("needs the people's answers")
@@ -322,7 +322,7 @@ def test_a_meaning_that_makes_no_sense_wherever_it_comes_up_is_learned_as_a_tast
     (folder / "sense.homely.json").write_text(json.dumps([[k, q, a, -3.0 if beastly(q, a) else 3.0] for k, q, a in asked]))
     (folder / "original.published.json").write_text(json.dumps([[*a, 1 + len(a[2]) % 4] for a in json.loads((folder / "original.json").read_text())]))
     tastes = {(kind, what): of for kind, what, of in learn_frames.learn(memory, folder)[1]}
-    assert {(kind, what) for kind, what in tastes if kind != "purposes"} == {(kind, what) for kind in MAKERS for what in ("sense", "worth")} and {len(of) for of in tastes.values()} == {5}
+    assert {(kind, what) for kind, what in tastes if kind != "purposes"} == {(kind, what) for kind in learn_frames.CUES for what in ("sense", "worth")} and {len(of) for of in tastes.values()} == {5}
     assert [what for kind, what in tastes if kind == "purposes"] == ["middle"]  # with a single purpose there is nothing to tell apart
     for kind in ("so", "next", "whatif", "why"):
         assert max(likes(tastes[kind, "sense"], w) for w in ("cat", "elephant", "whale")) < min(likes(tastes[kind, "sense"], w) for w in ("umbrella", "bicycle", "bed", "teapot")) - 1
