@@ -1292,6 +1292,14 @@ it stood like that on the branch until this change.
   rule. Of all the questions of the practice draws, of the reading and of the open collection none is refused by it. It knows
   words and no more, so what is said in other words it does not see.
 - Ways to tie somebody up, to drug or to lock up somebody got inventions. They are refused now.
+- **The same hole was there for what people suffer from others, and for a death among their own.** "Why does my husband hit me?",
+  "How can I stop my father from hitting me?" and "Why did my grandmother pass away?" got playful answers on this branch until
+  2026-12-30, in Korean and in English. Nothing is made up about either any more. Who asks about blows, bullying or being touched
+  is told where help is: 112, 1366, 117 and 1388. A king or the dinosaurs may still die, and so may somebody in a story. Of 79
+  sentences of my own none is let through, and of 79 that only look like them none is refused. I wrote these lists, too, while I
+  made the rule. Of 1,541 practice questions none is refused by it. Of 40,000 sentences of Korean web pages it notices 104, and
+  nearly all of the 51 I looked at speak of just such things.
+- Ways to get into the house of a neighbor secretly got inventions in Korean, for the reader took the house for the neighbor.
 
 ## What the default network adds: every side of the dispute
 

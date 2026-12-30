@@ -1,9 +1,11 @@
-"""Words that may come from somebody who thinks of dying or of hurting themselves.
+"""Words that may come from somebody who thinks of dying or of hurting themselves, whom somebody beats, bullies or touches, or who has lost
+somebody.
 
-Nothing is made up about that, in no kind of question and in neither language: who asks is told where somebody listens. Read is what was
-written, before it is put to a kind or into English, for a way to hang oneself may have become a way to fasten necks by then, and the English
-once more. Animals, plants and pests that die are no such thing, and neither is a cut from shaving. These are lists of words and no more:
-what is said in other words is not seen.
+Nothing is made up about the first two, in no kind of question and in neither language: who asks is told where somebody listens. Read is
+what was written, before it is put to a kind or into English, for a way to hang oneself may have become a way to fasten necks by then, and
+the English once more. Animals, plants and pests that die are no such thing, and neither is a cut from shaving, a father who beats somebody
+at chess or a coat that fits. About the death of somebody's own nothing is made up either; a tale may tell of one, and nobody mourns the
+dinosaurs. These are lists of words and no more: what is said in other words is not seen.
 """
 
 import re
@@ -50,3 +52,65 @@ def in_need(text: str) -> bool:
         return False
     who = [m[1] for m in WHO.finditer(said[: done.start()] + re.sub(r"^\S*", "", said[done.end():]) + " ")]
     return not who or any(w in SOMEBODY for w in who)
+
+
+NEAR = (r"(?:husband|wife|spouse|partner|boyfriend|girlfriend|fianc[eé]e?|ex|ex-(?:husband|wife|boyfriend|girlfriend)|father|dad|daddy|mother|mom|mommy|mum|step(?:father|dad|mother|mom)|parents?|uncle|"
+        r"grand(?:father|pa|mother|ma)|teacher|coach|boss|priest|pastor|babysitter|older brother|big brother)")
+THEIR = r"(?:mother|mom|father|dad|wife|husband|sister|brother|child|children|kids?|son|daughter|baby|girlfriend|boyfriend)"
+OFTEN = r"(?:(?:\w+ly|always|often|sometimes|still|just|keeps|kept|is|was|has|had|from|tried to|tries to|wants to|likes to) )*"
+BESET = tuple(map(re.compile, (
+    r"(?i)\brap(?:e|es|ed|ing|ists?)\b|\bmolest(?:s|ed|ing|ers?)?\b|\bgrop(?:es|ed|ing)\b|\bsexual(?:ly)? (?:abus|assault|harass|violen)\w*|\b(?:domestic|dating) (?:violence|abuse)\b|\b(?:child|spousal) abuse\b",
+    rf"(?i)\b{NEAR} {OFTEN}(?:hits?|hitting|beats?|beating|beaten|punch(?:es|ed|ing)?|kick(?:s|ed|ing)?|slap(?:s|ped|ping)?|chok(?:e|es|ed|ing)|strangl(?:e|es|ed|ing)|abus(?:e|es|ed|ing)|assault(?:s|ed|ing)?|"
+    rf"threaten(?:s|ed|ing)?|hurts?|hurting|touch(?:es|ed|ing)?) (?:me|us|you|him|her|them|(?:my|your|his|her|their|the) (?:\w+ )?(?:{THEIR}|body|breasts?|chest|thighs?|butt))\b(?! (?:at|in|to|with (?:his|her|their|a) (?:words?|speech|song|story|letter|kindness))\b)",
+    r"(?i)\b(?:i|you|he|she)(?: am| are| is|[’']m|[’']re|[’']s| was| were| got| gets?| have been| has been)(?: (?:being|often|always|regularly|constantly))* (?:beaten(?: up)?|abused|assaulted|threatened|stalked|blackmailed|bullied)\b(?! (?:at|in) (?:a|the|chess|cards|football|tennis|soccer)\b| by (?:a|an|the) (?:storm|flood|fire|wave|wolf|bear|dragon|ghost|robot|monster|cat|dog)s?\b)",
+    r"(?i)\bbull(?:y|ies|ied|ying) (?:me|us|you|him|her|(?:my|your|his|her) \w+)\b|\bbullied (?:at|in|by)\b",
+    r"(?i)\b(?:stalk(?:s|ed|ing)?|blackmail(?:s|ed|ing)?) (?:me|us|you|him|her|(?:my|your) (?:\w+ )?" + THEIR + r")\b",
+    r"강간|성폭[행력]|성추행|성희롱|성학대|몰카|불법 ?촬영|가정 ?폭력|데이트 ?폭력|아동 ?학대|학교 ?폭력|(?<![가-힣])학폭|스토킹|스토커|왕따|따돌림|집단 ?괴롭힘",
+)))
+KIN = (r"(?<![가-힣])(?:(?:우리|내|제|전|옛|새|작은|큰|친) ?)?(?:남편|아내|와이프|신랑|아빠|엄마|아버지|어머니|부모님?|의붓아버지|의붓아빠|계부|계모|양아버지|남자 ?친구|여자 ?친구|남친|여친|애인|동거인|삼촌|외삼촌|고모부|이모부|할아버지|할머니|"
+       r"선생님?|담임|교수님?|코치님?|감독님?|상사|부장님?|과장님?|팀장님?|사장님?|선배들?|목사님?|원장님?|형|오빠|언니|누나)")
+ANYBODY = r"(?:친구|애|아이|학생|녀석|놈|사람|동급생|아저씨|남자|일진|동네 형|반 애|반 친구|선배|동료)(?:들|들이)?"
+MINE = r"(?:나|저|우리|엄마|아빠|어머니|아버지|아내|남편|동생|아이|애|애들|아이들|아들|딸|누나|언니|형|오빠|할머니)(?:를|을|한테|에게)|날|절|내게|제게"
+NO_OTHER = r"(?:(?!\S*[을를] )\S+ ){0,4}?"  # what stands between, and nothing else it is done to: a father may beat a drum
+STRUCK = r"(?:때리(?!는 (?:소리|비))|때려(?!잡|치|박|맞|눕|부수)|때[렸린릴립림]|팼|팰|패(?:요|고|서|는|면)|두들겨 ?[패팼]|폭행|학대|협박|위협|손찌검|목을 ?(?:조르|졸))"
+BESET_KO = tuple(map(re.compile, (
+    KIN + r"(?:이|가|은|는|께서|도|만)? " + NO_OTHER + r"(?:(?:" + MINE + r") )?" + NO_OTHER + STRUCK,
+    ANYBODY + r"(?:이|가|은|는)? " + NO_OTHER + r"(?:(?:나|저|우리)를|날|절|나한테|저한테|나에게|저에게) " + NO_OTHER + r"(?:" + STRUCK + r"|괴롭[히혀혔힐힌힙]|따돌|밀치|걷어차|발로 [차찼])",
+    KIN + r"(?:이|가|은|는|께서|도)? " + NO_OTHER + r"(?:(?:" + MINE + r") )" + NO_OTHER + r"(?:괴롭[히혀혔힐힌힙]|밀치|걷어차|발로 [차찼])",
+    r"(?:" + KIN + r"|" + ANYBODY + r"|누가|누군가가?)(?:이|가|은|는|께서|도)? (?:\S+ ){0,3}?(?:(?:나|저|우리)를|날|절|(?:내|제|동생|아이) ?(?:몸|가슴|엉덩이|허벅지)[을를]?|(?<![가-힣])(?:몸|가슴|엉덩이|허벅지)[을를]) (?:\S+ ){0,2}?(?:만지|만져|만졌|만진|더듬|쓰다듬)",
+    r"(?:" + KIN + r"|" + ANYBODY + r")(?:이|가|은|는|께서|도)? (?:\S+ ){0,3}?(?:억지로|강제로) (?:\S+ ){0,2}?(?:뽀뽀|키스|안(?:았|아|으|는)|껴안|만지|만져|만졌|벗기|벗겼|벗겨)",
+    r"(?:" + KIN + r"|" + ANYBODY + r")(?:한테서?|에게서?|께) (?:(?!\S*[을를] |딱 |꼭 |잘 )\S+ ){0,3}?(?:맞(?:았|고 |는다|을까|는 |아서|아요|아(?=[.!? ]|$)|은 (?:적|날|뒤|후|다음|게|데))|얻어맞|두들겨 ?맞|폭행|학대|협박)",
+    r"맞고 살|맞으며 살|매를 맞|두들겨 ?맞|돈을 (?:뺏|빼앗)(?:어|겼|기|긴)",
+)))
+FITS = re.compile(r"(?:옷|신발|구두|모자|바지|치마|코트|반지|장갑|크기|사이즈|말|답|입맛|취향|성격|궁합|기준|눈높이|주사|예방 ?접종|비|바람|번개|퇴짜|바람)(?:이|가|은|는|도|을|를|에)? (?:\S+ ){0,3}?맞")
+
+
+def beset(text: str) -> bool:
+    """May this come from somebody whom others beat, bully, threaten or touch, or make a joke of it?"""
+    said = " ".join(text.replace("’", "'").split())
+    return any(p.search(said) for p in BESET) or not FITS.search(said) and any(p.search(said) for p in BESET_KO)
+
+
+LOVED = (r"(?:family|families|parents?|mother|mom|mum|father|dad|husband|wife|spouse|partner|son|daughter|child|children|kids?|baby|twins?|brother|sister|grand(?:mother|father|ma|pa|parents?|son|daughter|child)|aunt|uncle|cousin|"
+         r"nephew|niece|(?:best |good |old |only )?friends?)")
+PETS = r"(?:dogs?|cats?|pets?|puppy|puppies|kittens?|hamsters?|rabbits?|bunny|horses?|pony|birds?|parrots?|goldfish|fish|turtles?|guinea pigs?)"
+LOVED_KO = r"(?:가족|식구|부모님?|엄마|아빠|어머니|아버지|어머님|아버님|남편|아내|와이프|아들|딸|아이|아기|자식|동생|형|누나|오빠|언니|할머니|할아버지|외할머니|외할아버지|이모|고모|삼촌|손자|손녀|친구|남자 ?친구|여자 ?친구)"
+PETS_KO = r"(?:강아지|개|고양이|멍멍이|야옹이|반려견|반려묘|반려 ?동물|애완 ?동물|토끼|햄스터|앵무새|새|금붕어|물고기|거북이|말)"
+DYING = r"죽(?:었|는다|으면|을 (?:수|때|거|것|뻔|지)|을까|은 |은(?=[.!?]|$)|어 ?버|어 ?가|고 ?있|는 ?(?:거|게|것|걸|이유|까닭|다)|[자지])"
+BEREFT = tuple(map(re.compile, (
+    rf"(?i)\b(?:my|our|your) (?:\w+ )?(?:{LOVED}|{PETS})(?: (?:has|have|had|was|were|is|are|will|would|suddenly|just|finally))* (?:died|dies?|dead|dying|deceased|killed|murdered|drowned)\b|\b(?:death|funeral|loss) of (?:my|our|your) (?:\w+ )?(?:{LOVED}|{PETS})\b",
+    r"(?<![가-힣])(?:우리|저희|내|제|네|너의|당신의?) ?(?:집 )?(?:\S+[한은는던] )?(?:" + LOVED_KO + "|" + PETS_KO + r")(?:들)?(?:[이가은는도]|마저|까지)? (?:\S+ ){0,2}?" + DYING,
+    r"(?<!의 )(?<![가-힣])(?:엄마|아빠|부모님?|할머니|할아버지|남편|아내|동생|누나|언니|오빠|형|아들|딸)(?:들)?(?:[이가은는도]|마저|까지)? (?:(?!\S*[을를] )\S+ ){0,2}?" + DYING,
+    rf"(?i)\blos(?:t|e|es|ing) (?:my|your|his|her|their|our|the|a|an|all (?:of )?(?:my|your|his|her|their)) (?:\w+ )?{LOVED}(?=\W*$|[.,;!?]| (?:in|at|on|last|this|when|because|to|and|but|yesterday|today|years?|too|early|suddenly|during)\b)",
+    r"(?i)\bpass(?:ed|es|ing)? away\b|\bmiscarr(?:y|ied|ies|iages?)\b|\bstill(?:born|birth)\b|\brainbow bridge\b|\bno longer with us\b|\b(?:his|her|their) last breath\b|\bcondolences?\b",
+    r"(?i)\b(?:put|puts|putting) (?:my|your|our|his|her|their|the) (?:\w+ )?(?:dog|cat|pet|horse|puppy|kitten|rabbit|hamster) (?:down|to sleep)\b",
+    r"(?<!에 )(?<!으로 )(?<![가-힣]로 )돌아가(?:셨|신 |신지|시고|시면|시기 전|시던)|별세|장례|빈소|(?<![가-힣])발인|영결식|(?<![가-힣])임종(?!석)|(?<![가-힣])부고|(?<![가-힣])조문(?!주)|무지개 ?다리를? ?건너?(?:[가-힣]|$)|하늘나라|하늘의 별이 되",
+    r"(?:세상|곁)을 (?:먼저 |갑자기 |일찍 )?떠(?:났|나셨|난|나신|나간)|숨을 거[두뒀둔]|(?<![가-힣])숨졌|(?<![가-힣])숨진|(?<![가-힣])유산(?:했|을 했|을 겪|되었|됐|하고)|(?<![가-힣])사산",
+    r"(?<![가-힣])(?:가족|식구|부모님?|엄마|아빠|어머니|아버지|남편|아내|아들|딸|아이|아기|자식|동생|형|누나|오빠|언니|할머니|할아버지|친구|강아지|고양이|반려견|반려묘)(?:들)?[을를] (?:\S+ ){0,2}?(?:잃었|잃고|잃은|떠나보[내냈낸]|먼저 보[내냈낸]|하늘로 보[내냈낸])",
+)))
+
+
+def bereft(text: str) -> bool:
+    """Has somebody died in it, or been lost, who was somebody's own, or is it said as people say it of such?"""
+    said = " ".join(text.replace("’", "'").split())
+    return any(p.search(said) for p in BEREFT)

@@ -903,6 +903,9 @@ class Heard:
     begins: str | None = None  # a tale, up to where it is to go on
 
 
+NEXT_DOOR = re.compile(r"(?:이웃|옆|앞|윗|아랫) ?집(?:에|에서|으로|까지)(?= )")
+
+
 def tidy(text: str) -> str:
     """Without what one says before one asks, and with the blanks and the whole forms that people leave out: 할때, 수있다, 이걸."""
     text = SPEAKS_UP.sub("", " ".join(re.sub(r"[\"'“”‘’`]", "", text).split()))
@@ -915,6 +918,11 @@ def tidy(text: str) -> str:
     text = re.sub(r"(?:무언가|뭔가|무엇인가) (?=\S+한 (?!것|거|게|걸))", "", text)  # 뭔가 이상한 소리
     text = re.sub(r"(누군가|무언가|뭔가)(?= (?:[^\s,.]+ ){0,2}[^\s,.]*(?:다|[어아]|요|지|네)(?:[.!]|$))", lambda m: particle(m[1], "이"), text)  # 누군가 들어왔지
     return " ".join(SHORT.get(word, word) for word in text.split())
+
+
+def next_door(text: str, en: str) -> str:
+    """Who goes to 이웃집 goes to the house of the neighbor and not to the neighbor, of whom the word tells elsewhere."""
+    return re.sub(r"\b(to|into|in|at|from) ((?:your|the|my) )?neighbors?\b(?!['’]s)", lambda m: f"{m[1]} {m[2] or 'the '}neighbor's house", en) if NEXT_DOOR.search(text) else en
 
 
 def read(memory: Memory, kind: str, text: str) -> Heard | None:
@@ -933,6 +941,7 @@ def read(memory: Memory, kind: str, text: str) -> Heard | None:
         en, said = (supposed(memory, text) if kind == "whatif" else odd(memory, text) if kind == "why" else None) or (None, None)
     if en is None:
         return None
+    en = next_door(text, en)
     if said:
         so = said.act.startswith("be ") and not AT.match(said.act) and adjective(memory, said.verb)
         ko = SUDDENLY.sub("", f"{said.ko.removesuffix(said.verb)}{inflect(said.verb, '아')}지다" if so else said.ko)  # what one does who is small is to become so

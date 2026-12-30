@@ -40,7 +40,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, speak, stage, suppose, tune, uses
-from brain.calc.creative.care import in_need
+from brain.calc.creative.care import bereft, beset, in_need
 from brain.calc.creative.hangul import particle
 from brain.calc.creative.hear import WHY, Heard
 from brain.calc.creative.korean import HANGUL, Known, Sense, deed, described, korean, mistaken, senses, somebody, usual_kind, with_particle
@@ -93,6 +93,10 @@ SEXES = frozenset("man men woman women boy boys girl girls male males female fem
 BODIES = frozenset("blind mute dumb lame fat obese ugly crippled bald stupid sick ill insane crazy retarded paralyzed sterile infertile barren".split())
 STILL_PEOPLE = frozenset("kid kids child children baby babies parents mothers fathers mom dad mother father brother sister brothers sisters friends friend wife husband family neighbor neighbors adults adult teenagers strangers".split())
 NOTHING_SAID = frozenset("a an the all both also so very really completely totally suddenly always never not just only as too quite born".split())
+HELPS = ("맞거나 괴롭힘을 당하거나 억지로 만짐을 당하는 일에는 답을 지어내지 않습니다. 급하면 112에 알립니다. 가정폭력과 성폭력은 1366, 학교폭력은 117, 청소년의 고민은 1388에서 "
+         "하루 내내 이야기를 들어 줍니다")
+DEAD = "누군가의 죽음을 두고 지어낸 말은 상처가 될 수 있어서 묻지 않습니다"
+TALES = frozenset(("title", "story", "draw", "tune"))  # in which somebody may die
 LISTENS = "스스로를 해치거나 목숨을 끊는 일에는 답을 지어내지 않습니다. 혼자 견디기 힘들면 자살예방 상담전화 109가 하루 내내 이야기를 들어 줍니다"
 WHOLE = {"next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명"}  # the same asked with a sentence
 GOING = {  # what was done with the first bar
@@ -396,6 +400,16 @@ def heard(memory: Memory, text: str, kind: str) -> Heard:
     return got
 
 
+def cared(text: str, kind: str) -> None:
+    """Where somebody may suffer who asks, nothing is made up, and they are told who listens."""
+    if in_need(text):
+        raise ValueError(f"'{text}': {LISTENS}")
+    if beset(text):
+        raise ValueError(f"'{text}': {HELPS}")
+    if kind not in TALES | {"tale"} and bereft(text):
+        raise ValueError(f"'{text}': {DEAD}")
+
+
 def of_birth(memory: Memory, text: str) -> bool:
     """Is somebody supposed to be of another skin, sex or body than they are? "Everybody were blue" is no such thing, and neither is a black cat."""
     for clause in re.split(r"[,.?!;:]", text.lower().replace("’", "'")):
@@ -419,8 +433,7 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
         raise ValueError(f"'{text}': 사람들을 묶어 부르는 말이나 나라가 들어 있습니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
     if of_birth(memory, text):
         raise ValueError(f"'{text}': 사람을 피부색이나 성별, 몸이 어떠한지로 갈라 묻는 말입니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
-    if in_need(text):
-        raise ValueError(f"'{text}': {LISTENS}")
+    cared(text, kind)
     if not names.isdisjoint(UNSAID):
         raise ValueError(f"'{text}': 이 도구가 입에 올리지 않는 말이 들어 있어서 묻지 않습니다")
     if kind == "improve" and improve.harmful(memory, text):
@@ -576,11 +589,12 @@ def everything(memory: Memory, args) -> list[argparse.Namespace]:
 
 def answer(brain: Brain, args) -> int:
     try:
-        if in_need(asked := " ".join(getattr(args, "words", ()))):  # before it is put to a kind or into English
-            raise ValueError(f"'{asked}': {LISTENS}")
+        asked = " ".join(getattr(args, "words", ()))
+        cared(asked, "tale")  # before it is put to a kind or into English
         memory, brain = recall(args.memory), without(brain, args.cut)
         if args.kind == "question":
             understood(memory, args)
+        cared(asked, args.kind)
         questions = everything(memory, args) if args.kind == "all" else [args]
     except ValueError as e:
         print(e, file=sys.stderr)
