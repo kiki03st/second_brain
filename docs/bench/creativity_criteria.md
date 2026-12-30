@@ -3382,7 +3382,7 @@ All three raters tell the yardsticks apart in all four questions, so all three c
 | the model's | 0.24 | 0.78 | 0.95 | 0.66 [0.61, 0.70] |
 | the answer to another question | 0.00 | 0.04 | 0.03 | 0.03 [0.00, 0.06] |
 | **belongs to its question**: the model's answers | 0.92 | 0.77 | 0.87 | 0.85 [0.81, 0.89] |
-| the engine's | 0.79 | 0.52 | 0.71 | 0.67 [0.59, 0.74] |
+| the engine's | 0.79 | 0.52 | 0.71 | 0.67 [0.60, 0.74] |
 
 | kind | questions | answered | rightly understood by all three |
 |---|---|---|---|
@@ -3413,3 +3413,32 @@ scene before the question or a second question behind it. The beginnings of stor
 ear does not know as names. Of the 41 that were taken for something else some lost their second half, "if bread could fly, how would
 people travel on it" became bread that can fly. Whether a sock would do as a key ring was taken for a question about socks at
 large. And a few were read as nonsense, grapes that go bad as help for "bottoms". They are practice from now on.
+
+**What people really asked**, read once on the same day with the same engine and the same steps
+(`runs/creative/korean_wild.json`). The guess held: fewer than a quarter were answered and rightly understood, and by far. Of
+604 requests that the rule of words picked out of the test part 358 were left without repeats and with no more than three of a
+kind from anybody. Both sorters were sure of 77. Of these 17 got an answer (0.22), and 6 were rightly understood by all three
+raters, 0.08 [0.03, 0.14].
+
+| kind | requests | answered | rightly understood by all three |
+|---|---|---|---|
+| why | 31 | 2 | 1 |
+| designs and purposes | 21 | 4 | 0 |
+| poems | 17 | 10 | 5 |
+| what if | 7 | 1 | 0 |
+| stories | 1 | 0 | 0 |
+| all | 77 | 17 | 6 |
+
+The rest is as in the reading above, with wide intervals, for it hangs on 17 requests. What was understood asks for the same
+less often than the model's translation by 0.26 [-0.04, 0.53]. The answers are correct Korean as often as the model's (+0.05
+[-0.06, 0.15]) and say what was thought more often than its translation does (+0.12 [0.03, 0.21]). The answer to a request is
+told from the answer to another one in 0.59 [0.41, 0.74].
+
+By my own look, now that they are read, most of them ask for no invention. The 31 whys are about computers, history, medicine
+and words, and a reason made up for fun would be the wrong answer to nearly every one of them. Most of the 21 ways are questions
+for advice. The rule of words and the two sorters let them through, because they are put as the kinds are put. The engine cannot
+tell a question of fact from a game either, and that is a fault of its own. The 17 poems are requests of its kind. Of the ten
+that got one, three had lost half of what they should be about (a cloud bed became a bed, a mother's worries worries, love and
+philosophy philosophy), one a word less (the spring of Korea) and one a slip of the pen for its topic. Four of the seven others
+ask for lines that begin with given syllables (이행시, 삼행시), a game that is common in Korea and that the engine says it cannot
+play.

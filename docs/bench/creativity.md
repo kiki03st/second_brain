@@ -1260,6 +1260,11 @@ to translate and to answer.
   for the third (0.88 for 0.86).
 - *No person was asked.* All of it is what models of seven and eight billion weights say, and they know Korean less well than
   people do. The criteria, the shares of every rater and what went wrong are at the end of `creativity_criteria.md`.
+- **Of what people really asked a chatbot it understands one in thirteen.** From the unread part of WildChat 77 requests were
+  taken that sound like these kinds. 17 got an answer and 6 were rightly understood by all three raters, 0.08 [0.03, 0.14];
+  fewer than a quarter had been expected. Most of them are questions of fact or for advice, about computers, history or illness,
+  and to those an invented reason would be the wrong answer anyway. Of the 17 that ask for a poem 10 got one and 5 were rightly
+  understood. Four asked for lines that begin with given syllables, which it cannot do.
 
 **What if something were otherwise.** The engine of the reading knew what may be done or had that never was, and what is lost.
 To "the sky were green" it had no answer and to "I were a king" an odd one. `were.py` takes what is so or no longer so, somebody
