@@ -30,7 +30,18 @@ from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 AFTER_ALL = re.compile(r"\b(disappeared) (?:for (?:a|an|one|two|three|some) (?:day|week|month|year|hour|while|time)s?|tomorrow|tonight|today|overnight|everywhere|for good|for ever|forever|one (?:day|morning|night))(?=\W*$)")  # "for a week" is not what is gone
 VANISHED = re.compile(r"(?<!\bwe)(?<!\bthey)(?<!\byou)(?: (?:had|have|has|all|suddenly|just|simply|completely|finally))* (?:dried up|dried out|ran dry|evaporated|melted(?: away)?|went out|burned out|burnt out|burned down|burnt down|broke down|crashed|collapsed"
                       r"|stopped working|ran out(?! of)|died out|went extinct|became extinct|went missing|(?:was|were|got) (?:destroyed|abolished|wiped out|used up|deleted|erased|taken away))(?= ?(?:$|[?.!,]| (?:one|tomorrow|tonight|today|forever|overnight|everywhere|for (?:good|a|ever))\b))")
-PLAINLY = ((VANISHED, " disappeared"), (AFTER_ALL, r"\1"),
+BY = r"(?: that| which| who| where)? (?:you|we|they|i|he|she|one|people|nobody|no one)(?:[’']ve|[’']d| have| had)?"
+ASIDE = ((re.compile(rf"\bthings{BY} (?:had |have )?never \w+(?: before| yet| until now)?(?=\W*$)"), "new things"),  # what nobody has seen yet
+         (re.compile(rf"(?<!\bif) (\w+){BY} (?:had |have )?never \w+(?: \w+)*?(?=\W*$)"), r" \1"), (re.compile(r" (?:that|which|who) (?:(?:had|have|has|do|did|does|could|would|are|were|was)(?: not|n[’']t)|never|nobody|no one) .*?(?=\W*$)"), ""),  # songs you had never heard before
+         (re.compile(r",? (?:and|but|or) not (?!only|just).*?(?=\W*$)"), ""), (re.compile(r"\bnot (?:just|only|merely|simply) (?:.*?,? but (?:also |even )?)?"), ""),  # a word that denies something aside is no loss
+         (re.compile(r"(\bif (?!we\b|you\b|i\b|they\b|people\b|humans\b|every(?:one|body)\b|nobody\b)\w+(?: \w+){0,3} (?:could|can) (?!live|exist|survive|do\b|get\b|manage)\w+.*?) without (?:any |the |human |a |an )?\w+(?: \w+)?(?=\W*$)"), r"\1"),
+         (re.compile(r",? (?:just |exactly )?(?:like|as) (?:humans|people|we|us|they|animals) (?:do|did|can|are|have)(?=\W*$)"), ""), (re.compile(r"(?<=\w) as \w+ly as .*?(?=\W*$)"), ""))
+PLAINLY = (*ASIDE, (re.compile(r"\b(?:the |a )?(?:concept|idea|notion|phenomenon) of (?:a |an |the )?(?=\w)"), ""), (re.compile(r"\b(?:AI|an AI|artificial intelligence)\b"), "computers"),
+           (re.compile(r"\b((?:all|every|each)(?: of)?(?: the)? \w+) in (?:the|this|our|your|a) (?:world|town|village|city|country|universe|neighbou?rhood|street|land)(?= )"), r"\1"),  # every house in the town
+           (re.compile(r"\b(be|been|was|were) (?:physically|completely|suddenly|instantly|directly|actually|truly|really|literally|simply|easily|entirely|also|even|now) (?=\w)"), r"\1 "), (re.compile(r"\brose and (?:set|fell)\b"), "set"),
+           (re.compile(r"\b((?:was|were) (?:only |just )?an? (?:[\w-]+,? ){0,3}?[\w-]+) (?:where|that|which|who|with) .*?(?=\W*$)"), r"\1"),  # a maze that changes its shape is a maze
+           (re.compile(r"\b((?:was|were) alive) and .*?(?=\W*$)"), r"\1"), (re.compile(r"\b(?:had been|was|were|got) replaced by (?:something else|other things)(?: long ago| overnight)?(?=\W*$)"), "disappeared"),
+           (VANISHED, " disappeared"), (AFTER_ALL, r"\1"),
            (re.compile(r"\bif (?:we|you|people|they|somebody|someone|everybody|everyone) (?:swapped|switched|exchanged|reversed) (?:the )?(\w+) (?:and|with|for) (?:the )?(\w+)(?=\W*$)"), r"if \1 and \2 switched places"),
            (re.compile(r"\bif (?:the )?(\w+) and (?:the )?(\w+) (?:were|was|got) (?:swapped|switched|exchanged|reversed)(?=\W*$)"), r"if \1 and \2 switched places"),
            (re.compile(r"\b(?:were|was|became|got) (?:suddenly )?(?:weaker|only half as strong|less strong|half as strong)\b"), "were cut in half"),
@@ -132,7 +143,8 @@ def plainly(text: str) -> str:
     """A supposition in other words that say the same: what dries up, goes out or breaks down is gone, what has feelings is alive, who wakes up as a cat is one."""
     for words, plain_ in PLAINLY:
         text = words.sub(plain_, text)
-    return text
+    m = suppose.DONE_TO.search(text)
+    return suppose.active(m, text) or text if m and m["be"] == "had to be" else text
 
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:

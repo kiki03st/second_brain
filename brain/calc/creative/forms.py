@@ -138,6 +138,12 @@ def does(act: str) -> str:
     return first(act, one)
 
 
+def do(act: str) -> str:
+    """What somebody does as it stands after "to": keeps cats out, keep cats out."""
+    ends = lambda verb: re.sub(r"(?<=[^s])s$", "", re.sub(r"(ch|sh|ss|zz|x)es$", r"\1", re.sub(r"(?<=[^aeiou])ies$", "y", verb)))
+    return first(act, lambda verb: {"has": "have", "is": "be", "does": "do", "goes": "go", "dies": "die", "lies": "lie", "ties": "tie"}.get(verb) or ends(verb))
+
+
 def own_form(table: dict[str, str], verb: str) -> str | None:
     """The form a verb has of its own. Who undoes something undid it, and who rewinds a clock rewound it."""
     return table.get(verb) or next((front + table[verb[len(front):]] for front in BEFORE if verb.startswith(front) and verb[len(front):] in table and verb != "relay"), None)

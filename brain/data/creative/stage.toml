@@ -600,6 +600,12 @@ homeless starving bankrupt heart_attack emergency_room intensive_care car_crash 
 """
 weapons = "bomb explosive grenade weapon gun rifle pistol landmine missile poison ammunition bullet dynamite"
 watching = "film photograph record watch follow picture photo video listen house home"
+# what one swallows or puts on a wound, and what a life hangs on: a judge of ideas is not to be asked for a stand-in
+remedies = """
+medicine medication drug pill sleeping_pill antibiotic painkiller vaccine ointment antiseptic disinfectant aspirin antidote cure remedy syringe inhaler insulin contraceptive condom sunscreen eye_drop cough_syrup baby_formula narcotic cocaine
+heroin marijuana cannabis morphine opium steroid pacemaker sedative tranquilizer
+"""
+guards = "parachute helmet life_jacket life_preserver life_vest lifeboat seat_belt seatbelt car_seat gas_mask fire_extinguisher smoke_detector smoke_alarm airbag air_bag bulletproof_vest harness safety_net safety_belt"
 binding = "tie tie_up bind gag handcuff drug sedate chain chain_up lock_up imprison undress strip"
 # what one may add to a thing: parts of other things, what it may do by itself, what it may run on, what it may tell or give
 added = """

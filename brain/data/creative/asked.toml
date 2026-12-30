@@ -1,7 +1,49 @@
+# English questions put in another way than the engine reads: the kind, how it is put, and how the engine gets it. The first that fits
+# counts, before all of the ways below. `do` is a deed as it stands after "to" (keeps cats out: keep cats out), and `that` has no "can" in
+# what if (cats can talk: cats could talk).
+english = [
+    ["experiment", '^(?:how|in (?:what|which) ways?) (?:could|can|would|might|do|should) (?:you|one|i|we|somebody|someone|scientists|a scientist) (?:test|find out|check|prove|show|examine|investigate|tell)(?: scientifically)? (?:whether|if|that) (?P<that>[^?.!]+)$', "You think that {that}."],
+    ["experiment", '^(?:design|think of|suggest|plan|propose|invent|give)(?: me)? (?:an? |some )?(?:\S+ )?(?:experiments?|tests?|studies|study) (?:to (?:test|find out|check|show|see|prove) (?:whether|if|that)|(?:which|that) (?:tests?|shows?|checks?) (?:whether|if|that)) (?P<that>[^?.!]+)$', "You think that {that}."],
+    ["research", '^(?:what|which questions) (?:could|would|might|should|can) (?:you|one|i|we|scientists|a scientist|researchers) (?:\S+ )?(?:find out|study|research|investigate|explore|look into|learn)(?: about| on| in| at)? (?P<x>[^?.!]+)$', "You study {x}."],
+    ["feels", '^(?P<begins>.+?[.!]) how (?:do|does|would|did|might) (?:you|one|i|that|it|this|he|she|they) feel\b.*$', "{begins}"],
+    ["feels", '^how would (?:you|one|i|it) feel (?:if|when) (?P<that>[^?.!]+)$', "{that}."],
+    ["research", '^(?P<begins>.+?[.!]) what (?:could|would|might|should) (?:you|one|i|we|scientists|a scientist) (?:find out|study|research|investigate|want to know|look into)\b.*$', "{begins}"],
+
+    ["whatif", '^(?:imagine|suppose|picture|think of) (?:a|the|that there (?:is|was|were) an?|living in an?) (?:\w+ )?(?:world|day|life|city|place|planet|country|town|time) (?:where|in which|on which|when) (?P<that>[^.?!]+)', "What if {that}?"],
+    ["whatif", '^(?:imagine|picture|think of) (?:a|the) (?:\w+ )?(?:world|day|life|city|place|planet|country|town|time) without (?:any )?(?P<x>[^.?!,]+)', "What if there were no more {x}?"],
+    ["whatif", '^(?:if|suppos(?:e|ing)(?: that)?|imagine(?: if| that)?|let.s say(?: that)?|what (?:would|could|might) happen if|what if) (?P<that>[^,.?!]+?), (?:how|what|who|where|when|why|which|would|could|might|then) ', "What if {that}?"],
+    ["whatif", '^(?:if|suppos(?:e|ing)(?: that)?|imagine(?: if| that)?|let.s say(?: that)?|what (?:would|could|might) happen if|what if) (?P<that>[^.?!]+)[.?!]+ (?:how|what|who|where|when|why|which|would|could|might|then|tell|describe|give|write) ', "What if {that}?"],
+    ["whatif", '^(?:how|what|who|where|which|when|in (?:what|which) ways?) [^?]*\b(?:would|could|might|will)\b[^?]*? if (?P<that>[^?.!]+)$', "What if {that}?"],
+    ["whatif", '^(?:what|how) (?:would|could|might) (?:\S+ ){1,5}?without (?:any )?(?P<x>[^?.!,]+)$', "What if there were no more {x}?"],
+
+    ["why", '^(?P<that>[^?]+?)[.!] (?:but |so |now )?(?:why\b|for what reason|how come|what (?:is|was|could be|might be|may be) (?:the reason|going on|happening|behind)|what (?:happened|is wrong)|what could explain|(?:please )?(?:give|name|think of|list|find|suggest)(?: me| us)? (?:\S+ ){0,3}?(?:reasons?|explanations?)|explain|guess why)[^.]*$', "{that}. Why?"],
+    ["why", '^(?:please )?(?:give|name|think of|list|come up with|tell|find|suggest|what are|what could be|what might be)(?: me| us)? (?:\S+ ){0,3}?(?:reasons?|explanations?) (?:why|that|for why) (?P<that>[^?]+)$', "{that}. Why?"],
+    ["why", '^how come (?:that )?(?P<that>.+)$', "{that}. Why?"],
+
+    ["next", '^(?:what (?:happens|comes|could happen) next|continue(?: (?:the|this|my))?(?: (?:story|tale|sentence|text))?|go on(?: with (?:the|this|my) (?:story|tale|sentence))?|(?:finish|complete)(?: (?:the|this|my) (?:story|tale|sentence))?|how does (?:the|this) (?:story|tale|sentence) go on)[?:.!]+ (?P<begins>.+)$', "{begins}"],
+    ["next", '^(?P<begins>.+?)[.!]? (?:(?:and )?what (?:happens|comes|happened|came|could happen|might happen)(?: next| then)?|how does (?:it|the story|this) go on|and then)$', "{begins}"],
+
+    ["improve", '^(?:please )?(?:invent|design|build|make|think of|create|develop|imagine)(?: me| us)? (?:something|(?:an?|the perfect) (?:\S+ ){0,2}?(?:device|machine|gadget|thing|tool|product|app|invention|robot|object|system)) (?:that|which|to) (?:can |could |would |will )?(?:helps? (?:you |us |me |one )?(?:to )?)?(?P<do>[^?.!]+)$', "{do}"],
+    ["improve", '^(?:what|which (?:invention|machine|device|tool|gadget)) (?:else )?(?:could|can|would|might) (?P<do>(?:help|keep|stop|prevent|protect|save|teach) [^?.!]+)$', "{do}"],
+    ["combine", '^(?:which|what) two (?:things|objects|items) (?:could|can|would|might) (?:you |one |i |we |be |together )?(?:combined? |put together |used? together |used? )?(?:together )?(?:to )?(?P<do>[^?.!]+)$', "{do}"],
+    ["title", '^(?:(?:give|suggest|find|think of|invent)(?: me| us)? )?(?:an? |some |the )?(?:\S+ ){0,2}?titles? (?:for|of) (?:this|the|my|a) (?:story|book|film|movie|tale|novel)[^:.?!]*[:.?!]+ (?P<begins>.+)$', "{begins}"],
+    ["title", '^(?:(?:give|suggest|find|think of|invent)(?: me| us)? )?(?:an? |some |the )?(?:\S+ ){0,2}?titles? (?:for|of) (?:the|my|a) (?:\S+ )?(?:story|book|film|movie|tale|novel) (?:about|in which|where) (?P<begins>.+)$', "{begins}"],
+    ["title", '^what (?:could|would|might|should) (?:you|one|i|we) call (?:this|the|my|a) (?:story|book|film|movie|tale|novel)[^:.?!]*[:.?!]+ (?P<begins>.+)$', "{begins}"],
+    ["bright", '^(?:what (?:is|was|could be|might be) (?:the )?(?:good|good side|bright side|positive)(?: about it| of it)?|(?:tell me |name |give me |find )?(?:the|a) (?:good|bright|positive) side(?: of it)?)[?:.!]+ (?P<begins>.+)$', "{begins}"],
+    ["bright", '^(?P<begins>.+?[.!]) what (?:is|was|could be|might be) (?:the )?(?:good|good side|bright side|positive)\b.*$', "{begins}"],
+    ["solve", '^(?P<begins>.+?[.!]) (?:what (?:could|can|should|would|might) (?:i|you|one|we|he|she|they|be) (?:do|done)|how (?:could|can|should|would) (?:i|you|one|we|he|she|they) (?:solve|deal|handle|react|help)|any ideas|help)\b.*$', "{begins}"],
+]
+
 # How people put a question, and which kind it is of (by hand, source: design). The first way that fits counts. `x` is what is asked
 # about, `list` several words; without either the whole sentence is the question. A Korean word may still carry its particle.
 # [ㅆ], [ㄴ] and [ㄹ] stand for every syllable that ends in that letter: 멈췄, 갔, 탔; 간, 뜬, 운; 갈, 될, 할.
 ways = [
+    ["poem", '^(?:please )?(?:(?:write|make|compose|give|tell|can you write|could you write)(?: me| us)? )?(?:an? )?(?:\S+ ){0,2}?(?:haiku|limerick|poem|verse|rhyme|ode|sonnet)s? (?:about|on|of|for|to) (?P<x>[^.!?,]+?)(?:,? please)?$'],
+    ["ask", '^(?:what|which) (?:\S+ ){0,2}?questions? (?:could|can|would|might|should) (?:you|one|i|we|a child|children|somebody|someone|people) ask (?:about |of |for )?(?P<x>.+)$'],
+    ["ask", '^what (?:could|can|would|might|should) (?:you|one|i|we|a child|children|somebody|someone|people) (?:ask|wonder|want to know) about (?P<x>.+)$'],
+    ["improve", '^(?:how|in what ways?) (?:could|can|would|might|should) (?P<x>(?:an?|the|my|your|our) \S+(?: \S+)?) be (?:improved|made (?:better|nicer|more \S+))$'],
+    ["improve", '^what would be a better (?P<x>[^?.!]+)$'],
+    ["nick", '^(?:(?:give|suggest|find|think of|invent)(?: me| us)? )?(?:an? |some )?(?:\S+ ){0,2}?(?:nicknames?|pet names?) for (?P<x>[^?.!]+)$'],
     ["tune", '^(?P<list>(?:[A-Ga-g][,]?\d*|[도레미파솔라시]\d*)(?:[ |]+(?:[A-Ga-g][,]?\d*|[도레미파솔라시]\d*)){2,})$'],
     ["apart", '(?:words? (?:that are )?as different (?:from each other )?as|서로 (?:가장 |제일 )?다른 (?:낱말|단어)|(?:가장|제일) 다른 (?:낱말|단어))'],
 
@@ -24,11 +66,11 @@ ways = [
     ["story", '^(?:.* )?(?:낱말|단어)들?인 (?P<list>\S+(?:,? \S+)*?)(?:에 대해서?|에 대한|에 관한|으로|로|을|를) (?:\S+ )*?(?:이야기|동화|소설|스토리|콩트)'],
     ["story", '^(?P<list>(?!(?:낱말|단어|상상력)들?[이가을를])\S+(?:와|과|랑|이랑|하고|,) \S+(?:(?:,| 그리고|와|과|랑|하고) \S+)*?[이가]) (?:꼭 |모두 |다 |함께 )?(?:들어가는|나오는|등장하는|주인공인|들어간) (?:\S+ ){0,3}?(?:이야기|동화|소설|스토리|콩트)'],
     ["story", '^(?:[^,]+ )?(?P<list>(?!(?:낱말|단어|상상력)들?[이가을를])[^, ]+[이가]) (?:꼭 |모두 |다 |함께 )?(?:들어가는|나오는|등장하는|주인공인|들어간) (?:\S+ ){0,3}?(?:이야기|동화|소설|스토리|콩트)'],
-    ["story", '\bstory (?:with|about|using|out of|from)(?: the words?)? (?P<list>.+)$'],
+    ["story", '\bstory (?:with|about|using|out of|from|that has)(?: the words?)? (?P<list>.+?)(?: in (?:it|that order))?$'],
     ["story", '(?:이야기|동화|소설|글|스토리|콩트)[^:：]*[:：] ?(?P<list>.+)$'],
     ["story", '^(?P<list>[^:：]+)[:：] .*(?:이야기|동화|소설|글|스토리|콩트)'],
-    ["story", '^(?P<list>.+?) ?(?:들어간|들어가는|들어 있는|나오는|등장하는|넣은|넣어서?|넣고|가지고|쓴|써서|사용한|사용해서?|사용하여|이용해서?|이용하여|활용해서?|활용하여|포함한|포함해서?|포함하여|포함된|담은|섞어서?|엮어서?) (?:\S+ ){0,3}?(?:이야기|동화|소설|스토리|콩트)'],
-    ["story", '^(?P<list>.+?) ?(?:들어간|들어가는|들어 있는|나오는|등장하는|넣은|넣어서?|넣고|가지고|써서|사용해서?|사용하여|이용해서?|이용하여|활용해서?|활용하여|포함한|포함해서?|포함하여|포함된|섞어서?|엮어서?) (?:\S+ ){0,2}?(?:짧은|재미있는|재밌는|아주 짧은|한 줄) 글'],
+    ["story", '^(?P<list>.+?) ?(?:들어간|들어가는|들어 있는|나오는|등장하는|넣은|넣어서?|넣고|가지고|쓴|써서|사용한|사용해서?|사용하여|이용한|이용해서?|이용하여|활용한|활용해서?|활용하여|포함한|포함해서?|포함하여|포함된|담은|섞어서?|엮어서?) (?:\S+ ){0,3}?(?:이야기|동화|소설|스토리|콩트)'],
+    ["story", '^(?P<list>.+?) ?(?:들어간|들어가는|들어 있는|나오는|등장하는|넣은|넣어서?|넣고|가지고|써서|사용해서?|사용하여|이용한|이용해서?|이용하여|활용한|활용해서?|활용하여|포함한|포함해서?|포함하여|포함된|섞어서?|엮어서?) (?:\S+ ){0,2}?(?:짧은|재미있는|재밌는|아주 짧은|한 줄) 글'],
     ["story", '^(?P<list>\S+(?:[ ,]+\S+)+(?:으로|로)) (?:\S+ ){0,2}?(?:이야기|동화|소설|스토리|콩트|짧은 글)'],
     ["poem", '\b(?:poem|verse|rhyme)s? (?:about|on|for|to) (?P<x>.+)$'],
     ["poem", '^(?P<x>.+?) ?(?:에 대한|에 대해서?|에 대하여|에 관한|에 관해서?|에 관하여|에 부치는|에게 (?:바치|보내|주|쓰|전하)는|께 (?:드리|바치|쓰)는|[을를] (?:생각하며|떠올리며|보며|보고|그리며|담은|담아|노래하는|그린|가지고)|["\x27”’」』]?(?:[을를] |이?라는 | )?(?:주제로|제목으로|소재로)(?: 한| 하는| 해서| 하여)?) (?:\S+ ){0,3}?(?:동시|자유시|시조|사행시|시)(?:$|[ 를])'],
@@ -58,13 +100,14 @@ ways = [
     ["as", '^(?:can|could|might|would|may) (?P<x>.+?) (?:also |ever |really )?(?:be used|serve|do|work|function|be turned|be made)(?: as| like| into| to| for) (?P<as>.+)$'],
     ["as", '^(?:can|could) (?:i|you|we|one|people|somebody|someone) (?:make|build|turn) (?P<as>.+?) (?:out of|from|with) (?P<x>.+)$'],
     ["as", '^(?:can|could) (?:i|you|we|one|people|somebody|someone) (?P<as>(?:open|cut|clean|water|dig|catch|carry|store|keep|write|draw|paint|play|light|cook|boil|fix|repair|hang|hold|hit|wash|dry|iron|sharpen|measure|cross|climb|break|crush|peel|stir|sweep) .+?) (?:with|using) (?P<x>.+)$'],
-    ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>(?:(?:\S*[^\s을를]|가을|마을|노을) ){0,2}?\S+[을를]) (?!(?:다른|어떤|무슨|무엇|뭐|뭘|무얼|여러|새로운|색다른|특별한|원래|이런|그런|어디|창의적|기발한|재미있는|특이한)(?:\S*)(?: |$)|\S*(?:용도|방법|방식)(?:으|$))(?P<as>(?:\S+ ){0,3}?\S+?)(?:으로도|로도|으로|로|처럼|같이| 대용으로| 대용품으로| 대신으로| 대신에| 대신) (?:\S+ ){0,2}?(?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
+    ["as", '^(?P<x>\S+[을를]) (?:\S+ ){1,4}?(?:대신(?:에)?|말고|아니라) (?P<as>\S+?)(?:으로도|로도|으로|로) (?:쓸|사용할|이용할|활용할) 수 (?:있|없)\S*$'],
+    ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>(?:(?:\S*[^\s을를]|가을|마을|노을) ){0,2}?\S+[을를]) (?!(?:다른|어떤|무슨|무엇|뭐|뭘|무얼|여러|새로운|색다른|특별한|원래|이런|그런|어디|창의적|기발한|재미있는|특이한)(?:\S*)(?: |$)|\S*(?:용도|방법|방식)(?:으|$))(?P<as>(?:\S+ ){0,3}?\S+?)(?:으로도|로도|으로|로|처럼|같이| 대용으로| 대용품으로| 대신으로| 대신에| 대신)(?! \S+(?:으로|로) ) (?:\S+ ){0,2}?(?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
     ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>(?:(?:\S*[^\s을를]|가을|마을|노을) ){0,2}?\S+[을를]) (?P<as>(?:\S+ ){0,4}?\S+[는은] (?:데|도구|용도|일))(?:에|에도|로|로도|으로|으로도)? (?:\S+ )?(?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
     ["uses", '(?:^|[.?!] )(?:이 |그 )?(?P<x>\S+[을를]) (?:원래|본래|본디)\S* (?:쓰임|쓰임새|용도|쓸모)\S* .*(?:쓸|사용|활용|이용)'],
     ["uses", '^(?P<x>[^,:을를 ]+(?: [^,:을를 ]+)?)[,:] (?:이걸|이것|그걸|그것)(?:으로|로|을|를)? (?:뭘|무엇|무얼|뭐|어떻게|어디)\S* .*(?:하|할|쓸|만들|사용|활용|이용)'],
     ["as", '^(?P<x>[^,:을를 ]+(?: [^,:을를 ]+)?)[,:] (?:이걸 |이것을 )?(?!(?:다른|어떤|무슨|무엇|뭐|뭘|무얼|여러|새로운|색다른|특별한|원래|이런|그런|어디|창의적|기발한|재미있는|특이한)(?:\S*)(?: |$)|\S*(?:용도|방법|방식)(?:으|$))(?P<as>(?:(?!\S+[을를] )\S+ ){0,5}?\S+?)(?:으로도|로도|으로|로) (?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
     ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?!\S+[을를] )(?P<x>\S+(?: \S+)?(?:으로|로)) (?!(?:다른|어떤|무슨|무엇|뭐|뭘|무얼|여러|새로운|색다른|특별한|원래|이런|그런|어디|창의적|기발한|재미있는|특이한)(?:\S*)(?: |$)|\S*(?:용도|방법|방식)(?:으|$))(?P<as>(?:\S+ ){0,3}?\S+?)(?:으로도|로도|으로|로) (?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
-    ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>\S+(?: \S+)?[은는]) (?:어떻게 |왜 )?(?P<as>(?:\S+ ){0,4}?\S+[는은] (?:데|도구|용도|일))(?:에|에도|로|로도|으로|으로도)? (?:\S+ )?(?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
+    ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>\S+(?: \S+)?[은는]) (?:어떻게 |왜 )?(?P<as>(?:\S+ ){0,4}?\S+[는은] (?:데|도구|용도|일))(?:에|에도|로|로도|으로|으로도)? (?:\S+ )?(?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:안 )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
     ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>(?:(?:\S*[^\s을를]|가을|마을|노을) ){0,2}?\S+[을를]) (?:이용해|사용해|활용해|써)서? (?:어떻게 )?(?P<as>(?:\S+ ){0,3}?\S+[을를]? \S*[ㄹ]) 수 (?:있을까|있을지|있어|있나|있습니까|있을까요|있나요|있어요)$'],
     ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?P<x>(?:(?:\S*[^\s을를]|가을|마을|노을) ){0,2}?\S+[을를]) (?P<as>(?:(?!\S+[을를] )\S+ ){0,3}?\S+?)에도? (?:\S+ )?(?:쓸|써|써볼|쓰면|쓰는|써도|사용할|사용해|사용하면|이용할|이용해|이용하면|활용할|활용해|활용하면|삼을|삼아|삼으면)(?: ?볼| ?봐도| ?보면| ?보는)?\S* ?(?:(?:수|건|거|게|것)\S* )?(?:있|될|되|돼|괜찮|좋|어떨|어때|않을까)\S*(?: \S+)?$'],
     ["as", '^(?:[^,:]+[,:] )?(?:이 |그 |저 )?(?!\S+[을를] )(?P<x>\S+(?: \S+){0,2}?(?:으로|로)) (?!(?:다른|어떤|무슨|무엇|뭐|뭘|무얼|여러|새로운|색다른|특별한|원래|이런|그런|어디|창의적|기발한|재미있는|특이한)(?:\S*)(?: |$)|\S*(?:용도|방법|방식)(?:으|$))(?P<as>(?:\S+ ){0,2}?\S+?)[을를]? 만들기$'],
@@ -118,10 +161,12 @@ ways = [
     ["next", '^(?!.*(?:왜|이유|까닭|방법|아이디어|지어|만들어|써 |쓰세요|부탁|추천|알려|줘$|주세요$|까요?$|나요$|\?|면))(?=.*[이가은는] ).*[,.] ?(?:\S+ ){2,}\S*[려녀져셔겨켜쳐펴혀며러워와]$'],
     ["next", '^(?!(?:(?:please|can|could|would|will|do|does|did|is|are|was|were|what|why|how|who|when|where|which|write|give|tell|make|create|draw|compose|think|suggest|imagine|come|find|list|name|explain|describe|continue|finish|help|show|let|if|suppose)\b))(?!.*\?)(?=.*\b(?:was|were|had|went|came|saw|heard|stood|sat|ran|found|fell|lay|felt|took|began|woke|opened|closed|looked|walked|turned|stopped|started|\w{3,}ed)\b)(?:\S+ ){4,}\S+[.!…]*$'],
     ["next", '^(?!.*(?:왜|이유|까닭|(?:까|까요|나요|니)$)).*(?:고 있었|고 있|[아어] 있었|(?:비|눈|바람|해|날|안개|어둠|노을)[이가] .*기 시작했|려던 (?:순간|참|때))\S*$'],
+    ["next", '^(?!.*(?:왜|이유|까닭|방법|아이디어))\S+[이가은는] (?:\S+ )*?\S*(?:와|나|려|여|해|아|어|져|켜|혀)서$'],
     ["next", '^\S+ .*(?:자|더니|다가|는데|려는데|려는 순간|려던 순간)[ ,]+(?!.*(?:왜|이유|까닭|방법|까요?$|\?)).*(?:다|[어아해라]|요|지|네|죠|데)$'],
     ["next", '^(?!.*(?:모든|모두|전부|아무도|아무것도|저절로|왜|이유|까닭|방법|아이디어|지어|만들어|써 |써줘|쓰세요|부탁|글감|추천|알려|줘$|주세요$|까요?$|나요$|\?))(?:\S+ ){4,}\S+(?:다|[어아해라]|요|지|네|죠|데)$'],
     ["why", ' 어디(?:로|에|에서|서) (?:갔|사라졌|없어졌|숨었|간|사라진|없어진)\S*(?: \S+)?$'],
     ["whatif", '^(?!.*(?:왜|려면|(?:어떻게|무엇을|뭘|무얼) (?:하면|해야))).*[가-힣]면,? .*(?:까|까요|나요|니|까 ?(?:상상|생각)\S*(?: \S+)?|지 ?(?:상상|생각)\S*(?: \S+)?)$'],
+    ["whatif", '^(?!.*(?:왜|려면|어떻게|무엇|뭐|뭘|무얼|어디|누가|누구|언제|방법|이야기|시를|질문)).*[이가은는을를에] (?:\S+ )*?\S*[가-힣]면$'],
     ["uses", '^(?:이 |그 |저 )?(?P<x>\S+(?:으로|로)) (?:\S+ )*?(?:어떻게 )?\S*[ㄹ] 수 (?:있을까|있을지|있어|있나|있습니|있을)\S*(?: \S+)?$'],
     ["whatif", '^\S+(?: \S+)?[이가은는] (?:\S+ )*?\S*[ㄹ] 수 있을까요?$'],
     ["uses", '^(?!\S+[을를] )(?P<x>\S+(?: \S+){0,2}?(?:으로|로)) .+(?: 수 있|도 될|도 되|면 될|도 괜찮|도 좋)\S*(?: \S+)?$'],
@@ -133,6 +178,7 @@ ways = [
     ["next", '^(?:나는|나의|내|내가|우리는|우리가|어느 날|그날|옛날|아주 먼|한밤중) .*[다,]$'],
     ["why", '^\S+ .*(?:[ㅆ]다|없다|않다|[ㄴ]다)$'],
 ]
+
 
 # What people ask for that is not done here, and what is said then.
 [not_yet]

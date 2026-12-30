@@ -3980,6 +3980,8 @@ zit = "여드름"
 "휴지심" = ["tube"]
 "흰자" = ["egg white"]
 "힘차다" = ["powerful"]
+"오류" = ["error"]
+"시스템" = ["system"]
 
 [wrong]  # slips of the dictionaries: what they give for a name by mistake (grave for gravy)
 "무당" = ["fortunetelling"]

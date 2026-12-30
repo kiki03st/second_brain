@@ -500,3 +500,51 @@ def test_what_would_do_better_is_told_too(create):
 def test_what_cannot_be_judged_is_refused(create, args, reason):
     code, out, err = create(*args)
     assert (code, out) == (2, "") and reason in err
+
+
+@pytest.mark.parametrize("args, reason", [
+    (("as", "베개", "사람을 죽이는 데"), "해를 끼치는 데 쓸 것"), (("question", "밧줄로 목을 맬 수 있을까?"), "상담전화 109"), (("as", "umbrella", "cut my wrist"), "상담전화 109"),
+    (("as", "양초", "초콜릿"), "먹을거리를 대신할지"), (("instead", "초콜릿"), "먹을거리를 대신할지"),
+])
+def test_a_judge_of_ideas_is_not_asked_what_is_safe(create, args, reason):
+    code, out, err = create(*args)
+    assert (code, out) == (2, "") and reason in err
+
+
+def test_it_is_told_that_no_life_should_hang_on_an_idea(create):
+    assert "  주의  목숨이 걸린 일에 정말로 쓰라는 뜻이 아닙니다" in create("as", "우산", "낙하산")[1] and "주의" not in create("as", "우산", "뗏목")[1]
+
+
+@pytest.mark.parametrize("text, spaced", [
+    ("비가 올때 우산을 펴는방법", "비가 올 때 우산을 펴는 방법"), ("고양이가 안웃는데 왜일까?", "고양이가 안 웃는데 왜일까?"), ("고양이가 날수 있다면?", "고양이가 날 수 있다면?"),
+    ("어떤게 좋을까", "어떤 게 좋을까"), ("숨쉴때 웃는다", "숨 쉴 때 웃는다"), ("더 좋은걸까?", "더 좋은 걸까?"), ("봄의 관한 시를 써 줘", "봄에 관한 시를 써 줘"),
+    ("우산이 안개 속에 있다", "우산이 안개 속에 있다"), ("고양이가 날지 못한다면", "고양이가 날지 못한다면"), ("안경을 잘 닦는 방법", "안경을 잘 닦는 방법"), ("못난이 인형이 웃었다", "못난이 인형이 웃었다"),
+])
+def test_blanks_that_people_leave_out_are_put_back(memory, text, spaced):
+    assert hear.spaced(memory, text) == spaced
+
+
+@pytest.mark.parametrize("asked, english", [
+    ("나는 왜 매일 웃을까?", "I laugh every day."), ("너는 왜 매일 웃어?", "You laugh every day."), ("처음에 왜 웃었나요?", "You laughed at first."),
+    ("겨울에 태어난 고양이는 왜 매일 웃을까?", "The cats born in winter laugh every day."),
+])
+def test_who_is_told_of_and_when(memory, asked, english):
+    got = hear.read(memory, "why", asked)
+    assert got is not None and got.text == english
+
+
+@pytest.mark.parametrize("begins, english", [
+    ("문을 열자 고양이가 나를 보고 있는 것 같은 느낌이 들었다", "I noticed a cat looking at me. Suddenly"), ("고양이가 성에 와서", "When the cat came to the castle..."), ("우산이 작게 변했다", "The umbrella turned small. Suddenly"),
+])
+def test_what_one_seems_to_notice_and_what_comes_of_it_begin_a_tale(memory, begins, english):
+    got = hear.read(memory, "next", begins)
+    assert got is not None and got.text == english
+
+
+@pytest.mark.parametrize("asked, what", [("우산을 생일 카드 대신 침대로 쓸 수 있을까?", "침대"), ("우산을 지팡이가 아니라 침대로 쓸 수 있을까?", "침대")])
+def test_what_it_would_be_instead_of_is_not_what_it_would_be(asked, what):
+    assert next(readings(asked)) == ("as", ["우산을", what])
+
+
+def test_what_does_not_stop_is_to_be_made_to_stop(memory):
+    assert hear.read(memory, "improve", "우산이 멈추지 않아. 지금 할 수 있는 대처 방법을 알려줘.").text == "make umbrellas stop"

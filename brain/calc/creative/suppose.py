@@ -16,7 +16,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from brain.calc.creative import needed, uses
-from brain.calc.creative.forms import DID, VERB, doing, many
+from brain.calc.creative.forms import DID, VERB, did, doing, many
+from brain.calc.creative.forms import done as participle
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.stage import FOOD, NAMES, acts, animals, around, big, cast, countable, counted, far, heads, known, more, named, noun, one, plain, root, some, tied, with_it, workers
 from brain.calc.creative.think import IDEAL
@@ -26,6 +27,7 @@ LESS = frozenset(  # one of them is in every loss
     "no without nobody none longer lost lose gone stopped vanished disappeared ran forgot forget forgotten not never cannot cant couldnt nothing cut half less fewer stop stops ended died dead extinct missing empty broke broken banned forbidden illegal unable".split())
 WHERE = frozenset("in on at under over through into".split())  # an act with one of them is somewhere already
 IF_CAN = tuple(tuple(f.split(": ", 1)) for f in named("if_can"))  # what follows where somebody can do something: its name, what is said
+LONG = 7  # so many words of an act are told
 A_NOUN = frozenset("a an the my your our his her their its this that of in on at with no some".split())  # what follows one of them is no verb
 THEIRS = {"my": "their", "our": "their", "your": "their", "myself": "themselves", "ourselves": "themselves", "yourself": "themselves", "yourselves": "themselves", "me": "them", "us": "them", "you": "them"}
 JUST = frozenset("suddenly all also now ever really just always only".split())
@@ -39,6 +41,8 @@ CAN = re.compile(r"\b(?:could|can|had to|have to|must|(?:was|were|are|is|became)
 HAS = re.compile(r"\b(?:had|have|has|grew|got|wore|came with|(?:was|were) full of|(?:was|were) covered (?:in|with)|it (?:rained|snowed|hailed))\b")
 MADE = re.compile(r"\b(?:(?:was|were|is|are) )?made (?:out )?of\b")
 IS = re.compile(r"\b(?:was|were|is|are)\b")
+DONE_TO = re.compile(r"(?:^|(?<=\bif ))(?P<what>(?:(?:all|every|each|the|most|our|your|their|a|an) )*[\w’'-]+(?: [\w’'-]+)?) (?P<be>was|were|got|had to be) (?P<verb>\w+) (?!of\b|to be\b|as\b|by (?!\w+ing\b|hand\b|lot\b))(?P<rest>[^?.!]+)", re.I)
+END = frozenset("that which who where when while because so if as like than with without in on at to for from of and but or into onto through across based just rather about after before".split())  # an act too long to be told whole ends before one of them
 
 
 @dataclass(frozen=True)
@@ -103,8 +107,10 @@ def read(memory: Memory, text: str) -> New | None:
         if text[m.end():].startswith(" on "):  # what grows on trees is what the trees have
             return of(first(text[m.end():]), last(text[: m.start()]), text)
         return of(last(text[: m.start()]), first(text[m.end():]), text)
+    if (m := DONE_TO.match(text)) and (x := doer(m["what"])[1]) is not None and x not in cast(memory) and (told := active(m, text)):
+        text = told
     who = last(text)
-    if (m := IS.search(text)) and (act := done(memory, "be" + text[m.end():])) and ((who := last(text[: m.start()])) is None or who in cast(memory)):
+    if (m := IS.search(text)) and (act := done(memory, "be" + text[m.end():])) and ((who := doer(text[: m.start()])[1]) is None or who in cast(memory)):
         return New("can", who, act[1], act[0])
     words = parts(text)
     for k, w in enumerate(words[1:], 1):
@@ -123,14 +129,24 @@ def theirs(act: str, thing: bool) -> str:
 
 def done(memory: Memory, text: str) -> tuple[str, int] | None:
     """The act at the beginning of a text, "read minds", and the word for it: reading, or what one is: invisible."""
-    words = [w for bit in ALL_DAY.split(text) for w in parts(bit) if w not in JUST or ALL_DAY.fullmatch(bit)][:7]
-    if not words or words[0] != "be" and (words[0] in GRAMMAR or words[0] not in memory.ids):
+    words = [w for bit in ALL_DAY.split(text) for w in parts(bit) if w not in JUST or ALL_DAY.fullmatch(bit)]
+    words = words if len(words) <= LONG else words[: next((k for k in range(LONG, 3, -1) if words[k] in END and words[k - 1] not in END), LONG)]
+    if not words or words[0] != "be" and (words[0] in GRAMMAR and not (words[0] == "do" and len(words) > 2) or words[0] not in memory.ids):
         return None
     if words[0] == "be":
         what = next((memory.ids[w] for w in reversed(words[1:]) if w in memory.ids and w not in GRAMMAR), None)
     else:
         what = next((i for form in (doing(words[0]), words[0]) if (i := memory.ids.get(form)) is not None), None)
     return (" ".join(words), what) if what is not None else None
+
+
+def active(m: re.Match[str], text: str) -> str | None:
+    """What is done to a thing, told as what people do: "every task had to be done backwards", they had to do every task backwards."""
+    word = m["verb"].lower()
+    verb = VERB.get(word) or next((v for v in (word.removesuffix("ed"), word.removesuffix("d"), word[:-3], word.removesuffix("ied") + "y") if word.endswith("ed") and len(v) > 2 and participle(v) == word), None)
+    if verb is None or not (FOLK - {"all"}).isdisjoint(tokens(m["what"])):
+        return None
+    return f"{text[: m.start()]}people {'had to ' + verb if m['be'].lower() == 'had to be' else did(verb)} {m['what']} {m['rest']}{text[m.end():]}"
 
 
 def follows(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) -> None:

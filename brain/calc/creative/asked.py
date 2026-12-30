@@ -6,6 +6,7 @@ import re
 import tomllib
 from collections.abc import Iterator
 
+from brain.calc.creative.forms import do
 from brain.calc.creative.words import LISTS
 
 ENDS = {"[ㅆ]": 20, "[ㄴ]": 4, "[ㄹ]": 8}  # what stands in `asked.toml` for every syllable that ends in the letter, and the place of that letter among the last ones
@@ -20,6 +21,7 @@ def written(way: str) -> re.Pattern:
 
 TABLE = tomllib.loads((LISTS / "asked.toml").read_text(encoding="utf-8"))
 WAYS = [(kind, written(way)) for kind, way in TABLE["ways"]]
+ENGLISH = [(kind, re.compile(way, re.I), form) for kind, way, form in TABLE["english"]]
 NOT_YET = [(re.compile(way), answer) for way, answer in TABLE["not_yet"].items()]  # what is asked for and not done here
 WANTING = TABLE["wanting"]  # what is said where a question does not say what it is about
 IDLE = frozenset(TABLE["idle"]["words"].split())
@@ -51,11 +53,27 @@ def readings(text: str) -> Iterator[tuple[str, list[str]]]:
                 if words:
                     yield kind, words
             elif got.get("as"):
-                yield kind, [got["x"].strip(AROUND), got["as"].strip(AROUND)]
+                yield kind, [got["x"].strip(AROUND), re.sub(r"^.*(?:대신(?:에)?|아니라|아닌|말고|빼고|외에),? ", "", got["as"].strip(AROUND))]
             elif got.get("of"):
                 yield from ((kind, [x]) for x in topics(got["of"], text))
             else:
                 yield kind, [OBJECT.sub(r"\1", got["x"].strip(AROUND))] if got.get("x") else [text]
+
+
+def plainly(text: str) -> tuple[str, str] | None:
+    """The kind of an English question that is put in another way than the engine reads, and the sentence it reads: "What if bread could
+    fly?" for "If bread could fly, how would people travel on it?". None where it is put so already, or in Korean."""
+    text = " ".join(text.split()).strip(AROUND)
+    if re.search("[가-힣]", text):
+        return None
+    for kind, way, form in ENGLISH:
+        if m := way.search(text if re.search(r"(?:\.\.\.|…)$", text) else text.rstrip("?!. " + AROUND)):
+            said = {name: got.strip(AROUND + ",") for name, got in m.groupdict().items() if got}
+            said |= {"do": do(said["do"])} if "do" in said else {}
+            said |= {"that": re.sub(r"\bcan\b", "could", said["that"])} if kind == "whatif" and "that" in said else {}
+            whole = form.format(**said)
+            return kind, whole if form.startswith("{do}") else whole[:1].upper() + whole[1:]
+    return None
 
 
 def topics(said: str, text: str) -> Iterator[str]:

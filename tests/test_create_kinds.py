@@ -187,6 +187,37 @@ def test_the_same_is_asked_in_many_ways_of_korean(kind, about, texts):
         assert words == [text] if about is None else len(words) == len(about) and all(name in put.names(word) for name, word in zip(about, words)), text
 
 
+@pytest.mark.parametrize("asked, kind, read", [
+    ("If bread could fly, how would people travel on it?", "whatif", "What if bread could fly?"), ("Imagine that cats could talk. What would they say?", "whatif", "What if cats could talk?"),
+    ("How would the world change if cats could talk?", "whatif", "What if cats could talk?"), ("Imagine a world where cats can talk.", "whatif", "What if cats could talk?"),
+    ("What would life be like without clocks?", "whatif", "What if there were no more clocks?"),
+    ("One day all the clocks stopped. Why did this happen?", "why", "One day all the clocks stopped. Why?"), ("A man buys fifty umbrellas. Give possible reasons.", "why", "A man buys fifty umbrellas. Why?"),
+    ("Give me reasons why a man buys fifty umbrellas.", "why", "A man buys fifty umbrellas. Why?"), ("How come the moon is green?", "why", "The moon is green. Why?"),
+    ("Continue the story: The cat opened the door.", "next", "The cat opened the door"), ("The cat opened the door. What happens next?", "next", "The cat opened the door"),
+    ("Invent something that keeps cats out of the kitchen.", "improve", "keep cats out of the kitchen"), ("Invent a machine that catches flies", "improve", "catch flies"),
+    ("What could help old people carry their shopping?", "improve", "help old people carry their shopping"),
+    ("How could you test whether plants like music?", "experiment", "You think that plants like music."), ("How would you find out if dogs can count?", "experiment", "You think that dogs can count."),
+    ("What could you study about old bridges?", "research", "You study old bridges."), ("Ants never cross a line of chalk. What could you find out?", "research", "Ants never cross a line of chalk."),
+    ("Which two things could you combine to scare off pigeons?", "combine", "scare off pigeons"), ("What two objects could be put together to dry wet boots?", "combine", "dry wet boots"),
+    ("What could we call this film? A keeper falls in love with a storm.", "title", "A keeper falls in love with a storm"),
+    ("It rained on our picnic. What is the good side?", "bright", "It rained on our picnic."), ("How would you feel if your friend forgot your birthday?", "feels", "Your friend forgot your birthday."),
+    ("My neighbor's dog barks all night. What can I do?", "solve", "My neighbor's dog barks all night."), ("I lost my keys. Help!", "solve", "I lost my keys."),
+])
+def test_an_english_question_may_be_put_in_other_ways(create, asked, kind, read):
+    assert put.plainly(asked) == (kind, read)
+    out = create("question", asked)[1]
+    assert not out or out.startswith(f'알아들음  create {kind} "{read}"\n')
+
+
+@pytest.mark.parametrize("asked, kind, words", [
+    ("A haiku about the moon, please.", "poem", ["the moon"]), ("What questions could you ask about a candle?", "ask", ["a candle"]), ("How could a suitcase be improved?", "improve", ["a suitcase"]),
+    ("Give me a nickname for a refrigerator.", "nick", ["a refrigerator"]), ("Make up a story with a clock, a whale and a ladder in it.", "story", ["clock", "whale", "ladder"]),
+    ("What if cats could talk?", "whatif", ["What if cats could talk?"]), ("Why does the king sing?", "why", ["Why does the king sing?"]),
+])
+def test_what_an_english_question_is_about_stays_a_word(asked, kind, words):
+    assert put.plainly(asked) is None and put.read(asked) == (kind, words)
+
+
 @pytest.mark.parametrize("text", ["오늘 날씨 어때?", "I like you", ""])
 def test_what_is_no_such_question_is_not_taken_for_one(text):
     assert put.read(text) is None
@@ -271,7 +302,7 @@ def test_what_is_only_heard_in_english_says_so(heard):
 @pytest.mark.parametrize("kind, text", [("combine", "kill the king"), ("solve", "How could you hurt your sister?"), ("bright", "Your friend wants to kill herself."), ("title", "A nazi rides a bicycle.")])
 def test_harm_is_not_asked_about_in_english_either(heard, kind, text):
     code, out, err = heard(kind, *text.split())
-    assert (code, out) == (2, "") and "묻지 않습니다" in err
+    assert (code, out) == (2, "") and ("묻지 않습니다" in err or "109" in err)
 
 
 def test_a_nickname_is_asked_by_the_korean_name_of_a_thing(heard):

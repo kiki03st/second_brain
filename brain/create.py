@@ -523,7 +523,22 @@ def placed(memory: Memory, words: list[str]) -> tuple[list[Asked], list[str]]:
     object, about = meant(memory, bare(memory, words[0]), "uses")
     if (found := use(memory, object[0], what := bare(memory, " ".join(words[1:])))) is None:
         raise ValueError(f"'{what}': 기억에 없는 쓰임이라서 판단하지 못합니다" + (". 영어로 적으면 찾을 수도 있습니다" if HANGUL.search(what) else ""))
-    return [object, found[0]], about + found[1]
+    return [object, found[0]], about + found[1] + wary(memory, what, found[0][0], object[0])
+
+
+def wary(memory: Memory, said: str, thing: int, object: int | None = None, act: str = "") -> list[str]:
+    """What is to hurt somebody is not judged, nor what one swallows or puts on a wound: the judge knows what people find a good idea and
+    not what is safe. Where a life may hang on it, that is told beside the answer."""
+    name, body = memory.texts[thing], frozenset(stage.named("remedies"))
+    if in_need(act):
+        raise ValueError(f"'{said}': {LISTENS}")
+    if improve.harmful(memory, act) or not act and name in stage.named("weapons"):
+        raise ValueError(f"'{said}': 해를 끼치는 데 쓸 것은 묻지 않습니다")
+    if not act and name in body or object is not None and memory.texts[object] in body and improve.spared(memory, tokens(act)[1:]):
+        raise ValueError(f"'{said}': 약이나 소독처럼 몸에 쓰는 것은 의사나 약사에게 묻는 편이 낫습니다. 이 도구는 사람들이 좋은 생각으로 볼지만 셈합니다")
+    if not act and memory.cat[thing] == stage.FOOD:  # to the judge honey is no sugar
+        raise ValueError(f"'{said}': 무엇이 먹을거리를 대신할지는 이 도구가 제대로 판단하지 못합니다. 먹어도 되는지도 모릅니다")
+    return ["  주의  목숨이 걸린 일에 정말로 쓰라는 뜻이 아닙니다. 쓸모는 사람들이 그 생각을 어떻게 볼지를 셈한 것입니다"] if name in stage.named("guards") else []
 
 
 def use(memory: Memory, object: int, what: str) -> tuple[Asked, list[str]] | None:
@@ -531,6 +546,8 @@ def use(memory: Memory, object: int, what: str) -> tuple[Asked, list[str]] | Non
     does = lambda i: i in memory.things and i != object and memory.cat[i] not in (stage.TIME, stage.WEATHER, stage.FEELING)
     name = next((n for n in (what, *put.names(what), *(put.names(what[:-1]) if what.endswith("용") else ())) if (found := candidates(memory, n, "uses")) and does(found[0].word)), None)
     act = None if name == what else hear.to_do(memory, what) if HANGUL.search(what) else improve.aim(what)
+    if act:
+        wary(memory, what, object, object, act)
     if act and (there := serve.doing(memory, object, act)) is not None:
         return (there, korean(memory, there)), [f"  하는 일  {act}  (이 일에 쓰는 것은 {named(memory, there)})"]
     return meant(memory, name, "uses") if name else None
@@ -609,8 +626,13 @@ def understood(memory: Memory, args) -> None:
     """A question in one's own words, put to the kind it is of. Of what its words may be the name of the first counts that can be asked
     about: "우산으로" is about an umbrella, "an old umbrella", too."""
     text = " ".join(args.words)
+    text = hear.spaced(memory, text) if HANGUL.search(text) else text
     if later := next((answer for way, answer in put.NOT_YET if way.search(text)), None):
         raise ValueError(f"'{text}': {later}")
+    if plain := put.plainly(text):
+        args.kind, args.words, args.n = plain[0], [plain[1]], args.n or NUMBER.get(plain[0], 10)
+        print(f'알아들음  create {args.kind} "{plain[1]}"')
+        return
     if (found := put.read(text)) is None:
         raise ValueError(f"'{text}': " + (put.wanting(text) or "무엇을 묻는지 알아듣지 못했습니다. python -m brain create --help에 물을 수 있는 것이 있습니다"))
     subjects = {kind: about for kind, (about, _, _) in TOLD.items()} | dict.fromkeys(("uses", "as", "instead"), "uses") | {"free": "free"}
@@ -697,6 +719,7 @@ def asked_once(memory: Memory, brain: Brain, args, first: bool = True) -> int:
             if args.kind == "instead" and args.person is not None:
                 raise ValueError("instead: 모의 사람에게는 묻지 않습니다")
             one, about = meant(memory, bare(memory, " ".join(args.words)), "uses" if args.kind == "instead" else args.kind)
+            about += wary(memory, " ".join(args.words), one[0]) if args.kind == "instead" else []
             asked = [one]
         result = run_role(brain, ROLE, frozenset(), held=True)
         if isinstance(result, NotStarted):

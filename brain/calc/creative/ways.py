@@ -66,7 +66,7 @@ FREE = re.compile(r"^(?P<what>.+?) (?:suddenly )?(?:costs? (?:nothing|next to no
 ONLY_DO = re.compile(r"^(?P<who>.+?) (?:could|can|would|will|(?:were|was) (?:able|allowed) to|had to) (?:only|just) (?P<verb>[a-z]+)$")
 MANNERS = {way.replace("_", " "): name for name, of in NAMES["manner"].items() for way in of["of"].split()}
 IN_A_WAY = re.compile(rf"\b(?:only|just|always|had to|have to|must)\b.* (?P<how>{'|'.join(sorted(MANNERS, key=len, reverse=True))})$")
-THEIRS = {"my": "their", "our": "their", "your": "their", "myself": "themselves", "ourselves": "themselves", "yourself": "themselves", "yourselves": "themselves", "me": "them", "us": "them", "we": "they", "i": "they", "you": "they"}
+THEIRS = {"my": "their", "our": "their", "your": "their", "myself": "themselves", "ourselves": "themselves", "yourself": "themselves", "yourselves": "themselves", "me": "them", "us": "them", "we": "they", "i": "they", "you": "them"}
 END = re.compile(r"[,.?!;:]| and (?:then|what|how)\b| for (?:a|one) (?:day|week|month|year)$")
 CRUEL = frozenset((*named("ill"), *named("cruel"), *named("hurting")))
 SMALL = 0.3
@@ -184,7 +184,7 @@ def read(memory: Memory, text: str) -> Way | None:
     if (m := THERE.match(text)) and (x := being(m["what"])) is not None and memory.texts[x] not in named("everybody"):
         return Way("there", what=x)
     for pattern in ONLY if not SOME.search(text) else ():
-        if (m := pattern.match(text)) and not suppose.WHEN.search(m["what"]) and (does := verb(m["verb"])) and (x := thing(m["what"])) is not None:
+        if (m := pattern.match(text)) and not suppose.WHEN.search(m["what"]) and (does := verb(m["verb"])) and (x := thing(m["what"])) is not None and memory.texts[x] not in ("thing", "object", "event", "something", "stuff"):
             small = (m["small"] or "").strip()
             return Way("only", who=being(m["who"]) if suppose.FOLK.isdisjoint(suppose.parts(m["who"])) else None, verb=f"{does} {small}".strip(), what=x)
     return None

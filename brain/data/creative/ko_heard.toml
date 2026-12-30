@@ -796,6 +796,15 @@
 "십일월에는" = "in November"
 "십이월에" = "in December"
 "십이월에는" = "in December"
+"나이 들면" = "in old age"
+"나이가 들면" = "in old age"
+"늙으면" = "in old age"
+"공부할 때" = "while studying"
+"공부할 때는" = "while studying"
+"일할 때" = "at work"
+"일할 때는" = "at work"
+"처음에" = "at first"
+"처음에는" = "at first"
 
 [alone]  # what happens by itself, with the name that the thing has in English: the power goes out
 "불이 나다" = "a fire: break out"
@@ -844,8 +853,27 @@
 "소리가 나다" = "a sound: come"
 "소리가 울리다" = "a sound: ring out"
 "소리가 울려 퍼지다" = "a sound: ring out"
+"검버섯이 나다" = "age spots: appear"
+"검버섯이 생기다" = "age spots: appear"
+"여드름이 나다" = "pimples: appear"
+"뾰루지가 나다" = "pimples: appear"
+"수염이 나다" = "a beard: grow"
+"수염이 자라다" = "a beard: grow"
+"뿔이 나다" = "horns: grow"
+"흰머리가 나다" = "gray hairs: appear"
+"흰머리가 생기다" = "gray hairs: appear"
+"주름이 생기다" = "wrinkles: appear"
+"새싹이 나다" = "sprouts: come up"
+"싹이 나다" = "sprouts: come up"
+"이가 나다" = "teeth: come through"
+"연기가 나다" = "smoke: rise"
+"김이 나다" = "steam: rise"
+"오류가 나다" = "an error: occur"
+"오류가 생기다" = "an error: occur"
+"오류가 발생하다" = "an error: occur"
 
 [does]  # what one does with what, as one English phrase
+"연락하다" = "keep in touch"
 "눈물을 삼키다" = "hold back their tears"
 "눈물을 참다" = "hold back their tears"
 "결정을 내리다" = "make a decision"
@@ -1609,6 +1637,7 @@
 "배달하다" = "deliver"
 
 [odd]  # nouns that go by another word in such questions
+"콧물" = "runny nose/runny noses"
 "물방울" = "water drop/water drops"
 "거울 속 자신" = "their own reflection"
 "거울 속 자기 모습" = "their own reflection"
@@ -1947,6 +1976,10 @@
 "방" = "room/rooms"
 "잎" = "leaves"
 "나뭇잎" = "leaves"
+"동기들" = "classmates"
+"대학교 동기들" = "classmates from college"
+"대학 동기들" = "classmates from college"
+"학교 동기들" = "classmates"
 
 [takes]  # acts by the verb and what stands with it, before those of the other table: things, where only of these, and the act
 "지켜보다" = "watch"
