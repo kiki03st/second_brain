@@ -49,7 +49,7 @@ def images(memory: Memory, feeling: int) -> tuple[tuple[float, int], ...]:
     said: dict[int, float] = {}
     for x, share in ((feeling, 1.0), *((i, 0.5) for i in akin(memory, feeling))):  # hardly anybody likens euphoria to anything, but joy
         for i, w in liken.likened(memory, x).items():
-            if (plain(memory, i) or memory.conc[i] > 4 and memory.texts[i] not in UNSAID | PERSONS) and memory.texts[i] not in SICK and not ((v := root(memory, memory.texts[i])) not in (None, i) and memory.texts[i].endswith("ing")):  # no "drinking"
+            if (plain(memory, i) or memory.conc[i] > 4 and memory.texts[i] not in UNSAID | PERSONS) and memory.texts[i] not in SICK and not (memory.texts[i].endswith("ing") and root(memory, memory.texts[i]) not in (None, i)):  # no "drinking"
                 said[i] = said.get(i, 0.0) + share * w
     out = {i: w / (w + LIKENED) for i, w in sorted(said.items(), key=lambda x: (-x[1], x[0]))[: 2 * FEW]}
     for i in known(memory, named("feel_images")):

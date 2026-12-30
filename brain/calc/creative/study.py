@@ -136,8 +136,8 @@ def researched(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     if (strange := odd(memory, text)) is not None:
         do, none, who = strange
         told = [f for f in pools["living"] if f.clues.get("told") and (who is None or who in f.parts)]
-        if not told and who is not None and memory.texts[who] not in GROUPS:  # "a machine that can smell"
-            told = [Fill(more(memory, who), (who,), {"told": 1.0})]
+        if not told and who is not None:  # "a machine that can smell", "a family that lives on a ship"
+            told = [Fill("people" if memory.texts[who] in GROUPS else more(memory, who), (who,), {"told": 1.0})]
         first, _, rest = do.partition(" ")
         done = set(meant(memory, do))
         own = {"do": [Fill(do, meant(memory, do), {"told": 1.0})], "doing": [Fill(f"{doing(first)} {rest}".strip(), meant(memory, do), {"told": 1.0})], "living": [f for f in told or pools["living"] if done.isdisjoint(f.parts)]}

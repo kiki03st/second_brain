@@ -894,8 +894,8 @@ title_moods = "sun light evening night morning sunset sunrise dawn dusk sleep li
 title_plays = """
 lord of: the lord of the {things}; gone with: gone with the {thing}; much ado: much ado about {a_thing}; war and: war and {thing}; and prejudice: {thing} and prejudice; old man: the old man and the {thing}; midsummer: a midsummer night's {thing};
 good bad: the good, the bad and the {thing}; silence: the silence of the {things}; strikes back: the {thing} strikes back; return of: the return of the {thing}; wars: {thing} wars; hundred years: one hundred years of {feeling};
-lightness: the unbearable lightness of {doing}; waiting for: waiting for the {thing}; mice and: of {things} and men; rings twice: the {thing} always rings twice; to do or not: to {do} or not to {do}; dances with: dances with {things};
-beauty: beauty and the {thing}; phantom: the phantom of the {thing}; finding: finding {thing}; a tale of two: a tale of two {things}; there will be: there will be {things}; eighty days: around the {thing} in eighty days; cuckoo: one flew over the {thing}'s nest;
+lightness: the unbearable lightness of {doing}; waiting for: waiting for the {thing}; mice and: of {things} and men; rings twice: the {only} always rings twice; to do or not: to {do} or not to {do}; dances with: dances with {things};
+beauty: beauty and the {thing}; phantom: the phantom of the {thing}; finding: finding {thing}; a tale of two: a tale of two {things}; there will be: there will be {things}; eighty days: around the {thing} in eighty days; cuckoo: one flew over the {only}'s nest;
 great: great {things}; life of: the secret life of {things}; importance: the importance of being {a_thing}; love in the time: love in the time of {things}; mission: mission impossible: {thing}
 """
 

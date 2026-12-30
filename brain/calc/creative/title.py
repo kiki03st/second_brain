@@ -82,7 +82,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
 
     first = {i: 1.0 / (k + 1) for k, i in enumerate(about)}
     things = [Fill(memory.texts[i], (i,), {"first": first[i]}) for i in about]
-    counted = [i for i in about if countable(memory, i) != "mass"]
+    counted = [i for i in about if countable(memory, i) != "mass" and pictured(memory, i)]  # no "lives" and no "sleeps"
     deed = lambda d: " ".join(w for w in d.said.split())
     done: list[Deed] = [d for d in scene.deeds if d.what is not None and memory.deeds("taker", d.verb).get(memory.texts[d.what])]  # what texts tell of
     images = [Fill(memory.texts[j], (j, i), {"image": min(1.0, w), "first": first[i]}) for i in about for j, w in sorted(liken.likened(memory, i).items(), key=lambda x: (-x[1], x[0]))[:FEW] if plain(memory, j) and j not in about]
