@@ -75,14 +75,22 @@ CUES = {
               "What if umbrellas were made of glass?;What if shoes were made of paper?;What if it rained chocolate?;What if everyone had to walk backwards?;What if dogs ruled the world?;What if people were invisible?;"
               "What if pencils could think?;What if houses were made of bread?;What if cars had legs?;"
               "What if there were only half as much water?;What if people had only half as much time?;What if there were fewer trees every year?;What if there were less light?;"
-              "What if there were only half as much wind?;What if there were less and less air?;What if there were only half as much radiation?;What if there were only half as much noise?;What if there were less and less pressure?",
+              "What if there were only half as much wind?;What if there were less and less air?;What if there were only half as much radiation?;What if there were only half as much noise?;What if there were less and less pressure?;"
+              "What if it snowed every single day?;What if the dogs of the town barked all night long?;What if the party never ended?;What if everybody had the same voice?;What if all people had the same birthday?;What if there were two suns?;"
+              "What if everybody had to wear a hat at work?;What if people had to sing in the elevator?;What if noses grew whenever somebody lied?;What if puppies never grew up?;What if time stopped for one hour every night?;"
+              "What if day and night switched places?;What if there were only one telephone in the whole town?;What if trains cost nothing?;What if people could only whisper?;What if birds flew upside down?;"
+              "What if everyone had to walk on one leg?;What if bicycles could talk?;What if houses could fly?;What if people used bicycles instead of cars?;What if spoons were replaced by forks?;What if everybody sneezed at the same time?;"
+              "What if rainbows could be folded?;What if laughter could be kept in jars?;What if dragons moved in next door?;What if bread were twice as expensive?;What if the number of mosquitoes doubled?;"
+              "What if houses cost only half as much?;What if people wore only red clothes?;What if children ran the hospitals?;What if the sea dried up?",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
         The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The trees in the park are getting smaller.; The moon looks bigger every night.;
         The letters in the box are wet.; The dog sleeps on the roof.; The castle smells of soap.; The windows of the church are broken.; The bus is always empty.; The sand on the beach is hot at night.; Birds follow the postman.;
         The fountain is full of coins.; The statue has moved.; The candles never go out.; The boats on the lake are stuck.;
         A tower in the desert has no door. What could it be for?; Hundreds of chairs stand on the beach every morning. What hypotheses do you have about what purpose they may serve?; A giant bell hangs under a bridge. What purpose may it serve?;
-        The cows in the field love jazz. Why?; The pigeons love the old postman. Why?; The horses like the smallest of the girls best. What could be the reason?""",
+        The cows in the field love jazz. Why?; The pigeons love the old postman. Why?; The horses like the smallest of the girls best. What could be the reason?;
+        The old man waters a stone every morning.; A woman keeps her shoes in the refrigerator.; The king cuts his bread with a comb.; The boy sleeps in the bathtub.; Nobody sits on the blue bench in the park.; The farmer sings to his potatoes.;
+        The lights in the library go on and off all night.; The birds in the park are silent today.; The clock on the tower has stopped.; The girl feeds her bicycle.; Nobody ever eats the cake in the window.; The mayor hides his hat in the oven.""",
     "improve": """umbrella;chair;backpack;bicycle;teddy bear;bathtub;fork;tent;alarm clock;shoe;suitcase;lamp;desk;hat;bucket;Develop ideas to make school lunches healthier.;Develop ideas to save water at home.;
         Develop ideas to help old people carry their shopping.;Develop ideas to make waiting at the airport less boring.;Develop ideas to protect birds from windows.;Develop ideas to keep a kitchen clean.;Develop ideas to make children read books.;
         Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
@@ -151,7 +159,10 @@ MORE = {
               "What would be the result if people no longer needed clothes?;What would be the result if nobody could swim any more?;What would be the result if there were no more sound?;What would be the result if nobody felt pain any more?;"
               "What would be the result if there were no more secrets?;What would be the result if there were no more summer?;What would be the result if nobody could dance any more?;What would be the result if people had no more dreams?;"
               "What if horses could paint?;What if people had wings?;What if roads were made of rubber?;What if children were in charge of the world?;"
-              "What if there were only half as much music?;What if there were fewer bees every year?;What if there were less and less paper?",
+              "What if there were only half as much music?;What if there were fewer bees every year?;What if there were less and less paper?;"
+              "What if winter never ended?;What if everybody looked exactly alike?;What if there were two moons?;What if people had to pay for every word?;What if every joke turned somebody's hair green?;What if there were only one tree left?;"
+              "What if ice cream cost nothing?;What if cats could walk only sideways?;What if cars could talk?;What if people used umbrellas instead of hats?;What if everybody laughed at once?;What if music could be poured into bottles?;"
+              "What if a giant moved in next door?;What if coffee were three times as expensive?;What if cows ran the post office?",
     "ask": "bench;violin;glove;sponge;telescope;pillowcase;whistle;teapot;fence;crown",
     "why": """You notice that all pigeons in the square look the same way. What hypotheses do you have about the reason?; All the cats of the village meet at the well at midnight. Why?; The children in one class never get sick. What could be the reason?;
         Your neighbor paints the house in a new color every week. What hypotheses do you have about the reason?; The clocks in the station run backwards. Why?; Every tree on the island leans to the left. What could be the reason?;
@@ -161,7 +172,9 @@ MORE = {
         A road in the desert is wet every morning. Why?; The footprints in the sand stop in the middle of the beach. What hypotheses do you have about the reason?; All mirrors in the hotel are covered. What could be the reason?;
         The old man at the station waves at every train. Why?; The sheep on the hill stand in a circle. What hypotheses do you have about the reason?;
         There is a staircase in the middle of a field, and it leads nowhere. What purpose may it serve?; A thousand mirrors hang in the trees of a forest. What could they be for?; The cats of the street love one of the benches. Why?;
-        All bees love the new gardener. What could be the reason?""",
+        All bees love the new gardener. What could be the reason?;
+        The teacher irons the newspaper every morning. Why?; The baker hides the bread under the bed. What could be the reason?; The pirate brushes his teeth with a feather. Why?; Nobody ever opens the red door. What could be the reason?;
+        The queen talks to the moon every night. Why?; The dentist eats lunch on the roof. What hypotheses do you have about the reason?; The well in the yard has disappeared. Why?; The gardener wraps the trees in blankets. What could be the reason?""",
     "improve": """umbrella stand;kettle;wheelbarrow;pencil case;sofa;Develop as many design ideas as you can to help tourists find their way.;Develop as many design ideas as you can to make offices less stressful.;
         Develop as many design ideas as you can to help children fall asleep.;
         Develop as many design ideas as you can to help people remember birthdays.;Develop as many design ideas as you can to make long car journeys less boring for children.;

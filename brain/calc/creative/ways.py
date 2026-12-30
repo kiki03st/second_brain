@@ -18,7 +18,7 @@ from functools import lru_cache
 from brain.calc.creative import needed, suppose
 from brain.calc.creative.forms import DID, VERB, did, doing, done, many
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import (ARTIFACT, FOOD, HARM, NAMES, TIME, acts, animals, big, cast, countable, counted, far, heads, known, livers, more, named, noun, one, plain, root, some,
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, HARM, NAMES, TIME, acts, animals, big, cast, countable, counted, far, heads, known, livers, more, named, noun, one, plain, root, some,
                                        tied, with_it, workers)
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
@@ -58,7 +58,7 @@ DONE = (4, 10, 11)  # WordNet's fields of what is done, said and what happens
 NIGHT_IS_DAY = re.compile(r"\b(?:day and night|night and day|days and nights|nights and days)\b.* (?:switched|swapped|exchanged|traded|reversed|places)\b|\b(?:swapped|switched|reversed|exchanged) (?:the )?(?:day and night|night and day|days and nights)\b|\bnight (?:was|were|became|turned into) (?:the )?day\b")
 TIME_STOPS = re.compile(r"^(?:the )?time (?:suddenly )?(?:stopped|stops|stood still|stands still|froze|freezes|was frozen|came to a stop)\b")
 WHENEVER = re.compile(r"^(?P<then>.+?),? (?:every time|each time|whenever|any time|as soon as|when) (?P<when>[^,]+)$|^(?:every time|each time|whenever|any time|as soon as) (?P<first>[^,]+), ?.+$")
-AGELESS = re.compile(r"^(?P<who>.+?) (?:(?:would )?never (?:grew|grow|got|get|became|become|turned) (?:up|old|older|adults?|grown[- ]ups?)|(?:stayed|remained) (?:young|children|kids|a child)(?: forever| all their lives| all our lives)?"
+AGELESS = re.compile(r"^(?P<who>nobody|no one|.+?) (?:(?:would )?(?:never|(?<=nobody )(?:ever )?|(?<=no one )(?:ever )?)(?: |(?<= ))(?:grew|grow|got|get|became|become|turned) (?:up|old|older|adults?|grown[- ]ups?)|(?:stayed|remained) (?:young|children|kids|a child)(?: forever| all their lives| all our lives)?"
                      r"|(?:stopped|did not|did ?n['’]?t) (?:age|aging|ageing|growing (?:up|old|older)|get older|getting older|grow (?:up|old|older)))$")
 DEAR = re.compile(r"^(?P<what>.+?) (?:suddenly )?(?:costs? (?:as much as|more than|a fortune|a (?:million|thousand|hundred)|millions|thousands|an arm)|(?:was|were|became) (?:as|more) (?:expensive|dear|valuable|precious) (?:as|than))\b.*$")
 FREE = re.compile(r"^(?P<what>.+?) (?:suddenly )?(?:costs? (?:nothing|next to nothing|almost nothing|a (?:penny|cent))|(?:was|were|became) (?:all )?(?:for free|free of charge|given away(?: for free)?|free))(?: for (?:all|everybody))?$")
@@ -132,8 +132,8 @@ def read(memory: Memory, text: str) -> Way | None:
         return Way("whenever", verb=does, act=does)
     if (m := ONE_ONLY.match(text)) and (x := noun(memory, m["what"].split()[-1])) is not None and memory.noun[x] > 0.45 and memory.texts[x] not in UNSAID | PERSONS:
         return Way("one_only", what=x)
-    if (m := AGELESS.match(text)) and ((who := somebody(m["who"])) is None or memory.cat[who] == PERSON):
-        return Way("ageless")
+    if (m := AGELESS.match(text)) and ((who := somebody(m["who"])) is None or memory.cat[who] in (PERSON, ANIMAL)):
+        return Way("ageless", who=who if who is not None and memory.cat[who] == ANIMAL else None)
     if (m := SECOND.match(text)) and (x := noun(memory, m["what"].split()[-1])) is not None and memory.texts[x] in named("lone"):
         return Way("second", what=x)
     if (m := SHARED.match(text)) and (x := noun(memory, m["what"].split()[-1])) is not None and memory.noun[x] > 0.45 and (memory.cat[x] != TIME or memory.texts[x] == "birthday") and memory.texts[x] not in UNSAID | PERSONS:
@@ -321,7 +321,7 @@ def instead(memory: Memory, new: Way, put: Callable[..., None], rng: random.Rand
 def spoken(memory: Memory, new: Way) -> tuple[dict[str, str], tuple[int, ...]]:
     """Who does it, what they do and the noun for it, and what of it the memory knows."""
     rest = new.act.partition(" ")[2]
-    fields = {"who": "people" if new.who is None else more(memory, new.who), "act": new.act, "doing": f"{doing(new.verb)} {rest}".strip()} if new.act else {}
+    fields = {"who": "people" if new.who is None else more(memory, new.who), **({"act": new.act, "doing": f"{doing(new.verb)} {rest}".strip()} if new.act else {})}
     return fields, tuple(known(memory, [w for w in new.act.split() if w not in GRAMMAR]))
 
 
@@ -383,7 +383,7 @@ def must(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random)
 
 def whenever(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
     fields, about = spoken(memory, new)
-    tell(f"if_{new.how}", put, fields, about, 0.45)
+    tell("if_ageless_animals" if new.how == "ageless" and new.who is not None else f"if_{new.how}", put, fields, about, 0.45)
 
 
 def one_only(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:

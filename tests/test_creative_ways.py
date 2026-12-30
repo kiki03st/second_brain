@@ -28,7 +28,7 @@ SLOTS = {  # what the frames of each table may ask for
     "if_missed": {"act", "doing", "them"}, "if_lacking": {"effect"}, "if_spared": {"act", "other"},
     "if_endless": {"doing"}, "if_endless_nonstop": {"doing"}, "if_endless_daily": {"doing"}, "if_endless_weather": {"it"}, "if_endless_goods": {"them"}, "if_shared": {"it", "them", "other", "own"},
     "if_shared_name": set(), "if_shared_face": set(), "if_shared_birthday": set(), "if_second": {"it"}, "if_second_sun": set(), "if_second_moon": set(), "if_must": {"act", "doing"}, "if_whenever": {"act", "doing"},
-    "if_only_do": {"other", "other_doing"}, "if_ageless": set(), "if_free": {"them"}, "if_one_only": set(), "if_time_stops": set(), "if_night_is_day": set(),
+    "if_only_do": {"other", "other_doing"}, "if_ageless": set(), "if_ageless_animals": {"who"}, "if_free": {"them"}, "if_one_only": set(), "if_time_stops": set(), "if_night_is_day": set(),
 }
 
 
@@ -84,6 +84,12 @@ def test_of_what_there_is_more(world, asked, act):
 
 
 # ---- what follows
+
+
+def test_puppies_and_nobody_grow_old_or_not(world):
+    assert ways.read(world, "What if nobody ever got older?") == ways.Way("ageless") and ways.read(world, "What if nobody howled?") is None
+    cat = ways.read(world, "What if the cat never grew up?")
+    assert cat.how == "ageless" and world.texts[cat.who] == "cat" and "cats would go to school for twenty years" in made(world, "whatif", "What if cats never grew up?")["training"]
 
 
 @pytest.mark.parametrize("asked, plain", [

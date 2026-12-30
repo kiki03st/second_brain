@@ -516,6 +516,9 @@ if_only_do = """
 no other: nobody could {other} any more; in secret: some would learn {other_doing} in secret; old films: people would watch old films to see how others {other}; famous: whoever could still {other} would be famous; taught: grandparents would tell how they used to {other}
 """
 # {who} grow no older
+if_ageless_animals = """
+basket: the same basket would do forever; lap: there would never be an empty lap again; shoes: no shoe would ever be safe again; training: {who} would go to school for twenty years; calendars: calendars with {who} would sell out every year; every family: every family would want one; mothers: their mothers would never get any sleep again
+"""
 if_ageless = """
 toys: toy shops would be the richest shops in town; school: school would never end; bedtime: nobody would be there to say that it is bedtime; tree houses: kings would live in tree houses instead of castles; same cake: every birthday cake would have the same number of candles; clothes: nobody would ever grow out of their shoes;
 kitchen: there would be spaghetti every day; serious work: nobody would know how to pay taxes; tall shelves: the top shelves would stay empty forever; patience: nobody would hear "you will understand when you are older" any more; babysitters: babysitters would have work forever
