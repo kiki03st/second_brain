@@ -71,17 +71,28 @@ def asked(name: str, things: Collection[str], others: Collection[str] = ()) -> s
     return None
 
 
-def uses(part: str) -> list[tuple[str, list[str]]]:
-    """The things of a part of ATOMIC with the phrases of people."""
+def rows(part: str) -> list[dict]:
+    """A part of ATOMIC: what is spoken of, what is said of it and in what respect. Its file is fetched once and kept."""
     import pyarrow.parquet
 
     name, want = PARTS[part]
-    with urllib.request.urlopen(urllib.request.Request(ATOMIC + name, headers={"User-Agent": "python"}), timeout=300) as r:
-        data = r.read()
+    kept = CACHE.parent / "creative" / "src" / "atomic" / name.rpartition("/")[2]
+    if kept.exists():
+        data = kept.read_bytes()
+    else:
+        with urllib.request.urlopen(urllib.request.Request(ATOMIC + name, headers={"User-Agent": "python"}), timeout=300) as r:
+            data = r.read()
     if (got := hashlib.sha256(data).hexdigest()) != want:
         raise SystemExit(f"{name}: expected {want}, got {got}")
-    rows = pyarrow.parquet.read_table(io.BytesIO(data), columns=["event", "relation", "tail"]).to_pylist()
-    return [(r["event"], r["tail"]) for r in rows if r["relation"] == "ObjectUse"]
+    if not kept.exists():
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        kept.write_bytes(data)
+    return pyarrow.parquet.read_table(io.BytesIO(data), columns=["event", "relation", "tail"]).to_pylist()
+
+
+def uses(part: str) -> list[tuple[str, list[str]]]:
+    """The things of a part of ATOMIC with the phrases of people."""
+    return [(r["event"], r["tail"]) for r in rows(part) if r["relation"] == "ObjectUse"]
 
 
 def count(rows: Iterable[tuple[str, list[str]]], memory: Memory) -> dict[str, collections.Counter]:

@@ -248,6 +248,20 @@ def far(memory: Memory, i: int, others) -> float:
     return 1.0 - max((max(0.0, memory.near(i, o)) for o in others), default=0.0)
 
 
+@lru_cache(maxsize=4096)
+def livers(memory: Memory, thing: int) -> tuple[tuple[float, int], ...]:
+    """Who lives on it: persons one is by trade who come to mind with it, or do it, the surest first."""
+    trades, out = frozenset(workers(memory)), {}
+    for field in (memory.out("assoc", thing), memory.into("assoc", thing)):
+        for i, w in field.items():
+            out[i] = max(out.get(i, 0.0), min(1.0, w / 0.1))
+    for name, w in memory.deeds("doer", memory.texts[thing]).items():
+        if (i := memory.ids.get(name)) is not None:
+            out[i] = max(out.get(i, 0.0), min(1.0, w / 6))
+    got = ((w * min(1.0, max(0.0, memory.near(i, thing)) / 0.4), i) for i, w in out.items() if i in trades)
+    return tuple(sorted((x for x in got if x[0] > 0.2), key=lambda x: (-x[0], x[1])))
+
+
 @lru_cache(maxsize=2048)
 def lookalikes(memory: Memory, thing: int) -> tuple[int, ...]:
     """What looks like it and means something quite different, the likest first."""

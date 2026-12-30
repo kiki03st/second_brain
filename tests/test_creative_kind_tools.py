@@ -123,17 +123,31 @@ def test_an_effect_belongs_to_what_brings_it_about_more_often_than_anything_else
     m = Memory(world_file)
     told = [sentence("honey", "nightmare", 12), sentence("honey", "tears", 12), sentence("moon", "tear", 40), sentence("sky", "tear", 40), sentence("moon", "sleep", 1), sentence("moon", "moon", 9), sentence("unknown_thing", "tear", 9)]
     counts = count_causes.counted(m, told)
-    assert counts[m.ids["honey"]] == {m.ids["nightmare"]: 12, m.ids["tear"]: 12} and m.ids["moon"] not in counts[m.ids["moon"]]
-    out = {m.texts[c]: {m.texts[e]: w for w, e in effects} for c, effects in count_causes.shares(m, counts).items()}
+    assert counts["", m.ids["honey"]] == {m.ids["nightmare"]: 12, m.ids["tear"]: 12} and m.ids["moon"] not in counts["", m.ids["moon"]]
+    out = {less + m.texts[c]: {m.texts[e]: w for w, e in effects} for (less, c), effects in count_causes.shares(m, counts).items()}
     assert list(out["honey"]) == ["nightmare", "tear"] and out["honey"]["nightmare"] == pytest.approx(12 / 15)
     assert "sleep" not in out["moon"]  # one sentence tells nothing
+
+
+@pytest.mark.parametrize("cause", ["lack_of_sleep", "no_sleep", "not_enough_sleep", "loss_of_sleep", "chronic_lack_of_good_sleep", "insufficient_sleep"])
+def test_a_lack_is_no_cause_but_tells_what_comes_where_there_is_none(world_file, cause):
+    m = Memory(world_file)
+    counts = count_causes.counted(m, [sentence(cause, "nightmare", 12), sentence("honey", "nightmare", 40)])
+    assert counts["no ", m.ids["sleep"]] == {m.ids["nightmare"]: 12} and ("", m.ids["sleep"]) not in counts
+    out = count_causes.shares(m, counts)
+    assert out["no ", m.ids["sleep"]] == [(pytest.approx(12 / 15), m.ids["nightmare"])]  # what honey brings about does not count here
+
+
+def test_no_people_brings_about_anything(world_file, monkeypatch):
+    monkeypatch.setattr(count_causes, "PEOPLES", frozenset(("moths",)))
+    assert not count_causes.counted(Memory(world_file), [sentence("moths", "nightmare", 12)])
 
 
 def test_the_table_of_causes_says_whose_they_are_and_reads_as_shares():
     text = (REPO / "brain/data/creative/causes.tsv").read_text(encoding="utf-8")
     assert "Heindorf" in text and "CC BY 4.0" in text
     rows = {cause: dict(e.rsplit(":", 1) for e in effects) for cause, *effects in (line.split("\t") for line in text.splitlines() if not line.startswith("#"))}
-    assert "cavity" in rows["sugar"] and all(0 < int(w) <= 100 for effects in rows.values() for w in effects.values())
+    assert "cavity" in rows["sugar"] and "thirst" in rows["no water"] and all(0 < int(w) <= 100 for effects in rows.values() for w in effects.values())
 
 
 # ---- how words sound

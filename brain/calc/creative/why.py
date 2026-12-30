@@ -2,7 +2,7 @@
 
 Frames by hand (source: design) for what people write who are asked for a creative reason. Somebody did it, who one would not have
 thought of; the thing is really something else for which it is nothing odd; it does so of its own accord, by a feeling, because it has
-caught or swallowed something or for somebody's sake; somebody needs it as something; there is a spell on it or it has lost a bet; those
+caught or swallowed something or for somebody's sake; it has just done what makes people do so, or has run out of what it takes; somebody needs it as something; there is a spell on it or it has lost a bet; those
 who live there are paid for it or have been taught by a frog. Whoever is liked was one of them in an earlier life. And where one asks
 what something is for, it is a trap for mermaids or part of a giant map. What brings about a change of that kind
 (`brain/data/creative/stage.toml`), who could do so, what else is like that, what it is mistaken for, what an animal eats and what goes
@@ -15,8 +15,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
-from brain.calc.creative import uses
-from brain.calc.creative.forms import did, does, doing
+from brain.calc.creative import needed, uses
+from brain.calc.creative.forms import did, does, doing, done
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.so import bearers
@@ -117,6 +117,9 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
 
     if m := UNDONE.search(text) or NOT_ONE.search(text):
         rest = tokens(THEN.split(m[1])[0])
+        if rest and rest[0] in ("in", "on", "at", "from", "of", "around", "near"):  # "nobody in the town washes the dishes"
+            rest = next((rest[k:] for k in range(2, len(rest)) if rest[k - 1] not in GRAMMAR and rest[k] not in GRAMMAR and (v := root(memory, rest[k])) is not None and memory.noun[v] < 0.6
+                         and (memory.texts[v] != rest[k] or memory.deeds("doer", rest[k]))), rest)
         while rest and rest[0] in AUX:
             rest = rest[1:]
         return of([w for w in rest if w not in ("anymore", "again")] if rest[-2:] != ["any", "more"] else rest[:-2]) if rest and rest != ["any", "more"] else None
@@ -406,6 +409,33 @@ def by_purpose(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
                        {"tie": tied(memory, w, what.x), "far": far(memory, w, what.about)})
 
 
+def by_everyday(memory: Memory, what: Odd, text: str, rng: random.Random) -> Iterator[Made]:
+    """What makes people do so on any day: what came before, what they do it for, and that they have run out of what it takes."""
+    they = what.they(memory) if what.living else what.forms(memory)
+    it, has, wants, its, thing = they["it"], they["has"], they["wants"], they["its"], float(not what.living)
+    own = lambda words: re.sub(r"\btheir\b", its, words)
+    parts = lambda words: known(memory, [w for w in words.split() if w not in GRAMMAR])
+    words = tokens(matter(text))
+    if what.not_done:
+        verb = memory.texts[what.happens[0]] if what.deed else ""
+        for_ = next((memory.texts[i] for w in what.deed.split()[1:] if w not in GRAMMAR and (i := noun(memory, w)) is not None), "")
+        for sure, i in needed.takes(memory, verb, for_) if verb else ():
+            name, clues = more(memory, i), {"sure": sure, "far": far(memory, i, (what.happens[0],)), "thing": thing}
+            yield Made(f"{it} {has} run out of {name}", "run out", (i,), 0.3 + 0.6 * sure, clues)
+            yield Made(f"{it} {has} lost {its} {name if countable(memory, i) != 'one' or what.several else memory.texts[i]}", "lost it", (i,), 0.3 + 0.6 * sure, clues)
+            for w in guests(memory, what.x, 2, rng):
+                yield Made(f"{one(memory, w)} has stolen {its} {name}", "stolen", (w, i), 0.3 + 0.5 * sure, clues | {"tie": tied(memory, w, what.x)})
+        return
+    base = [memory.texts[v] if w not in GRAMMAR and (v := root(memory, w)) is not None else w for w in words]
+    acts_ = dict.fromkeys([f"{verb} {then}" for verb, then in zip(base, words[1:])] + [memory.texts[i] for i in what.happens])
+    for act in acts_:
+        verb, _, rest = act.partition(" ")
+        for b in needed.beside(memory, "led", verb, rest):
+            yield Made(f"{it} {has} {own(done(b.act))}", "led", parts(b.act), 0.3 + 0.5 * b.sure, b.clues | {"thing": thing})
+        for b in needed.beside(memory, "aims", verb, rest) if what.living else ():
+            yield Made(f"{it} {wants} to {own(b.act)}", "aims", parts(b.act), 0.3 + 0.5 * b.sure, b.clues)
+
+
 def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
     """What makes those who live there do so, or keeps them from it."""
     everybody, about, they = cast(memory), what.about, what.they(memory)
@@ -427,8 +457,8 @@ def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Mad
             yield Made(f"{one(memory, w)} has promised {they['them']} a wish for it", "reward", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
         yield Made(f"{one(memory, w)} has hypnotized {they['them']}", "hypnotized", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
     yield Made(f"{it} {they['has']} drunk a magic potion", "potion", (), 0.3, {"beasts": beasts})
-    done = [(what.happens[0], what.deed)] if what.deed else [(e, memory.texts[e]) for e in what.happens if memory.texts[e] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[e])]
-    for event, act in done:
+    deeds = [(what.happens[0], what.deed)] if what.deed else [(e, memory.texts[e]) for e in what.happens if memory.texts[e] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[e])]
+    for event, act in deeds:
         long, there = float(" " in act), "" if " " in act else " there"
         if what.not_done:
             for w in known(memory, named("rulers")):
@@ -460,6 +490,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return [*by_liking(memory, what, rng), *by_magic(memory, what)]
     if PURPOSE.search(text.lower()):
         return [*by_purpose(memory, what, rng), *(a for a in (*by_somebody(memory, what, rng), *by_anything(memory, what, rng)) if a.way in SERVING)]
-    ways = [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *(by_the_living(memory, what, rng) if what.living else ())]
+    ways = [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *by_everyday(memory, what, text, rng),
+            *(by_the_living(memory, what, rng) if what.living else ())]
     come = frozenset(some(rng, WHATEVER, ANY))
     return [a for a in ways if a.way in come or a.way not in WHATEVER]

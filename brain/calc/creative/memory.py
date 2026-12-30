@@ -36,7 +36,7 @@ create index ko_text on ko (text);
 create index ko_en on ko (en);
 """
 
-LAYOUT = 13  # goes up when the tables or what stands in them change, so that an older file is told from a new one
+LAYOUT = 14  # goes up when the tables or what stands in them change, so that an older file is told from a new one
 Vector = list[float]
 SOLID = 3.5  # from here on, on a scale of 5, people call a word something one can see or touch
 MADE, ATTRIBUTE, PERSON = 6, 7, 18  # WordNet's fields of nouns for things people made, for colours, sizes and the like, and for people
@@ -186,6 +186,11 @@ class Memory:
     def topics(self) -> tuple[int, ...]:
         """Everything texts liken to something."""
         return tuple(i for i, in self.db.execute("select distinct a from edge where kind = 'sim' order by a") if self.vector(i))
+
+    @cached_property
+    def needful(self) -> tuple[int, ...]:
+        """What people say they need for something."""
+        return tuple(i for a, in self.db.execute("select distinct a from deed where kind = 'needs' order by a") if (i := self.ids.get(a)) is not None)
 
     def _served(self, source: str, thing: int) -> dict[int, int]:
         """What the object served as, with the number of texts or of people's answers that say so."""

@@ -18,12 +18,12 @@ import re
 from collections.abc import Callable
 from functools import lru_cache
 
-from brain.calc.creative import suppose, uses, were
+from brain.calc.creative import needed, suppose, uses, ways, were
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
-                                       lookalikes, more, named, noun, one, plain, props, root, several, some, tied, with_it, workers)
+                                       livers, lookalikes, more, named, noun, one, plain, root, several, some, tied, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
@@ -36,7 +36,6 @@ FORCE, ABSTRACT = 19, 3.5  # WordNet's field of phenomena; what is so hard to pi
 SURE = 0.75  # how far one source alone makes sure that something hangs on it
 SERVE = 10  # of so many things it is asked what else they could be used as
 SMALL = 0.25  # what is only written together with it has to be so near in meaning
-STANDING = 14  # so many things are thought of that could stand in for what is gone
 TIED = 0.2  # what one does with a thing has to have so much to do with what is gone
 COMMON = 130  # a word that stands before so many others means too much to be forgotten
 FORGOTTEN = 0.3  # a word is forgotten when it is so near in meaning to what is gone itself: without sleep nobody knows nightmares, but imagination
@@ -120,39 +119,20 @@ def hangs(memory: Memory, thing: int) -> dict[int, tuple[float, float]]:
     return out
 
 
-@lru_cache(maxsize=4096)
-def livers(memory: Memory, thing: int) -> tuple[tuple[float, int], ...]:
-    """Who lives on it: persons one is by trade who come to mind with it, or do it, the surest first."""
-    trades, out = frozenset(workers(memory)), {}
-    for field in (memory.out("assoc", thing), memory.into("assoc", thing)):
-        for i, w in field.items():
-            out[i] = max(out.get(i, 0.0), min(1.0, w / 0.1))
-    for name, w in memory.deeds("doer", memory.texts[thing]).items():
-        if (i := memory.ids.get(name)) is not None:
-            out[i] = max(out.get(i, 0.0), min(1.0, w / 6))
-    got = ((w * min(1.0, max(0.0, memory.near(i, thing)) / 0.4), i) for i, w in out.items() if i in trades)
-    return tuple(sorted((x for x in got if x[0] > 0.2), key=lambda x: (-x[0], x[1])))
-
-
-def stand_ins(memory: Memory, thing: int) -> list[tuple[float, int]]:
-    """What could do as the thing when there is no more of it, the surest first: what did so before, and what is near in meaning."""
-    if thing not in memory.things:
-        return []
-    near = {i: max(0.0, memory.near(thing, i)) + 0.3 * math.log1p(memory.served("text", i).get(thing, 0) + memory.served("people", i).get(thing, 0)) for i in props(memory) if i != thing}
-    best = sorted((i for i in near if near[i] > SMALL and memory.near(thing, i) < 0.7), key=lambda i: (-near[i], i))[:STANDING]
-    return sorted(((uses.sure(memory, i, thing), i) for i in best), key=lambda x: (-x[0], x[1]))
-
-
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     out: list[Made] = []
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
 
-    if (other := were.read(memory, text)) is not None:
+    if (way := ways.read(memory, text)) is not None:
+        ways.follows(memory, way, put, rng)
+    elif (other := were.read(memory, text)) is not None:
         were.follows(memory, other, put, rng)
     elif (x := topic(memory, text)) is not None:
-        if LESS.isdisjoint(tokens(text)):
+        if needed.spared(text):
+            spared(memory, x, text, put, rng)
+        elif LESS.isdisjoint(tokens(text)):
             lost(memory, x, text, put, rng)
         else:
             scarce(memory, x, text, put, rng)
@@ -228,7 +208,7 @@ def scarce(memory: Memory, x: int, text: str, put: Callable[..., None], rng: ran
 
 def dear(memory: Memory, x: int, them: str, put: Callable[..., None]) -> None:
     """What takes its place, and what that costs then."""
-    for k, (sure, i) in enumerate(stand_ins(memory, x)):
+    for k, (sure, i) in enumerate(needed.stand_ins(memory, x)):
         if i not in made_of_it(memory, x) and x not in memory.out("isa", i):
             put("stands in", f"people would use {more(memory, i)} as {them}", (i,), sure, works=sure, far=far(memory, i, (x,)))
             if k < 6:
@@ -249,6 +229,15 @@ def weary(memory: Memory, x: int, put: Callable[..., None], rng: random.Random) 
                 put("they instead", f"{many(memory.texts[i])} would {other} instead of {doing(act)}", (i, *known(memory, other.split(" ")[-1:])), 0.7 * sure, fit=sure)
 
 
+def spared(memory: Memory, x: int, text: str, put: Callable[..., None], rng: random.Random) -> None:
+    """What follows when nobody needs it any more: nobody misses it, what was there for it stands idle, and who had none of it is well."""
+    deeds, (them, _) = deeds_of(memory, x), called(memory, x, text)
+    needed.freed(memory, x, deeds[0] if deeds else None, them, put, rng)
+    for fit, act in acts(memory, x)[:4]:
+        put("no more of it", f"nobody would {with_it(act, them)} any more", known(memory, act.split(" ")[:1]), fit, fit=fit)
+    idle(memory, x, deeds, meant(memory, x), hangs(memory, x), put, rng)
+
+
 def lost(memory: Memory, x: int, text: str, put: Callable[..., None], rng: random.Random) -> None:
     """What follows when there is no more of it."""
     hang, weak = hangs(memory, x), frozenset(named("weak"))
@@ -265,6 +254,7 @@ def lost(memory: Memory, x: int, text: str, put: Callable[..., None], rng: rando
             put("no effect, no work", f"{more(memory, who)} would have to look for other work, because {end}", (i, who), share * tie, sure=share, near=near, fit=tie)
     eased(memory, x, put, rng)
     made_, there, deeds = made_of_it(memory, x), meant(memory, x), deeds_of(memory, x)
+    needed.missed(memory, x, deeds[0] if deeds else None, called(memory, x, text)[0], put, rng)
     lone = memory.texts[x] in named("lone")  # there is one of it for all
     them_, solid = called(memory, x, text)
     held = solid or memory.cat[x] == POSSESSION

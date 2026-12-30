@@ -15,7 +15,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from brain.calc.creative import uses
+from brain.calc.creative import needed, uses
 from brain.calc.creative.forms import DID, VERB, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.stage import FOOD, acts, animals, around, big, cast, countable, counted, far, heads, known, more, named, one, plain, root, some, tied, with_it, workers
@@ -138,6 +138,7 @@ def able(memory: Memory, new: New, put: Callable[..., None], rng: random.Random)
     for i, w in sorted(does.items(), key=lambda kv: (-kv[1], kv[0])):
         if i in cast(memory) and w >= 0.4 and i != new.who:
             put("not special", f"{more(memory, i)} would no longer feel special", (i,), w, sure=w)
+    able_to(memory, new, put, rng)
     for where in named("odd_places") if WHERE.isdisjoint(act.split(" ")) else ():
         put("there", f"{who} would {act} {where}", known(memory, where.split(" ")[-1:]), 0.25)
     put("asleep", f"{who} would {act} in their sleep", (), 0.3)
@@ -156,6 +157,22 @@ def able(memory: Memory, new: New, put: Callable[..., None], rng: random.Random)
             put("about", f"{who} would {act} about {more(memory, i)} all day", (i,), there[i], sure=there[i])
     if not folk:
         trade(memory, x, 16, lambda i, near: put("new trade", f"{who} would find work as {more(memory, i)}", (i,), near, near=near))
+
+
+def able_to(memory: Memory, new: New, put: Callable[..., None], rng: random.Random) -> None:
+    """What they would do it for and what comes after it, and what nobody would need any more, and whose trade it was."""
+    folk, act, (verb, _, rest) = new.who is None, new.act, new.act.partition(" ")
+    if verb == "be":
+        return
+    who, parts_ = "people" if folk else more(memory, new.who), lambda words: known(memory, [w for w in words.split() if w not in GRAMMAR])
+    for kind, way, words in ("aims", "what for", f"{who} would {act} to {{}}"), ("then", "afterwards", f"after {doing(act)}, {who} would {{}}"):
+        for b in needed.beside(memory, kind, verb, rest):
+            put(way, words.format(b.act), parts_(b.act), 0.3 + 0.5 * b.sure, **b.clues)
+    for sure, i in needed.takes(memory, verb, rest) if folk else ():
+        put("no need", f"nobody would buy {more(memory, i)} any more", (i,), 0.3 + 0.5 * sure, sure=sure, far=far(memory, i, (new.what,)))
+    does = [(min(1.0, w / 5), i) for name, w in memory.deeds("doer", verb).items() if (i := memory.ids.get(name)) is not None and i in workers(memory)] if folk and not rest else ()
+    for share, w in sorted(does, key=lambda t: (-t[0], t[1]))[:6]:
+        put("no work left", f"{more(memory, w)} would have to look for other work", (w,), 0.3 + 0.5 * share, sure=share, near=max(0.0, memory.near(w, new.what)))
 
 
 def trade(memory: Memory, x: int, n: int, put: Callable[[int, float], None]) -> None:

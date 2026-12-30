@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from brain.calc.creative import ask, improve, kinds, onward, phrases, plots, poem, stage, story, suppose, think, uses, were, whatif, why
+from brain.calc.creative import ask, improve, kinds, needed, onward, phrases, plots, poem, stage, story, suppose, think, uses, were, whatif, why
 from brain.calc.creative.forms import an, did, does, doing, done, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
@@ -265,7 +265,7 @@ def test_what_is_made_of_what_is_gone_has_to_be_made_of_something_else(world):
 
 
 def test_a_question_in_a_sentence_is_about_what_is_gone_in_it(world):
-    asked = "What would be the result if people no longer needed or wanted sleep?"
+    asked = "What would be the result if people could no longer sleep?"
     assert world.texts[whatif.topic(world, asked)] == "sleep"
     assert by_way(made(world, "whatif", asked)) == by_way(made(world, "whatif", "sleep"))
 
@@ -286,8 +286,8 @@ def test_who_worked_with_it_looks_for_other_work(world):
 
 
 def test_only_things_can_be_stood_in_for(world):
-    assert whatif.stand_ins(world, world.ids["sleep"]) == []
-    chances = [sure for sure, _ in whatif.stand_ins(world, world.ids["umbrella"])]
+    assert needed.stand_ins(world, world.ids["sleep"]) == []
+    chances = [sure for sure, _ in needed.stand_ins(world, world.ids["umbrella"])]
     assert chances and chances == sorted(chances, reverse=True)
 
 
@@ -350,7 +350,9 @@ def test_nobody_is_supposed_to_be_of_a_people_and_nothing_a_weapon(world, asked)
 
 def test_every_frame_of_what_is_something_else_is_filled():
     known = {"they", "them", "their", "are", "were", "one", "name", "q", "others", "other", "some", "time", "times", "things"}
-    tables = [words for key in stage.NAMES if key.startswith("if_") and key not in ("if_gone", "if_scarce", "if_can") for _, words in were.frames(key)]
+    of_ways = tuple("if_only if_no_other if_together if_loud if_shaking if_still if_runs if_instead if_ruled if_ruler if_possible if_kept if_traded if_there if_up if_down".split())  # `test_creative_ways.py` has these
+    others = {"if_gone", "if_scarce", "if_can", *needed.FRAMES, *(key for key in stage.NAMES if key.startswith(of_ways))}
+    tables = [words for key in stage.NAMES if key.startswith("if_") and key not in others for _, words in were.frames(key)]
     tables += [words for at in stage.NAMES["there"].values() for key in ("folk", "said") for _, words in were.phrases(at[key])] + [w for at in stage.NAMES["there"].values() for w in at["things"].split("; ")]
     tables += [words for said in stage.NAMES["real"].values() for _, words in were.phrases(said)] + [words for _, said in (*were.EFFECTS, *were.LOST) for _, words in said]
     assert len(tables) > 300 and all(set(re.findall(r"\{(\w+)\}", words)) <= known and "would" in words or "could" in words for words in tables)

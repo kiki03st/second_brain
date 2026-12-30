@@ -305,6 +305,146 @@ dreamt of: people would dream of {them} every night; from memory: painters would
 invented: scientists would try to invent {them} again; wished for: children would ask Santa Claus for {them}; told of: grandparents would tell stories about {them};
 nobel: whoever brings back {them} would win the Nobel Prize
 """
+# what nobody could {act} any more, when what it takes is gone
+if_missed = """
+cannot: nobody could {act} any more; another way: people would have to find another way to {act}; used to: grandparents would tell how they used to {act};
+fortune to: people would pay a fortune to {act} just once more; still can: whoever could still {act} would be famous; forgot how: nobody would remember how to {act};
+lessons: there would be courses in {doing} without {them}; dreams of: people would dream of {doing}
+"""
+# what comes where there is none of it: {effect} drought, or droughts
+if_lacking = """
+more of it: there would be more {effect}; everywhere: there would be {effect} everywhere; warned: newspapers would warn of {effect}
+"""
+# what follows when nobody needs {them} any more, nor to {act}; {other} is what people have no time for now
+if_spared = """
+for fun: people would {act} only for fun; habit: a few people would still {act} out of habit; clubs: there would be secret clubs where people still {act};
+told no more: parents would no longer tell their children to {act}; what it was like: children would ask what it was like to have to {act};
+time for: people would finally have time to {other}; time instead: people would {other} instead; every day: everybody would {other} every day
+"""
+# what follows when one does it only with one thing: {new_them} soup, {act} eat, {doing} eating, {who} people; {them} is what one did it with before
+if_only = """
+tired of it: everybody would be tired of {new_them} by Friday; nothing else: shops would sell nothing but {new_them}; gold: {new_them} would cost more than gold; hundred kinds: there would be a hundred kinds of {new_them};
+jewels: thieves would steal {new_them} instead of jewels; flowers: guests would bring {new_them} instead of flowers; prayed for: people would pray that nobody ever runs out of {new_them}; new names: people would invent new names for {new_them} so that it sounds different
+"""
+if_only_food = """
+all day: people would have {new_them} for breakfast, lunch and dinner; courses: restaurants would serve {new_them} as a starter and {new_them} for dessert; one page: cookbooks would have only one page; dogs too: even the dogs would get {new_them}
+"""
+if_no_other = """
+none of it: nobody would {act} {them} any more; dreams of it: people would dream of {them} every night; dark alleys: smugglers would sell {them} in dark alleys; in secret: some would {act} {them} in secret;
+only in museums: one would see {them} only in museums; asked about: children would ask what {them} used to be
+"""
+# what follows when all do it at once: {act} sneeze, {doing} sneezing, {them} what one needs for it
+if_together = """
+the sign: a clock would tell everybody when to {act}; too late: one person would always {act} too late; conductor: a conductor would have to give the sign; world record: it would be a world record in {doing}; day off: that day would become a holiday;
+nobody watching: nobody would be left to watch; felt in space: astronauts would wonder what is going on down there; practice: schools would practice {doing} every morning
+"""
+if_loud = """
+windows: all the windows would break; on the moon: one would hear it on the moon; birds: all the birds would fly away at once; earplugs: shops would run out of earplugs; babies: every baby would wake up
+"""
+if_shaking = """
+quake: there would be an earthquake; cupboards: cups would fall out of the cupboards; skeletons: the skeletons in the museums would fall apart; waves: there would be waves in every bathtub
+"""
+if_still = """
+silent: the streets would be silent; animals out: animals would walk through the empty cities
+"""
+if_runs_out = """
+runs out: shops would run out of {them}; queue for it: people would stand in line for {them}; keeps some: everybody would keep {them} next to the bed
+"""
+# what follows when {them} takes the place of {old_them}
+if_instead = """
+in a museum: a museum would show what {old_them} looked like; what for: children would ask what {old_them} were for; stolen now: thieves would steal {them}; attic: people would keep their {old_them} in the attic; saved up: people would hide {them} under the mattress;
+richest: whoever has the most {them} would be king; rare: {them} would become rare; missed: some would secretly go on using {old_them}; insult: it would be an insult to give somebody {old_them}; collectors: collectors would pay a fortune for the last {old_name}
+"""
+# what follows when {rulers} rule {place}, and {ruler} is one of them; {act} is what they do, {them} what they like
+if_ruled = """
+statue: there would be a statue of {ruler} in every square; coins: every coin would show {ruler}; holiday: the birthday of the first {name} would be a holiday; laws: the laws would be written by {rulers}; asks first: one would have to ask {ruler} for permission;
+advice: kings would ask {rulers} for advice; costume: people would dress up as {rulers} to get a better job; school subject: every school would teach the language of the {rulers}; own children: everybody would want {rulers} as friends
+"""
+if_ruler_does = """
+everybody must: everybody would have to {act}; medals: there would be medals for {doing}; exam in it: one would have to pass an exam in {doing}; at work: people would be paid for {doing}
+"""
+if_ruler_likes = """
+taxes: people would pay their taxes in {them}; free: {them} would be free for everybody; bribe: people would bribe them with {them}; national dish: the national dish would be {them}
+"""
+# what follows when something can be done with {them} that never could: {act} record, {doing} recording, {done} recorded
+if_possible = """
+permit: one would need a permit to {act} {them}; of others: people would {act} the {them} of their neighbors; machine: everybody would have a machine for {doing} {them} at home;
+police: the police would {act} the {them} of suspects; fakes: there would be fake {them}; by mistake: somebody would {act} the wrong {them} by mistake; forbidden now: it would be forbidden to {act} {them} without asking;
+lawyers: lawyers would argue about whose {them} they are; hobby: {doing} {them} would become a hobby; world fair: people would travel around the world to {act} {them}
+"""
+if_kept = """
+famous: the {done} {them} of a queen would be sold for a fortune; presents: people would give each other {done} {them} for their birthday; library: there would be a library of {done} {them}; again: people would look at their old {them} again and again; deleted: people would throw away the {them} they do not like; box: grandparents would leave their grandchildren a box full of {them}; hackers: hackers would steal {them}; mixed up: people would mix up their {them}
+"""
+if_traded = """
+shop: there would be a shop for used {them}; sale: {them} would be on sale after Christmas; market: farmers would sell {them} at the market; quality: some would complain that the {them} they bought are broken; rich and poor: the rich would buy the best {them}; vending machine: there would be vending machines for {them}
+"""
+# what follows when {them} turn up that never were there: {act} is what they are told to do
+if_there = """
+passport: {them} would need a passport; zoo: there would be a zoo for {them}; neighbors: {them} would move in next door; films: nobody would be afraid of films about {them} any more; insurance: one could buy insurance against {them}; pets: some people would keep {them} as pets;
+photos: tourists would pay to have their picture taken with {one}; doctors: there would be doctors for {them}; rights: {them} would demand equal rights; news: the news would tell every evening where {them} were seen; school too: {them} would go to school with children; jobs: {them} would apply for jobs;
+offended: {them} would complain about how films show them; hide: people would hide {them} in the basement; books wrong: all the books about {them} would have to be written again
+"""
+if_there_does = """
+in the park: {them} would {act} in the park; at night: {them} would {act} all night; signs: there would be signs that say "no {doing}"; get used: people would get used to {them} {doing}
+"""
+# what follows when something costs twice as much, or half: {use} is what one does with it
+if_up_price = """
+safe: people would lock {them} up in a safe; wedding: people would give each other {them} for their wedding; one each: every family would have only one {single}; loan: one would need a loan to buy {one}; make their own: people would make their own {them} at home; steal: thieves would steal {them} instead of jewels;
+kings only: only kings could still {use}; share: neighbors would share {them}; borrowed: people would borrow {them} for special days; show off: people would {use} just to show that they are rich
+"""
+if_down_price = """
+heaps: people would have heaps of {them} at home; every room: there would be {them} in every room; thrown away: people would throw {them} away after one day; given away: shops would give {them} away for free; everybody has: even beggars would have {them}
+"""
+if_up_pay = """
+half as long: people would work only half as long; tips: waiters would give the guests a tip; early: people would stop working at forty; quit: people would tell their boss what they think of him
+"""
+if_up_pay_other = """
+could afford: people could finally afford to {other}; every weekend: people would {other} every weekend
+"""
+if_down_pay = """
+two jobs: everybody would have two jobs; cancelled: people would cancel their holidays; bosses: bosses would ride to work on a bike; soup: people would eat soup every day; strike: people would go on strike
+"""
+if_up_life = """
+candles too: birthday cakes would need twice as many candles; late: people would marry at fifty; study twice: people would learn two trades; old and young: grandparents would go to school again; pension: people would work until they are a hundred and thirty; great-great: children would play with their great-great-grandparents;
+patience: nobody would be in a hurry; crowded: the cities would be twice as full; same jokes: people would hear the same jokes twice as often
+"""
+if_up_life_other = """
+at a hundred: people would {other} at the age of a hundred and twenty; more time: people would have time to learn how to {other}
+"""
+if_down_life = """
+hurry: everybody would be in a hurry; young: people would marry at ten; short school: school would take only three years; birthdays: people would celebrate their birthday twice a year; no time: nobody would waste time on small talk
+"""
+if_up_free = """
+bored: people would be bored in the end; airports: the airports would be full; gardens: gardens would never look better; forget: people would forget what their boss looks like
+"""
+if_up_free_other = """
+time to: people would finally have time to {other}; longer: people would {other} for twice as long
+"""
+if_down_free = """
+suitcase: people would not even unpack their suitcase; asleep: people would sleep through it; near home: people would spend it at home
+"""
+if_up_thing = """
+everywhere: there would be {them} everywhere; no room: nobody would know where to put all the {them}; worthless: {them} would be worth nothing; exported: people would send {them} to the moon; stumble: people would stumble over {them}; used to them: nobody would look at {them} any more
+"""
+if_up_people = """
+shifts: people would have to sleep in shifts; lines: there would be a long line in front of every shop; towers: houses would have a hundred floors; share a kitchen: three families would share one kitchen; roofs: people would live on the roofs; quiet spot: a quiet spot would cost more than gold;
+under the ground: cities would be built under the ground; names run out: parents would run out of names for their children; on the moon too: some would have to move to the moon; one bus: nobody would ever get a seat on the bus
+"""
+if_down_people = """
+empty houses: every second house would be empty; seats: everybody would get a seat on the bus; pick a house: people could pick the house they like best; animals back: animals would come back into the cities; everybody knows: everybody would know everybody; closed schools: half of all schools would close
+"""
+if_down_thing = """
+rarer: {them} would become rare; fight: people would fight over {them}; protected: {them} would be protected by law; counted: somebody would count {them} every evening; early birds: only early birds would get {them}
+"""
+done_loud = "sneeze clap laugh shout scream sing cry cough snore yell roar bark howl whistle cheer applaud knock hiccup burp"
+done_shaking = "jump dance stamp hop run march fall skip leap stomp"
+done_still = "sleep nap rest dream doze meditate faint"
+done_kept = "record store save keep photograph film download copy upload print collect write_down draw replay replace"
+done_traded = "sell buy trade rent borrow exchange order swap share"
+honours = "honor worship celebrate praise crown elect love admire follow serve obey respect bless thank greet"
+meats = "meat hamburger steak beef pork ham bacon sausage hot_dog hotdog chicken turkey fish egg omelet burger cheeseburger meatball bratwurst salami veal lamb mutton jerky rib ribs meatloaf goat_cheese"
+eat_meat = "dog cat fox owl hawk seal otter weasel ferret hedgehog raccoon rat dolphin whale penguin pelican heron stork falcon wolverine badger leopard cheetah puma alligator"
+outside = "beach forest desert mountain river lake meadow field garden island swamp jungle cave valley hill park street road shore coast pond reef mine quarry"
 # what follows when there is less of {them} than before
 if_scarce = """
 queue: people would stand in line for {them} all night; museum: one would see {them} only in museums; rationed: {them} would be rationed; shared: neighbors would share {them};

@@ -9,14 +9,14 @@ abortion	euthanasia:64	breast cancer:44	sterility:19	mental illness:12	death rat
 abscess	toothache:3
 absence	emptiness:28	presence:28	hemophilia:22	ambiguity:10	uneasiness:8	speculation:4	dissatisfaction:3
 absenteeism	cost:3
-absinthe	hallucination:2
+absinthe	hallucination:3
 absorption	fluorescence:18
 abstinence	holiness:2
 abundance	selfishness:17	complacency:13
 abuse	dissociation:92	multiplicity:37	block:18	neurosis:17	reformation:16	dependence:11	defect:8	addiction:6	tolerance:6	drinking:5	alcoholism:4	dependency:4	trauma:4	substance abuse:3	incident:3	abandonment:3	divorce:3	bedsore:2	disability:2	failure:2	drug:2
 acceleration	force:18	velocity:11
 access	opportunity:6	fault:2
-accident	surgery:82	dismemberment:68	disablement:65	individuation:45	traffic jam:33	whiplash:33	paraplegia:33	water:30	insurance claim:29	traffic:28	head:25	incapacity:24	gridlock:23	lawsuit:22	fallout:18	mutilation:18	bill:17	fatality:17	disappearance:15	property:14	injury:14	trauma:13	expense:13	hematoma:12	commotion:12	retirement:11	discovery:11	litigation:9	handicap:8	misalignment:8	disfigurement:8	shooting:8	medical care:7	liability:7	experiment:7	concussion:7	transformation:6	homicide:6	congestion:6	sinking:6	chain reaction:6	limitation:6	disability:5	deafness:5	explosion:5	contusion:5	deformity:5	process:5	debris:4	neck:4	absence:4	death:4	paralysis:4	wound:4	cost:4	defect:4	fire:4	spinal cord:3	amputation:3	casualty:3	loss:3	offense:3	misery:3	damage:3	cancellation:3	gap:3	burning:3	incident:3	discharge:3	scar:2	relationship:2	modification:2	omission:2	brain:2	hospitalization:2
+accident	surgery:82	dismemberment:68	disablement:65	gridlock:59	individuation:45	traffic jam:33	whiplash:33	paraplegia:33	water:30	insurance claim:29	traffic:28	head:25	incapacity:24	lawsuit:22	fallout:18	mutilation:18	bill:17	fatality:17	disappearance:15	property:14	injury:14	trauma:13	expense:13	hematoma:12	commotion:12	retirement:11	discovery:11	litigation:9	handicap:8	misalignment:8	disfigurement:8	shooting:8	medical care:7	liability:7	experiment:7	concussion:7	transformation:6	homicide:6	congestion:6	sinking:6	chain reaction:6	limitation:6	disability:5	deafness:5	explosion:5	contusion:5	deformity:5	process:5	debris:4	neck:4	absence:4	death:4	paralysis:4	wound:4	cost:4	defect:4	fire:4	spinal cord:3	amputation:3	casualty:3	loss:3	offense:3	misery:3	damage:3	cancellation:3	gap:3	burning:3	incident:3	discharge:3	scar:2	relationship:2	modification:2	omission:2	brain:2	hospitalization:2
 accusation	banishment:10	trial:4	publicity:2
 acetaminophen	toxicity:2
 achievement	reward:43	speed:11	pride:3
@@ -27,14 +27,14 @@ acorn	oak tree:18
 acquaintance	friendship:7
 acquisition	goodwill:72	earnings:28	synergy:22	layoff:6	growth:3	improvement:2	economic growth:2
 act	liability:5	expulsion:2
-action	rule:84	brawl:80	network:59	result:54	unpleasantness:52	reflection:47	consequence:37	impropriety:37	jeopardy:37	karma:33	demonstration:32	habit:29	banishment:29	indictment:28	infringement:28	end:28	attraction:26	grievance:26	firing:25	fate:23	detention:21	victim:21	dismissal:21	exception:20	character:20	ripple:20	reaction:19	ego:18	judgment:18	warning:17	consciousness:17	removal:15	killing:14	mistrial:14	reprisal:13	movement:13	escalation:13	meaning:13	image:12	suspension:12	suspicion:12	strife:11	pleasure:11	expulsion:9	happiness:9	criticism:9	reality:9	rumor:9	outcome:8	goal:8	danger:8	creation:8	fulfillment:8	mayhem:8	complaint:7	apprehension:7	disintegration:7	food:7	effect:7	liability:7	disturbance:7	violation:6	climax:6	disaster:6	virtue:6	murder:6	resignation:6	deprivation:6	settlement:6	victory:6	scandal:5	inflation:5	discipline:5	disadvantage:5	saving:5	blessing:5	event:5	conviction:5	tragedy:5	liberation:5	publicity:5	ignorance:4	anarchy:4	fee:4	lawsuit:4	innovation:4	riot:4	termination:4	despair:4	downfall:4	prosperity:4	joy:4	rebellion:4	imprisonment:4	retaliation:3	uproar:3	harm:3	punishment:3	offense:3	solution:3	unhappiness:3	forgiveness:3	instability:3	displacement:3	penalty:3	embarrassment:3	situation:2	trouble:2	feeling:2	chaos:2	government:2	expense:2	alarm:2	benefit:2	crisis:2	civil war:2	injustice:2	misery:2	denial:2	recovery:2	award:2	birth:2	controversy:2	assault:2
+action	rule:84	brawl:80	network:59	result:54	unpleasantness:52	reflection:47	consequence:37	impropriety:37	jeopardy:37	karma:33	demonstration:32	habit:29	banishment:29	indictment:28	infringement:28	end:28	attraction:26	grievance:26	firing:25	fate:23	detention:21	victim:21	dismissal:21	exception:20	character:20	ripple:20	reaction:19	ego:18	judgment:18	warning:17	consciousness:17	removal:15	killing:14	mistrial:14	reprisal:13	movement:13	escalation:13	meaning:13	image:12	suspension:12	suspicion:12	strife:11	pleasure:11	happiness:9	expulsion:9	criticism:9	mayhem:9	reality:9	rumor:9	outcome:8	goal:8	danger:8	creation:8	fulfillment:8	complaint:7	apprehension:7	disintegration:7	food:7	effect:7	liability:7	disturbance:7	violation:6	climax:6	disaster:6	virtue:6	murder:6	resignation:6	deprivation:6	settlement:6	victory:6	scandal:5	inflation:5	discipline:5	disadvantage:5	saving:5	blessing:5	event:5	conviction:5	tragedy:5	liberation:5	publicity:5	ignorance:4	anarchy:4	fee:4	lawsuit:4	innovation:4	riot:4	termination:4	despair:4	downfall:4	prosperity:4	joy:4	rebellion:4	imprisonment:4	retaliation:3	uproar:3	harm:3	punishment:3	offense:3	solution:3	unhappiness:3	forgiveness:3	instability:3	displacement:3	penalty:3	embarrassment:3	situation:2	trouble:2	feeling:2	chaos:2	government:2	expense:2	alarm:2	benefit:2	crisis:2	civil war:2	misery:2	injustice:2	denial:2	recovery:2	award:2	birth:2	controversy:2	assault:2
 activation	progression:3
 activity	interest:28	breathlessness:26	reproduction:19	product:17	identity theft:17	nuisance:14	intimidation:12	imagination:11	alarm:10	enthusiasm:9	outcome:9	dust:8	memory:7	contamination:6	revenue:5	noise:5	hemorrhoid:5	stress:4	disturbance:4	formation:4	publication:4	laughter:4	productivity:3	emission:3	imprisonment:3	sale:3	employment:3	job:3	impact:3	tragedy:3	pollution:3	creation:3	situation:2	persecution:2	event:2	research:2	tendonitis:2
 acupuncture	relief:3
 ad	page:15	offence:15	sale:7	dementia:6	traffic:4
 adaptability	abundance:49
 add	hyperactivity:6
-addiction	demon:37	criminality:20	heartache:8	behavior:6	craving:6	stigma:6	drug:6	offense:3	jail:3	pleasure:3	isolation:2	tolerance:2
+addiction	demon:37	criminality:25	heartache:8	behavior:7	craving:6	stigma:6	drug:6	offense:3	jail:3	pleasure:3	isolation:3	tolerance:2
 adhesion	obstruction:10	dysfunction:4	infertility:3
 adrenaline	heart rate:5
 adultery	divorce:6	child:2
@@ -61,7 +61,7 @@ air pollution	haze:79	acid rain:28	smog:10	asthma:6	bronchitis:5	greenhouse effe
 air travel	jet lag:28	emission:6
 airway	lung:21
 al	brainstem:28	cataract:6
-alcohol	hangover:48	intoxication:31	consumption:30	marijuana:29	crime:25	heartburn:22	recklessness:18	indicator:17	arrhythmia:15	sedation:14	hypoglycemia:12	hepatitis:12	impotency:11	drunkenness:11	dehydration:11	alcoholism:11	sleepiness:9	gout:9	impairment:9	wine:9	fun:8	activation:7	pancreatitis:7	stimulation:7	fatality:7	aggression:7	dryness:6	addiction:6	drowsiness:6	admission:5	irritation:5	harm:5	child:4	panic attack:4	property:3	theft:3	gastritis:3	impotence:3	warmth:3	unconsciousness:3	drug:3	effect:3	relaxation:3	dementia:2	blood sugar:2	cell:2	dependence:2	breast cancer:2	insanity:2	violence:2	coma:2	difference:2	indigestion:2	memory loss:2
+alcohol	hangover:48	intoxication:31	consumption:30	marijuana:29	crime:25	heartburn:22	recklessness:18	indicator:17	arrhythmia:15	sedation:14	hypoglycemia:12	hepatitis:12	impotency:11	drunkenness:11	dehydration:11	alcoholism:11	impairment:9	sleepiness:9	gout:9	wine:9	fun:8	activation:7	pancreatitis:7	stimulation:7	aggression:7	fatality:7	dryness:6	addiction:6	drowsiness:6	admission:5	irritation:5	harm:5	child:4	panic attack:4	property:3	theft:3	gastritis:3	impotence:3	warmth:3	unconsciousness:3	drug:3	effect:3	relaxation:3	dementia:2	blood sugar:2	cell:2	violence:2	dependence:2	breast cancer:2	insanity:2	coma:2	difference:2	indigestion:2	memory loss:2
 alcoholism	denial:21	impulse:18	misbehavior:8	health:5	divorce:4	deficiency:3	ailment:3	nervous breakdown:3	dementia:3	malnutrition:2
 alfalfa	bloat:3
 algae	concrete:28	photosynthesis:19	oxygen:19	taste:8	staining:4	deterioration:4
@@ -69,7 +69,7 @@ alienation	radicalism:60	individualism:10
 alkaloid	neurotransmitter:13
 allegation	inquiry:7	investigation:4	appeal:4	agony:4
 allergen	sensitization:31	pinkeye:14	hay fever:11	eczema:7	sensitivity:6	conjunctivitis:5	hive:5	asthma:5	reaction:4	sneezing:4	allergy:3	immune system:3	hot spot:2
-allergy	itching:61	particle:54	stuffiness:42	hot spot:36	pollen:33	colic:31	inflammation:30	sneezing:28	pinkeye:27	nose:23	laryngitis:20	conjunctivitis:20	itchiness:19	carpet:18	item:18	congestion:17	eczema:17	puffiness:15	throat:12	asthma:12	food:11	hive:9	skin rash:8	mine:8	swelling:7	sinus:7	substance:6	reaction:4	migraine:4	sore throat:4	symptom:4	bronchitis:3	redness:3	dermatitis:3	hay fever:3	relief:3	allergen:2	earache:2
+allergy	itching:61	particle:54	stuffiness:42	hot spot:36	pollen:33	colic:31	inflammation:30	sneezing:28	pinkeye:27	nose:23	laryngitis:20	conjunctivitis:20	itchiness:19	carpet:18	item:18	congestion:17	eczema:17	puffiness:15	throat:12	asthma:12	food:11	hive:9	skin rash:8	mine:8	swelling:7	sinus:7	substance:6	reaction:4	migraine:4	symptom:4	sore throat:4	bronchitis:3	redness:3	dermatitis:3	hay fever:3	relief:3	allergen:2	earache:2
 alteration	defect:2
 altercation	blow:9	ejection:5	shooting:5
 alum	acidity:18
@@ -82,7 +82,7 @@ anarchy	tyranny:21	dictatorship:3
 anemia	tiredness:31	pallor:24	listlessness:16	fatigue:14	weakness:6	breathlessness:4	exhaustion:2	lethargy:2
 anesthesia	nausea:2
 aneurysm	dissection:26	hemorrhage:7
-anger	outburst:44	mutiny:37	revenge:36	road rage:36	malice:28	hatred:22	confrontation:22	manslaughter:22	transformation:20	act:16	bitterness:13	intimidation:12	ugliness:10	rage:9	assault:8	argument:7	sin:6	patience:6	aggression:6	rebellion:5	forgiveness:4	hopelessness:3	unrest:3	punishment:3	resentment:3	violence:3	murder:3	delusion:3	vandalism:3	tears:3	agitation:2
+anger	outburst:44	mutiny:37	revenge:36	road rage:36	malice:28	hatred:22	confrontation:22	manslaughter:22	transformation:20	act:16	bitterness:13	intimidation:12	ugliness:10	rage:9	assault:8	argument:7	sin:6	patience:6	aggression:6	rebellion:5	forgiveness:4	delusion:4	hopelessness:3	agitation:3	unrest:3	punishment:3	violence:3	resentment:3	murder:3	vandalism:3	tears:3
 animal	magic:18	nuisance:12	spirituality:5	dust:4	damage:3
 announcement	debate:3	alarm:2
 anonymity	accountability:3
@@ -93,12 +93,12 @@ antenna	interference:2
 antibiotics	overgrowth:64	thrush:7	imbalance:6	diarrhea:4	health:2	hearing loss:2
 antibody	miscarriage:2
 anticipation	disappointment:3
-antidepressant	mania:32	impotence:6	psychosis:5	hostility:4	side effect:3	agitation:3
+antidepressant	mania:32	impotence:6	psychosis:6	agitation:5	hostility:4	side effect:3
 antihistamine	sedation:34	sleepiness:12	drowsiness:8	dry mouth:3
 antioxidant	benefit:2
 antipsychotic	sedation:3
 antithesis	synthesis:14
-anxiety	tenseness:79	hyperventilation:73	hesitation:47	inattention:38	phobia:26	stomach:26	obsession:25	repression:20	palpitation:19	panic attack:19	prozac:18	avoidance:15	thing:13	neurotransmitter:13	restlessness:11	procrastination:11	nightmare:10	forgetfulness:10	insomnia:9	occurrence:9	sweating:8	migraine:8	inquiry:7	substance abuse:6	thought:6	distress:6	sensation:6	mental illness:6	tic:5	withdrawal:5	hyperactivity:5	chill:4	game:4	habit:4	tension:4	depression:4	tantrum:4	behavior:3	feeling:3	performance:3	dysfunction:3	impotence:3	anorexia:3	indigestion:3	menopause:3	disorder:2	sleeplessness:2	denial:2	panic:2	tremor:2	situation:2
+anxiety	tenseness:79	hyperventilation:73	hesitation:47	inattention:38	phobia:26	stomach:26	obsession:25	repression:20	palpitation:19	panic attack:19	prozac:18	avoidance:15	thing:13	neurotransmitter:13	restlessness:11	procrastination:11	nightmare:10	forgetfulness:10	insomnia:9	occurrence:9	sweating:8	migraine:8	inquiry:7	substance abuse:6	thought:6	distress:6	sensation:6	mental illness:6	tic:5	withdrawal:5	hyperactivity:5	chill:4	game:4	behavior:4	habit:4	tension:4	depression:4	tantrum:4	feeling:3	performance:3	dysfunction:3	impotence:3	anorexia:3	indigestion:3	menopause:3	disorder:2	sleeplessness:2	denial:2	panic:2	tremor:2	situation:2
 apathy	inaction:5
 aphid	gall:4
 appeal	ruling:4
@@ -140,12 +140,11 @@ atmosphere	greenhouse effect:4	assassination:2
 atom	universe:5
 atonement	reconciliation:2
 attachment	jealousy:26	suffering:4
-attack	sinking:24	attacker:18	disclosure:18	retaliation:14	casualty:8	evacuation:8	mayhem:8	stalemate:7	carnage:6	unrest:2	sensation:2	death toll:2	chaos:2	panic:2
+attack	sinking:24	attacker:18	disclosure:18	retaliation:14	mayhem:9	casualty:8	evacuation:8	stalemate:7	carnage:6	unrest:2	sensation:2	death toll:2	chaos:2	panic:2
 attention	fame:7	awareness:5	progress:3	sale:2
 attitude	backlash:22	turning point:12	dissent:10	barrier:8	complacency:6	tyranny:4	inaction:3	bitterness:3	belief:3	abandonment:3
 attraction	repulsion:45
 austerity	emigration:6	recession:4
-autism	vaccination:18	deficit:16	struggle:15	behavior:12	communication:10	vaccine:7	gene:6	symptom:3	aggression:3	epilepsy:2
 automation	redundancy:10
 automobile	air pollution:5	pollution:3	smog:3
 autumn	winter:44
@@ -159,7 +158,7 @@ backpack	abrasion:33
 bacteria	tartar:77	gingivitis:74	plaque:71	cloudiness:64	salmonella:64	chlamydia:61	tonsillitis:60	staph:59	dysentery:54	gonorrhea:54	infection:49	scarlet fever:46	spinal cord:46	typhoid:45	whooping cough:45	cholera:44	leprosy:44	tetanus:43	diphtheria:43	body odor:42	ulcer:42	food poisoning:39	cavity:38	contagion:37	tuberculosis:37	gum:37	decay:36	blemish:36	syphilis:35	halitosis:35	spoilage:33	anthrax:32	meningitis:30	botulism:27	odor:26	pinkeye:25	pneumonia:24	laryngitis:24	conjunctivitis:23	dog:22	abscess:22	acne:21	fungus:20	bronchitis:19	pathogen:19	toothache:18	sore throat:17	cap:17	stomach flu:17	pimple:16	zit:16	blackhead:16	blight:16	lockjaw:15	typhus:15	flu:14	breakout:13	ear:13	dandruff:12	gastritis:12	thrush:11	affliction:10	microorganism:10	indigestion:9	spot:9	taste:8	lung:8	disease:8	illness:7	blood poisoning:7	diarrhea:7	cyst:7	toxin:7	blood clot:7	fermentation:7	influenza:6	exacerbation:6	outbreak:6	overgrowth:6	dermatitis:6	ailment:5	skin rash:5	discoloration:5	arthritis:4	hepatitis:4	encephalitis:4	pus:4	hot spot:4	earache:4	order:4	contamination:4	lesion:4	inflammation:3	sensitivity:3	sickness:3	stillbirth:3	medication:3	condition:3	fever:3	miscarriage:3	corrosion:3	bone:2	episode:2	eczema:2	health hazard:2	redness:2	gas:2	wound:2
 bacterium	anthrax:58	syphilis:52	diphtheria:43	whooping cough:41	gonorrhea:39	tuberculosis:39	chlamydia:34	lockjaw:33	cholera:28	botulism:28	tetanus:28	leprosy:24	meningitis:19	typhoid:14	food poisoning:11	pneumonia:9	abscess:7	gastritis:7	ulcer:6	tonsillitis:5	influenza:5	plant:4	blight:3
 ball	contusion:39
-bank	mess:3
+bank	mess:4
 baptism	regeneration:28	justification:12	salvation:3
 barrier	disparity:3
 bats	rabies:3
@@ -167,11 +166,11 @@ battle	earth:11	stalemate:7	atrocity:4
 bean	gas:5	flatulence:2
 beauty	goodness:13	sun:6	truth:3	harmony:3
 beer	gout:5	drunkenness:2
-behavior	reinforcement:59	mating:49	delinquency:18	satisfaction:18	suspicion:17	discipline:16	ejection:15	expulsion:15	removal:15	suspension:14	incarceration:13	punishment:13	intimidation:12	transmission:11	offense:11	health:10	outcome:9	warning:9	violation:9	struggle:8	consequence:7	stimulus:7	alienation:7	discharge:6	embarrassment:5	distress:5	divorce:4	prosperity:4	disharmony:4	disqualification:4	trouble:3	result:3	mishap:3	substance abuse:3	unhappiness:3	referral:3	humiliation:2	termination:2	guilt:2	addiction:2	sale:2
-belief	blasphemy:90	ritual:52	attitude:39	practice:18	crusade:17	reality:14	action:7	obedience:7	thought:5	emotion:4	discrimination:3	disappointment:3
+behavior	reinforcement:59	mating:49	delinquency:18	satisfaction:18	suspicion:17	discipline:16	ejection:15	expulsion:15	removal:15	suspension:14	incarceration:13	punishment:13	intimidation:12	transmission:11	offense:11	struggle:10	health:10	outcome:9	warning:9	violation:9	consequence:7	stimulus:7	alienation:7	discharge:6	distress:5	embarrassment:5	divorce:4	prosperity:4	disharmony:4	disqualification:4	trouble:3	result:3	mishap:3	humiliation:3	unhappiness:3	substance abuse:3	referral:3	termination:2	guilt:2	addiction:2	sale:2
+belief	blasphemy:90	ritual:52	attitude:39	crusade:28	practice:18	reality:14	action:7	obedience:7	thought:5	emotion:4	discrimination:3	disappointment:3	behavior:2
 bell	salivation:69
 benefit	satisfaction:2
-benzene	leukemia:39
+benzene	leukemia:40
 bereavement	grief:5
 betrayal	anger:22	rage:5	rift:5
 beverage	intoxication:2
@@ -184,7 +183,6 @@ birth	old age:83	lamentation:64	age:9	stillbirth:4	sorrow:3	despair:2
 birth control	promiscuity:37
 bite	chill:2	abscess:2
 black cat	bad luck:49
-blacks	cocaine:4
 blast	inferno:37	shock wave:33
 bleeding	hematoma:12	shock:7	hysterectomy:4	anemia:3
 blindness	illiteracy:11	obstacle:6	darkness:5
@@ -208,7 +206,7 @@ breach	detriment:79	identity theft:11	fraud:8	expense:4	loss:3
 breadth	diversity:7
 breakdown	breakthrough:46	osteoarthritis:9
 breast	shoulder:18	neck:4
-breast cancer	mastectomy:60	calcification:51	gene:8	death rate:3	grief:2
+breast cancer	mastectomy:60	calcification:51	gene:10	death rate:3	leukemia:2	grief:2
 breeding	dog:4
 breeze	ripple:2
 brevity	obscurity:39	misinterpretation:23
@@ -217,10 +215,8 @@ broadcast	mass hysteria:82
 broadway	destruction:4
 brokenness	oneness:18
 bronchitis	mucus:90	sore throat:3
-bruise	blood clot:2
-bruises	muscle:5
+bruise	muscle:5	blood clot:2
 brushing	cavity:4
-buddhism	meditation:12
 budget cut	elimination:60	layoff:10
 bug	application:84	signal:28	deadlock:20	instability:4	vulnerability:3	food poisoning:3
 buildup	plaque:5	gingivitis:3
@@ -231,18 +227,19 @@ burial	resurrection:3
 burn	scar:11	disfigurement:3	deformity:3	wound:3	shock:2
 burning	smoke:3
 bush	hurricane:4
+butterfly	hurricane:2
 c	b:7	hepatitis:2
 cadmium	kidney:4
-caffeine	nervousness:67	jitter:62	coffee:52	sleeplessness:49	tea:45	irritability:42	stimulation:36	urination:36	dependency:22	arrhythmia:19	restlessness:17	palpitation:16	hypoglycemia:14	tremor:13	heartburn:10	indigestion:8	insomnia:6	panic attack:6	dehydration:5	agitation:5	hyperactivity:5	tolerance:4	migraine:3	response:3	excitement:3	headache:2	blood sugar:2	miscarriage:2	hypertension:2
+caffeine	nervousness:67	jitter:62	coffee:52	sleeplessness:49	tea:45	irritability:42	stimulation:36	urination:36	dependency:22	arrhythmia:19	restlessness:17	palpitation:16	hypoglycemia:14	tremor:13	heartburn:10	indigestion:8	agitation:8	insomnia:6	panic attack:6	dehydration:5	hyperactivity:5	tolerance:4	migraine:3	response:3	excitement:3	headache:2	blood sugar:2	miscarriage:2	hypertension:2
 calcium	hardness:58	stone:8	kidney stone:6	cloudiness:6	muscle:6
 calculation	fraction:18
 calibration	variability:6
 campaign	referendum:11	election:7
 cancellation	fee:59	refund:18	expense:2
-cancer	carcinogen:99	ingredient:91	pesticide:91	substance:87	molecule:82	heavy metal:81	metal:74	fluid:62	asbestos:49	material:49	lump:43	radiation:41	diet:37	microbe:35	virus:34	property:33	toxin:32	gene:28	contaminant:27	smoking:26	polyp:25	pollutant:22	drug:20	chemotherapy:20	cell:20	mastectomy:18	stem cell:18	tobacco:18	death rate:16	fiber:15	lesion:12	calcification:12	malignancy:11	protein:11	anorexia:11	enzyme:9	side effect:8	agony:8	strain:7	mutation:7	exposure:7	separation:6	tumor:6	blockage:6	hormone:6	obstruction:5	struggle:5	smoke:5	food:5	hyperthyroidism:5	anemia:4	death:4	mortality:4	hysterectomy:4	recurrence:4	syndrome:4	limitation:3	symptom:3	effect:3	neuropathy:2	morbidity:2
+cancer	carcinogen:99	ingredient:91	pesticide:91	substance:87	molecule:82	heavy metal:81	metal:74	fluid:62	asbestos:49	material:49	lump:43	radiation:41	diet:37	microbe:35	virus:34	gene:33	property:33	toxin:32	contaminant:27	smoking:26	polyp:25	pollutant:22	drug:20	chemotherapy:20	cell:20	mastectomy:18	stem cell:18	tobacco:18	death rate:16	fiber:15	lesion:12	calcification:12	malignancy:11	protein:11	anorexia:11	enzyme:9	side effect:8	agony:8	strain:7	mutation:7	exposure:7	struggle:7	separation:6	tumor:6	blockage:6	hormone:6	obstruction:5	smoke:5	food:5	hyperthyroidism:5	anemia:4	death:4	mortality:4	hysterectomy:4	recurrence:4	syndrome:4	symptom:3	limitation:3	effect:3	neuropathy:2	morbidity:2
 candle	fire:3
-cannabis	psychosis:11	pallor:3	mental illness:2
-capitalism	imperialism:82	fascism:72	hierarchy:59	exploitation:38	socialism:26	underdevelopment:19	barbarism:18	alienation:17	democracy:17	inequality:12	freedom:9	monopoly:9	racism:7	slavery:5	greed:3	oppression:3
+cannabis	psychosis:12	pallor:3	mental illness:2
+capitalism	imperialism:82	fascism:72	hierarchy:59	exploitation:38	socialism:26	underdevelopment:19	barbarism:18	alienation:17	democracy:17	inequality:12	freedom:10	monopoly:9	racism:7	slavery:6	greed:3	oppression:3
 capture	execution:3
 car	congestion:16	air pollution:4	pollution:3	traffic:2
 carbon dioxide	greenhouse effect:37	bubble:20	global warming:13	suffocation:11	climate change:4	heating:3
@@ -268,7 +265,7 @@ certification	advancement:12
 chain	noise:3
 challenge	opportunity:11
 chance	fate:29	similarity:15	correlation:11	pattern:9	difference:8	result:8	variation:8	score:4	event:2
-change	incompatibility:82	campaign:59	feature:42	bug:38	device:37	improvement:33	modification:32	configuration:29	deregulation:28	membership:28	modernization:28	unfairness:26	system:21	regression:20	adjustment:18	society:18	turmoil:18	regeneration:17	unrest:14	competition:13	contradiction:13	evolution:13	uncertainty:13	saving:12	acceptance:12	insecurity:12	advancement:12	profitability:12	richness:12	bureaucracy:11	efficiency:10	integration:10	intervention:10	discontent:10	policy:9	osteoporosis:9	ending:9	stability:8	civilization:8	lifestyle:8	torque:8	grief:8	impact:8	growth:8	productivity:7	resistance:7	trend:7	opportunity:6	good health:6	emergence:6	transition:6	independence:6	fee:6	benefit:6	vulnerability:5	progress:5	ad:5	penalty:5	reduction:5	setback:5	development:5	fear:5	disruption:4	situation:4	layoff:4	difficulty:4	backlash:4	stressor:4	consequence:4	inconvenience:4	conflict:4	democracy:4	chaos:4	strain:4	tension:3	effect:3	osteoarthritis:3	confusion:3	innovation:3	storm:3	cost:3	stress:3	controversy:3	anarchy:3	response:3	corruption:3	revenue:3	weather:3	riot:3	outage:2	instability:2	traffic:2	division:2	crisis:2	imbalance:2
+change	incompatibility:82	campaign:59	feature:42	bug:38	device:37	improvement:33	modification:32	configuration:29	deregulation:28	membership:28	modernization:28	unfairness:26	system:21	regression:20	adjustment:18	society:18	turmoil:18	regeneration:17	unrest:14	competition:13	contradiction:13	evolution:13	uncertainty:13	saving:12	acceptance:12	insecurity:12	advancement:12	profitability:12	richness:12	bureaucracy:11	efficiency:10	civilization:10	integration:10	intervention:10	discontent:10	policy:9	osteoporosis:9	ending:9	stability:8	lifestyle:8	torque:8	grief:8	impact:8	growth:8	productivity:7	resistance:7	trend:7	opportunity:6	good health:6	emergence:6	transition:6	independence:6	fee:6	benefit:6	vulnerability:5	progress:5	ad:5	penalty:5	reduction:5	setback:5	development:5	fear:5	disruption:4	situation:4	layoff:4	difficulty:4	backlash:4	stressor:4	consequence:4	inconvenience:4	conflict:4	democracy:4	chaos:4	strain:4	tension:3	effect:3	osteoarthritis:3	confusion:3	innovation:3	storm:3	cost:3	stress:3	controversy:3	anarchy:3	response:3	corruption:3	revenue:3	weather:3	riot:3	instability:2	outage:2	traffic:2	division:2	crisis:2	imbalance:2
 chaos	order:35	lawlessness:19	transition:9	anarchy:4	killing:3	bloodshed:2
 character	destiny:29
 characteristic	longevity:17
@@ -276,7 +273,7 @@ charge	probation:21	death penalty:13	incarceration:6	conviction:4	particle:2
 cheating	disqualification:6
 cheese	nightmare:10
 chemical	effect:24	plant:7	cancer:4	liver:4
-chemicals	mutation:35	smudge:28	vomiting:20	poisoning:18	skin rash:10	phenomenon:10	kidney:7	tumor:7	hazard:6	cancer:6	breast cancer:6	allergy:5	health:5	toxicity:4	irritation:4	pinkeye:4	dermatitis:3	imbalance:3	toxin:3	reaction:3	redness:3	breakout:3	effect:3	sterility:3	acid rain:2	hepatitis:2	asthma:2	liver:2	leukemia:2	corrosion:2	heart:2	disorder:2
+chemicals	mutation:35	smudge:28	vomiting:20	poisoning:18	skin rash:10	phenomenon:10	kidney:7	tumor:7	hazard:6	cancer:6	breast cancer:6	allergy:5	health:5	toxicity:4	irritation:4	pinkeye:4	dermatitis:3	imbalance:3	toxin:3	reaction:3	redness:3	breakout:3	effect:3	sterility:3	acid rain:2	leukemia:2	hepatitis:2	asthma:2	liver:2	corrosion:2	heart:2	disorder:2
 chemistry	life:2
 chemotherapy	menopause:22	remission:21	nausea:17	anemia:12	toxicity:9	neuropathy:7	recovery:7	relief:5	survival:5	vomiting:5	sterility:4	dry mouth:4	side effect:4	leukemia:2	reduction:2
 chicken	salmonella:6
@@ -289,7 +286,6 @@ chocolate	zit:38	hyperactivity:7	tremor:5	acne:2	pimple:2
 choice	consequence:7	competition:6	habit:4
 cholesterol	artery:16	plaque:13	heart disease:7	gallstone:3	blockage:2	lesion:2
 christ	grace:12	redemption:11	unity:8	perfection:7	salvation:4	worship:4	resurrection:4	glory:3	life:3	creation:3
-christianity	dark ages:28	crusade:26	conquest:19	patriarchy:18	morality:13	liberalism:13	science:11	slavery:10	atrocity:4	technology:4	revolution:2
 christmas	tradition:74	decoration:45	fun:43	music:16	joy:4	happiness:2
 chromium	color:8
 cigarette	marijuana:46	health hazard:4	emphysema:4	fire:4	dry mouth:2
@@ -300,12 +296,12 @@ claim	expense:7	outrage:6	litigation:5	liability:3
 clash	killing:10
 class struggle	history:7
 clay	pot:45
-cleaning	condition:6
+cleaning	condition:7
 cleanliness	holiness:9
 cleft palate	speech:8
 click	sale:5
 climate	variance:21	weather:14	variation:8	upheaval:6	similarity:4	harassment:3	event:3	difference:2
-climate change	intensification:59	pest:59	agriculture:52	destabilization:52	threat:48	mitigation:45	drought:43	heat wave:40	species:37	trend:36	extinction:32	migration:24	flood:19	variability:19	biodiversity:18	factor:18	weather:17	cloud:16	uncertainty:15	humidity:15	cyclone:14	storm:13	observation:13	injustice:12	impact:12	catastrophe:11	hurricane:11	plant:10	stressor:8	earthquake:8	vulnerability:7	carbon dioxide:7	high temperature:7	displacement:7	event:7	calamity:6	fluctuation:6	famine:6	pressure:5	starvation:4	phenomenon:4	flooding:4	unrest:4	disaster:4	tsunami:4	degradation:3	flash flood:3	wildfire:2
+climate change	intensification:59	pest:59	agriculture:52	destabilization:52	threat:48	mitigation:45	drought:43	heat wave:40	species:37	trend:36	extinction:32	migration:24	flood:19	variability:19	biodiversity:18	factor:18	weather:17	cloud:16	uncertainty:15	humidity:15	cyclone:14	storm:13	observation:13	injustice:12	impact:12	hurricane:11	catastrophe:11	plant:10	earthquake:8	stressor:8	vulnerability:7	carbon dioxide:7	high temperature:7	displacement:7	event:7	calamity:7	fluctuation:6	famine:6	pressure:5	starvation:4	phenomenon:4	flooding:4	unrest:4	disaster:4	tsunami:4	degradation:3	flash flood:3	wildfire:2
 climax	resolution:3
 clone	outgrowth:28
 closeness	bond:18
@@ -346,26 +342,27 @@ competition	monopoly:66	cooperation:65	functionality:37	monopolization:29	selfis
 complacency	mediocrity:24	laziness:22	apathy:8	boredom:6	stagnation:5
 complaint	retaliation:32	investigation:5
 complexity	simplicity:57	bug:15	configuration:10
+compliance	characteristic:2
 complication	passing:33	dialysis:20	necessity:19	asphyxia:11	hysterectomy:11	procedure:10	age:9	hospitalization:8	amputation:7	morbidity:7	hepatitis:5	mortality:4	childbirth:4	surgery:3	cardiac arrest:3	stillbirth:2	blindness:2
 compound	taste:12	enzyme:5	phenomenon:4	toxicity:3
 compression	artifact:40	expansion:12	numbness:6	noise:3
 compressor	compression:66	pulsation:45
 compromise	constitution:52	bill:9	mediocrity:4
 computer	interference:4
-concentration	meditation:36	monopoly:13	insight:3
+concentration	meditation:42	monopoly:13	insight:3
 conception	birth:6
 concession	agreement:7
 concussion	splint:18	unconsciousness:3	retirement:2
 condensation	dampness:64	fog:22	ice:15	moisture:14	cloud:10	mildew:4	precipitation:3
-condition	maltreatment:59	bloat:54	breathing:52	hand:51	astigmatism:47	hunger strike:45	weakening:45	severity:42	bout:32	hyperthyroidism:30	fog:30	speech:30	initiation:28	placement:28	teeth:28	infarction:22	nearsightedness:21	selection:21	hemorrhage:20	burning:18	deposition:18	closure:17	occurrence:17	drug:16	inaccuracy:15	tenderness:15	departure:15	arm:15	face:15	pressure:14	ignition:14	anguish:14	lung:13	frequency:13	enlargement:12	glaucoma:12	dementia:12	numbness:12	epilepsy:11	trip:11	heart attack:11	visual impairment:11	vertigo:11	abnormality:10	hypothermia:10	obstacle:10	tunnel vision:10	stroke:10	unrest:10	gout:9	pain:9	dryness:9	balance:9	wine:9	inequality:9	breakage:9	malnutrition:9	child:9	constipation:8	immobility:8	forgetfulness:8	blind spot:8	shyness:8	pus:8	stressor:8	food allergy:8	embarrassment:8	obesity:8	coma:8	deafness:8	halitosis:8	infertility:7	baldness:7	development:7	body odor:7	symptom:7	osteoporosis:7	diabetes:7	scarcity:7	temperature:7	blindness:7	smoking:7	sudden death:7	incontinence:7	episode:7	hypertension:7	rigidity:6	emigration:6	feeling:6	lameness:6	migraine:6	stillbirth:6	cold war:6	fatigue:6	spasm:6	heatstroke:6	cardiac arrest:6	arrhythmia:6	exhaustion:5	lethargy:5	hypothyroidism:5	tremor:5	misery:5	impotency:5	tic:5	relationship:5	tendency:5	aftermath:5	riot:5	blood clot:5	osteoarthritis:5	miscarriage:5	irritability:5	lightheadedness:5	migration:5	situation:5	blood:5	embolism:5	revolution:5	arthritis:5	complication:5	disorientation:5	substance abuse:5	bladder:5	parasite:5	edema:5	liver:5	anemia:5	blackout:5	memory loss:4	shock:4	childbirth:4	neck:4	weakness:4	hypoglycemia:4	myopia:4	postponement:4	event:4	stiffness:4	infestation:4	uprising:4	restlessness:4	redness:4	mania:4	discomfort:4	agony:4	eczema:4	bleeding:4	inflammation:4	abrasion:4	strain:4	gangrene:4	shortage:4	deficiency:3	bone:3	impairment:3	heartburn:3	instability:3	sweating:3	anorexia:3	distress:3	leakage:3	perforation:3	disorder:3	palpitation:3	sneezing:3	tumor:3	tiredness:3	outbreak:3	vulnerability:3	hair:3	phenomenon:3	danger:3	paranoia:3	skin:3	hallucination:3	amputation:3	irritation:3	heart disease:3	sterility:3	despair:3	hyperglycemia:3	kidney:3	morbidity:3	deformity:2	hemorrhoid:2	ulcer:2	dehydration:2	hearing loss:2	condensation:2	flatulence:2	disability:2	diarrhea:2	seizure:2	demonstration:2	hypotension:2	convulsion:2	famine:2	headache:2	ailment:2	fever:2	leg:2	tragedy:2	imbalance:2	depression:2	insecurity:2	impotence:2	retirement:2	discoloration:2
+condition	maltreatment:59	bloat:54	breathing:52	hand:51	astigmatism:47	hunger strike:45	weakening:45	severity:42	bout:32	hyperthyroidism:30	fog:30	speech:30	initiation:28	placement:28	teeth:28	infarction:22	nearsightedness:21	selection:21	hemorrhage:20	burning:18	deposition:18	closure:17	occurrence:17	drug:16	inaccuracy:15	tenderness:15	departure:15	arm:15	face:15	pressure:14	ignition:14	anguish:14	lung:13	frequency:13	enlargement:12	glaucoma:12	dementia:12	numbness:12	epilepsy:11	trip:11	heart attack:11	visual impairment:11	vertigo:11	abnormality:10	hypothermia:10	obstacle:10	tunnel vision:10	stroke:10	unrest:10	gout:9	pain:9	dryness:9	balance:9	wine:9	inequality:9	breakage:9	malnutrition:9	child:9	constipation:8	immobility:8	forgetfulness:8	blind spot:8	shyness:8	pus:8	stressor:8	food allergy:8	embarrassment:8	obesity:8	coma:8	deafness:8	halitosis:8	infertility:7	baldness:7	symptom:7	development:7	body odor:7	osteoporosis:7	diabetes:7	scarcity:7	temperature:7	blindness:7	smoking:7	sudden death:7	incontinence:7	episode:7	hypertension:7	rigidity:6	emigration:6	feeling:6	lameness:6	migraine:6	stillbirth:6	cold war:6	fatigue:6	spasm:6	heatstroke:6	cardiac arrest:6	arrhythmia:6	exhaustion:5	lethargy:5	hypothyroidism:5	tremor:5	misery:5	impotency:5	tic:5	relationship:5	tendency:5	aftermath:5	riot:5	blood clot:5	osteoarthritis:5	miscarriage:5	irritability:5	revolution:5	lightheadedness:5	migration:5	situation:5	blood:5	embolism:5	complication:5	arthritis:5	disorientation:5	substance abuse:5	bladder:5	parasite:5	edema:5	liver:5	anemia:5	blackout:5	memory loss:4	shock:4	childbirth:4	neck:4	weakness:4	hypoglycemia:4	myopia:4	postponement:4	event:4	stiffness:4	infestation:4	uprising:4	restlessness:4	redness:4	mania:4	discomfort:4	agony:4	eczema:4	bleeding:4	inflammation:4	abrasion:4	strain:4	gangrene:4	shortage:4	deficiency:3	bone:3	impairment:3	heartburn:3	instability:3	sweating:3	anorexia:3	distress:3	leakage:3	perforation:3	disorder:3	hallucination:3	palpitation:3	sneezing:3	tumor:3	tiredness:3	outbreak:3	vulnerability:3	hair:3	paranoia:3	phenomenon:3	danger:3	skin:3	amputation:3	irritation:3	heart disease:3	sterility:3	despair:3	hyperglycemia:3	kidney:3	morbidity:3	deformity:2	hemorrhoid:2	ulcer:2	dehydration:2	hearing loss:2	condensation:2	flatulence:2	disability:2	diarrhea:2	seizure:2	demonstration:2	hypotension:2	convulsion:2	famine:2	headache:2	ailment:2	fever:2	leg:2	tragedy:2	imbalance:2	depression:2	insecurity:2	impotence:2	retirement:2	discoloration:2
 condom	promiscuity:25
 conduct	invasion:37	detriment:9	dismissal:4	suspension:4	liability:3
 confession	forgiveness:7	baptism:3	conviction:3
 confidence	leadership:21	overconfidence:18	complacency:17	strength:11	arrogance:3
 confinement	boredom:3
-conflict	demoralization:91	accommodation:52	ambivalence:42	resolution:34	mediation:18	plot:18	neurosis:17	drama:17	negotiation:15	accusation:15	displacement:12	creativity:12	battle:11	tension:10	bloodshed:9	synthesis:9	litigation:8	hostility:7	departure:7	stereotype:7	insecurity:6	civil war:6	struggle:5	consensus:5	migration:5	separation:5	madness:5	hunger:4	intimacy:4	motion sickness:4	warfare:3	confrontation:3	opportunity:3	violence:3	frustration:3	war:2	crisis:2	death toll:2	error:2
+conflict	demoralization:91	accommodation:52	ambivalence:42	resolution:34	mediation:18	plot:18	neurosis:17	drama:17	negotiation:15	accusation:15	displacement:12	creativity:12	battle:11	tension:10	bloodshed:9	synthesis:9	litigation:8	hostility:7	departure:7	stereotype:7	struggle:7	insecurity:6	civil war:6	consensus:5	migration:5	separation:5	madness:5	hunger:4	intimacy:4	motion sickness:4	warfare:3	confrontation:3	violence:3	opportunity:3	frustration:3	war:2	crisis:2	death toll:2	error:2
 confrontation	argument:17	shooting:3
-confusion	identity crisis:52	indecision:52	inaction:31	distance:27	error:23	unfairness:17	collision:12	passivity:11	system:11	misunderstanding:10	misconception:10	aftermath:9	myth:9	perception:7	mistake:7	discrepancy:6	stupidity:5	criminality:4	frustration:4	inefficiency:4	complexity:3	drinking:3	apathy:3	uncertainty:2	violation:2
+confusion	identity crisis:52	indecision:52	inaction:31	distance:27	error:23	unfairness:17	collision:12	passivity:11	system:11	misunderstanding:10	misconception:10	aftermath:9	myth:9	perception:7	mistake:7	discrepancy:6	stupidity:5	criminality:5	frustration:4	inefficiency:4	complexity:3	drinking:3	apathy:3	uncertainty:2	violation:2
 congestion	queue:37	inefficiency:7	pressure:5	earache:2
 conjunctivitis	redeye:36
 connection	internship:43	friendship:20	business:11	job:8	intimacy:8	involvement:6
@@ -392,7 +389,7 @@ controversy	dissent:29	resignation:5	fame:4	abandonment:3	story:3	popularity:2
 convection	wind:6
 convergence	similarity:29	convection:7
 conversation	relationship:45	revelation:34	negotiation:21	experiment:15	distraction:12	food:11	story:11	music:6	confession:5	friendship:5	cooperation:4	phone call:4	understanding:4	agreement:4	image:3	truth:2
-conversion	communion:28	value:20	sale:10
+conversion	communion:28	value:21	sale:10
 conviction	criminal record:97	jail:89	persistence:81	community service:74	restitution:64	probation:52	prison:45	sentence:37	imprisonment:32	deportation:27	death penalty:22	execution:21	record:18	penalty:14	disqualification:10	incarceration:9	capital punishment:7	life sentence:7	repentance:7	exposure:5	punishment:4	removal:3	conversion:3	obedience:2	suspension:2
 cooking	odor:3
 cooling	condensation:16	world war:7
@@ -407,7 +404,7 @@ correction	respect:28
 correlation	hypothesis:8	research:6
 corridor	staircase:11
 corrosion	electrolysis:28	leak:25	leakage:22	hole:21	deterioration:5	staining:4
-corruption	inequity:27	impeachment:23	electricity:19	impunity:18	downtime:15	injustice:8	poverty:7	award:6	resignation:5	discontent:4	mess:3	situation:3	downfall:3	inefficiency:3
+corruption	inequity:27	impeachment:23	electricity:19	impunity:18	downtime:15	injustice:8	poverty:7	award:6	resignation:5	discontent:4	mess:4	situation:3	downfall:3	inefficiency:3
 cosmetics	irritation:4	blemish:3	acne:2	discoloration:2
 cost	discontent:6
 courage	victory:2
@@ -422,7 +419,7 @@ creativity	invention:41	art:33	innovation:7	productivity:5	happiness:3	joy:2
 credit card	indebtedness:37	debt:7	bankruptcy:3
 crime	capital punishment:49	deportation:48	death penalty:33	incarceration:32	life sentence:20	underdevelopment:19	apprehension:14	drug abuse:14	imprisonment:12	punishment:11	victim:11	suspension:10	conviction:5	outrage:5	insecurity:5	removal:3	execution:3	harm:3	poverty:3	incident:3	injustice:2	assassination:2
 crises	recovery:2
-crisis	awakening:28	reform:25	identity:18	coup:17	deficit:14	climax:6	conversion:4	revolution:3	turmoil:3	opportunity:3	transformation:3
+crisis	awakening:28	reform:25	identity:18	coup:17	deficit:16	climax:6	conversion:4	revolution:3	turmoil:3	opportunity:3	transformation:3
 criticism	antagonism:43	contempt:17	bitterness:6
 cross	crown:37	hybrid:37	resurrection:9	glory:3
 crosswind	deviation:14
@@ -432,7 +429,7 @@ crystal	gout:6
 crystallization	particle:2
 cucumber	gas:2
 cultural	childlessness:17
-culture	constraint:80	language:24	civilization:24	difference:4	music:3	diversity:2
+culture	constraint:80	civilization:29	language:24	difference:4	music:3	diversity:2
 curiosity	interest:21	adventure:18	closeness:18	fascination:18	discovery:14	research:14	question:10	investigation:8	knowledge:6	intelligence:6	commitment:4	innovation:3
 currency	volatility:2
 current	magnetic field:12	turbulence:4
@@ -446,7 +443,7 @@ cyst	lump:17
 d	c:4
 dairy	food allergy:4
 dam	submergence:28	impoundment:18	earthquake:4	flooding:4
-damage	element:89	insurance:45	function:30	skin cancer:18	demolition:18	hearing:18	melanoma:16	blackout:15	breakdown:14	line:13	aging:13	pathology:12	sinking:11	circumstance:10	scar:9	epilepsy:8	event:6	closure:5	osteoarthritis:5	vandalism:5	leak:5	outage:4	hemorrhage:4	numbness:4	amnesia:4	weakness:4	mutation:4	downtime:3	memory:3	infertility:3	wrinkle:3	degeneration:3	heart disease:3	instability:2	cell:2	soreness:2	cancer:2	dementia:2	radiation:2	hearing loss:2	child:2	ulcer:2
+damage	element:89	insurance:45	function:30	skin cancer:18	demolition:18	hearing:18	melanoma:16	blackout:15	breakdown:14	line:13	aging:13	pathology:13	sinking:11	circumstance:10	scar:9	epilepsy:8	event:6	closure:5	osteoarthritis:5	vandalism:5	leak:5	outage:4	hemorrhage:4	numbness:4	amnesia:4	weakness:4	mutation:4	downtime:3	memory:3	infertility:3	wrinkle:3	degeneration:3	heart disease:3	instability:2	cell:2	soreness:2	cancer:2	dementia:2	radiation:2	hearing loss:2	child:2	ulcer:2
 dampness	eczema:5	mildew:3
 dancing	promiscuity:5
 dander	allergen:4
@@ -454,15 +451,15 @@ dandruff	baldness:5
 danger	assault:2
 dark matter	gravity:5
 darkness	mystery:19	light:12	evil:5
-darwinism	atheism:44	immorality:6
+darwinism	atheism:45	immorality:6
 data	conundrum:83	model:21	awareness:17	information:8	restriction:6	image:3	hypothesis:2
 david	psalm:64
 deactivation	activation:3
-death	burial:52	defilement:52	uncleanness:52	law:39	ceremony:37	parting:37	succession:37	resurrection:30	vacancy:30	life:28	funeral:28	nothingness:28	renewal:28	mourning:26	reincarnation:24	dissolution:22	triumph:22	ascension:21	vaccine:20	outcry:20	rebirth:19	grief:19	atonement:18	glorification:18	obituary:18	debris:15	impurity:15	saving:14	sadness:13	allegation:13	heartbreak:13	escalation:13	termination:11	smoking:10	coldness:9	sorrow:8	birth:8	separation:8	closure:8	redemption:7	tax:7	controversy:6	expense:5	anguish:5	riot:5	rumor:5	shock:4	kidney:4	event:4	sin:4	tears:4	misfortune:4	vision:3	fear:3	activity:3	world war:3	cancellation:3	struggle:3	speculation:3	attention:3	freedom:3	hemorrhage:3	ripple:2	horror:2	peace:2	madness:2	research:2	drug:2	salvation:2
+death	burial:52	defilement:52	uncleanness:52	law:39	ceremony:37	parting:37	succession:37	resurrection:30	vacancy:30	life:28	funeral:28	nothingness:28	renewal:28	mourning:26	reincarnation:24	vaccine:24	dissolution:22	triumph:22	ascension:21	outcry:20	rebirth:19	grief:19	atonement:18	glorification:18	obituary:18	debris:15	impurity:15	saving:14	sadness:13	allegation:13	heartbreak:13	escalation:13	termination:11	smoking:10	coldness:9	sorrow:8	birth:8	separation:8	closure:8	redemption:7	tax:7	controversy:6	expense:5	anguish:5	riot:5	rumor:5	shock:4	kidney:4	event:4	sin:4	tears:4	misfortune:4	struggle:4	vision:3	fear:3	activity:3	world war:3	cancellation:3	speculation:3	freedom:3	attention:3	hemorrhage:3	ripple:2	horror:2	peace:2	madness:2	research:2	drug:2	salvation:2
 death sentence	execution:5
 debate	accusation:54	decision:5	discussion:3	truth:2
 debris	caution:20	blockage:4
-debt	slavery:30	enslavement:20	bankruptcy:7	stress:4	inflation:3	crisis:2
+debt	slavery:35	enslavement:20	bankruptcy:7	stress:4	inflation:3	crisis:2
 decay	fungi:31	toothache:5	cavity:4	color:3	abscess:2
 decision	anguish:33	goal:27	circumstance:10	outcome:9	outcry:9	outrage:8	action:7	consequence:4	uproar:4	disappointment:3	sadness:3	injustice:2	mistake:2	commitment:2
 declaration	outcry:4
@@ -480,28 +477,28 @@ deformity	retention:22	bunion:8
 dehydration	thirst:52	heatstroke:50	stupor:47	hangover:39	hypotension:33	contraction:32	bloat:29	kidney stone:24	colic:23	cramp:16	lethargy:13	chill:10	craving:10	dry mouth:9	sleepiness:9	unconsciousness:9	redeye:9	stone:8	exhaustion:8	tiredness:8	blood clot:7	headache:7	disorientation:7	fatigue:7	shock:6	constipation:6	dryness:6	weakness:4	hypothermia:4	hemorrhoid:3	delirium:3	coma:3	wrinkle:3	toxicity:3	dizziness:3	hunger:2	hyperthermia:2
 delay	lapse:63	noncompliance:28	slippage:28	postponement:28	inconvenience:26	prejudice:13	interest:10	fee:9	coverage:8	inefficiency:4	penalty:3	abandonment:3	frustration:3	uncertainty:3	hardship:2	shortage:2
 delinquency	default:5
-delirium	disorientation:2	hallucination:2
+delirium	hallucination:2	disorientation:2
 delivery	hemorrhage:6
 delusion	greed:3
 demand	income:15	production:13	job:8
-dementia	appetite:28	disorientation:16	agitation:8	memory loss:6	psychosis:3	deficiency:2	restlessness:2
+dementia	appetite:28	disorientation:16	agitation:13	memory loss:6	psychosis:3	deficiency:2	deficit:2	restlessness:2
 democracy	consumerism:45	tyranny:35	socialism:34	equality:28	anarchy:19	communism:14	value:9	instability:6	peace:5	polarization:5	totalitarianism:4	prosperity:3	chaos:3
 demon	dumbness:28	barrenness:9	madness:8	activity:7	dream:6	mental illness:3	sickness:3
-demonstration	science:21	clash:12	rioting:5	riot:2
+demonstration	science:28	clash:12	rioting:5	riot:2
 density	pressure:3
 denture	embarrassment:14
 dependency	attachment:4
 deployment	hardship:2
 deportation	persecution:8
 deposit	blockage:2
-depression	anxiousness:72	antidepressant:65	recovery:41	thought:39	listlessness:38	nervous breakdown:38	bulimia:28	medication:24	insomnia:24	hard time:23	alcoholism:22	forgetfulness:21	inattention:20	substance abuse:20	hyperglycemia:20	bed:18	pessimism:18	hopelessness:16	apathy:16	smoking:15	sadness:15	inactivity:14	helplessness:13	anorexia nervosa:13	incidence:13	absenteeism:12	complaint:12	gambling:11	jealousy:11	drug abuse:11	anxiety:11	lethargy:10	exercise:10	disability:8	drug:8	guilt:8	deficiency:8	laziness:7	mental illness:7	drinking:7	loneliness:7	concentration:6	feeling:6	psychosis:6	eating:6	passivity:6	stagnation:6	fatigue:6	unemployment:5	sleeplessness:5	weight:5	art:5	restlessness:5	isolation:4	behavior:4	dementia:4	delusion:4	anorexia:4	obesity:4	habit:4	rainfall:3	hardship:3	brain:3	deficit:3	panic attack:3	abnormality:3	survival:3	ailment:3	hostility:3	distress:3	memory:2	mortality:2	dysfunction:2	migraine:2	malnutrition:2	impotence:2	morbidity:2
+depression	anxiousness:72	antidepressant:65	recovery:41	thought:39	listlessness:38	nervous breakdown:38	bulimia:28	medication:24	insomnia:24	hard time:23	alcoholism:22	forgetfulness:21	inattention:20	substance abuse:20	hyperglycemia:20	bed:18	pessimism:18	hopelessness:16	apathy:16	smoking:15	sadness:15	inactivity:14	helplessness:13	anorexia nervosa:13	incidence:13	absenteeism:12	complaint:12	gambling:11	jealousy:11	drug abuse:11	anxiety:11	lethargy:10	exercise:10	disability:9	drug:8	guilt:8	deficiency:8	laziness:7	mental illness:7	drinking:7	loneliness:7	psychosis:6	concentration:6	feeling:6	eating:6	passivity:6	stagnation:6	fatigue:6	unemployment:5	delusion:5	sleeplessness:5	weight:5	behavior:5	art:5	restlessness:5	isolation:5	dementia:4	anorexia:4	deficit:4	obesity:4	habit:4	rainfall:3	hardship:3	brain:3	panic attack:3	abnormality:3	survival:3	ailment:3	hostility:3	distress:3	memory:2	mortality:2	dysfunction:2	migraine:2	malnutrition:2	agitation:2	impotence:2	morbidity:2
 deprivation	craving:5	degeneration:3
 depth	shadow:12
-deregulation	consolidation:69	mess:38	acquisition:28	competition:21	merger:20	monopolization:10	crisis:7	economic crisis:3
+deregulation	consolidation:69	mess:40	acquisition:28	competition:21	merger:20	monopolization:10	crisis:7	economic crisis:3
 derivative	economic crisis:3
 dermatitis	itchiness:7
 design	car:18	defect:3
-desire	attachment:58	intention:37	rebirth:16	dissatisfaction:13	pleasure:11	karma:9	greed:8	sorrow:8	suffering:7	adultery:6	sin:5	unhappiness:4	birth:4	action:3	unrest:2	injustice:2
+desire	attachment:58	intention:37	rebirth:16	dissatisfaction:13	pleasure:11	karma:9	greed:8	sorrow:8	suffering:7	adultery:6	sin:5	unhappiness:4	birth:4	action:3	unrest:2	injustice:2	agitation:2
 despair	hopelessness:14	apathy:14
 desperation	stupidity:5	crime:4	inspiration:4
 destruction	regeneration:8	creation:7	rebirth:5	emphysema:4	chain reaction:3
@@ -509,22 +506,22 @@ detachment	disinterest:18
 detergent	foam:13	irritation:4
 detonation	engine failure:15	shock wave:6
 devaluation	inflation:5
-development	communication:29	activity:9	democracy:7	disturbance:7	fragmentation:6	sedimentation:6	impact:5	traffic:5	deforestation:4	runoff:4	economic growth:3	process:3	situation:2	pollution:2	cost:2	civil war:2
+development	communication:37	activity:9	democracy:7	disturbance:7	fragmentation:6	sedimentation:6	impact:5	traffic:5	deforestation:4	runoff:4	economic growth:3	process:3	situation:2	pollution:2	cost:2	civil war:2
 device	distraction:10	interference:10
-devil	temptation:33	delusion:4
+devil	temptation:33	delusion:5
 devotion	stability:5
-diabetes	leg:80	glucose:69	neuropathy:66	nervous system:45	pad:45	hyperglycemia:42	level:37	nerve:37	amputation:31	blindness:20	glaucoma:20	blood sugar:19	death rate:18	cataract:18	burden:15	pathology:14	dialysis:13	artery:11	complication:10	heart:9	heart disease:9	visual impairment:9	foot:9	age:9	impotence:9	gangrene:8	impotency:8	kidney:7	stroke:6	halitosis:5	blood vessel:5	association:5	hypoglycemia:5	hypertension:4	morbidity:3	condition:3	gallstone:3	wound:3	dry mouth:2	obesity:2	coma:2	pancreatitis:2	disability:2	abnormality:2
+diabetes	leg:80	glucose:69	neuropathy:66	nervous system:45	pad:45	hyperglycemia:42	level:37	nerve:37	amputation:31	blindness:20	glaucoma:20	blood sugar:19	death rate:18	cataract:18	burden:15	pathology:15	dialysis:13	artery:11	complication:10	heart:9	heart disease:9	visual impairment:9	foot:9	age:9	impotence:9	gangrene:8	impotency:8	kidney:7	stroke:6	halitosis:5	blood vessel:5	association:5	hypoglycemia:5	hypertension:4	morbidity:3	condition:3	gallstone:3	wound:3	dry mouth:2	obesity:2	coma:2	disability:2	pancreatitis:2	abnormality:2
 diagnosis	rejection:19	treatment:10
 dialogue	solution:18	understanding:9	partnership:7	resolution:3	reconciliation:2
 diamond	mineral:12	wealth:3
 diarrhea	dehydration:28	malnutrition:8	fluid:8	hemorrhoid:8	discontinuation:3	lightheadedness:3	morbidity:2
 diet	crystal:37	acidity:14	improvement:4	kidney stone:4	acne:4	variation:3
 dieting	hunger:3
-difference	inconsistency:56	disagreement:51	clash:46	misinterpretation:29	misunderstanding:20	friction:19	discord:19	cold war:17	animosity:12	argument:9	strength:9	bias:8	alienation:7	disharmony:7	division:7	tension:5	conflict:5	disparity:5	stereotype:4	divorce:3	harassment:3	hatred:2	war:2	resentment:2
+difference	inconsistency:56	disagreement:51	clash:46	misinterpretation:29	misunderstanding:20	friction:19	discord:19	cold war:17	animosity:12	argument:9	strength:9	bias:8	alienation:7	disharmony:7	division:7	conflict:5	tension:5	disparity:5	stereotype:4	divorce:3	harassment:3	war:2	hatred:2	resentment:2	difficulty:2
 difficulty	omission:4
 diploma	job:3
 dirt	dullness:28	blackhead:14	anomaly:6	breakout:5	pimple:4	acne:3
-disability	disadvantage:59	distribution:37	manifestation:28	incompetency:18	termination:17	limitation:16	absence:15	barrier:8	handicap:8	deficiency:8	exclusion:7	behavior:6	discrimination:5	isolation:4	misbehavior:4	absenteeism:4	experience:3	incapacity:3	obstacle:3	dependency:3	exposure:3	aging:3	poverty:2	difference:2	cost:2
+disability	disadvantage:59	distribution:37	manifestation:28	incompetency:18	termination:17	limitation:16	absence:15	barrier:8	handicap:8	deficiency:8	exclusion:7	behavior:6	discrimination:5	isolation:5	misbehavior:4	absenteeism:4	experience:3	incapacity:3	obstacle:3	dependency:3	exposure:3	aging:3	poverty:2	difference:2	cost:2
 disagreement	rift:53	argument:2
 disappearance	mystery:19
 disappointment	bitterness:7	tears:4	apathy:3
@@ -536,13 +533,13 @@ discontent	revolt:4
 discontinuity	signal:5
 discouragement	disillusionment:10	apathy:3
 discovery	revelation:39	patent:30	gold rush:28	treatment:17	realization:16	collaboration:16	research:11	excitement:11	investigation:8	prevention:8	sensation:8	development:8	income:5	diagnosis:4	discussion:4	settlement:4	solution:3	oppression:3	invention:2	deportation:2	belief:2	thing:2
-discrimination	disparity:24	silence:18	disaffection:18	segregation:17	hopelessness:6	barrier:5	revolt:4	isolation:4	termination:3	gap:3	humiliation:2
+discrimination	disparity:24	silence:18	disaffection:18	segregation:17	hopelessness:6	barrier:5	revolt:4	isolation:4	termination:3	gap:3	humiliation:3
 discussion	clarification:59	consensus:34	white paper:33	emergence:24	decision:21	idea:19	comment:19	politics:12	motion:11	agreement:10	solution:9	realization:8	friendship:7	clarity:7	paper:6	disagreement:5	resolution:5	debate:3	argument:2	adoption:2
-disease	organism:94	microorganism:86	lameness:71	parasite:70	germ:68	fungus:55	heredity:52	depopulation:52	dog:46	fungi:45	cat:45	lifestyle:43	defoliation:42	personality:39	rigidity:37	gigantism:37	gene:37	myth:36	yeast:36	protein:36	gastritis:32	spirit:29	debilitation:28	witchcraft:28	pathology:27	aging:26	breakdown:26	death toll:23	kidney:23	burden:22	tissue:21	hyperthyroidism:21	impairment:20	bacteria:19	alteration:19	exodus:19	invalidity:18	sufferer:18	testosterone:18	thinness:18	indigestion:18	stigma:17	dysfunction:17	process:17	abnormality:17	contaminant:16	brain:16	degeneration:16	prevention:15	cold feet:15	shrinkage:15	dementia:15	heart:14	severity:14	deficiency:14	sudden death:13	deformity:13	absenteeism:12	glaucoma:12	lesion:12	memory loss:12	thing:12	mutation:11	motor:11	virus:11	blindness:11	vampirism:10	affliction:10	suspicion:10	atrophy:10	disfigurement:10	disablement:10	skin:10	muscle:10	decay:9	cataract:9	tremor:9	incontinence:9	food:9	infertility:9	toxin:9	inactivity:9	morbidity:9	blood vessel:9	malnutrition:9	immune system:9	obstruction:8	misbehavior:8	paralysis:8	infant:8	proliferation:8	convulsion:8	disability:8	alcoholism:8	tumor:7	asbestos:7	gangrene:7	cramp:7	visual impairment:7	mortality:7	anemia:7	casualty:7	body:7	heartbreak:7	antibody:7	amputation:7	animal:6	memory:6	phenomenon:6	weakness:6	hypothyroidism:6	encephalitis:6	chill:6	unrest:6	death rate:6	malignancy:6	obesity:5	fever:5	coma:5	deterioration:5	complication:5	cavity:5	stiffness:5	stillbirth:5	havoc:5	sterility:5	impotence:5	meningitis:5	hearing loss:5	eye:5	fatigue:4	incapacity:4	symptom:4	osteoporosis:4	suffering:4	sickness:4	dry mouth:4	lethargy:4	spot:4	outbreak:4	shock:4	delirium:4	disorientation:4	cyst:4	head:4	halitosis:4	exhaustion:4	exposure:4	arthritis:4	hunger:4	extinction:4	vision:3	diarrhea:3	deafness:3	death:3	defect:3	scoliosis:3	reduction:3	condition:3	ignorance:3	inflammation:3	neuropathy:3	discrimination:3	onset:3	poverty:3	constipation:3	scar:3	vulnerability:3	pneumonia:3	miscarriage:3	blood poisoning:3	bleeding:3	hypertension:3	stroke:2	devastation:2	pain:2	punishment:2	diabetes:2	illness:2	seizure:2	hepatitis:2	hospitalization:2	ailment:2	stress:2	blood clot:2	baldness:2	danger:2	aggression:2
+disease	organism:94	microorganism:86	lameness:71	parasite:70	germ:68	fungus:55	heredity:52	depopulation:52	dog:46	fungi:45	cat:45	gene:44	lifestyle:43	defoliation:42	personality:39	rigidity:37	gigantism:37	myth:36	yeast:36	protein:36	gastritis:32	pathology:29	spirit:29	debilitation:28	witchcraft:28	aging:26	breakdown:26	death toll:23	kidney:23	burden:22	tissue:21	hyperthyroidism:21	impairment:21	bacteria:19	alteration:19	exodus:19	invalidity:18	sufferer:18	testosterone:18	thinness:18	indigestion:18	stigma:17	dysfunction:17	process:17	abnormality:17	contaminant:16	brain:16	degeneration:16	prevention:15	cold feet:15	shrinkage:15	dementia:15	heart:14	severity:14	deficiency:14	sudden death:13	deformity:13	absenteeism:12	glaucoma:12	lesion:12	memory loss:12	thing:12	mutation:11	motor:11	virus:11	blindness:11	vampirism:10	affliction:10	suspicion:10	atrophy:10	disfigurement:10	disablement:10	skin:10	muscle:10	decay:9	cataract:9	tremor:9	incontinence:9	food:9	infertility:9	toxin:9	inactivity:9	morbidity:9	blood vessel:9	malnutrition:9	immune system:9	obstruction:8	misbehavior:8	paralysis:8	infant:8	proliferation:8	convulsion:8	disability:8	alcoholism:8	tumor:7	asbestos:7	gangrene:7	cramp:7	visual impairment:7	mortality:7	anemia:7	casualty:7	body:7	heartbreak:7	antibody:7	amputation:7	animal:6	memory:6	phenomenon:6	weakness:6	hypothyroidism:6	encephalitis:6	chill:6	unrest:6	death rate:6	malignancy:6	obesity:5	fever:5	deterioration:5	coma:5	complication:5	cavity:5	stiffness:5	stillbirth:5	havoc:5	sterility:5	impotence:5	meningitis:5	hearing loss:5	symptom:5	eye:5	fatigue:4	incapacity:4	osteoporosis:4	suffering:4	sickness:4	dry mouth:4	lethargy:4	spot:4	outbreak:4	shock:4	delirium:4	disorientation:4	cyst:4	head:4	halitosis:4	exhaustion:4	exposure:4	arthritis:4	hunger:4	extinction:4	vision:3	diarrhea:3	deafness:3	death:3	defect:3	scoliosis:3	reduction:3	condition:3	ignorance:3	inflammation:3	neuropathy:3	discrimination:3	onset:3	poverty:3	constipation:3	scar:3	vulnerability:3	pneumonia:3	miscarriage:3	blood poisoning:3	bleeding:3	hypertension:3	stroke:2	devastation:2	pain:2	punishment:2	diabetes:2	seizure:2	illness:2	hepatitis:2	hospitalization:2	ailment:2	stress:2	blood clot:2	aggression:2	baldness:2	danger:2	behavior:2
 disfigurement	isolation:4
 disharmony	unrest:2
 disobedience	judgment:9	punishment:8	discipline:7	calamity:3	sin:2	sorrow:2
-disorder	order:40	atrophy:27	inattention:17	disintegration:15	substance abuse:13	paranoia:13	mania:13	visual impairment:11	abnormality:11	weakness:11	dementia:7	cramp:6	coma:5	fear:5	starvation:4	impairment:4	behavior:4	hallucination:3	medication:3	hypothyroidism:3	memory loss:3	difficulty:3	tic:3	malnutrition:3	symptom:3	obesity:3	vertigo:3	episode:2	discrimination:2	panic attack:2	hypertension:2	drug:2	crime:2
+disorder	order:40	atrophy:27	inattention:17	disintegration:15	substance abuse:13	paranoia:13	mania:13	visual impairment:11	abnormality:11	weakness:11	dementia:7	cramp:6	coma:5	fear:5	behavior:4	starvation:4	hallucination:4	impairment:4	medication:3	hypothyroidism:3	memory loss:3	difficulty:3	tic:3	symptom:3	malnutrition:3	obesity:3	vertigo:3	episode:2	discrimination:2	panic attack:2	hypertension:2	drug:2	crime:2
 displacement	impoverishment:12	hardship:2
 displeasure	misfortune:4
 disposal	impact:3
@@ -571,23 +568,21 @@ doorway	kitchen:28
 dopamine	concentration:37	focus:18	euphoria:5	addiction:2
 double door	corridor:18
 doubt	unbelief:10
-down syndrome	characteristic:20	leukemia:2
 downtime	cost:2
 downturn	recovery:2
 drain	cleanup:13
 drawstring	strangulation:39
 dream	image:6
 drilling	expenditure:21	blowout:13	contamination:3
-drink	intoxication:10	dinner:4	hallucination:3	drunkenness:2
+drink	dinner:18	intoxication:10	hallucination:3	drunkenness:2
 drinking	drunkenness:31	gambling:14	infertility:5	assault:4	malnutrition:3	smoking:3	tragedy:2
-drinks	dinner:8
 drive	field goal:56	score:12	touchdown:11
 driver	collision:3	accident:2
 driving	dust:4
 droppings	contamination:10
 drought	dust bowl:83	famine:38	warfare:37	wildfire:23	starvation:12	defoliation:11	impact:11	emergency:10	shortage:8	hunger:6	hardship:4	deprivation:3
 drowsiness	coma:2
-drug	apnea:67	photosensitivity:55	interaction:54	amnesia:43	dependency:30	elevation:28	therapy:26	malformation:26	tolerance:26	side effect:24	nosebleed:22	accident:21	hypotension:19	hallucination:19	mania:19	toxicity:18	delusion:18	lupus:18	sedation:18	drowsiness:17	dependence:15	euphoria:15	paranoia:14	hepatitis:14	psychosis:14	dizziness:14	addiction:14	disorientation:13	uterus:12	agitation:12	sudden death:12	crime:12	insomnia:11	hearing loss:11	madness:11	delirium:10	hypothyroidism:10	intoxication:10	hyperthermia:10	hostility:9	tremor:9	dry mouth:9	arrhythmia:8	menopause:8	pancreatitis:8	withdrawal:8	event:8	relief:8	sleepiness:7	blood clot:7	liver:7	hyperthyroidism:7	insanity:7	unconsciousness:7	impairment:6	dysfunction:6	memory loss:6	hyperglycemia:6	impotence:6	bleeding:6	inhibition:6	experience:5	deafness:5	harm:5	diabetes:5	osteoporosis:5	acne:5	skin rash:5	miscarriage:5	nightmare:5	hypoglycemia:5	craving:5	effect:4	longevity:4	narcolepsy:4	nervousness:4	sterility:4	condition:4	restlessness:4	palpitation:4	neuropathy:4	danger:4	constipation:4	heart attack:4	reaction:3	psoriasis:3	ulcer:3	gout:3	panic attack:3	nausea:3	violence:3	cataract:3	tumor:3	behavior:3	mortality:3	excitement:3	cardiac arrest:3	weight:3	poisoning:3	immune system:3	relaxation:3	breast cancer:2	depression:2	corruption:2	seizure:2	lymphoma:2	hive:2	aggression:2	headache:2	feeling:2	vomiting:2	reduction:2	diarrhea:2	coma:2
+drug	apnea:67	photosensitivity:55	interaction:54	amnesia:43	dependency:30	elevation:28	therapy:26	malformation:26	tolerance:26	side effect:24	delusion:23	nosebleed:22	hallucination:22	accident:21	agitation:20	hypotension:19	mania:19	toxicity:18	lupus:18	sedation:18	drowsiness:17	dependence:15	paranoia:15	euphoria:15	psychosis:15	hepatitis:14	dizziness:14	addiction:14	disorientation:13	uterus:12	sudden death:12	crime:12	insomnia:11	hearing loss:11	madness:11	delirium:10	hypothyroidism:10	intoxication:10	hyperthermia:10	hostility:9	tremor:9	dry mouth:9	arrhythmia:8	menopause:8	pancreatitis:8	withdrawal:8	event:8	relief:8	sleepiness:7	blood clot:7	liver:7	hyperthyroidism:7	insanity:7	unconsciousness:7	impairment:6	dysfunction:6	memory loss:6	hyperglycemia:6	impotence:6	bleeding:6	inhibition:6	experience:5	deafness:5	harm:5	diabetes:5	osteoporosis:5	acne:5	skin rash:5	miscarriage:5	nightmare:5	hypoglycemia:5	craving:5	effect:4	longevity:4	narcolepsy:4	nervousness:4	sterility:4	condition:4	restlessness:4	palpitation:4	neuropathy:4	danger:4	constipation:4	heart attack:4	reaction:3	behavior:3	psoriasis:3	ulcer:3	gout:3	panic attack:3	violence:3	nausea:3	cataract:3	tumor:3	mortality:3	excitement:3	cardiac arrest:3	weight:3	poisoning:3	immune system:3	relaxation:3	breast cancer:2	depression:2	corruption:2	seizure:2	aggression:2	lymphoma:2	hive:2	headache:2	feeling:2	vomiting:2	reduction:2	diarrhea:2	disorder:2	coma:2
 drug abuse	mental illness:27
 drunkenness	dissipation:37	hangover:3
 dry mouth	halitosis:18	cavity:3
@@ -597,20 +592,20 @@ dye	hyperactivity:3
 dynamics	creation:4
 dynamite	explosion:2
 dynamo	magnetic field:20
-dyslexia	reading:59	spelling:26	difficulty:5	struggle:3
+dyslexia	reading:59	spelling:26	difficulty:5	struggle:4
 earth	winter:23
 earthquake	tsunami:62	avalanche:58	volcano:52	rockslide:45	landslide:38	tidal wave:35	aftershock:29	eruption:19	devastation:18	confusion:14	death toll:14	force:13	lake:13	deformation:13	vibration:11	wave:10	emergency:9	havoc:6	fire:5	casualty:5	destruction:5	disruption:5	mudslide:5	blackout:5	fault:4	shock wave:4	disaster:3	phenomenon:3	tremor:3	hazard:3	panic:2	crisis:2	displacement:2	tragedy:2
 earthworm	bumpiness:28
 earwax	earache:2
 eating	pleasure:4	indigestion:3
 eclipse	darkness:4
-economic crisis	cutback:11	hardship:3	revolution:3
+economic crisis	cutback:11	revolution:3	hardship:3
 economic growth	urbanization:52	democracy:11	inflation:4	development:4
 economics	politics:8
 ecstasy	euphoria:16	paranoia:2
 eczema	itchiness:28	scaling:13	itching:5	dryness:5
 edema	backache:3
-education	skill:29	employment:27	opportunity:22	empowerment:21	prevention:19	productivity:19	understanding:16	job:13	freedom:9	intelligence:9	income:8	awareness:6	innovation:6	idea:5	economic growth:3	good health:3	development:3	liberation:3	transformation:3	poverty:3	acceptance:2
+education	skill:29	employment:27	opportunity:22	empowerment:21	prevention:19	productivity:19	understanding:16	job:13	freedom:10	intelligence:9	income:8	awareness:6	innovation:6	idea:5	economic growth:3	good health:3	development:3	liberation:3	transformation:3	poverty:3	acceptance:2
 effect	slowdown:27	liver:10	karma:5	vision:3	medication:3	tiredness:3	coma:3
 efficiency	consumption:33
 effort	adoption:57	performance:23	negotiation:21	volume:18	publication:10	achievement:10	game:8	creation:5	dead end:4	progress:4	confrontation:3	learning:3	book:3	film:3	reward:3	success:2
@@ -625,11 +620,11 @@ element	blackhead:14	corrosion:4	pimple:3	corruption:3
 email	phone call:76	interruption:2
 emancipation	assimilation:28
 embargo	shortage:8
-embarrassment	isolation:4
+embarrassment	isolation:5
 emergency	cancellation:20
 emigration	heartache:27	brain drain:9	depopulation:6
 emission	smog:19	greenhouse effect:13	acid rain:10	acidification:7	air pollution:6	climate change:3	haze:3	global warming:2
-emotion	motivation:17	eating:9	action:4	thought:3	panic attack:3	music:3	color:3	behavior:2
+emotion	motivation:17	eating:9	action:4	thought:3	panic attack:3	music:3	color:3	behavior:3	agitation:2
 empathy	compassion:33	reflection:4	forgiveness:3	understanding:2
 emphysema	smoking:8	breathlessness:6
 employment	immigration:13	benefit:3
@@ -639,7 +634,7 @@ energy	electricity:19	process:13	light:4	accomplishment:4	movement:3	power:3	pop
 engagement	loyalty:28	wedding:19	retention:14	revenue:11
 engine	noise:4	vibration:3
 engineering	technology:4
-enlightenment	nirvana:74	rationalism:28	empowerment:21	liberation:15	liberalism:13	meditation:3	quality:2
+enlightenment	nirvana:74	rationalism:28	empowerment:21	liberalism:18	liberation:15	meditation:3	quality:2
 entanglement	suffocation:3
 enticement	temptation:9
 entrapment	strangulation:7	asphyxia:3
@@ -648,7 +643,7 @@ environment	conflict:16	vitality:10	solution:7	variation:6	toxin:4	aggression:3	
 envy	slander:8	misfortune:6	pride:5	bitterness:4	hatred:4	discontent:3
 enzyme	spoilage:13	fermentation:5
 ephedrine	jitter:4	palpitation:2
-epilepsy	seizure:50	vision:12	psychosis:11	convulsion:4
+epilepsy	seizure:50	vision:12	psychosis:12	convulsion:4
 epiphany	lent:18
 episode	accusation:7
 equality	fairness:18
@@ -660,15 +655,14 @@ estrogen	uterus:12	proliferation:8	breast cancer:6	blood clot:5	heart disease:4	
 ethanol	pallor:3
 ethic	religion:23	politics:12
 ethnicity	disparity:7	difference:4	revolt:2
-european	measles:3
 evaluation	decision:3
 evangelism	conversion:5
 evaporation	cooling:35	precipitation:15
-event	arrival:90	moment:80	apocalypse:79	crucifixion:76	expectation:74	aftermath:66	armageddon:59	declaration:52	payment:50	detention:49	bombing:45	transition:45	coup:44	disappearance:39	appeal:38	invasion:37	state:37	battle:36	predicament:36	trial:35	world war:33	flight:31	fame:31	question:30	arbitration:29	trigger:29	establishment:28	origin:28	recording:28	siege:28	ejection:28	removal:27	book:26	shooting:26	closure:25	decision:25	independence:24	case:24	assassination:24	indictment:23	default:23	execution:23	emancipation:22	affair:21	environment:20	upheaval:20	meeting:19	necessity:19	climax:19	catastrophe:18	adoption:18	abandonment:18	announcement:18	appointment:18	engagement:18	ad:17	ovulation:17	reformation:16	uprising:16	variability:16	salvation:16	civil war:15	departure:15	existence:15	resurrection:15	dissolution:14	inquiry:14	complaint:14	debate:14	setback:14	revision:13	birth:13	formation:13	celebration:13	development:12	revolution:11	exclusion:11	bankruptcy:11	cold war:11	mess:11	resignation:11	litigation:11	tragedy:11	discontinuation:10	excitement:10	circumstance:10	labor:10	spike:10	incarceration:9	killing:9	discovery:9	murder:9	criticism:9	eruption:9	creation:9	award:9	situation:8	scene:8	evacuation:8	riot:7	emotion:7	compensation:7	dismissal:7	contraction:6	participation:6	outcome:6	recession:6	incident:6	dilemma:6	neurosis:6	cancellation:6	precipitation:6	publication:6	episode:5	termination:5	judgment:5	war:5	confrontation:5	suspicion:5	collision:5	lawsuit:5	meltdown:5	conviction:5	story:5	survival:5	choice:5	outburst:5	downfall:5	election:5	feeling:4	revolt:4	trauma:4	discipline:4	belief:4	distance:4	hostility:4	outcry:4	perception:4	migration:4	assault:4	sound:4	disruption:4	shipwreck:4	horror:4	layoff:4	realization:4	downtime:3	dictatorship:3	crisis:3	sorrow:3	disturbance:3	exit:3	conversion:3	discussion:3	terror:3	emergency:3	explosion:3	consequence:3	breakup:3	disaster:3	relief:3	discharge:3	grief:3	expulsion:2	fault:2	publicity:2	alarm:2	imprisonment:2	divorce:2	investigation:2	violation:2	hardship:2	famine:2	joy:2	opening:2	retirement:2	uncertainty:2
+event	arrival:90	moment:80	apocalypse:79	crucifixion:76	expectation:74	aftermath:66	armageddon:59	declaration:52	payment:50	detention:49	bombing:45	transition:45	coup:44	disappearance:39	appeal:38	invasion:37	state:37	battle:36	predicament:36	trial:35	world war:33	flight:31	fame:31	question:30	arbitration:29	trigger:29	establishment:28	origin:28	recording:28	siege:28	ejection:28	removal:27	book:26	shooting:26	closure:25	decision:25	independence:24	case:24	assassination:24	indictment:23	default:23	execution:23	emancipation:22	affair:21	environment:20	upheaval:20	meeting:19	necessity:19	climax:19	catastrophe:18	adoption:18	abandonment:18	announcement:18	appointment:18	engagement:18	ad:17	ovulation:17	reformation:16	uprising:16	variability:16	salvation:16	civil war:15	departure:15	existence:15	resurrection:15	dissolution:14	inquiry:14	complaint:14	debate:14	setback:14	revision:13	birth:13	formation:13	celebration:13	development:12	revolution:12	mess:11	exclusion:11	bankruptcy:11	cold war:11	resignation:11	litigation:11	tragedy:11	discontinuation:10	excitement:10	circumstance:10	labor:10	spike:10	incarceration:9	killing:9	discovery:9	murder:9	criticism:9	eruption:9	creation:9	award:9	situation:8	scene:8	evacuation:8	riot:7	emotion:7	compensation:7	dismissal:7	contraction:6	participation:6	outcome:6	recession:6	incident:6	dilemma:6	neurosis:6	cancellation:6	precipitation:6	publication:6	episode:5	termination:5	war:5	judgment:5	confrontation:5	suspicion:5	collision:5	lawsuit:5	meltdown:5	conviction:5	story:5	survival:5	choice:5	outburst:5	downfall:5	election:5	feeling:4	revolt:4	trauma:4	discipline:4	belief:4	distance:4	hostility:4	outcry:4	perception:4	migration:4	assault:4	sound:4	disruption:4	shipwreck:4	horror:4	layoff:4	realization:4	downtime:3	crisis:3	dictatorship:3	sorrow:3	disturbance:3	exit:3	conversion:3	discussion:3	terror:3	emergency:3	explosion:3	consequence:3	breakup:3	disaster:3	relief:3	discharge:3	grief:3	expulsion:2	fault:2	publicity:2	alarm:2	imprisonment:2	divorce:2	investigation:2	violation:2	hardship:2	famine:2	joy:2	opening:2	retirement:2	uncertainty:2
 evidence	inference:26
 evil	darkness:8	unhappiness:5	sorrow:4	selfishness:3	sin:2
 evil eye	bad luck:10
-evolution	intelligence:57	diversity:31	morality:29	human nature:28	creature:18	brain:18	atheism:17	progress:13	climax:12	complexity:11	immorality:11	consciousness:10	species:5	socialism:4	racism:2
+evolution	intelligence:57	morality:37	diversity:31	human nature:28	creature:18	atheism:18	brain:18	progress:13	climax:12	complexity:11	immorality:11	consciousness:10	species:5	socialism:4	racism:2
 examination	inconvenience:2
 excavation	displacement:5	discovery:3
 excess	recession:8
@@ -683,16 +677,17 @@ existence	birth:5
 exodus	brain drain:17
 expansion	quake:33	appearance:23	inequity:8	movement:7	contraction:6	cooling:5	warfare:3	job:3	phenomenon:3
 expectation	disappointment:34	discouragement:8	resentment:5	frustration:3	despair:2
-expenditure	deficit:5
+expenditure	deficit:6
 experience	fearfulness:96	involvement:79	turning point:51	modification:47	novel:37	reputation:37	confidence:25	belief:21	withdrawal:20	reflection:19	scripture:18	safety:13	insight:10	knowledge:8	madness:8	stereotype:7	thought:6	emotion:4	conversion:4	interest:4	recognition:4	book:3	wisdom:3	employment:3	story:3	idea:2	efficiency:2	understanding:2
 experiment	theory:19	monkey:18	data:14	observation:13	image:12	album:11	discovery:10	development:4
 experimentation	technique:28	object:13	breakthrough:5	discovery:3	addiction:2
 explanation	belief:7
 exploitation	depletion:6	revolt:2
 exploration	discovery:6	production:3
-explosion	disintegration:24	chain reaction:22	shock wave:19	flame:17	dust:13	fireball:12	breakup:11	hole:10	force:10	debris:9	radiation:9	derailment:7	sinking:6	tidal wave:6	casualty:6	crater:5	big bang:5	fire:5	investigation:3	avalanche:3	earthquake:3
-exposure	sensitization:31	hypothermia:23	rheumatism:20	rancidity:18	health hazard:18	aggressiveness:17	melanoma:16	liver:13	eye:12	frostbite:10	skin:9	dermatitis:9	poisoning:9	tremor:7	oxidation:7	reduction:6	income:5	lymphoma:5	hearing loss:5	activation:5	outcome:5	awareness:5	unconsciousness:4	discontent:4	effect:4	ailment:4	cataract:4	bronchitis:4	heatstroke:3	asphyxiation:3	convulsion:3	sunburn:3	conjunctivitis:3	kidney:3	horror:2	cancer:2
+explosion	disintegration:24	chain reaction:22	shock wave:19	flame:17	dust:13	fireball:12	breakup:11	hole:10	force:10	debris:9	radiation:9	derailment:7	sinking:6	tidal wave:6	casualty:6	crater:5	big bang:5	fire:5	investigation:3	earthquake:3	avalanche:3
+exposure	sensitization:31	hypothermia:23	rheumatism:20	rancidity:18	health hazard:18	aggressiveness:17	melanoma:16	liver:13	eye:12	frostbite:10	skin:9	dermatitis:9	poisoning:9	tremor:7	oxidation:7	reduction:6	income:5	lymphoma:5	hearing loss:5	activation:5	outcome:5	awareness:5	unconsciousness:4	discontent:4	effect:4	ailment:4	cataract:4	bronchitis:4	heatstroke:3	asphyxiation:3	convulsion:3	sunburn:3	conjunctivitis:3	kidney:3	horror:2	cancer:2	leukemia:2
 externality	inefficiency:4
+extremism	terrorism:2
 eyestrain	myopia:22	nearsightedness:3
 fact	conclusion:34	supposition:18
 factor	gap:5
@@ -700,7 +695,7 @@ failure	fire alarm:74	concealment:45	inconvenience:26	incident:17	repercussion:1
 fairy	mischief:5
 faith	justification:55	godliness:54	glory:46	obedience:38	courage:37	election:35	zeal:28	baptism:26	faithfulness:23	miracle:20	blessedness:18	gladness:18	gratitude:18	religion:13	belief:12	salvation:11	righteousness:8	joy:8	knowledge:8	persecution:8	victory:8	triumph:7	truth:6	repentance:6	confession:5	humility:5	ignorance:4	acceptance:4	virtue:3	action:3	strife:3	life:2	peace:2	holiness:2
 faithfulness	obedience:3
-fall	hip:28	concussion:24	head:16	disharmony:12	contusion:9	dislocation:5	corruption:3	injury:2	leg:2	retirement:2	evil:2
+fall	hip:28	concussion:24	head:16	disharmony:12	contusion:9	dislocation:5	corruption:3	injury:2	leg:2	evil:2	retirement:2
 fame	wealth:2
 familiarity	contempt:47	complacency:9	boredom:4	confidence:3	response:3
 famine	emigration:42	cannibalism:28	pestilence:13	typhoid:11	abandonment:5	starvation:4	death toll:3	hunger:2
@@ -710,9 +705,9 @@ fashion	trend:7
 fast	feast:79
 fasting	prayer:4	gastritis:3
 fat	cellulite:30	diabetes:4	puffiness:3	heart disease:3
-fatigue	carelessness:29	fussiness:28	mistake:10	inattention:10	discomfort:9	exacerbation:6	tiredness:6	exhaustion:5	struggle:5	inactivity:5	disagreement:5	memory loss:4	tantrum:4	cramp:4	phenomenon:3	soreness:2	lethargy:2	adaptation:2
+fatigue	carelessness:29	fussiness:28	mistake:10	inattention:10	discomfort:9	struggle:7	exacerbation:6	tiredness:6	exhaustion:5	inactivity:5	disagreement:5	memory loss:4	tantrum:4	cramp:4	phenomenon:3	soreness:2	lethargy:2	adaptation:2
 fault	earthquake:5
-fear	disconnection:60	determination:52	hesitation:45	flight:44	shyness:43	doubt:40	passivity:39	prejudice:39	intolerance:33	avoidance:30	cowardice:28	destructiveness:26	inhibition:23	misconception:21	obsession:19	overreaction:18	reactivity:18	xenophobia:18	procrastination:16	resistance:16	inaction:16	racism:16	anger:15	religion:15	choice:14	hatred:14	desperation:13	cruelty:12	barrier:12	ignorance:12	hostility:11	thing:10	terrorism:10	bigotry:10	panic attack:10	tension:9	compassion:9	caution:9	mistake:9	greed:8	immobility:8	uneasiness:8	competition:8	revolution:8	aggression:7	habit:7	despair:7	adrenaline:6	animosity:6	denial:6	inactivity:6	isolation:6	argument:6	attitude:5	struggle:5	immobilization:5	indecision:5	conflict:5	repentance:5	disharmony:4	distortion:4	prayer:4	panic:4	suspicion:4	feeling:4	unhappiness:4	paralysis:3	rage:3	eating:3	resentment:3	anxiety:3	terror:3	bloodshed:3	discrimination:3	oppression:3	contraction:3	chaos:3	abandonment:3	war:3	treatment:3	obedience:2	withdrawal:2	paranoia:2
+fear	disconnection:60	determination:52	hesitation:45	flight:44	shyness:43	doubt:40	passivity:39	prejudice:39	intolerance:33	avoidance:30	cowardice:28	destructiveness:26	inhibition:23	misconception:21	obsession:19	overreaction:18	reactivity:18	xenophobia:18	procrastination:16	resistance:16	inaction:16	racism:16	anger:15	religion:15	choice:14	hatred:14	desperation:13	terrorism:13	cruelty:12	barrier:12	ignorance:12	hostility:11	thing:10	bigotry:10	panic attack:10	tension:9	compassion:9	caution:9	mistake:9	greed:8	immobility:8	uneasiness:8	competition:8	revolution:8	aggression:7	habit:7	despair:7	struggle:7	adrenaline:6	animosity:6	denial:6	inactivity:6	isolation:6	argument:6	attitude:5	immobilization:5	indecision:5	conflict:5	repentance:5	disharmony:4	distortion:4	prayer:4	panic:4	suspicion:4	unhappiness:4	feeling:4	paralysis:3	rage:3	eating:3	resentment:3	anxiety:3	terror:3	bloodshed:3	discrimination:3	oppression:3	contraction:3	chaos:3	abandonment:3	war:3	treatment:3	obedience:2	withdrawal:2	paranoia:2
 fearfulness	perspiration:14
 feature	complexity:3	excitement:3
 feces	contamination:7
@@ -720,12 +715,12 @@ fed	inflation:6	deflation:4	recession:4
 federal reserve	inflation:3
 feedback	enhancement:36	revision:20	thinking:18	modification:4	satisfaction:2
 feeding	gall:6	deformation:6
-feeling	thought:8	memory:6	marriage:6	ignorance:4	action:3	resentment:3	behavior:2
+feeling	thought:8	memory:6	marriage:6	ignorance:4	action:3	behavior:3	resentment:3
 fellowship	service:9
 femininity	trait:6
 fermentation	ethanol:28	gas:5	flatulence:5	alcohol:3
 feudalism	capitalism:86
-fever	rigor:37	chill:25	thirst:18	sweating:12	high temperature:7	seizure:6	convulsion:5	delirium:4	sweat:4	dehydration:3	episode:2	exhaustion:2
+fever	rigor:37	chill:25	thirst:18	sweating:12	high temperature:7	seizure:6	convulsion:5	delirium:4	sweat:4	dehydration:3	delusion:2	episode:2	exhaustion:2
 fiber	accumulation:64	gas:3
 fight	shutdown:64	stalemate:7	shooting:4
 figure	reflection:2
@@ -778,7 +773,7 @@ friction	disc:80	heat:72	ignition:33	breakage:27	corn:24	abrasion:19	force:13	de
 friendship	partnership:54	courtship:37	romance:28	affair:11	marriage:7	collaboration:2
 frostbite	gangrene:9	hypothermia:2
 fructose	obesity:5
-frustration	cynicism:64	tantrum:57	inspiration:33	outburst:19	negativity:18	aggression:18	bitterness:14	rage:11	abandonment:11	anger:9	desperation:8	animosity:6	uprising:4	apathy:4	rebellion:3	turnover:2	violence:2
+frustration	cynicism:64	tantrum:57	inspiration:33	outburst:19	aggression:18	negativity:18	bitterness:14	rage:11	abandonment:11	anger:9	desperation:8	animosity:6	uprising:4	apathy:4	rebellion:3	turnover:2	violence:2	behavior:2
 fuel	detonation:12
 full moon	high tide:16	madness:2
 fumble	touchdown:31	field goal:17
@@ -796,7 +791,7 @@ gas	flatulence:29	colic:27	distension:18	heaviness:13	greenhouse effect:11	rheum
 gasoline	air pollution:2
 gastritis	bacterium:46
 gender	disadvantage:11	practice:8	oppression:6	difference:4	inequality:2
-gene	trait:68	susceptibility:66	narcolepsy:59	proliferation:46	hemophilia:30	enzyme:20	cellulite:19	dyslexia:18	hairlessness:18	pathway:18	ad:17	protein:10	deafness:7	disorder:6	longevity:6	aging:6	alcoholism:6	resistance:6	intelligence:6	tumor:5	al:5	multiple sclerosis:5	breast cancer:4	epilepsy:3	predisposition:3	syndrome:3	mutation:3	psoriasis:3	survival:3
+gene	trait:68	susceptibility:66	narcolepsy:59	proliferation:46	hemophilia:30	enzyme:20	cellulite:19	dyslexia:18	hairlessness:18	pathway:18	ad:17	protein:10	deafness:7	disorder:6	longevity:6	aging:6	alcoholism:6	resistance:6	intelligence:6	tumor:5	al:5	multiple sclerosis:5	breast cancer:4	epilepsy:4	predisposition:3	syndrome:3	mutation:3	psoriasis:3	survival:3
 generalization	stereotype:14
 genetics	height:18	fatness:15	personality:14	incidence:13	cellulite:6	baldness:5	aggression:3
 genocide	exploitation:3
@@ -806,11 +801,11 @@ gift	festival:18	justification:2
 gingivitis	toothache:3
 glare	eyestrain:30
 glaucoma	tunnel vision:28	blindness:15	nearsightedness:14	visual impairment:13
-global warming	greenhouse gas:90	hurricane:74	glacier:64	ice cap:59	snow:54	heat wave:52	stream:45	cyclone:44	drought:41	storm:38	blizzard:29	climate change:26	carbon dioxide:24	acidification:23	high temperature:22	precipitation:19	dynamics:18	ocean:18	snowstorm:18	ice:15	cooling:13	intensity:11	weather:11	calamity:10	extinction:10	cloud:10	greenhouse effect:9	smog:8	flood:8	catastrophe:7	threat:7	lake:7	earthquake:6	tornado:5	rain:5	famine:4	flooding:4	emission:4	wildfire:4	event:4	danger:4	cannibalism:4	evaporation:3	impact:2	disaster:2	starvation:2	fire:2
+global warming	greenhouse gas:90	hurricane:76	glacier:64	ice cap:59	snow:54	heat wave:52	stream:45	cyclone:44	drought:41	storm:38	blizzard:29	climate change:26	carbon dioxide:24	acidification:23	high temperature:22	precipitation:19	dynamics:18	ocean:18	snowstorm:18	ice:15	cooling:13	intensity:11	calamity:11	weather:11	extinction:10	cloud:10	greenhouse effect:9	smog:8	flood:8	catastrophe:7	threat:7	lake:7	earthquake:6	tornado:5	rain:5	famine:4	flooding:4	emission:4	wildfire:4	event:4	danger:4	cannibalism:4	evaporation:3	impact:2	disaster:2	starvation:2	fire:2
 globalization	westernization:80	homogenization:74	integration:29	trade deficit:28	nationalism:18	process:13	immigration:13	inequality:12	inequity:8	development:7	impoverishment:5	upheaval:4	dislocation:3	prosperity:3	unemployment:2	oppression:2
 glucose	hyperglycemia:7
 goal	commotion:3
-god	worship:80	world:71	being:69	sun:69	wickedness:61	universe:49	nature:45	big bang:43	grace:39	history:36	thing:34	jesus:30	existence:29	word:29	goodness:28	rainbow:22	x:21	faith:20	justice:20	evil:18	miracle:18	matter:18	chariot:18	detail:18	hell:18	mercy:16	idea:16	creation:16	storm:15	repentance:14	object:13	calamity:12	event:12	growth:12	cognition:11	devotion:11	heaven:11	glory:11	friendship:10	sin:10	satisfaction:9	revival:9	earthquake:9	victory:8	obedience:8	motion:8	teaching:7	property:7	reconciliation:7	activity:7	animal:6	baptism:6	virtue:6	earth:6	justification:6	crucifixion:5	adoption:5	rain:5	gravity:5	perfection:5	affliction:5	decay:4	evolution:4	belief:4	misfortune:4	lightning:4	language:4	truth:3	flood:3	knowledge:3	life:3	righteousness:3	peace:3	thunder:3	salvation:2	sorrow:2	tragedy:2	slavery:2	movement:2
+god	worship:80	world:71	being:69	sun:69	wickedness:61	universe:49	nature:45	big bang:43	grace:39	history:36	thing:34	jesus:30	existence:29	word:29	goodness:28	rainbow:22	x:21	faith:20	justice:20	evil:19	miracle:18	matter:18	chariot:18	detail:18	hell:18	mercy:16	idea:16	creation:16	storm:15	repentance:14	calamity:13	object:13	event:12	growth:12	cognition:11	devotion:11	heaven:11	glory:11	friendship:10	sin:10	earthquake:9	satisfaction:9	revival:9	victory:8	obedience:8	motion:8	teaching:7	property:7	reconciliation:7	activity:7	animal:6	baptism:6	virtue:6	earth:6	justification:6	crucifixion:5	adoption:5	rain:5	gravity:5	perfection:5	affliction:5	decay:4	evolution:4	belief:4	misfortune:4	lightning:4	language:4	truth:3	flood:3	knowledge:3	life:3	righteousness:3	peace:3	slavery:3	thunder:3	salvation:2	sorrow:2	tragedy:2	movement:2
 godlessness	lawlessness:19
 gold	wealth:11	mineral:6
 gold standard	deflation:2
@@ -826,7 +821,7 @@ grape	wine:17
 gratitude	generosity:38	contentment:28	fulfillment:24
 gravity	acceleration:78	deceleration:45	torque:43	flow:37	resonance:29	backflow:28	ripple:20	force:16	curvature:13	tide:12	line:10	universe:9	weight:8	compression:5	matter:4	pressure:3	deformation:3
 grazing	sedimentation:6	disturbance:3
-greed	economic crisis:28	stupidity:15	fighting:14	meltdown:14	theft:12	impoverishment:12	wrongdoing:9	bubble:6	fate:6	recession:5	corruption:5	unhappiness:5	crisis:4	murder:4	mess:3	money:3	war:3	fraud:3	oppression:3	slavery:2	injustice:2	downfall:2	strife:2
+greed	economic crisis:28	stupidity:15	fighting:14	meltdown:14	theft:12	impoverishment:12	wrongdoing:9	bubble:6	fate:6	recession:5	corruption:5	unhappiness:5	crisis:4	murder:4	mess:4	money:3	war:3	fraud:3	oppression:3	slavery:3	injustice:2	downfall:2	strife:2
 greenhouse effect	global warming:5	climate change:3
 greenhouse gas	global warming:3
 grief	alcohol:7	feeling:5	sadness:4	drug abuse:3
@@ -842,7 +837,7 @@ halitosis	embarrassment:7
 halloween	monster:86	skeleton:28	black cat:18	game:8
 hallucination	drug:8	paranoia:5
 hangover	thirst:5
-happiness	misery:39	good health:39	productivity:31	laughter:30	money:16	virtue:6	unhappiness:4	pleasure:4	sadness:3
+happiness	misery:40	good health:39	productivity:31	laughter:30	money:16	virtue:6	unhappiness:4	pleasure:4	sadness:3
 harassment	silence:45	murder:2
 hard work	accomplishment:72	fitness:64	riches:64	achievement:58	good fortune:37	promotion:32	success:28	money:22	award:20	recognition:19	day:18	victory:14	wealth:12	reward:11	progress:10	miracle:10	improvement:5	prosperity:4	expansion:3
 hardening	cataract:2
@@ -850,7 +845,7 @@ hardship	delinquency:5
 harm	child:4
 harmony	resonance:10	peace:4	happiness:4	health:4	good health:3
 hate	battle:2
-hatred	cruelty:29	terror:26	persecution:23	hell:6	murder:4	terrorism:4	atrocity:4	bloodshed:3	unrest:2
+hatred	cruelty:29	terror:26	persecution:23	hell:6	terrorism:5	atrocity:4	murder:4	bloodshed:3	unrest:2
 havoc	turnover:4
 hay fever	congestion:4
 hazard	liability:6	emergency:4
@@ -890,9 +885,10 @@ hive	itchiness:2	itching:2
 hole	blind spot:43	oxidation:9	hell:7
 holiday	blues:69	shopping:18	drinking:7
 holiness	heaven:16
+holocaust	atrocity:2
 homogenization	consequence:2
-homosexuality	criminality:11	pathology:4	earthquake:4
 hope	optimism:18	patience:6	faith:6
+hopelessness	terrorism:2
 hormone	association:60	alertness:28	moodiness:16	ovulation:13	mine:8	craving:8	cyst:7	cellulite:5	cell:5	acne:5	body:3	hair:3	migraine:2	breast cancer:2
 horse racing	gambling:49
 housing	recession:3
@@ -913,7 +909,7 @@ hype	disappointment:5	backlash:4
 hyperglycemia	unconsciousness:5
 hypertension	haemorrhage:28	progression:23	artery:13	stroke:6	cardiac arrest:4	heart attack:4	heart disease:3	heart:3
 hyperthermia	kidney:13	liver:3	heatstroke:2
-hyperthyroidism	sweating:6	perspiration:5	hyperactivity:5
+hyperthyroidism	sweating:6	perspiration:5	hyperactivity:5	agitation:2
 hyperventilation	panic:10
 hypnosis	hallucination:4	meditation:3
 hypoglycemia	clumsiness:45	shakiness:28	unconsciousness:22	coma:9	sweating:7	delirium:5	lightheadedness:5	weakness:3	convulsion:2
@@ -922,16 +918,16 @@ hypotheses	experiment:7
 hypothesis	prediction:18	experiment:4
 hypothyroidism	irregularity:16	tic:15	forgetfulness:4	lethargy:4	fatigue:3	symptom:3
 hysterectomy	menopause:22	incontinence:2
-hysteria	hallucination:2
+hysteria	hallucination:3
 ibuprofen	bleeding:6	ulcer:3
 ice	breakage:7
 icing	engine failure:4
 idea	policy:9	research:4	dead end:2	invention:2
 identity theft	fraud:12	debt:10	danger:3
 idleness	immorality:6	boredom:6	sin:4
-ignorance	superstition:74	wrongdoing:68	gloom:64	act:52	aversion:45	egoism:45	illusion:36	homophobia:28	intolerance:27	prejudice:25	attachment:25	darkness:25	skepticism:24	stereotype:23	deception:23	mismanagement:21	perception:20	desire:20	disrespect:18	duality:18	incompetence:18	indulgence:18	malevolence:18	tyranny:18	bigotry:17	racism:17	stupidity:15	hostility:15	evil:14	sin:14	rebirth:14	negligence:13	karma:12	cruelty:12	attitude:12	wickedness:11	delusion:11	mistake:9	inaction:7	imperfection:7	doubt:7	greed:6	opposition:6	misunderstanding:6	denial:6	sorrow:6	selfishness:6	fear:6	discrepancy:6	exploitation:5	identification:5	despair:5	misfortune:5	persecution:5	rejection:5	affliction:5	suffering:4	discrimination:4	knowledge:4	world:4	resistance:4	arrogance:3	craving:3	frustration:3	misery:3	desperation:3	disagreement:3	grief:2	avoidance:2	strife:2	violation:2	immorality:2
+ignorance	superstition:74	wrongdoing:68	gloom:64	act:52	aversion:45	egoism:45	illusion:36	homophobia:28	intolerance:27	prejudice:25	attachment:25	darkness:25	skepticism:24	stereotype:23	deception:23	mismanagement:21	perception:20	desire:20	disrespect:18	duality:18	incompetence:18	indulgence:18	malevolence:18	tyranny:18	bigotry:17	racism:17	stupidity:15	hostility:15	evil:15	delusion:14	sin:14	rebirth:14	negligence:13	karma:12	cruelty:12	attitude:12	wickedness:11	mistake:9	inaction:7	imperfection:7	doubt:7	greed:6	opposition:6	misunderstanding:6	denial:6	sorrow:6	selfishness:6	fear:6	discrepancy:6	exploitation:5	identification:5	despair:5	misfortune:5	persecution:5	rejection:5	affliction:5	suffering:4	discrimination:4	knowledge:4	world:4	resistance:4	arrogance:3	craving:3	frustration:3	misery:3	desperation:3	disagreement:3	grief:2	avoidance:2	strife:2	violation:2	atrocity:2	immorality:2
 illiteracy	gullibility:18
-illness	absence:53	microbe:42	sick leave:26	absenteeism:24	disfigurement:22	retirement:19	pathogen:19	fluke:18	cancellation:16	incapacity:14	medical care:14	obstacle:14	deafness:13	limitation:13	ability:13	stressor:12	bankruptcy:12	germ:11	thought:11	antidepressant:10	regression:10	occurrence:9	exhaustion:8	cramp:8	handicap:8	imbalance:7	stigma:7	fever:7	expense:6	joy:5	gastritis:5	hospitalization:5	disability:5	alcohol:5	exposure:5	impairment:5	obesity:5	hypoglycemia:4	anguish:4	deficit:4	syndrome:4	vomiting:3	unemployment:3	loneliness:3	madness:3	hearing loss:3	delirium:3	trial:3	osteoporosis:3	bacteria:3	immobility:3	isolation:3	fatigue:3	dementia:3	diarrhea:3	hardship:3	treatment:3	memory loss:2	convulsion:2	interruption:2	difficulty:2	separation:2	mania:2	epilepsy:2	suffering:2	miscarriage:2	dehydration:2
+illness	absence:53	microbe:42	sick leave:26	absenteeism:24	disfigurement:22	retirement:19	pathogen:19	fluke:18	cancellation:16	incapacity:14	medical care:14	obstacle:14	deafness:13	limitation:13	ability:13	stressor:12	bankruptcy:12	germ:11	thought:11	antidepressant:10	regression:10	occurrence:9	exhaustion:8	cramp:8	handicap:8	imbalance:7	stigma:7	fever:7	expense:6	joy:5	gastritis:5	disability:5	hospitalization:5	alcohol:5	impairment:5	exposure:5	deficit:5	obesity:5	hypoglycemia:4	anguish:4	syndrome:4	vomiting:3	unemployment:3	loneliness:3	madness:3	hearing loss:3	delirium:3	trial:3	osteoporosis:3	bacteria:3	immobility:3	isolation:3	fatigue:3	dementia:3	diarrhea:3	hardship:3	treatment:3	delusion:2	memory loss:2	convulsion:2	interruption:2	difficulty:2	separation:2	epilepsy:2	mania:2	suffering:2	miscarriage:2	dehydration:2
 illusion	disillusionment:7	disappointment:3	religion:3
 image	story:21	distress:5	perception:4
 imagination	fantasy:28	creativity:14	innovation:4	story:3
@@ -956,7 +952,7 @@ inactivity	weakening:13	boredom:10	atrophy:4	obesity:3
 inattention	collision:5
 inattentiveness	alcoholism:3
 incest	conception:29	pregnancy:28
-incident	pandemonium:45	panic:41	firing:31	publicity:30	apology:28	editorial:28	prosecution:27	meeting:25	case:24	debate:23	insurance claim:23	comment:19	suspicion:19	beating:18	demotion:18	lawsuit:17	investigation:15	complaint:14	demonstration:12	backlash:12	dismissal:12	black eye:11	disbelief:11	rift:11	scandal:9	rumor:9	outcry:9	resignation:8	expulsion:8	suspension:8	proposal:7	confusion:7	congestion:7	discipline:7	grievance:6	red flag:6	caution:6	litigation:5	rioting:5	confrontation:5	riot:5	concussion:5	casualty:5	criticism:5	estrangement:5	discharge:5	decision:5	legislation:5	traffic jam:5	revelation:4	fatality:4	clash:4	trauma:4	conviction:4	speculation:4	perception:4	assault:4	battle:4	uproar:4	disruption:4	outrage:4	embarrassment:3	mess:3	shock:3	termination:2	distress:2	turmoil:2	reprisal:2
+incident	pandemonium:45	panic:41	firing:31	publicity:30	apology:28	editorial:28	prosecution:27	meeting:25	case:24	debate:23	insurance claim:23	comment:19	suspicion:19	beating:18	demotion:18	lawsuit:17	investigation:15	complaint:14	demonstration:12	backlash:12	dismissal:12	black eye:11	disbelief:11	rift:11	scandal:9	rumor:9	outcry:9	resignation:8	expulsion:8	suspension:8	proposal:7	confusion:7	congestion:7	discipline:7	grievance:6	red flag:6	caution:6	litigation:5	rioting:5	confrontation:5	riot:5	concussion:5	casualty:5	criticism:5	estrangement:5	discharge:5	decision:5	legislation:5	traffic jam:5	revelation:4	fatality:4	clash:4	trauma:4	conviction:4	speculation:4	perception:4	assault:4	battle:4	uproar:4	disruption:4	outrage:4	mess:4	embarrassment:3	shock:3	termination:2	distress:2	turmoil:2	reprisal:2
 incompatibility	separation:6
 incongruity	humor:18
 inconsistency	dissonance:45	misinterpretation:6
@@ -971,11 +967,11 @@ industry	air pollution:3	pollution:2	wealth:2
 inequality	unrest:6	injustice:2	hunger:2
 inequity	resentment:6
 inexperience	misstep:69	shortcoming:69	blunder:28	lapse:14	mistake:7
-infection	aneurysm:97	urgency:86	pus:62	spleen:59	cattle:52	polyp:51	blood poisoning:48	hysterectomy:46	antibody:44	stillbirth:40	enlargement:40	floater:40	earache:40	abscess:38	exacerbation:34	gangrene:33	immunity:31	prom:28	sir:28	signal:28	vomiting:27	eye:27	appearance:23	high temperature:22	transmission:21	fever:20	diarrhea:20	stone:18	tendonitis:18	laryngitis:17	malnourishment:17	gall:16	sore throat:15	gastritis:14	admission:14	dysentery:14	chill:14	miscarriage:14	dialysis:13	pancreatitis:13	delirium:12	bronchitis:11	immune system:11	appendicitis:11	gum:10	meningitis:10	hepatitis:10	ulcer:10	discharge:10	skin rash:10	virus:9	conjunctivitis:9	morbidity:9	urination:9	yeast:9	pressure:9	sterility:9	lesion:9	encephalitis:9	adhesion:8	pathology:8	germ:8	mortality:8	amputation:8	lupus:8	pneumonia:8	tetanus:8	bacteria:7	dysfunction:7	swelling:7	hive:7	cyst:7	ear:7	arthritis:7	tonsillitis:6	obstruction:6	spot:6	burning:6	syphilis:6	shock:6	reflux:6	emaciation:6	hearing loss:6	pinkeye:6	perforation:6	malaria:6	wart:6	production:6	abnormality:6	epilepsy:5	blockage:5	tenderness:5	redness:5	hoarseness:5	blood:5	inflammation:5	tuberculosis:5	process:5	pimple:5	scar:5	anorexia:5	toothache:5	liver:5	infertility:5	fluid:4	syndrome:4	cramp:4	malignancy:4	complication:4	herpes:4	hospitalization:4	dandruff:4	deafness:3	bacterium:3	persistence:3	psoriasis:3	lump:3	bleeding:3	fungi:3	headache:3	illness:3	food poisoning:3	anemia:3	condition:3	dementia:3	disease:3	halitosis:3	blindness:2	common cold:2	itchiness:2	outbreak:2	gingivitis:2	disorder:2	particle:2	deficiency:2	leprosy:2	reduction:2	mental illness:2	discomfort:2
+infection	aneurysm:97	urgency:86	pus:62	spleen:59	cattle:52	polyp:51	blood poisoning:48	hysterectomy:46	antibody:44	stillbirth:40	enlargement:40	floater:40	earache:40	abscess:38	exacerbation:34	gangrene:33	immunity:31	prom:28	sir:28	signal:28	vomiting:27	eye:27	appearance:23	high temperature:22	transmission:21	fever:20	diarrhea:20	stone:18	tendonitis:18	laryngitis:17	malnourishment:17	gall:16	sore throat:15	gastritis:14	admission:14	dysentery:14	chill:14	miscarriage:14	dialysis:13	pancreatitis:13	delirium:12	bronchitis:11	immune system:11	appendicitis:11	gum:10	meningitis:10	hepatitis:10	ulcer:10	discharge:10	skin rash:10	virus:9	conjunctivitis:9	morbidity:9	pathology:9	urination:9	yeast:9	pressure:9	sterility:9	lesion:9	encephalitis:9	adhesion:8	germ:8	mortality:8	amputation:8	lupus:8	pneumonia:8	tetanus:8	bacteria:7	dysfunction:7	swelling:7	hive:7	cyst:7	ear:7	arthritis:7	tonsillitis:6	obstruction:6	spot:6	burning:6	syphilis:6	shock:6	reflux:6	emaciation:6	hearing loss:6	pinkeye:6	perforation:6	malaria:6	wart:6	production:6	abnormality:6	epilepsy:5	blockage:5	tenderness:5	redness:5	hoarseness:5	blood:5	inflammation:5	tuberculosis:5	process:5	pimple:5	scar:5	anorexia:5	toothache:5	liver:5	infertility:5	fluid:4	syndrome:4	cramp:4	malignancy:4	complication:4	herpes:4	hospitalization:4	dandruff:4	deafness:3	bacterium:3	persistence:3	psoriasis:3	lump:3	bleeding:3	fungi:3	headache:3	illness:3	food poisoning:3	anemia:3	condition:3	dementia:3	disease:3	halitosis:3	blindness:2	common cold:2	itchiness:2	outbreak:2	gingivitis:2	disorder:2	particle:2	deficiency:2	leprosy:2	reduction:2	mental illness:2	discomfort:2
 infertility	anguish:2
 infestation	scabies:10
 infidelity	divorce:7	breakup:5	separation:2
-inflammation	soreness:75	airway:45	tendon:45	warmth:40	tenderness:25	adhesion:24	tissue:21	spot:20	whitehead:19	protein:18	aging:17	rigidity:14	redness:13	abnormality:12	debris:12	floater:12	glaucoma:11	pimple:10	phlegm:10	eczema:9	malignancy:9	arthritis:7	spasm:7	progression:6	blood clot:6	lump:6	hole:6	heart disease:5	blood:5	multiple sclerosis:5	osteoarthritis:5	enlargement:4	lesion:4	lameness:4	pain:4	skin:4	heat:3	tendonitis:3	hoarseness:3	stiffness:3	breakout:3	hemorrhoid:3	hemorrhage:3	psoriasis:3	bone:2	cell:2	skin rash:2	ailment:2	irritation:2	asthma:2	earache:2	pressure:2
+inflammation	soreness:75	airway:45	tendon:45	warmth:40	tenderness:25	adhesion:24	tissue:21	spot:20	whitehead:19	protein:18	aging:17	rigidity:14	redness:13	abnormality:12	debris:12	floater:12	glaucoma:11	pimple:10	phlegm:10	eczema:9	malignancy:9	arthritis:7	spasm:7	progression:6	blood clot:6	lump:6	hole:6	heart disease:5	blood:5	multiple sclerosis:5	osteoarthritis:5	enlargement:4	lesion:4	lameness:4	pain:4	skin:4	heat:3	tendonitis:3	hoarseness:3	stiffness:3	breakout:3	hemorrhoid:3	hemorrhage:3	psoriasis:3	bone:2	cell:2	skin rash:2	ailment:2	irritation:2	asthma:2	earache:2	pressure:2	disorder:2
 inflation	deflation:15	price:14	gold:10	labor:10	recession:9	unemployment:5	distortion:4	interest rate:4	dissatisfaction:3	revolution:2	uncertainty:2
 influenza	swine flu:17	absenteeism:6	pneumonia:6	hospitalization:5	exacerbation:3	chill:2	sore throat:2
 informality	formality:28
@@ -988,8 +984,8 @@ inhalant	intoxication:4
 inhalation	metabolite:18	exposure:7	poisoning:7	spasm:5	sore throat:4	convulsion:4	tumor:3	unconsciousness:2
 inheritance	development:2
 injection	body:7
-injury	paraplegia:43	tendonitis:38	edema:36	balance:36	incapacity:30	laceration:28	sport:28	nosebleed:28	withdrawal:27	adaptation:22	medical care:22	deformity:21	negligence:20	concussion:20	retirement:19	collarbone:18	hiatus:18	inability:18	floater:17	osteoarthritis:17	burden:15	syndrome:15	restriction:13	compensation:13	whiplash:12	cartilage:12	disfigurement:12	dismemberment:12	arthritis:10	paralysis:10	rehabilitation:10	disability:10	lawsuit:10	expense:9	abscess:8	absence:8	nightmare:7	stagnation:7	epilepsy:7	impairment:7	unconsciousness:7	prevention:7	deafness:7	amputation:6	scar:6	limitation:6	shock:6	liability:5	memory:5	cataract:5	tissue:5	inactivity:5	setback:5	compression:5	hardship:4	recovery:4	numbness:4	hospitalization:4	blood poisoning:4	cost:4	hemorrhage:4	stiffness:4	trauma:4	amnesia:4	bleeding:4	muscle:4	condition:4	gangrene:4	tumor:3	obstacle:3	mortality:3	event:3	unemployment:3	atrophy:3	death:3	weakness:3	blood clot:3	dislocation:3	alteration:3	pain:3	hearing loss:3	disorder:3	vertigo:3	inflammation:3	grief:3	morbidity:3	defect:2	inconvenience:2	abnormality:2	surgery:2	lesion:2
-injustice	revolt:6	justice:4	terrorism:4	turmoil:3	resentment:3	hatred:2	oppression:2
+injury	paraplegia:43	tendonitis:38	edema:36	balance:36	incapacity:30	laceration:28	sport:28	nosebleed:28	withdrawal:27	adaptation:22	medical care:22	deformity:21	negligence:20	concussion:20	retirement:19	collarbone:18	hiatus:18	inability:18	floater:17	osteoarthritis:17	burden:15	syndrome:15	restriction:13	compensation:13	whiplash:12	cartilage:12	disfigurement:12	dismemberment:12	arthritis:10	paralysis:10	disability:10	rehabilitation:10	lawsuit:10	expense:9	abscess:8	absence:8	nightmare:7	epilepsy:7	stagnation:7	impairment:7	unconsciousness:7	prevention:7	deafness:7	amputation:6	scar:6	limitation:6	shock:6	liability:5	memory:5	cataract:5	tissue:5	inactivity:5	setback:5	compression:5	hardship:4	recovery:4	numbness:4	hospitalization:4	blood poisoning:4	cost:4	hemorrhage:4	stiffness:4	trauma:4	amnesia:4	bleeding:4	muscle:4	condition:4	gangrene:4	tumor:3	obstacle:3	mortality:3	event:3	unemployment:3	atrophy:3	death:3	weakness:3	blood clot:3	dislocation:3	alteration:3	pain:3	hearing loss:3	disorder:3	vertigo:3	inflammation:3	grief:3	morbidity:3	defect:2	inconvenience:2	abnormality:2	surgery:2	lesion:2
+injustice	revolt:6	terrorism:5	justice:4	turmoil:3	resentment:3	hatred:2	oppression:2
 innovation	standardization:45	product:40	vitality:29	light bulb:28	job:11	economic growth:10	invention:10	patent:7	opportunity:7	prosperity:5	research:4	growth:4	progress:3	discovery:3	resistance:2	wealth:2
 inoculation	immunity:31
 input	output:36
@@ -1022,7 +1018,7 @@ intervention	improvement:6	reduction:4	benefit:4	harm:3	saving:3	stalemate:2	out
 interview	discipline:4
 intimacy	passion:24
 intolerance	hatred:5	confrontation:3	persecution:3
-intrigue	mayhem:4
+intrigue	mayhem:5
 intuition	inspiration:7
 invasion	insurgency:13	chaos:3
 invention	progress:12	nobel prize:8
@@ -1036,7 +1032,6 @@ irrigation	runoff:4
 irritability	frequency:70
 irritant	conjunctivitis:3
 irritation	sinus:20	sneezing:11	water:8	bleeding:3	adhesion:3	breakout:2
-islam	backwardness:52	extremism:31	terrorism:20	civilization:8	mayhem:8	value:2
 isolate	skin:5
 isolation	inbreeding:28	bout:24	stagnation:14	safety:13	loneliness:4	boredom:4	depression:2	hopelessness:2
 issue	angst:25	outrage:19	animosity:19	breakup:18	bias:8	ambivalence:6	aftermath:5	substance abuse:4	complexity:3	question:3	formation:3
@@ -1047,7 +1042,6 @@ jaundice	skin:12
 jazz	improvisation:18
 jealousy	rivalry:28	allegation:20	slander:15	resentment:6	persecution:5	discord:4	insecurity:3	rage:3	hatred:3	murder:3	battle:2
 jesus	kindness:28	grace:5	miracle:5	commotion:3	creation:3	life:2
-jew	humiliation:7
 job	consumption:3	investment:2
 joke	offence:2
 journey	horror:4
@@ -1056,7 +1050,7 @@ junk food	obesity:2
 justice	mercy:52	peace:5
 justification	sanctification:24
 karma	destiny:37	luck:31	reincarnation:24	rebirth:21	birth:10	sorrow:6	happiness:4	experience:3
-key	value:15
+key	value:16
 keyword	conversion:3
 kidney	edema:25
 kidney stone	blockage:4	obstruction:3
@@ -1095,8 +1089,7 @@ liberal	election:2
 liberalism	democracy:15	totalitarianism:10	socialism:8	stupidity:5
 libertarianism	anarchism:52	anarchy:6
 license fee	income:11
-lie	impeachment:7
-lies	iraq:45	impeachment:7
+lie	iraq:45	impeachment:19
 life	betrayal:10	matter:8	dissatisfaction:3	joy:2
 lifestyle	fitness:6	longevity:2
 light	image:12	knowledge:9	darkness:5	truth:5	rainbow:4	life:4	shadow:2	deterioration:2	reflection:2
@@ -1111,8 +1104,8 @@ logic	solution:7	language:4
 loneliness	nostalgia:37	infidelity:5
 look	attention:15
 loophole	complexity:3
-loss	bereavement:37	fraud:28	humiliation:22	identity theft:15	grief:15	rigidity:14	end:13	compassion:13	sadness:8	discouragement:8	feeling:7	despair:5	bankruptcy:5	emotion:5	reduction:4	hardship:3	consequence:3	turmoil:3	trauma:3	sedimentation:2	expense:2
-love	service:37	passion:29	union:28	desire:28	jesus:22	music:20	unity:18	delight:18	marriage:15	obedience:13	gift:12	justice:11	heartache:10	affection:10	labor:10	pleasure:8	faith:8	patience:6	discipline:5	life:5	forgiveness:4	joy:4	insanity:4	conversion:4	jealousy:4	creation:4	adoption:4	knowledge:3	sorrow:3	survival:3	happiness:3	commitment:2	madness:2	miracle:2
+loss	bereavement:37	fraud:28	humiliation:25	identity theft:15	grief:15	rigidity:14	end:13	compassion:13	sadness:8	discouragement:8	feeling:7	despair:5	bankruptcy:5	emotion:5	reduction:4	hardship:3	consequence:3	turmoil:3	trauma:3	sedimentation:2	expense:2
+love	service:37	passion:29	union:28	desire:28	jesus:22	music:20	unity:18	delight:18	marriage:15	obedience:13	gift:12	justice:11	heartache:10	affection:10	labor:10	pleasure:8	faith:8	patience:6	discipline:5	life:5	forgiveness:4	joy:4	insanity:4	conversion:4	jealousy:4	creation:4	adoption:4	knowledge:3	sorrow:3	happiness:3	survival:3	commitment:2	madness:2	miracle:2
 love affair	marriage:4
 loyalty	referral:5	sale:3
 luck	survival:5	performance:3	success:2
@@ -1135,22 +1128,22 @@ mammography	biopsy:37
 man	global warming:11	climate change:5	disaster:3	injustice:2	disturbance:2
 mandolin	bluegrass:28
 mange	parasite:10
-mania	psychosis:6
+mania	psychosis:7
 manipulation	progression:3
 mankind	global warming:3
 manufacture	defect:3
 manufacturing	pollution:3
 map	treasure:15	cd:7
-marijuana	heroin:80	cocaine:78	coke:18	psychosis:11	experimentation:9	insanity:8	drug:7	paranoia:6	addiction:5	panic attack:3	intoxication:2	thing:2
+marijuana	cocaine:86	heroin:80	coke:18	psychosis:11	experimentation:9	insanity:8	drug:7	paranoia:6	addiction:5	panic attack:3	intoxication:2	thing:2
 marina	ripple:2
 marketing	sale:10	career:6
 marriage	son:67	advantage:37	parenthood:37	stability:15	procreation:11	divorce:9	scandal:9	longevity:6	wealth:6	unhappiness:4	birth:4	health:4	adultery:2
 mars	aggression:3
 marxism	fascism:6	dictatorship:3
-masculinity	characteristic:71
+masculinity	characteristic:89
 mass	gravity:40
 massage	relaxation:5
-masturbation	insanity:22	madness:9	epilepsy:9
+masturbation	insanity:22	epilepsy:9	madness:9
 material	defect:3	offense:3	contamination:3	reflection:2
 materialism	greed:6	inequality:5	atheism:4	alienation:4
 mathematics	physic:45
@@ -1162,7 +1155,7 @@ meat	outbreak:2
 media	procedure:29
 mediation	settlement:31	resolution:8	agreement:3
 medical care	bill:9
-medication	urine:69	dependence:49	lightheadedness:46	stool:45	dry mouth:40	lupus:39	uterus:34	clouding:28	photosensitivity:27	drowsiness:23	dizziness:22	sedation:21	lactation:18	psoriasis:16	relaxation:14	sleepiness:14	sleeplessness:13	delirium:13	osteoporosis:13	redness:12	side effect:12	nausea:12	gout:10	headache:10	incontinence:10	glaucoma:9	baldness:9	constipation:9	diarrhea:9	cataract:8	arrhythmia:7	dryness:7	hive:6	forgetfulness:6	lethargy:6	nightmare:6	pancreatitis:6	tolerance:6	weakness:6	tremor:5	hearing loss:5	hypoglycemia:5	queasiness:5	gastritis:5	vomiting:5	halitosis:5	hepatitis:4	impotence:4	nosebleed:4	hypothyroidism:4	anorexia:4	imbalance:4	irritation:4	staining:4	syndrome:3	reaction:3	insomnia:3	acne:3	hallucination:3	tiredness:3	tic:3	poisoning:3	bleeding:3	anemia:3	itching:2	panic attack:2	disorientation:2	mania:2	blackout:2	addiction:2	memory loss:2
+medication	urine:69	dependence:49	lightheadedness:46	stool:45	dry mouth:40	lupus:39	uterus:34	clouding:28	photosensitivity:27	drowsiness:23	dizziness:22	sedation:21	lactation:18	psoriasis:16	relaxation:14	sleepiness:14	sleeplessness:13	delirium:13	osteoporosis:13	redness:12	side effect:12	nausea:12	gout:10	headache:10	incontinence:10	glaucoma:9	baldness:9	constipation:9	diarrhea:9	cataract:8	arrhythmia:7	dryness:7	hive:6	forgetfulness:6	lethargy:6	nightmare:6	pancreatitis:6	tolerance:6	weakness:6	tremor:5	hearing loss:5	hypoglycemia:5	queasiness:5	gastritis:5	vomiting:5	halitosis:5	hepatitis:4	impotence:4	nosebleed:4	hypothyroidism:4	anorexia:4	imbalance:4	irritation:4	staining:4	hallucination:3	syndrome:3	reaction:3	insomnia:3	acne:3	tiredness:3	tic:3	poisoning:3	bleeding:3	anemia:3	itching:2	panic attack:2	disorientation:2	mania:2	blackout:2	addiction:2	memory loss:2
 medicine	giddiness:33	drowsiness:28	sleepiness:27	lightheadedness:25	dizziness:23	ovulation:13	gout:12	dry mouth:8	impotency:5	lupus:5	side effect:5	osteoporosis:4	stability:3	constipation:3	vertigo:3
 meditation	ascent:90	contemplation:42	enlightenment:37	concentration:30	bliss:28	spirituality:23	insight:12	wisdom:9	awareness:8	peace:8	benefit:6	happiness:6	realization:5
 meeting	dialogue:26	friendship:13	conversion:11	agreement:2	collaboration:2
@@ -1174,7 +1167,7 @@ men	strength:7	disturbance:2
 meningitis	epilepsy:9	deafness:4
 menopause	tearfulness:40	bone:28	moodiness:27	imbalance:17	symptom:5	incontinence:4	osteoporosis:3	dryness:3	irritability:2	sweating:2
 menstruation	cramp:15	migraine:3	blood:2
-mental illness	stigma:56	drug abuse:54	stigmatization:28	confinement:19	vision:17	mood:7	discrimination:4	anguish:4	shame:3	burden:3	behavior:2	disability:2
+mental illness	stigma:56	drug abuse:54	stigmatization:28	confinement:19	vision:17	mood:7	discrimination:4	anguish:4	shame:3	behavior:3	burden:3	disability:2	delusion:2	hallucination:2
 mercury	motor:21	cadmium:18	hypothyroidism:16	learning:12	bladder:9	poisoning:6	lung:5	brain:5	memory loss:4	vision:3	tremor:3	ad:3
 mercy	forgiveness:4
 merger	corporation:18	league:18	layoff:12	efficiency:12	expense:12	monopoly:5	goodwill:3
@@ -1194,7 +1187,7 @@ migration	brain drain:9	dislocation:7	development:4
 mildew	odor:14	staining:11	deterioration:4
 milk	food allergy:5	gas:4	osteoporosis:4
 mind	liberation:25	tension:9
-mindfulness	meditation:14	compassion:4	wisdom:2
+mindfulness	meditation:16	compassion:4	wisdom:2
 mine	fortune:13	casualty:4
 mineral	color:3
 mineralization	alteration:19	vein:18
@@ -1243,7 +1236,7 @@ motivation	effort:28	productivity:5
 motor	noise:3	vibration:2
 motor vehicle	air pollution:8
 move	dissension:80	chain reaction:20	checkmate:18	culture shock:18	backlash:12	uprising:12	rift:11	speculation:9	uproar:5	inflation:5	battle:4	outrage:4	controversy:3	disorientation:3	outcry:2
-movement	sweat:70	precision:28	friction:17	legislation:15	abrasion:13	antagonism:8	earthquake:7	interaction:7	energy:6	strain:4	activity:3	turbulence:3	noise:2	acceleration:2
+movement	sweat:70	precision:28	friction:17	legislation:15	abrasion:13	antagonism:8	earthquake:8	interaction:7	energy:6	strain:4	activity:3	turbulence:3	noise:2	acceleration:2
 mover	motion:4	movement:2
 movie	commotion:5	romance:4	sequel:2
 mucus	blockage:2
@@ -1252,7 +1245,7 @@ mumps	deafness:11	encephalitis:7	meningitis:4
 murder	execution:11	death penalty:10	battle:6
 muscle	spasm:7	cramp:3
 music	atmosphere:86	dancing:69	brainwave:18	mischief:14	memory:14	emotion:10	creativity:6	harmony:6	imagination:6	laughter:6	technology:4	drinking:3	relaxation:3	mood:2
-mutation	lethality:74	orange:52	malignancy:48	fruit:37	map:37	evolution:30	resistance:24	ad:20	inactivation:18	sensitivity:17	protein:11	progression:10	disorder:9	al:9	production:9	susceptibility:9	tumor:9	syndrome:8	narcolepsy:8	activation:7	deficiency:7	trait:6	variation:6	immune system:6	alteration:5	enzyme:5	cancer:5	breast cancer:5	deafness:4	pathology:4	virus:4	cell:4	predisposition:3	gene:3	complexity:3	defect:3	antibody:3	transformation:3	survival:3	difference:3	skin cancer:2	disease:2
+mutation	lethality:74	orange:52	malignancy:48	fruit:37	map:37	evolution:30	resistance:24	ad:20	inactivation:18	sensitivity:17	protein:11	progression:10	disorder:9	al:9	production:9	susceptibility:9	tumor:9	syndrome:8	narcolepsy:8	activation:7	deficiency:7	trait:6	variation:6	immune system:6	alteration:5	enzyme:5	cancer:5	breast cancer:5	pathology:4	gene:4	deafness:4	virus:4	cell:4	predisposition:3	complexity:3	defect:3	antibody:3	transformation:3	survival:3	difference:3	skin cancer:2	disease:2
 myopia	visual impairment:2
 napoleon	waterloo:37
 narcolepsy	sleepiness:5
@@ -1264,7 +1257,7 @@ necessity	invention:5
 neglect	breakdown:13	injury:7	bedsore:7	deterioration:3	failure:2
 negligence	manslaughter:30	assault:27	violation:20	collision:19	incident:16	defect:16	homicide:15	theft:12	accident:9	liability:9	omission:9	injury:7	fire:6	mistake:6	bedsore:5	outbreak:4	deficiency:3	mishap:3	misfortune:3	loss:2	nuisance:2	expense:2
 negotiation	job description:81	treaty:79	contract:57	agreement:47	merger:36	nothing:28	stipulation:18	deadlock:14	settlement:13	compensation:7	resolution:5	peace:2
-neptune	illusion:55	spirituality:35	delusion:3	disillusionment:2
+neptune	illusion:55	spirituality:35	delusion:4	disillusionment:2
 nerve	numbness:5	brain:3
 nervous system	unsteadiness:18
 nervousness	distraction:22
@@ -1302,10 +1295,10 @@ old age	ailment:4	osteoarthritis:4	incapacity:2
 omission	liability:16	dismissal:2
 onion	burning:4
 openness	honesty:88	accountability:32	reconciliation:12
-operation	value:19	blood poisoning:6	vibration:4
+operation	value:20	blood poisoning:6	vibration:4
 opiate	euphoria:16	sedation:3
 opium	euphoria:2
-oppression	rage:7	revolt:6	rebellion:5	discontent:4	revolution:4	terror:3	suffering:2
+oppression	rage:7	revolt:6	rebellion:5	revolution:4	discontent:4	terror:3	suffering:2
 optimism	complacency:7	longevity:6
 organism	leprosy:12	dysentery:10	typhoid:8	cholera:7	skin:6	tuberculosis:6	meningitis:6	bone:4	anthrax:4	pneumonia:4	syphilis:4	malaria:4	food poisoning:3	botulism:3	conjunctivitis:3	spoilage:3	outbreak:2	infection:2
 orgasm	contraction:6
@@ -1316,7 +1309,7 @@ outage	inconvenience:5	downtime:4
 outbreak	tomato:37	food:7
 output	outcome:4
 overage	fee:2
-overdose	convulsion:16	coma:14	stupor:11	hyperthermia:10	paranoia:8	hypotension:7	delirium:6	cardiac arrest:5	unconsciousness:4	arrhythmia:3	hallucination:3	toxicity:2	agitation:2
+overdose	convulsion:16	coma:14	stupor:11	hyperthermia:10	paranoia:8	hypotension:7	delirium:6	cardiac arrest:5	unconsciousness:4	hallucination:3	agitation:3	arrhythmia:3	toxicity:2
 overexposure	sunburn:70	liver:22	skin cancer:8	burning:3
 overpayment	credit:18
 overpopulation	starvation:6	famine:5	poverty:2	deforestation:2
@@ -1330,9 +1323,9 @@ oxygen	oxidation:18	deterioration:3
 ozone	smog:14
 packaging	litter:18
 pad	gangrene:5	amputation:4
-pain	inactivity:40	aggressiveness:26	dissatisfaction:25	spasm:25	muscle:19	immobility:15	ear:13	toothache:13	pleasure:11	numbness:10	contraction:10	limitation:8	difficulty:8	blood pressure:8	kidney stone:8	compassion:7	activity:7	tears:7	cruelty:6	restriction:6	sweating:5	relief:5	growth:5	tension:5	anorexia:5	sadness:4	helplessness:4	neck:4	aggression:4	belief:4	hysterectomy:4	depression:4	deformity:4	distress:4	disability:4	chaos:3	restlessness:3	delirium:3	interference:3	response:3	rebellion:3	stagnation:3	agitation:3	fear:2	lameness:2	memory:2	anger:2	anxiety:2	breathlessness:2	joy:2	grief:2
+pain	inactivity:40	aggressiveness:26	dissatisfaction:25	spasm:25	muscle:19	immobility:15	ear:13	toothache:13	pleasure:11	numbness:10	contraction:10	limitation:8	difficulty:8	blood pressure:8	kidney stone:8	compassion:7	activity:7	tears:7	cruelty:6	restriction:6	sweating:5	relief:5	growth:5	tension:5	anorexia:5	sadness:4	helplessness:4	neck:4	aggression:4	agitation:4	belief:4	hysterectomy:4	depression:4	disability:4	deformity:4	distress:4	chaos:3	restlessness:3	delirium:3	interference:3	response:3	rebellion:3	stagnation:3	fear:2	lameness:2	memory:2	anger:2	anxiety:2	breathlessness:2	joy:2	grief:2
 panda	tic:22
-panic	phobia:30	hyperventilation:11	exhaustion:5	mayhem:4	pressure:2
+panic	phobia:30	hyperventilation:11	exhaustion:5	mayhem:5	pressure:2
 panic attack	agoraphobia:81	phobia:5	sweating:2	palpitation:2
 paralysis	scoliosis:75	atrophy:12	paraplegia:10
 paranoia	hysteria:79	psychosis:3
@@ -1358,7 +1351,7 @@ pearl	romance:48
 pebble	ripple:10
 penalty	goal:7	expulsion:4
 people	atrocity:6	climate change:3
-perception	reality:25	revelation:7	belief:6	attitude:5	behavior:3	knowledge:2
+perception	reality:25	revelation:7	belief:6	attitude:5	behavior:4	knowledge:2
 perfection	satisfaction:6
 perfectionism	procrastination:51
 performance	satisfaction:28	revenue:14	reward:5	result:4
@@ -1423,7 +1416,7 @@ posture	neck:4
 potassium	cardiac arrest:4
 potato	leprosy:2
 potion	passion:6
-poverty	illiteracy:70	malnourishment:62	desperation:46	insurgency:45	extremism:44	overpopulation:39	hunger:38	undernourishment:37	fatness:33	vice:33	communism:31	criminality:31	deviance:28	housing:28	sanitation:28	terrorism:27	stressor:22	disbelief:21	deprivation:20	migration:19	malnutrition:19	starvation:15	barrier:15	vulnerability:15	disparity:13	burden:13	crime:13	racism:12	corruption:12	hopelessness:11	deforestation:10	theft:10	degradation:9	instability:8	inequality:8	ignorance:7	grievance:6	riot:6	wealth:6	resentment:5	hardship:5	injustice:4	revolt:4	uprising:4	drunkenness:4	humiliation:4	evil:3	insecurity:3	virtue:3	terror:3	conflict:3	response:3	displacement:3	discontent:3	mental illness:3	material:3	suffering:2	violence:2	despair:2	misery:2
+poverty	illiteracy:70	extremism:67	malnourishment:62	desperation:46	insurgency:45	overpopulation:39	hunger:38	criminality:37	undernourishment:37	terrorism:34	fatness:33	vice:33	communism:31	deviance:28	housing:28	sanitation:28	stressor:22	disbelief:21	deprivation:20	migration:19	malnutrition:19	starvation:15	barrier:15	vulnerability:15	disparity:13	burden:13	crime:13	racism:12	corruption:12	hopelessness:11	deforestation:10	theft:10	degradation:9	instability:8	inequality:8	ignorance:7	grievance:6	riot:6	wealth:6	resentment:5	hardship:5	humiliation:4	injustice:4	revolt:4	uprising:4	drunkenness:4	evil:3	insecurity:3	virtue:3	terror:3	conflict:3	response:3	displacement:3	discontent:3	mental illness:3	material:3	suffering:2	violence:2	despair:2	misery:2
 power	richness:51	rotation:21	brutality:18	policy:14	corruption:12	strength:9	wealth:4	force:4	madness:3
 power plant	ozone:28	carbon dioxide:5
 powerlessness	apathy:6
@@ -1445,14 +1438,14 @@ pride	disobedience:44	haughtiness:37	vanity:37	adam:28	undoing:19	folly:18	arrog
 print	reformation:4
 privacy	secrecy:67
 privatization	layoff:3
-problem	black hole:84	preparation:59	delinquency:38	therapy:36	spelling:34	equation:28	stoppage:24	relationship:20	policy:20	neck:18	infestation:16	exclusion:16	repossession:15	breakup:15	solution:13	blowout:13	alcohol:11	research:11	inconsistency:11	abandonment:11	heating:10	removal:10	infertility:9	instability:9	embarrassment:9	debt:9	pm:9	gambling:9	eyestrain:9	lawsuit:8	gap:8	disqualification:8	crisis:8	retention:7	learning:7	environment:7	deadlock:6	disconnection:6	downturn:6	grievance:6	termination:6	vertigo:6	cancellation:6	treatment:6	difficulty:6	sleeplessness:6	leak:6	breakdown:5	divorce:5	downtime:5	incident:5	drinking:5	drug:5	bankruptcy:5	smoking:5	creation:5	failure:4	blood poisoning:4	memory loss:4	health hazard:4	situation:4	anorexia:4	exploitation:4	litigation:4	diagnosis:4	dementia:4	disaster:3	hardship:3	diabetes:3	complaint:3	deficit:3	food:3	frustration:3	inaccuracy:3	blockage:3	inefficiency:3	slowdown:3	surgery:3	addiction:3	substance abuse:3	downfall:3	production:3	trouble:3	outage:2	stress:2	prosecution:2	behavior:2	injustice:2	mess:2	violation:2	error:2	lameness:2	incarceration:2
+problem	black hole:84	preparation:59	delinquency:38	therapy:36	spelling:34	equation:28	stoppage:24	relationship:20	policy:20	neck:18	infestation:16	exclusion:16	repossession:15	breakup:15	solution:13	blowout:13	alcohol:11	research:11	inconsistency:11	abandonment:11	heating:10	removal:10	infertility:9	instability:9	embarrassment:9	debt:9	pm:9	gambling:9	eyestrain:9	lawsuit:8	gap:8	disqualification:8	crisis:8	retention:7	learning:7	environment:7	deadlock:6	disconnection:6	downturn:6	grievance:6	termination:6	vertigo:6	difficulty:6	cancellation:6	treatment:6	sleeplessness:6	leak:6	breakdown:5	divorce:5	downtime:5	incident:5	drinking:5	drug:5	bankruptcy:5	smoking:5	creation:5	failure:4	blood poisoning:4	memory loss:4	health hazard:4	situation:4	anorexia:4	exploitation:4	deficit:4	litigation:4	diagnosis:4	dementia:4	disaster:3	hardship:3	diabetes:3	complaint:3	food:3	frustration:3	inaccuracy:3	blockage:3	inefficiency:3	slowdown:3	surgery:3	behavior:3	addiction:3	substance abuse:3	downfall:3	production:3	trouble:3	outage:2	stress:2	prosecution:2	mess:2	injustice:2	violation:2	error:2	lameness:2	incarceration:2
 procedure	miscarriage:5	complication:3	bleeding:3	discomfort:2
 proceeding	penalty:6
 process	formation:21	referendum:21	output:16	outcome:11	pattern:9	energy:5	acceptance:2
 processing	artifact:12
 procrastination	inertia:15	clutter:11
 product	buildup:18	explosion:5	redness:4	health:2
-production	consumption:15	equipment:13	emission:6	value:4	pollution:4	wealth:2
+production	consumption:15	equipment:13	emission:6	value:5	pollution:4	wealth:2
 productivity	profitability:26	profit:7	economic growth:4	loyalty:3
 professionalism	longevity:6
 program	certificate:18	employment:6	demonstration:4	profit:3	career:3
@@ -1468,13 +1461,13 @@ protein	cell:21	food allergy:8	strength:7	reaction:3	allergy:3
 protest	arson:36	concession:18	killing:13	traffic jam:5	uprising:4	cancellation:4	riot:2
 protozoan	malaria:7	dysentery:2
 provocation	confrontation:7
-prozac	activation:31	mania:6	homicide:4	agitation:3	sleepiness:2
+prozac	activation:31	mania:6	homicide:4	agitation:4	sleepiness:2
 pruning	wound:2
 psoriasis	scale:84	scaling:59	dandruff:11	itching:6	arthritis:5
 publication	prestige:13	outcry:6	scandal:3
 publicity	donation:11
 pump	pulsation:13
-punishment	humiliation:5	avoidance:4	resentment:4
+punishment	humiliation:6	avoidance:4	resentment:4
 punt	touchdown:7
 purity	unity:8
 quake	aftershock:54	tsunami:9	landslide:7	death toll:6	tidal wave:2
@@ -1495,18 +1488,18 @@ ram	bottleneck:18
 randomness	coincidence:28
 ranking	traffic:2
 rape	pregnancy:49	conception:35	child:9	birth:4	existence:4	trauma:2
-rarity	value:2
+rarity	value:3
 rash	itching:3
 rationalism	democracy:5
 ray	sunburn:11	skin cancer:6
-reaction	warmth:15	tissue:5	hive:5	product:4	expansion:4	carbon dioxide:3	mucus:2	explosion:2	unhappiness:2	consequence:2
+reaction	warmth:15	tissue:5	hive:5	product:4	expansion:4	carbon dioxide:3	mucus:2	unhappiness:2	explosion:2	consequence:2
 reactivation	shingle:5
 reading	myopia:17
 reality	perception:4	inequality:3	speculation:3
 realization	breakthrough:6	sadness:4
 reason	faith:3
 rebellion	judgment:4
-recession	budget cut:85	spending:80	slowdown:42	deflation:29	downturn:26	layoff:22	cutback:21	deficit:9	unemployment:6	revenue:5	hardship:4	migration:3	inflation:3
+recession	budget cut:85	spending:80	slowdown:42	deflation:29	downturn:26	layoff:22	cutback:21	deficit:11	unemployment:6	revenue:5	hardship:4	migration:3	inflation:3
 recklessness	mishap:3
 recombination	inversion:28	deletion:11
 red	blood:47	stimulation:7
@@ -1517,7 +1510,7 @@ referral	sale:5
 reflection	insight:8	interference:6	awareness:5	color:4	phenomenon:3	realization:2
 reflux	laryngitis:17	heartburn:9	regurgitation:9	hoarseness:3
 reform	economic growth:5
-reformation	renaissance:64	struggle:3	turmoil:2
+reformation	renaissance:64	struggle:4	turmoil:2
 refraction	mirage:18
 refusal	elimination:6	termination:4
 regeneration	faith:13
@@ -1529,7 +1522,7 @@ relapse	recurrence:7
 relationship	collaboration:41	marriage:30	sponsorship:18	heartbreak:13	betrayal:10	son:7	sale:7	unhappiness:6	referral:5	money:5	alcoholism:3	scandal:2
 relaxation	recovery:11
 release	contamination:4
-religion	fanaticism:45	fragmentation:41	unity:41	politics:32	warfare:32	humility:31	strife:29	affection:29	irrationality:28	morality:23	fighting:20	justice:20	heaven:19	dogma:18	bigotry:17	oppression:17	division:17	atrocity:16	intolerance:14	war:12	ignorance:10	horror:10	bloodshed:9	goodness:7	violence:6	repression:6	terrorism:6	hatred:4	disharmony:4	evil:4	conflict:4	discrimination:3	barrier:3	terror:3	spirituality:3	peace:3	difference:3	idea:2	strength:2	belief:2
+religion	fanaticism:45	fragmentation:41	unity:41	politics:32	warfare:32	humility:31	morality:29	strife:29	affection:29	irrationality:28	fighting:20	justice:20	heaven:19	dogma:18	bigotry:17	oppression:17	atrocity:17	division:17	intolerance:14	war:13	ignorance:10	horror:10	bloodshed:9	terrorism:7	goodness:7	violence:6	repression:6	hatred:4	disharmony:4	evil:4	conflict:4	discrimination:3	barrier:3	terror:3	spirituality:3	peace:3	difference:3	idea:2	strength:2	belief:2
 remark	apprehension:7	offense:3	uproar:2
 remarriage	adultery:12
 remedy	aggravation:60
@@ -1540,8 +1533,7 @@ renovation	construction:89	devaluation:45
 reorganization	layoff:4
 repentance	restoration:52	confession:39	purification:28	remission:25	forgiveness:25	salvation:24	baptism:22	faith:15	conversion:11	service:6	life:3	righteousness:3
 repetition	familiarity:49	monotony:37	mastery:18	rhythm:18	boredom:16
-repression	projection:69	neurosis:6	unhappiness:4	unrest:3
-republican	gridlock:60	mess:3
+repression	projection:69	neurosis:6	unhappiness:5	unrest:3
 reputation	commission:28
 research	publication:13	internet:13	treatment:9	prevention:8	nobel prize:8	conclusion:6	creativity:5	discovery:3
 resentment	revolt:11	rebellion:8	uprising:4	hostility:4	hatred:4
@@ -1551,7 +1543,7 @@ resolution	relief:3
 resonance	vibration:2
 response	sale:4
 responsibility	accountability:23
-restoration	value:2
+restoration	value:3
 restraint	strangulation:5
 restriction	deprivation:40
 restructuring	redundancy:29	layoff:4
@@ -1610,9 +1602,8 @@ scarcity	hoarding:85	competition:10
 scarlet fever	deafness:3
 scarring	constriction:10	shrinkage:7
 scent	relaxation:4
-schizophrenia	agitation:38	delusion:23	hallucination:13	gene:10	psychosis:5	disability:2
 schooling	health:2
-science	technology:56	truth:31	atheism:9	knowledge:4	arrogance:3
+science	technology:61	truth:31	atheism:9	knowledge:4	arrogance:3
 scoliosis	deformity:3
 scorpio	intensity:6
 sea	erosion:5
@@ -1639,7 +1630,7 @@ settlement	curtailment:18
 sewer	cleanup:13
 sex	procreation:56	gender:52	intimacy:32	childbirth:29	reproduction:19	powerlessness:18	conception:11	child:11	pregnancy:10	variation:9	pleasure:7	power:3
 sexual abuse	bulimia:9
-sexual harassment	humiliation:9
+sexual harassment	humiliation:10
 sexuality	intimacy:4
 shackle	gangrene:4
 shame	secrecy:20	rage:7	silence:3	thought:2
@@ -1649,7 +1640,7 @@ ship	pollution:2
 shipping	damage:3
 shock	uranus:28	freezing:18	nightmare:7	pancreatitis:4	inertia:4	hypotension:2
 shock wave	sonic boom:59
-shoes	corn:33	bunion:27	success:4
+shoe	corn:33	bunion:27	success:4
 shooting	riot:3
 shortage	black market:60	rationing:55	starvation:4	coup:3
 shot	tears:6	goal:4
@@ -1668,11 +1659,11 @@ similarity	solidarity:64	attraction:19	hypothesis:2
 simplicity	clarity:49	complexity:16	popularity:14	efficiency:14	flexibility:5	perfection:2
 simplification	model:5
 simulation	data:14
-sin	captivity:74	estrangement:74	guilt:65	agony:56	shame:55	depravity:45	calamity:37	damnation:37	barrenness:36	punishment:34	unrighteousness:34	unbelief:29	hell:28	gulf:28	soul:28	division:26	sickness:23	judgment:22	wrath:21	flood:20	condemnation:19	heartache:19	separation:18	slavery:18	incarnation:18	judgement:18	servitude:18	weariness:18	darkness:17	affliction:17	misfortune:16	fear:16	gap:15	alienation:14	obscurity:14	sorrow:12	discord:10	ugliness:10	obedience:10	birth:10	passion:9	evil:9	predicament:9	tragedy:8	disharmony:7	misery:7	unhappiness:5	divorce:5	suffering:5	leprosy:5	consequence:4	disintegration:4	despair:4	anguish:4	hopelessness:3	wound:3	catastrophe:3	trouble:3	oppression:3	crucifixion:3	poverty:3	grief:3	debt:2	death penalty:2	penalty:2	decay:2	ignorance:2	thing:2
+sin	captivity:74	estrangement:74	guilt:65	agony:56	shame:55	depravity:45	calamity:38	damnation:37	barrenness:36	punishment:34	unrighteousness:34	unbelief:29	hell:28	gulf:28	soul:28	division:26	sickness:23	judgment:22	wrath:21	slavery:21	flood:20	condemnation:19	heartache:19	separation:18	incarnation:18	judgement:18	servitude:18	weariness:18	darkness:17	affliction:17	misfortune:16	fear:16	gap:15	alienation:14	obscurity:14	sorrow:12	discord:10	ugliness:10	obedience:10	birth:10	passion:9	evil:9	predicament:9	tragedy:8	disharmony:7	misery:7	unhappiness:5	divorce:5	suffering:5	leprosy:5	consequence:4	disintegration:4	despair:4	anguish:4	hopelessness:3	wound:3	catastrophe:3	trouble:3	oppression:3	crucifixion:3	poverty:3	grief:3	debt:2	death penalty:2	penalty:2	decay:2	ignorance:2	thing:2
 singularity	big bang:11
 situation	infidelity:88	tendency:71	angst:51	dilemma:31	confrontation:19	response:19	helplessness:18	introspection:18	resident:18	extortion:17	absurdity:14	desperation:13	default:12	indignation:11	contention:10	temptation:9	deadlock:9	story:8	alarm:7	stalemate:7	indigestion:6	violation:6	tantrum:6	feeling:5	meltdown:5	unhappiness:5	distraction:4	frustration:4	panic attack:4	emotion:3	collision:3	decision:3	civil war:3	speculation:3	friction:3	foreclosure:3	disillusionment:2	distress:2	anger:2	tension:2	litigation:2	revolt:2	outcry:2	conflict:2	bankruptcy:2
 size	variance:25	survival:3
-skepticism	atheism:12	cynicism:6
+skepticism	atheism:13	cynicism:6
 skill	alpha:28	performance:10
 skin	flakiness:80	dryness:5
 slavery	secession:68	disunion:28	civil war:15	rebellion:6	war:3	oppression:3	ignorance:2
@@ -1707,7 +1698,7 @@ speculation	skepticism:39	bubble:38	volatility:22	theory:19	spike:3	gap:3	inflat
 speech	material:28	discussion:5	vibration:4
 speed	mistake:5	efficiency:4
 speeding	accident:19
-spending	deficit:4	corruption:2
+spending	deficit:5	corruption:2
 spill	water:31	soil:6	contamination:4	theft:3
 spin	caution:9
 spinal cord	atrophy:13
@@ -1718,7 +1709,7 @@ split	fragment:18
 sport	strain:15
 sprain	pain:4
 spring	easter:21	flower:18	sunshine:18
-sprouts	outbreak:3
+sprout	outbreak:3
 spur	turntable:18
 spyware	package:59	identity theft:31
 stability	instability:10	stagnation:7
@@ -1751,12 +1742,11 @@ strategy	mediocrity:35
 stream	river:14
 strength	composure:45
 strep	scarlet fever:3
-stress	impatience:74	heart rate:74	backache:70	flare:67	mine:67	depletion:57	hormone:54	disengagement:52	episode:51	panting:45	body:43	adaptation:39	tardiness:37	irregularity:37	pm:36	stomach:34	blood pressure:31	alcohol:31	reflux:30	mental health:29	pimple:29	exercise:29	zit:29	cannibalism:28	acid:28	flashback:28	spreading:28	imbalance:24	nightmare:22	weight:21	neck:21	tunnel vision:21	drinking:21	absenteeism:20	bout:20	hive:19	migraine:19	baldness:19	strain:18	panic attack:18	bad temper:18	dormancy:18	insect:18	resurgence:18	tightness:18	vicious circle:18	sick leave:17	forgetfulness:17	moodiness:16	ailment:16	misalignment:15	organ:15	recurrence:15	puffiness:15	fighting:14	acidity:14	dream:14	fertility:14	substance abuse:13	atrophy:13	earthquake:13	insomnia:13	nervous breakdown:13	suppression:13	trigger:12	outbreak:12	breakout:12	tension:12	exhaustion:11	acne:11	ulcer:11	distortion:11	artery:11	restlessness:11	distraction:10	aggravation:10	constriction:10	sweating:10	hypertension:10	withdrawal:10	gout:9	eating:9	complaint:9	smoking:9	frustration:9	headache:8	sickness:8	mind:8	sleeplessness:8	hair:8	depression:8	discouragement:8	heartburn:8	irritability:8	psoriasis:8	listlessness:8	hyperventilation:8	gas:7	immune system:7	breakdown:7	rage:7	palpitation:7	indigestion:7	impotence:7	cell:7	onset:7	illness:7	anxiety:7	mental illness:7	adrenaline:6	anorexia:6	dandruff:6	eczema:6	disorder:6	muscle:6	fatigue:6	yoga:6	stomachache:6	restriction:6	hyperglycemia:6	craving:6	herpes:6	regression:5	attention:5	tic:5	dysfunction:5	anxiousness:5	unhappiness:5	aging:5	shingle:5	incontinence:5	blockage:5	memory loss:5	virus:5	situation:5	dryness:5	aggression:4	heart attack:4	condition:4	drug abuse:4	thing:4	tiredness:4	event:4	phenomenon:4	arrhythmia:4	failure:4	wrinkle:4	gastritis:4	deformation:4	spot:4	miscarriage:4	relationship:4	turnover:4	habit:4	spasm:4	infertility:4	stagnation:4	diabetes:4	behavior:3	learning:3	anger:3	heart disease:3	pressure:3	mistake:3	tremor:3	alcoholism:3	obesity:3	alteration:3	hallucination:3	contraction:3	disease:3	movement:3	divorce:3	discontent:3	defoliation:3	disparity:3	feeling:2	toxin:2	skin rash:2	health:2	reaction:2	emotion:2	brain:2	retirement:2	allergy:2
+stress	impatience:74	heart rate:74	backache:70	flare:67	mine:67	depletion:57	hormone:54	disengagement:52	episode:51	panting:45	body:43	adaptation:39	tardiness:37	irregularity:37	pm:36	stomach:34	blood pressure:31	alcohol:31	reflux:30	mental health:29	pimple:29	exercise:29	zit:29	cannibalism:28	acid:28	flashback:28	spreading:28	imbalance:24	nightmare:22	weight:21	neck:21	tunnel vision:21	drinking:21	absenteeism:20	bout:20	hive:19	migraine:19	baldness:19	strain:18	panic attack:18	bad temper:18	dormancy:18	insect:18	resurgence:18	tightness:18	vicious circle:18	sick leave:17	forgetfulness:17	moodiness:16	ailment:16	misalignment:15	organ:15	recurrence:15	puffiness:15	fighting:14	acidity:14	dream:14	fertility:14	earthquake:14	substance abuse:13	atrophy:13	insomnia:13	nervous breakdown:13	suppression:13	trigger:12	outbreak:12	breakout:12	tension:12	exhaustion:11	acne:11	ulcer:11	distortion:11	artery:11	restlessness:11	distraction:10	aggravation:10	constriction:10	sweating:10	hypertension:10	withdrawal:10	gout:9	eating:9	complaint:9	smoking:9	frustration:9	headache:8	sickness:8	mind:8	sleeplessness:8	depression:8	hair:8	discouragement:8	heartburn:8	irritability:8	psoriasis:8	listlessness:8	hyperventilation:8	gas:7	immune system:7	breakdown:7	rage:7	palpitation:7	indigestion:7	impotence:7	cell:7	onset:7	illness:7	anxiety:7	mental illness:7	adrenaline:6	anorexia:6	dandruff:6	eczema:6	disorder:6	muscle:6	fatigue:6	yoga:6	stomachache:6	restriction:6	hyperglycemia:6	craving:6	herpes:6	regression:5	attention:5	tic:5	dysfunction:5	anxiousness:5	unhappiness:5	aging:5	shingle:5	incontinence:5	aggression:5	blockage:5	memory loss:5	virus:5	situation:5	dryness:5	heart attack:4	condition:4	drug abuse:4	thing:4	tiredness:4	event:4	phenomenon:4	arrhythmia:4	failure:4	wrinkle:4	gastritis:4	deformation:4	spot:4	behavior:4	miscarriage:4	relationship:4	turnover:4	habit:4	spasm:4	infertility:4	stagnation:4	diabetes:4	learning:3	anger:3	heart disease:3	hallucination:3	pressure:3	mistake:3	tremor:3	alcoholism:3	obesity:3	alteration:3	disease:3	contraction:3	movement:3	divorce:3	discontent:3	defoliation:3	disparity:3	feeling:2	toxin:2	skin rash:2	health:2	reaction:2	emotion:2	brain:2	retirement:2	allergy:2
 stressor	stimulus:49	relaxation:15
 strife	bloodshed:8	contention:5
-strike	lockout:18	production:6	contract:5	rioting:3
-strikes	interruption:5	cancellation:2
-stroke	speech:42	speaking:28	deficit:18	epilepsy:14	complication:14	death rate:13	paralysis:11	handicap:8	dementia:8	cardiac arrest:7	lesion:7	disability:6	hospitalization:6	blood clot:5	vertigo:5	impairment:5	immobility:5	morbidity:4	mortality:4	weakness:3	death:3	memory loss:3	difficulty:2	hypotension:2	sudden death:2	coma:2	amputation:2
+strike	lockout:18	production:6	contract:5	interruption:5	disruption:3	rioting:3	cancellation:2
+stroke	speech:42	speaking:28	deficit:21	epilepsy:15	complication:14	death rate:13	paralysis:11	handicap:8	dementia:8	cardiac arrest:7	disability:7	lesion:7	hospitalization:6	blood clot:5	vertigo:5	impairment:5	immobility:5	morbidity:4	mortality:4	weakness:3	death:3	memory loss:3	difficulty:2	hypotension:2	sudden death:2	coma:2	amputation:2
 structure	shade:13	dysfunction:3
 struggle	independence:16	victory:5	disturbance:5	coup:3	perfection:2
 subjugation	fatalism:59	demoralization:5
@@ -1778,7 +1768,7 @@ sunlight	eyestrain:43	skin rash:20	photosynthesis:19	melanoma:16	skin cancer:14	
 sunshine	skin cancer:5	erosion:2
 supplementation	reduction:3	benefit:2
 suppression	repression:12
-surgery	adhesion:45	gallstone:43	chemotherapy:39	aspiration:36	rehabilitation:29	menopause:24	blood clot:11	tenderness:10	embolism:9	scar:8	hypothyroidism:8	wound:7	incontinence:7	recurrence:7	deficit:7	soreness:6	hernia:6	nausea:5	remission:5	prevention:5	impotence:4	complication:4	pain:3	resolution:3	trauma:3	deformity:2	bleeding:2	saving:2
+surgery	adhesion:45	gallstone:43	chemotherapy:39	aspiration:36	rehabilitation:29	menopause:24	blood clot:11	tenderness:10	embolism:9	scar:8	hypothyroidism:8	deficit:8	wound:7	incontinence:7	recurrence:7	soreness:6	hernia:6	nausea:5	remission:5	prevention:5	impotence:4	complication:4	pain:3	resolution:3	trauma:3	deformity:2	bleeding:2	saving:2
 surprise	lawsuit:4	laughter:4
 surroundings	inertia:46
 surveillance	inhibition:6
@@ -1789,7 +1779,7 @@ sweating	moisture:9	body odor:5	hypothermia:5
 swine flu	diarrhea:4
 swing	slice:18
 symmetry	beauty:29	degeneracy:18
-symptom	diagnosis:41	treatment:26	detection:21	dysfunction:7	severity:6	interference:6	impairment:5	distress:5	admission:5	shock:4	suspicion:4	syndrome:4	heartburn:4	alarm:3	bout:3	annoyance:3	behavior:2	coma:2	numbness:2	avoidance:2	panic attack:2	obstruction:2
+symptom	diagnosis:41	treatment:26	detection:21	dysfunction:7	severity:6	interference:6	impairment:6	distress:5	admission:5	shock:4	suspicion:4	syndrome:4	heartburn:4	alarm:3	bout:3	annoyance:3	behavior:3	coma:2	numbness:2	avoidance:2	panic attack:2	obstruction:2
 synchronization	deadlock:2
 syndrome	tongue:54	hypersensitivity:28	anomaly:17	hemorrhage:7	hyperthermia:5	hearing loss:3	heart:3
 syphilis	stillbirth:5	madness:5	insanity:5
@@ -1810,8 +1800,8 @@ tempest	shipwreck:13
 temple	legend:59
 temptation	sin:10	judgment:2	immorality:2
 tension	fissure:14	cold war:11	riot:11	restriction:10	civil war:7	restlessness:7	world war:7	opposition:6	bloodshed:6	mistake:6	hostility:6	indigestion:5	conflict:5	nervous breakdown:5	battle:4	headache:4	laughter:4	war:3	music:3	argument:2	migraine:2
-terrorism	occupation:20	atrocity:13	blackout:9	emergency:5	threat:4	terror:3	disaster:3	insecurity:2
-terrorist	mayhem:12	blackout:5
+terrorism	occupation:20	atrocity:14	blackout:9	emergency:5	threat:4	terror:3	disaster:3	insecurity:2
+terrorist	mayhem:14	blackout:5
 testimonial	sale:3
 testosterone	puberty:45	aggression:5	baldness:3
 thanksgiving	christmas:8
@@ -1862,7 +1852,7 @@ transparency	participation:26	simplicity:15	accountability:14	confidence:5	stabi
 transport	externality:7	air pollution:5	emission:4	carbon dioxide:3
 transportation	emission:6	air pollution:5	pollution:3
 trap	dilemma:6
-trauma	onset:58	hematoma:34	frigidity:28	phobia:23	mental health:23	amnesia:22	deviation:22	hemorrhage:20	helplessness:18	ligament:18	dissection:17	foot:17	restriction:16	immobilization:15	nightmare:15	perforation:12	syndrome:12	tears:12	spasm:12	wound:9	organ:8	nosebleed:8	dissociation:7	rage:7	pathology:7	dislocation:7	pancreatitis:6	adhesion:6	cataract:6	scar:6	deformity:6	abnormality:5	disorder:4	hot spot:4	experience:3	bleeding:3	vertigo:3	amputation:3	instability:3	psoriasis:3	mental illness:3	stagnation:3	epilepsy:3	glaucoma:2	disharmony:2	cardiac arrest:2
+trauma	onset:58	hematoma:34	frigidity:28	phobia:23	mental health:23	amnesia:22	deviation:22	hemorrhage:20	helplessness:18	ligament:18	dissection:17	foot:17	restriction:16	immobilization:15	nightmare:15	perforation:12	syndrome:12	tears:12	spasm:12	wound:9	organ:8	nosebleed:8	dissociation:7	pathology:7	rage:7	dislocation:7	pancreatitis:6	adhesion:6	cataract:6	scar:6	deformity:6	abnormality:5	disorder:4	hot spot:4	experience:3	bleeding:3	vertigo:3	amputation:3	instability:3	psoriasis:3	epilepsy:3	mental illness:3	stagnation:3	glaucoma:2	disharmony:2	cardiac arrest:2
 treason	death penalty:4
 treatment	improvement:13	remission:11	reduction:10	toxicity:9	discontinuation:6	recovery:6	side effect:5	incontinence:5	burden:4	cost:4	outcome:3	impotence:3	benefit:3
 tree	turbulence:16	shade:13	outage:9	seed:6	pollution:2	air pollution:2
@@ -1894,7 +1884,7 @@ uncertainty	volatility:65	doubt:29	indecision:29	inefficiency:26	uneasiness:24	v
 undead	chaos:3
 underestimation	ineffectiveness:18
 understanding	appreciation:42	empathy:20	compassion:15	tolerance:8	peace:2	wisdom:2
-unemployment	foreclosure:45	rioting:38	destitution:18	demonstration:12	radicalism:10	insecurity:9	discontent:8	alienation:7	riot:7	unrest:7	extremism:6	impoverishment:5	hardship:5	exclusion:4	poverty:3	shock:3	isolation:3	default:3	hunger:3	instability:3	crime:3	production:3	malnutrition:2
+unemployment	foreclosure:45	rioting:38	destitution:18	demonstration:12	radicalism:10	extremism:9	insecurity:9	discontent:8	alienation:7	riot:7	unrest:7	impoverishment:5	hardship:5	exclusion:4	poverty:3	shock:3	isolation:3	default:3	hunger:3	instability:3	crime:3	production:3	malnutrition:2
 ungodliness	unrighteousness:12
 union	harmony:3
 uniqueness	popularity:5
@@ -1909,7 +1899,7 @@ urbanization	pollutant:6	degradation:5	fragmentation:3	impact:2
 urination	thirst:2
 urine	contamination:17
 usage	offence:6	confusion:5
-use	hazard:58	danger:11	sterility:8	craving:8	consequence:6	toxicity:6	damage:5	insanity:5	delusion:4	emission:3	harm:3	impotence:3
+use	hazard:58	danger:11	sterility:8	craving:8	consequence:6	toxicity:6	delusion:5	damage:5	insanity:5	emission:3	harm:3	impotence:3
 vacancy	election:16
 vaccination	antibody:20	encephalitis:9	syndrome:7	reduction:4	food allergy:2
 vaccine	polio:26	immune system:24	encephalitis:14	multiple sclerosis:13	flu:10	reaction:5	onset:5	influenza:5	whooping cough:4	rabies:3	sterility:3	syndrome:2	side effect:2
@@ -1927,14 +1917,14 @@ venus	harmony:13
 versatility	popularity:21
 vertigo	motion sickness:11
 vibration	snoring:86	sound:82	sound wave:64	audio:37	leak:11	distortion:9	motion:9	noise:7	breakage:5	consciousness:4	movement:3
-victory	end:7	joy:5	peace:4
+victory	end:7	joy:5	peace:5
 video	discussion:3	controversy:3
 video game	motion sickness:4
 vinegar	migraine:2
 violation	ineligibility:64	disqualification:33	misdemeanor:28	expulsion:22	citation:19	penalty:15	collision:14	suspension:14	eviction:7	termination:7	point:6	default:5	dismissal:4	imprisonment:3
 violence	game:28	retaliation:23	occupation:20	revenge:20	video game:18	alcohol:11	displacement:10	tragedy:6	terror:5	killing:4	shooting:4	substance abuse:3	trauma:3	casualty:3	death toll:3	compassion:3	religion:3	murder:2
 virtue	happiness:8
-virus	chickenpox:97	smallpox:94	common cold:94	cold sore:93	mumps:91	mononucleosis:90	measles:89	rabies:89	wart:88	cowpox:83	influenza:81	herpes:78	shingle:77	yellow fever:69	flu:62	polio:59	vampirism:56	pox:52	swine flu:47	spinal cord:43	mosaic:37	distemper:28	stomach flu:26	hepatitis:24	multiple sclerosis:22	encephalitis:22	immune system:19	conjunctivitis:18	pinkeye:18	quarantine:18	tonsillitis:17	outbreak:15	sore throat:14	tumor:12	bronchitis:12	fever:12	syndrome:11	lesion:11	meningitis:9	lymphoma:8	lupus:5	pneumonia:5	infection:5	delirium:5	disease:4	stillbirth:4	leukemia:4	earache:4	illness:4	abnormality:3	vertigo:3	deafness:3	cancer:3	diarrhea:2	havoc:2	breast cancer:2
+virus	chickenpox:97	smallpox:94	measles:94	common cold:94	cold sore:93	mumps:91	mononucleosis:90	rabies:89	wart:88	cowpox:83	influenza:81	herpes:78	shingle:77	yellow fever:69	flu:62	polio:59	vampirism:56	pox:52	swine flu:47	spinal cord:43	mosaic:37	distemper:28	stomach flu:26	hepatitis:24	multiple sclerosis:22	encephalitis:22	immune system:19	conjunctivitis:18	pinkeye:18	quarantine:18	tonsillitis:17	outbreak:15	sore throat:14	tumor:12	bronchitis:12	fever:12	syndrome:11	lesion:11	meningitis:9	lymphoma:8	lupus:5	pneumonia:5	infection:5	delirium:5	disease:5	leukemia:4	stillbirth:4	earache:4	illness:4	abnormality:3	vertigo:3	deafness:3	cancer:3	diarrhea:2	havoc:2	breast cancer:2
 virus infection	wart:2
 visibility	vandalism:5
 vision	transformation:3
@@ -1945,11 +1935,11 @@ voltage	electric current:28
 vomiting	dehydration:11	aspiration:9	force:4	anorexia:2
 vulnerability	empathy:36	intimacy:12
 wall street	economic crisis:16	crisis:2
-war	industrialization:69	climate:59	hard time:55	isolationism:49	dehumanization:45	ravage:45	infrastructure:37	stalemate:35	disarray:28	propaganda:28	reconstruction:28	prestige:28	shortage:27	carnage:26	dislocation:26	scene:24	debt:21	scarcity:20	conquest:19	displacement:18	migration:18	terror:17	mourning:17	revival:17	horror:17	economic crisis:15	destruction:14	turmoil:13	disillusionment:13	rationing:13	famine:13	humiliation:12	hardship:12	upheaval:12	revolution:11	excess:10	trauma:10	disruption:10	occupation:9	chaos:9	devastation:8	fraud:8	freedom:8	peace:8	emancipation:7	enslavement:7	emergency:7	recession:7	blood:6	interruption:6	inflation:6	atrocity:6	deprivation:6	wound:5	uncertainty:5	havoc:5	setback:5	calamity:5	insecurity:5	mayhem:4	suffering:4	death toll:4	division:4	discord:4	situation:4	poverty:3	misery:3	tragedy:3	resentment:3	casualty:3	victory:3	killing:3	hunger:2	grief:2	catastrophe:2	separation:2	starvation:2	disorientation:2	crisis:2	battle:2
+war	industrialization:69	climate:59	hard time:55	isolationism:49	dehumanization:45	ravage:45	infrastructure:37	stalemate:35	conquest:28	disarray:28	propaganda:28	reconstruction:28	prestige:28	shortage:27	carnage:26	dislocation:26	scene:24	debt:21	scarcity:20	displacement:18	migration:18	terror:17	mourning:17	revival:17	horror:17	economic crisis:15	destruction:14	humiliation:14	turmoil:13	disillusionment:13	rationing:13	famine:13	hardship:12	upheaval:12	revolution:11	excess:10	trauma:10	disruption:10	occupation:9	chaos:9	devastation:8	freedom:8	fraud:8	peace:8	emancipation:7	enslavement:7	emergency:7	recession:7	blood:6	interruption:6	atrocity:6	inflation:6	deprivation:6	wound:5	uncertainty:5	havoc:5	calamity:5	mayhem:5	setback:5	insecurity:5	suffering:4	death toll:4	division:4	discord:4	situation:4	poverty:3	misery:3	tragedy:3	resentment:3	casualty:3	victory:3	killing:3	hunger:2	grief:2	catastrophe:2	separation:2	starvation:2	disorientation:2	crisis:2	battle:2
 warfare	exodus:19	depopulation:6
 warming	water vapor:52	evaporation:21	carbon dioxide:17	alarm:10	rain:3	cooling:2	snow:2
 warning	disqualification:8
-washington	mess:3
+washington	mess:4
 washout	derailment:14
 waste	pollution:2	pollutant:2
 water	electrical shock:74	fish:59	warping:38	fertility:37	pothole:28	cleanup:20	feature:19	taste:17	humidity:15	peeling:13	earth:11	spirit:10	protein:8	erosion:7	corrosion:7	birth:7	power:6	agony:6	deterioration:4	life:3	activity:3	flooding:3	evaporation:3	danger:3	destruction:2	wealth:2	leak:2
@@ -1979,7 +1969,7 @@ withdrawal	convulsion:17	loneliness:3	craving:3	delirium:3	lethargy:2	restlessne
 women	trait:3
 wood	deforestation:5
 word	deed:60	imagination:11	laughter:6	idea:5	resentment:4	offense:3	image:3
-work	nobel prize:57	paper:57	identification:54	program:52	publication:50	monograph:42	assignment:37	manuscript:37	passage:37	book:36	model:34	fiber:33	funding:28	prototype:28	breakthrough:26	device:25	disorganization:24	proposal:22	vaccine:20	recognition:19	commendation:18	diversion:18	exhibition:18	installation:18	presentation:18	prominence:18	thesis:18	award:17	invention:16	white paper:15	realization:13	insight:12	indictment:10	intervention:10	election:10	sensation:9	patent:7	exhaustion:7	discovery:7	money:7	interest:6	income:5	development:5	idea:5	noise:4	belief:4	progress:4	accomplishment:4	performance:3	solution:3	controversy:3	resolution:3	stress:2	result:2	termination:2	tiredness:2	saving:2	peace:2	oppression:2
+work	nobel prize:57	paper:57	identification:54	program:52	publication:50	monograph:42	assignment:37	manuscript:37	passage:37	book:36	model:34	fiber:33	funding:28	prototype:28	breakthrough:26	device:25	disorganization:24	vaccine:24	proposal:22	recognition:19	commendation:18	diversion:18	exhibition:18	installation:18	presentation:18	prominence:18	thesis:18	award:17	invention:16	white paper:15	realization:13	insight:12	indictment:10	intervention:10	election:10	sensation:9	patent:7	exhaustion:7	discovery:7	money:7	interest:6	income:5	development:5	idea:5	noise:4	belief:4	progress:4	accomplishment:4	performance:3	solution:3	controversy:3	resolution:3	stress:2	result:2	termination:2	tiredness:2	saving:2	peace:2	oppression:2
 workmanship	defect:20
 workshop	monograph:6
 world war	disillusionment:16	dislocation:8	isolationism:7	scarcity:7	interruption:5	upheaval:4	recession:3	revolution:3	inflation:3
@@ -1991,7 +1981,187 @@ wound	scar:5	gangrene:4	amputation:3	incapacity:2
 wrinkle	age:19	blemish:3	aging:3
 x	z:52
 yeast	fermentation:33	thrush:32	ringworm:11	spoilage:8	pneumonia:5
-yoga	meditation:21	flexibility:19	spirituality:8
+yoga	meditation:25	flexibility:19	spirituality:8
 z	x:49
 zeus	thunder:11
 zinc	anemia:3
+no ability	failure:5
+no accountability	corruption:42
+no action	harm:11
+no activity	mischief:18	obesity:5
+no airflow	mildew:28
+no alternative	violence:5
+no appetite	anorexia:64	malnutrition:31	fever:17	emaciation:13	dehydration:8	starvation:6	weakness:5
+no attention	accident:4
+no awareness	stigma:13	stress:5	fear:4
+no balance	injury:4	symptom:3	illness:2
+no blinding	bias:7
+no blood	fatality:45	fever:26	shock:21	weakness:20	dizziness:17	unconsciousness:15	thirst:13	death:12	anemia:5	constipation:5
+no breastfeeding	condition:5
+no business	damage:6
+no calcium	osteoporosis:80	cramp:9
+no capacity	congestion:18
+no care	injury:7	death:3
+no cartilage	inflammation:13	pain:8
+no cattle	famine:3
+no challenge	frustration:6
+no circulation	cramp:5
+no clarity	litigation:36	procrastination:10	misunderstanding:9	confusion:8	frustration:6	conflict:6	uncertainty:5
+no collagen	wrinkle:72	aging:64
+no commitment	divorce:2
+no communication	disappointment:80	hostility:59	argument:37	misunderstanding:32	breakdown:28	misinformation:28	divorce:22	resentment:18	separation:11	incident:9	chaos:7	rumor:7	violence:7	frustration:6	problem:5	mistake:3	conflict:3	confusion:2
+no competition	complacency:28	stagnation:10
+no concentration	failure:7
+no confidence	procrastination:44	crisis:11	depression:2
+no consciousness	convulsion:52	seizure:6	injury:3
+no consistency	confusion:5
+no consortium	damage:3
+no control	injury:57	rollover:45	death:26	accident:23	chaos:22	violence:16	anxiety:14	stress:12	anger:10	suffering:10	pain:5	depression:4
+no coordination	inefficiency:59	duplication:37	conflict:6
+no copper	anemia:3
+no data	bias:54	exclusion:28	variation:18	loss:4
+no demand	unemployment:33	deflation:26
+no democracy	terrorism:11
+no development	terrorism:7
+no dialogue	terrorism:4
+no diet	deficiency:59	malnutrition:10
+no discipline	disaster:20	failure:10	violence:7	loss:4
+no documentation	denial:10	difficulty:3
+no dopamine	tremor:28	symptom:5
+no drinking water	cholera:37	illness:4
+no education	crime:35	poverty:33	exploitation:28	misery:21	ignorance:19	overpopulation:18	hunger:16	unemployment:15	stigma:13	vulnerability:12	violence:7	terrorism:7	situation:5	problem:2
+no effort	failure:10
+no elasticity	wrinkle:6
+no electrolyte	heart attack:12
+no empathy	violence:7
+no energy	lethargy:33	procrastination:17
+no enforcement	situation:9
+no estrogen	menopause:45	osteoporosis:13
+no exercise	pelvis:74	thigh:69	obesity:62	hypertension:52	pain:45	boredom:42	heart disease:38	cellulite:37	insomnia:34	indigestion:28	constipation:22	muscle:21	cancer:20	diabetes:15	illness:15	complication:13	disease:11	stiffness:10	stroke:8	stagnation:5	stress:5	condition:4	symptom:3	osteoporosis:2	problem:2
+no experience	trouble:11	loss:7	failure:2	accident:2
+no faith	despair:54	mental illness:37	trouble:17	failure:10	illness:5
+no familiarity	misunderstanding:14
+no fiber	constipation:28
+no file	error:5
+no firmness	wrinkle:3
+no fitness	illness:3
+no flexibility	stagnation:34
+no fluid	contraction:45	dehydration:11	constipation:6
+no folic acid	anemia:13	insomnia:12
+no food	starvation:69	hunger:62	malnutrition:40	weakness:31	suffering:29	famine:29	delirium:28	war:26	hibernation:18	malnourishment:18	emaciation:13	mortality:8	disease:6	death:5
+no foresight	situation:5
+no forgiveness	bitterness:28
+no freedom	terrorism:20
+no function	cancer:3
+no funding	situation:9
+no guidance	confusion:3
+no habitat	extinction:91
+no health insurance	death:3
+no hope	despair:7	conflict:3
+no hormone	hypothyroidism:6
+no hydration	heatstroke:21	headache:3
+no hygiene	infestation:59	infection:32
+no income	bankruptcy:64	loss:44	foreclosure:39
+no information	speculation:80	panic:52	ignorance:52	uncertainty:43	denial:29	misconception:28	rumor:22	situation:20	isolation:18	omission:18	error:17	fear:14	trouble:11	disaster:11	litigation:9	suspicion:9	anxiety:8	misunderstanding:7	anger:6	confusion:5	frustration:4	problem:3
+no innovation	stagnation:5
+no inspection	accident:4
+no insulin	hyperglycemia:59	diabetes:58	glucose:28
+no insurance	death:6
+no intake	deficiency:8	symptom:5
+no interest	failure:2
+no iodine	hypothyroidism:52
+no iron	anemia:71	fatigue:9
+no job	crime:24	foreclosure:24	poverty:12
+no knowledge	side effect:71	discrimination:65	fear:49	mistake:42	conflict:33	distortion:28	uncertainty:24	stigma:20	alienation:18	danger:18	incident:17	mortality:15	difficulty:13	misunderstanding:12	anxiety:12	ignorance:7	divorce:4	confusion:4	failure:4	problem:3	accident:3	destruction:3	frustration:3
+no leadership	loss:4	failure:2
+no life	devastation:28
+no light	stress:3	depression:2
+no lighting	accident:4
+no livelihood	poverty:9
+no love	hatred:28	anger:23	separation:21	poverty:9	fear:2
+no magnesium	kidney stone:45	cramp:39	nervousness:33	anxiety:6	seizure:6	symptom:4
+no maintenance	decay:28	disaster:20	accident:14	damage:10	failure:4	problem:2
+no management	disorder:95	destruction:67	confusion:27	depression:13
+no medical care	death:4
+no memory	grief:69	disorientation:64	error:20	confusion:4
+no moisture	discomfort:37
+no money	unhappiness:64	divorce:58	deflation:17	poverty:4
+no motivation	passivity:18	procrastination:3
+no movement	stiffness:65	pain:5
+no natural resource	conflict:6
+no neuron	atrophy:79
+no niacin	nervousness:15	diarrhea:8
+no nutrient	ailment:45	deficiency:8	disease:4
+no nutrition	faintness:18	complication:13	sickness:11	disease:5
+no opportunity	criminality:28	crime:15	terrorism:7	poverty:5
+no oversight	crisis:7
+no ovulation	infertility:80
+no oxygen	condition:77	nausea:74	suffocation:64	unconsciousness:57	stroke:55	heart attack:51	cancer:40	headache:26	dizziness:26	deterioration:24	damage:23	spasm:18	symptom:17	death:15	inflammation:13	seizure:11	pain:11	fatigue:7	hallucination:7	heart disease:6	weakness:5	coma:4	stress:3
+no packaging	damage:5
+no peace	war:17
+no photoreceptor	blindness:46
+no pirate	global warming:28
+no planning	chaos:14	mistake:6	confusion:3
+no potassium	muscle:11	cramp:5	fatigue:5
+no power	blackout:37	violence:2
+no precision	confusion:3
+no preparation	setback:28	mistake:14	disaster:4
+no production	hypothyroidism:6
+no productivity	cost:37
+no property	harm:21
+no purpose	apathy:96	depression:16
+no rain	drought:28	famine:24
+no rainfall	drought:38
+no recognition	violence:13
+no regulation	crisis:36
+no relaxation	insomnia:22
+no research	error:3
+no resource	difficulty:46	shortcoming:28	backlog:18	poverty:4	hunger:3	failure:3
+no respect	anger:10
+no saliva	dry mouth:64	infection:9
+no salt	coma:86	shock:73	death:3
+no sanitation	diarrhea:50	infection:48	sickness:21	outbreak:18	disease:16	illness:6
+no security	loss:4	injury:2
+no selectivity	side effect:5
+no sensation	ulcer:28
+no serotonin	depression:20
+no shingle	leak:19
+no sleep	crankiness:92	irritability:91	drowsiness:90	tiredness:89	memory:82	hallucination:82	migraine:80	hyperactivity:79	exhaustion:74	memory loss:59	moodiness:59	stress:54	fatigue:51	heart disease:47	craving:45	anxiety:42	headache:40	mania:37	pimple:37	sleepiness:37	symptom:30	body:28	panic attack:28	puffiness:28	difficulty:24	seizure:24	obesity:24	cancer:23	diabetes:22	depression:21	inflammation:20	concentration:18	forgetfulness:18	giddiness:18	accident:16	lethargy:15	problem:12	misery:11	incident:9	stroke:8	disaster:7	pain:7	error:5	illness:3
+no sodium	dehydration:3
+no space	destruction:20	damage:17
+no specificity	confusion:8
+no standard	confusion:2
+no standardization	confusion:4
+no storage	deterioration:24
+no stress	boredom:6
+no substance	symptom:15
+no sun	darkness:52
+no sunlight	multiple sclerosis:28	depression:9
+no supervision	corruption:15	accident:8
+no supply	mutiny:18
+no support	resignation:18
+no system	frustration:7
+no tears	irritation:37
+no teeth	embarrassment:18	problem:3
+no thiamine	fatigue:6
+no tissue	scar:95
+no tooth	gap:11
+no training	error:23	gap:21	problem:9	accident:7	injury:5	failure:2
+no transparency	suspicion:36	economic crisis:18	rumor:14	corruption:5	uncertainty:5	crisis:4	problem:3	misunderstanding:2
+no treatment	mortality:15
+no tree	erosion:46
+no trust	jealousy:18
+no understanding	frustration:43	intolerance:28	expense:18	tragedy:18	fear:16	misunderstanding:10	discrimination:10	confusion:6	trouble:6	conflict:6	problem:5	mistake:3	uncertainty:3	failure:2
+no use	damage:21	leak:19
+no validation	vulnerability:51
+no variety	boredom:6
+no vegetation	flooding:37	erosion:26
+no ventilation	condensation:87
+no vitamin	blindness:40	illness:32	disease:12
+no vitamin c	gingivitis:18	disease:10	irritability:3
+no water	dehydration:74	arthritis:28	asthma:28	heartburn:28	constipation:26	headache:22	drought:21	famine:20	diarrhea:16	disease:14	thirst:13	heatstroke:11	fatigue:8	death:4	illness:4	stress:3	problem:2
+no water supply	disease:4
+no wealth	poverty:3
+no willpower	addiction:37	obesity:7
+no work	crisis:4
+no zinc	infant:79	impotence:52	acne:18

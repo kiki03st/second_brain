@@ -1,0 +1,214 @@
+"""What one needs something for: nobody could do any more what takes it, and whoever does something has a reason for it.
+
+People have told what kept somebody from washing the dishes ("there was no soap"), what they do it for and what comes before and after. The
+memory has that as `needs`, `aims`, `led` and `then` (`tools/count_needs.py`), what a lack brings about as `lack` (`tools/count_causes.py`), and what people say
+a thing is used for. What is lost takes with it all that needs it. What is no longer needed takes away the troubles of who lacked it. The
+frames around that are by hand (source: design), in the tables `if_missed`, `if_lacking` and `if_spared` of `stage.toml`.
+"""
+
+import math
+import random
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import lru_cache
+
+from brain.calc.creative import uses
+from brain.calc.creative.forms import VERB, doing
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.stage import HARM, THE, countable, counted, known, more, named, noun, one, plain, props, root, some
+from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID
+
+KIN = 0.72  # what is so near in meaning and of the same kind is needed for the same: a bike for a bicycle
+MANY = 24  # so many purposes of a thing come to mind
+HANDLED = ("eat", "drink", "wear", "drive", "ride", "play", "read", "watch", "use")  # what one does with a thing first of all, else one uses it
+DUMMY = frozenset("user person people item object thing something someone somebody anything everything indoors outdoors".split())  # nobody would say so of what they do
+ASIDE = frozenset("what which that who how when where if etc eg other others up/down and/or".split())  # these begin a remark on what is done with it
+SAME = 4  # so many of them may begin with the same verb: soap is there to wash the dishes, the feet, clothes and cars
+FRAMED = 3  # in so many ways it is said that one can no longer do so
+SAID = 3  # so many tell of it, and it is sure
+ITS_OWN = 0.4  # what goes with nearly every deed says nothing of this one
+FAR = 0.15  # what is no nearer to it in meaning is a purpose of something else that has the name
+SMALL = 0.25  # what stands in for a thing has to be so near in meaning
+STANDING = 14  # so many things are thought of that could stand in for what is gone
+SPARED = re.compile(r"\b(?:no longer|not|never|nobody|no one|none|nothing|without|cannot|\w+n['’]t)\b(?: \w+){0,4} (?:need|needs|needed|needing|require|requires|required|have to|has to|had to|having to)\b|\bno (?:more )?need\b|\b(?:unnecessary|needless|superfluous)\b")
+THEIRS = {"yourself": "themselves", "yourselves": "themselves", "oneself": "themselves", "your": "their", "one's": "their", "you": "them", "my": "their", "our": "their", "himself": "themselves", "herself": "themselves",
+          "myself": "themselves", "me": "them", "us": "them"}
+FRAMES = {key: tuple(tuple(f.split(": ", 1)) for f in named(key)) for key in ("if_missed", "if_lacking", "if_spared")}
+
+
+@dataclass(frozen=True)
+class Purpose:
+    """What takes the thing, said in the base form, how many said so, 0 to 1, and how near it is to the thing in meaning."""
+
+    act: str
+    said: float
+    near: float
+
+
+@dataclass(frozen=True)
+class Beside:
+    """What people tell with a deed: what is done, how many say so, how near it is in meaning, and how far it belongs to this deed and not to any."""
+
+    act: str
+    said: float
+    near: float
+    own: float
+
+    @property
+    def sure(self) -> float:
+        return self.own * (0.3 + self.said) * (0.3 + self.near)
+
+    @property
+    def clues(self) -> dict[str, float]:
+        return {"told": self.said, "near": self.near, "its": self.own, "long": len(self.act.split()) / 5}
+
+
+def spared(text: str) -> bool:
+    """Does the sentence say that nobody needs it any more? Then it is not missed."""
+    return SPARED.search(text.lower()) is not None
+
+
+def close(memory: Memory, thing: int, act: str) -> float:
+    """How near the nearest word of a deed is to the thing."""
+    return max((max(0.0, memory.near(thing, i)) for i in known(memory, [w for w in act.split() if w not in GRAMMAR]) if i != thing), default=0.0)
+
+
+@lru_cache(maxsize=1024)
+def kin(memory: Memory, thing: int) -> tuple[tuple[float, int], ...]:
+    """The thing itself, and other names for what it is."""
+    near = ((memory.near(thing, i), i) for i in memory.needful if i != thing and memory.cat[i] == memory.cat[thing])
+    return ((1.0, thing), *sorted((x for x in near if x[0] > KIN), key=lambda x: (-x[0], x[1]))[:3])
+
+
+def told(memory: Memory, phrase: str) -> str | None:
+    """A use as something people do: "looking at yourself" is "look at themselves". None where it names no deed, "decoration"."""
+    words = [THEIRS.get(w, w) for w in phrase.lower().split()]
+    verb = root(memory, words[0]) if words and words[0] not in GRAMMAR else None
+    if verb is None or len(words) < 2 or len(words) > 5:
+        return None
+    does = memory.texts[verb]
+    if memory.noun[verb] > 0.6 and words[0] == does or does not in VERB.values() and not memory.deeds("doer", does) and not memory.deeds("taker", does) and does not in memory.deeds("alone", ""):
+        return None
+    if ASIDE & set(words) or any(before == "and" and w.endswith("ing") for before, w in zip(words, words[1:])) or not all(w in memory.ids or w in GRAMMAR or w in THEIRS.values() or root(memory, w) is not None for w in words):
+        return None
+    names = {memory.texts[i] for w in words if w not in GRAMMAR for i in (noun(memory, w), root(memory, w)) if i is not None}
+    if not (UNSAID | PERSONS | PEOPLES | HARM | DUMMY).isdisjoint(names | {*words, does}) or words[-1] in ("a", "the", "their", "to", "of", "and"):
+        return None
+    last = memory.ids.get(words[-1])  # "tell story" is how the source writes "tell a story"
+    if last is not None and words[-2] not in GRAMMAR | {"their"} and len(words) == 2 and memory.noun[last] > 0.7 and countable(memory, last) == "one" and memory.conc[last] > 0:
+        words[-1] = one(memory, last)
+    return " ".join([does, *words[1:]])
+
+
+def handled(memory: Memory, thing: int, them: str) -> str:
+    """What one does with it first of all: eats bread, wears shoes, uses soap."""
+    done = memory.deeds("done", memory.texts[thing])
+    verb = max(HANDLED, key=lambda v: (done.get(v, 0.0), v == "use"))
+    return f"{verb} {them}"
+
+
+@lru_cache(maxsize=1024)
+def purposes(memory: Memory, thing: int, deed: int | None = None) -> tuple[Purpose, ...]:
+    """What people say they need it for, the surest first. For what one does, reading, also what it is done for."""
+    found: dict[str, float] = {}
+    text = memory.texts[thing]
+    for alike, i in kin(memory, thing):
+        for act, n in memory.deeds("needs", memory.texts[i]).items():
+            found[act] = max(found.get(act, 0.0), alike * min(1.0, n / SAID))
+    for phrase in memory.uses(thing) if thing in memory.things else ():
+        if act := told(memory, phrase):
+            found[act] = max(found.get(act, 0.0), 2 / SAID)
+    if deed is not None:
+        for act, n in memory.deeds("needs", memory.texts[deed]).items():
+            found[act] = max(found.get(act, 0.0), min(1.0, n / SAID))
+        for act, n in memory.deeds("aims", memory.texts[deed]).items():
+            found[act] = max(found.get(act, 0.0), min(1.0, n / SAID))
+    rows = (Purpose(act, said, max(close(memory, i, act) for i in {thing, deed} - {None})) for act, said in found.items() if text not in act.split())
+    rows = (p for p in rows if p.said == 1 or p.near > FAR)  # the bridge that holds dentures is another
+    best: dict[str, Purpose] = {}
+    for p in sorted(rows, key=lambda p: (-(0.4 + p.said) * (0.3 + p.near), p.act)):  # "wash dishes" and "wash the dishes" are one
+        if sum(q.act.split()[0] == p.act.split()[0] for q in best.values()) < SAME:
+            best.setdefault(" ".join(w for w in p.act.split() if w not in ("the", "a", "an", "their", "some")), p)
+    return tuple(best.values())[:MANY]
+
+
+@lru_cache(maxsize=4096)
+def takes(memory: Memory, verb: str, what: str = "") -> tuple[tuple[float, int], ...]:
+    """What one needs for it, the surest first: a tissue to sneeze, soap to wash the dishes."""
+    got: dict[int, float] = {}
+    for i in memory.needful:
+        if not plain(memory, i) or memory.texts[i] in (verb, what):
+            continue
+        n = sum(n * (3 if what and what in act.split() else 1) for act, n in memory.deeds("needs", memory.texts[i]).items() if act.split()[0] == verb)
+        near = max((max(0.0, memory.near(i, j)) for j in known(memory, (verb, what))), default=0.0)
+        if n and near > SMALL:
+            got[i] = min(1.0, (n + 1) / 4) * min(1.0, near / 0.5)
+    return tuple(sorted(((w, i) for i, w in got.items()), key=lambda x: (-x[0], x[1])))[:12]
+
+
+@lru_cache(maxsize=8)
+def shared(memory: Memory, kind: str) -> dict[str, float]:
+    """How far each thing people tell with a deed belongs to it and not to any: 0 for what goes with all of them, as that they smile."""
+    of = max(2, *memory.db.execute("select count(distinct a) from deed where kind = ?", (kind,)).fetchone())
+    return {what: 1.0 - math.log(n) / math.log(of) for what, n in memory.db.execute("select b, count(*) from deed where kind = ? group by b", (kind,))}
+
+
+@lru_cache(maxsize=8192)
+def beside(memory: Memory, kind: str, verb: str, what: str = "") -> tuple[Beside, ...]:
+    """What makes somebody do it ("led": found a snake, and ran away), what they do it for ("aims") or what comes after it ("then"), the best first."""
+    nouns = lambda words: [None if w in GRAMMAR else noun(memory, w) for w in words.split()]
+    its = nouns(what)
+    x = next((i for i, then in zip(its, [*its[1:], None]) if i is not None and then is None), None)
+    again = lambda act: any(w == doing(verb) or w not in GRAMMAR and (i := root(memory, w)) is not None and memory.texts[i] == verb for w, before in zip(act.split(), ["", *act.split()]) if kind == "aims" or before not in THE)
+    got, other = {}, set(memory.deeds("taker", verb)) - {memory.texts[i] for i in its if i is not None} if x is not None else ()  # who reads minds does not finish the book
+    for key, share in ((f"{verb} {memory.texts[x]}", 1.0), (verb, 0.7)) if x is not None else ((verb, 1.0),):
+        for act, n in memory.deeds(kind, key).items():
+            if not again(act) and (share == 1.0 or not any(i is not None and memory.texts[i] in other for i in nouns(act.partition(" ")[2]))):
+                got[act] = max(got.get(act, 0.0), share * min(1.0, n / SAID))
+    to, own = tuple(i for i in (memory.ids.get(verb), *its) if i is not None), shared(memory, kind)
+    rows = (Beside(act, said, max((close(memory, i, act) for i in to), default=0.0), own[act]) for act, said in got.items() if own[act] > ITS_OWN)
+    return tuple(sorted(rows, key=lambda r: (-r.sure, r.act)))[:MANY]
+
+
+def lacks(memory: Memory, thing: int) -> tuple[tuple[float, float, int], ...]:
+    """What comes where there is none of it: how much it belongs to that, how near it is in meaning, and what it is."""
+    got = ((w, max(0.0, memory.near(thing, i)), i) for name, w in memory.deeds("lack", memory.texts[thing]).items() if (i := memory.ids.get(name)) is not None and name not in named("weak"))
+    return tuple(sorted(got, key=lambda x: (-x[0], x[2])))
+
+
+def missed(memory: Memory, thing: int, deed: int | None, them: str, put: Callable[..., None], rng: random.Random) -> None:
+    """What nobody could do any more, and what would come instead."""
+    for p in purposes(memory, thing, deed):
+        words = known(memory, [w for w in p.act.split() if w not in GRAMMAR])
+        verb, _, rest = p.act.partition(" ")
+        for way, said in some(rng, FRAMES["if_missed"], FRAMED):
+            put(way, said.format(act=p.act, doing=f"{doing(verb)} {rest}".strip(), them=them), words, 0.3 + 0.7 * p.said, told=p.said, near=p.near, long=len(p.act.split()) / 5)
+    for share, near, i in lacks(memory, thing):
+        for way, said in FRAMES["if_lacking"]:
+            put(way, said.format(effect=more(memory, i) if counted(memory, i) else memory.texts[i]), (i,), 0.3 + 0.7 * share, sure=share, near=near)
+
+
+def freed(memory: Memory, thing: int, deed: int | None, them: str, put: Callable[..., None], rng: random.Random) -> None:
+    """What would be over, and what people would do with the time, when nobody needs it any more."""
+    act = memory.texts[deed] if deed is not None else handled(memory, thing, them)
+    for way, said in FRAMES["if_spared"]:
+        if "{other}" not in said:
+            put(way, said.format(act=act, them=them), (), 0.4)
+    for share, near, i in lacks(memory, thing) + (lacks(memory, deed) if deed not in (None, thing) else ()):
+        put("no lack", f"there would be no more {more(memory, i) if counted(memory, i) else memory.texts[i]}", (i,), 0.4 + 0.6 * share, sure=share, near=near)
+    free = [(act_, n) for act_, n in memory.deeds("leisure", "").items() if act_.split()[0] not in (memory.texts[i] for i in (thing, deed) if i is not None)]
+    for act_, n in some(rng, free, MANY):
+        words = known(memory, [w for w in act_.split() if w not in GRAMMAR])
+        for way, said in FRAMES["if_spared"]:
+            if "{other}" in said:
+                put(way, said.format(other=act_), words, 0.2 + 0.5 * min(1.0, n / SAID), told=min(1.0, n / SAID), near=close(memory, thing, act_))
+
+
+def stand_ins(memory: Memory, thing: int) -> list[tuple[float, int]]:
+    """What could do as the thing when there is no more of it, the surest first: what did so before, and what is near in meaning."""
+    if thing not in memory.things:
+        return []
+    near = {i: max(0.0, memory.near(thing, i)) + 0.3 * math.log1p(memory.served("text", i).get(thing, 0) + memory.served("people", i).get(thing, 0)) for i in props(memory) if i != thing}
+    best = sorted((i for i in near if near[i] > SMALL and memory.near(thing, i) < 0.7), key=lambda i: (-near[i], i))[:STANDING]
+    return sorted(((uses.sure(memory, i, thing), i) for i in best), key=lambda x: (-x[0], x[1]))

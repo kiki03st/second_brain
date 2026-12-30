@@ -87,9 +87,9 @@ KINDS = {
     "anti": "the quality a is the opposite of the quality b",
 }
 SUBTITLES = 51e6  # words of the corpus the frequencies come from
-SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, DEEDS, CAUSES, RATED, RATED_MORE, RATED_LIKES, TRIED = (
+SERVED, TURNED, SIMILES, LIKENED, POPULAR, LOOKS, DEEDS, NEEDS, CAUSES, RATED, RATED_MORE, RATED_LIKES, TRIED = (
     Path(__file__).resolve().parents[1] / "brain/data/creative" / f"{name}.tsv"
-    for name in ("served", "turned", "similes", "likened", "popular", "looks", "deeds", "causes", "rated", "rated_more", "rated_likes", "tried")
+    for name in ("served", "turned", "similes", "likened", "popular", "looks", "deeds", "needs", "causes", "rated", "rated_more", "rated_likes", "tried")
 )
 SMALL = 10.0  # keeps the weights of originality small
 RATERS = 2  # who marked every idea
@@ -528,16 +528,22 @@ def popular(m: Draft, src: Path) -> None:
 
 
 def deeds(m: Draft, src: Path) -> None:
-    """Who does what to what, from the table `count_deeds.py` made, and what brings about what, from that of `count_causes.py`."""
+    """Who does what to what, from the table `count_deeds.py` made, what one needs for a deed, does it for and does after it, from that of
+    `count_needs.py`, and what brings about what, or comes where there is none of it, from that of `count_causes.py`."""
     for line in DEEDS.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             kind, of, *told = line.split("\t")
             m.db.executemany("insert into deed values (?, ?, ?, ?)", ((kind, of, b, int(w) / 10) for b, _, w in (x.rpartition(":") for x in told)))
+    for line in NEEDS.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("#"):
+            kind, of, *told = line.split("\t")
+            m.db.executemany("insert into deed values (?, ?, ?, ?)", ((kind, of, b, int(n)) for b, _, n in (x.rpartition(":") for x in told)))
     for line in CAUSES.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             of, *told = line.split("\t")
             effects = [(b, int(w) / 100) for b, _, w in (x.rpartition(":") for x in told)]
-            m.db.executemany("insert into deed values (?, ?, ?, ?)", [("brings", of, b, w) for b, w in effects] + [("brought", b, of, w) for b, w in effects])
+            rows = [("lack", of[3:], b, w) for b, w in effects] if of.startswith("no ") else [("brings", of, b, w) for b, w in effects] + [("brought", b, of, w) for b, w in effects]
+            m.db.executemany("insert into deed values (?, ?, ?, ?)", rows)
     m.db.executemany("insert into deed values ('alone', '', ?, 1)", ((v,) for v in sorted(alone(zipfile.ZipFile(src / "wordnet.zip")))))
 
 
