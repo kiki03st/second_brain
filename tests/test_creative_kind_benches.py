@@ -17,11 +17,14 @@ np = pytest.importorskip("numpy")
 REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "tools"), str(REPO / "bench")]
 
+import cr_english
 import cr_kinds
 import cr_ocsai
 import cr_sense
 import creative_kinds
+import creative_model
 
+from brain.calc.creative.kinds import MAKERS
 from brain.calc.creative.memory import Memory
 
 
@@ -106,6 +109,66 @@ def test_marking_goes_on_where_it_stopped(tmp_path, monkeypatch):
     assert cr_sense.main() == 0
     said = {tuple(a): x for *a, x in json.loads((tmp_path / "out.json").read_text())}
     assert len(said) == 5 and said[tuple(asked[0])] == 7.0 and said[tuple(asked[1])] == 0.0
+
+
+# ---- what people said in other languages
+
+
+@pytest.fixture
+def abroad(tmp_path, monkeypatch):
+    """Three German questions, of which one is not asked, and one of them has an English wording."""
+    rows = [{"TasksNamesFull": "Invent Nicknames", "Language": "german", "Prompt": q, "facsco_grm_scaled": k, "messages": [{"content": "rate this"}, {"content": f"{q} Antwort {k}"}]} for q in ("Milch", "Hemd", "Wiese") for k in range(45)]
+    for part, some in (("train", rows), ("validation", []), ("test", [])):
+        with gzip.open(tmp_path / f"muce_{part}.jsonl.gz", "wt", encoding="utf-8") as f:
+            f.writelines(json.dumps(r) + "\n" for r in some)
+    (tmp_path / "english").mkdir()
+    (tmp_path / "english" / "questions.json").write_text(json.dumps({"nicknames": {"Milch": "milk", "Hem": "shirt", "Wiese": None}}))
+    monkeypatch.setattr(cr_kinds.cr_data, "SRC", tmp_path)
+    monkeypatch.setattr(creative_kinds, "PARTS", {"all": ({"nicknames": "nick"}, False)})
+    monkeypatch.setitem(cr_kinds.KINDS, "nicknames", ("Invent Nicknames", "german", 1.0))
+    for f in (cr_kinds.rows, cr_kinds.wordings, cr_kinds.translated):
+        f.cache_clear()
+    yield tmp_path
+    for f in (cr_kinds.rows, cr_kinds.wordings, cr_kinds.translated):
+        f.cache_clear()
+
+
+def test_a_question_of_another_language_is_asked_in_english_or_not_at_all(abroad):
+    assert [cr_kinds.asked("nicknames", q) for q in ("Milch", "Hemd", "Wiese")] == ["milk", "shirt", None] and cr_kinds.asked("why", "Why is it red?") == "Why is it red?"
+    assert [q for _, q, _, _ in creative_kinds.of_people("all")] == ["Hemd", "Milch"]
+
+
+def test_what_is_not_in_english_yet_is_translated_once_and_goes_on_where_it_stopped(abroad, monkeypatch, capsys):
+    some, asked = creative_kinds.foreign("all"), []
+    assert len(some) == 60 and all(answer.startswith(question) for _, question, answer in some)  # thirty of each, and none again where it stands spoilt
+
+    class Small:
+        def __init__(self, path):
+            self.path = path
+
+        def writes(self, texts, lines, rng, heat):
+            asked.extend(texts)
+            assert min(lines) >= 3 and heat < 1
+            return ["\n \"in English " + t.split("Antwort ")[1].split()[0] + "\"\nand more" for t in texts]
+
+    monkeypatch.setattr(creative_model, "Model", Small)
+    monkeypatch.setattr(sys, "argv", ["cr_english.py", "small.gguf", "all"])
+    assert cr_english.main() == 0 and len(asked) == 60 and all("Task: milk" in t or "Task: shirt" in t for t in asked)
+    cr_kinds.translated.cache_clear()
+    assert creative_kinds.foreign("all") == [] and cr_kinds.in_english("nicknames", "Milch Antwort 7") in ("in English 7", None)
+    assert cr_kinds.in_english("why", "a duck") == "a duck"
+    asked.clear()
+    assert cr_english.main() == 0 and not asked
+
+
+def test_what_comes_to_nothing_stays_as_it_was():
+    assert cr_english.one_line("  \n", "Ente") == "Ente" and cr_english.one_line("„a duck“\nthat is", "Ente") == "a duck"
+
+
+def test_the_kinds_of_the_seventeenth_round_have_commands_that_know_them():
+    for engine, _ in creative_kinds.PARTS.values():
+        assert set(engine) <= set(cr_kinds.KINDS) and set(engine.values()) <= set(MAKERS) and {cr_kinds.OF[k] for k in engine} <= set(cr_sense.TASKS)
+    assert set(creative_kinds.MORE) == {"what if, English", "what if, German", "what if, Russian", "what to do, German", "what to do, Italian", "what to do, Russian"}
 
 
 # ---- the engine beside people

@@ -6,8 +6,9 @@
     python bench/cr_ocsai.py BASE.gguf ADD_ON.gguf LISTS/original.json LISTS/original.published.json     the published judge of originality
     python bench/creative_kinds.py read built|once      what comes out: runs/creative/kinds_*.json
 
-"built" are the questions the engine was built by, "once" those whose answers were read when everything was fixed (`cr_kinds`). LISTS is
-.cache/creative/test/kinds/built or once; nothing of it is in this repository.
+"built" are the questions the engine was built by, "once" those whose answers were read when everything was fixed (`cr_kinds`), both of the sixteenth
+round; "new" and "again" are the same for the kinds of the seventeenth. LISTS is .cache/creative/test/kinds/built, once, new or again; nothing of it is
+in this repository. What people wrote in other languages than English is put into English first (`cr_english`).
 
 A rater sees the task and one answer and not whose it is. For sense it counts only where it says yes to people's own answers more often than to
 spoilt ones: people's answers to another question of that kind, and for stories and poems also what is put together from pieces of several.
@@ -25,7 +26,7 @@ import random
 import re
 import statistics
 import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from itertools import combinations
 from pathlib import Path
 
@@ -44,6 +45,12 @@ from brain.calc.creative.words import tokens
 ENGINE = {  # our kinds by the command that answers them
     "things that are so": "so", "how it goes on": "next", "what if": "whatif", "questions": "ask", "why": "why", "designs": "improve", "stories": "story", "poems": "poem",
 }
+NEW = {  # and those of the seventeenth round
+    "what to find out": "research", "how to test it": "experiment", "what to do": "solve", "two things for a goal": "combine", "nicknames": "nick", "titles of a plot": "title",
+    "words for a feeling": "feeling", "another view": "bright", "feelings": "feels", "moving people": "evoke", "trials": "feelings",
+}
+MORE = {f"{kind}, {language}": command for kind, command in (("what if", "whatif"), ("what to do", "solve")) for language in ("English", "German", "Italian", "Russian") if f"{kind}, {language}" in cr_kinds.KINDS}
+PARTS = {"built": (ENGINE, False), "once": (ENGINE, True), "new": (NEW, False), "again": (NEW | MORE, True)}  # which kinds are asked, and which part of their questions
 OWN, PEOPLE, SPOILT, FIRST = 10, 30, 10, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
 PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there
 FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
@@ -77,22 +84,38 @@ def spoilt(kind: str, question: str, some: Sequence[cr_kinds.Said], others: Sequ
     return [*moved[: SPOILT // 2], *mixed[: SPOILT - len(moved[: SPOILT // 2])]] if mixed else moved
 
 
-def drawn(part: str) -> list[dict]:
-    """Every line with its kind, question, answer and whose it is."""
-    rng, out, m = random.Random(f"kinds {part}"), [], memory()
-    for kind, command in ENGINE.items():
-        questions = cr_kinds.questions(kind, part == "once")
-        by = {q: [x for x in cr_kinds.said(kind, part == "once") if x.question == q] for q in questions}
+def of_people(part: str) -> Iterator[tuple[str, str, list[cr_kinds.Said], list[tuple[str, str]]]]:
+    """By question what people answered and the same spoilt, both drawn by chance and as they stand there: the kind, the question, the answers."""
+    rng = random.Random(f"kinds {part}")
+    engine, confirm = PARTS[part]
+    for kind in engine:
+        questions = [q for q in cr_kinds.questions(kind, confirm) if cr_kinds.asked(kind, q) is not None]
+        by = {q: [x for x in cr_kinds.said(kind, confirm) if x.question == q] for q in questions}
         for q in questions:
             asked = "anything you like" if kind == "poems" and q == FREE else q
             some = rng.sample(by[q], min(PEOPLE, len(by[q])))
-            out += [{"kind": kind, "question": asked, "answer": x.answer, "whose": "people", "mark": x.mark} for x in some]
-            out += [{"kind": kind, "question": p, "answer": a, "whose": "spoilt"} for p, a in spoilt(kind, asked, some, [p for p in questions if p != q], rng)]
-            for cue in THEMES if kind == "poems" and q == FREE else (q,):
-                for whose, many, cut in (("thinker", OWN, ()), ("first", FIRST, ("judge", "value"))):
-                    said = imagine(m, command, cue, IDEAL[command], enough=many, cut=cut)
-                    out += [{"kind": kind, "question": asked, "answer": laid(kind, a.text), "whose": whose, "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
-            print(kind, "|", q[:60], "|", len(some), "of people,", sum(x["whose"] == "thinker" and x["question"] == asked and x["kind"] == kind for x in out), "of the thinker", flush=True)
+            yield kind, q, some, spoilt(kind, asked, some, [p for p in questions if p != q], rng)
+
+
+def foreign(part: str) -> list[tuple[str, str, str]]:
+    """The answers of the round that are not in English yet, with their kind and question."""
+    said = ((kind, q, a) for kind, q, some, bad in of_people(part) for a in (*(x.answer for x in some), *(a for _, a in bad)))
+    return sorted({x for x in said if cr_kinds.in_english(x[0], x[2]) is None})
+
+
+def drawn(part: str) -> list[dict]:
+    """Every line with its kind, question, answer and whose it is, all in English."""
+    out, m = [], memory()
+    for kind, q, some, bad in of_people(part):
+        name, command = cr_kinds.OF[kind], PARTS[part][0][kind]
+        asked = "anything you like" if kind == "poems" and q == FREE else cr_kinds.asked(kind, q)
+        out += [{"kind": name, "question": asked, "answer": cr_kinds.in_english(kind, x.answer), "whose": "people", "mark": x.mark} for x in some]
+        out += [{"kind": name, "question": cr_kinds.asked(kind, p), "answer": cr_kinds.in_english(kind, a), "whose": "spoilt"} for p, a in bad]
+        for cue in THEMES if kind == "poems" and q == FREE else (asked,):
+            for whose, many, cut in (("thinker", OWN, ()), ("first", FIRST, ("judge", "value"))):
+                said = imagine(m, command, cue, IDEAL[command], enough=many, cut=cut)
+                out += [{"kind": name, "question": asked, "answer": laid(kind, a.text), "whose": whose, "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
+        print(kind, "|", asked[:60], "|", len(some), "of people,", sum(x["whose"] == "thinker" and x["question"] == asked and x["kind"] == name for x in out), "of the thinker", flush=True)
     return out
 
 
@@ -222,7 +245,7 @@ def measure(part: str) -> dict:
     lines = json.loads((to / "key.json").read_text(encoding="utf-8"))
     sense, original = ({p.name.split(".", 1)[1].removesuffix(".json"): marks(p) for p in sorted(to.glob(f"{what}.*.json"))} for what in ("sense", "original"))
     out: dict = {}
-    for name in ENGINE:
+    for name in dict.fromkeys(cr_kinds.OF[kind] for kind in PARTS[part][0]):
         kind = Kind([x for x in lines if x["kind"] == name])
         own = [x for x in kind.lines if x["whose"] == "thinker"]
         if not own:
@@ -287,8 +310,11 @@ def agree(rows: list[tuple[float, float, str]]) -> list[float] | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("do", choices=("draw", "read"))
-    parser.add_argument("part", choices=("built", "once"))
+    parser.add_argument("part", choices=tuple(PARTS))
     args = parser.parse_args()
+    if args.do == "draw" and (some := foreign(args.part)):
+        print(f"{len(some)} answers are not in English yet: python bench/cr_english.py MODEL.gguf {args.part}")
+        return 1
     if args.do == "draw":
         save(args.part)
         return 0

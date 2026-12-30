@@ -46,7 +46,14 @@ KINDS = {  # by our name what the collection calls it, the language, and the par
     "moving people": ("Evoking Emotional Responses from People", "german", 0.4),
     "trials": ("Emotional Trials", "german", 0.4),
     "drawings": ("Drawing from Incomplete Shapes", "NoLanguage", 0.4),
+    "what if, English": ("Consequences", "English", 0.0),  # these are only read, in the seventeenth round
+    "what if, German": ("Consequences", "german", 0.0),
+    "what if, Russian": ("Consequences", "russian", 0.0),
+    "what to do, German": ("Real-Life Creative Problem Solving", "german", 0.0),
+    "what to do, Italian": ("Real-Life Creative Problem Solving", "italian", 0.0),
+    "what to do, Russian": ("Real-Life Creative Problem Solving", "russian", 0.0),
 }
+OF = {kind: kind.partition(",")[0] for kind in KINDS}  # the kind it belongs to, whatever the language
 FEWEST = 40  # answers a question has to have
 NO_TEXT = ("NA",)  # drawings that nobody knows the beginning of
 
@@ -82,13 +89,37 @@ def answer(messages: list[dict]) -> str:
 def questions(kind: str, confirm: bool) -> list[str]:
     """The questions of the part."""
     every = sorted(rows()[kind])
-    built = set(random.Random(f"sixteenth {kind}").sample(every, max(1, round(KINDS[kind][2] * len(every)))))
+    built = set(random.Random(f"sixteenth {kind}").sample(every, max(1, round(KINDS[kind][2] * len(every))) if KINDS[kind][2] else 0))
     return [q for q in every if (q not in built) == confirm]
 
 
 def said(kind: str, confirm: bool) -> Iterator[Said]:
     for question in questions(kind, confirm):
         yield from rows()[kind][question]
+
+
+@lru_cache(maxsize=1)
+def wordings() -> dict[str, dict[str, str | None]]:
+    """By kind and a piece of the question how it is put here: in English, by hand; "" where it stands so already, None where it is left out."""
+    path = cr_data.SRC / "english" / "questions.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def asked(kind: str, question: str) -> str | None:
+    """The question in English, or None where it is not asked."""
+    put = next((english for piece, english in wordings().get(kind, {}).items() if piece in question), "")
+    return question if put == "" else put
+
+
+@lru_cache(maxsize=1)
+def translated() -> dict[str, str]:
+    path = cr_data.SRC / "english" / "answers.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def in_english(kind: str, answer: str) -> str | None:
+    """What the person wrote, in English: as `cr_english` had it translated, or None where that has not been done yet."""
+    return answer if KINDS[kind][1].lower() == "english" else translated().get(f"{KINDS[kind][1]} {answer}")
 
 
 def main() -> int:
