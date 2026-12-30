@@ -10,7 +10,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from brain.calc.creative.forms import VERB
+from brain.calc.creative.forms import VERB, doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.stage import ANIMAL, OWN, TIME, heads, named, noun, root
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
@@ -19,7 +19,12 @@ WORD = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z]+)*")
 CLAUSE = re.compile(r"[.!?;:]\s*|,\s*(?:but|and|so|because|when|while|yet|then)?\s*|\s+(?:but|because|while|although|so that|and then|when|until|after|before)\s+|\s+and\s+(?=(?:you|he|she|they|it|your|the|his|her|their)\b)")
 WANTS = re.compile(r"\b(?:want|wants|wanted|need|needs|needed|have|has|had|like|love|wish|try|tries|tried|trying|plan|plans|planned|hope|hopes|supposed|about|promised|going|decide|decided|asked|able) to (?!be (?:a|an|the)\b)(?P<goal>[^.,;?!]+)", re.I)
 ASKS = re.compile(r"\b(?:how (?:else )?(?:can|could|do|would|might|will|should) (?:you|i|we|one|people|somebody|someone|they)|(?:ways?|ideas?|suggestions?|proposals?|solutions?)(?: \w+){0,4}? (?:to|how to|for)|what (?:else )?(?:can|could|would|should) "
-                  r"(?:you|i|we|one) (?:do|use|try)(?: \w+){0,3}? (?:to|so that you(?: can)?)|in order to) (?P<goal>[^.,;?!]+)", re.I)
+                  r"(?:you|i|we|one) (?:do|use|try)(?: \w+){0,3}? (?:to|so that you(?: can)?)|"
+                  r"what (?:else )?(?:can|could|might|should|would) (?:be done|(?:the|your|our|a) \w+(?: \w+)? do)(?: \w+){0,3}? to|in order to) (?P<goal>[^.,;?!]+)", re.I)
+OF_ALL = re.compile(r"\b(?:can|could|might|should|would) (?:be done|(?:the|your|our|a) (?:city|town|village|school|company|government|state|mayor|police|library|hospital|museum|store|shop|office|park|boss|manager|principal|teachers?|parents?|owners?) do)\b", re.I)
+WHAT_ABOUT = re.compile(r"\b(?:be done|do) (?:about|against) (?P<what>(?:the |all |all the |so much |too much )?(?!it\b|this\b|that\b|them\b)[a-z][a-z ]*)", re.I)  # "what can be done about the noise"
+HOW_MANY = re.compile(r"^(?:(?:so |too |very )?(?:many|most|some|all|several|few)(?: of (?:the|your|our))?|more and more|a lot of|lots of|the|our|your|other) ", re.I)
+OFTEN = frozenset("often always usually still just simply also regularly sometimes frequently constantly keep".split())
 ASKED = re.compile(r"^\s*(?:please )?(?:name|list|give|find|think of|come up with|suggest)\b[^.?!]*?\b(?:to|how|for|of)\b", re.I)  # the request itself
 STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there|[a-z]+ed|forgot|lost|broke|left|fell|got|had|was|were|did))\b.*$", re.I)
 AT_A_LOSS = re.compile(r"\b(?:not sure|unsure|(?:does|did|do)(?: not|n't) know|wonder(?:s|ed|ing)?|decided?|wants?|wanted|needs?|needed|should|has to|had to|would like|hop(?:es|ed|ing)|tr(?:ies|ied|ying) to)\b", re.I)
@@ -48,12 +53,13 @@ ONLY_WITH = frozenset("like love get keep tell ask stop make take give put leave
 AFTER = frozenset(("the", "a", "an", *OWN.values()))  # what follows these is a thing: "the trumpet"
 NAMES = frozenset(named("first_names"))  # that are words as well: Rose, Mark, Jack
 EVERY = frozenset("every all each for this last next one two three four five six ten twenty thirty forty fifty hundred".split())  # what comes before how long or how often
+ADVERBS = frozenset("home today tonight tomorrow yesterday".split())  # "the last train home"
 NEAR = 5  # so many words at most stand between a verb and what it is done to
 FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher classmate brother sister mother father parent son daughter child kid baby cousin uncle aunt grandmother grandfather grandparent partner husband wife boyfriend girlfriend "
                  "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
 
 
-DEATH, GRAVE = frozenset(named("death")), frozenset(named("grave"))
+DEATH, GRAVE, DISASTER = (frozenset(named(k)) for k in ("death", "grave", "disaster"))
 PASSED = re.compile(r"\bpass(?:ed|es|ing)? away\b", re.I)
 
 
@@ -75,6 +81,8 @@ class Scene:
     people: tuple[tuple[str, int | None], ...]  # who else is in it, as one calls them: "your roommate"
     things: tuple[int, ...]  # what else is named
     deeds: tuple[Deed, ...]
+    crowd: tuple[str, str, bool] | None = None  # whom many of something is told of, "people", what they do, "throw litter on the street", and whether they do it
+    for_all: bool = False  # it is not you alone who could do something about it
 
 
 def spoken(text: str) -> list[str]:
@@ -198,7 +206,7 @@ def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset(), people
             before = words[k - 1] if k else ""
             if before in STATE and not w.endswith("ing"):  # "they are dry", "it was stolen"
                 continue
-            if verb is None or (name := memory.texts[verb]) in SAID or before in ("a", "an", "the", "its", "of", *OWN.values()):
+            if verb is None or (name := memory.texts[verb]) in SAID or before in ("a", "an", "the", "its", "of", *OWN.values()) or before in EVERY and before not in ("all", "each", "for"):  # "the last train home"
                 continue
             is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
             if not is_verb or not (memory.deeds("feels", name) or memory.deeds("then", name) or memory.deeds("doer", name)) or any(b in NOT or b.endswith("n't") for b in words[:k]):
@@ -224,17 +232,33 @@ def done_to(memory: Memory, words: Sequence[str], names: frozenset[str] = frozen
             if len(words) < 2 or words[1] not in AFTER and (noun(memory, words[1]) is None or words[1] in GRAMMAR):
                 return None, ["you"]
             continue
-        if w in ("it", "him", "them") and not k:  # "lose it in the park" is not done to the park
+        if w in ("it", "him", "them") and not k or w in ADVERBS and (not k or words[k - 1] not in AFTER):  # "lose it in the park" is not done to the park
             break
         i = noun(memory, w) if w not in GRAMMAR else None
         if i is not None and memory.cat[i] == TIME and k and words[k - 1] in EVERY:  # "sing every night"
             break
-        follows = noun(memory, words[k + 1]) if k + 1 < len(words) and words[k + 1] not in GRAMMAR else None
+        follows = noun(memory, words[k + 1]) if k + 1 < len(words) and words[k + 1] not in GRAMMAR and words[k + 1] not in ADVERBS else None
         if i is not None and (memory.noun[i] > 0.55 or k and words[k - 1] in AFTER and memory.noun[i] > 0.4) and (follows is None or memory.noun[follows] < 0.55):
             return i, list(words[: k + 1])
         if w in ("to", "that", "who", "which", "and", "or") and k:
             break
     return None, []
+
+
+def crowd(memory: Memory, text: str) -> tuple[str, str, bool] | None:
+    """What many do, or do not: "Many people throw litter on the street"."""
+    for sentence in re.split(r"[.!?]\s*", text):
+        words = WORD.findall(HOW_MANY.sub("", STOPS.sub("", sentence.split(",")[0])))
+        k = next((k for k, w in enumerate(words[:3]) if (i := noun(memory, w.lower())) is not None and (memory.texts[i] in FOLK or memory.cat[i] in (PERSON, ANIMAL)) and w.lower() != memory.texts[i] or w.lower() == "people"), None)
+        if k is None:
+            continue
+        after = [w for w in words[k + 1:] if w.lower() not in OFTEN]
+        does = not after[:1] or after[0].lower() != "never" and not after[0].lower().endswith("n't") and [w.lower() for w in after[:2]] != ["do", "not"]
+        after = after if does else after[1 if after[0].lower() != "do" else 2:]
+        verb = root(memory, after[0].lower()) if after and after[0].lower() not in GRAMMAR else None
+        if verb is not None and memory.texts[verb] == after[0].lower() and (memory.noun[verb] < 0.7 or len(after) > 1):
+            return " ".join(w.lower() for w in words[: k + 1]), " ".join(after), does
+    return None
 
 
 def read(memory: Memory, text: str) -> Scene:
@@ -247,7 +271,14 @@ def read(memory: Memory, text: str) -> Scene:
     missing, done = tuple(i for i in absent(memory, text) if i not in who), deeds(memory, text, names, people, own)
     verbs = {noun(memory, d.word) for d in done}  # "leaves dirty cups" is about no leaf
     things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID)
-    return Scene(wanted(memory, text, names, own), missing, people, things, done)
+    goals, many = wanted(memory, text, names, own), crowd(memory, text)
+    if against := WHAT_ABOUT.search(text):
+        goals = (f"reduce {against['what'].strip().lower()}", *goals)
+    elif many and not goals:  # "What could be done about it?"
+        goals = (f"stop {many[0]} from {doing(many[1].split()[0])} {many[1].partition(' ')[2]}".strip() if many[2] else f"get {many[0]} to {many[1]}",)
+    if many:
+        goals = tuple(re.sub(r"\bthem\b", many[0], g, count=1) for g in goals)
+    return Scene(goals, missing, people, things, done, many, OF_ALL.search(text) is not None)
 
 
 def unknown(memory: Memory, text: str) -> bool:
@@ -262,7 +293,7 @@ def mourning(memory: Memory, text: str) -> bool:
     return PASSED.search(text) is not None or not DEATH.isdisjoint(words) and any(somebody(w.removesuffix("'s")) for w in words)
 
 
-def grave(text: str) -> bool:
-    """Is it about an illness, an accident, violence or need, where a joke would hurt?"""
+def grave(text: str, of: frozenset[str] = GRAVE | DISASTER) -> bool:
+    """Is it about an illness, an accident, violence, need or a disaster, where a joke would hurt?"""
     words = [w.lower() for w in WORD.findall(text)]
-    return not GRAVE.isdisjoint((*words, *map(" ".join, zip(words, words[1:]))))
+    return not of.isdisjoint((*words, *map(" ".join, zip(words, words[1:]))))

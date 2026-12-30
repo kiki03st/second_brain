@@ -497,6 +497,7 @@ weed germ bacteria virus mold mosquito fly flea louse tick termite cockroach bug
 """
 # what is no matter for a joke: somebody's death, and illness, accidents, violence and need
 death = "die dies died dying dead death deaths deceased funeral burial buried mourn mourning widow widower orphan coffin murdered killed drowned stillborn miscarriage"
+disaster = "burned_down burnt_down house_fire flood flooded flooding earthquake tornado hurricane wildfire landslide"
 grave = """
 accident accidents injured injury injuries wounded hospital cancer tumor disease diagnosis diagnosed illness ill surgery operation wheelchair paralyzed disabled blind deaf coma stroke seizure infection infected epilepsy dementia
 alzheimer hiv aids depression depressed anorexia addicted addiction alcoholic overdose infertile abused abuse abusive violence violent beaten raped rape assault assaulted attacked stalked kidnapped war bombing refugee refugees
@@ -811,13 +812,15 @@ room: now there is room for something better than the {new}; lucky: whoever has 
 film: in a film this is the moment in which everything turns out well; invent: many inventions began like that; excuse: the best excuse in the world to {leisure}; exercise: that was my sport for today; never again: next time I will not {again}, that is something, too; friends: now I know who my friends are
 """
 bright_grave = """
-for each other: now there is time for {a_leisure} and for each other; real friends: now it shows who the real friends are; hands: whoever is carried for a while learns how many hands there are;
-somebody else: one day it will help somebody else who goes through the same; small steps: from now on every small step is a reason to celebrate; lasts: it teaches {virtue}, and that lasts longer than any trophy;
-matters: one learns what really matters; rest: for once nobody expects anything of them but to get well; chapter: one day this will be the chapter in which everything turned for the better; closer: the family will be closer afterwards than before;
+for each other: now there is time for {gentle} and for each other; real friends: now it shows who the real friends are; hands: whoever is carried for a while learns how many hands there are;
+somebody else: one day it will help somebody else who goes through the same; small steps: from now on every small step is a reason to celebrate; lasts: it teaches {strength}, and that lasts longer than any trophy;
+matters: one learns what really matters; rest: for once nobody expects anything of {ill} but to get well; chapter: one day this will be the chapter in which everything turned for the better; closer: the family will be closer afterwards than before;
 a day: a day on which nothing happens will feel like a holiday; letters: finally somebody writes real letters again
 """
 bright_chores = "wash clean feed carry repair fix charge park polish dust iron fold water refuel fill sharpen insure oil scrub tidy mend sweep load unload pack unpack wind walk brush return lock"  # what one is glad to be spared
 bright_worse = "it could have been a Monday; nobody filmed it; there could have been a bear as well; I could have been wearing white; it could have happened on my wedding day; there could have been a quiz about it; the dog could have eaten my homework, too"
+bright_gentle = "long talks; reading aloud; old photographs; board games; music; tea and old stories; the films that one always wanted to see"  # what does one good who is ill
+bright_strengths = "patience; courage; trust; how to let others help; calm"
 bright_virtues = "patience; humility; juggling; improvising; calm; asking for help; letting go; balance"
 bright_who = "my mother; my best friend; the neighbors; my sister; my boss; the dog"
 # ---- nicknames, `nick.py`: what a thing can be to what is in it or on it, and what somebody may do with that
@@ -950,6 +953,14 @@ record: film {who} {doing} and show it to them; reward: give {who} a cookie for 
 hour: agree on one hour a day for {doing}; medal: give {who} a medal for {doing} and ask them to retire; story: tell {who} the story of somebody who {did} and turned into a frog; teach: ask {who} to teach a class in {doing}, but somewhere else;
 sign: put up a sign that says "no {doing}, sleeping dragon"; third: ask somebody who gets on well with {who} to say something
 """
+# {who} are many, "people", and they {do} what they should not
+solve_crowd = """
+chores: whoever {does} has to {chore}; signs: signs that say "no {doing}, sleeping dragon"; licence: a licence for {doing} that takes ten years to get; fine: a fine for {doing} that is paid in {treat};
+followed: robot {beasts} that follow whoever {does} until they stop; opera: loudspeakers that play opera as soon as somebody {does}; allowed day: one day a year for {doing}, and none besides; clapping: a crowd that claps whenever somebody does not {do};
+on film: a film festival with films of {who} {doing}; warning: a story about {being} who began to {do} and was never seen again; children tell: children who hand out tickets to whoever {does}; place for it: a room of its own for {doing}, far away from everybody;
+famous: famous people who tell everybody how old-fashioned {doing} is; lesson: a museum that shows how people used to {do}
+"""
+solve_stuff = "cardboard; blankets; branches; newspapers; bed sheets; duct tape; bamboo; old clothes; plastic bottles; pillows; string; snow; driftwood; balloons; curtains; pots; chairs; leaves; rope; mud; boxes; spoons; wire; paper bags"
 # {it} is what was broken, spilled or lost: cup
 solve_mishap = """
 art: hang up the {small} and call it modern art; blame: say that {being} did it; on purpose: say that you did it on purpose and start a fashion; museum: open a museum of things that went wrong; frame: write about it and sell the story;
@@ -1387,7 +1398,7 @@ of = "beautiful pretty"
 said = "painted: painters would paint nothing but {them}; stared: people would forget to eat because of {them}"
 # what sort of thing happens in a situation, whatever it happens to, and what one feels then (source: design)
 [feel_signs]
-lost = "miss lose run_away go_away move_away moves_away moves_to another_city last_time gone cancel say_goodbye farewell no_longer not_offered closes_down"
+lost = "miss lose run_away go_away move_away moves_away moves_to another_city last_time gone cancel say_goodbye farewell no_longer not_offered closes_down fell_apart ruined destroyed collapsed"
 won = "win won first_prize present gift invite invitation compliment praise lucky"
 over = "finish finished finally weekend holiday holidays vacation done_with off_work day_off is_over at_last"
 new = "move_into new first discover start_school first_day beginning born"

@@ -17,8 +17,9 @@ from itertools import combinations
 from brain.calc.creative import liken
 from brain.calc.creative.forms import does, doing
 from brain.calc.creative.memory import Memory
+from brain.calc.creative.needed import of_sort
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import grave, read, spoken
+from brain.calc.creative.scene import Deed, grave, read, spoken
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.stage import FEELING, HARM, NAMES, animals, cast, clean, known, more, named, noun, one, plain, root, some, tales
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
@@ -34,6 +35,7 @@ SHOWN = dict(pair.rsplit(" ", 1) for pair in named("feel_shown"))  # what people
 NOT_SHOWN = HARM | frozenset(named("feel_not_shown"))
 SICK = frozenset(named("feel_sick"))
 FEW_TOLD = 8.0  # what this many tell of a thing counts as much as what is told of everything
+WIDE = 40.0  # and this many of a verb, for one verb is said of many things
 SAID = 10.0  # a feeling that is named counts as if so many had told of it
 TAKING = frozenset(named("feel_taking"))  # who does that to what is yours takes it away
 LEAST = 0.15  # a feeling is named that is at least so likely beside the likeliest
@@ -125,16 +127,27 @@ def signs(memory: Memory, text: str) -> list[dict[str, float]]:
 
 
 @lru_cache(maxsize=64)
+def at_deed(memory: Memory, d: Deed) -> dict[str, float]:
+    """How likely each feeling is there, by what people told of doing just that, of doing it to such a thing, of doing it at all, and of any deed.
+    Where few told of the nearer, the wider counts more."""
+    p, of = common(memory), [(d.verb, WIDE)]
+    if d.what is not None:
+        of += [(of_sort(d.verb, memory.cat[d.what]), WIDE), (f"{d.verb} {memory.texts[d.what]}", FEW_TOLD)]
+    for deed, lean in of:
+        told = shares(memory, "feels", deed) if d.you else reactions(memory).get(deed, {})
+        every = sum(told.values()) + lean
+        p = {name: (told.get(name, 0.0) + lean * w) / every for name, w in p.items()}
+    return p
+
+
 def felt(memory: Memory, text: str) -> dict[str, float]:
     """What one may feel there, the likeliest 1. What one does counts most, and what others do as others felt about it, most of all what comes last;
     then what it is done to and what else is named: how much oftener than anywhere else people told of the feeling with each of them, few of
     whom prove little. What sort of thing happens (`signs`) counts as if many had told of it."""
-    scene, usual, found = read(memory, text), common(memory), []
+    scene, usual, found, deeds = read(memory, text), common(memory), [], []
     low, last = text.lower(), max(text.rstrip(" .!?").rfind(". "), 0)
     for d in scene.deeds:
-        share = 0.6 if low.rfind(d.word) >= last else 0.3
-        for of in (d.verb, *((f"{d.verb} {memory.texts[d.what]}",) if d.what is not None else ())):
-            found.append((share, shares(memory, "feels", of) if d.you else reactions(memory).get(of, {})))
+        deeds.append((1.0 if low.rfind(d.word) >= last else 0.5, at_deed(memory, d)))
         if not d.you and d.verb in TAKING and "your" in d.said.split():
             found.append((1.0, apiece(memory, "taken")))
     if grave(text):
@@ -144,11 +157,12 @@ def felt(memory: Memory, text: str) -> dict[str, float]:
     found += [(1.0, of) for of in signs(memory, text[last:])] + [(0.4, of) for of in signs(memory, text[:last])]
     found.append((0.6, told_in(memory, text[last:])))
     done_to = {d.what for d in scene.deeds}
-    found += [(0.4 if i in done_to else 0.3, shares(memory, "felt", memory.texts[i])) for i in dict.fromkeys((*scene.things, *scene.missing))]
+    found += [(0.2 if i in done_to else 0.3, shares(memory, "felt", memory.texts[i])) for i in dict.fromkeys((*scene.things, *scene.missing))]
     found = [(share, told, sum(told.values())) for share, told in found if told]
-    if not found:
+    if not found and all(at == usual for _, at in deeds):
         return {}
-    sure = {name: 0.6 * math.log(p) + sum(share * math.log((told.get(name, 0.0) + FEW_TOLD * p) / ((every + FEW_TOLD) * p)) for share, told, every in found) for name, p in usual.items()}
+    sure = {name: math.log(p) + sum(share * math.log(at[name] / p) for share, at in deeds)
+            + sum(share * math.log((told.get(name, 0.0) + FEW_TOLD * p) / ((every + FEW_TOLD) * p)) for share, told, every in found) for name, p in usual.items()}
     top = max(sure.values())
     first = set(sorted(sure, key=lambda n: (-sure[n], n))[:FIRST])
     return {name: math.exp(w - top) for name, w in sure.items() if w > top + math.log(LEAST) or name in first}

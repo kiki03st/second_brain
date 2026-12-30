@@ -6,9 +6,9 @@ import re
 
 import pytest
 
-from brain.calc.creative import bright, combine, feel, kinds, nick, scene, slots, stage, study, title
+from brain.calc.creative import bright, combine, feel, kinds, needed, nick, phrases, scene, slots, stage, study, title
 from brain.calc.creative.forms import american
-from brain.calc.creative.memory import Memory
+from brain.calc.creative.memory import Memory, blob, unit
 from brain.calc.creative.words import UNSAID
 
 KNOWN = [  # what people need things for, do after a deed, and how it feels
@@ -27,8 +27,6 @@ KINDS = {  # a question of each kind that the small world knows something of
 
 @pytest.fixture
 def world(world_file, alter):
-    from brain.calc.creative.memory import blob, unit
-
     words = [("insert into word (text, noun, cat, freq, conc, vec) values (?, ?, ?, 3.5, ?, ?)", (w, noun, cat, 2.0 if cat in (0, 12) else 4.0, blob(unit(list(map(float, v)))))) for w, (noun, cat, v) in FEELINGS.items()]
     return Memory(alter(world_file, *words, *(("insert into deed values (?, ?, ?, ?)", row) for row in KNOWN)))
 
@@ -55,12 +53,53 @@ def said(got):
     ("Rose stole a kite.", (), [], ["Rose"], [("steal a kite", False, False)]),
     ("How could you open the closet without a teapot?", ("open the closet",), ["teapot"], [], None),
     ("You stole it in the desert.", (), [], [], [("steal", True, False)]),
+    ("You stole the last raft home.", (), [], [], [("steal the last raft", True, False)]),
 ])
 def test_a_situation_is_read_as_who_wants_does_and_lacks_what(world, text, goals, missing, people, deeds):
     got = scene.read(world, text)
     assert got.goals == goals and [world.texts[i] for i in got.missing] == missing and [name for name, _ in got.people] == people
     if deeds is not None:
         assert [(d.said, d.you, d.often) for d in got.deeds] == deeds
+
+
+@pytest.mark.parametrize("text, crowd, goals, for_all", [
+    ("Many nurses open the umbrella in the castle. What could be done about it?", ("nurses", "open the umbrella in the castle", True), ("stop nurses from opening the umbrella in the castle",), True),
+    ("Some of the nurses never open the umbrella. What can be done about it?", ("nurses", "open the umbrella", False), ("get nurses to open the umbrella",), True),
+    ("Most cats do not sleep in the closet, although it is warm. What could the city do?", ("cats", "sleep in the closet", False), ("get cats to sleep in the closet",), True),
+    ("What could be done against the nightmares?", None, ("reduce the nightmares",), True),
+    ("Cats often howl. How can you get them to sleep?", ("cats", "howl", True), ("get cats to sleep",), False),
+    ("Your umbrella is broken. What can you do?", None, (), False),
+])
+def test_what_many_do_and_what_all_could_do_about_it_is_read(world, text, crowd, goals, for_all):
+    got = scene.read(world, text)
+    assert (got.crowd, got.goals, got.for_all) == (crowd, goals, for_all)
+
+
+def test_what_all_could_do_is_no_advice_to_one(world):
+    got = made(world, "solve", "Many nurses steal honey. What could be done about it?")
+    by_crowd = {way for way, _ in slots.frames("solve_crowd")}
+    assert set(got) & by_crowd and all(way in by_crowd or way.startswith("goal ") for way in got), set(got) - by_crowd
+    assert any("nurses" in t and "steal" in t for t in said(got))
+    assert not set(made(world, "solve", "You want to sleep, but the nurse steals your honey. What can you do?")) & by_crowd
+
+
+def test_what_is_taken_over_from_another_kind_is_judged_as_it_is_there(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("improve", "sense"): {"": 2.0}, ("solve", "sense"): {"": -2.0}})
+    of = lambda way: phrases.weighed(world, "solve", "sense", phrases.Made("sleep", way, (), 1.0, {}))
+    assert of("goal reward") == phrases.weighed(world, "improve", "sense", phrases.Made("sleep", "goal reward", (), 1.0, {})) > 0.5 > of("reward")
+
+
+def test_what_comes_after_a_deed_is_known_from_the_same_deed_done_to_another_thing(world_file, alter):
+    rows = [("then", "steal #6", "look for the #", 5), ("then", "steal #6", "buy a #", 5), ("then", "steal #6", "count the #s", 5), ("then", "steal #6", "buy umbrella", 5), ("then", "steal", "ride to the moon", 5), ("then", "open", "sleep", 5)]
+    small = Memory(alter(world_file, *(("insert into deed values (?, ?, ?, ?)", row) for row in rows)))
+    got = {b.act for b in needed.beside(small, "then", "steal", "umbrella")}
+    assert got == {"look for the umbrella", "buy an umbrella", "count the umbrellas"}  # nothing that is told of any theft where there is something nearer
+    assert {b.act for b in needed.beside(small, "then", "steal", "honey")} == {"ride to the moon"}  # honey is of another sort
+
+
+@pytest.mark.parametrize("act, so", [("fold umbrella", True), ("fold the umbrella", False), ("open the king's umbrella", False), ("travel by raft", False), ("go to bed", False), ("ride the bicycle to castle", True), ("steal honey", False)])
+def test_one_of_something_is_not_said_without_saying_which(world, act, so):
+    assert needed.bare(world, act) is so
 
 
 def test_who_is_told_of_is_no_thing_that_is_there(world):
@@ -102,7 +141,8 @@ def test_every_place_of_a_frame_is_filled_by_its_maker():
         "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
         "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
         "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
-        "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"},
+        "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"}, "solve_crowd": {"who", "do", "does", "doing", "chore", "treat", "beasts", "being"},
+        "bright_grave": {"gentle", "strength", "ill"},
     }
     for key, known in places.items():
         table = slots.frames(key)
@@ -205,9 +245,15 @@ def test_what_one_feels_there_is_what_people_name_oftener_there_than_elsewhere(w
     assert feel.felt(world, "zzz qqq") == {} == feel.felt(world, "You whisper.")
 
 
-def test_what_means_the_same_is_one_feeling(world_file, alter):
-    from brain.calc.creative.memory import blob, unit
+def test_where_few_told_of_the_very_deed_the_wider_counts_more(world_file, alter):
+    names = [("insert into word (text, noun, cat, freq, conc, vec) values (?, 0, 0, 3.5, 2.0, ?)", (w, blob(unit([1.0, k, 1.0, 0.0, 0.0])))) for k, w in enumerate(("happy", "guilty", "nervous"), 1)]
+    told = [("feels", "ride", "happy", 20), ("feels", "steal", "nervous", 60), ("feels", "steal", "guilty", 40), ("feels", "steal #6", "guilty", 60), ("feels", "steal umbrella", "happy", 1), ("feels", "steal bicycle", "happy", 80)]
+    small = Memory(alter(world_file, *names, *(("insert into deed values (?, ?, ?, ?)", row) for row in told)))
+    first = lambda text: max(got := feel.felt(small, text), key=got.get)
+    assert first("You steal honey.") == "nervous" and first("You steal an umbrella.") == "guilty" and first("You steal a bicycle.") == "happy"
 
+
+def test_what_means_the_same_is_one_feeling(world_file, alter):
     words = [("insert into word (text, noun, cat, freq, conc, vec) values (?, ?, ?, 3.5, 2.0, ?)", (w, noun, cat, blob(unit([1.0, 0, 0, 0, k + 1.0])))) for k, (w, noun, cat) in enumerate((("sad", 0, 0), ("sadness", 1, 12), ("happy", 0, 0), ("happiness", 1, 12)))]
     memory = Memory(alter(world_file, *words, *(("insert into deed values ('feels', ?, ?, ?)", row) for row in (("steal", "upset", 5), ("steal", "unhappy", 2), ("ride", "glad", 9)))))
     assert feel.shares(memory, "feels", "steal") == {"sad": 7.0} and feel.common(memory) == {"sad": 7 / 16, "happy": 9 / 16}
@@ -219,7 +265,7 @@ def test_somebody_dead_is_told_from_a_phone_that_died(world, text, dead):
     assert scene.mourning(world, text) is dead
 
 
-@pytest.mark.parametrize("text, so", [("Your sister is in the hospital.", True), ("Your mother has cancer.", True), ("The king had a heart attack.", True), ("Your heart is with the king.", False), ("You missed the train.", False)])
+@pytest.mark.parametrize("text, so", [("Your sister is in the hospital.", True), ("Your mother has cancer.", True), ("The king had a heart attack.", True), ("Your heart is with the king.", False), ("You missed the train.", False), ("Your house burned down.", True)])
 def test_what_is_no_matter_for_a_joke_is_known(text, so):
     assert scene.grave(text) is so
 
@@ -229,6 +275,8 @@ def test_the_good_side_of_something_grave_is_told_gently(world):
     got = made(world, "bright", "The nurse had an accident with your bicycle in the desert.")
     assert got and set(got) <= ways and not ways & {way for way, _ in bright.FRAMES}
     assert not set(made(world, "bright", "The nurse stole your bicycle in the desert.")) & ways
+    burned = made(world, "bright", "The castle burned down in the desert.")
+    assert burned and set(burned) <= ways and {"for each other", "rest"} <= set(got) and not {"for each other", "rest"} & set(burned)  # nobody has to get well
 
 
 def test_a_sentence_about_something_grave_makes_no_joke(world):

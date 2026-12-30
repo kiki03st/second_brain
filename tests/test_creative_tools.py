@@ -444,6 +444,21 @@ def test_a_word_is_what_it_means_first_without_a_capital(wordnet):
     assert dict(m.db.execute("select text, cat from word")) == {"crane": 6, "bach": 18}
 
 
+def test_a_word_is_of_the_sort_that_it_is_nearest_to_in_meaning(wordnet):
+    thing, food, person = (6, "", "a thing"), (13, "", "one eats it"), (18, "", "somebody")
+    of = lambda name, sort: (sort[0], name, sort[1], sort[2])
+    m = wordnet({
+        "01": of("oven", thing), "02": of("kettle", thing), "03": of("lamp", thing), "04": of("bread", food), "05": of("cheese", food), "06": of("soup", food), "07": of("baker", person), "08": of("waiter", person),
+        "09": of("toaster", person), "10": of("toaster", thing), "11": of("cake", thing), "12": of("cake", food), "13": of("salmon", food), "14": of("salmon", (5, "", "it swims")), "15": of("trouser", thing), "16": of("guess", person),
+    }, "oven", "kettle", "lamp", "bread", "cheese", "soup", "baker", "waiter", "toaster", "cake", "salmon", "trouser", "trousers", "guess")
+    meaning = {(1, 0, 0): "oven kettle lamp toaster trouser", (0, 1, 0): "bread cheese soup cake salmon", (0, 0, 1): "baker waiter"}
+    m.db.executemany("update word set vec = ? where text = ?", ((build_creative.blob(build_creative.unit([*map(float, v), 0.1 * k])), w) for v, words in meaning.items() for k, w in enumerate(words.split())))
+    build_creative.sorts(m, None)
+    got = {text: (noun, cat) for text, noun, cat in m.db.execute("select text, noun, cat from word")}
+    assert got["toaster"][1] == 6 and got["cake"][1] == 13  # the dictionary has who proposes a toast first, and a cake of soap
+    assert got["salmon"][1] == 5 and got["trousers"] == (1, 6) and got["guess"][1] == 18  # which it has no meaning for
+
+
 def test_nothing_stands_in_for_what_is_no_thing_to_make(draft, tmp_path, tables):
     ids = draft.ids
     draft.never.add(ids["cup"])  # as if a cup were a kind of person

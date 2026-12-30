@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from brain.calc.creative import uses
-from brain.calc.creative.forms import VERB, doing
+from brain.calc.creative.forms import VERB, an, doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.stage import HARM, THE, countable, counted, known, more, named, noun, one, plain, props, root, some
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID, tokens
@@ -30,6 +30,10 @@ SAID = 3  # so many tell of it, and it is sure
 ITS_OWN = 0.4  # what goes with nearly every deed says nothing of this one
 FAR = 0.15  # what is no nearer to it in meaning is a purpose of something else that has the name
 SMALL = 0.25  # what stands in for a thing has to be so near in meaning
+ALIKE = 0.85  # what is told of the deed done to a thing of the same sort counts so much
+WHICH = THE | frozenset("this that these those each every one no any some another what which".split())
+BARE = frozenset("home school work bed church town class college jail court lunch dinner breakfast supper help trouble place attention care part time advantage".split())  # these are said without "the"
+ONE_OF = re.compile(r"\ban? (\w+)")
 KINDRED = 4  # a deed that begins with the same letters as a thing and is near to it in meaning is what one does with it
 ALSO = 0.55  # a verb so near in meaning to another is served by the same things
 ANY = 0.6  # what is there to do it, whatever to
@@ -209,11 +213,33 @@ def serving(memory: Memory, verb: str, what: str = "", about: tuple[int, ...] = 
 @lru_cache(maxsize=8)
 def shared(memory: Memory, kind: str) -> dict[str, float]:
     """How far each thing people tell with a deed belongs to it and not to any: 0 for what goes with all of them, as that they smile."""
-    of = max(2, *memory.db.execute("select count(distinct a) from deed where kind = ?", (kind,)).fetchone())
-    return {what: 1.0 - math.log(n) / math.log(of) for what, n in memory.db.execute("select b, count(*) from deed where kind = ? group by b", (kind,))}
+    mine = "from deed where kind = ? and instr(a, '#') = 0"  # what is told of a deed done to a train counts for "miss #6" as well
+    of = max(2, *memory.db.execute(f"select count(distinct a) {mine}", (kind,)).fetchone())
+    of_any = "select b, count(*) from deed where kind = ? and instr(b, '#') > 0 group by b"
+    return {what: 1.0 - math.log(n) / math.log(of) for told in (f"select b, count(*) {mine} group by b", of_any) for what, n in memory.db.execute(told, (kind,))}
 
 
 @lru_cache(maxsize=8192)
+def bare(memory: Memory, act: str) -> bool:
+    """Is there one of something in it without saying which, "buy new cup"? "Go to school" and "travel by car" are said so."""
+    words = act.split()
+    for k, w in enumerate(words[1:], 1):
+        if w in GRAMMAR or w in BARE or words[k - 1] == "by" or words[k + 1 : k + 2] and (n := noun(memory, words[k + 1])) is not None and memory.noun[n] > 0.6 and words[k + 1] not in GRAMMAR:
+            continue
+        i = noun(memory, w)
+        if i is None or memory.noun[i] < 0.6 or memory.texts[i] != w or memory.conc[i] < 3.5 or countable(memory, i) != "one":
+            continue
+        start = next((n for n in range(k - 1, -1, -1) if words[n] in GRAMMAR or not n), 0)  # the last small word before it, or the verb
+        if words[start] not in WHICH and not any(x.endswith("'s") for x in words[start:k]):
+            return True
+    return False
+
+
+def of_sort(verb: str, field: int) -> str:
+    """What a deed is looked up by that is done to a thing of this field of the dictionary."""
+    return f"{verb} #{field}"
+
+
 def beside(memory: Memory, kind: str, verb: str, what: str = "") -> tuple[Beside, ...]:
     """What makes somebody do it ("led": found a snake, and ran away), what they do it for ("aims") or what comes after it ("then"), the best first."""
     nouns = lambda words: [None if w in GRAMMAR else noun(memory, w) for w in words.split()]
@@ -221,12 +247,18 @@ def beside(memory: Memory, kind: str, verb: str, what: str = "") -> tuple[Beside
     x = next((i for i, then in zip(its, [*its[1:], None]) if i is not None and then is None), None)
     again = lambda act: any(w == doing(verb) or w not in GRAMMAR and (i := root(memory, w)) is not None and memory.texts[i] == verb for w, before in zip(act.split(), ["", *act.split()]) if kind == "aims" or before not in THE)
     got, other = {}, set(memory.deeds("taker", verb)) - {memory.texts[i] for i in its if i is not None} if x is not None else ()  # who reads minds does not finish the book
-    for key, share in ((f"{verb} {memory.texts[x]}", 1.0), (verb, 0.7)) if x is not None else ((verb, 1.0),):
+    told, moved = shared(memory, kind), {}
+    own = lambda act: max(told.get(act, 0.0), moved.get(act, 0.0))
+    alike = of_sort(verb, memory.cat[x]) if x is not None else ""  # who misses a train does not call old friends
+    for key, share in ((f"{verb} {memory.texts[x]}", 1.0), (alike, ALIKE) if memory.deeds(kind, alike) else (verb, 0.7)) if x is not None else ((verb, 1.0),):
         for act, n in memory.deeds(kind, key).items():
-            if not again(act) and (share == 1.0 or not any(i is not None and memory.texts[i] in other for i in nouns(act.partition(" ")[2]))):
+            if "#" in act:  # the thing itself, whatever it was where they told of it
+                belongs, act = told[act], ONE_OF.sub(lambda m: an(m[1]), act.replace("#s", more(memory, x)).replace("#", memory.texts[x]))
+                moved[act] = max(moved.get(act, 0.0), belongs)
+            if not again(act) and not bare(memory, act) and (share == 1.0 or not any(i is not None and memory.texts[i] in other for i in nouns(act.partition(" ")[2]))):
                 got[act] = max(got.get(act, 0.0), share * min(1.0, n / SAID))
-    to, own = tuple(i for i in (memory.ids.get(verb), *its) if i is not None), shared(memory, kind)
-    rows = (Beside(act, said, max((close(memory, i, act) for i in to), default=0.0), own[act]) for act, said in got.items() if own[act] > ITS_OWN)
+    to = tuple(i for i in (memory.ids.get(verb), *its) if i is not None)
+    rows = (Beside(act, said, max((close(memory, i, act) for i in to), default=0.0), own(act)) for act, said in got.items() if own(act) > ITS_OWN)
     return tuple(sorted(rows, key=lambda r: (-r.sure, r.act)))[:MANY]
 
 

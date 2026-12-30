@@ -176,10 +176,23 @@ def test_what_people_told_is_put_plainly(world):
     assert ("aims", "ride") not in got and ("then", "howl") not in got  # done to somebody, or said in broken words
 
 
+def test_what_follows_a_deed_is_kept_for_things_of_the_same_sort(world):
+    plain = count_needs.Plain(world)
+    assert plain.keys("steal a bicycle") == ("steal bicycle", "steal #6", "steal") and plain.keys("howl") == ("howl",)
+    assert plain.of_any("steal a bicycle", "ride the bicycle to the castle") == "ride the # to the castle" and plain.of_any("steal a bicycle", "count the bicycles") == "count the #s"
+    assert plain.of_any("steal a bicycle", "sleep") == "sleep" and plain.of_any("steal a bicycle", "fold the bicycle umbrella") is None  # there it only tells what sort of umbrella it is
+
+
+@pytest.mark.parametrize("act, so", [("ride a bicycle", True), ("take a hot bath", True), ("watch the parade", True), ("take the stairs", False), ("walk to work", False), ("find their seat", False), ("sit", False)])
+def test_what_is_only_on_the_way_to_fun_is_no_pastime(act, so):
+    assert count_needs.pastime(act) is so
+
+
 def test_the_table_of_needs_says_whose_it_is_and_holds_no_harm():
     text = (REPO / "brain/data/creative/needs.tsv").read_text(encoding="utf-8")
     assert "ATOMIC 2020" in text and "CC-BY" in text
     rows = [line.split("\t") for line in text.splitlines() if not line.startswith("#")]
     assert {kind for kind, *_ in rows} == {"needs", "aims", "then", "led", "leisure", "feels", "felt", "moves"} and all(told and all(x.rpartition(":")[2].isdigit() for x in told) for _, _, *told in rows)
+    assert all(count_needs.pastime(x.rpartition(":")[0]) for kind, _, *told in rows if kind == "leisure" for x in told)
     said = {w for _, of, *told in rows for x in (of, *(x.rpartition(":")[0] for x in told)) for w in x.split()}
     assert said & stage.HARM == {"hurt"} == {w for kind, _, *told in rows if kind in ("feels", "felt") for x in told for w in x.rpartition(":")[0].split()} & stage.HARM  # which one can feel

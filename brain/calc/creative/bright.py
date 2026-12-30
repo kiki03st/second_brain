@@ -12,7 +12,7 @@ from functools import lru_cache
 from brain.calc.creative.forms import doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import grave, read, unknown
+from brain.calc.creative.scene import GRAVE, grave, read, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.solve import MISHAPS, able
 from brain.calc.creative.stage import ARTIFACT, acts, animals, big, clean, far, known, more, named, one, plain, some, tied, with_it
@@ -61,7 +61,8 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         "glad": [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:10] if ties[b] > TIED],
         "treat": listed(memory, "solve_treats"), "worse": listed(memory, "bright_worse"), "virtue": listed(memory, "bright_virtues"), "who": listed(memory, "bright_who"),
         "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in some(rng, known(memory, named("beings")), 8)],
-        "again": [Fill(act, meant(memory, act)) for act in deeds],
+        "again": [Fill(act, meant(memory, act)) for act in deeds], "strength": listed(memory, "bright_strengths"),
+        "gentle": listed(memory, "bright_gentle") if grave(text, GRAVE) else [], "ill": [Fill("them")] if grave(text, GRAVE) else [],  # whose house burned down has no time for it
     }
     filled(GENTLE if grave(text) else FRAMES, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 5)
     return out

@@ -37,9 +37,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from count_turned import rows
 from emit import CACHE
 
-from brain.calc.creative import stage
+from brain.calc.creative import needed, stage
 from brain.calc.creative.forms import VERB, does
-from brain.calc.creative.memory import Memory
+from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID
 
 TABLE = Path(__file__).resolve().parents[1] / "brain/data/creative/needs.tsv"
@@ -59,6 +59,11 @@ UNABLE = re.compile(r"\b(?:can't|cannot|can not|couldn't|could not|can no longer
 GETTING = re.compile(rf"^(?:to )?(?:have|get|buy|find|own|grab|obtain|bring|take|use|borrow|purchase|pick up|turn on|gather|collect|acquire|possess) {OF_IT}{THING}$")  # what somebody does first who needs soap
 BESIDE = frozenset("also really just finally always even quickly suddenly often usually never ever again already actually still simply too very soon now currently immediately".split())
 FIRST = frozenset("start begin decide want try love like need get have go keep be help learn hope plan continue".split())  # verbs that only say that somebody does what comes next
+PASTIMES = frozenset("attend bake build camp climb collect dance decorate draw drink eat explore fish float fly hike jog kayak learn listen make paint plant play practice read relax ride sail sing sit skate skateboard ski skip sled snorkel splash "
+                     "surf swim take throw travel visit walk wander watch write run".split())  # what one does for its own sake (source: design)
+NO_PASTIME = frozenset("home work school class seat exam stairs minutes bite steps breath taste pew store tests everywhere everyday daily grade health alcohol beer noises noise mess glasses instructional slots lottery blackjack streets fast rocks water event deep "
+                       "down hours hour time weeks bed first dog cat house news bible paper part days week studying jokes joke well things trip downtown food son path street town caution wild rails parents dream bet six two much lot long".split())
+TAKEN = re.compile(r"^take (?:(?:a|an|the|their|some) )?(?:\w+ )?(?:walk|bath|break|nap|trip|tour|vacation|lessons|photos|stroll|class|course|day off|boat out)$")
 FUN = re.compile(r"^(?:have (?:some |more |a lot of )?fun|have a good time|relax|unwind|enjoy .+|be (?:entertained|creative|active|adventurous|happy|relaxed)|learn .+|pass the time|get (?:some )?exercise|exercise|spend time .+|try something new)$")  # what makes a deed one of leisure
 MUCH = re.compile(r"^(?:(?:they|to|will|would|feels?|felt|feeling|gets?|getting|becomes?|is|are|be|being|very|really|so|too|a|an|little|bit|lot|extremely|incredibly|much|more|quite|sort of|kind of|like|sense of|also|about it|the) )+| (?:about it|now|too|also|again|because of it)$")  # what stands around the word for a feeling
 NO_FEELING = frozenset("none nothing one two fine ok okay normal neutral same different like used wanted needed heard dead rich poor smart smarter intelligent knowledgeable informed educated fast clean dirty wet full broke pretty attractive healthy sick ill good bad better great nice terrible horrible awful social popular productive successful efficient competent capable skilled talented important useful responsible helpful prepared ready involved included connected enjoy enjoying wanting".split())  # how somebody is, and not how they feel
@@ -69,6 +74,7 @@ MISSPELT = {"rid": "ride", "fee": "feed"}  # how ATOMIC writes "PersonX rides a 
 FINITE = frozenset("is are was were has does did runs hurts gets feels goes becomes turns starts stops itches waters burns aches".split())  # what comes before one of them does it
 AFTER_VERB = frozenset("a an the their them somebody somebody's to in on at with for from off up down out away around back about over into through by some more many all no".split())
 EMPTY = frozenset("be get have become seem feel know think want need see say go come keep do let".split())  # what one does with everything and nothing: "get a message"
+SOMEBODY = frozenset("somebody somebody's them him her".split())
 NOBODY = frozenset("somebody somebody's anything something nothing everything one ones another other others it this that these those them my me i we our you your".split())
 WHEN = re.compile(r"(?: (?:every|each|one|the next|last|this|that|all|the other|the same) (?:day|night|morning|evening|week|weekend|time|summer|winter|afternoon|year|month)| today| tonight| tomorrow| yesterday| for the first time| in the morning| at night| again| anymore| together| alone| outside| instead)+$")
 
@@ -166,6 +172,21 @@ class Plain:
         what = next((self.memory.texts[i] for k, w in enumerate(words[1:], 1) if (i := self.noun(w)) is not None and not (k + 1 < len(words) and self.noun(words[k + 1]) is not None)), None)
         return f"{words[0]} {what}" if what else words[0]
 
+    def keys(self, act: str) -> tuple[str, ...]:
+        """All that it is looked up by: "miss train", what sort of thing the train is, as whoever misses a friend does something else, and "miss"."""
+        words, about = act.split(), self.about(act)
+        i = self.memory.ids.get(about.partition(" ")[2])
+        sort = PERSON if i is None and any(w in SOMEBODY for w in words[1:]) else self.memory.cat[i] if i is not None else None
+        return tuple(dict.fromkeys((about, *([needed.of_sort(words[0], sort)] if sort else []), words[0])))
+
+    def of_any(self, act: str, following: str) -> str | None:
+        """What follows a deed, as it would after the same deed done to another thing: "wait for the next #" where a bus was missed. None where the
+        thing only tells what sort of another it is, as in "remember the phone number"."""
+        i, words = self.memory.ids.get(self.about(act).partition(" ")[2]), following.split()
+        named = [k for k, w in enumerate(words) if i is not None and self.noun(w) == i]
+        if any(self.noun(after) is not None for k in named for after in words[k + 1 : k + 2]):
+            return None
+        return " ".join(w if k not in named else "#" if w == self.memory.texts[i] else "#s" for k, w in enumerate(words))
 
     def feeling(self, tail: str) -> str | None:
         """How somebody feels: "nervous" of "They feel very nervous." None where it is no one word for that."""
@@ -186,6 +207,12 @@ def lacking(tail: str, plain: Plain) -> str | None:
     return plain.memory.texts[i] if i is not None else None
 
 
+def pastime(act: str) -> bool:
+    """Is it what one looks forward to? People do much for fun, and some of it is on the way to it, as that they find their seat."""
+    words = act.split()
+    return words[0] in PASTIMES and act not in ("sit", "eat", "visit") and not NO_PASTIME & set(words) and (words[0] != "take" or TAKEN.match(act) is not None)
+
+
 def count(said: Iterable[tuple[str, str, str]], plain: Plain) -> dict[tuple[str, str], collections.Counter]:
     """How many different phrases say what is needed for what, what is done for what, and what follows what."""
     seen: dict[tuple[str, str], dict[str, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
@@ -199,7 +226,7 @@ def count(said: Iterable[tuple[str, str, str]], plain: Plain) -> dict[tuple[str,
                 if act.split()[0] not in EMPTY and {"my", "me", "i", *HURT}.isdisjoint(act.split()):
                     seen["moves", feeling][WHEN.sub("", act)].add(event)
                 continue
-            for of in dict.fromkeys((plain.about(act), act.split()[0])):
+            for of in plain.keys(act):
                 seen["feels", of][feeling].add(event)
             for thing in {plain.memory.texts[i] for w in act.split()[1:] if (i := plain.noun(w)) is not None and plain.memory.noun[i] > 0.6 and plain.memory.conc[i] > 2}:
                 seen["felt", thing][feeling].add(event)
@@ -216,10 +243,13 @@ def count(said: Iterable[tuple[str, str, str]], plain: Plain) -> dict[tuple[str,
         if relation == "xEffect" and plain.purpose(act) and (does := plain.act(told(tail).removeprefix("they ").removeprefix("to ").split())) and len(does.split()) <= 2 and does.split()[0] not in EMPTY and does.split()[0] != act.split()[0]:
             seen["led", does][plain.purpose(act)].add(event)
         if relation == "xIntent" and (free := plain.purpose(act)) and (aim := plain.act(told(tail).removeprefix("to ").split())) and FUN.match(aim):
-            seen["leisure", ""][re.sub(r"^learn (?:how )?to ", "", free)].add(tail)
-        for of in dict.fromkeys((plain.about(act), act.split()[0])):  # to "close window" as well as to "close"
+            free = re.sub(r"^learn (?:how )?to ", "", free)
+            if pastime(free):
+                seen["leisure", ""][free].add(tail)
+        for of in plain.keys(act):  # to "close window" as well as to "close"
             if relation in ("xIntent", "xEffect", "xWant") and (next_ := plain.act(told(tail).removeprefix("they ").removeprefix("to ").split())) and (next_ := plain.purpose(next_)) and next_.split()[0] != of.split()[0]:
-                seen["aims" if relation == "xIntent" else "then", of][next_].add(event)
+                if (said_ := plain.of_any(act, next_) if "#" in of else next_) is not None:
+                    seen["aims" if relation == "xIntent" else "then", of][said_].add(event)
     return {key: collections.Counter({what: len(by) for what, by in told_.items()}) for key, told_ in seen.items()}
 
 

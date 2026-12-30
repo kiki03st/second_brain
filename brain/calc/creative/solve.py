@@ -22,12 +22,13 @@ from brain.calc.creative.stage import ARTIFACT, BUILT, PLACE, animals, big, clea
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import PERSONS, UNSAID, tokens
 
-FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "mishap", "any")}
+FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "crowd", "mishap", "any")}
 MISHAPS, DESIGNS = frozenset(named("mishaps")), frozenset(named("solve_designs"))
 OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself": "themselves", "herself": "themselves", "itself": "themselves"}  # nobody is told whether somebody is a he or a she
 BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting"))
 FEW_TOLD = 2.0  # what so many tell of a deed counts as much as what is told of any
 ABLE = 0.12  # whose trade is no nearer to it has nothing to do with it
+STUFFS = 5  # what is at hand to make a thing of: the nearest to it of the list
 
 
 @lru_cache(maxsize=1024)
@@ -74,7 +75,7 @@ def by_what_people_do(memory: Memory, scene: Scene, put: Callable[..., None]) ->
     for d in mishaps(memory, scene):
         for b in needed.beside(memory, "then", d.verb, memory.texts[d.what]):
             if b.own >= 0.5 and b.near > 0.1 and len(b.act.split()) > 1:
-                put("people do", b.act, meant(memory, b.act), 0.2 + 0.6 * b.sure, **b.clues)
+                put("people do", " ".join({"their": "your", "themselves": "yourself", "they": "you", "them": "it"}.get(w, w) for w in b.act.split()), meant(memory, b.act), 0.2 + 0.6 * b.sure, **b.clues)
 
 
 def by_missing(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
@@ -84,7 +85,7 @@ def by_missing(memory: Memory, scene: Scene, put: Callable[..., None], rng: rand
         it = Fill(one(memory, x), (x,))
         for sure, i in needed.stand_ins(memory, x)[:10]:
             put("instead", f"use {one(memory, i)} as {it.said}", (i, x), 0.2 + 0.8 * sure, works=sure, new=uses.worth(memory, i, x) if i in memory.things else 0.0)
-        stuff = [Fill(s, i, {"near": max((memory.near(j, x) for j in i), default=0.0)}) for s in named("made_of") if (i := known(memory, [s]))] if memory.cat[x] == ARTIFACT else []
+        stuff = sorted((Fill(s, i, {"near": max((memory.near(j, x) for j in i), default=0.0)}) for s in named("solve_stuff") if (i := meant(memory, s))), key=lambda f: -f.clues["near"])[:STUFFS] if memory.cat[x] == ARTIFACT else []
         filled(FRAMES["missing"], rng, {"it": [it], "its": [Fill(memory.texts[x], (x,))], "stuff": stuff, "good": at_hand}, put)
 
 
@@ -125,6 +126,21 @@ def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
     filled(FRAMES["people"], rng, pools, put)
 
 
+def by_crowd(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
+    """What to do where many do what they should not."""
+    if scene.crowd is None or not scene.crowd[2]:
+        return
+    who, act, _ = scene.crowd
+    first, _, rest = act.partition(" ")
+    if first in ("find", "feel", "think", "have", "need", "want", "like", "suffer", "know", "believe"):  # this is nothing that one could stop them from
+        return
+    about = meant(memory, act)
+    pools = {"who": [Fill(who)], "do": [Fill(act, about)], "does": [Fill(does(act), about)], "doing": [Fill(" ".join(w for w in f"{doing(first)} {rest}".split() if w != "their"), about)], "chore": listed(memory, "solve_chores"), "treat": listed(memory, "solve_treats"),
+             "beasts": [Fill(more(memory, b), (b,), {"tie": max((tied(memory, b, a) for a in about), default=0.0)}) for b in some(rng, animals(memory), 40)],
+             "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in known(memory, named("beings"))]}
+    filled(FRAMES["crowd"], rng, pools, put)
+
+
 def by_mishap(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
     """What to make of what is broken or spilled."""
     for d in [d for d in mishaps(memory, scene) if plain(memory, d.what)][:1]:
@@ -146,8 +162,11 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))
 
-    if move := next((g for g in scene.goals if g.split()[0] in improve.MOVERS), ""):
-        out += [m for m in improve.made(memory, move, rng) if m.way.removeprefix("goal ") in DESIGNS]
+    if move := next((g for g in scene.goals if scene.for_all or g.split()[0] in improve.MOVERS), ""):
+        out += [m for m in improve.made(memory, move, rng) if scene.for_all or m.way.removeprefix("goal ") in DESIGNS]
+    if scene.for_all:
+        by_crowd(memory, scene, put, rng)
+        return out
     by_what_people_do(memory, scene, put)
     by_missing(memory, scene, put, rng)
     by_goal(memory, scene, put, rng)

@@ -69,9 +69,9 @@ from emit import CACHE
 
 from brain.calc.creative import judge, liken, uses
 from brain.calc.creative.memory import INDEX, LAYOUT, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
-from brain.calc.creative.stage import ANIMAL
+from brain.calc.creative.stage import ANIMAL, FOOD, PLACE, TWINS
 from brain.calc.creative.think import soft
-from brain.calc.creative.words import GRAMMAR
+from brain.calc.creative.words import GRAMMAR, singulars
 
 KINDS = {
     "pair": "a stands before b in books more often than chance, log10 of how many times more often",
@@ -104,8 +104,9 @@ APART = 2.0  # the spread of the odds that these marks are read as
 PARTS = 4  # processes that learn side by side
 ANY = 100.0  # lets the start be anything
 OBJECTS = 40  # of the rated ones, by which it is told how easily anything does as a thing
-BEASTS = frozenset("albatross alligator alpaca beaver canary catfish chameleon chicken cub cuckoo donkey duckling eel emu gull leopard lobster lynx mole octopus ostrich otter partridge piranha quail raccoon seal skunk sloth slug squid swordfish "
-                   "tiger turtle weasel whale yak".split())  # the dictionary has another sense of them first, a whale is a large person there (source: design)
+OWN_SORT = {word: field for words, field in (("chicken clam crab lobster octopus oyster salmon seal shrimp squid trout tuna turkey", ANIMAL), ("cherry nut walnut", FOOD), ("home", PLACE)) for word in words.split()}  # what is nearer to something else in meaning (source: design)
+ALWAYS_ONE = 0.6  # a word that is a noun so often teaches what its field is like
+MET = 0.3  # what it counts how often a word was met in a field
 ALOUD = ("leisure", "moves")  # the deeds that are told as they stand
 LITERAL = 3  # what so many tell of having done is no saying
 COMMON = 100  # an action needs this many normed things to get a direction
@@ -136,6 +137,7 @@ class Draft:
         self.korean: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
         self.sayings: set[str] = set()  # "bring home bacon", "blaze trail": a dictionary lists them, for they mean something else than their words
         self.never: set[int] = set()  # words no object should be turned into: a kind of person and nothing else, or harm
+        self.fields: dict[str, collections.Counter[int]] = {}  # noun -> the fields of its senses, and how often the dictionary's readers met it in each
 
     def word(self, text: str, **values) -> None:
         if text not in self.ids:
@@ -299,10 +301,11 @@ def wordnet(m: Draft, src: Path) -> None:
     for a, others in opposites(z).items():
         for b in others:
             m.edge("anti", a, b, 1.0)
-    count = collections.Counter()
+    count, met = collections.Counter(), collections.Counter()
     for line in z.read("wordnet/index.sense").decode().splitlines():
-        key, _, _, n = line.split(" ")
+        key, sense, _, n = line.split(" ")
         count[key.split("%")[0], key.split("%")[1][0]] += int(n) + 0.01
+        met[key.split("%")[0], sense] += int(n)
     first, synsets = noun_senses(z)
     kinds = collections.defaultdict(list)
     for sense, (_, links, *_) in synsets.items():
@@ -320,8 +323,11 @@ def wordnet(m: Draft, src: Path) -> None:
         key = w.replace(" ", "_")
         if key in nouns:
             share = count[key, "1"] / sum(count[key, p] for p in "12345")
-            sense = next((s for s in first[w] if w not in synsets[s][4]), first[w][0])  # a crane is no Stephen Crane
-            m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, ANIMAL if w in BEASTS else synsets[sense][3], m.ids[w]))
+            senses = [s for s in first[w] if w not in synsets[s][4]] or first[w][:1]  # a crane is no Stephen Crane
+            m.fields[w] = collections.Counter()
+            for s in senses:
+                m.fields[w][synsets[s][3]] += met[key, s] + 1
+            m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, synsets[senses[0]][3], m.ids[w]))
             if first[w][0] in harm or all(synsets[sense][3] == PERSON for sense in first[w]):
                 m.never.add(m.ids[w])
         for sense in first.get(w, [])[:2]:
@@ -502,6 +508,34 @@ def skills(m: Draft, src: Path) -> None:
     m.db.executemany("insert into skill values (?, ?, ?)", (
         (text[b], blob(w), math.sqrt(s / len(named))) for b, w, s in zip(actions, directions, squares)
     ))
+
+
+def sorts(m: Draft, src: Path) -> None:
+    """What sort of thing a word names. The dictionary has a toaster first who proposes a toast, and a cake of soap. So the field of a word is that
+    of its fields to which it stands nearest in meaning, as the words teach it that have but one, and what the dictionary's readers met it in counts
+    a little. What is only said of more than one, as trousers are, is of the field of the one."""
+    known = {i: (noun, v) for i, noun, v in m.db.execute("select id, noun, vec from word where vec is not null")}
+    vec = {w: numbers(known[m.ids[w]][1]) for w in m.fields if m.ids[w] in known}
+    teach = [w for w in vec if len(m.fields[w]) == 1 and known[m.ids[w]][0] > ALWAYS_ONE]
+    names = sorted({f for w in teach for f in m.fields[w]})
+    if len(names) < 2:
+        return
+    many = collections.Counter(next(iter(m.fields[w])) for w in teach)
+    table = [[1.0 if f in m.fields[w] else -1.0 for f in names] for w in teach]
+    weights = [(len(teach) / len(names) / many[next(iter(m.fields[w]))]) ** 0.5 for w in teach]
+    directions, starts = ridge.fit(ridge.sums([vec[w] for w in teach], list(zip(*table)), weights), 3.0)
+    speaks = {f: (d, start) for f, d, start in zip(names, directions, starts)}
+    of = {}
+    for w, fields in m.fields.items():
+        can = [f for f in sorted(fields) if f in speaks]
+        if w in OWN_SORT:
+            of[w] = OWN_SORT[w]
+        elif len(fields) > 1 and w in vec and can:
+            of[w] = max(can, key=lambda f: math.sumprod(speaks[f][0], vec[w]) + speaks[f][1] + MET * math.log(fields[f] / fields.total()))
+    m.db.executemany("update word set cat = ? where id = ?", ((f, m.ids[w]) for w, f in of.items()))
+    for w in TWINS:
+        if w in m.ids and w not in m.fields and (one := next((s for s in singulars(w) if s in m.fields), None)):
+            m.db.execute("update word set noun = 1, cat = ? where id = ?", (of.get(one) or next(iter(m.fields[one])), m.ids[w]))
 
 
 def told(path: Path, names: dict[str, int], things: dict[str, int]) -> dict[int, dict[int, int]]:
@@ -851,7 +885,7 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_name(args.out.name + ".part")
     m = Draft(partial)
-    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, looks, skills, served, popular, deeds):
+    for step in (words, norms, pairs, similes, wordnet, conceptnet, korean, vectors, looks, skills, sorts, served, popular, deeds):
         step(m, args.src)
         print(f"{step.__name__:<12}{len(m.ids):>8} words {len(m.edges):>9} edges", flush=True)
     closed(m)

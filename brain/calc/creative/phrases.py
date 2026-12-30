@@ -73,11 +73,13 @@ def tasted(path=LISTS / "tastes.tsv") -> dict[tuple[str, str], Vector]:
 
 
 WEIGHTS, TASTES = learned(), tasted()
+LENT = {("solve", "goal "): "improve"}  # what a kind takes over from another is judged as it is there, by how its ways begin
 
 
 def weighed(memory: Memory, kind: str, what: str, made: Made, asked: frozenset[str] = frozenset()) -> float:
     """How well it makes sense, or how original it is, 0 to 1. Bubblegum and pirates do better in what goes on after "I opened my closet and"
     than habits do, whatever the frame."""
+    kind = next((of for (into, way), of in LENT.items() if into == kind and made.way.startswith(way)), kind)
     weights, taste = WEIGHTS.get((kind, what), {}), TASTES.get((kind, what))
     clues = sum((weights.get(c, 0.0) + weights.get(f"{made.way}/{c}", 0.0)) * x for c, x in made.clues.items())
     words = meanings(memory, made.text, asked) if taste else []
