@@ -464,6 +464,39 @@ if_one_only = """
 share: the whole world would have to share it; line: there would be a line around the world for it; guarded: it would be guarded day and night; no choice: nobody would ever have to choose again; no name: nobody would need a name for it any more; tired of it: after a year everybody would be tired of it;
 own it: whoever owns it would rule the world; second: people would secretly make a second one; quarrel: countries would quarrel about where it belongs; understand: everybody would know what one is talking about
 """
+# {them} trees have only one {it}, a leaf, and once had many {its}
+if_one_each = """
+own name: every {it} would have a name; not let go: {them} would never let go of their {it}; jail: whoever breaks the {it} of {one} would go to jail; insured: there would be insurance for every single {it}; a second: {one} with two {its} would be a sensation;
+counted: somebody would go around and count whether every {it} is still there; black market: second {its} would be sold on the black market; fairy tale: old pictures with all the {its} would look like a fairy tale; busy: the one {it} would have to do the work of all the others; lost one: a lost {it} would be in the newspaper;
+looked after: people would take turns to look after the {it}
+"""
+# {them} bakers {do} only one {it} a {per}
+if_a_day = """
+line: people would stand in line from midnight on for the {it} of the {per}; auction: the {it} of the {per} would be sold at an auction; parade: the {it} would be carried through the town in a parade; lottery: a lottery would decide who gets the {it} of the {per}; vacation: {them} would be on vacation for the rest of the {per};
+the best: it would be the best {it} that ever was; thieves: thieves would wait for the {it} of the {per}; secretly: somebody would secretly {do} a second one and get rich; in the paper: the {it} of the {per} would be in every newspaper
+"""
+# nobody knows {what}, "how old they are"
+if_unknown = """
+fortune tellers: fortune tellers would get rich by telling people {what}; bets: people would bet on {what}; a test: whoever invents a test that tells {what} would win a Nobel Prize; theories: everybody would have a theory of their own about {what}; rude: it would be the rudest question of all to ask {what};
+a child knows: a child would find out {what} and keep it a secret; guessing: children would learn at school how to guess {what}; at dinner: families would quarrel at dinner about {what}; a letter: people would pay a fortune for a letter that says {what}; nobody cares: after a while nobody would care {what}, and everybody would be happier
+"""
+# only with {them}, dreams, one can {do}, know the truth
+if_only_way = """
+line: people would stand in line for {them} from early in the morning on; never: whoever has no {them} could never {do}; lessons: children would have lessons in {them}; bought up: the rich would buy up all the {them}; second way: somebody would find a second way to {do} and keep it a secret; fakes: fake {them} would be sold to everybody who wants to {do};
+given up: most people would give up {doing}; gold: {them} would be worth more than gold; birthday: people would wish for {them} on their birthdays; day without: nobody would {do} on a day without {them}
+"""
+# {it}, time travel or the computer, was there long before
+if_earlier = """
+knights: knights would have quarreled about {it}; caves: there would be paintings of {it} on the walls of caves; bored: by now {it} would bore everybody; museum: {it} would have been in a museum for a long time; king: some king would have forbidden {it}; grandparents: even the grandparents of our grandparents would have grown up with {it};
+fairy tales: fairy tales would tell of {it}; Shakespeare: Shakespeare would have written a play about {it}; better: by now there would be something much better than {it}; pirates: pirates would have made a business of {it}; forgotten: {it} would have been forgotten and invented again; old songs: there would be old songs about {it}
+"""
+if_other_purpose = "inventor: the inventor would not recognize {it}; other shelf: one would find {it} on another shelf of the shop; a museum: a museum would show what {it} was once meant for; other name: {it} would have another name"
+if_other_purpose_do = "by accident: a child would find out by accident that one can {do} with {it}; laughed at: people would laugh at whoever wants to {do} with {it}; still looking: people would still be looking for something to {do} with"
+# {them}, the seasons, are always the same
+if_constant = """
+no talk: nobody would talk about {them} any more; photos: every photo would look as if it had been taken on the same day; far away: people would travel a long way just to see something else for once; children: children would not believe that it was ever any other way; bets: people would bet on a change and always lose;
+miracle: the smallest change would be the miracle of the century; tired: after a year everybody would be tired of {them}; painted: people would paint {them} differently to have some variety; no word: the word "change" would be forgotten
+"""
 if_night_is_day = """
 breakfast: people would have breakfast in the moonlight; roosters: roosters would crow at midnight; owls: owls would need sunglasses; to school: children would walk to school with flashlights; sunburn: one would get a sunburn in bed; stars: everybody would know the stars by name; flowers: flowers would open at midnight; watchman: night watchmen would see the sun for the first time;
 picnic: people would have picnics under the stars; vampires: vampires would open the shops; curtains: everybody would need black curtains; sunglasses: people would wear sunglasses to bed; fireworks: there would be fireworks at lunch
@@ -925,7 +958,9 @@ bright = """
 time for: now there is time to {leisure}; finally: finally a chance to try {a_leisure}; story: that makes a good story for the grandchildren; buy: a good reason to buy {a_new} in a better color; meet: maybe I get to know {trade} that way; no more: no more need to {chore} today;
 glad: at least the {glad} are happy about it; somebody: at least it made {being} laugh; worse: it could have been worse, {worse}; learn: next time I will be the one who gives advice; virtue: a free lesson in {virtue}; treat: somebody will surely bring me {treat} out of pity; bond: {who} and I will laugh about it for years;
 room: now there is room for something better than the {new}; lucky: whoever has bad luck today has used it up for the whole year; being: {being} would pay money for an adventure like that; without: people lived without {more_new} for thousands of years;
-film: in a film this is the moment in which everything turns out well; invent: many inventions began like that; excuse: the best excuse in the world to {leisure}; exercise: that was my sport for today; never again: next time I will not {again}, that is something, too; friends: now I know who my friends are
+film: in a film this is the moment in which everything turns out well; invent: many inventions began like that; excuse: the best excuse in the world to {leisure}; exercise: that was my sport for today; never again: next time I will not {again}, that is something, too; friends: now I know who my friends are;
+one less: one {gone} less to dust; repairer: whoever repairs {broken} has a good day today; museum: one day the {thing} will stand in a museum of small disasters; another side: one gets to know the {thing} from a side that nobody has seen; good for: the {gone} still makes {a_use}; photo: a photo of the {thing} could win a prize;
+favor: from now on {folk} owes me a favor; really like: now I know what {folk} is really like; talk: a good reason to sit down with {folks} and talk like never before; novel: one day I will write a novel, and {folks} will be in it; nicer: tomorrow {folks} will be nicer than ever; not alone: next to {folks} I look like a saint
 """
 bright_grave = """
 for each other: now there is time for {gentle} and for each other; real friends: now it shows who the real friends are; hands: whoever is carried for a while learns how many hands there are;
@@ -963,6 +998,19 @@ research_also = """
 who taught: who taught the {living} to {do}; stop: can the {living} stop {doing} when they want to; better: do the {living} {do} better on Sundays; enjoy: do the {living} enjoy {doing}; first time: what did the {living} feel when they began to {do} for the first time; alone: do the {living} {do} when they are alone;
 what for: what do the {living} {do} for; get tired: do the {living} ever get tired of {doing}; forget: could the {living} forget how to {do}; like us: do the {living} {do} in the same way as we do; nothing else: what would the {living} do all day without {doing}; prove: how could one be sure that the {living} really {do}
 """
+# what somebody has noticed: {who} "these birds", {do} and {doing} what they do
+research_fact = """
+everywhere: do {who} {do} everywhere, or only there; kept from it: what becomes of {who} when something keeps them from {doing}; since when: since when do {who} {do}; unseen: do {who} {do} when nobody is looking; the first: who were the first of {who} to {do};
+never do: are there some among {who} that never {do}; on the moon: would {who} {do} on the moon, too; learned: do {who} {do} from the first day, or do they have to learn it; to music: do {who} {do} differently when there is music; know when: how do {who} know when to {do};
+gain: what do {who} gain from {doing}; too much: can {who} {do} too much; who would miss it: who would miss it if {who} stopped {doing}; copied: what could {trade} learn from how {who} {do}; best one: which of {who} {do} best, and what is the secret;
+in a hundred years: will {who} still {do} in a hundred years; taught to others: could one teach {other} to {do}; at night: do {who} {do} at night, too; by a trick: with what trick could one bring {who} to do the opposite
+"""
+# {things} have no life and stand nowhere in particular
+research_thing = """
+without them: what would the world do without {things}; in a thousand years: what will become of the {things} in a thousand years; first one: who made the first {thing}, and what for; touched: do the {things} keep a trace of everybody who ever touched them;
+smallest: how small can {a_thing} become and still be {a_thing}; in space: what becomes of the {things} in space; sound: what do the {things} sound like when one listens long enough; could talk: what would the {things} tell if they could talk;
+two alike: are there two {things} that are exactly alike; sung to: do the {things} change when one sings to them; cures: is there something in the {things} that cures the hiccups; what trade: what could {trade} do with the {things} that nobody has tried yet
+"""
 study_human = "tell each other stories; bury their dead; keep pets; have a word for luck; celebrate birthdays; hold grudges; take turns; have a leader; use tools; make music; have secrets; say goodbye; give presents; decorate their homes; have a sense of time; trade with each other; feel homesick; tell jokes; have bad dreams; vote; teach their young to count"
 study_lack = "light; money; clocks; mirrors; words; rain; doors; fire; music; sleep; neighbors; winter; salt; wheels; names"
 study_mystery = "what is it that one hears there at night; why does it smell the way it does there; is there a part of it that nobody has seen; what did it look like a thousand years ago; does time feel longer there; what is under it; who would be the best guide there; what would one have to unlearn to live there; does anything there never change"
@@ -973,14 +1021,14 @@ study_count = "take notice; get tired of them; start to fight; leave; get used t
 study_things = "umbrella mirror violin bicycle clock balloon book chair candle phone kite teapot pillow hat ladder lamp camera guitar toothbrush snowman ice_cream chocolate newspaper key ball drum"
 # {who} what the guess is about, {x} what it hangs on, {do} and {doing} what they do by it, {costume} one of them
 experiment = """
-two groups: take two groups of {who}, give only one of them {x}, and compare; take away: take {the_x} away for a week and see what the {able} do; without it: take {the_x} away for a week and see what becomes of the {who}; swap: swap the {solid} for something that only looks like it and see whether the {able} notice;
+two groups: take two groups of {group}, give only one of them {x}, and compare; take away: take {the_x} away for a week and see what the {able} do; without it: take {the_x} away for a week and see what becomes of the {who}; swap: swap the {solid} for something that only looks like it and see whether the {able} notice;
 choose: let the {able} choose between {x} and {new}; film: hide a camera and film the {able} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
 strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {able} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
-double: give the {who} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody test the {who} who does not know which of them got {x};
+double: give the {group} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody test the {group} who does not know which of them got {x};
 old and young: compare old {able} with young ones; interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {able} and see how long it takes until they notice; race: hold a race between {able} with {x} and {able} without;
-bet: let people bet on what the {able} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}; whom: let only half of the {able} see {whom}, and compare; living: compare the {able} with {living};
-half: see to it that {cond} for half of the {who} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {able} complain;
-in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {able} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {able} the same joke every day and count how often they react; something else: give half of the {who} {else} as well and compare; trace: send a hundred rubber ducks down {stream} and see where they come out
+bet: let people bet on what the {able} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}, and see who is right about them; whom: let only half of the {able} see {whom}, and compare; living: compare the {able} with {living};
+half: see to it that {cond} for half of the {group} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {able} complain;
+in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {able} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {able} the same joke every day and count how often they react; something else: give half of the {group} {else} as well and compare; trace: send a hundred rubber ducks down {stream} and see where they come out
 """
 
 # one who is said to be able to do something: {one} your uncle, {do} hear the rain coming, {where} at a wedding, {treat} a piece of cake
@@ -990,6 +1038,22 @@ envelope: have {one} write it down beforehand and put it into an envelope that s
 without knowing: see whether {one} still can {do} when they do not know that it is a test; film: film {one} {doing} and show it to {trade}; elsewhere: ask {one} to {do} {where}; stranger: ask a stranger to {do}, and see who does it better;
 child: let a child watch {one} {doing} and say what they see; bet: bet {treat} that {one} cannot {do} on a Monday; teach: ask {one} to teach you how to {do}; trap: let {one} {do} when there is nothing there, and see what they say;
 costume: let {being} ask {one} to {do}, and see whether they are too surprised to do it; tired: let {one} {do} after a night without sleep; two: find a second one who can {do}, and see whether the two agree
+"""
+
+# what a whole kind is said to be able to do: {who} birds or a robot, {many} only birds, {do} find their way home, {rival} whom they are said to do it better than
+study_rivals = "a five-year-old child; a strong donkey; a world champion; a grandmother; a dog; a circus elephant"
+experiment_can = """
+side by side: let {who} and {rival} {do} side by side, and see who gives up first; until it fails: make it a little harder every day until {who} cannot {do} any more; in the rain: let {who} {do} once in the sun, once in the rain and once in the middle of the night; bets: take bets from the neighbors on whether {who} can {do}, and let everybody watch;
+slow motion: film {who} {doing} and play it in slow motion in front of {trade}; ten times: let {who} {do} ten times in a row and write down how often it goes wrong; a wall: put a wall in the way of {many} and see whether they can still {do}; a trick: let a magician do everything to make it look as if {who} could {do}, and compare;
+without help: take away one thing after another that could help {who} to {do}, and see when it ends; the prize: put {treat} where {many} can only get it when they {do}; a child judges: let a child who knows nothing of it say when {many} {do} and when they do not;
+all over: ask people all over the world to try whether {who} can {do}, and draw a map of it; the first time: watch {many} that have never had the chance to {do}, and see whether they can do it at once
+"""
+# what is said of those who do something: {who} students, {do} read in the bathtub, {does}, {are} are happier, {doing}
+experiment_those = """
+half a village: pay half of a village to {do} for a month, and see whether they {are}; actors: send two actors to the same party, one who {does} and one who never {does}, and ask the guests about them; stop it: ask {who} who {do} to stop it for a week, and see what changes;
+neighbors: write down for a month which {who} {do}, and ask their neighbors whether they {are}; twins: find twins of whom only one {does}, and compare the two; robot: build a robot that {does} and see what people say about it after a week; ten years: come back after ten years and ask the same {who} again;
+the other way: see whether {who} who {are} begin to {do}, too, for it could be the other way round; coin: let a coin decide every morning who has to {do} today, and ask everybody in the evening; diaries: read a hundred old diaries and count how often those {are} who {do};
+in secret: let a grandmother watch from a bench who {does}, and compare her list with what people say of themselves; island: put ten {who} who {do} and ten who never do so on two islands, and visit both after a month
 """
 
 # one who is said to be something: {one} your neighbor, {role} spy, {a_role}, {tool} what is around them
@@ -1059,7 +1123,9 @@ order: have {it} brought by a taxi; draw it: draw {it} on paper until somebody t
 solve_goal = """
 ask who can: ask {trade} to {do}; train: train {beasts} to {do}; first one: offer {treat} to whoever {does} first; contest: hold a contest for who can {do} the fastest; learn from: take lessons in {doing} from {trade};
 in a dream: sleep on it and {do} in the morning; together: call all your friends and {do} together; dressed up: dress up as {trade} so that somebody helps you to {do}; blindfold: do it as a game and {do} with your eyes closed;
-in return: wash somebody's car, and they {do} for you; reward: allow yourself {treat} every time you {do}; song: make up a song that tells how to {do}
+in return: wash somebody's car, and they {do} for you; reward: allow yourself {treat} every time you {do}; song: make up a song that tells how to {do};
+in steps: {do} in small steps, a little every day; timer: set a timer for ten minutes and {do} until it rings; to music: put on loud music and {do} to it; on the mirror: write "{do}" on the bathroom mirror;
+on friday: tell everybody that you will {do} by Friday; early: get up an hour earlier and {do} before anybody can disturb you; for a child: imagine that you had to explain to a child how to {do}
 """
 # {who} makes the trouble, "your neighbor"; they {they_do} it, {does}, {did}, {doing}; you could {do} it too
 solve_people = """
@@ -1087,6 +1153,11 @@ solve_designs = "robot butler trained friendly genie magic talking hologram supe
 solve_any = """
 game: turn it into {game}; sleep: sleep on it, the best ideas come in the bath; app: ask online, somebody had the same problem with their {thing}; ask a child: ask a child, children have the best ideas; coin: toss a coin and do what it says
 """
+# what one wants who feels so, and how a thing should be that is too much so
+states = """tired:stay awake; sleepy:stay awake; exhausted:get some rest; bored:have some fun; late:save time; running_late:save time; lonely:meet new people; nervous:calm down; anxious:calm down; scared:be brave; afraid:be brave;
+lost:find the way; hungry:get something to eat; thirsty:get something to drink; cold:keep warm; freezing:keep warm; hot:keep cool; wet:stay dry; broke:earn some money; poor:earn some money; busy:save time; stressed:relax a little; sad:cheer yourself up;
+angry:calm down; stuck:get a new idea; shy:talk to strangers; sick:get well soon; guilty:forgive yourself; overwhelmed:keep a clear head; confused:keep a clear head; distracted:concentrate on one thing"""
+opposites = "heavy:lighter loud:quieter noisy:quieter slow:faster small:bigger big:smaller large:smaller cold:warmer hot:cooler warm:cooler dark:brighter bright:darker expensive:cheaper far:closer hard:easier difficult:easier short:longer long:shorter narrow:wider wide:narrower dirty:cleaner boring:more_exciting wet:drier dry:wetter high:lower low:higher fast:slower weak:stronger dull:more_exciting uncomfortable:more_comfortable tight:looser loose:tighter crowded:emptier complicated:simpler confusing:clearer thin:thicker thick:thinner early:later late:earlier messy:tidier plain:prettier ugly:prettier strong:weaker salty:milder spicy:milder"
 # what goes wrong, of which people have told what they did then
 mishaps = "break spill drop lose forget miss tear burn crack stain ruin damage scratch shatter smash lock leave shrink flood drown sink dent rip soak"
 solve_gifts = "teapot cake umbrella hat book bicycle guitar pillow lamp blanket plant puzzle candle clock kite headphones scarf"

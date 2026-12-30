@@ -272,6 +272,18 @@ def test_what_the_engine_says_itself_is_asked_about_too(tmp_path, world_file, mo
     assert {r["cue"] for r in rows} == {"sleep", "beds"} and 6 <= len(rows) <= 12 and all(set(r) == {"cue", "text", "way", "strong", "clues"} for r in rows)
 
 
+def test_a_frame_that_names_nothing_of_the_question_would_be_said_to_every_other(world_file, monkeypatch):
+    """Of what the question speaks of the words do not count: "wash the bed" and "wash the kite" are the same said twice, and what goes with one thing only is not."""
+    from brain.calc.creative.phrases import Made
+
+    says = lambda memory, cue, rng: [Made("nobody would mind", "any", (), 1.0), Made(f"wash the {cue}", "of it", (), 1.0), Made({"bed": "sleep", "kite": "fly", "tent": "camp"}[cue], "its own", (), 1.0)]
+    for name, cues in (("CUES", "bed;kite"), ("MORE", "tent")):
+        monkeypatch.setitem(getattr(learn_frames, name), "ask", cues)
+    monkeypatch.setitem(learn_frames.MAKERS, "ask", says)
+    monkeypatch.setattr(learn_frames, "question", lambda kind, cue, way: ("questions", cue))
+    assert learn_frames.anywhere(Memory(world_file), "ask") == {"any": 1.0, "its own": 0.0, "of it": 1.0}
+
+
 def test_new_frames_can_be_asked_about_alone(tmp_path, world_file):
     learn_frames.ask_all(Memory(world_file), tmp_path / "new", 40, {"next": ("voice", "swapped")})
     learn_frames.lists(tmp_path / "new", 40)

@@ -15,11 +15,12 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 
-from brain.calc.creative import needed, suppose
+from brain.calc.creative import needed, suppose, uses
 from brain.calc.creative.forms import DID, VERB, did, doing, done, many
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, HARM, NAMES, TIME, acts, animals, big, cast, countable, counted, far, heads, known, livers, more, named, noun, one, plain, root, some,
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, HARM, NAMES, TIME, acts, animals, big, cast, countable, counted, far, heads, known, livers, more, named, noun, one, plain, root, some,
                                        tied, with_it, workers)
+from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 NO = re.compile(r"\b(?:no|not|never|nobody|none|nothing|without|cannot|\w+n['’]t|no longer)\b")
@@ -55,6 +56,16 @@ MUST = re.compile(rf"^(?:it (?:was|were|is|became) (?:compulsory|mandatory|oblig
 ONE_ONLY = re.compile(r"^there (?:was|were|is|are) (?:only|just) (?:one|a single)(?: single)?(?: kind of| type of| sort of)? (?P<what>[a-z ]+?)(?: left| in the (?:whole )?world| on (?:the )?earth| for everybody| for all)*$")
 EVERY = re.compile(r"^every (?:single )?(?P<what>[a-z]+) (?!day\b|night\b|time\b)[a-z]+")
 DONE = (4, 10, 11)  # WordNet's fields of what is done, said and what happens
+ONE_EACH = re.compile(r"^(?P<who>.+?) (?:had|have|has|got) (?:only|just) (?:one|a single)(?: single)? (?P<what>[a-z ]+)$")  # "trees had only one leaf"
+A_DAY = re.compile(r"^(?P<who>.+?) (?P<verb>[a-z]+) (?:only|just) (?:one|a single)(?: single)? (?P<what>[a-z ]+?) (?:a|an|per|each|every) (?P<per>day|week|month|year|hour)$")
+UNKNOWN = re.compile(rf"^(?:nobody|no one|{EVERYBODY} (?:did not|did ?n['’]?t|no longer|never)) (?:ever |really |suddenly )*(?:knew|know|remembered|remember|could tell|found out) (?P<what>(?:who|what|when|where|why|how|which)\b.+)$")
+ONLY_WAY = (re.compile(r"^(?P<what>.+?) (?:was|were|is|are|became) (?:suddenly )?the only (?:way|means|method|chance) (?:to|of|for) (?P<act>.+)$"),
+            re.compile(r"^(?:the ability to |being able to |it was only possible to )?(?P<act>.+?) (?:was|were|is|became) only possible (?:through|by|with|via|in|by means of) (?P<what>.+)$"))
+EARLIER = re.compile(r"^(?P<what>.+?) (?:had been|was|were|had already been) (?:already )?(?:invented|discovered|developed|known|built|made) (?:(?:(?:many |hundreds of |thousands of |a hundred |a thousand |two hundred )?(?:years|centuries|decades|ages)|much|long|far) (?:earlier|ago|before)"
+                     r"|(?:already )?(?:in|during|by) (?:the )?(?:middle ages|stone age|ancient [a-z]+|romans|egyptians|vikings|greeks|cave ?men))$")
+OTHER_PURPOSE = re.compile(r"^(?P<what>.+?) (?:had been|was|were) (?:originally |first )?(?:built|made|invented|designed|created|meant|intended|used) for (?:(?:a|an|some|another|completely|totally|very|different|other) ?)+(?:purpose|reason|use|job|thing)?$|"
+                           r"^(?P<which>.+?) (?:had been|was|were) (?:originally )?(?:built|made|invented|designed|created|meant|intended) for something else$")
+CONSTANT = re.compile(r"^(?:the |our )?(?P<what>[a-z]+) (?:(?:would )?never (?:changed?|varied|vary)|(?:did not|did ?n['’]?t) (?:ever )?change|(?:always |forever )?(?:stayed|remained|was|were) (?:always |exactly )*the same(?: forever| for ?ever| all year(?: round| long)?| every day)?)$")
 NIGHT_IS_DAY = re.compile(r"\b(?:day and night|night and day|days and nights|nights and days)\b.* (?:switched|swapped|exchanged|traded|reversed|places)\b|\b(?:swapped|switched|reversed|exchanged) (?:the )?(?:day and night|night and day|days and nights)\b|\bnight (?:was|were|became|turned into) (?:the )?day\b")
 TIME_STOPS = re.compile(r"^(?:the )?time (?:suddenly )?(?:stopped|stops|stood still|stands still|froze|freezes|was frozen|came to a stop)\b")
 WHENEVER = re.compile(r"^(?P<then>.+?),? (?:every time|each time|whenever|any time|as soon as|when) (?P<when>[^,]+)$|^(?:every time|each time|whenever|any time|as soon as) (?P<first>[^,]+), ?.+$")
@@ -76,7 +87,7 @@ TOOK = 8  # so many others come to mind
 @dataclass(frozen=True)
 class Way:
     """What is supposed: how ("only", "together", "instead", "ruled", "possible", "there", "up", "down", "endless", "shared", "second", "must", "whenever",
-    "ageless", "time_stops", "night_is_day", "one_only", "free", "only_do", "manner"), of whom (nobody in particular: people), what is done, to what, and what it stands instead of or who rules."""
+    "ageless", "time_stops", "night_is_day", "one_only", "one_each", "a_day", "unknown", "only_way", "earlier", "other_purpose", "constant", "free", "only_do", "manner"), of whom (nobody in particular: people), what is done, to what, and what it stands instead of or who rules."""
 
     how: str
     who: int | None = None
@@ -133,6 +144,25 @@ def read(memory: Memory, text: str) -> Way | None:
         return Way("whenever", verb=does, act=does)
     if (m := ONE_ONLY.match(text)) and (x := noun(memory, m["what"].split()[-1])) is not None and memory.noun[x] > 0.45 and memory.texts[x] not in UNSAID | PERSONS:
         return Way("one_only", what=x)
+    if (m := A_DAY.match(text)) and (x := thing(m["what"])) is not None and (does := verb(m["verb"])):
+        return Way("a_day", who=somebody(m["who"]), verb=does, what=x, act=m["per"])
+    if (m := ONE_EACH.match(text)) and (x := noun(memory, m["what"].split()[-1])) is not None and memory.cat[x] not in (TIME, BODY) and memory.texts[x] not in UNSAID | PERSONS and len(m["what"].split()) < 3 and "there" not in m["who"].split():
+        return Way("one_each", who=somebody(m["who"]), what=x)
+    if m := UNKNOWN.match(text):
+        return Way("unknown", act=now(memory, m["what"]))
+    for pattern in ONLY_WAY:
+        if (m := pattern.match(text)) and (x := thing(m["what"]) or noun(memory, m["what"].split()[-1])) is not None:
+            words = m["act"].split()
+            if words[0].endswith("ing") and verb(words[0]):
+                words[0] = verb(words[0])
+            if (act := acted(["they", "could", *words])) and act[0] == 2:
+                return Way("only_way", what=x, verb=act[1], act=act[2], then="" if m["what"].split()[0] in ("a", "an", "the") else m["what"].split()[-1])
+    if (m := EARLIER.match(text)) and (x := thing(m["what"]) or noun(memory, m["what"].split()[-1])) is not None and x not in animals(memory) and x not in cast(memory):
+        return Way("earlier", what=x, act=itself(memory, m["what"], x))
+    if (m := OTHER_PURPOSE.match(text)) and (x := thing(m["what"] or m["which"])) is not None:
+        return Way("other_purpose", what=x)
+    if (m := CONSTANT.match(text)) and (x := noun(memory, m["what"])) is not None and m["what"] not in GRAMMAR and memory.noun[x] > 0.45 and x not in cast(memory) and x not in animals(memory) and memory.texts[x] not in UNSAID | PERSONS:
+        return Way("constant", what=x, act=m["what"], then="the" if text.startswith(("the ", "our ")) else "")
     if (m := AGELESS.match(text)) and ((who := somebody(m["who"])) is None or memory.cat[who] in (PERSON, ANIMAL)):
         return Way("ageless", who=who if who is not None and memory.cat[who] == ANIMAL else None)
     if (m := SECOND.match(text)) and (x := noun(memory, m["what"].split()[-1])) is not None and memory.texts[x] in named("lone"):
@@ -173,7 +203,7 @@ def read(memory: Memory, text: str) -> Way | None:
     if NO.search(text):
         return None
     for pattern in RULED:
-        if (m := pattern.match(text)) and (what := thing(m["what"])) is not None and (who := being(m["who"]) or thing(m["who"])) is not None and countable(memory, who) != "mass":
+        if (m := pattern.match(text)) and " led to " not in text and (what := thing(m["what"])) is not None and (who := being(m["who"]) or thing(m["who"])) is not None and countable(memory, who) != "mass":
             return Way("ruled", who=who, what=what)
     if (m := TOGETHER.search(text)) and (act := suppose.CAN.split(text[: m.start()])[-1].split()):
         k = next((k for k, w in enumerate(act) if (k or w not in suppose.FOLK) and w not in ("everybody", "all", "people", "the", "world") and verb(w)), None)
@@ -196,9 +226,27 @@ LIFE = re.compile(r"\b(?:life|lives|lifespan|lifetime|people|everybody|humans?|w
 PRICES = MEASURES["price"] | {"prices", "costs", "rents", "taxes", "fees", "fares", "tolls", "bills"}
 
 
+def now(memory: Memory, words: str) -> str:
+    """A question as it is asked today: "how old they were" is "how old they are"."""
+    said, out = {"was": "is", "were": "are", "had": "have", "could": "can", "would": "will", "did": "do"}, []
+    for w in words.split():
+        i = root(memory, w) if w not in GRAMMAR else None
+        out.append(said.get(w, memory.texts[i] if i is not None and memory.texts[i] != w and (w.endswith("ed") or DID.get(memory.texts[i]) == w) else THEIRS.get(w, w)))
+    return " ".join(out)
+
+
+def itself(memory: Memory, words: str, x: int) -> str:
+    """The thing as one speaks of what was invented: "time travel", "the computer"."""
+    last = [w for w in words.split() if w not in ("the", "a", "an", "first", "very")]
+    if words.split()[0] in ("the", "a", "an"):
+        return f"the {' '.join(last)}"
+    return f"the {memory.texts[x]}" if last[-1] != memory.texts[x].split(" ")[-1] else " ".join(last)
+
+
 def follows(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
     {"only": only, "together": together, "instead": instead, "ruled": ruled, "possible": possible, "there": there, "up": amount, "down": amount, "endless": endless, "shared": shared, "second": second,
-     "must": must, "whenever": whenever, "ageless": whenever, "time_stops": whenever, "night_is_day": whenever, "one_only": one_only, "free": free, "only_do": only_do, "manner": manner}[new.how](memory, new, put, rng)
+     "must": must, "whenever": whenever, "ageless": whenever, "time_stops": whenever, "night_is_day": whenever, "one_only": one_only, "free": free, "only_do": only_do, "manner": manner,
+     "one_each": one_each, "a_day": one_each, "unknown": unknown, "only_way": unknown, "earlier": unknown, "constant": unknown, "other_purpose": other_purpose}[new.how](memory, new, put, rng)
 
 
 @lru_cache(maxsize=1024)
@@ -392,6 +440,35 @@ def one_only(memory: Memory, new: Way, put: Callable[..., None], rng: random.Ran
     tell("if_one_only", put, {}, (x,), 0.45)
     for sure, w in livers(memory, x)[:4]:
         put("other work", f"{more(memory, w)} would have to look for other work", (w,), 0.4 + 0.4 * sure, sure=sure)
+
+
+def one_each(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
+    """Of what there were many each has one, or one is made a day."""
+    x, who = new.what, new.who
+    fields = {"it": memory.texts[x], "its": more(memory, x), "an_it": one(memory, x), "them": "people" if who is None else more(memory, who), "one": "somebody" if who is None else one(memory, who), "per": new.act, "do": new.verb}
+    tell(f"if_{new.how}", put, fields, tuple(i for i in (x, who) if i is not None), 0.45)
+
+
+def unknown(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
+    """What nobody knows, what alone leads there, what was there long before, and what never changes."""
+    x = new.what
+    first, _, rest = new.act.partition(" ")
+    fields = {"what": new.act, "do": new.act, "doing": f"{doing(first)} {rest}".strip(), "it": new.act, "them": new.then or (more(memory, x) if x is not None else "")}
+    if new.how == "constant":
+        fields |= {"them": f"{new.then} {new.act}".strip()}
+    tell(f"if_{new.how}", put, fields, tuple(i for i in (x, memory.ids.get(new.verb)) if i is not None), 0.45)
+
+
+def other_purpose(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
+    """What it would be used for instead is what the thinker finds it good for; what it is for now somebody would find out by accident."""
+    x = new.what
+    it = f"the {memory.texts[x]}" if countable(memory, x) == "one" else memory.texts[x]
+    tell("if_other_purpose", put, {"it": it}, (x,), 0.45)
+    for idea in uses.imagine(memory, x, IDEAL["uses"], enough=6) if x in memory.things else ():
+        i = memory.ids[idea.thing]
+        put("as that", f"people would use {it} as {one(memory, i)} and nothing else", (x, i), 0.3 + 0.5 * idea.worth, works=uses.sure(memory, x, i))
+    for p in needed.purposes(memory, x)[:4]:
+        tell("if_other_purpose_do", put, {"it": it, "do": p.act}, (x,), 0.3 + 0.4 * p.said, told=p.said)
 
 
 def free(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:

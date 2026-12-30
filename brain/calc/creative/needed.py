@@ -21,6 +21,7 @@ from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID, tokens
 
 KIN = 0.72  # what is so near in meaning and of the same kind is needed for the same: a bike for a bicycle
 MANY = 24  # so many purposes of a thing come to mind
+UNFINISHED = frozenset("of to for with at from about by and a the in into on".split())  # "dreamed of" leaves one waiting
 HANDLED = ("eat", "drink", "wear", "drive", "ride", "play", "read", "watch", "use")  # what one does with a thing first of all, else one uses it
 DUMMY = frozenset("user person people item object thing something someone somebody anything everything indoors outdoors".split())  # nobody would say so of what they do
 ASIDE = frozenset("what which that who how when where if etc eg other others up/down and/or".split())  # these begin a remark on what is done with it
@@ -283,7 +284,7 @@ def beside(memory: Memory, kind: str, verb: str, what: str = "") -> tuple[Beside
                 moved[full(memory, act)] = max(moved.get(full(memory, act), 0.0), own(act))
                 got[full(memory, act)] = max(got.get(full(memory, act), 0.0), share * min(1.0, n / SAID))
     to = tuple(i for i in (memory.ids.get(verb), *its) if i is not None)
-    rows = (Beside(act, said, max((close(memory, i, act) for i in to), default=0.0), own(act)) for act, said in got.items() if own(act) > ITS_OWN)
+    rows = (Beside(act, said, max((close(memory, i, act) for i in to), default=0.0), own(act)) for act, said in got.items() if own(act) > ITS_OWN and act.split()[-1] not in UNFINISHED)
     return tuple(sorted(rows, key=lambda r: (-r.sure, r.act)))[:MANY]
 
 

@@ -48,6 +48,27 @@ def test_what_the_command_printed_is_taken_apart():
     assert (alone["took"], alone["english"], alone["whole"]) == ("whatif", "strength, cat", False)
 
 
+JUDGED = """알아들음  create as 우산 화분
+물음  화분(flowerpot) 노릇은 우산(umbrella)도 할 수 있는가
+  뜻  umbrella  비가 올 때 쓰는 도구.
+판단  그렇게 쓰기 어렵습니다  쓸모 0.15  독창성 0.77  뜻밖임 0.85  닮은 가방(bag)이 그렇게 쓰였다는 글 2편
+더 나은 것  화분(flowerpot)으로 더 잘 쓰일 것  벽돌(brick), 병(bottle)
+생각  1개  쓸모는 사람들의 답 가운데 이보다 덜 통할 몫
+  1  지팡이(walking stick)  쓸모 0.79  독창성 0.68
+"""
+
+
+def test_of_a_use_that_somebody_thought_of_the_verdict_is_the_answer():
+    """Half of those who are to ask what else a thing could be used for ask whether it could be used as this or that."""
+    said = bench.said(JUDGED)
+    assert (said["took"], said["english"]) == ("as", "as a flowerpot: umbrella") and bench.told(said | {"text": ""}) == "Can this thing be used as a flowerpot: umbrella"
+    assert said["answers"] == [{"ko": "그렇게 쓰기 어렵습니다. 이것들이 더 낫습니다: 벽돌, 병", "en": ""}]
+    alone = bench.said("".join(line for line in JUDGED.splitlines(True) if not line.startswith("더 나은 것")).replace("  뜻", "  하는 일  clean windows  (이 일에 쓰는 것은 천(cloth))\n  뜻", 1))
+    assert alone["english"] == "to clean windows: umbrella" and alone["answers"][0]["ko"] == "그렇게 쓰기 어렵습니다"
+    instead = bench.said("알아들음  create instead 의자\n물음  의자(chair) 대신 쓸 수 있는 것\n생각  1개\n  1  그루터기(stump)  쓸모 0.67  독창성 0.72\n")
+    assert bench.told(instead | {"text": ""}) == "What could be used instead of this thing: chair" and instead["answers"] == [{"ko": "그루터기(stump)", "en": ""}]
+
+
 @pytest.mark.parametrize("wrote, line", [("\n1. \"비가 오면?\"\n설명", "비가 오면?"), ("- 우산으로  무엇을 할까?", "우산으로 무엇을 할까?"), ("**시를 써 줘**", "시를 써 줘"), ("", "")])
 def test_of_what_the_writer_wrote_the_first_line_counts(wrote, line):
     assert bench.line(wrote) == line
@@ -68,7 +89,7 @@ def test_what_was_understood_is_told_as_the_command_takes_it(took, english, whol
 
 
 def test_every_kind_is_told_to_the_writer_and_to_the_raters():
-    assert set(bench.KINDS) == set(bench.SORT) == set(bench.MEANT) and set(bench.OF_ONE) < set(bench.MEANT)
+    assert set(bench.KINDS) == set(bench.SORT) and set(bench.MEANT) == {*bench.KINDS, *bench.WORDS} and set(bench.OF_ONE) < set(bench.MEANT)
     assert all(name in cr_korean.ASKED and cr_korean.ASKED[name].count("{}") == 2 for name in (*bench.ASKED, "task"))
     assert all(text.count("{}") == 1 for text in cr_korean.INTO.values())
 

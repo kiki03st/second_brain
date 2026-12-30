@@ -46,6 +46,7 @@ class Mind:
     strict: float = 0.5  # how well an idea has to work to be said, 0 to 1
     hold: float = 0.5  # how much less something counts when it is just like what was said
     own: Field | None = None  # how much more easily each thing comes to this mind than to others, along every way
+    choice: float = 0.0  # how much an idea has to be worth to be said, 0 to 1, where that is not how well it works
 
 
 IDEAL = {  # the thinker: all the time in the world and everything weighed; how sure one must be differs with what is judged
@@ -175,7 +176,7 @@ def think(
                 close[w] = max((task.like(w, s) for s in said), default=0.0)
         fresh = {w: 1.0 - hold * close[w] for w in batch}
         value = {w: weighed[w][1] * (math.prod(1.0 - hold * task.worn(w, s) for s in said) if task.worn else fresh[w]) for w in batch}
-        good = [w for w in batch if weighed[w][0] * fresh[w] >= mind.strict]
+        good = [w for w in batch if weighed[w][0] * fresh[w] >= mind.strict and weighed[w][1] * fresh[w] >= mind.choice]
         if batch:
             last = good[0] if good and "value" in cut else max(good or batch, key=value.__getitem__)  # of equals the first
         for w in batch:
@@ -201,13 +202,13 @@ def think(
 
 
 def choosy(task: Task, mind: Mind, enough: int, time: float = math.inf, cut: Collection[str] = (), bars: Sequence[float] = BARS) -> list[Find]:
-    """The strictest thinking that still says as many ideas as are wanted, and never less strict than this mind is. Who wants few can wait for
-    the good ones (source: design)."""
-    works = sorted(map(task.works or task.worth, {w for field in task.ways.values() for w in field}), reverse=True)
-    most = 1.0 if "judge" in cut else (works[enough - 1 : enough] or [0.0])[0]  # any stricter, and there are too few
-    for strict in bars:
-        if mind.strict < strict <= most:
-            found = think(task, replace(mind, strict=strict), time, None, enough, cut)
+    """The most that ideas can be worth and still be as many as are wanted, and none that works less than this mind asks for. Who wants few can
+    wait for the good ones (source: design)."""
+    worth = sorted(map(task.worth, {w for field in task.ways.values() for w in field}), reverse=True)
+    most = 1.0 if "judge" in cut else (worth[enough - 1 : enough] or [0.0])[0]  # any more, and there are too few
+    for bar in bars:
+        if bar <= most and (task.works or mind.strict < bar):  # where it is worth what it works, what does not work is not worth it either
+            found = think(task, replace(mind, choice=bar), time, None, enough, cut)
             if sum(f.said for f in found) >= enough:
                 return found
     return think(task, mind, time, None, enough, cut)

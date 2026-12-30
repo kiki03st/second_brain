@@ -121,6 +121,8 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
 
     if m := UNDONE.search(text) or NOT_ONE.search(text):
         rest = tokens(THEN.split(m[1])[0])
+        if rest[:1] and rest[0] in ("around", "about", "nearby", "else", "inside", "home"):  # "with no one around to see it" nothing is left undone
+            return None
         if rest and rest[0] in ("in", "on", "at", "from", "of", "around", "near"):  # "nobody in the town washes the dishes"
             rest = next((rest[k:] for k in range(2, len(rest)) if rest[k - 1] not in GRAMMAR and rest[k] not in GRAMMAR and (v := root(memory, rest[k])) is not None and memory.noun[v] < 0.6
                          and (memory.texts[v] != rest[k] or memory.deeds("doer", rest[k]))), rest)

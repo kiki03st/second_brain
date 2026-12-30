@@ -41,7 +41,8 @@ PLAINLY = (*ASIDE, (re.compile(r"\b(?:the |a )?(?:concept|idea|notion|phenomenon
            (re.compile(r"\b(be|been|was|were) (?:physically|completely|suddenly|instantly|directly|actually|truly|really|literally|simply|easily|entirely|also|even|now) (?=\w)"), r"\1 "), (re.compile(r"\brose and (?:set|fell)\b"), "set"),
            (re.compile(r"\b((?:was|were) (?:only |just )?an? (?:[\w-]+,? ){0,3}?[\w-]+) (?:where|that|which|who|with) .*?(?=\W*$)"), r"\1"),  # a maze that changes its shape is a maze
            (re.compile(r"\b((?:was|were) alive) and .*?(?=\W*$)"), r"\1"), (re.compile(r"\b(?:had been|was|were|got) replaced by (?:something else|other things)(?: long ago| overnight)?(?=\W*$)"), "disappeared"),
-           (VANISHED, " disappeared"), (AFTER_ALL, r"\1"),
+           (VANISHED, " disappeared"), (AFTER_ALL, r"\1"), (re.compile(r"\bthe (?:world|earth|sky|night sky) (?:had |has |have )?(?:always |suddenly )?(?:had|has|have|got) (?:(?:a second|another) (\w+)|(?:two|three|several) (\w+))(?=\W*$)"),
+                                                                   lambda m: f"there were two {many(m[1]) if m[1] else m[2]}"),
            (re.compile(r"\bif (?:we|you|people|they|somebody|someone|everybody|everyone) (?:swapped|switched|exchanged|reversed) (?:the )?(\w+) (?:and|with|for) (?:the )?(\w+)(?=\W*$)"), r"if \1 and \2 switched places"),
            (re.compile(r"\bif (?:the )?(\w+) and (?:the )?(\w+) (?:were|was|got) (?:swapped|switched|exchanged|reversed)(?=\W*$)"), r"if \1 and \2 switched places"),
            (re.compile(r"\b(?:were|was|became|got) (?:suddenly )?(?:weaker|only half as strong|less strong|half as strong)\b"), "were cut in half"),
@@ -60,6 +61,7 @@ TIED = 0.2  # what one does with a thing has to have so much to do with what is 
 COMMON = 130  # a word that stands before so many others means too much to be forgotten
 FORGOTTEN = 0.3  # a word is forgotten when it is so near in meaning to what is gone itself: without sleep nobody knows nightmares, but imagination
 ROOMS = BUILT | frozenset(named("rooms"))
+HEAD = 0.75  # from here on a word is no verb after the noun before it
 
 
 def deeds_of(memory: Memory, thing: int) -> tuple[int, ...]:
@@ -405,8 +407,17 @@ def topic(memory: Memory, text: str) -> int | None:
                 return deed(memory, verb, some_[k + 1:])
             i = noun(memory, w)
             if i is not None and memory.noun[i] > least:
-                return i
+                return head(memory, i, w, some_[k + 1:])
     return None
+
+
+def head(memory: Memory, i: int, word: str, then: list[str]) -> int:
+    """Of two nouns in a row the pair, or else the second: traffic lights, and money where paper money is gone."""
+    second = noun(memory, then[0]) if then and then[0] not in GRAMMAR and then[0] not in VAGUE and word == memory.texts[i] else None
+    if second is None:
+        return i
+    pair = memory.ids.get(f"{word} {memory.texts[second]}")
+    return pair if pair is not None and pair in memory.things else second if min(memory.noun[i], memory.noun[second]) > HEAD else i
 
 
 def deed(memory: Memory, verb: int, rest: list[str]) -> int | None:

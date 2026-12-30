@@ -370,7 +370,7 @@ def conceptnet(m: Draft, src: Path) -> None:
             w = float(json.loads(meta).get("weight", 1.0))
             if relation == "UsedFor":
                 if a in m.ids:
-                    m.db.execute("insert into use values (?, ?, 'conceptnet')", (m.ids[a], b))
+                    m.db.execute("insert into use values (?, ?, 'conceptnet')", (m.ids[a], re.sub(r"\bones (?=\w)", "one's ", b)))  # its names have no apostrophes
             elif relation == "PartOf":
                 m.edge("part", b, a, 1.0)
             elif relation in kind and relation != "HasProperty":

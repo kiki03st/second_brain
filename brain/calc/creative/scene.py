@@ -11,8 +11,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from brain.calc.creative.forms import VERB, doing
+from brain.calc.creative.forms import many as many_of
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import ANIMAL, OWN, TIME, heads, named, noun, root
+from brain.calc.creative.stage import ANIMAL, ARTIFACT, OWN, TIME, heads, named, noun, root
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 WORD = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z]+)*")
@@ -26,7 +27,7 @@ WHAT_ABOUT = re.compile(r"\b(?:be done|do) (?:about|against) (?P<what>(?:the |al
 HOW_MANY = re.compile(r"^(?:(?:so |too |very )?(?:many|most|some|all|several|few)(?: of (?:the|your|our))?|more and more|a lot of|lots of|the|our|your|other) ", re.I)
 OFTEN = frozenset("often always usually still just simply also regularly sometimes frequently constantly keep".split())
 ASKED = re.compile(r"^\s*(?:please )?(?:name|list|give|find|think of|come up with|suggest)\b[^.?!]*?\b(?:to|how|for|of)\b", re.I)  # the request itself
-STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there|[a-z]+ed|forgot|lost|broke|left|fell|got|had|was|were|did))\b.*$", re.I)
+STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there|[a-z]+ed|forgot|lost|broke|left|fell|got|had|was|were|did|don't|doesn't|can't|cannot|do not|does not|i|i'm|[a-z]+ (?:is|are|was|were)))\b.*$", re.I)
 AT_A_LOSS = re.compile(r"\b(?:not sure|unsure|(?:does|did|do)(?: not|n't) know|wonder(?:s|ed|ing)?|decided?|wants?|wanted|needs?|needed|should|has to|had to|would like|hop(?:es|ed|ing)|tr(?:ies|ied|ying) to)\b", re.I)
 UNDER_WAY = re.compile(r"\bon (?:your|my|the|his|her|their) $", re.I)  # "on your way to work"
 TOLD_TO = re.compile(r"\b(?:directed|asked|told|ordered|expected|hired|forced) (?P<who>[A-Za-z]+(?: [A-Za-z]+)?) to (?P<goal>[^.,;?!]+)", re.I)  # "asked Scott to improve the situation"
@@ -40,7 +41,9 @@ MISSING = [re.compile(way, re.I) for way in (
     rf"\b(?:run|ran|is|are|be) out of {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
     rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:is|are|was|were|has|have|got|gets|suddenly|just|has just|have just)(?: \w+)? ?(?:broken|broke|missing|gone|lost|stolen|empty|torn|dead|flat|out of order|disappeared|vanished|died|failed|closed|stopped working)\b",
     rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:broke|breaks|doesn't work|does not work|won't start|isn't working|is not working|stopped working|died|ran out|tore|went out)\b",
+    r"\b(?:need|needs|needed|craves?|would like) (?!to\b)(?:some |a |an |my |his |her |their |your |the |more |a new |hot |cold |fresh |clean )*(?P<what>[a-z]+(?: [a-z]+)?)",
 )]
+IDLE = re.compile(rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:won't|doesn't|does not|will not|isn't|is not|aren't|are not|can't|cannot|refuses to)(?: \w+ly)? (?:start|turn on|work|open|print|charge|heat|boil|cool|run|[a-z]+ing)\b", re.I)  # a machine that does not do what it is for
 NOT = frozenset("not no never without cannot nobody nothing hardly neither nor".split())
 ALWAYS = frozenset("always never often keeps constantly every sometimes frequently usually".split())
 PAUSES = tuple(f"{w} breaks" for w in "lunch coffee tea smoke spring summer winter school bathroom commercial".split())  # nothing is broken
@@ -59,6 +62,18 @@ FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher class
                  "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
 
 
+YOURS = {"i": "you", "my": "your", "me": "you", "mine": "yours", "myself": "yourself", "we": "you", "our": "your", "us": "you", "ours": "yours", "ourselves": "yourselves", "i'm": "you're", "am": "are"}  # who asks is answered
+WHOSE = r"(?:the|my|our|your|his|her|their|all the|some|these|those) [a-z]+(?: [a-z]+)?"
+KEEPS = re.compile(rf"(?:^|[.!?,;]\s+|\b(?:but|because|and|while|when|that)\s+)(?P<who>{WHOSE}) (?:keeps?|kept|is|are|was|were|has been|have been)(?: (?:always|constantly|slowly|already|just|still))* (?P<does>[a-z]{{2,}}ing)(?P<rest>(?: (?!and\b|or\b)[a-z'’]+)*)", re.I)
+TOO_MANY = re.compile(r"\btoo (?:many|much) (?P<what>[a-z]+)", re.I)
+TOO = re.compile(rf"\b(?P<who>{WHOSE}) (?:is|are|was|were|gets?|got|becomes?|became|seems?|feels?)(?: (?:just|way|far|always|still))* too (?P<how>[a-z]+)", re.I)
+FORGETS = re.compile(r"\b(?:keeps?|kept|always|often|constantly) forget(?:ting|s)? (?:to )?(?P<what>[^.,;?!]+)", re.I)
+UNABLE = re.compile(r"\b(?:i|you|we|he|she) (?:cannot|can[’']t|can not|could not|couldn[’']t) (?P<what>(?!find|afford|have|get|see|bring|own|seem|believe|help|do|be)[^.,;?!]+)", re.I)
+BESET = re.compile(r"\b(?P<how>distracted|overwhelmed|annoyed|bothered) (?:by|with) (?P<what>[^.,;?!]+)", re.I)
+BESETS = {"distracted": "ignore", "overwhelmed": "deal with", "annoyed": "get used to", "bothered": "get used to"}
+FEELS = re.compile(r"\b(?:i|you|we|he|she)(?:[’'](?:m|re|s)| am| are| is| was| were| feel| feels| felt)(?: (?:too|so|very|always|really|still|constantly|often))* (?P<state>[a-z]+(?: late)?)", re.I)
+DULL = frozenset("interesting boring exciting confusing annoying tiring worrying frustrating depressing missing amazing surprising".split())  # what a thing is like, and not what it does
+STATES, OPPOSITES = (dict(pair.split(":") for pair in named(k)) for k in ("states", "opposites"))  # what one wants who is tired, and how a bag should be that is too heavy
 DEATH, GRAVE, DISASTER = (frozenset(named(k)) for k in ("death", "grave", "disaster"))
 PASSED = re.compile(r"\bpass(?:ed|es|ing)? away\b", re.I)
 
@@ -97,7 +112,7 @@ def wanted(memory: Memory, text: str, names: frozenset[str] = frozenset(), own: 
     for m in WANTS.finditer(text):
         before = CLAUSE.split(text[: m.start()])[-1]
         if by_you(memory, spoken(before), names, True, own):
-            found.append(m["goal"])
+            found += [] if NOT_SO.search(before) and m[0].split()[0].lower() in ("want", "like", "need", "plan", "try", "have", "hope") else [m["goal"]]
         elif (not_ := NOT_SO.search(before)) and m[0].split()[0].lower() in ("want", "like", "try", "plan", "need"):
             who = before[: not_.start()].strip()
             found.append(f"get {who if who.lower() in names else who[:1].lower() + who[1:]} to {m['goal']}")
@@ -109,17 +124,36 @@ def wanted(memory: Memory, text: str, names: frozenset[str] = frozenset(), own: 
     return tuple(dict.fromkeys(g[0].lower() + g[1:] for g in said if g and g.split()[0].lower() not in ("be", "do", "have", "it", "this", "that", "solve", "go") or len(g.split()) > 2))
 
 
+def troubles(memory: Memory, text: str) -> tuple[str, ...]:
+    """What could be done about what stands in the way: "the birds keep eating my fruit" asks to stop them from it, a bag that is too heavy to
+    be made lighter, and who is tired wants to stay awake."""
+    out = []
+    a_thing = lambda who: (i := noun(memory, who.lower().split()[-1])) is not None and memory.noun[i] > 0.5 and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in FOLK and memory.texts[i] not in UNSAID
+    lower = lambda who: who[:1].lower() + who[1:]
+    for m in KEEPS.finditer(text):
+        rest = " ".join(STOPS.sub("", m["rest"]).split()[:5])
+        if a_thing(m["who"]) and m["does"].lower() not in ("being", "having", "going", "missing", "feeling", "looking", "running", *DULL):
+            out.append(f"stop {lower(m['who'])} from {m['does'].lower()} {rest}".strip())
+    out += [f"get rid of the {m['what'].lower()}" for m in TOO_MANY.finditer(text) if a_thing(m["what"])]
+    out += [f"make {lower(m['who'])} {OPPOSITES[m['how'].lower()].replace('_', ' ')}" for m in TOO.finditer(text) if m["how"].lower() in OPPOSITES and a_thing(m["who"])]
+    out += [f"remember {'to ' if (i := root(memory, m['what'].split()[0].lower())) is not None and memory.noun[i] < 0.8 else ''}{STOPS.sub('', m['what']).strip()}" for m in FORGETS.finditer(text)]
+    out += [WHEN_SO.sub("", STOPS.sub("", m["what"]).strip()) for m in UNABLE.finditer(text) if root(memory, m["what"].split()[0].lower()) is not None]
+    out += [f"{BESETS[m['how'].lower()]} {STOPS.sub('', m['what']).strip()}" for m in BESET.finditer(text)]
+    out += [STATES[state] for m in FEELS.finditer(text) if (state := m["state"].lower().replace(" ", "_")) in STATES or (state := state.split("_")[0]) in STATES]
+    return tuple(dict.fromkeys(g for g in out if len(g.split()) > 1))
+
+
 def absent(memory: Memory, text: str) -> tuple[int, ...]:
     """What there is none of, or what is of no use any more."""
     out = []
-    for way in MISSING:
+    for way in (*MISSING, IDLE):
         for m in way.finditer(text):
             words = m["what"].lower().split()
             if words[-1] in ("it", "he", "she", "they", "you", "i", "we", "there") or m[0].lower().endswith(PAUSES):  # "in the morning it is gone"
                 continue
             pair = memory.find(" ".join(words)) if len(words) > 1 else None
             i = pair if pair is not None and memory.noun[pair] > 0.5 else next((i for w in (words if len(words) == 1 or words[1] in GRAMMAR else words[::-1]) if w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5), None)
-            if i is not None and memory.conc[i] > 2.5 and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID:
+            if i is not None and memory.conc[i] > 2.5 and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID and (way is not IDLE or memory.cat[i] == ARTIFACT):
                 out.append(i)
     return tuple(dict.fromkeys(out))
 
@@ -145,7 +179,10 @@ def others(memory: Memory, text: str) -> tuple[tuple[str, int | None], ...]:
     for k, w in enumerate(words):
         if w not in ("your", "my", "our", "the", "a", "an", "some", "another"):
             continue
-        for word in words[k + 1 : k + 4]:
+        for n, word in enumerate(words[k + 1 : k + 4], k + 1):
+            if word == "member" and n > k + 1 and (i := memory.ids.get("member")) is not None:  # "a family member"
+                out[f"{'your' if w in ('your', 'my', 'our') else 'the'} {words[n - 1]} member"] = i
+                break
             i = noun(memory, word) if word not in GRAMMAR else None
             if i is None or memory.texts[i] in UNSAID or memory.texts[i] not in FOLK and (memory.cat[i] != PERSON or memory.noun[i] < 0.7 or memory.texts[i] in PERSONS or memory.conc[i] < 3.5):
                 continue
@@ -262,6 +299,7 @@ def crowd(memory: Memory, text: str) -> tuple[str, str, bool] | None:
 
 
 def read(memory: Memory, text: str) -> Scene:
+    text = text.replace("’", "'")
     people = others(memory, text)
     who, names = {i for _, i in people}, frozenset(name.lower() for name, i in people if i is None)
     who |= {memory.find(name) for name in names}
@@ -278,6 +316,11 @@ def read(memory: Memory, text: str) -> Scene:
         goals = (f"stop {many[0]} from {doing(many[1].split()[0])} {many[1].partition(' ')[2]}".strip() if many[2] else f"get {many[0]} to {many[1]}",)
     if many:
         goals = tuple(re.sub(r"\bthem\b", many[0], g, count=1) for g in goals)
+    goals = tuple(dict.fromkeys((*goals, *(() if OF_ALL.search(text) else troubles(memory, text)))))
+    if any("them" in g.split() for g in goals) and (them := next((w for w in reversed(spoken(text.split(" them", 1)[0])) if (i := noun(memory, w)) is not None and many_of(memory.texts[i]) == w != memory.texts[i] and i not in who), None)):
+        goals = tuple(re.sub(r"\bthem\b", f"the {them}", g, count=1) for g in goals)  # the plants, spoken of before
+    if re.search(r"\b(?:I|[Mm]y|[Ww]e|[Oo]ur)\b", text):
+        goals = tuple(" ".join(YOURS.get(w.lower(), w) for w in g.split()) for g in goals)
     return Scene(goals, missing, people, things, done, many, OF_ALL.search(text) is not None)
 
 

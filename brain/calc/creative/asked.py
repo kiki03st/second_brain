@@ -7,6 +7,7 @@ import tomllib
 from collections.abc import Iterator
 
 from brain.calc.creative.forms import do
+from brain.calc.creative.hangul import inflect, particle, stems
 from brain.calc.creative.words import LISTS
 
 ENDS = {"[ㅆ]": 20, "[ㄴ]": 4, "[ㄹ]": 8}  # what stands in `asked.toml` for every syllable that ends in the letter, and the place of that letter among the last ones
@@ -38,12 +39,37 @@ FILLING = re.compile(r"^(?:다음|아래|주어진|세|네|두|다섯|여섯|\d+
 OBJECT = re.compile(r"^(?:[^,]+, )?((?:\S+ )??(?!(?:가을|마을|노을) )\S+[을를]) \S.*$")  # what is spoken of, and what it is to be is another thing: 얼음컵을 화분으로
 
 
+SERVES = r"(?:쓸|써볼|써 볼|써먹을|사용할|사용해 볼|사용해볼|이용할|이용해 볼|이용해볼|활용할|활용해 볼|활용해볼|삼을)"  # can it be used so
+HOW = r"(?:어떻게 하면|어떻게|혹시|과연|정말|진짜|한번|한 번)"
+
+
+def settled(text: str) -> str:
+    """A Korean question about what a thing would do for, as the ways of `asked.toml` put it. What is named first and then pointed at is
+    said once (주전자: 이 주전자로, 선풍기, 이걸로), and "how" is left out where somebody asks whether it can be used so."""
+    case = {"을": "을", "를": "을", "으로": "으로", "로": "으로", "은": "은", "는": "은"}
+    text = re.sub(r"^[^?]+[.!] (?:이|그) (\S+?(?:을|를|으로|로) .*" + SERVES + " 수)", r"\1", text)  # 정문은 출입구입니다. 이 정문을 어떻게 쓸
+    text = re.sub(r"^(\S+(?: \S+)?)[,:] (?:혹시 )?(?:(?:이|그|저|이런) )?(\S+?)(을|를|으로|로|은|는) (?=\S)", lambda m: f"{particle(m[1], case[m[3]])} " if m[1].endswith(m[2]) else m[0], text)
+    text = re.sub(r"^([^\s,:]+(?: [^\s,:]+)?)[,:] (?:혹시 )?(?:이걸|그걸|이것|그것|이거|그거)(으로|로|을|를)? (?=\S)", lambda m: f"{particle(m[1], case[m[2] or '을'])} ", text)
+    text = re.sub(r"^(\S+), (?:\S+ ){1,6}?\S*[는은] \1(?=[을를로으])", r"\1", text)  # 칫솔, 이를 닦는 데 쓰는 칫솔을 …
+    text = re.sub(r"^(\S+)[은는] [^,]+, (?:이걸로|이것으로|그걸로) ", lambda m: f"{particle(m[1], '으로')} ", text)
+    text = re.sub(r"^(\S+)[은는] [^,]+, (?:이를|이걸|이것을|그걸) (?=(?:이용|활용|사용)해)", lambda m: f"{particle(m[1], '을')} ", text)  # 망고는 맛있으니까, 이걸 이용해
+    text = re.sub(r"(?<=[을를]) (?:이용|활용|사용)해서? (?=(?:\S+ )*?\S+[는은] (?:데|용도))", " ", text)  # 전화를 활용해 말을 전하는 데
+    text = re.sub(rf"(?<=[을를은는로] )(?:{HOW} )+(?=(?:\S+ )*?(?:\S+(?:으로|로|처럼|게)|데|데에) (?:\S+ )?{SERVES} 수)", "", text)  # 농구대를 어떻게 하면 울타리로 쓸 수
+    text = re.sub(rf"(?<=로 )(?:{HOW} )+(?=(?:\S+ )*?\S+[을를] \S+ 수 있)", "", text)  # 종이컵으로 어떻게 불을 켤 수 있을까
+    text = re.sub(r"((?:으로|로|처럼) (?:\S+ ){0,2}?(?:써|사용해|이용해|활용해|신어|입어|삼아)) ?본 적(?:이|은)? ?(?:있|없)\S*$", r"\1 볼 수 있을까", text)  # 책을 베개처럼 써 본 적 있어
+    if (m := re.fullmatch(r"(\S+(?:으로|로)) ((?:\S+ ){0,2}?)(\S+?)([을를]?) (\S+기)", text.rstrip("?!. "))) and not m[5].endswith("만들기") and (verb := next(iter(stems(m[5], "기")), None)):  # 핸드폰으로 별자리 찾기
+        text = f"{m[1]} {m[2]}{particle(m[3], '을')} {inflect(verb, '을')} 수 있을까?"
+    return text
+
+
 def readings(text: str) -> Iterator[tuple[str, list[str]]]:
     """The kinds it may be of and what it is asked about, one word, several, or the whole sentence, the likeliest first."""
     if TALES.search(text) and len(quoted := QUOTED.findall(text)) > 1:  # '책', '강', '직원'을 넣어 짧은 이야기를
         yield "story", quoted
-    text = THESE.sub("", FIRST_WORDS.sub("", " ".join(text.split()).strip(AROUND)))
-    plain = text.rstrip("?!. " + AROUND) if not re.search(r"(?:\.\.\.|…)$", text) else text
+    text = re.sub(r" [-–—] (?=(?:(?:이|그|위) )?(?:두|세|네|다섯|\d+) ?(?:가지|개|낱말|단어))", ". ", re.sub(r"서로 다른 (?=(?:이 |그 )?(?:두|세|네|다섯) ?(?:가지|개|낱말|단어))", "", " ".join(text.split()).strip(AROUND)))
+    text = THESE.sub("", FIRST_WORDS.sub("", text))
+    text = settled(text) if re.search("[가-힣]", text) else text
+    plain = text.rstrip("?!.: " + AROUND) if not re.search(r"(?:\.\.\.|…)$", text) else text
     for kind, way in WAYS:
         if m := way.search(plain):
             got = m.groupdict()
@@ -52,6 +78,8 @@ def readings(text: str) -> Iterator[tuple[str, list[str]]]:
                 words = [w for w in words if w and (kind == "tune" or w.lower() not in LITTLE and not FILLING.match(w))]
                 if words:
                     yield kind, words
+            elif got.get("heads"):  # 하늘을 나는 용, 바닷속 보물, 그리고 잃어버린 시간: the dragon, the treasure and the time
+                yield kind, [w for part in re.split(r"[,·/]\s*(?:그리고 )?|\s그리고\s|(?<=[가-힣])(?:와|과|랑|하고) ", got["heads"]) if (w := part.strip(AROUND).split(" ")[-1])]
             elif got.get("as"):
                 yield kind, [got["x"].strip(AROUND), re.sub(r"^.*(?:대신(?:에)?|아니라|아닌|말고|빼고|외에),? ", "", got["as"].strip(AROUND))]
             elif got.get("of"):

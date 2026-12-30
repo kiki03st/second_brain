@@ -5,6 +5,7 @@
                                      [--built]                      about the questions of the building part of the test instead
     python tools/learn_frames.py ask .cache/creative/more [N] --said    what the engine says itself to other cues, with the weights it has
     python tools/learn_frames.py learn .cache/creative/frames       the weights of the clues and of the frames; needs numpy
+    python tools/learn_frames.py anywhere .cache/creative/frames    how far what each frame says would do for any other question: `common.tsv`
 
 The engine makes its phrases about cues of its own, which no test asks about, and about the questions of the building part of
 `bench/cr_kinds.py`, the only ones of the test it was built by. Small open language models say of each whether it makes sense
@@ -22,6 +23,7 @@ import random
 import re
 import statistics
 import sys
+from collections import Counter
 from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 
@@ -31,9 +33,11 @@ import cr_kinds
 from brain.calc.creative.improve import MIDDLE, PURPOSES, aim, placed
 from brain.calc.creative.kinds import MAKERS, imagine
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.phrases import Made, meanings, words_of
+from brain.calc.creative.phrases import COMMON as COMMON_NOW
+from brain.calc.creative.phrases import Made, meanings, said_in, words_of
+from brain.calc.creative.stage import cast, known, named, noun
 from brain.calc.creative.think import IDEAL, soft
-from brain.calc.creative.words import LISTS
+from brain.calc.creative.words import GRAMMAR, LISTS
 
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
@@ -52,6 +56,9 @@ EACH = 20  # answers to a cue at most where the engine says them itself
 COSTS = 1.0, 0.3, 3.0  # what the weight of a frame costs, of a clue, and of a clue within a frame
 TASTE = 1.0  # and of a direction of meaning
 LIES, WIDE = 10, 3.0  # the directions in which purposes differ most that are told apart, and what makes their numbers about as large as those of other clues
+COMMON = ("# How far what is said in a frame would be said to any other question of its kind just as well: kind, frame, share of the questions of `tools/learn_frames.py`.\n"
+          "# Counted by `tools/learn_frames.py anywhere` in what the engine itself could say. Read by brain/calc/creative/phrases.py.\n")
+TIMES, QUESTIONS = 8, 40  # so often each of so many questions is thought over
 PARTS = 10  # so many times some of the cues are left out to see how well the marks of phrases about cues never seen are foreseen
 CUT = {  # from which mark on a yes counts as one, where not at even odds: who finds sense in nearly everything says yes where it tells people's own answers best from spoilt ones
     "gemma": {"story": 1.6, "poem": 2.2},
@@ -81,7 +88,7 @@ CUES = {
               "What if day and night switched places?;What if there were only one telephone in the whole town?;What if trains cost nothing?;What if people could only whisper?;What if birds flew upside down?;"
               "What if everyone had to walk on one leg?;What if bicycles could talk?;What if houses could fly?;What if people used bicycles instead of cars?;What if spoons were replaced by forks?;What if everybody sneezed at the same time?;"
               "What if rainbows could be folded?;What if laughter could be kept in jars?;What if dragons moved in next door?;What if bread were twice as expensive?;What if the number of mosquitoes doubled?;"
-              "What if houses cost only half as much?;What if people wore only red clothes?;What if children ran the hospitals?;What if the sea dried up?",
+              "What if houses cost only half as much?;What if people wore only red clothes?;What if children ran the hospitals?;What if the sea dried up?; What if every house had only one window?;What if people spoke only one word a day?;What if nobody knew how old they were?;What if balloons were the only way to travel?;What if the telephone had been invented a thousand years earlier?;What if umbrellas had been made for another purpose?;What if the temperature was always the same?",
     "ask": "umbrella;ladder;spoon;candle;chair;balloon;bicycle;mirror;hammer;glasses;honey;hat;piano;bridge;broom;button;rope;bucket;key;egg;tent;scarf;bell;map;bottle;drum;kite;fork;suitcase;lamp",
     "why": """The river has turned red.; Every clock in the town stops at noon.; The bread in the shop is always cold.; A baby that never cries.; All the shoes in the house have disappeared.; The piano plays at night.;
         The snow in the garden is blue.; The cows in the field are singing.; The bridge shakes every evening.; The trees in the park are getting smaller.; The moon looks bigger every night.;
@@ -90,7 +97,7 @@ CUES = {
         A tower in the desert has no door. What could it be for?; Hundreds of chairs stand on the beach every morning. What hypotheses do you have about what purpose they may serve?; A giant bell hangs under a bridge. What purpose may it serve?;
         The cows in the field love jazz. Why?; The pigeons love the old postman. Why?; The horses like the smallest of the girls best. What could be the reason?;
         The old man waters a stone every morning.; A woman keeps her shoes in the refrigerator.; The king cuts his bread with a comb.; The boy sleeps in the bathtub.; Nobody sits on the blue bench in the park.; The farmer sings to his potatoes.;
-        The lights in the library go on and off all night.; The birds in the park are silent today.; The clock on the tower has stopped.; The girl feeds her bicycle.; Nobody ever eats the cake in the window.; The mayor hides his hat in the oven.""",
+        The lights in the library go on and off all night.; The birds in the park are silent today.; The clock on the tower has stopped.; The girl feeds her bicycle.; Nobody ever eats the cake in the window.; The mayor hides his hat in the oven.; A man stands in front of the closed shop and waits.; The woman at the next table is crying.; All the lights in the house are on.; The boy carries an empty cage through the town.""",
     "improve": """umbrella;chair;backpack;bicycle;teddy bear;bathtub;fork;tent;alarm clock;shoe;suitcase;lamp;desk;hat;bucket;Develop ideas to make school lunches healthier.;Develop ideas to save water at home.;
         Develop ideas to help old people carry their shopping.;Develop ideas to make waiting at the airport less boring.;Develop ideas to protect birds from windows.;Develop ideas to keep a kitchen clean.;Develop ideas to make children read books.;
         Develop ideas to reduce the noise of trains.;Develop ideas to help blind people cook.;Develop ideas to stop thieves from stealing bicycles.;Develop ideas to help farmers when there is no rain.;
@@ -117,7 +124,7 @@ CUES = {
         Your best friend borrows money and never pays it back.; You have to give a speech tomorrow, but you lost your voice.; Your little brother is afraid of the dark and comes into your bed every night.;
         You want to move a piano to the third floor, but there is no elevator.; Your boss calls you every weekend.; Your coworker eats your lunch out of the refrigerator in the office.;
         You want to learn to play the guitar, but you have no time.; Two of your friends had a fight and both want to come to your birthday party.; Your suitcase is too heavy for the airplane.;
-        You promised to water the plants of the neighbors and forgot it. Now they are dry.; You are in a tent and it is full of ants.; Your son does not want to eat vegetables.""",
+        You promised to water the plants of the neighbors and forgot it. Now they are dry.; You are in a tent and it is full of ants.; Your son does not want to eat vegetables.; Your car is stuck in the mud and you have to be at work in an hour.; The lid of the jar does not come off.; Your phone is almost empty and you have to call your mother.; The key broke off in the lock.""",
     "combine": """crack a nut;catch a butterfly;water a plant during the vacation;keep soup warm;carry a cat to the doctor;dry wet shoes;clean a chimney;wake somebody up;mark a trail in the forest;play music at a party;
         protect a tent from the rain;hang up a picture;send a secret message;entertain a baby;light a dark room;cool a drink;scare a bear;cross a small river""",
     "title": """An old fisherman finds a bottle with a letter in it. He sails across the sea to find the girl who wrote it.; A baker gives bread to a hungry dog every morning. One day the dog saves the bakery from a fire.;
@@ -129,14 +136,14 @@ CUES = {
     "research": """You come to a town where all the clocks are wrong.; You find a cave full of old paintings.; Scientists have built a machine that can smell.; You discover a forest in which no bird sings.;
         You meet a family that has lived on a ship for a hundred years.; There is a village on a mountain where nobody ever laughs.; You find an old library under the desert.; A new animal has been found under the city.;
         You visit a school where the children teach the teachers.; There is a town in which it has not rained for fifty years.; You get to know people who live in trees.; You may spend a night alone in a museum.;
-        A volcano has come up in the middle of a lake.; You come to a castle where nobody sleeps.""",
+        A volcano has come up in the middle of a lake.; You come to a castle where nobody sleeps.; You notice that the birds in your garden sing at night.; All the trees on the hill grow in the same direction.; You find a stone that floats on water.""",
     "experiment": """You think that cows give more milk when they hear music.; You think that people are more honest in the dark.; You believe that dogs know when their owner is coming home.;
         You think that children learn better when they stand.; You suspect that the coffee at work makes people nervous.; You think that plants grow faster when somebody talks to them.; You believe that red cars drive faster.;
         You think that bread keeps longer in a wooden box.; You think that old people sleep less when the moon is full.; You suspect that your neighbor is a spy.;
-        You think that people buy more when the shop smells of bread.; You think that goldfish recognize faces.""",
+        You think that people buy more when the shop smells of bread.; You think that goldfish recognize faces.; You think that people who sing are rarely sick.; You believe that plants can feel music.; You think that left-handed people are better at drawing.""",
     "bright": """You missed your train.; It rains on the first day of your vacation.; Your phone fell into the toilet.; You have to work on your birthday.; Your cake burned.; You lost your wallet.;
         The elevator is broken and you live on the tenth floor.; Nobody came to your party.; Your car does not start in the morning.; You broke your arm.; Your favorite restaurant has closed.; Your flight is five hours late.;
-        You did not get the job.; Your neighbor has bought a drum.; Your computer deleted your work.; You are sick on the day of the concert.""",
+        You did not get the job.; Your neighbor has bought a drum.; Your computer deleted your work.; You are sick on the day of the concert.; Your brother always comes late.; Your roommate never washes the dishes.; Your aunt talks all the time.""",
     "feeling": "anger;happiness;envy;shame;hope;boredom;pride;loneliness;curiosity;gratitude;fear;jealousy;nostalgia;relief;disappointment;love;sadness;confusion",
     "feelings": """You leave your old school for the last time.; You find a letter from your grandmother in an old book.; You missed the last bus home.; Your best friend moves to another city.;
         You have to speak in front of two hundred people.; You win a race.; You break the favorite vase of your grandmother.; A stranger smiles at you on the bus.; You are alone at home and hear steps on the stairs.;
@@ -162,7 +169,7 @@ MORE = {
               "What if there were only half as much music?;What if there were fewer bees every year?;What if there were less and less paper?;"
               "What if winter never ended?;What if everybody looked exactly alike?;What if there were two moons?;What if people had to pay for every word?;What if every joke turned somebody's hair green?;What if there were only one tree left?;"
               "What if ice cream cost nothing?;What if cats could walk only sideways?;What if cars could talk?;What if people used umbrellas instead of hats?;What if everybody laughed at once?;What if music could be poured into bottles?;"
-              "What if a giant moved in next door?;What if coffee were three times as expensive?;What if cows ran the post office?",
+              "What if a giant moved in next door?;What if coffee were three times as expensive?;What if cows ran the post office?; What if every family had only one spoon?;What if nobody knew what time it was?;What if letters were the only way to talk?;What if the wheel had been invented a hundred years ago?;What if chairs had been invented for a different reason?;What if the wind never changed?",
     "ask": "bench;violin;glove;sponge;telescope;pillowcase;whistle;teapot;fence;crown",
     "why": """You notice that all pigeons in the square look the same way. What hypotheses do you have about the reason?; All the cats of the village meet at the well at midnight. Why?; The children in one class never get sick. What could be the reason?;
         Your neighbor paints the house in a new color every week. What hypotheses do you have about the reason?; The clocks in the station run backwards. Why?; Every tree on the island leans to the left. What could be the reason?;
@@ -174,7 +181,7 @@ MORE = {
         There is a staircase in the middle of a field, and it leads nowhere. What purpose may it serve?; A thousand mirrors hang in the trees of a forest. What could they be for?; The cats of the street love one of the benches. Why?;
         All bees love the new gardener. What could be the reason?;
         The teacher irons the newspaper every morning. Why?; The baker hides the bread under the bed. What could be the reason?; The pirate brushes his teeth with a feather. Why?; Nobody ever opens the red door. What could be the reason?;
-        The queen talks to the moon every night. Why?; The dentist eats lunch on the roof. What hypotheses do you have about the reason?; The well in the yard has disappeared. Why?; The gardener wraps the trees in blankets. What could be the reason?""",
+        The queen talks to the moon every night. Why?; The dentist eats lunch on the roof. What hypotheses do you have about the reason?; The well in the yard has disappeared. Why?; The gardener wraps the trees in blankets. What could be the reason?; The teacher wears two different shoes.; The dog does not want to go home.; There is a ladder in the middle of the forest.""",
     "improve": """umbrella stand;kettle;wheelbarrow;pencil case;sofa;Develop as many design ideas as you can to help tourists find their way.;Develop as many design ideas as you can to make offices less stressful.;
         Develop as many design ideas as you can to help children fall asleep.;
         Develop as many design ideas as you can to help people remember birthdays.;Develop as many design ideas as you can to make long car journeys less boring for children.;
@@ -186,14 +193,14 @@ MORE = {
     "poem": "moonlight courage spring laughter memory rivers".split(),
     "story": "window-secret-bake island-letter-dig king-shoe-sneeze snow-clock-lend garden-ghost-count train-apple-sing".split(),
     "solve": """Your upstairs neighbor walks around in heavy shoes every morning.; You want to paint the ceiling, but you have no ladder.; Your daughter lost her favorite doll on the train.; You have to wait four hours at the airport.;
-        Your friend always comes too late.; It is very hot and your fan is broken.; Your cat scratches the new sofa.; You want to give a party, but your apartment is very small.""",
+        Your friend always comes too late.; It is very hot and your fan is broken.; Your cat scratches the new sofa.; You want to give a party, but your apartment is very small.; The heating does not work and guests are coming tonight.; Your shoelace tore right before the race.; The printer does not print your ticket.""",
     "combine": "open a bottle;catch a mouse;collect rain;carry eggs home;amuse a child on a long drive;keep birds away from a cherry tree;sweep up broken glass;make a tent for one night",
     "title": """A gardener falls in love with a scarecrow. In autumn the scarecrow walks away.; Three old women rob a bank to save their choir. The policeman sings in the same choir.;
         A lighthouse keeper turns off the light for one night. In the morning a ship lies in his garden.; A girl finds a key that opens every door except her own.; A dog inherits a hotel. The guests have to sleep on the floor.;
         A postman reads all the letters before he brings them. One day a letter is about him.""",
-    "research": "You come to a village where everybody has the same name.; You find a staircase that leads into the sea.; Somebody has built a house without windows.; You meet a man who has not eaten for a year.; A park has appeared in the city overnight.; The bees in one garden make blue honey.",
-    "experiment": "You think that chickens lay more eggs when they are happy.; You believe that people walk faster in the rain.; You think that yellow classrooms make children awake.; You suspect that your clock is slower at night.; You think that ants can count.; You believe that soup tastes better out of a big bowl.",
-    "bright": "Your umbrella broke in the storm.; You have to move out of your apartment.; Your sweater shrank in the wash.; You are stuck in a traffic jam.; The power went out in the evening.; Your dog ate your homework.; You came last in the race.",
+    "research": "You come to a village where everybody has the same name.; You find a staircase that leads into the sea.; Somebody has built a house without windows.; You meet a man who has not eaten for a year.; A park has appeared in the city overnight.; The bees in one garden make blue honey.; The cats of the village never cross the bridge.; Every evening the lights in the old factory go on.",
+    "experiment": "You think that chickens lay more eggs when they are happy.; You believe that people walk faster in the rain.; You think that yellow classrooms make children awake.; You suspect that your clock is slower at night.; You think that ants can count.; You believe that soup tastes better out of a big bowl.; You think that coffee makes people talk more.; You believe that octopuses can count.",
+    "bright": "Your umbrella broke in the storm.; You have to move out of your apartment.; Your sweater shrank in the wash.; You are stuck in a traffic jam.; The power went out in the evening.; Your dog ate your homework.; You came last in the race.; Your boss forgets your name.; Your neighbor is very nosy.",
     "feeling": "guilt;delight;impatience;homesickness;tenderness;despair",
     "feelings": "You move into your first apartment.; Your dog runs away.; You sing in front of the whole school.; You find money on the street.; Your little brother is born.; You have to say sorry to a friend.",
     "feels": "You move into your first apartment.; Your dog runs away.; You sing in front of the whole school.; You find money on the street.; Your little brother is born.; You have to say sorry to a friend.",
@@ -404,9 +411,35 @@ def learn(memory: Memory, folder: Path) -> tuple[list[tuple[str, str, str, float
     return out, tastes + [(*name, of) for name, of in lies.items()]
 
 
+def content(memory: Memory, text: str, asked: frozenset[str]) -> frozenset[str]:
+    """What it says, but for the words of the question, for who is meant by "it", and for who does it, where more is said: whether a wizard or
+    a witch has put a spell on it is one to every question."""
+    words = frozenset(w for w in said_in(text, asked) if w not in GRAMMAR)
+    beings = {w for w in words if (i := noun(memory, w)) is not None and (i in cast(memory) or i in known(memory, named("mighty")))}
+    return words - beings if len(words - beings) > 1 else words
+
+
+def anywhere(memory: Memory, kind: str) -> dict[str, float]:
+    """Of every frame: the share of the other questions to which the very same could be said as to this one, on the mean over its questions and phrases."""
+    asked = cues(kind) + cues(kind, MORE)
+    asked = random.Random(kind).sample(asked, min(QUESTIONS, len(asked)))
+    could: dict[str, dict[str, set[frozenset[str]]]] = {}
+    for cue in asked:
+        old = words_of(question(kind, cue, "")[1])
+        for time in range(TIMES):
+            for m in MAKERS[kind](memory, cue, random.Random(f"{kind} {cue} {time}")):
+                could.setdefault(cue, {}).setdefault(m.way, set()).add(content(memory, m.text, old))
+    often = Counter(said for ways in could.values() for said in set().union(*ways.values()))
+    shares: dict[str, list[float]] = {}
+    for ways in could.values():
+        for way, texts in ways.items():
+            shares.setdefault(way, []).append(statistics.fmean((often[t] - 1) / max(1, len(asked) - 1) for t in texts))
+    return {way: statistics.fmean(some) for way, some in sorted(shares.items())}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=("ask", "learn"))
+    parser.add_argument("what", choices=("ask", "learn", "anywhere"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("many", type=int, nargs="?", default=1000)
     parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME")
@@ -419,6 +452,11 @@ def main() -> int:
     if args.what == "ask":
         ask_all(Memory(args.memory), args.folder, args.many, {kind: ways.split(",") for kind, ways in (x.split("=", 1) for x in args.only)}, args.said, args.about, args.built)
         lists(args.folder, SLOWER)
+        return 0
+    if args.what == "anywhere":
+        memory, only = Memory(args.memory), {x.partition("=")[0] for x in args.only}
+        table = {**{of: share for of, share in COMMON_NOW.items() if of[0] not in (only or MAKERS)}, **{(kind, way): share for kind in MAKERS if kind in NAMES or kind == "whatif" if not only or kind in only for way, share in anywhere(memory, kind).items()}}
+        args.out.with_name("common.tsv").write_text(COMMON + "".join(f"{kind}\t{way}\t{share:.3f}\n" for (kind, way), share in sorted(table.items()) if share >= 0.0005), encoding="utf-8")
         return 0
     weights, tastes = learn(Memory(args.memory), args.folder)
     args.out.write_text(NOTICE + "".join("\t".join((kind, what, clue, f"{w:.3f}")) + "\n" for kind, what, clue, w in weights), encoding="utf-8")

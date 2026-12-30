@@ -28,6 +28,8 @@ OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself"
 BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting"))
 FEW_TOLD = 2.0  # what so many tell of a deed counts as much as what is told of any
 ABLE = 0.12  # whose trade is no nearer to it has nothing to do with it
+GOALS = 2  # so many of what is wanted are seen to: what is asked for, and what to do about what stands in the way
+BARS = frozenset("stop reduce keep prevent".split())  # for what is to be no more things can be made as well
 STUFFS = 5  # what is at hand to make a thing of: the nearest to it of the list
 
 
@@ -91,7 +93,11 @@ def by_missing(memory: Memory, scene: Scene, put: Callable[..., None], rng: rand
 
 def by_goal(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
     """Who or what could do what is wanted."""
-    goal = next((g for g in scene.goals if g.split()[0] not in improve.MOVERS), "")
+    for goal in [g for g in scene.goals if g.split()[0] not in improve.MOVERS][:GOALS]:
+        towards(memory, scene, goal, put, rng)
+
+
+def towards(memory: Memory, scene: Scene, goal: str, put: Callable[..., None], rng: random.Random) -> None:
     about = meant(memory, goal)
     if not about:
         return
@@ -102,6 +108,9 @@ def by_goal(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.
     for sure, i in needed.serving(memory, first, memory.texts[x] if x is not None else "", other):
         if i not in about and i not in scene.missing and memory.cat[i] == ARTIFACT and not big(memory, i):
             put("serves", f"use {one(memory, i)}", (i,), 0.2 + 0.6 * sure, sure=sure, near=near(i))
+    for b in needed.beside(memory, "led", first, memory.texts[x] if x is not None else ""):  # what people do first who do it
+        if b.own >= 0.5 and b.near > 0.35 and len(b.act.split()) > 1:
+            put("do first", " ".join({"their": "your", "themselves": "yourself", "they": "you"}.get(w, w) for w in b.act.split()) + " first", meant(memory, b.act), 0.2 + 0.6 * b.sure, **b.clues)
     trades = [(Fill(one(memory, w), (w,), {"able": s}), Fill(more(memory, w), (w,), {"able": s})) for s, w in able(memory, about)]
     beasts = [(Fill(one(memory, b), (b,), tie), Fill(more(memory, b), (b,), tie)) for b in some(rng, animals(memory), 40) for tie in ({"tie": max((tied(memory, b, a) for a in about), default=0.0)},)]
     pools = {"do": [Fill(goal, about[:2])], "does": [Fill(does(goal), about[:2])], "doing": [Fill(f"{doing(first)} {rest}".strip(), about[:2])], "trade": [a for a, _ in trades], "trades": [b for _, b in trades],
@@ -162,7 +171,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))
 
-    if move := next((g for g in scene.goals if scene.for_all or g.split()[0] in improve.MOVERS), ""):
+    if move := next((g for g in scene.goals if scene.for_all or g.split()[0] in improve.MOVERS | BARS or g.startswith("get rid of")), ""):
         out += [m for m in improve.made(memory, move, rng) if scene.for_all or m.way.removeprefix("goal ") in DESIGNS]
     if scene.for_all:
         by_crowd(memory, scene, put, rng)

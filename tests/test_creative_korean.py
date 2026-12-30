@@ -6,7 +6,7 @@ import string
 import pytest
 
 from brain import create as command
-from brain.calc.creative import hangul, hear, speak, stage
+from brain.calc.creative import asked, hangul, hear, speak, stage
 from brain.calc.creative.asked import readings
 from brain.calc.creative.hangul import inflect, particle, stems
 from brain.calc.creative.memory import Memory
@@ -468,7 +468,7 @@ def test_requests_are_put_in_many_ways(memory, kind, asked, english):
     ("우산, 고양이, 성. 이 세 낱말로 이야기를 지어 줘", "story", ["우산", "고양이", "성"]), ("우산, 고양이, 성. 이 세 가지가 어떻게 연결될까요?", "story", ["우산", "고양이", "성"]),
     ("우산 대신 쓸 수 있는 물건이 뭐가 있을까?", "instead", ["우산"]), ("What could I use instead of a hammer?", "instead", ["a hammer"]),
     ("우산을 비를 막는 데 쓸 수 있을까?", "as", ["우산을", "비를 막는 데"]), ("연필로 자물쇠를 열 수 있을까?", "as", ["연필로", "자물쇠를 열"]), ("can an umbrella be used as a parachute?", "as", ["an umbrella", "a parachute"]),
-    ("이 컵을 원래 쓰임과 다르게 어디에 쓸 수 있을까?", "uses", ["컵을"]), ("휴지, 이걸로 뭘 할 수 있을까?", "uses", ["휴지"]),
+    ("이 컵을 원래 쓰임과 다르게 어디에 쓸 수 있을까?", "uses", ["컵을"]), ("휴지, 이걸로 뭘 할 수 있을까?", "uses", ["휴지로"]),
     ("한 작은 새가 하늘을 날아오르려는 순간!", "next", None), ("가방 끈이 자꾸 풀리는 문제, 어떻게 하면 좋을까?", "improve", None), ("모래가 내리는 세상, 어떻게 될까?", "whatif", None),
     ("Outside the old door, a curious cat padded silently.", "next", None), ("Write a poem about a cat that walked home.", "poem", ["a cat that walked home"]),
 ])
@@ -548,3 +548,79 @@ def test_what_it_would_be_instead_of_is_not_what_it_would_be(asked, what):
 
 def test_what_does_not_stop_is_to_be_made_to_stop(memory):
     assert hear.read(memory, "improve", "우산이 멈추지 않아. 지금 할 수 있는 대처 방법을 알려줘.").text == "make umbrellas stop"
+
+
+@pytest.mark.parametrize("asked_, plain", [
+    ("주전자: 이 주전자로 어떻게 하면 재미있는 놀이를 할 수 있을까?", "주전자로 재미있는 놀이를 할 수 있을까?"),
+    ("선풍기, 이걸로 어떻게 방 안을 꾸밀 수 있을까?", "선풍기로 방 안을 꾸밀 수 있을까?"),
+    ("농구대를 어떻게 하면 정원 울타리로 쓸 수 있을까?", "농구대를 정원 울타리로 쓸 수 있을까?"),
+    ("정문은 출입구에 사용되죠. 이 정문을 어떻게 다른 용도로 쓸 수 있을까요?", "정문을 다른 용도로 쓸 수 있을까요?"),
+    ("망고는 맛이 좋으니까, 이걸 이용해 간식을 만들 수 있을까?", "망고를 이용해 간식을 만들 수 있을까?"),
+    ("칫솔, 이를 닦는 데 쓰는 칫솔을 화분에 물 주는 도구로 써볼 수 있을까?", "칫솔을 화분에 물 주는 도구로 써볼 수 있을까?"),
+    ("책: 책을 베개처럼 사용해 본 적 있어?", "책을 베개처럼 사용해 볼 수 있을까"),
+    ("핸드폰으로 별자리 찾기", "핸드폰으로 별자리를 찾을 수 있을까?"),
+    ("종이로 배 만들기", "종이로 배 만들기"),  # to make something of it is a kind of its own
+    ("어떻게 하면 물을 아낄 수 있을까?", "어떻게 하면 물을 아낄 수 있을까?"),  # and how one does something is asked of no thing
+])
+def test_a_question_about_a_use_is_brought_into_one_plain_form(asked_, plain):
+    assert asked.settled(asked_) == plain
+
+
+@pytest.mark.parametrize("text, kind, of", [
+    ("모레, 하늘, 고양이, 이 세 가지가 얽힌 특별한 추억을 만들어줘!", "story", ["모레", "하늘", "고양이"]),  # the pointing word is no item
+    ("사과, 우주, 피아노 - 이 세 가지 요소가 얽힌 이야기를 만들어 줘.", "story", ["사과", "우주", "피아노"]),
+    ("하늘을 나는 용, 바닷속 보물, 그리고 잃어버린 시간을 연결해 봐.", "story", ["용", "보물", "시간"]),
+    ("냉장고, 고양이, 우주선. 어느 날, 고양이가 냉장고에 들어갔어.", "story", ["냉장고", "고양이", "우주선"]),
+    ("선글라스로 얼굴에 그림을 그려 볼 수 있을까?", "as", ["선글라스로", "얼굴에 그림을 그려 볼"]),
+    ("우산, 비 오는 날 대신 창문 청소에 쓸 수 있을까?", "as", ["우산", "창문 청소"]),
+    ("호랑이를 어떻게 써먹을 수 있을까?", "uses", ["호랑이를"]),
+    ("관광객에게 줄 선물, 선글라스로 뭘 할 수 있을까?", "uses", ["선글라스로"]),
+    ("날카로운 칼을 쓰면 다칠 수 있어요. 오이를 쉽게 자를 수 있는 안전한 도구를 만들어보는 건 어떨까요?", "improve", None),
+    ("회사원이 하늘을 난다? 그럼 회사는 어떻게 될까?", "whatif", None),
+])
+def test_more_ways_to_ask_are_told_apart(text, kind, of):
+    got = next(iter(asked.readings(text)))
+    assert got[0] == kind and (of is None or got[1] == of)
+
+
+@pytest.mark.parametrize("kind, asked_, english", [
+    ("why", "어제 고양이가 하늘을 날아봤어. 왜 그런 거야?", "The cat flew."),
+    ("why", "내가 먹은 초콜릿이 갑자기 노래를 불렀어. 왜 그럴까?", "The chocolate sang."),  # that one has eaten it is told in passing
+    ("why", "열 마리 고양이가 춤을 췄어요. 왜 그럴까요?", "The ten cats danced."),
+    ("why", "고양이는 왜 바퀴가 없을까?", "The cat has no wheels."),
+    ("whatif", "아가씨, 만약 고양이가 춤을 춘다면, 성은 어떻게 될까?", "What if cats danced?"),
+    ("whatif", "왕이 하늘을 난다? 그럼 성은 어떻게 될까?", "What if kings flew?"),
+    ("whatif", "고양이가 200살까지 산다면", "What if cats lived to be 200?"),
+    ("whatif", "만약 내가 백 살까지 산다면", "What if I lived to be 100?"),
+    ("whatif", "모든 침대가 거꾸로 되어 있다면", "What if beds were upside down?"),
+    ("whatif", "우산을 들고 하늘을 날 수 있다면", "What if people could fly with umbrellas?"),
+    ("whatif", "우산을 들고 성에 가면 어떻게 될까?", "What if people went to castles with umbrellas?"),
+    ("next", "왕은 우산을 들고 성으로 갔다.", "The king went to the castle with the umbrella. Suddenly"),
+    ("next", "하늘 아래 두 왕이 춤을 췄다.", "The two kings danced under the sky. Suddenly"),
+    ("next", "왕이 성에 갔는데, 침대가 거꾸로 있었다.", "The bed was upside down. Suddenly"),  # the last clause has whom it is about of its own
+    ("next", "그녀는 서둘러 성으로 달렸다.", "She ran to the castle in a hurry. Suddenly"),
+    ("next", "우리 같이 하늘 높이 날려 보자!", None),  # a call to somebody begins no tale
+    ("next", "고양이가 노래를 들어 봤어?", None),
+    ("improve", "우산을 자꾸 잃어버리는 문제를 어떻게 해결할까?", "stop people from losing umbrellas again and again"),
+    ("improve", "노래할 때 우산을 잃어버리지 않게 하는 방법", "stop people from losing umbrellas while singing"),
+    ("improve", "우산, 더 재미있게 만드는 방법?", "make umbrellas more fun"),
+    ("improve", "우산, 어떻게 하면 더 편하게 쓸 수 있을까요?", "make umbrellas easier to use"),
+    ("improve", "침대가 너무 빨리 망가져요. 어떻게 하면 더 오래 쓸 수 있을까요?", "make beds last longer"),
+    ("improve", "침대에 눕는 게 힘들어요. 이 문제를 어떻게 해결할까요?", "help people lie down on the bed more easily"),
+    ("improve", "침대에 누울 때 시간이 오래 걸리는 문제를 어떻게 해결할까?", "help people lie down on the bed faster"),
+    ("improve", "우산을 쉽게 접을 수 있는 안전한 도구를 만들어보는 건 어떨까요?", "help people close umbrellas easily"),
+])
+def test_sentences_as_people_put_them_are_heard(memory, kind, asked_, english):
+    got = hear.read(memory, kind, asked_)
+    assert (got and got.text) == english
+
+
+def test_what_is_told_back_is_the_sentence_as_it_was_put(memory):
+    assert hear.read(memory, "next", "하늘 아래 두 왕이 춤을 췄다.").begins == "하늘 아래 두 왕이 춤을 췄다. 그런데"
+
+
+def test_so_many_of_a_thing_and_what_stands_around_it(memory):
+    assert hear.counting("우산을 여러 개 만드는 게 힘들다") == "여러 우산을 만드는 게 힘들다"
+    assert hear.meantime(memory, "침대가 거꾸로 되어 있다면") == "침대가 거꾸로 있다면"
+    assert hear.meantime(memory, "내가 카드 한 장이 떠오르는 걸 봤어") == "내가 카드 한 장이 떠오르는 걸 봤어"  # "one" is no verb
+    assert hear.adverb(memory, "춤을 출 때") == "while dancing" and hear.adverb(memory, "우산을 들고") == "with the umbrella"

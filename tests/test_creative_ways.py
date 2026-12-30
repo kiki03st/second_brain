@@ -29,6 +29,8 @@ SLOTS = {  # what the frames of each table may ask for
     "if_endless": {"doing"}, "if_endless_nonstop": {"doing"}, "if_endless_daily": {"doing"}, "if_endless_weather": {"it"}, "if_endless_goods": {"them"}, "if_shared": {"it", "them", "other", "own"},
     "if_shared_name": set(), "if_shared_face": set(), "if_shared_birthday": set(), "if_second": {"it"}, "if_second_sun": set(), "if_second_moon": set(), "if_must": {"act", "doing"}, "if_whenever": {"act", "doing"},
     "if_only_do": {"other", "other_doing"}, "if_ageless": set(), "if_ageless_animals": {"who"}, "if_free": {"them", "are", "small"}, "if_free_ride": {"them"}, "if_one_only": set(), "if_time_stops": set(), "if_night_is_day": set(),
+    "if_one_each": {"it", "its", "one", "them"}, "if_a_day": {"it", "do", "per", "them"}, "if_unknown": {"what"}, "if_only_way": {"do", "doing", "them"}, "if_earlier": {"it"}, "if_other_purpose": {"it"},
+    "if_other_purpose_do": {"it", "do"}, "if_constant": {"them"},
 }
 
 
@@ -101,6 +103,13 @@ def test_other_words_for_the_same_are_read_alike(asked, plain):
     assert whatif.plainly(asked) == (plain or asked)
 
 
+@pytest.mark.parametrize("asked, plain", [
+    ("What if the concept of sleep disappeared?", "What if sleep disappeared?"), ("What if every closet had to be opened backwards?", "What if people had to open every closet backwards?"),
+])
+def test_what_is_only_a_way_of_speaking_is_left_out_and_what_is_done_to_things_is_done_by_people(asked, plain):
+    assert whatif.plainly(asked) == plain
+
+
 def test_who_does_something_new_is_named_or_the_question_is_not_read(world):
     new = lambda asked: suppose.read(world, asked)
     assert new("What if umbrellas howled at you?").act == "howl at people" and world.texts[new("What if umbrellas howled at you?").who] == "umbrella" and new("What if you opened your closet?").act == "open their closet"
@@ -131,6 +140,34 @@ def test_every_frame_asks_only_for_what_there_is(key):
     frames = ways.said(key)
     assert frames and all(set(re.findall(r"\{(\w+)\}", words)) <= SLOTS[key] and ("would" in words or "could" in words) for _, words in frames)
     assert len({way for way, _ in frames}) == len(frames)
+
+
+@pytest.mark.parametrize("asked, how, who, verb, what, act", [
+    ("What if cats had only one bed?", "one_each", "cat", "", "bed", ""), ("What if people had just one umbrella?", "one_each", None, "", "umbrella", ""), ("What if kings opened only one tent a day?", "a_day", "king", "open", "tent", "day"),
+    ("What if nobody knew where they slept?", "unknown", None, "", None, "where they sleep"), ("What if people no longer knew who the king was?", "unknown", None, "", None, "who the king is"),
+    ("What if rafts were the only way to open the closet?", "only_way", None, "open", "raft", "open the closet"), ("What if dreaming was only possible in a tent?", None, None, None, None, None),
+    ("What if sleeping was only possible in a tent?", "only_way", None, "sleep", "tent", "sleep"), ("What if the bicycle had been invented in the Middle Ages?", "earlier", None, "", "bicycle", "the bicycle"),
+    ("What if umbrellas had been invented centuries earlier?", "earlier", None, "", "umbrella", "the umbrella"), ("What if the umbrella had been invented for a different purpose?", "other_purpose", None, "", "umbrella", ""),
+    ("What if umbrellas had been made for something else?", "other_purpose", None, "", "umbrella", ""), ("What if the desert never changed?", "constant", None, "", "desert", "desert"),
+    ("What if the sky was always the same?", "constant", None, "", "sky", "sky"),
+])
+def test_of_which_there_is_one_what_nobody_knows_and_what_was_there_long_before(world, asked, how, who, verb, what, act):
+    way, name = ways.read(world, asked), lambda i: None if i is None else world.texts[i]
+    assert how is None or (way.how, name(way.who), way.verb, name(way.what), way.act) == (how, who, verb, what, act)
+
+
+@pytest.mark.parametrize("asked", ["What if a closet led to the moon?", "What if the tent had a door that led to the castle?"])
+def test_what_leads_somewhere_rules_nobody(world, asked):
+    way = ways.read(world, asked)
+    assert way is None or way.how != "ruled"
+
+
+def test_the_new_ways_are_told_of_what_was_asked(world):
+    leaf, known, earlier = (made(world, "whatif", q) for q in ("What if cats had only one bed?", "What if nobody knew where they slept?", "What if the bicycle had been invented in the Middle Ages?"))
+    assert leaf["own name"] == {"every bed would have a name"} and leaf["a second"] == {"a cat with two beds would be a sensation"}
+    assert known["bets"] == {"people would bet on where they sleep"} and earlier["knights"] == {"knights would have quarreled about the bicycle"}
+    river, same = made(world, "whatif", "What if rafts were the only way to open the closet?"), made(world, "whatif", "What if the desert never changed?")
+    assert river["never"] == {"whoever has no rafts could never open the closet"} and same["tired"] == {"after a year everybody would be tired of the desert"}
 
 
 def test_every_table_of_the_ways_is_known_here():

@@ -280,6 +280,19 @@ def test_what_a_loss_is_about_in_many_wordings(world, asked, gone):
     assert world.texts[whatif.topic(world, asked)] == gone
 
 
+def test_of_two_nouns_in_a_row_the_pair_is_gone_or_else_the_second(world_file, alter):
+    """Paper money is money, and traffic lights are neither traffic nor lights."""
+    m = Memory(alter(world_file, "insert into word select 900, 'candle castle', noun, cat, freq, conc, vec from word where text = 'castle'", "insert into thing select 900, 1, 1, 1, 0"))
+    of = lambda asked: m.texts[whatif.topic(m, asked)]
+    assert of("What if umbrella beds disappeared?") == "bed" and of("What if there were no more candle castles?") == "candle castle"
+    assert of("What if umbrellas disappeared overnight?") == "umbrella" == of("What if there were no umbrellas in the castle?")
+
+
+@pytest.mark.parametrize("asked, plain", [("What if the sky had a second moon?", "What if there were two moons?"), ("What if the earth always had three moons?", "What if there were two moons?")])
+def test_a_second_moon_is_one_of_two(asked, plain):
+    assert whatif.plainly(asked) == plain
+
+
 def test_who_worked_with_it_looks_for_other_work(world):
     ways = by_way(made(world, "whatif", "sleep"))
     assert ways["out of work"] == {"nurses would have to look for other work"} and "nobody would sleep in beds any more" in ways["no more"]
@@ -350,7 +363,7 @@ def test_nobody_is_supposed_to_be_of_a_people_and_nothing_a_weapon(world, asked)
 
 def test_every_frame_of_what_is_something_else_is_filled():
     known = {"they", "them", "their", "are", "were", "one", "name", "q", "others", "other", "some", "time", "times", "things"}
-    of_ways = tuple("if_only if_no_other if_together if_loud if_shaking if_still if_runs if_instead if_ruled if_ruler if_possible if_kept if_traded if_there if_up if_down if_endless if_shared if_second if_must if_whenever if_ageless if_free if_one_only if_time_stops if_night_is_day".split())  # `test_creative_ways.py` has these
+    of_ways = tuple("if_only if_no_other if_together if_loud if_shaking if_still if_runs if_instead if_ruled if_ruler if_possible if_kept if_traded if_there if_up if_down if_endless if_shared if_second if_must if_whenever if_ageless if_free if_one_only if_time_stops if_night_is_day if_one_each if_a_day if_unknown if_earlier if_other if_constant".split())  # `test_creative_ways.py` has these
     others = {"if_gone", "if_scarce", "if_can", *needed.FRAMES, *(key for key in stage.NAMES if key.startswith(of_ways))}
     tables = [words for key in stage.NAMES if key.startswith("if_") and key not in others for _, words in were.frames(key)]
     tables += [words for at in stage.NAMES["there"].values() for key in ("folk", "said") for _, words in were.phrases(at[key])] + [w for at in stage.NAMES["there"].values() for w in at["things"].split("; ")]
@@ -1273,6 +1286,19 @@ def test_what_makes_sense_is_worth_half_and_what_is_original_too_is_worth_all(wo
     monkeypatch.setattr(phrases, "weighed", lambda memory, kind, what, made, asked: chances[made.text][what == "worth"])
     said = phrases.imagine(world, "so", [Made(text, text, (), 1.0) for text in chances], Mind(reach=10**9, strict=0.0, hold=0.0))
     assert {a.text: round(a.worth, 9) for a in said} == {"plain": 0.45, "new": 0.9, "mad": 0.1}
+
+
+def test_what_would_be_said_to_any_other_question_is_worth_only_that_it_makes_sense(world, monkeypatch):
+    monkeypatch.setattr(phrases, "weighed", lambda memory, kind, what, made, asked: 0.8)
+    monkeypatch.setattr(phrases, "COMMON", {("so", "anywhere"): 1.0, ("so", "often"): 0.5, ("ask", "here"): 1.0})
+    said = phrases.imagine(world, "so", [Made(way, way, (), 1.0) for way in ("anywhere", "often", "here")], Mind(reach=10**9, strict=0.0, hold=0.0))
+    assert {a.text: round(a.worth, 9) for a in said} == {"anywhere": 0.4, "often": 0.56, "here": 0.72} and said[0].text == "here"
+
+
+def test_how_far_a_frame_fits_any_question_is_read_from_its_table(tmp_path):
+    (tmp_path / "common.tsv").write_text("# notice\nso\tboth\t0.25\n\nwhy\tspell\t0.9\n")
+    assert phrases.anywhere(tmp_path / "common.tsv") == {("so", "both"): 0.25, ("why", "spell"): 0.9} and phrases.anywhere(tmp_path / "none.tsv") == {}
+    assert phrases.COMMON and all(0 <= share <= 1 for share in phrases.COMMON.values()) and {kind for kind, _ in phrases.COMMON} <= set(kinds.MAKERS)
 
 
 def test_who_is_asked_for_few_answers_says_the_best_ones_whatever_their_form(world, monkeypatch):

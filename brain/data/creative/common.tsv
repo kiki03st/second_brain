@@ -1,0 +1,616 @@
+# How far what is said in a frame would be said to any other question of its kind just as well: kind, frame, share of the questions of `tools/learn_frames.py`.
+# Counted by `tools/learn_frames.py anywhere` in what the engine itself could say. Read by brain/calc/creative/phrases.py.
+ask	are there	0.974
+ask	does it mind	1.000
+ask	first	0.047
+ask	fit into	0.841
+ask	float	0.868
+ask	how	0.042
+ask	how many	0.942
+ask	instead of	0.841
+ask	made of	0.982
+ask	really	0.042
+ask	serves	0.106
+ask	serves who	0.080
+ask	what would	1.000
+ask	who	0.047
+ask	wonder	0.974
+ask	would say	0.030
+bright	being	1.000
+bright	bond	0.993
+bright	buy	0.045
+bright	excuse	0.204
+bright	exercise	1.000
+bright	film	0.834
+bright	finally	0.189
+bright	friends	1.000
+bright	glad	0.682
+bright	invent	1.000
+bright	learn	0.700
+bright	lucky	1.000
+bright	meet	0.103
+bright	never again	0.273
+bright	no more	0.018
+bright	room	0.182
+bright	somebody	1.000
+bright	story	1.000
+bright	time for	0.192
+bright	treat	0.824
+bright	virtue	0.984
+bright	without	0.109
+bright	worse	0.951
+combine	both	0.024
+combine	hung	0.030
+combine	inside	0.075
+combine	on	0.051
+combine	stuck	0.030
+combine	taped	0.028
+combine	tied	0.031
+combine	with	0.037
+combine	wrapped	0.072
+evoke	backwards	0.035
+evoke	both	0.009
+evoke	contest	0.034
+evoke	for the first time	0.037
+evoke	hidden	0.009
+evoke	live	0.035
+evoke	show	0.032
+evoke	suddenly	0.037
+evoke	surprise	0.038
+evoke	teach	0.035
+experiment	bet	0.353
+experiment	blind	0.471
+experiment	choose	0.080
+experiment	coin	0.353
+experiment	costume	0.185
+experiment	count it	0.059
+experiment	diary	0.353
+experiment	double	0.078
+experiment	fake	0.043
+experiment	film	0.353
+experiment	half	0.353
+experiment	in secret	0.252
+experiment	interview	0.353
+experiment	joke	0.221
+experiment	living	0.028
+experiment	machine	0.353
+experiment	mirror	0.353
+experiment	model	0.574
+experiment	newspaper	0.941
+experiment	old and young	0.353
+experiment	other place	0.941
+experiment	race	0.118
+experiment	recording	0.053
+experiment	reward	0.235
+experiment	strangers	0.941
+experiment	swap	0.039
+experiment	take away	0.176
+experiment	the opposite	0.353
+experiment	trade	0.129
+experiment	twins	0.941
+experiment	two groups	0.366
+experiment	weather	0.830
+experiment	without it	0.529
+feeling	ending	0.998
+feeling	image	0.781
+feelings	trio	0.110
+feels	carry	0.233
+feels	half	0.195
+feels	in me	0.341
+feels	is an image	0.269
+feels	knocks	0.269
+feels	like who	0.854
+feels	so felt	0.098
+feels	swallowed	0.598
+feels	turned	0.284
+improve	big	0.128
+improve	crossed	0.006
+improve	does	0.001
+improve	folds out	0.009
+improve	for	0.046
+improve	goal army	0.394
+improve	goal asks	0.318
+improve	goal board	0.618
+improve	goal book	0.498
+improve	goal box	0.576
+improve	goal brain	0.011
+improve	goal butler	0.429
+improve	goal calendar	0.576
+improve	goal camp	0.318
+improve	goal cards	0.618
+improve	goal cartoon	0.508
+improve	goal championship	0.429
+improve	goal children	0.594
+improve	goal cities	0.429
+improve	goal club	0.312
+improve	goal comic	0.576
+improve	goal company	0.202
+improve	goal cookies	0.724
+improve	goal craziest	0.723
+improve	goal crossword	0.703
+improve	goal day	0.618
+improve	goal day without	0.179
+improve	goal detector	0.179
+improve	goal drawings	0.618
+improve	goal dressed	0.255
+improve	goal drives	0.399
+improve	goal drone	0.429
+improve	goal earn	0.493
+improve	goal escape	0.618
+improve	goal families	0.618
+improve	goal famous	0.363
+improve	goal form	0.188
+improve	goal friendly	0.573
+improve	goal garden	0.618
+improve	goal gauge	0.056
+improve	goal genie	0.012
+improve	goal grandparents	0.618
+improve	goal helped	0.001
+improve	goal hologram	0.189
+improve	goal hunted	0.501
+improve	goal inventors	0.750
+improve	goal like	0.001
+improve	goal lottery	0.750
+improve	goal magic	0.288
+improve	goal musical	0.312
+improve	goal parade	0.312
+improve	goal pet	0.618
+improve	goal players	0.703
+improve	goal points	0.429
+improve	goal puppets	0.327
+improve	goal rap	0.312
+improve	goal retired	0.337
+improve	goal robot	0.393
+improve	goal ruler	0.750
+improve	goal schools	0.576
+improve	goal senses	0.015
+improve	goal ship	0.429
+improve	goal shoes	0.224
+improve	goal shown	0.222
+improve	goal song	0.219
+improve	goal sun	0.399
+improve	goal superhero	0.158
+improve	goal talking	0.274
+improve	goal teaches	0.348
+improve	goal trained	0.452
+improve	goal tries	0.703
+improve	goal truck	0.407
+improve	goal vending	0.429
+improve	goal video	0.318
+improve	goal wants	0.140
+improve	made of	0.127
+improve	runs on	0.128
+improve	second job	0.009
+improve	small	0.128
+improve	with	0.119
+next	alive	0.034
+next	another time	0.702
+next	asks	0.006
+next	became	0.376
+next	crowd	0.401
+next	dreams	0.668
+next	egg	0.241
+next	elsewhere	0.591
+next	everything	0.668
+next	fall	0.025
+next	floats	0.012
+next	intruder	0.031
+next	job	0.671
+next	jumps out	0.040
+next	leaves	0.011
+next	letter	0.046
+next	lives in	0.038
+next	loan	0.032
+next	made of	0.028
+next	map	0.488
+next	not allowed	0.579
+next	other size	0.493
+next	size	0.714
+next	swapped	0.492
+next	turned	0.029
+next	voice	0.468
+nick	around likened	0.001
+nick	around looks	0.003
+nick	around role	0.019
+nick	beast likened	0.005
+nick	beast looks	0.009
+nick	beast role	0.122
+nick	deed	0.015
+nick	liver role	0.038
+nick	stuff looks	0.002
+nick	stuff role	0.015
+poem	ask	0.002
+poem	came	0.002
+poem	is	0.003
+poem	there	0.009
+poem	without	0.002
+poem	you	0.003
+research	alone	0.123
+research	at night	0.539
+research	babies	0.105
+research	back home	0.474
+research	before	0.090
+research	better	0.123
+research	children	0.701
+research	count	0.128
+research	cure	0.164
+research	dangerous	0.120
+research	draw it	0.414
+research	dream	0.122
+research	dream of	0.105
+research	enjoy	0.123
+research	first	0.312
+research	first time	0.123
+research	forbidden	0.105
+research	forget	0.123
+research	funny	0.465
+research	get tired	0.070
+research	gone	0.149
+research	human	0.467
+research	in secret	0.105
+research	left alone	0.120
+research	left there	0.354
+research	lie	0.114
+research	like us	0.105
+research	made of	0.117
+research	music	0.099
+research	mystery	0.570
+research	never missed	0.105
+research	nobody named	0.625
+research	nothing else	0.123
+research	oldest	0.143
+research	one begins	0.105
+research	prove	0.105
+research	quarrel	0.701
+research	see new	0.038
+research	share	0.047
+research	since	0.105
+research	sleep	0.108
+research	stop	0.123
+research	taste	0.167
+research	teach	0.072
+research	tell apart	0.701
+research	the last	0.105
+research	time	0.609
+research	visitor	0.105
+research	what for	0.175
+research	who taught	0.105
+research	without	0.588
+so	belonging	0.089
+so	full of	0.032
+so	idea	0.029
+so	made of	0.002
+so	somebody's	0.003
+so	thing	0.244
+solve	app	0.720
+solve	ask a child	0.923
+solve	ask online	0.160
+solve	ask over	0.196
+solve	ask who can	0.030
+solve	bet	0.200
+solve	blame	0.032
+solve	blindfold	0.280
+solve	borrow	0.160
+solve	chore	0.183
+solve	coin	1.000
+solve	contest	0.280
+solve	draw it	0.160
+solve	dressed up	0.040
+solve	early	0.210
+solve	first one	0.268
+solve	for a child	0.280
+solve	frame	0.080
+solve	game	0.878
+solve	gift	0.106
+solve	hour	0.133
+solve	in a dream	0.280
+solve	in return	0.280
+solve	in steps	0.210
+solve	instead	0.010
+solve	join	0.200
+solve	laugh	0.080
+solve	learn from	0.043
+solve	letter	0.200
+solve	louder	0.200
+solve	make it	0.032
+solve	medal	0.133
+solve	museum	0.080
+solve	note	0.096
+solve	on friday	0.280
+solve	on purpose	0.080
+solve	on the mirror	0.280
+solve	order	0.160
+solve	pretend	0.200
+solve	record	0.200
+solve	rent	0.160
+solve	reward	0.139
+solve	serves	0.032
+solve	sign	0.133
+solve	sleep	0.655
+solve	song	0.246
+solve	story	0.200
+solve	swap	0.159
+solve	teach	0.200
+solve	third	0.200
+solve	timer	0.280
+solve	to music	0.280
+solve	together	0.280
+solve	train	0.054
+story	contest	0.018
+story	gone	0.158
+story	question	0.476
+story	strange	0.003
+story	stuck	0.001
+story	tired	0.353
+story	wish	0.022
+title	a tale of two	0.714
+title	and	1.000
+title	and prejudice	0.941
+title	beauty	0.941
+title	between	0.588
+title	cuckoo	0.431
+title	dances with	0.824
+title	dear	0.941
+title	diary	0.941
+title	dreams	0.413
+title	eighty days	0.734
+title	feeling	0.317
+title	finding	0.806
+title	full of	0.496
+title	gone with	0.941
+title	good bad	0.941
+title	goodbye	0.941
+title	great	0.824
+title	how	1.000
+title	hundred	0.588
+title	hundred years	0.272
+title	image	0.020
+title	importance	0.941
+title	in search	0.118
+title	just	0.941
+title	last	0.889
+title	life of	0.776
+title	lightness	0.235
+title	lord of	0.824
+title	lost	0.889
+title	love in the time	0.714
+title	mice and	0.824
+title	midsummer	0.734
+title	mission	0.941
+title	more than	0.941
+title	much ado	0.830
+title	never do	0.235
+title	never is	0.099
+title	night	0.844
+title	of doing	0.235
+title	old man	0.644
+title	once more	0.941
+title	one word	1.000
+title	phantom	0.941
+title	phrase	1.000
+title	phrase and	1.000
+title	return of	0.941
+title	rings twice	0.824
+title	secret	0.941
+title	silence	0.824
+title	song	0.941
+title	strikes back	0.941
+title	talk	0.824
+title	the image	0.017
+title	the phrase of	1.000
+title	there will be	1.000
+title	to do or not	1.000
+title	too many	0.484
+title	two	1.000
+title	until	0.830
+title	waiting for	0.889
+title	war and	0.941
+title	wars	0.941
+title	where	0.745
+title	who does	1.000
+title	whose	0.824
+title	without	0.824
+title	wrong	0.844
+whatif	a name	0.026
+whatif	actors	0.026
+whatif	advice	0.026
+whatif	another way	0.002
+whatif	asks first	0.026
+whatif	asleep	0.051
+whatif	at once	0.026
+whatif	at work	0.026
+whatif	auction	0.060
+whatif	away	0.005
+whatif	blame	0.026
+whatif	blamed	0.058
+whatif	books	0.051
+whatif	by mistake	0.026
+whatif	cannot	0.002
+whatif	charge	0.051
+whatif	coins	0.026
+whatif	collision	0.026
+whatif	complain	0.051
+whatif	contest	0.026
+whatif	costume	0.026
+whatif	detectives	0.026
+whatif	die out	0.194
+whatif	dreams of	0.001
+whatif	dreamt of	0.359
+whatif	dressed	0.026
+whatif	empty	0.046
+whatif	every other day	0.013
+whatif	everybody must	0.026
+whatif	exam in it	0.026
+whatif	exhibits	0.060
+whatif	fakes	0.026
+whatif	famous	0.038
+whatif	favorite	0.017
+whatif	forbidden	0.003
+whatif	forbidden now	0.026
+whatif	forgot how	0.001
+whatif	fortune	0.003
+whatif	fortune to	0.001
+whatif	from memory	0.337
+whatif	guarded	0.054
+whatif	half as much	0.026
+whatif	hoarded	0.205
+whatif	hobby	0.026
+whatif	holiday	0.026
+whatif	how it was	0.013
+whatif	in public	0.026
+whatif	in the basement	0.026
+whatif	invented	0.385
+whatif	jealous	0.026
+whatif	laws	0.026
+whatif	lawyers	0.017
+whatif	less effect	0.001
+whatif	lessons	0.007
+whatif	library	0.026
+whatif	license	0.051
+whatif	lost word	0.008
+whatif	machine	0.026
+whatif	made anew	0.002
+whatif	medals	0.026
+whatif	mends	0.026
+whatif	moved	0.077
+whatif	museum	0.026
+whatif	new books	0.026
+whatif	new place	0.052
+whatif	new trade	0.008
+whatif	no effect	0.002
+whatif	no longer allowed	0.026
+whatif	no more	0.011
+whatif	no more of it	0.004
+whatif	nobel	0.385
+whatif	not made	0.005
+whatif	not special	0.026
+whatif	of others	0.026
+whatif	on purpose	0.026
+whatif	opera	0.051
+whatif	others do	0.002
+whatif	out of work	0.046
+whatif	own children	0.026
+whatif	palace	0.051
+whatif	permit	0.026
+whatif	pills	0.026
+whatif	police	0.026
+whatif	posters	0.385
+whatif	prize	0.051
+whatif	prized	0.026
+whatif	queue	0.077
+whatif	rather	0.051
+whatif	rationed	0.077
+whatif	refuses	0.051
+whatif	sad song	0.077
+whatif	school	0.051
+whatif	school subject	0.026
+whatif	serves	0.008
+whatif	shared	0.077
+whatif	shows off	0.026
+whatif	sign	0.051
+whatif	smuggled	0.128
+whatif	sold	0.128
+whatif	sold abroad	0.026
+whatif	spare	0.026
+whatif	stands in	0.012
+whatif	statue	0.026
+whatif	still can	0.002
+whatif	stolen	0.013
+whatif	the real one	0.026
+whatif	there	0.051
+whatif	told of	0.385
+whatif	treasure	0.060
+whatif	turns	0.026
+whatif	used to	0.005
+whatif	watched	0.051
+whatif	which one	0.026
+whatif	whispered	0.077
+whatif	why	0.026
+whatif	wished for	0.385
+whatif	world fair	0.026
+why	aims	0.004
+why	bet	0.718
+why	brings bad luck	0.026
+why	caught	0.009
+why	contest	0.359
+why	costs money	0.026
+why	dust	0.786
+why	eaten	0.038
+why	experiment	0.655
+why	fear	0.071
+why	feels	0.039
+why	filled	0.007
+why	for art	0.026
+why	for entrance	0.013
+why	for exam	0.011
+why	for map	0.026
+why	for meeting	0.013
+why	for monument	0.007
+why	for music	0.021
+why	for race	0.019
+why	for trap	0.004
+why	for welcome	0.008
+why	forgotten	0.026
+why	free	0.051
+why	gone wrong	0.706
+why	grandmother	0.051
+why	hiding	0.026
+why	hypnotized	0.462
+why	impress	0.360
+why	in love	0.012
+why	led	0.010
+why	liked bedtime	0.026
+why	liked chief	0.026
+why	liked dances	0.026
+why	liked disguise	0.385
+why	liked earlier life	0.026
+why	liked foundling	0.026
+why	liked language	0.026
+why	liked old friend	0.026
+why	liked saved	0.026
+why	liked sings	0.026
+why	lure	0.005
+why	mixed up	0.782
+why	needs	0.020
+why	never tried	0.026
+why	no questions	0.051
+why	of its own	0.007
+why	on any day	0.008
+why	only like it	0.009
+why	order	0.439
+why	paid	0.089
+why	party	0.179
+why	plan	0.775
+why	potion	0.385
+why	practice	0.859
+why	promised	0.019
+why	quiet	0.051
+why	raised	0.010
+why	really	0.137
+why	really somebody	0.007
+why	reward	0.410
+why	safe from thieves	0.026
+why	sign	0.064
+why	signal	0.730
+why	smells	0.026
+why	somebody	0.012
+why	spell	0.821
+why	swallowed	0.003
+why	taken	0.026
+why	taught	0.057
+why	tax	0.077
+why	test	0.796
+why	traveler	0.744
+why	trick	0.872
+why	wager	0.051
+why	wand	0.782
+why	wants to look like	0.060
+why	warm	0.051
+why	wasps	0.026
+why	watched	0.026
+why	way out	0.051
+why	well hidden	0.026
+why	wet paint	0.051
+why	whoever	0.077
+why	wish	0.872
+why	wobbles	0.026

@@ -4,6 +4,8 @@
     python -m brain create question "우산으로 뭘 할 수 있을까?"   any of the questions below, put in one's own words
 
     python -m brain create uses 벽돌                 new uses for an object
+    python -m brain create as 우산 화분               whether a thing would do as something else, and what would do better
+    python -m brain create instead 의자              what could be used in place of a thing
     python -m brain create like 느린 기차            what a thing with a quality is like
     python -m brain create link cottage swiss cake   one word that goes with all of them
     python -m brain create apart                     ten words as different from each other as possible

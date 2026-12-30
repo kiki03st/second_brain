@@ -138,9 +138,11 @@ def test_every_place_of_a_frame_is_filled_by_its_maker():
         "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "combine": {"a", "b"},
         "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
         "experiment_one": {"one", "do", "doing", "trade", "being", "where", "treat"}, "experiment_is": {"one", "role", "a_role", "tool"},
-        "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
+        "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being", "group"},
+        "experiment_can": {"who", "do", "doing", "many", "rival", "trade", "treat"}, "experiment_those": {"who", "do", "does", "are"},
+        "research_fact": {"who", "do", "doing", "other", "trade"}, "research_thing": {"thing", "things", "a_thing", "trade"},
         "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
-        "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
+        "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again", "a_use", "broken", "folk", "folks", "gone", "thing"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
         "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"}, "solve_crowd": {"who", "do", "does", "doing", "chore", "treat", "beasts", "being"},
         "bright_grave": {"gentle", "strength", "ill"},
     }
@@ -211,7 +213,43 @@ def test_what_somebody_says_they_can_do_or_are_is_tried_on_them(world):
     assert "blindfold" in can and all("Lena's cat" in m.text for way in ("blindfold", "teach", "film") for m in can[way]) and all("steal bread" in m.text for m in can["stranger"])
     is_ = made(world, "experiment", "You suspect that your nurse is a butler.")
     assert "party" in is_ and all("your nurse" in m.text and "a butler" in m.text for m in is_["party"]) and "two groups" not in is_
-    assert "film" in made(world, "experiment", "You think that cats can steal bread.") and "blindfold" not in made(world, "experiment", "You think that cats can steal bread.")
+    kind_ = made(world, "experiment", "You think that cats can steal bread.")
+    assert {"side by side", "bets"} <= kind_.keys() and "blindfold" not in kind_ and all("cats" in m.text and "steal bread" in m.text for m in kind_["bets"])
+
+
+@pytest.mark.parametrize("text, goals", [
+    ("I want to sleep, but the crows keep howling. I don't want to scare them away.", ("sleep", "stop the crows from howling")), ("The cats keep eating my honey.", ("stop the cats from eating your honey",)),
+    ("My bicycle is too heavy.", ("make your bicycle lighter",)), ("You always forget your umbrella.", ("remember your umbrella",)), ("You don't want to open the closet.", ()),
+])
+def test_what_stands_in_the_way_is_to_be_done_away_with_and_what_one_does_not_want_is_no_wish(world, text, goals):
+    assert scene.read(world, text).goals == goals
+
+
+@pytest.mark.parametrize("text", ["I need honey.", "My umbrella won't open.", "You cannot find your umbrella."])
+def test_what_one_needs_or_what_does_not_work_is_missing(world, text):
+    assert [world.texts[i] for i in scene.read(world, text).missing] == [text.split()[-1].rstrip(".")] if "open" not in text else ["umbrella"]
+
+
+def test_what_somebody_has_noticed_is_asked_about(world):
+    got = made(world, "research", "You notice that cats sleep in the castle.")
+    assert {m.text for m in got["everywhere"]} == {"do these cats sleep everywhere, or only there?"} and all("sleep" in m.text for m in got["since when"])
+
+
+def test_what_a_whole_kind_can_do_better_is_tried_against_the_other(world):
+    got = made(world, "experiment", "You think that cats can open closets better than a king.")
+    assert {m.text for m in got["side by side"]} == {"let cats and a king open closets side by side, and see who gives up first"} and not any("{" in t or "better" in t for t in said(got))
+
+
+def test_what_becomes_of_those_who_do_something_is_tried_with_and_without_it(world):
+    got = made(world, "experiment", "People who sleep in tents are happier.")
+    assert {m.text for m in got["twins"]} == {"find twins of whom only one sleeps in tents, and compare the two"} and any("whether they are happier" in m.text for m in got["half a village"])
+    assert study.by_a_kind(world, "The umbrella is green.", random.Random(0)) == []
+
+
+def test_the_good_side_speaks_of_what_was_lost_and_of_who_was_there(world):
+    lost, thief = made(world, "bright", "You lost your umbrella in the desert."), made(world, "bright", "The nurse stole your bicycle.")
+    assert {m.text for m in lost["one less"]} == {"one umbrella less to dust"} and {m.text for m in thief["favor"]} == {"from now on the nurse owes me a favor"}
+    assert "favor" not in lost and "good for" in made(world, "bright", "Your teapot is broken.")
 
 
 def test_the_good_side_speaks_of_oneself(world):

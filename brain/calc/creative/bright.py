@@ -7,15 +7,18 @@ is no matter for a joke, an illness or an accident, there are others, in `bright
 """
 
 import random
+import re
 from functools import lru_cache
 
+from brain.calc.creative import uses
 from brain.calc.creative.forms import doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import GRAVE, grave, read, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.solve import MISHAPS, able
-from brain.calc.creative.stage import ARTIFACT, acts, animals, big, clean, far, known, more, named, one, plain, some, tied, with_it
+from brain.calc.creative.stage import ARTIFACT, FOOD, PLANT, acts, animals, big, clean, countable, far, known, more, named, noun, one, plain, some, tied, with_it
+from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import PERSONS, UNSAID
 
 FRAMES, GENTLE = frames("bright"), frames("bright_grave")
@@ -52,6 +55,8 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     free = fun(memory)
     ties = {b: max((tied(memory, b, a) for a in about), default=0.0) for b in animals(memory)}
     deeds = [mine(d.said) for d in scene.deeds if d.what is not None and d.you]
+    seen = [i for i in about if plain(memory, i) and countable(memory, i) == "one" and memory.cat[i] in (ARTIFACT, PLANT, FOOD)][:3]
+    folk = [who for who, _ in scene.people if who.split()[0] in ("the", "your") or who[:1].isupper()][:2]
     pools = {
         "leisure": [Fill(mine(act), meant(memory, act), {"sure": n}) for act, n in free], "a_leisure": [Fill(f"{doing(act.split()[0])} {mine(act).partition(' ')[2]}".strip(), meant(memory, act), {"sure": n}) for act, n in free],
         "new": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in owned], "a_new": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in owned if not big(memory, i)],
@@ -62,6 +67,10 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         "treat": listed(memory, "solve_treats"), "worse": listed(memory, "bright_worse"), "virtue": listed(memory, "bright_virtues"), "who": listed(memory, "bright_who"),
         "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in some(rng, known(memory, named("beings")), 8)],
         "again": [Fill(act, meant(memory, act)) for act in deeds], "strength": listed(memory, "bright_strengths"),
+        "thing": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in seen], "gone": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in owned if countable(memory, i) == "one"], "broken": [Fill(more(memory, i), (i,), {"told": 1.0}) for i in owned],
+        "a_use": [Fill(one(memory, memory.ids[idea.thing]), (memory.ids[idea.thing],), {"works": uses.sure(memory, x, memory.ids[idea.thing])}) for x in owned[:1] if x in memory.things for idea in uses.imagine(memory, x, IDEAL["uses"], enough=6)],
+        "folk": [Fill(re.sub(r"^your\b", "my", who), (), {"told": 1.0}) for who in folk if who[:1].isupper() or (i := noun(memory, who.split()[-1])) is not None and memory.texts[i] == who.split()[-1]],
+        "folks": [Fill(re.sub(r"^your\b", "my", who), (), {"told": 1.0}) for who in folk],
         "gentle": listed(memory, "bright_gentle") if grave(text, GRAVE) else [], "ill": [Fill("them")] if grave(text, GRAVE) else [],  # whose house burned down has no time for it
     }
     filled(GENTLE if grave(text) else FRAMES, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 5)

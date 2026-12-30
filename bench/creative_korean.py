@@ -37,6 +37,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "bench")]
 
+from brain.calc.creative.forms import an
+
 MEMORY = ROOT / ".cache/creative/memory.sqlite"
 KINDS = {  # the kind the command calls it by, and what the writer is told: what has to be in the request, not how to put it
     "whatif": "실제와 다른 일을 하나 가정하고, 그러면 어떻게 될지 묻는 말",
@@ -53,9 +55,11 @@ WRITE = ("상상력을 발휘해 답하는 프로그램이 있습니다. 사람�
          "아래 갈래에 맞는 말을 한국어로 하나만 써 주세요. 한 문장이나 두 문장으로, 스무 낱말 안쪽으로, 흔한 말로 쓰세요. 제목, 설명, 번호, 따옴표, 답은 붙이지 말고 그 말만 쓰세요.\n\n"
          "갈래: {}\n말투: {}\n떠올릴 실마리: {} (어울리지 않으면 다른 것으로 바꾸어도 됩니다)")
 MEANT = {"uses": "What other uses are there for this thing: {}", "ask": "Ask unusual questions about this thing: {}", "story": "Write a very short story that contains these words: {}", "poem": "Write a short poem about this: {}",
+         "instead": "What could be used instead of this thing: {}", "as": "Can this thing be used {}",
          "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Give ideas for how to do this: {}", "next": "{}"}
 OF_ONE = {"whatif": "What if there were no {} any more? What would happen?", "improve": "Give ideas for how to make this thing better: {}"}
 """What is understood of a question is told to the raters as one of these: the second where it is no sentence and no purpose but a thing."""
+WORDS = ("uses", "as", "instead")  # what is answered with words and not with sentences, and what a question about uses may be taken for
 CALENDAR = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b")
 DATED = re.compile(r"(?:[일이삼사오유칠팔구십\d]\s?월|요일)")  # "may" of 오월 is a month
 SORT = {
@@ -123,6 +127,11 @@ def sort(questions: Path, out: Path, each: int, marks: Sequence[Path]) -> None:
 def said(printed: str) -> dict:
     """What the command understood and what it answered, out of what it printed."""
     kind = m[1] if (m := re.search(r"^알아들음  create (\S+)(.*)", printed, re.M)) else None
+    if kind == "as" and (verdict := re.search(r"^판단  (.*?)  쓸모", printed, re.M)):  # what somebody would make of it is said first, and then what else there is
+        use, thing = re.findall(r"\(([^()]+)\)", re.search(r"^물음  (.*)", printed, re.M)[1])
+        act, better = (re.search(line, printed, re.M) for line in (r"^  하는 일  (.*?)  ", r"^더 나은 것  .*? 쓰일 것  (.*)"))
+        does = verdict[1] + (f". 이것들이 더 낫습니다: {re.sub(r'[(][^()]*[)]', '', better[1])}" if better else "")
+        return {"took": kind, "english": f"{'to ' + act[1] if act else 'as ' + (use if use.endswith('s') else an(use))}: {thing}", "whole": False, "answers": [{"ko": does, "en": ""}]}
     english = m[1] if (m := re.search(r"^영어로  (.*)", printed, re.M)) else ", ".join(re.findall(r"([^\s(),]+(?: [^\s(),]+)*)\)", (re.search(r"^물음  (.*)", printed, re.M) or [""])[0])) if kind else None
     answers = []
     for block in re.split(r"^  \d+  ", printed.partition("\n생각  ")[2], flags=re.M)[1:]:
@@ -149,7 +158,8 @@ def answer(questions: Path, out: Path) -> None:
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
     for kind in KINDS:
         mine = [r for r in rows if r["kind"] == kind]
-        print(f"{kind:8} {len(mine):3} asked, {sum(bool(r['answers']) for r in mine):3} answered, {sum(r['took'] == kind and bool(r['answers']) for r in mine):3} as the kind it was written for")
+        fit = WORDS if kind == "uses" else (kind,)
+        print(f"{kind:8} {len(mine):3} asked, {sum(bool(r['answers']) for r in mine):3} answered, {sum(r['took'] in fit and bool(r['answers']) for r in mine):3} as the kind it was written for")
 
 
 def told(row: dict) -> str:
@@ -182,7 +192,7 @@ def ask(answers: Path, folder: Path) -> None:
     """What the writer of the questions is asked for besides: the questions in English, the answers in Korean, and its own answers."""
     rows = json.loads(answers.read_text(encoding="utf-8"))
     folder.mkdir(parents=True, exist_ok=True)
-    thought = sorted({english(r, a) for r in rows if r["took"] != "uses" for a in r["answers"][:READ] if a["ko"]})
+    thought = sorted({english(r, a) for r in rows if r["took"] not in WORDS for a in r["answers"][:READ] if a["ko"]})
     for name, some in (("en", [r["text"] for r in rows]), ("ko", thought), ("own", [r["text"] for r in rows])):
         (folder / f"to_{name}.json").write_text(json.dumps(list(dict.fromkeys(some)), ensure_ascii=False), encoding="utf-8")
         print(f"{len(set(some))} for --into {name}")
@@ -247,7 +257,7 @@ def lists(answers: Path, folder: Path, web: Path) -> None:
             other = rng.choice([x for x in o["answers"][:READ] if x["ko"]] or o["answers"])
             if place == 0:
                 choose(korean(r, a) or a["en"], korean(o, other) or other["en"], "engine")
-            if r["took"] != "uses" and a["ko"]:
+            if r["took"] not in WORDS and a["ko"]:
                 en = english(r, a)
                 put("natural", korean(r, a), "", "engine", place)
                 put("natural", translated[en], "", "model", place)

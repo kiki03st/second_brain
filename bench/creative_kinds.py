@@ -52,6 +52,7 @@ NEW = {  # and those of the seventeenth round
 MORE = {f"{kind}, {language}": command for kind, command in (("what if", "whatif"), ("what to do", "solve")) for language in ("English", "German", "Italian", "Russian") if f"{kind}, {language}" in cr_kinds.KINDS}
 PARTS = {"built": (ENGINE, False), "once": (ENGINE, True), "new": (NEW, False), "again": (NEW | MORE, True)}  # which kinds are asked, and which part of their questions
 OWN, PEOPLE, SPOILT, FIRST = 10, 30, 10, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
+FEWER = {"again": (20, 8, 5)}  # of people's, of the spoilt ones and of the first to mind where there are many questions
 PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there
 FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
 JUDGE = "published"
@@ -77,24 +78,25 @@ def pieced(kind: str, answers: Sequence[str], rng: random.Random) -> str:
     return (", " if kind == "poems" else " ").join(pieces[min(k, len(pieces) - 1)] for k, pieces in enumerate(some))
 
 
-def spoilt(kind: str, question: str, some: Sequence[cr_kinds.Said], others: Sequence[str], rng: random.Random) -> list[tuple[str, str]]:
+def spoilt(kind: str, question: str, some: Sequence[cr_kinds.Said], others: Sequence[str], rng: random.Random, n: int = SPOILT) -> list[tuple[str, str]]:
     """The question and the answer: people's answers to this one given to another, and where these have parts, answers put together from several."""
-    moved = [(rng.choice(others), x.answer) for x in some[:SPOILT]] if others else []
-    mixed = [(question, pieced(kind, [x.answer for x in some], rng)) for _ in range(SPOILT)] if kind in PIECES else []
-    return [*moved[: SPOILT // 2], *mixed[: SPOILT - len(moved[: SPOILT // 2])]] if mixed else moved
+    moved = [(rng.choice(others), x.answer) for x in some[:n]] if others else []
+    mixed = [(question, pieced(kind, [x.answer for x in some], rng)) for _ in range(n)] if kind in PIECES else []
+    return [*moved[: n // 2], *mixed[: n - len(moved[: n // 2])]] if mixed else moved
 
 
 def of_people(part: str) -> Iterator[tuple[str, str, list[cr_kinds.Said], list[tuple[str, str]]]]:
     """By question what people answered and the same spoilt, both drawn by chance and as they stand there: the kind, the question, the answers."""
     rng = random.Random(f"kinds {part}")
     engine, confirm = PARTS[part]
+    people, bad, _ = FEWER.get(part, (PEOPLE, SPOILT, FIRST))
     for kind in engine:
         questions = [q for q in cr_kinds.questions(kind, confirm) if cr_kinds.asked(kind, q) is not None]
         by = {q: [x for x in cr_kinds.said(kind, confirm) if x.question == q] for q in questions}
         for q in questions:
             asked = "anything you like" if kind == "poems" and q == FREE else q
-            some = rng.sample(by[q], min(PEOPLE, len(by[q])))
-            yield kind, q, some, spoilt(kind, asked, some, [p for p in questions if p != q], rng)
+            some = rng.sample(by[q], min(people, len(by[q])))
+            yield kind, q, some, spoilt(kind, asked, some, [p for p in questions if p != q], rng, bad)
 
 
 def foreign(part: str) -> list[tuple[str, str, str]]:
@@ -112,7 +114,7 @@ def drawn(part: str) -> list[dict]:
         out += [{"kind": name, "question": asked, "answer": cr_kinds.in_english(kind, x.answer), "whose": "people", "mark": x.mark} for x in some]
         out += [{"kind": name, "question": cr_kinds.asked(kind, p), "answer": cr_kinds.in_english(kind, a), "whose": "spoilt"} for p, a in bad]
         for cue in THEMES if kind == "poems" and q == FREE else (asked,):
-            for whose, many, cut in (("thinker", OWN, ()), ("first", FIRST, ("judge", "value"))):
+            for whose, many, cut in (("thinker", OWN, ()), ("first", FEWER.get(part, (PEOPLE, SPOILT, FIRST))[2], ("judge", "value"))):
                 said = imagine(m, command, cue, IDEAL[command], enough=many, cut=cut)
                 out += [{"kind": name, "question": asked, "answer": laid(kind, a.text), "whose": whose, "way": a.made.way, "place": n, "sure": round(a.sure, 3)} for n, a in enumerate(said, 1)]
         print(kind, "|", asked[:60], "|", len(some), "of people,", sum(x["whose"] == "thinker" and x["question"] == asked and x["kind"] == name for x in out), "of the thinker", flush=True)

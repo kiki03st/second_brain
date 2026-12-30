@@ -5,7 +5,9 @@ sentence. Each kind of question makes its own candidates (`Made`); how they are 
 them the one way of `think`. A way is a frame here, and two answers are alike when they are about like things or say it in the same
 words. What is like something said is worth less, and what says it again in nearly all the same words, "nobody would lick stamps any more"
 after "nobody would lick spoons any more", is the same idea. What an answer only says again of the question tells nothing: every design
-for less litter speaks of less litter. How well a candidate makes sense and how original it is comes from its clues and from what its words
+for less litter speaks of less litter. And what would be said to any other question just as well, that a wizard has put a spell on it, is
+nothing new for this one, however original it sounds (`common.tsv`): so it is with the uses that come for any object. It is an answer all the
+same, so it is said where nothing better comes. How well a candidate makes sense and how original it is comes from its clues and from what its words
 mean, by weights learned from marks (`tools/learn_frames.py`).
 """
 
@@ -42,7 +44,7 @@ class Answer:
     made: Made
     sure: float  # the chance that it makes sense
     original: float  # the chance that it is more original than what people say on the mean
-    worth: float  # nothing if it makes no sense, `PLAIN` if it does, all if it is original too, and less if it is like something said before
+    worth: float  # nothing if it makes no sense, `PLAIN` if it does, all if it is original too and no answer to every question, and less if it is like something said before
 
     @property
     def text(self) -> str:
@@ -72,7 +74,13 @@ def tasted(path=LISTS / "tastes.tsv") -> dict[tuple[str, str], Vector]:
     return out
 
 
-WEIGHTS, TASTES = learned(), tasted()
+def anywhere(path=LISTS / "common.tsv") -> dict[tuple[str, str], float]:
+    """(kind, frame) -> how far what is said in it would be said to any other question of the kind, 0 to 1."""
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    return {(kind, way): float(share) for kind, way, share in (line.split("\t") for line in lines if line and not line.startswith("#"))}
+
+
+WEIGHTS, TASTES, COMMON = learned(), tasted(), anywhere()
 LENT = {("solve", "goal "): "improve"}  # what a kind takes over from another is judged as it is there, by how its ways begin
 
 
@@ -137,6 +145,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
     asked = words_of(question)
     again = lambda a, b: 1.0 if shared(every[a].text, every[b].text, asked) >= AGAIN else SURER * (every[a].way == every[b].way)
     sure, original = (lru_cache(maxsize=None)(lambda n, what=what: weighed(memory, kind, what, every[n], asked)) for what in ("sense", "worth"))
-    task = Task(ways, lambda n: sure(n) * (PLAIN + (1.0 - PLAIN) * original(n)), again, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))
+    value = lambda n, fits_any=0.0: sure(n) * (PLAIN + (1.0 - PLAIN) * original(n) * (1.0 - fits_any))
+    task = Task(ways, lambda n: value(n, COMMON.get((kind, every[n].way), 0.0)), again, works=value, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))
     found = think(task, mind, time, rng, enough, cut) if rng or enough is None else choosy(task, mind, enough, time, cut)
     return [Answer(f.time, every[f.word], sure(f.word), original(f.word), f.worth) for f in found if f.said]

@@ -199,6 +199,15 @@ def test_who_wants_few_ideas_waits_for_the_good_ones():
     assert said(choosy(ways, mind, 0)) == [] == said(choosy(task({"a": {}}, {}.get), mind, 1))
 
 
+def test_what_works_but_is_worth_little_is_said_only_where_more_is_wanted():
+    """Three things work well and one does not. Who is choosy says what is worth the most first and still never what does not work."""
+    works, worth = {1: 0.9, 2: 0.9, 3: 0.8, 4: 0.2}, {1: 0.3, 2: 0.9, 3: 0.7, 4: 0.95}
+    ways = Task({name: {n: 1} for n, name in enumerate("abcd", 1)}, worth.get, lambda a, b: 0.0, works=works.get)
+    mind = Mind(reach=9, strict=0.5, hold=0.0)
+    assert [said(choosy(ways, mind, n)) for n in (1, 2, 3, 4)] == [[2], [2, 3], [1, 2, 3], [1, 2, 3]]
+    assert said(think(ways, replace(mind, choice=0.6))) == [2, 3] and said(think(ways, replace(mind, strict=0.1, choice=0.8))) == [2, 4]
+
+
 def test_who_judges_nothing_is_not_choosy():
     ways, mind = task({"a": {1: 1}, "b": {2: 1}}, {1: 0.4, 2: 0.9}.get), Mind(reach=9, strict=0.3, hold=0.0)
     assert said(choosy(ways, mind, 1, cut={"judge"})) == [1] and said(choosy(ways, mind, 1)) == [2]
