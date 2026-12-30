@@ -41,9 +41,11 @@ def got(path):
 
 def test_what_the_command_printed_is_taken_apart():
     said = bench.said(PRINTED)
-    assert (said["took"], said["english"]) == ("whatif", "What if umbrellas could talk?")
+    assert (said["took"], said["english"], said["whole"]) == ("whatif", "What if umbrellas could talk?", True)
     assert said["answers"] == [{"ko": "우산이 비에게 말을 건다", "en": "umbrellas would talk to the rain"}, {"ko": "우산이여, 지붕아 / 꿈꾸는 대나무", "en": "umbrella, roof / a dreaming bamboo"}]
-    assert bench.said("") == {"took": None, "english": None, "answers": []}
+    assert bench.said("") == {"took": None, "english": None, "whole": False, "answers": []}
+    alone = bench.said('알아들음  create whatif 힘\n물음  힘 (strength), 고양이 (cat)이 없어진다면')
+    assert (alone["took"], alone["english"], alone["whole"]) == ("whatif", "strength, cat", False)
 
 
 @pytest.mark.parametrize("wrote, line", [("\n1. \"비가 오면?\"\n설명", "비가 오면?"), ("- 우산으로  무엇을 할까?", "우산으로 무엇을 할까?"), ("**시를 써 줘**", "시를 써 줘"), ("", "")])
@@ -51,8 +53,22 @@ def test_of_what_the_writer_wrote_the_first_line_counts(wrote, line):
     assert bench.line(wrote) == line
 
 
+@pytest.mark.parametrize("took, english, whole, text, told", [
+    ("whatif", "What if cats could talk?", True, "고양이가 말을 할 수 있다면?", "What if cats could talk? What would happen?"),
+    ("whatif", "strength", False, "힘이 갑자기 사라지면?", "What if there were no strength any more? What would happen?"),
+    ("improve", "help people open cans", True, "캔을 쉽게 따는 방법 없을까?", "Give ideas for how to do this: help people open cans"),
+    ("improve", "umbrella", False, "우산을 더 좋게 고칠 방법", "Give ideas for how to make this thing better: umbrella"),
+    ("next", "The door opened. Suddenly", True, "문이 열렸다. 갑자기", "The door opened."),
+    ("poem", "may", False, "오월을 주제로 짧은 시를 지어 줘", "Write a short poem about this: May"),
+    ("poem", "monday", False, "월요일에 대한 시", "Write a short poem about this: Monday"),
+    ("why", "Cats may sleep in the snow in march.", True, "세월이 흘러도 왜 그럴까?", "Cats may sleep in the snow in march. Why is that?"),
+])
+def test_what_was_understood_is_told_as_the_command_takes_it(took, english, whole, text, told):
+    assert bench.told({"took": took, "english": english, "whole": whole, "text": text}) == told
+
+
 def test_every_kind_is_told_to_the_writer_and_to_the_raters():
-    assert set(bench.KINDS) == set(bench.SORT) == set(bench.MEANT)
+    assert set(bench.KINDS) == set(bench.SORT) == set(bench.MEANT) and set(bench.OF_ONE) < set(bench.MEANT)
     assert all(name in cr_korean.ASKED and cr_korean.ASKED[name].count("{}") == 2 for name in (*bench.ASKED, "task"))
     assert all(text.count("{}") == 1 for text in cr_korean.INTO.values())
 
@@ -96,8 +112,8 @@ def test_of_every_page_one_plain_sentence_is_taken(tmp_path):
 def folder(tmp_path):
     """Four questions, three of them answered, with yardsticks, and two raters who know what is right but for what is said in `wrong`."""
     answers = [{"ko": f"답{n}{k}", "en": f"answer {n}{k}"} for n in range(3) for k in range(2)]
-    rows = [{"kind": "why", "text": f"물음{n}", "took": "why", "english": f"It is {n}.", "answers": answers[2 * n: 2 * n + 2]} for n in range(3)]
-    rows += [{"kind": "poem", "text": "물음3", "took": None, "english": None, "answers": []}]
+    rows = [{"kind": "why", "text": f"물음{n}", "took": "why", "english": f"It is {n}.", "whole": True, "answers": answers[2 * n: 2 * n + 2]} for n in range(3)]
+    rows += [{"kind": "poem", "text": "물음3", "took": None, "english": None, "whole": False, "answers": []}]
     questions = put(tmp_path / "answers.json", rows)
     where = tmp_path / "read"
     bench.ask(questions, where)

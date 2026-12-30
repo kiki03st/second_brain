@@ -3259,3 +3259,93 @@ the ordinary as what people write down in such tests, by language models and by 
 so with sentences whose forms I wrote. It does not show that it solves problems, that it has something to say, or that a person
 would rather hear it than another person. The next thing to ask is whether its answers say how: how a design would work, what
 follows from a loss because of what the thing was for, and what everyday cause a riddle may have.
+
+## Whole questions in Korean: are they understood, and is what comes back Korean
+
+Written before the questions of the test were written by anybody and before a rater was asked about them. The engine is that of
+commit 573837e, the bench that of the commit that holds this text.
+
+**Why.** Since the sixteenth reading the command takes whole questions in Korean and tells its answers in Korean
+(`docs/bench/creativity.md`). That layer is rows and rules by hand (source: design), mended on what an open model wrote for
+practice. On those questions it can no longer be judged, and nobody but me had said whether its Korean is right. So it is asked
+here with questions that neither I nor the program have seen. What a thought is worth is not asked again. The thoughts are made
+the same way as in the sixteenth reading, and only the language is new.
+
+**What practice said.** Kanana 1.5 8B wrote five draws of questions. Put to a kind and into English at the first try were 33 of
+120, 29 of 120, 83 of 120, 141 of 200 and 151 of 200, and of the last two about twenty and 24 wrongly by my own look. After each
+draw the ear was mended. A last run of the whole bench took 80 questions of the fifth draw, ten of each kind and sorted like
+those of the test, which the ear had been mended on. 68 got an answer. All three raters of the test took 34 of the 80 for
+rightly understood, and what was understood asked for the same less often than the model's translation did, by 0.21
+[0.13, 0.28]. Its answers were taken for correct Korean as often as the model's (0.00 [-0.07, 0.07]) and for saying what was
+thought a little more often (+0.05 [0.01, 0.10]). In 0.65 [0.58, 0.72] an answer was told from the answer to another question.
+
+**The bench was mended after that.** Part of the 34 was the fault of how the bench told the raters what had been understood. A
+question that asks what else a pencil could be used for came to them as "Name unusual uses for this thing: pencil", the loss of
+strength as "strength What would happen?", a beginning as "Go on with this story: …" beside a bare Korean beginning. So fourteen
+ways to put it, the old ones among them, were tried on 198 lines of the same practice questions, and for every kind the way was
+taken that all three raters took for right most often. With these it is 50 of the 80, the distance to the model is 0.10
+[0.03, 0.17], and the reading of another question was let through in 2 of 204 marks. So the wordings were chosen by the marks of
+the raters who mark the test, and the practice numbers are better than they should be twice over.
+
+**How it is read.**
+
+1. *The questions.* Another open Korean model writes them, A.X 4.0 Light 7B of SK Telecom (Apache-2.0), 50 for each of eight
+   kinds, in five manners of speaking and with a Korean noun drawn by chance as a hint (`bench/creative_korean.py write`, seed
+   2912). The instruction is the one of the last three practice draws. I have not seen what this model makes of it.
+2. *Which of them count.* Some of what a model writes is no request of its kind or does not say what it is about. Two models
+   that see nothing but the request sort these out, Qwen3 8B and Kanana 1.5 8B. The first 20 of every kind of which both are
+   sure (log odds of 4 or more) make the 160 questions of the test. Of the whole 400 only the share that gets an answer is told.
+3. *The answers.* The command as it stands gives up to four, and the first two are read.
+4. *The yardsticks.* A.X puts the same questions into English, the same English answers into Korean, and answers the questions
+   itself. From the Korean web come sentences of people, out of a part of C4 that has not been opened yet, whole, with their
+   words thrown about, and with one particle in the form that goes with another sound.
+5. *The raters.* Tri 7B, Granite 4.2 8B and Qwen3 8B, all with open licences. None of them wrote or translated anything here.
+   Each says yes or no, four times over: does the English that was understood ask for the same as the Korean; is this correct
+   Korean; does the Korean say the same as the English thought; which of two answers was given to this question, its own or one
+   to another question of the same kind. For what is said in answer to a why the English begins with "Because", for the
+   translator as well as for the raters, since that is what it means there.
+6. *Who counts.* A rater counts for a question only if it tells the yardsticks apart, by the lower end: the model's own
+   translation from that of another question, people's sentences from the same words thrown about, the model's own answers from
+   those to another question. If nobody does, nobody can tell, and that is no pass. Who says yes to nearly everything or to
+   nearly nothing is read where the yardsticks come apart best, as in the sixteenth round.
+
+**What is asked.** Five things. The bench decides (`criteria`). "Behind" is the engine's share of yes less the model's, over the
+questions that both have lines for, by the mean of the raters that count. An interval holds 95 of 100 draws of the questions.
+
+| | asked | met when | my guess |
+|---|---|---|---|
+| KO1 | of all 160 questions, those that are answered and rightly understood, as every rater that counts says | lower end above 0.50 | 0.15 |
+| KO2 | what it understood asks for the same as often as the model's translation does | the difference itself above -0.10 | 0.25 |
+| KO3 | its answers are correct Korean as often as the model's | the difference itself above -0.10 | 0.85 |
+| KO4 | they say what was thought as often as the model's | the difference itself above -0.10 | 0.90 |
+| KO5 | its answer to a question is told from its answer to another one | lower end above 0.50 | 0.85 |
+
+- *KO2 to KO4 are mild.* They ask for the difference itself and not for its lower end. With 160 questions and two answers to
+  each the interval is about 0.05 wide on either side.
+- *KO1 is the one that matters most.* Whoever asks and gets no answer or an answer to something else has nothing from the rest.
+- *I expect about three of the five*, by the sum of the guesses 3.0.
+- *Uses are read for KO1, KO2 and KO5 only.* Their answers are single things with their Korean names, no sentences.
+
+**What was known of the test.**
+
+- The makers of the rows are not among the raters, but I am not free of them. Kanana's marks on practice answers chose the
+  endings (what if "…할 것이다", why "…기 때문이다"), and it told me which rows sound wrong. It only sorts here. Qwen3's marks on
+  practice lines showed me faults of the ear and of the bench. It sorts and rates. Tri marked practice lines when the way of
+  asking about correct Korean was chosen. All three marked the last practice run and the ways of putting what was understood.
+  Granite had been a rater of the sixteenth reading.
+- Whether something is correct Korean is asked of a sentence by itself. Three ways of asking were tried on 99 practice answers
+  as they are, thrown about, and with a wrong particle. Shown after the question it answers, half of what is right was taken for
+  wrong by both models that were asked (yes 0.51 and 0.37, alone 0.85 and 0.87), and right and wrong lay closer together.
+- The questions of the test are written after this text is committed, and the command is not changed until they are read.
+
+**Beside it, without a bar: what people really ask.** A model writes tidier than people do. WildChat (ODC-BY) holds what people
+wrote to a chatbot. A rule by words, fixed on two of five of the Korean speakers in it, picks requests that sound like these
+kinds. The other three of five nobody here has read. From these every request is taken once and at most three of a kind from one
+person, sorted as above, and put to the command. Most of what sounds like that asks for knowledge, for help with a program or
+about real persons and states, and the command knows nothing of these or refuses them. On the practice part the rule picked 406
+requests, 283 of them different. Both sorters kept 47. 17 of these got an answer, by my own look about nine of them to what was
+asked.
+My guess is that fewer than a quarter of the test part is answered and rightly understood.
+
+**What this would show.** That the command can be used in Korean for plain questions of these kinds, about as well as if a small
+translator stood before and behind it. Not that Korean speakers like what they read. No person is asked.

@@ -52,9 +52,12 @@ WAYS = ("초등학생이 읽을 시험 문제처럼", "친구에게 편하게 �
 WRITE = ("상상력을 발휘해 답하는 프로그램이 있습니다. 사람들이 이 프로그램에 써넣을 만한 말을 모으고 있습니다. 답하는 말이 아니라 묻거나 부탁하는 말입니다. "
          "아래 갈래에 맞는 말을 한국어로 하나만 써 주세요. 한 문장이나 두 문장으로, 스무 낱말 안쪽으로, 흔한 말로 쓰세요. 제목, 설명, 번호, 따옴표, 답은 붙이지 말고 그 말만 쓰세요.\n\n"
          "갈래: {}\n말투: {}\n떠올릴 실마리: {} (어울리지 않으면 다른 것으로 바꾸어도 됩니다)")
-MEANT = {"uses": "Name unusual uses for this thing: {}", "ask": "Ask unusual questions about this thing: {}", "story": "Write a very short story that contains these words: {}", "poem": "Write a short poem about this: {}",
-         "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Suggest something new that would do this: {}", "next": "Go on with this story: {}"}
-"""What is understood of a question is told to the raters as one of these."""
+MEANT = {"uses": "What other uses are there for this thing: {}", "ask": "Ask unusual questions about this thing: {}", "story": "Write a very short story that contains these words: {}", "poem": "Write a short poem about this: {}",
+         "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Give ideas for how to do this: {}", "next": "{}"}
+OF_ONE = {"whatif": "What if there were no {} any more? What would happen?", "improve": "Give ideas for how to make this thing better: {}"}
+"""What is understood of a question is told to the raters as one of these: the second where it is no sentence and no purpose but a thing."""
+CALENDAR = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b")
+DATED = re.compile(r"(?:[일이삼사오유칠팔구십\d]\s?월|요일)")  # "may" of 오월 is a month
 SORT = {
     "whatif": "a question that supposes one thing that is not so in reality and asks what would happen then",
     "why": "a question that tells of one strange thing that has happened and asks why it happened",
@@ -127,7 +130,7 @@ def said(printed: str) -> dict:
         lines = [x for x in lines if x]
         korean = [x for x in lines if re.search(r"[가-힣]", x)]
         answers.append({"ko": " / ".join(korean), "en": " / ".join(x for x in lines if x not in korean)})
-    return {"took": kind, "english": english, "answers": answers}
+    return {"took": kind, "english": english, "whole": m is not None, "answers": answers}
 
 
 def answer(questions: Path, out: Path) -> None:
@@ -151,7 +154,8 @@ def answer(questions: Path, out: Path) -> None:
 
 def told(row: dict) -> str:
     """What was understood of a question, as the raters see it. "Suddenly" at the end of a beginning is where the program goes on."""
-    return MEANT[row["took"]].format(row["english"].removesuffix(" Suddenly"))
+    english = CALENDAR.sub(lambda m: m[0].capitalize(), row["english"]) if DATED.search(row["text"]) else row["english"]
+    return (MEANT if row["whole"] else MEANT | OF_ONE)[row["took"]].format(english.removesuffix(" Suddenly"))
 
 
 def added(question: str, tale: str) -> str:
