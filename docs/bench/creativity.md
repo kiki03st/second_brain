@@ -51,6 +51,11 @@ the sentences, the drawings and the tunes were new to the engine, and the three 
 The four that had been missed since the eleventh round stay missed as they were asked then. Asked again of other objects and
 other raters, two of them would be met now (`D2`, `D4`), one is missed again (`D3`), and one was not asked.
 
+**Asked in Korean it understands a quarter of the questions.** A layer of tables and rules puts Korean questions into the English
+that the thinker thinks in, and its answers back into Korean. Read once on 146 questions that it had not seen, it answered 79 and
+had understood 38 of them rightly (0.26, more than 0.50 was asked). What it says is as good Korean as a small Korean language
+model writes. Three of the five criteria are met, and the two about understanding are missed.
+
 **By the criteria that I wrote for the eleventh round all twenty yardsticks were met, for the first time and at the sixth try
 after a miss. By the rule of the seventh to the ninth round it is nineteen, and one of the nineteen is an even chance.** I had
 written it down as twenty of twenty. A reviewer who worked the numbers out again found what is wrong with that.
@@ -1186,9 +1191,11 @@ What the numbers say, and what they do not:
 - **A step was made twice.** The container was stopped before the published judge had written anything of its last list, and
   that step was run again.
 
-## Whole questions in Korean, and what if something were otherwise: made after the reading, not measured
+## Whole questions in Korean: read once, and it hears badly
 
-What is told in this section was made after the sixteenth reading. Nobody but me has judged it, so none of it is a result.
+What is told in this section was made after the sixteenth reading. The questions and answers in Korean had a reading of their own,
+with criteria written before it. Of the rest, what if something were otherwise and what it refuses, nobody but me has judged
+anything.
 
 **Asked in Korean, told in Korean.** The thinker still thinks in English words. A Korean question is taken apart from its end,
 where Korean has its verb, and put into the English sentence it is understood as. The command prints that sentence. Each answer
@@ -1222,8 +1229,7 @@ speaking. I mended what was not understood and had it write new ones. Taken mean
 - The prompt was changed between the draws as well, so not all that was won between the second and the third is the ear's.
 - Taken is not understood. By my own look about twenty of the 141 and about 24 of the 151 were read wrongly.
 - About 25 of the last 200 name no word, no purpose and no topic, or are no question of their kind.
-- All five draws have been read and mended for. They say nothing any more. Whether it understands questions it has not seen, and
-  whether its Korean is right, has to be read with other questions and by others.
+- All five draws have been read and mended for. They say nothing any more. That is what the reading below is for.
 - The endings of the answers were chosen by the same model. It took the same practice answers in two wordings and called more of
   them correct Korean when what if ends in "…할 것이다" (0.31 for 0.23, 259 pairs) and why in "…기 때문이다" (0.34 for 0.15, 124 pairs).
   It is strict with both, because it also marks down what is only absurd.
@@ -1231,6 +1237,29 @@ speaking. I mended what was not understood and had it write new ones. Taken mean
   kinds and are complete, 17 got an answer, about nine of them to what was asked, by my own look. Many of the others are about
   politics, programs and persons.
 - One fault was on the branch for a day. "우산이 모두 사라진다면", if all umbrellas vanished, was taken for the loss of "all".
+
+**The reading.** Another open Korean model (A.X 4.0 Light) wrote 400 questions, two models sorted out what is no complete request,
+and 146 were left. Three open models that had no part in making the ear marked what the thinker had understood and what it said,
+mixed with lines made to be right and lines made to be wrong. Beside it stands the first model, which was given the same questions
+to translate and to answer.
+
+| | met when | my guess | measured | |
+| --- | --- | --- | --- | --- |
+| of all questions, those answered and rightly understood, as every rater says | lower end above 0.50 | 0.15 | 0.26 [0.19, 0.34] | missed |
+| what it understood asks for the same as often as the model's translation does | above -0.10 | 0.25 | -0.33 [-0.41, -0.24] | missed |
+| its answers are correct Korean as often as the model's | above -0.10 | 0.85 | -0.01 [-0.07, 0.05] | met |
+| they say what was thought as often as the model's translation | above -0.10 | 0.90 | +0.07 [0.02, 0.12] | met |
+| its answer to a question is told from its answer to another one | lower end above 0.50 | 0.85 | 0.67 [0.60, 0.74] | met |
+
+- *The mouth is good enough, the ear is not.* 79 of the 146 questions get an answer, and 38 of them were rightly understood. On
+  practice questions it had been 50 of 80, because the ear had been mended on them.
+- *What it hears best* are three words for a story (9 of 20 rightly understood), short riddles that ask why (9 of 20) and wishes
+  for something better (10 of 20). It fails at a scene of two or three sentences before the question, at beginnings of stories
+  with names in them (2 of 20), at "would a sock do as a key ring" (2 of 20) and at strange questions put to itself (0 of 17).
+- *Beside people's sentences from the web its Korean is worse* for two of the raters (0.36 for 0.56 and 0.78 for 0.94) and as good
+  for the third (0.88 for 0.86).
+- *No person was asked.* All of it is what models of seven and eight billion weights say, and they know Korean less well than
+  people do. The criteria, the shares of every rater and what went wrong are at the end of `creativity_criteria.md`.
 
 **What if something were otherwise.** The engine of the reading knew what may be done or had that never was, and what is lost.
 To "the sky were green" it had no answer and to "I were a king" an odd one. `were.py` takes what is so or no longer so, somebody
@@ -1367,10 +1396,11 @@ search has spread out. That is a property of the model and no finding about brai
   command names the other Korean words that are the same word in English, so that one can see it.
 - **Some of its likenesses are thin.** For new shoes it has two, a fleet and a rocket. A tasty meal is like other sweet things
   to it, a cupcake or candy.
-- **Nobody has judged the Korean.** Words are translated by a dictionary, by 3,608 names given by hand and by 148 verbs, whole
-  sentences by tables and rules by hand, which take short, plain ones. Link in Korean runs on the compounds of the Korean
-  dictionary. Poems lose their rhymes and their count of syllables. Poems about persons are not made. No public set of Korean
-  problems with people's answers was found to check it, and none of uses or likenesses.
+- **It understands a quarter of what it is asked in Korean, and no person has judged its Korean.** Words are translated by a
+  dictionary, by 3,608 names given by hand and by 148 verbs, whole sentences by tables and rules by hand, which take short, plain
+  ones. Link in Korean runs on the compounds of the Korean dictionary. Poems lose their rhymes and their count of syllables.
+  Poems about persons are not made. No public set of Korean problems with people's answers was found to check it, and none of uses
+  or likenesses.
 - **The stages of the role are taken from studies of groups.** Which stage a connection carries is the document's reading of
   them. That a cut switches a stage off completely is a rule of the model; in people things get weaker.
 - **It does not settle the dispute** whether the default network adds the number of ideas or their originality. It shows what
