@@ -12,7 +12,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import count_needs
 
-from brain.calc.creative import kinds, needed, stage, suppose, ways, whatif
+from brain.calc.creative import kinds, misfit, needed, stage, suppose, ways, whatif
 from brain.calc.creative.memory import Memory
 
 KNOWN = [  # what people need things for, do something for, and do before and after it
@@ -226,6 +226,54 @@ def test_reasons_of_any_day_come_beside_the_strange_ones(world):
     got, never = made(world, "why", "The cats are howling. Why?"), made(world, "why", "The cats never ride to the castle. Why?")
     assert "they have opened the closet" in got["led"] and "they want to steal honey" in got["aims"] and "spell" in got
     assert "they have run out of bicycles" in never["run out"] and "they have lost their bicycles" in never["lost it"] and "led" not in never
+
+
+USUAL = [("needs", "closet", "fold a shirt", 3), ("needs", "umbrella", "open the castle", 3), ("in", "closet", "honey", 4), ("doer", "fold", "nurse", 3)]
+
+
+@pytest.fixture
+def usual(world_file, alter):
+    return Memory(alter(world_file, *(("insert into deed values (?, ?, ?, ?)", row) for row in KNOWN + USUAL)))
+
+
+@pytest.mark.parametrize("deed, thing, them, said, tool, told", [
+    ("fold a kite", "kite", "it", "", None, False), ("fold his kites every night", "kite", "them", "", None, False), ("keep the honey in the bathtub", "honey", "it", "in the bathtub", None, False),
+    ("open the castle with a candle", "castle", "it", "", "candle", False), ("steal honey in the castle with an umbrella", "honey", "it", "in the castle", "umbrella", False), ("whisper to the moon", "moon", "it", "", None, True),
+])
+def test_a_deed_falls_into_its_pieces(usual, deed, thing, them, said, tool, told):
+    got = misfit.pieces(usual, deed)
+    assert (usual.texts[got.thing], got.them, got.said, usual.texts.get(got.tool), got.told) == (thing, them, said, tool, told)
+    assert misfit.pieces(usual, "whisper") is None and misfit.pieces(usual, "whisper until sunset") is None
+
+
+def test_the_odd_piece_is_explained_by_what_would_usually_stand_there(usual):
+    kite, kites = made(usual, "why", "The nurse folds a kite. Why?"), made(usual, "why", "The nurses fold kites. Why?")
+    assert "the nurse takes it for a shirt" in kite["takes it for"] and "nobody has told them that it is not a shirt" in kite["nobody told"] and "they take them for shirts" in kites["takes it for"]
+    assert "takes it for" not in made(usual, "why", "The nurse folds a shirt. Why?")
+    with_ = made(usual, "why", "The nurse opens the castle with a candle. Why?")
+    assert "the nurse has run out of umbrellas" in with_["no usual tool"] and "takes it for" not in with_
+    honey = {a.way: a.text for a in misfit.reasons(usual, "keep the honey in the bathtub", {"it": "the nurse", "is": "is", "has": "has", "wants": "wants", "its": "their"})}
+    assert honey["no more room"] == "there is no more room in the closet" and honey["safe from thieves"] == "no thief would ever look in the bathtub" and "quiet" not in honey
+    asleep = made(usual, "why", "The nurse sleeps in the bathtub. Why?")
+    assert "their bed is broken" in asleep["broken"] and "it is the only quiet place around" in asleep["quiet"] and "well hidden" not in asleep
+
+
+def test_who_talks_to_a_thing_is_heard_and_what_nobody_does_has_everyday_reasons(usual):
+    moon = made(usual, "why", "The nurse whispers to the moon every night. Why?")
+    assert "the moon keeps every secret" in moon["keeps secrets"] and "takes it for" not in moon
+    never = made(usual, "why", "The cats never sleep in the bed. Why?")
+    assert "the last one who did so got stuck" in never["got stuck"] and "the bed wobbles" in never["wobbles"] and "broken" not in never
+
+
+def test_a_thing_and_somebody_change_for_other_reasons_on_any_day(usual):
+    thing, living = made(usual, "why", "The candle has disappeared. Why?"), made(usual, "why", "The cat has disappeared. Why?")
+    assert "somebody has put it away" in thing["on any day"] and "it is asleep" in living["on any day"] and "somebody has put it away" not in living["on any day"]
+
+
+@pytest.mark.parametrize("kind", stage.NAMES["changes"])
+def test_what_changes_on_any_day_has_only_places_that_are_filled(kind):
+    for key in ("any_day", "any_day_of_the_living"):
+        assert {p for p in re.findall(r"{(.*?)}", stage.NAMES["changes"][kind].get(key, ""))} <= {"it", "is", "has", "wants", "misses", "its", "them"}
 
 
 # ---- the table of what people need, tools/count_needs.py

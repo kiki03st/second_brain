@@ -94,7 +94,7 @@ def close(memory: Memory, thing: int, act: str) -> float:
 @lru_cache(maxsize=1024)
 def kin(memory: Memory, thing: int) -> tuple[tuple[float, int], ...]:
     """The thing itself, and other names for what it is."""
-    near = ((memory.near(thing, i), i) for i in memory.needful if i != thing and memory.cat[i] == memory.cat[thing])
+    near = ((memory.near(thing, i), i) for i in memory.needful if i != thing and memory.cat[i] == memory.cat[thing] and (i in memory.out("isa", thing) or thing in memory.out("isa", i)))
     return ((1.0, thing), *sorted((x for x in near if x[0] > KIN), key=lambda x: (-x[0], x[1]))[:3])
 
 
@@ -134,9 +134,9 @@ def purposes(memory: Memory, thing: int, deed: int | None = None) -> tuple[Purpo
     for alike, i in kin(memory, thing):
         for act, n in memory.deeds("needs", memory.texts[i]).items():
             found[full(memory, act)] = max(found.get(full(memory, act), 0.0), alike * min(1.0, n / SAID))
-    for phrase in memory.uses(thing) if thing in memory.things else ():
-        if act := told(memory, phrase):
-            found[act] = max(found.get(act, 0.0), 2 / SAID)
+        for phrase in memory.uses(i) if i in memory.things else ():  # a fridge is there for what a refrigerator is
+            if act := told(memory, phrase):
+                found[act] = max(found.get(act, 0.0), alike * 2 / SAID)
     if deed is not None:
         for act, n in (*memory.deeds("needs", memory.texts[deed]).items(), *memory.deeds("aims", memory.texts[deed]).items()):
             found[full(memory, act)] = max(found.get(full(memory, act), 0.0), min(1.0, n / SAID))
@@ -273,7 +273,8 @@ def beside(memory: Memory, kind: str, verb: str, what: str = "") -> tuple[Beside
     told, moved = shared(memory, kind), {}
     own = lambda act: max(told.get(act, 0.0), moved.get(act, 0.0))
     alike = of_sort(verb, memory.cat[x]) if x is not None else ""  # who misses a train does not call old friends
-    for key, share in ((f"{verb} {memory.texts[x]}", 1.0), (alike, ALIKE) if memory.deeds(kind, alike) else (verb, 0.7)) if x is not None else ((verb, 1.0),):
+    keys = [(f"{verb} {memory.texts[x]}", 1.0), *([(alike, ALIKE)] if memory.deeds(kind, alike) else [(verb, 0.7)] if verb not in LITTLE else [])] if x is not None else [(verb, 1.0)] if verb not in LITTLE else []
+    for key, share in keys:  # of putting and taking alone nothing can be told
         for act, n in memory.deeds(kind, key).items():
             if "#" in act:  # the thing itself, whatever it was where they told of it
                 belongs, act = told[act], ONE_OF.sub(lambda m: an(m[1]), act.replace("#s", more(memory, x)).replace("#", memory.texts[x]))

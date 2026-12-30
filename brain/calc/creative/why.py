@@ -15,7 +15,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
-from brain.calc.creative import needed, uses
+from brain.calc.creative import misfit, needed, uses
 from brain.calc.creative.forms import did, does, doing, done
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
@@ -34,6 +34,7 @@ UNDONE = re.compile(r"\b(?:never|cannot|cant|(?:do|does|did|will|can|could) not|
 NOT_ONE = re.compile(r"\bno [a-z]+(?: (?:is|are|was|were|ever|has|have))? (.*)")
 AUX = frozenset("be is are was were do does did have has had will would can could may to ever always all just really even also often seem seems keep keeps start starts started begin begins".split())
 THEN = re.compile(r"\b(?:but|because|while|although|and|so|which|who|when|whenever)\b|[,;.!?]")  # and something else begins
+OF_IT = THE | {"their", "his", "her", "its"}  # and a thing is named next
 LONG = 7  # so many words of what is done are told at most
 WHERE = re.compile(r"\b(?:where|(?:in|on|at|of|from|for|with) which|that has|with)\b (?=(?:all|every|each|no|nobody|everybody|everyone|the|one|some|many)\b)(.*)")  # what is odd there comes after it
 WHOSE = re.compile(r"\b(?:(?:the|a|an|your|my|our|their|his|her|one) )?(?!it|he|she|that|there|what|who|let)[a-z]+['’]s (?=[a-z])")
@@ -111,9 +112,12 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
     after an article or a preposition is none, "at the wave"."""
     def of(rest: list[str]) -> tuple[int, str] | None:
         verb = None if rest[0] in GRAMMAR else root(memory, rest[0])
-        if verb is None or memory.noun[verb] >= 0.7 and memory.texts[verb] not in memory.deeds("alone", ""):
+        if verb is None or memory.noun[verb] >= 0.7 and memory.texts[verb] not in memory.deeds("alone", "") and not does_so(memory, rest[0], (rest + [""])[1]):
             return None
-        return verb, NAMED.sub(lambda m: m[0].capitalize(), " ".join([memory.texts[verb], *rest[1:LONG]]))
+        said = [memory.texts[verb], *rest[1:LONG]]
+        while len(said) > 1 and said[-1] in ("every", "each", "a", "an", "the", "at", "all"):  # what was cut off
+            said.pop()
+        return verb, NAMED.sub(lambda m: m[0].capitalize(), " ".join(said))
 
     if m := UNDONE.search(text) or NOT_ONE.search(text):
         rest = tokens(THEN.split(m[1])[0])
@@ -128,11 +132,11 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
     words = [w for part in THEN.split(text)[:1] for w in tokens(part)]
     start = next((k for k, w in enumerate(words) if w in ALL or noun(memory, w) == x), None)
     for k in range(start + 1, len(words)) if start is not None else ():
-        w, before = words[k], words[k - 1]
-        if w in GRAMMAR or w in AUX or before in GRAMMAR - AUX or (verb := root(memory, w)) is None:
-            continue
+        w, before, then = words[k], words[k - 1], (words[k + 1:] + [""])[0]
+        if w in GRAMMAR or w in AUX and not (memory.texts.get(root(memory, w)) in misfit.PUTS and then in OF_IT) or before in GRAMMAR - AUX or (verb := root(memory, w)) is None:
+            continue  # "keeps singing", but "keeps the money in the oven"
         does_ = memory.texts[verb]
-        if (does_ in memory.deeds("alone", "") or memory.deeds("doer", does_) or w != does_ and memory.noun[verb] < 0.3) and memory.noun[verb] < 0.9 and (w != does_ or memory.noun[verb] < 0.7) and does_ not in ("near", "old", "new"):
+        if does_so(memory, w, then) or w != does_ and does_ in misfit.PUTS or (does_ in memory.deeds("alone", "") or memory.deeds("doer", does_) or w != does_ and memory.noun[verb] < 0.3) and memory.noun[verb] < 0.9 and (w != does_ or memory.noun[verb] < 0.7) and does_ not in ("near", "old", "new"):
             return of(words[k:])
     return None
 
@@ -144,16 +148,25 @@ def tells_what_kind(memory: Memory, word: str, then: str) -> bool:
     return i is not None and word == memory.texts[i] and memory.noun[i] > 0.45 and head is not None and memory.noun[head] > 0.55 and memory.conc[head] > 3.3 and not does_
 
 
+def does_so(memory: Memory, word: str, then: str) -> bool:
+    """Is the word a verb because of what comes after it: the man waters a stone, the teacher irons the newspaper?"""
+    i = root(memory, word)
+    return word.endswith("s") and then in OF_IT and i is not None and memory.texts[i] != word
+
+
 def split(memory: Memory, text: str) -> tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]:
     """The things it is about, the living in it, and what happens."""
     things, living, happens, words = [], [], [], tokens(text)
-    words = [w for w, then in zip(words, words[1:] + ["the"]) if not tells_what_kind(memory, w, then)]
+    words = [w for w, then, last in zip(words, words[1:] + ["the"], words[2:] + ["", ""]) if does_so(memory, then, last) or not tells_what_kind(memory, w, then)]
     for k, word in enumerate(words):
         if word in ALL and (i := memory.ids.get("person")) is not None:
             living.append(i)
         if word in GRAMMAR or word in EMPTY or word in ALL or word in NOWHERE:
             continue
         i, verb = noun(memory, word), root(memory, word)
+        if k > 0 and words[k - 1] not in GRAMMAR and verb is not None and does_so(memory, word, words[k + 1] if k + 1 < len(words) else ""):
+            happens.append(verb)
+            continue
         named_ = k > 0 and words[k - 1] in THE and i is not None and (memory.noun[i] > 0.25 or word != memory.texts[i]) and (k + 1 == len(words) or words[k + 1] in GRAMMAR or root(memory, words[k + 1]) is not None)
         if word.endswith("ing") and verb is not None and memory.texts[verb] != word and memory.noun[verb] < 0.7:
             happens.append(verb)
@@ -427,13 +440,24 @@ def by_everyday(memory: Memory, what: Odd, text: str, rng: random.Random) -> Ite
                 yield Made(f"{one(memory, w)} has stolen {its} {name}", "stolen", (w, i), 0.3 + 0.5 * sure, clues | {"tie": tied(memory, w, what.x)})
         return
     base = [memory.texts[v] if w not in GRAMMAR and (v := root(memory, w)) is not None else w for w in words]
-    acts_ = dict.fromkeys([f"{verb} {then}" for verb, then in zip(base, words[1:])] + [memory.texts[i] for i in what.happens])
+    acts_ = dict.fromkeys([f"{verb} {then}" for verb, then in zip(base, words[1:]) if then not in GRAMMAR] + [memory.texts[i] for i in what.happens])
     for act in acts_:
         verb, _, rest = act.partition(" ")
         for b in needed.beside(memory, "led", verb, rest):
             yield Made(f"{it} {has} {own(done(b.act))}", "led", parts(b.act), 0.3 + 0.5 * b.sure, b.clues | {"thing": thing})
         for b in needed.beside(memory, "aims", verb, rest) if what.living else ():
             yield Made(f"{it} {wants} to {own(b.act)}", "aims", parts(b.act), 0.3 + 0.5 * b.sure, b.clues)
+
+
+def by_what_is_usual(memory: Memory, what: Odd) -> Iterator[Made]:
+    """What would be usual instead of the one odd piece, and what changes a thing on any day."""
+    if what.deed and what.not_done:
+        yield from misfit.avoided(memory, what.deed)
+    elif what.deed and what.living:
+        forms = what.forms(memory)
+        yield from misfit.reasons(memory, what.deed, forms if what.several else forms | {"it": f"the {memory.texts[what.x]}"})
+    if what.kinds and not what.never:
+        yield from misfit.on_any_day(what.kinds, bool(what.living), what.they(memory) if what.living else what.forms(memory) | {"them": what.it})
 
 
 def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
@@ -490,7 +514,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return [*by_liking(memory, what, rng), *by_magic(memory, what)]
     if PURPOSE.search(text.lower()):
         return [*by_purpose(memory, what, rng), *(a for a in (*by_somebody(memory, what, rng), *by_anything(memory, what, rng)) if a.way in SERVING)]
-    ways = [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *by_everyday(memory, what, text, rng),
+    ways = [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *by_everyday(memory, what, text, rng), *by_what_is_usual(memory, what),
             *(by_the_living(memory, what, rng) if what.living else ())]
     come = frozenset(some(rng, WHATEVER, ANY))
     return [a for a in ways if a.way in come or a.way not in WHATEVER]
