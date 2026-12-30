@@ -30,7 +30,9 @@ SAID = 3  # so many tell of it, and it is sure
 ITS_OWN = 0.4  # what goes with nearly every deed says nothing of this one
 FAR = 0.15  # what is no nearer to it in meaning is a purpose of something else that has the name
 SMALL = 0.25  # what stands in for a thing has to be so near in meaning
+KINDRED = 4  # a deed that begins with the same letters as a thing and is near to it in meaning is what one does with it
 ALSO = 0.55  # a verb so near in meaning to another is served by the same things
+ANY = 0.6  # what is there to do it, whatever to
 LIKELY = 0.3  # what does it to one thing may do it to another: what scares people scares bears
 SERVING = 16  # so many things are thought of that could serve a deed
 STANDING = 14  # so many things are thought of that could stand in for what is gone
@@ -174,6 +176,16 @@ def likewise(memory: Memory, verb: str) -> tuple[tuple[float, str], ...]:
     return tuple((round(w, 3), act) for w, act in sorted((x for x in got if x[0] > ALSO), key=lambda x: (-x[0], x[1]))[:3])
 
 
+def of_it(memory: Memory, what: str) -> tuple[tuple[float, str], ...]:
+    """What one does that is nearly the name of the thing: to weigh, where weights are to be compared."""
+    i = noun(memory, what.split(" ")[-1]) if what else None
+    if i is None or memory.vector(i) is None:
+        return ()
+    name = memory.texts[i]
+    got = ((memory.near(i, v), act) for act in told_uses(memory) if act != name and act[:KINDRED] == name[:KINDRED] and (v := memory.ids.get(act)) is not None and memory.noun[v] < 0.6 and memory.vector(v) is not None)
+    return tuple(sorted((x for x in got if x[0] > ALSO), key=lambda x: (-x[0], x[1]))[:2])
+
+
 @lru_cache(maxsize=4096)
 def serving(memory: Memory, verb: str, what: str = "", about: tuple[int, ...] = ()) -> tuple[tuple[float, int], ...]:
     """What could be used to do it, the surest first: what one needs for it, and what people say is there for that or for something like it.
@@ -181,11 +193,11 @@ def serving(memory: Memory, verb: str, what: str = "", about: tuple[int, ...] = 
     got = {i: w for w, i in takes(memory, verb, what)}
     to = noun(memory, what.split(" ")[-1]) if what else None
     said: dict[int, list[float]] = {}
-    for alike, act in ((1.0, verb), *likewise(memory, verb)):
+    for alike, act in ((1.0, verb), *likewise(memory, verb), *of_it(memory, what)):
         for i, rest in told_uses(memory).get(act, ()):
             if not plain(memory, i) or memory.texts[i] in (verb, what):
                 continue
-            own = max((1.0 if j == to or j in about else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.0) if to is not None else 0.6
+            own = max((1.0 if j == to or j in about else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.0) if to is not None and rest else ANY
             own = max(own, LIKELY)
             said.setdefault(i, []).append(own * alike)
     for i, owns in said.items():
