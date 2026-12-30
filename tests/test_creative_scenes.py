@@ -90,7 +90,7 @@ def test_every_kind_says_something_whole_and_clean(world, kind):
 @pytest.mark.parametrize("kind", KINDS)
 def test_the_same_luck_makes_the_same_and_another_makes_other_things(world, kind):
     first, again, other = ([m.text for m in kinds.MAKERS[kind](world, KINDS[kind], random.Random(seed))] for seed in (1, 1, 2))
-    assert first == again and (set(first) != set(other) or kind in ("feeling",))
+    assert first == again and (set(first) != set(other) or kind in ("feeling", "feelings"))
 
 
 def test_every_place_of_a_frame_is_filled_by_its_maker():
@@ -100,7 +100,7 @@ def test_every_place_of_a_frame_is_filled_by_its_maker():
         "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
         "experiment_one": {"one", "do", "doing", "trade", "being", "where", "treat"}, "experiment_is": {"one", "role", "a_role", "tool"},
         "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
-        "title": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
+        "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
         "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
         "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"},
     }

@@ -7,19 +7,21 @@ farewell, and plays on titles everybody knows. An image comes from what texts li
 """
 
 import random
+from itertools import pairwise
 
 from brain.calc.creative import liken
 from brain.calc.creative.forms import an, did, does, doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.feel import NOUN_OF, felt
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import Deed, read
+from brain.calc.creative.scene import Deed, read, spoken
 from brain.calc.creative.slots import Fill, filled, frames
-from brain.calc.creative.stage import NATURE, NO_PROPS, PLACE, SOLID, clean, countable, heads, more, plain
+from brain.calc.creative.stage import NATURE, NO_PROPS, PLACE, SOLID, clean, countable, heads, more, named, noun, plain, root
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 FRAMES, PLAYS = frames("title"), frames("title_plays")
 SMALL = frozenset("a an the of to in on at by for with and or but nor from into that who which as off over under".split())
+FLAT = frozenset("before after every each then than own other same such many much more most new next very few several any whole only due able real sure certain former recent several one two three four five six seven eight nine ten second third best better good bad great nice".split())  # they make no phrase
 FEW = 5  # so many images of a thing are thought of
 
 
@@ -41,8 +43,27 @@ def against(memory: Memory, thing: int) -> tuple[tuple[int, str], ...]:
 
 
 def pictured(memory: Memory, thing: int) -> bool:
-    """Something one can picture and that would do for a title: a boot or the sea, but no edge and no evening."""
+    """Something one can picture and that would do for a title: a boot or the sea, but no edge."""
     return memory.cat[thing] in (*SOLID, PLACE, NATURE) and memory.conc[thing] > 4.2 and memory.noun[thing] > 0.6 and memory.texts[thing] not in PERSONS | UNSAID | NO_PROPS
+
+
+def sung(memory: Memory, text: str) -> list[int]:
+    """What stories tell of though one cannot hold it: the sun, the light, the evening (a list by hand, `title_moods`)."""
+    moods = {memory.ids[w] for w in named("title_moods") if w in memory.ids}
+    return list(dict.fromkeys(i for w in spoken(text) if w not in GRAMMAR and (i := noun(memory, w)) in moods))
+
+
+def worded(memory: Memory, text: str) -> list[Fill]:
+    """What is told of in the very words, "the last light", "a narrow alley": one word that is no noun, and the noun after it."""
+    out: dict[str, Fill] = {}
+    words = spoken(text)
+    for before, word in pairwise(words):
+        i, how = noun(memory, word) if word not in GRAMMAR else None, memory.find(before)
+        if i is None or how is None or before in GRAMMAR and before not in ("last", "first") or before != memory.texts[how] or memory.noun[how] > 0.4 or before in FLAT or root(memory, before) is not None and memory.deeds("doer", before):
+            continue
+        if memory.noun[i] > 0.55 and memory.conc[i] > 2.4 and memory.texts[i] not in UNSAID | PERSONS and f"{before} {word}" not in out:
+            out[f"{before} {word}"] = Fill(f"{before} {word}", (how, i), {"first": 1.0 / (len(out) + 1)})
+    return list(out.values())
 
 
 def folk(people: tuple[tuple[str, int | None], ...]) -> list[Fill]:
@@ -53,7 +74,8 @@ def folk(people: tuple[tuple[str, int | None], ...]) -> list[Fill]:
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     scene, out = read(memory, text), []
     who = {i for _, i in scene.people}
-    about = [i for i in dict.fromkeys((*scene.things, *scene.missing, *heads(memory, text))) if i not in who and pictured(memory, i)][:6]
+    moods = sung(memory, text)
+    about = [i for i in dict.fromkeys((*(i for i in (*scene.things, *scene.missing, *heads(memory, text)) if pictured(memory, i)), *moods)) if i not in who][:8]
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(titled(clean(said)), way, tuple(parts), max(1e-6, strong), clues))
@@ -68,7 +90,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     feelings = [Fill(NOUN_OF[name], (memory.ids[NOUN_OF[name]],), {"sure": w}) for name, w in sorted(felt(memory, text).items(), key=lambda x: (-x[1], x[0]))[:6] if NOUN_OF[name] in memory.ids]
     pools = {
         "who": folk(scene.people), "thing": things, "only": [f for f in things if countable(memory, f.parts[0]) == "one"], "things": [Fill(more(memory, i), (i,), {"first": first[i]}) for i in counted], "a_thing": [Fill(an(memory.texts[i]) if countable(memory, i) == "one" else memory.texts[i], (i,), {"first": first[i]}) for i in about],
-        "other": things[1:] or [], "image": images, "never": never, "feeling": feelings,
+        "phrase": worded(memory, text), "other": things[1:] or [], "image": images, "never": never, "feeling": feelings,
         "do": [Fill(deed(d), (d.what,)) for d in done], "did": [Fill(did(deed(d)), (d.what,)) for d in done], "does": [Fill(does(deed(d)), (d.what,)) for d in done], "doing": [Fill(f"{doing(d.verb)} {d.said.partition(' ')[2]}", (d.what,)) for d in done],
     }
     filled(FRAMES, rng, pools, lambda way, said, parts, strong, **clues: put(way, said, parts, strong, **clues) if len(set(tokens(said)) - GRAMMAR) == len([w for w in tokens(said) if w not in GRAMMAR]) else None, 4)

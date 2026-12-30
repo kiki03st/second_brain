@@ -769,7 +769,10 @@ sponge hangover vacation cocktail symphony confetti cactus trampoline parachute
 # how one feels, and what it is that one feels
 # other words people use for the same feelings
 feel_bad = "angry; annoyed; upset; sad; hurt; mad; frustrated; irritated; scared; afraid; worried; disgusted; offended; embarrassed; jealous; betrayed; disappointed; bothered; insulted; unhappy; nervous; ashamed; confused; uncomfortable; violated; cheated"
-feel_sick = "cancer amphetamine morphine heroin cocaine drug virus death tumor corpse"  # images one does not make light of
+feel_shown = "marvel amazed; gasp amazed; laugh amused; giggle amused; chuckle amused; grin amused; smile happy; cheer excited; clap excited; weep sad; cry sad; sob sad; tremble scared; shiver scared; scream scared; blush embarrassed; yawn bored; sigh relieved; frown annoyed; shout angry; rage angry; look down embarrassed; wonder curious; hope hopeful; worry worried; miss home homesick"
+feel_not_shown = "drug drugs blood pregnant pregnancy cigarette cigarettes smoke smoking alcohol beer drunk gun guns knife naked sex hospital surgery abuse cancer funeral suicide needle pill pills kidnap attack punch slap hit beat"
+feel_sick = "droppings cancer amphetamine morphine heroin cocaine drug virus death tumor corpse"  # images one does not make light of
+feel_taking = "take eat drink steal break lose sell burn delete destroy throw close cancel ruin spoil borrow use wear spill tear crash"
 feel_same = """
 accomplished proud; upset sad; pleased satisfied; interested curious; glad happy; hurt sad; thankful grateful; relief relieved; sorry regretful; unhappy sad; concerned worried; contented satisfied; lucky happy; joy joyful; enjoyment happy; intrigued curious; uncomfortable nervous;
 lost confused; exhilarated thrilled; defeated disappointed; regret regretful; frightened scared; afraid scared; fearful scared; cheerful joyful; sleepy tired; anticipation eager; joyous joyful; happier happy; stupid ashamed; alone lonely; alarmed scared; ecstatic elated;
@@ -884,8 +887,9 @@ title = """
 and: {who} and the {thing}; two: the {thing} and the {other}; one word: {thing}; just: just {a_thing}; last: the last {thing}; wrong: the wrong {thing}; how: how {who} {did}; who does: {who} who {does}; never do: never {do}; of doing: the art of {doing};
 goodbye: goodbye, {thing}; dear: dear {thing}; secret: the secret of the {thing}; whose: whose {only} is it anyway?; without: a world without {things}; until: until the {thing} comes; talk: if {things} could talk; hundred: a hundred {things} and no {other};
 image: {image}; the image: the {image} of {who}; never is: the {never}; diary: the diary of {a_thing}; between: between {thing} and {other}; where: where the {things} sleep; once more: {thing}, once more; more than: more than {a_thing};
-night: the night of the {thing}; feeling: {feeling} and {other}; full of: {a_thing} full of {feeling}; too many: one {thing} too many; dreams: {things} dream of {feeling}; lost: lost and {thing}; song: a song for {a_thing}
+night: the night of the {thing}; phrase: the {phrase}; the phrase of: the {phrase} of {who}; phrase and: {who} and the {phrase}; in search: in search of the {phrase}; feeling: {feeling} and {other}; full of: {a_thing} full of {feeling}; too many: one {thing} too many; dreams: {things} dream of {feeling}; lost: lost and {thing}; song: a song for {a_thing}
 """
+title_moods = "sun light evening night morning sunset sunrise dawn dusk sleep life death time silence love luck war peace winter summer spring autumn rain snow wind storm fog shadow darkness dream secret memory road journey letter song voice smile name home world"
 # plays on titles everybody knows
 title_plays = """
 lord of: the lord of the {things}; gone with: gone with the {thing}; much ado: much ado about {a_thing}; war and: war and {thing}; and prejudice: {thing} and prejudice; old man: the old man and the {thing}; midsummer: a midsummer night's {thing};
@@ -1381,3 +1385,26 @@ said = "covered: people would hide {them} under blankets; turned: people would t
 [effects.beautiful]
 of = "beautiful pretty"
 said = "painted: painters would paint nothing but {them}; stared: people would forget to eat because of {them}"
+# what sort of thing happens in a situation, whatever it happens to, and what one feels then (source: design)
+[feel_signs]
+lost = "miss lose run_away go_away move_away moves_away moves_to another_city last_time gone cancel say_goodbye farewell no_longer not_offered closes_down"
+won = "win won first_prize present gift invite invitation compliment praise lucky"
+over = "finish finished finally weekend holiday holidays vacation done_with off_work day_off is_over at_last"
+new = "move_into new first discover start_school first_day beginning born"
+danger = "alone_at_home steps_on dark alarm siren danger dangerous storm lost_in evacuate evacuated leave_the_building at_once immediately strange_noise burglar smoke"
+watched = "in_front_of audience stage speech interview examiner everybody_looks"
+way = "wait waiting late delay delayed stuck jam queue in_line not_ready not_in_time closed out_of_order does_not_start does_not_work"
+fault = "forget forgot forgotten break_the broke_the spill spilled sorry apologize by_mistake by_accident"
+bad = "do_not_like ugly loses_the lost_the last_place"
+[feel_of]
+lost = "sad disappointed lonely nostalgic"
+won = "happy proud excited grateful surprised"
+over = "relieved relaxed happy excited"
+new = "curious excited nervous proud"
+danger = "scared nervous worried anxious"
+watched = "nervous anxious scared proud"
+way = "impatient annoyed frustrated bored stressed"
+fault = "guilty ashamed regretful embarrassed"
+bad = "disappointed sad embarrassed frustrated"
+taken = "angry annoyed disappointed irritated"
+grave = "sad worried scared helpless hopeful"

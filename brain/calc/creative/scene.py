@@ -187,12 +187,12 @@ def called(memory: Memory, words: Sequence[str], people: Sequence[tuple[str, int
 def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset(), people: Sequence[tuple[str, int | None]] = (), own: str = "") -> tuple[Deed, ...]:
     """Who does what to what. A verb is one that texts tell of as done by somebody or to something."""
     out: list[Deed] = []
-    you, who = True, ""
+    you, who, clause_before = True, "", ()
     for clause in CLAUSE.split(text):
         words = spoken(clause)
         if not words or not (words := then(memory, words)):
             continue
-        often = not ALWAYS.isdisjoint(words)
+        often, said_before, clause_before = not ALWAYS.isdisjoint(words), clause_before, words
         for k, w in enumerate(words):
             verb = root(memory, w) if w not in GRAMMAR else None
             before = words[k - 1] if k else ""
@@ -203,8 +203,11 @@ def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset(), people
             is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
             if not is_verb or not (memory.deeds("feels", name) or memory.deeds("then", name) or memory.deeds("doer", name)) or any(b in NOT or b.endswith("n't") for b in words[:k]):
                 continue
-            you = by_you(memory, words[:k], names, you, own)
-            who = "" if you else called(memory, words[:k], people) or who
+            if "who" in words[:k] and "you" not in words[(told := max(n for n in range(k) if words[n] == "who")) : k]:  # "your roommate, who has eaten it"
+                you, who = False, called(memory, [*said_before, *words[:told]], people) or who
+            else:
+                you = by_you(memory, words[:k], names, you, own)
+                who = "" if you else called(memory, words[:k], people) or who
             what, said = done_to(memory, words[k + 1 : k + 1 + NEAR], names)
             if what is None and name in ONLY_WITH:
                 continue
