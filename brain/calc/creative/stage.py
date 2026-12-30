@@ -10,7 +10,7 @@ import tomllib
 from collections.abc import Iterator, Sequence
 from functools import lru_cache
 
-from brain.calc.creative.forms import ONE, VERB, an, many
+from brain.calc.creative.forms import ONE, VERB, an, did, does, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars, tokens
 
@@ -142,21 +142,26 @@ def props(memory: Memory) -> tuple[int, ...]:
 
 
 def verbs(word: str) -> Iterator[str]:
-    """What it may be a form of, the likeliest first, and last the word itself."""
+    """What it may be a form of, the likeliest first, and last the word itself. "Riding" is of "ride", for of "rid" it would be "ridding"."""
     if word in VERB:
         yield VERB[word]
-    for end, put in (("ies", "y"), ("ied", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
+    found: list[str] = []
+    for end, put in (("ying", "ie"), ("ies", "y"), ("ied", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
         stem = word.removesuffix(end)
-        if stem != word and len(stem) > (1 if put else 2):
-            yield from (stem + put,) if put else (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem)
-        elif end == "ed" and len(stem) == 2 and stem[-1] != "e" and set(stem) & set("aeiouy"):  # "aged" and "died", but not "seed" and "shed"
-            yield stem + "e"
+        if stem != word and (put == "ie" or len(stem) > (1 if put else 2) or stem in ("go", "do")):
+            found += (stem + put,) if put else (stem, stem + "e", stem[:-1] if stem[-1] == stem[-2] else stem)
+        elif end in ("ed", "ing") and len(stem) == 2 and stem[-1] != "e" and set(stem) & set("aeiouy"):  # "aged" and "died", but not "seed" and "shed"
+            found.append(stem + "e")
+    yield from sorted(dict.fromkeys(found), key=lambda verb: (word not in (does(verb), did(verb), doing(verb)), verb in VERB))  # nor is "ranged" of "rang"
     yield word
 
 
 def root(memory: Memory, word: str) -> int | None:
-    """The verb of a form of it: "raining" is of "rain", "cries" of "cry", "grown" of "grow"."""
-    return next((memory.ids[v] for v in verbs(word) if v in memory.ids), None)
+    """The verb of a form of it: "raining" is of "rain", "cries" of "cry", "grown" of "grow". "Breathing" could be of "breath" or of "breathe",
+    and one of them is no verb."""
+    of = next((memory.ids[v] for v in verbs(word) if v in memory.ids), None)
+    longer = memory.ids.get(memory.texts[of] + "e") if of is not None and memory.texts[of] != word and memory.noun[of] > 0.9 else None
+    return longer if longer is not None and memory.noun[longer] < 0.5 and word in (did(memory.texts[longer]), doing(memory.texts[longer])) else of
 
 
 def noun(memory: Memory, word: str) -> int | None:

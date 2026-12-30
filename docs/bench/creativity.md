@@ -1194,15 +1194,19 @@ What is told in this section was made after the sixteenth reading. Nobody but me
 where Korean has its verb, and put into the English sentence it is understood as. The command prints that sentence. Each answer
 comes from an English frame, and these frames have Korean ones beside them. What stands in the open places is put into Korean by
 itself and takes the particle or the ending that the Korean frame asks for. What the question called its things is what the
-answer calls them. The ear is 2,316 rows and the rules in `hear.py`, the mouth 3,561 rows and `speak.py`, all by hand (source:
+answer calls them. The ear is 2,332 rows and the rules in `hear.py`, the mouth 3,604 rows and `speak.py`, all by hand (source:
 design). No translator and no language model has a part in it. Where a word is not known the command says which one and stops.
-Of the 4,913 answers in English that I had at hand while I wrote the tables 4,657 can be told in Korean. The others stay in
-English.
+Of the 4,913 answers in English that I had at hand while I wrote the tables 4,663 can be told in Korean. The others stay in
+English, and to a question in Korean they give way to those that can be told.
 
 Three checks need no judge. 1,037 verbs in 79 endings each, 81,923 forms, are all traced back to their verb. 60,002 lines of
 Korean web text and 50,364 single words, put in as questions, made nothing fall over. And 424 English questions, all that were
-asked in the reading or while the engine was made, still get exactly the answers they got before. So the numbers of the
-sixteenth round hold for the engine as it is now.
+asked in the reading or while the engine was made, got exactly the answers they had got before when this layer was added.
+
+**The English engine has changed a little since.** Told in Korean, two faults of its own came to light. It said "goesing to
+castles" and "rid a horse" where a verb ends in -oes or doubles a letter, and it took "all day" for a thing. Both are mended.
+Since then 6 of the 424 questions get other answers in part. One of them was asked in the reading, and 8 of its 10 answers that
+were read are still given. So the numbers of the sixteenth round are those of the engine before this.
 
 **Practice.** An open Korean model (Kanana 1.5 8B) wrote what people may put to such a program, in eight kinds and five ways of
 speaking. I mended what was not understood and had it write new ones. Taken means put to a kind and into English.
@@ -1220,6 +1224,13 @@ speaking. I mended what was not understood and had it write new ones. Taken mean
 - About 25 of the last 200 name no word, no purpose and no topic, or are no question of their kind.
 - All five draws have been read and mended for. They say nothing any more. Whether it understands questions it has not seen, and
   whether its Korean is right, has to be read with other questions and by others.
+- The endings of the answers were chosen by the same model. It took the same practice answers in two wordings and called more of
+  them correct Korean when what if ends in "…할 것이다" (0.31 for 0.23, 259 pairs) and why in "…기 때문이다" (0.34 for 0.15, 124 pairs).
+  It is strict with both, because it also marks down what is only absurd.
+- What people really asked a chatbot is harder. Of 47 different requests of the practice part of WildChat that sound like these
+  kinds and are complete, 17 got an answer, about nine of them to what was asked, by my own look. Many of the others are about
+  politics, programs and persons.
+- One fault was on the branch for a day. "우산이 모두 사라진다면", if all umbrellas vanished, was taken for the loss of "all".
 
 **What if something were otherwise.** The engine of the reading knew what may be done or had that never was, and what is lost.
 To "the sky were green" it had no answer and to "I were a king" an odd one. `were.py` takes what is so or no longer so, somebody

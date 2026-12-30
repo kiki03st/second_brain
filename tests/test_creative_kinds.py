@@ -295,10 +295,23 @@ def test_only_things_can_be_stood_in_for(world):
     ("What if cats could howl?", "can", "cat", "howl", "howl"), ("Just suppose everyone could suddenly sleep in the desert", "can", None, "sleep", "sleep in the desert"),
     ("What if cats howled?", "can", "cat", "howl", "howl"), ("What if there were two moons?", "has", None, "moon", ""),
     ("What if umbrellas grew on whales?", "has", "whale", "umbrella", ""), ("What if cats slept for 200 years?", "can", "cat", "sleep", "sleep for 200 years"), ("What if people were huge?", "can", None, "huge", "be huge"),
-    ("What if the moon were made of chocolate?", "made", "moon", "chocolate", ""), ("What if cats had umbrellas?", "has", "cat", "umbrella", ""), ("What if it rained honey?", "has", None, "honey", "")])
+    ("What if the moon were made of chocolate?", "made", "moon", "chocolate", ""), ("What if cats had umbrellas?", "has", "cat", "umbrella", ""), ("What if it rained honey?", "has", None, "honey", ""),
+    ("What if all cats suddenly slept all day?", "can", "cat", "sleep", "sleep all day"), ("What if everybody howled all the time?", "can", None, "howl", "howl all the time"), ("What if cats howled all night long?", "can", "cat", "howl", "howl all night long")])
 def test_what_a_sentence_supposes(world, asked, how, who, what, act):
     new = suppose.read(world, asked)
     assert (new.how, new.who and world.texts[new.who], world.texts[new.what], new.act) == (how, who, what, act)
+
+
+def test_nobody_complains_about_all_day_all_night(world):
+    ways = lambda asked: {m.way for m in made(world, "whatif", asked)}
+    assert "complain" in ways("What if cats howled?") and "complain" not in ways("What if cats howled all day?")
+
+
+def test_what_was_done_may_look_like_what_is_done(world_file, alter):
+    path = alter(world_file, *(("insert into word select max(id) + 1, ?, ?, 0, ?, 3, (select vec from word where text = 'sleep') from word", row) for row in (("put", 0.1, 3.0), ("cost", 0.8, 3.2))))
+    memory = Memory(path)
+    assert (new := suppose.read(memory, "What if kings put umbrellas on cats?")) and (memory.texts[new.who], new.act) == ("king", "put umbrellas on cats")
+    assert suppose.read(memory, "What if the cost doubled for kings?") is None or "cost" not in suppose.read(memory, "What if the cost doubled for kings?").act
 
 
 @pytest.fixture
@@ -1176,6 +1189,21 @@ def test_what_a_text_is_about(few, text, about):
 @pytest.mark.parametrize("word, verb", [("cries", "cry"), ("cried", "cry"), ("crying", "cry"), ("grown", "grow"), ("grew", "grow"), ("fed", "feed"), ("ground", "ground"), ("feeding", "feed"), ("ties", "tie"), ("zzz", None)])
 def test_whose_form_a_word_is(few, word, verb):
     assert (i := stage.root(few, word)) is verb or few.texts[i] == verb
+
+
+@pytest.mark.parametrize("word, verb", [
+    ("goes", "go"), ("does", "do"), ("riding", "ride"), ("hates", "hate"), ("dying", "die"), ("aging", "age"), ("ranged", "range"), ("singing", "sing"), ("stopped", "stop"), ("watches", "watch"), ("carried", "carry"), ("tying", "tie"),
+    ("seed", "seed"), ("shed", "shed"), ("thing", "thing"),
+])
+def test_a_form_is_of_the_verb_that_makes_it(word, verb):
+    known = "go goes do doe does ride rid riding hate hat hates die dye dying age aging range rang sing singe stop watch carry tie seed see shed thing".split()
+    assert next(v for v in stage.verbs(word) if v in known) == verb
+
+
+def test_what_is_hardly_a_verb_is_not_what_one_does():
+    words = {"breath": 1.0, "breathe": 0.1, "breathing": 0.9, "bath": 1.0, "bathe": 0.0, "unit": 1.0, "unite": 0.0, "plan": 0.6, "plane": 1.0}
+    memory = SimpleNamespace(texts=list(words), ids={w: i for i, w in enumerate(words)}, noun=list(words.values()))
+    assert [memory.texts[stage.root(memory, w)] for w in ("breathing", "bathed", "united", "planed")] == ["breathe", "bathe", "unite", "plane"]
 
 
 def test_a_verb_that_wants_something_gets_it(world):

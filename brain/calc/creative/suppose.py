@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from brain.calc.creative import uses
-from brain.calc.creative.forms import VERB, doing, many
+from brain.calc.creative.forms import DID, VERB, doing, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.stage import FOOD, acts, animals, around, big, cast, countable, counted, far, heads, known, more, named, one, plain, root, some, tied, with_it, workers
 from brain.calc.creative.think import IDEAL
@@ -26,7 +26,10 @@ LESS = frozenset(  # one of them is in every loss
     "no without nobody none longer lost lose gone stopped vanished disappeared ran forgot forget forgotten not never cannot cant couldnt nothing cut half less fewer stop stops ended died dead extinct missing empty broke broken banned forbidden illegal unable".split())
 WHERE = frozenset("in on at under over through into".split())  # an act with one of them is somewhere already
 IF_CAN = tuple(tuple(f.split(": ", 1)) for f in named("if_can"))  # what follows where somebody can do something: its name, what is said
+A_NOUN = frozenset("a an the my your our his her their its this that of in on at with no some".split())  # what follows one of them is no verb
 JUST = frozenset("suddenly all also now ever really just always only".split())
+ALL_DAY = re.compile(r"\b(all (?:the )?(?:day|night|week|month|year|morning|afternoon|evening|spring|summer|autumn|winter|weekend|time)\b(?: long)?)")
+WHEN = re.compile(rf"{ALL_DAY.pattern}|\b(?:every|each|at night|at noon|at midnight|forever|for a|for the|in the (?:morning|afternoon|evening)|once|twice)\b")
 FOLK = frozenset("people everyone everybody human humans person persons somebody someone anyone anybody one we you they i he she society mankind humanity all us".split())  # nobody in particular
 FALLS = re.compile(r"\bit (rained|snowed|hailed)\b(?= (?:in|on|at|every|all|for|inside|again|only|from|all)\b|\W*$)")  # and nothing is said that falls
 THERE = re.compile(r"\bthere (?:was|were|is|are|would be)\b")
@@ -97,7 +100,8 @@ def read(memory: Memory, text: str) -> New | None:
     words = parts(text)
     for k, w in enumerate(words[1:], 1):
         verb = root(memory, w)
-        if verb is not None and (w in VERB or w.endswith("ed") and memory.texts[verb] != w):
+        as_before = DID.get(w) == w and memory.noun[verb] < 0.5 and words[k - 1] not in A_NOUN if verb is not None else False  # "people read books"
+        if verb is not None and (w in VERB or w.endswith("ed") and memory.texts[verb] != w or as_before):
             act = done(memory, " ".join([memory.texts[verb], *words[k + 1:]]))
             return New("can", last(" ".join(words[:k])), act[1], act[0]) if act else None
     return None
@@ -105,7 +109,7 @@ def read(memory: Memory, text: str) -> New | None:
 
 def done(memory: Memory, text: str) -> tuple[str, int] | None:
     """The act at the beginning of a text, "read minds", and the word for it: reading, or what one is: invisible."""
-    words = [w for w in parts(text) if w not in JUST][:7]
+    words = [w for bit in ALL_DAY.split(text) for w in parts(bit) if w not in JUST or ALL_DAY.fullmatch(bit)][:7]
     if not words or words[0] != "be" and (words[0] in GRAMMAR or words[0] not in memory.ids):
         return None
     if words[0] == "be":
@@ -139,7 +143,7 @@ def able(memory: Memory, new: New, put: Callable[..., None], rng: random.Random)
     put("asleep", f"{who} would {act} in their sleep", (), 0.3)
     fields = {"who": who, "act": act, "doing": what} | ({} if folk else {"one": one(memory, new.who), "name": memory.texts[new.who]})
     for way, words in IF_CAN:
-        if way == "rather" and "sleep" in act.split(" ") or folk and ("{one}" in words or "{name}" in words):
+        if way == "rather" and "sleep" in act.split(" ") or way == "complain" and WHEN.search(act) or folk and ("{one}" in words or "{name}" in words):
             continue
         for i in known(memory, named("rulers")) if "{ruler}" in words else (None,):
             put(way, words.format(**fields, ruler=one(memory, i) if i is not None else ""), (i,) if i is not None else (), 0.3)

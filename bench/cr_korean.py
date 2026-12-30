@@ -29,14 +29,18 @@ ASKED = {
     "natural": ("You are shown a Korean sentence or a short Korean text. Say Yes if it is correct Korean as a Korean speaker would write it: the grammar, the particles and the endings are right, and the "
                 "words go together. What it says may be strange, funny, magical or untrue, that does not count. Say No if a Korean speaker would find a mistake in the language or would say it "
                 "otherwise. Answer with Yes or No only.\n\nKorean: {}{}\nIs it correct Korean?"),
-    "same": ("You are shown a sentence in English and one in Korean. What they say may be strange or magical. Say Yes if the Korean says the same as the English, as a good translation would. Say No if "
-             "something important is missing, added or different. Answer with Yes or No only.\n\nEnglish: {}\nKorean: {}\nDo they say the same?"),
-    "fits": ("People take a test of imagination in Korean. You see a task and what somebody answered. Say Yes if the answer makes sense as an answer to this task: one can tell what is meant, and it has "
-             "to do with what was asked. It may be made up, funny, magical or impossible, and it need not be well written. Say No if one cannot tell what is meant or if it has nothing to do with the "
-             "task. Answer with Yes or No only.\n\nTask: {}\nAnswer: {}\nDoes this answer make sense?"),
+    "same": ("You are shown a sentence in English and one in Korean. What they say may be strange or magical. Say Yes if the Korean says the same as the English, as a good translation would. Korean leaves "
+             "out words such as \"it\" and \"they\" where it is clear who or what is meant, that is no difference. Say No if something important is missing, added or different. Answer with Yes or No "
+             "only.\n\nEnglish: {}\nKorean: {}\nDo they say the same?"),
+    "task": ("Somebody was to write in Korean something of a certain kind. Say Yes if what is written is of this kind and complete as it stands: whoever reads it knows what it is about and can answer it "
+             "without having seen anything else. Say No if it is of another kind, if it does not say what it is about, or if it holds the answer already. Answer with Yes or No only.\n\nKind: {}\n"
+             "Written: {}\nIs it of this kind and complete?"),
+    "belongs": ("People take a test of imagination in Korean. You see a task and two answers. One of them was given to this task, the other one to another task of the same sort. Both may be made up, "
+                "funny or impossible. Say Yes if the first answer was given to this task, and No if it was the second one. Answer with Yes or No only.\n\nTask: {}\n{}\nWas it the first answer that "
+                "was given to this task?"),
 }
 creative_model.ASKED |= {name: (text, YES) for name, text in ASKED.items()}
-INTO = {"en": "Translate this Korean text into English. Write only the translation.\n\n{}", "ko": "다음 영어 글을 자연스러운 한국어로 옮기세요. 옮긴 글만 쓰세요.\n\n{}",
+INTO = {"en": "Somebody put this question or request in Korean. Translate it into English. Do not answer it and do not do what it asks for. Write only the English translation, on one line.\n\n{}", "ko": "다음 영어 글을 자연스러운 한국어로 옮기세요. 옮긴 글만 쓰세요.\n\n{}",
         "own": "상상력을 재는 문제입니다. 답을 한국어로 하나만, 짧게 쓰세요. 설명은 쓰지 마세요.\n\n{}"}
 
 

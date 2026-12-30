@@ -4,15 +4,19 @@ The questions are written by an open Korean language model that is told only wha
 (learners' nouns of the National Institute's dictionary, by chance). They are put to the command as a person would, `python -m brain create question "..."`.
 
     python bench/creative_korean.py write MODEL.gguf QUESTIONS.json SEED EACH    a model writes the questions, EACH for every kind
-    python bench/creative_korean.py answer QUESTIONS.json ANSWERS.json           the command answers them; what it printed is kept
+    python bench/creative_korean.py doubt QUESTIONS.json ASKED.json              what the raters are asked of the questions themselves (`bench/cr_korean.py`)
+    python bench/creative_korean.py sort QUESTIONS.json KEPT.json EACH MARKS.json ...    the first EACH of every kind that all raters are sure is a complete request of it
+    python bench/creative_korean.py answer KEPT.json ANSWERS.json                the command answers them; what it printed is kept
     python bench/creative_korean.py ask ANSWERS.json FOLDER                      what the writer is to translate and to answer itself (`bench/cr_korean.py --into`)
     python bench/creative_korean.py lists ANSWERS.json FOLDER WEB.json.gz        what the raters are asked (`bench/cr_korean.py`), with the yardsticks beside it
     python bench/creative_korean.py read FOLDER [OUT.json]                       what came out
 
 Four things are asked of every question: does the English that was understood ask for the same, is the Korean of the answers correct, does it say the same as
-the English that was thought, and does the answer make sense for the question. Beside each stand yardsticks that have to come out well (what the writer itself
-translates or answers, sentences of people from the Korean web) and yardsticks that have to come out badly (what was understood of another question, the Korean
-of another answer, the same sentences with their words thrown about). Nothing a model wrote is committed, only the numbers.
+the English that was thought, and which of two answers was given to this question, its own or one to another question of the same kind. Beside the first three
+stand yardsticks that have to come out well (what the writer itself translates, sentences of people from the Korean web) and yardsticks that have to come out
+badly (what was understood of another question, the Korean of another answer, the same sentences with their words thrown about; with one wrong particle they tell
+how fine the ear of a rater is); beside the last one the writer's own answers, and who only guesses is right in half of all. Whether it is Korean is asked of a
+sentence alone: shown with the question, half of what is right was taken for wrong. Nothing a model wrote is committed, only the numbers.
 """
 
 import argparse
@@ -49,11 +53,26 @@ WRITE = ("상상력을 발휘해 답하는 프로그램이 있습니다. 사람�
          "아래 갈래에 맞는 말을 한국어로 하나만 써 주세요. 한 문장이나 두 문장으로, 스무 낱말 안쪽으로, 흔한 말로 쓰세요. 제목, 설명, 번호, 따옴표, 답은 붙이지 말고 그 말만 쓰세요.\n\n"
          "갈래: {}\n말투: {}\n떠올릴 실마리: {} (어울리지 않으면 다른 것으로 바꾸어도 됩니다)")
 MEANT = {"uses": "Name unusual uses for this thing: {}", "ask": "Ask unusual questions about this thing: {}", "story": "Write a very short story that contains these words: {}", "poem": "Write a short poem about this: {}",
-         "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Invent something for this purpose: {}", "next": "Go on with this story: {}"}
+         "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Suggest something new that would do this: {}", "next": "Go on with this story: {}"}
 """What is understood of a question is told to the raters as one of these."""
+SORT = {
+    "whatif": "a question that supposes one thing that is not so in reality and asks what would happen then",
+    "why": "a question that tells of one strange thing that has happened and asks why it happened",
+    "improve": "a question that names one nuisance of daily life or one object and asks for a new way to get rid of the nuisance or to make the object better",
+    "next": "the beginning of a story, one or two sentences that tell of somebody or an animal, for somebody else to go on with",
+    "uses": "a question that names one object and asks what else it could be used for",
+    "ask": "a request that names one thing or animal and asks for unusual questions about it",
+    "story": "a request that names three words and asks for a short story that contains them",
+    "poem": "a request that names one subject and asks for a poem about it",
+}
+"""What the raters are told of the kinds when they sort out what is no complete request."""
+SURE = 4.0  # log odds from which on a rater is sure of that; on a yes alone hardly anything is sorted out, for they say yes to nearly all
 HEAT = 0.7  # below 1 the writer keeps to what it finds likely
 FEW, READ = 4, 2  # answers asked for to each question, and how many of them the raters read
+ASKED = ("asks", "natural", "same", "belongs")
 RIGHT, WRONG = ("model", "people"), ("other", "thrown about")  # whose lines have to come out well, and whose badly
+APART = {"asks": ("model", "other"), "natural": ("people", "thrown about"), "same": ("model", "other")}  # the yardsticks a rater has to tell apart, or what it says does not count
+PAIRS = {"은": "는", "는": "은", "이": "가", "가": "이", "을": "를", "를": "을"}
 DRAWS = 2000
 
 
@@ -80,6 +99,22 @@ def write(model_file: Path, out: Path, seed: int, each: int) -> None:
     rows = [{"kind": k, "way": w, "topic": t, "text": line(x)} for (k, w, t), x in zip(asked, wrote)]
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
     print(len(rows), "asked for,", sum(bool(r["text"]) for r in rows), "written")
+
+
+def doubt(questions: Path, out: Path) -> None:
+    rows = json.loads(questions.read_text(encoding="utf-8"))
+    out.write_text(json.dumps(sorted({("task", SORT[r["kind"]], r["text"]) for r in rows}), ensure_ascii=False), encoding="utf-8")
+
+
+def sort(questions: Path, out: Path, each: int, marks: Sequence[Path]) -> None:
+    """The first of every kind that every rater is sure is a complete request of it, each sentence once. The command has not seen them yet."""
+    raters = [{tuple(a): x for *a, x in json.loads(p.read_text(encoding="utf-8"))} for p in marks]
+    rows = list({(r["kind"], r["text"]): r for r in json.loads(questions.read_text(encoding="utf-8"))}.values())
+    kept = [r for r in rows if all(said[("task", SORT[r["kind"]], r["text"])] >= SURE for said in raters)]
+    taken = [r for kind in KINDS for r in [r for r in kept if r["kind"] == kind][:each]]
+    out.write_text(json.dumps(taken, ensure_ascii=False, indent=0), encoding="utf-8")
+    for kind in KINDS:
+        print(f"{kind:8} {sum(r['kind'] == kind for r in rows):3} written, {sum(r['kind'] == kind for r in kept):3} complete, {sum(r['kind'] == kind for r in taken):3} kept")
 
 
 def said(printed: str) -> dict:
@@ -115,15 +150,35 @@ def answer(questions: Path, out: Path) -> None:
 
 
 def told(row: dict) -> str:
-    """What was understood of a question, as the raters see it."""
-    return MEANT[row["took"]].format(row["english"])
+    """What was understood of a question, as the raters see it. "Suddenly" at the end of a beginning is where the program goes on."""
+    return MEANT[row["took"]].format(row["english"].removesuffix(" Suddenly"))
+
+
+def added(question: str, tale: str) -> str:
+    """What the answer adds to the beginning of a story, which stands in front of it in the words of who asked."""
+    words, begins = tale.split(" "), re.sub(r"[^가-힣A-Za-z0-9]", "", question)
+    so_far, k = "", 0
+    while k < len(words) and begins.startswith(so_far + (word := re.sub(r"[^가-힣A-Za-z0-9]", "", words[k]))):
+        so_far, k = so_far + word, k + 1
+    own = " ".join(words[k:]) if 0 < k < len(words) else tale
+    return (own if ". " not in own else own.rpartition(". ")[2]).removeprefix("그런데 ")
+
+
+def korean(row: dict, answer: dict) -> str:
+    """The Korean of an answer by itself."""
+    return added(row["text"], answer["ko"]) if row["took"] == "next" else answer["ko"]
+
+
+def english(row: dict, answer: dict) -> str:
+    """The English of an answer, for who translates it and for who compares: a reason says what is so, and in answer to a why that is because of it."""
+    return f"Because {answer['en']}" if row["took"] == "why" else answer["en"]
 
 
 def ask(answers: Path, folder: Path) -> None:
     """What the writer of the questions is asked for besides: the questions in English, the answers in Korean, and its own answers."""
     rows = json.loads(answers.read_text(encoding="utf-8"))
     folder.mkdir(parents=True, exist_ok=True)
-    thought = sorted({a["en"] for r in rows if r["took"] != "uses" for a in r["answers"][:READ] if a["ko"]})
+    thought = sorted({english(r, a) for r in rows if r["took"] != "uses" for a in r["answers"][:READ] if a["ko"]})
     for name, some in (("en", [r["text"] for r in rows]), ("ko", thought), ("own", [r["text"] for r in rows])):
         (folder / f"to_{name}.json").write_text(json.dumps(list(dict.fromkeys(some)), ensure_ascii=False), encoding="utf-8")
         print(f"{len(set(some))} for --into {name}")
@@ -152,38 +207,58 @@ def thrown(text: str, rng: random.Random) -> str:
     return " ".join(words)
 
 
+def slipped(text: str, rng: random.Random) -> str | None:
+    """The same with one particle in the form that goes with another sound: 고양이을. None where there is no such particle."""
+    closed = lambda syllable: (ord(syllable) - 0xAC00) % 28 > 0
+    at = [m for m in re.finditer(r"(?<=[가-힣]{2})[은는이가을를](?= )", text) if (m[0] in "은이을") == closed(text[m.start() - 1])]
+    m = rng.choice(at) if at else None
+    return text[: m.start()] + PAIRS[m[0]] + text[m.end():] if m else None
+
+
 def lists(answers: Path, folder: Path, web: Path) -> None:
     rows, rng = json.loads(answers.read_text(encoding="utf-8")), random.Random("korean lists")
-    english, korean, own = (dict(json.loads((folder / f"in_{name}.json").read_text(encoding="utf-8"))) for name in ("en", "ko", "own"))
+    asked_in_english, translated, own = (dict(json.loads((folder / f"in_{name}.json").read_text(encoding="utf-8"))) for name in ("en", "ko", "own"))
     key: list[dict] = []
     answered = [r for r in rows if r["answers"] and r["took"] in MEANT]
     for n, r in enumerate(rows):
-        def put(what: str, first: str, second: str, whose: str, place: int = 0) -> None:
-            key.append({"question": n, "kind": r["kind"], "asked": [what, first, second], "whose": whose, "place": place})
+        def put(what: str, first: str, second: str, whose: str, place: int = 0, **more: object) -> None:
+            key.append({"question": n, "kind": r["kind"], "asked": [what, first, second], "whose": whose, "place": place} | more)
 
-        put("fits", r["text"], own[r["text"]], "model")
-        put("asks", r["text"], english[r["text"]], "model")
+        def choose(mine: str, another: str, whose: str, place: int = 0) -> None:
+            """Which of two answers belongs to the question, asked with either of them first."""
+            first, second = (f"First answer: {a}\nSecond answer: {b}" for a, b in ((mine, another), (another, mine)))
+            put("belongs", r["text"], first, whose, place, turned=["belongs", r["text"], second])
+
+        put("asks", r["text"], asked_in_english[r["text"]], "model")
+        alike = [o for o in rows if o["kind"] == r["kind"] and own[o["text"]] != own[r["text"]]]
+        if alike:
+            choose(own[r["text"]], own[rng.choice(alike)["text"]], "model")
         if r not in answered:
             continue
         others = [o for o in answered if o["took"] == r["took"] and o["english"] != r["english"]] or [o for o in answered if o is not r]
         put("asks", r["text"], told(r), "engine")
         put("asks", r["text"], told(rng.choice(others)), "other")
         for place, a in enumerate(r["answers"][:READ]):
-            other = rng.choice([x for x in rng.choice(others)["answers"][:READ] if x["ko"]] or r["answers"])
-            put("fits", r["text"], a["ko"] or a["en"], "engine", place)
-            put("fits", r["text"], other["ko"] or other["en"], "other", place)
+            o = rng.choice(others)
+            other = rng.choice([x for x in o["answers"][:READ] if x["ko"]] or o["answers"])
+            if place == 0:
+                choose(korean(r, a) or a["en"], korean(o, other) or other["en"], "engine")
             if r["took"] != "uses" and a["ko"]:
-                put("natural", a["ko"], "", "engine", place)
-                put("natural", korean[a["en"]], "", "model", place)
-                put("same", a["en"], a["ko"], "engine", place)
-                put("same", a["en"], korean[a["en"]], "model", place)
-                put("same", a["en"], other["ko"], "other", place)
+                en = english(r, a)
+                put("natural", korean(r, a), "", "engine", place)
+                put("natural", translated[en], "", "model", place)
+                put("same", en, korean(r, a), "engine", place)
+                put("same", en, translated[en], "model", place)
+                if place == 0:
+                    put("same", en, korean(o, other), "other")
     for n, text in enumerate(sentences(web, len(rows), rng), len(rows)):
-        for whose, said_ in (("people", text), ("thrown about", thrown(text, rng))):
-            key.append({"question": n, "kind": "web", "asked": ["natural", said_, ""], "whose": whose, "place": 0})
+        for whose, said_ in (("people", text), ("thrown about", thrown(text, rng)), ("a wrong particle", slipped(text, rng))):
+            if said_:
+                key.append({"question": n, "kind": "web", "asked": ["natural", said_, ""], "whose": whose, "place": 0})
     (folder / "key.json").write_text(json.dumps({"asked": len(rows), "lines": key}, ensure_ascii=False), encoding="utf-8")
-    (folder / "asked.json").write_text(json.dumps(sorted({tuple(k["asked"]) for k in key}), ensure_ascii=False), encoding="utf-8")
-    print(len(rows), "questions,", len(answered), "answered,", len({tuple(k["asked"]) for k in key}), "lines for each rater")
+    asked = sorted({tuple(a) for k in key for a in (k["asked"], k.get("turned", k["asked"]))})
+    (folder / "asked.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
+    print(len(rows), "questions,", len(answered), "answered,", len(asked), "lines for each rater")
 
 
 def share(lines: Sequence[tuple[int, float]]) -> Callable[[Mapping[int, int]], float | None]:
@@ -198,6 +273,13 @@ def share(lines: Sequence[tuple[int, float]]) -> Callable[[Mapping[int, int]], f
         return sum(times.get(q, 0) * x for q, x in held.items()) / n if n else None
 
     return whole
+
+
+def beside(lines: Sequence[tuple[int, float]], others: Sequence[tuple[int, float]]) -> list[float] | None:
+    """By how much more often the first ones are taken for right than the others, over the questions both have lines of."""
+    both = {q for q, _ in lines} & {q for q, _ in others}
+    first, second = (share([(q, x) for q, x in some if q in both]) for some in (lines, others))
+    return spread(lambda times: None if (a := first(times)) is None else a - second(times), sorted(both))
 
 
 def spread(of: Callable[[Mapping[int, int]], float | None], questions: Sequence[int]) -> list[float] | None:
@@ -222,28 +304,52 @@ def read(folder: Path, out: Path | None) -> dict:
     found: dict = {"questions": key["asked"], "answered": round(len({k["question"] for k in key["lines"] if k["whose"] == "engine"}) / key["asked"], 3), "raters": list(raters)}
     yes: dict[str, dict[tuple, float]] = {}
     for name, marks in raters.items():
-        for what in ("asks", "natural", "same", "fits"):
+        for k in key["lines"]:  # who says yes to whatever stands first says so both times
+            if "turned" in k:
+                yes.setdefault(name, {})[tuple(k["asked"])] = float(marks[tuple(k["asked"])] > marks[tuple(k["turned"])])
+        for what in ("asks", "natural", "same"):
             good, bad = ([marks[tuple(k["asked"])] for k in key["lines"] if k["asked"][0] == what and k["whose"] in whose] for whose in (RIGHT, WRONG))
             at = cut(good, bad)
             found.setdefault("cuts", {}).setdefault(what, {})[name] = round(at, 3)
             for k in key["lines"]:
                 if k["asked"][0] == what:
                     yes.setdefault(name, {})[tuple(k["asked"])] = float(marks[tuple(k["asked"])] > at)
-    judges: dict[str, Callable[[tuple], float]] = {name: said.__getitem__ for name, said in yes.items()} | {"all": lambda a: statistics.fmean(said[a] for said in yes.values()), "every": lambda a: min(said[a] for said in yes.values())}
-    for what in ("asks", "natural", "same", "fits"):
+    right: dict[int, float] = {}
+    for what in ASKED:
         lines = [k for k in key["lines"] if k["asked"][0] == what]
-        for name, says in judges.items():
+        says = lambda judge, whose: [(k["question"], judge(tuple(k["asked"]))) for k in lines if k["whose"] == whose]
+        each = {name: said.__getitem__ for name, said in yes.items()}
+        apart = {name: beside(*(says(judge, whose) for whose in APART[what])) if what in APART else spread(share([(q, x - 0.5) for q, x in says(judge, "model")]), sorted({k["question"] for k in lines}))
+                 for name, judge in each.items()}
+        counts = [name for name, x in apart.items() if x is not None and x[1] > 0]  # who cannot tell what has to come out well from what has to come out badly has no say
+        judges: dict[str, Callable[[tuple], float]] = each | ({"all": lambda a: statistics.fmean(yes[name][a] for name in counts), "every": lambda a: min(yes[name][a] for name in counts)} if counts else {})
+        found.setdefault("yardsticks apart", {})[what], found.setdefault("who counts", {})[what] = apart, counts
+        for name, judge in judges.items():
             for whose in dict.fromkeys(k["whose"] for k in lines):
-                some = [(k["question"], says(tuple(k["asked"]))) for k in lines if k["whose"] == whose]
-                found.setdefault(what, {}).setdefault(whose, {})[name] = spread(share(some), sorted({q for q, _ in some}))
-    every = judges["every"]
-    right = {k["question"]: every(tuple(k["asked"])) for k in key["lines"] if k["asked"][0] == "asks" and k["whose"] == "engine"}
-    found["understood"] = spread(share([(n, right.get(n, 0.0)) for n in range(key["asked"])]), range(key["asked"]))
+                found.setdefault(what, {}).setdefault(whose, {})[name] = spread(share(some := says(judge, whose)), sorted({q for q, _ in some}))
+            found.setdefault("beside the model", {}).setdefault(what, {})[name] = beside(says(judge, "engine"), says(judge, "model"))
+        if what == "asks" and counts:
+            right = dict(says(judges["every"], "engine"))
+    found["understood"] = spread(share([(n, right.get(n, 0.0)) for n in range(key["asked"])]), range(key["asked"])) if found["who counts"]["asks"] else None
     kinds = {k["question"]: k["kind"] for k in key["lines"] if k["kind"] != "web"}
     found["by kind"] = {kind: {"answered": sum(q in right for q in mine), "understood": sum(right.get(q, 0.0) for q in mine), "of": len(mine)} for kind in KINDS if (mine := [q for q, x in kinds.items() if x == kind])}
+    found["criteria"] = criteria(found)
     if out:
         out.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return found
+
+
+def criteria(found: dict) -> dict[str, dict]:
+    """What is asked, what came out, and whether that is met. None where no rater can tell."""
+    near = lambda what: found["beside the model"][what].get("all")
+    asked = {
+        "KO1 rightly understood, of all questions, by every rater": (found["understood"], lambda x: x[1] > 0.5),
+        "KO2 what it understood asks for the same, no more than 0.10 behind the model": (near("asks"), lambda x: x[0] > -0.10),
+        "KO3 its answers are correct Korean, no more than 0.10 behind the model": (near("natural"), lambda x: x[0] > -0.10),
+        "KO4 they say what was thought, no more than 0.10 behind the model": (near("same"), lambda x: x[0] > -0.10),
+        "KO5 the answer to a question is told from one to another": (found["belongs"].get("engine", {}).get("all"), lambda x: x[1] > 0.5),
+    }
+    return {name: {"found": x, "met": None if x is None else met(x)} for name, (x, met) in asked.items()}
 
 
 def shown(found: dict) -> None:
@@ -251,18 +357,23 @@ def shown(found: dict) -> None:
     print(f"{found['questions']} questions, {found['answered']:.2f} answered, rightly understood by all raters {said_(found['understood'])}")
     for kind, x in found["by kind"].items():
         print(f"  {kind:8} of {x['of']:3}: {x['answered']:3} answered, {x['understood']:4.0f} rightly understood")
-    for what in ("asks", "natural", "same", "fits"):
-        print(what, "  read from", found["cuts"][what])
+    for what in ASKED:
+        print(what, "  read from", found["cuts"].get(what, "the difference between the two orders"))
         for whose, by in found[what].items():
-            print(f"  {whose:12} " + "  ".join(f"{name}: {said_(x)}" for name, x in by.items()))
+            print(f"  {whose:16} " + "  ".join(f"{name}: {said_(x)}" for name, x in by.items()))
+        for name, by in (("engine-model", found["beside the model"]), ("right-wrong", found["yardsticks apart"])):
+            print(f"  {name:16} " + "  ".join(f"{who}: {said_(x)}" for who, x in by[what].items()))
+        print("  who counts       " + (", ".join(found["who counts"][what]) or "nobody"))
+    for name, x in found["criteria"].items():
+        print({True: "met    ", False: "missed ", None: "nobody can tell "}[x["met"]], name, said_(x["found"]))
 
 
 def main_() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="what", required=True)
     w = sub.add_parser("write"); w.add_argument("model", type=Path); w.add_argument("out", type=Path); w.add_argument("seed", type=int); w.add_argument("each", type=int)
-    a = sub.add_parser("answer"); a.add_argument("questions", type=Path); a.add_argument("out", type=Path)
-    for name, places in (("ask", ("answers", "folder")), ("lists", ("answers", "folder", "web")), ("read", ("folder",))):
+    s = sub.add_parser("sort"); s.add_argument("questions", type=Path); s.add_argument("out", type=Path); s.add_argument("each", type=int); s.add_argument("marks", type=Path, nargs="+")
+    for name, places in (("doubt", ("questions", "out")), ("answer", ("questions", "out")), ("ask", ("answers", "folder")), ("lists", ("answers", "folder", "web")), ("read", ("folder",))):
         step = sub.add_parser(name)
         for place in places:
             step.add_argument(place, type=Path)
@@ -270,8 +381,10 @@ def main_() -> int:
     args = parser.parse_args()
     if args.what == "write":
         write(args.model, args.out, args.seed, args.each)
-    elif args.what == "answer":
-        answer(args.questions, args.out)
+    elif args.what == "sort":
+        sort(args.questions, args.out, args.each, args.marks)
+    elif args.what in ("doubt", "answer"):
+        {"doubt": doubt, "answer": answer}[args.what](args.questions, args.out)
     elif args.what == "ask":
         ask(args.answers, args.folder)
     elif args.what == "lists":

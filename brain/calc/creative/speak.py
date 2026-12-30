@@ -23,9 +23,10 @@ from brain.calc.creative.words import UNSAID_KO, singulars
 TOLD = Path(__file__).resolve().parents[2] / "data" / "creative" / "ko_told.toml"
 HEARD = TOLD.with_name("ko_heard.toml")
 CASES = ("에게서", "에게", "에서", "에도", "에", "으로", "의", "과", "을", "처럼", "보다", "까지")  # particles that may stand before a verb in the tables
-PLACES = ("앞에", "옆에", "밑에", "밑에서", "밑을", "위로", "위에서", "위에", "위를", "뒤에", "안에", "속에", "둘레에", "밑으로")  # and words that say where
+PLACES = ("앞에", "옆에", "밑에", "밑에서", "밑을", "위로", "위에서", "위에", "위를", "뒤에", "안에", "속에", "둘레에", "밑으로", "근처에")  # and words that say where
 BEFORE = re.compile(r"^(?:the last|all the|the|a|an|my|our|your|their|his|her|its|some) ")
 EVERY = re.compile(r"(every|each|one of) (?:the |my |our |your |their |his |her )?(.+)")
+THIS = {"this": "이", "these": "이", "that": "그", "those": "그"}
 MUCH = {"more ": "더 많이 ", "less ": "덜 ", "fewer ": "덜 "}  # who reads more books reads books more: 책을 더 많이 읽다
 PRONOUN = frozenset(("it", "them"))
 PAIRED = frozenset("glasses woods jeans tights fireworks comics greens overalls tongs droppings checkers loafers teeth scales spectacles shears briefs jacks aids".split())  # things of their own, though said as more than one
@@ -36,7 +37,7 @@ SMALL = {  # words in "<..>" of a frame: whatever form they take
 }
 WHERE = {"in": "속의", "on": "위의", "under": "밑의", "by": "곁의", "at": "곁의", "over": "위의", "inside": "안의", "behind": "뒤의", "near": "가까이의", "beside": "곁의"}
 THERE = {"in": "안에서", "on": "위에서", "under": "밑에서", "by": "곁에서", "at": "곁에서", "over": "위에서", "inside": "안에서", "behind": "뒤에서", "near": "가까이에서", "beside": "곁에서"}
-OPENLY = re.compile(r"(?<!\S)(하늘|바닷가|물가|강가|길가|해변|바다|산|개울|비탈길|벽|홀|거리|마을|도시|시장|광장|공원|정원|평원|들판|농장|학교|교실|도서관|공항|축제|항구|부두|골목|동물원|바닥|왕좌) (?:속|안|위)(의|에서|에)(?!\S)")  # no inside is told of these
+OPENLY = re.compile(r"(?<!\S)(하늘|바닷가|물가|강가|길가|해변|바다|산|개울|비탈길|벽|홀|거리|마을|도시|시장|광장|공원|정원|평원|들판|농장|학교|교실|도서관|공항|축제|항구|부두|골목|동물원|바닥|왕좌|로비|지하실|부엌|주방|거실|침실|차고|다락방|욕실|화장실|공중화장실|복도|사무실|호텔|카페|식당|음식점|술집|교회|성당|병원|박물관|미술관|극장|창고|헛간|온실|마당|뒷마당|앞마당|잔디밭|풀밭|체육관|운동장|놀이터|주차장|경기장|옥상|현관|베란다|테라스|캠퍼스|대학|기숙사|서커스|가게|상점|슈퍼마켓|백화점|빵집|목장|초원|사막|묘지|감옥|교도소|수영장|정류장|공장|연구실|실험실|작업실) (?:속|안|위)(의|에서|에)(?!\S)")  # no inside is told of these
 WITH = {  # what stands beside a verb that says nothing of it
     "with": "으로", "in": "에서", "at": "에서", "on": "위에서", "under": "밑에서", "over": "위에서", "by": "옆에서", "near": "옆에서", "beside": "옆에서", "inside": "안에서", "behind": "뒤에서",
     "around": "둘레에서", "like": "처럼", "for": "을 위해", "without": "없이", "instead of": "대신", "because of": "때문에", "from": "에게서", "toward": "쪽으로",
@@ -64,6 +65,12 @@ MOVING = frozenset(  # what one does out or up when one does it that way; who fi
     "bend blow bounce bring carry chase climb come crawl creep dance dash dive drag drift drive drop fall flee float fly gallop glide go hop hurry jump kick lead leap lift lure march move peek pour pull push race ride rise roll run "
     "sail send shoot shove skate skip sled slide slip sneak spill sprint squirt step stroll swim swing take throw toss travel tumble turn walk wander".split()
 )
+HOWEVER = re.compile(r" \w+ly$|s well$")  # "roads well" is no well, "way easily" no thing
+PLAINLY = (("는 일 꿈", "는 꿈"), ("그것에서", "거기서"), ("거꾸로 되어 있게", "거꾸로"))  # 웃는 꿈, what jumped out of it
+CLOSELY = frozenset((  # how something is done
+    *"잘 바르게 깊이 꾸준히 열심히 몰래 가까이 높이 멀리 똑바로 빨리 오래 일찍 덜 자주 즐겁게 안전하게 크게 조용히 천천히 거꾸로 활짝 쉽게 효과적으로 효율적으로 살며시 위로 아래로 안으로 밖으로 한꺼번에".split(" "),
+    *(f"더 {how}" for how in "빨리 오래 자주 많이 안전하게 쉽게 천천히 잘".split(" ")),
+))
 COUNTED = {"a": "한", "one": "한", "two": "두", "three": "세", "four": "네", "five": "다섯", "six": "여섯", "seven": "일곱", "eight": "여덟", "nine": "아홉", "ten": "열", "a hundred": "백"}
 UNITS = {"hour": "시간", "minute": "분", "second": "초", "day": "일", "week": "주", "month": "달", "year": "년", "time": "번"}
 EACH = {" a day": "하루에 ", " a week": "일주일에 ", " a month": "한 달에 ", " a year": "일 년에 "}
@@ -102,7 +109,10 @@ class Word:
         if self.verb and form in WHILE and self.text.endswith(SHOWING):  # 빛나는, not 빛난
             form = WHILE[form]
         if self.verb:
-            return inflect(self.text, form) if form else self.text
+            text = "하늘을 날다" if self.text == "날다" and (form or "").startswith("는") else self.text  # 나는 is also "I"
+            if form == "는*":  # who does it does it for somebody: 새지 않게 해 주는 로봇
+                form, text = "는", text.removesuffix("하다") + "해 주다" if text.endswith("게 하다") else text
+            return inflect(text, form) if form else text
         text = self.text
         if form and form.startswith("들"):  # more than one is told only of the living
             form, text = form[1:], text + "들" if self.many and self.alive and not text.endswith("들") else text
@@ -261,7 +271,7 @@ def common(memory: Memory, word: str) -> Word | None:
     own = called(memory, word)
     if own and (not single or last in PAIRED or word in korean.hand()["names"] and not own.endswith("들")):
         return Word(own)
-    one = next((ko for w in single if (ko := called(memory, f"{before} {w}".strip()))), None)
+    one = next((ko for w in single if (ko := told()["nouns"].get(w) if not before else None) or (ko := called(memory, f"{before} {w}".strip()))), None)
     return Word(own.removesuffix("들"), many=True) if own and own.endswith("들") else Word(one, many=True) if one else Word(own) if own else None
 
 
@@ -277,6 +287,9 @@ def name(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
     if m := EVERY.fullmatch(phrase):  # "every train", "one of the benches"
         of = name(memory, m[2], own)
         return replace(of, text=f"모든 {of.text}" if m[1] in ("every", "each") else f"{of.text} 가운데 하나") if of else None
+    if (pointed_at := phrase.partition(" "))[0] in THIS and pointed_at[2]:  # "this town"
+        of = name(memory, pointed_at[2], own)
+        return replace(of, text=f"{THIS[pointed_at[0]]} {of.text}") if of else None
     if " instead of " in phrase:  # two things and not one
         return None
     bare = BEFORE.sub("", phrase)
@@ -286,7 +299,7 @@ def name(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
         return Word(own.things[bare], many=bare.endswith(("s", "people", "children")), alive=bare == "they" or living(memory, bare), beast=beastly(memory, bare))
     if bare in names:
         return Word(names[bare], alive=living(memory, bare), beast=beastly(memory, bare))
-    if not {bare.partition(" ")[0], bare.rpartition(" ")[2]}.isdisjoint((*WITH, *ADRIFT)):  # "out corruption" is of "stamp out", "it through" of "dig through"
+    if not {bare.partition(" ")[0], bare.rpartition(" ")[2]}.isdisjoint((*WITH, *ADRIFT)) or HOWEVER.search(bare):  # "out corruption" is of "stamp out", "it through" of "dig through"
         return None
     if (word := common(memory, bare)) is not None:
         return replace(word, alive=living(memory, bare), beast=beastly(memory, bare))
@@ -387,8 +400,8 @@ def frame_of(value: str, thing: str | None) -> tuple[str, str]:
 
 
 def pointed(case: str, verb: str) -> str:
-    """The act done to "it": what it is done to goes without saying where it takes 을."""
-    there = {"을": verb, "에": f"거기에 {verb}", "에서": f"거기서 {verb}", "으로": f"그것으로 {verb}", "의": f"그 {verb}", "과": f"그것과 {verb}", "에게": f"그것에게 {verb}", "까지": f"거기까지 {verb}", "에도": f"거기에도 {verb}"}
+    """The act done to "it"."""
+    there = {"을": f"그것을 {verb}", "에": f"거기에 {verb}", "에서": f"거기서 {verb}", "으로": f"그것으로 {verb}", "의": f"그 {verb}", "과": f"그것과 {verb}", "에게": f"그것에게 {verb}", "까지": f"거기까지 {verb}", "에도": f"거기에도 {verb}"}
     return there.get(case) or f"그 {case} {verb}"
 
 
@@ -435,12 +448,19 @@ def act(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
         if tail in ADRIFT and MOVING.isdisjoint(forms):
             continue
         if (ko := tails().get(tail) or lasting(tail)) and (does_it := act(memory, " ".join(words[:n]), own)) is not None:
-            return Word(f"{ko} {does_it.text}", verb=True)
+            return Word(put_in(ko, does_it.text), verb=True)
     for way in (simple, around):
         for verb in forms:
             if (ko := way(memory, f"{verb} {rest}".strip(), own)) is not None:
                 return Word(ko, verb=True)
     return None
+
+
+def put_in(how: str, does_it: str) -> str:
+    """When something is done stands before all the rest, how it is done right before the verb: 밤마다 길을 찾다, 길을 잘 찾다."""
+    if (of := does_it.rfind("을 ") if does_it.rfind("을 ") > does_it.rfind("를 ") else does_it.rfind("를 ")) < 0 or how not in CLOSELY:
+        return f"{how} {does_it}"
+    return f"{does_it[:of + 1]} {how}{does_it[of + 1:]}"
 
 
 def meant(memory: Memory, said: str, own: Own = NONE) -> str | None:
@@ -520,8 +540,11 @@ def simple(memory: Memory, said: str, own: Own = NONE) -> str | None:
 def around(memory: Memory, said: str, own: Own = NONE) -> str | None:
     """Where, with what or like whom one does it: "sing in the shower"."""
     for m in re.finditer(rf" ({'|'.join(WITH)}) ", said):
+        begins, _, how = said[:m.start()].rpartition(" ")  # "spot roads well instead of the moon"
         if (does_it := simple(memory, said[:m.start()], own)) is None:
-            continue
+            if how not in tails() or (does_it := simple(memory, begins, own)) is None:
+                continue
+            does_it = put_in(tails()[how], does_it)
         to = said[m.end():]
         if to in PRONOUN:
             return f"{IT[m[1]]} {does_it}"
@@ -552,9 +575,14 @@ def filled(got: dict[str, Word], ko: str) -> str:
         if key[:2] == "in":  # 안의 for what is there, 안에서 for what is done there, 안에 for where somebody goes
             where = got["in2_" if key.endswith("2") else "in_"].text
             return WHERE[where] if key in ("in", "in2") else THERE[where].removesuffix("서" if key == "ine" else "")
+        if key == "whatif" and form == "고":  # what would follow, as somebody says it: 비가 올 거라고
+            return got[key].text.removesuffix("것이다") + "거라고"
         return got[key].text + (form or "") if key in ("ask", "whatif") else got[key].put(form)
 
-    return re.sub(r"나무 [속안](?=의|에)", "나무 위", OPENLY.sub(r"\1\2", FILL.sub(put, ko))).replace("는 일 꿈", "는 꿈")  # 웃는 꿈
+    said = re.sub(r"나무 [속안](?=의|에)", "나무 위", OPENLY.sub(r"\1\2", FILL.sub(put, ko)))
+    for stiff, plain in PLAINLY:
+        said = said.replace(stiff, plain)
+    return said
 
 
 def story(memory: Memory, text: str, own: Own = NONE) -> str | None:

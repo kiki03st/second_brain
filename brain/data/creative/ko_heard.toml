@@ -744,6 +744,9 @@
 "꿈에서" = "in their dreams"
 
 [does]  # what one does with what, as one English phrase
+"배탈이 나다" = "have a stomachache"
+"깨다" = "wake up"
+"잠만 자다" = "sleep"
 "머리가 아프다" = "have a headache"
 "배가 아프다" = "have a stomachache"
 "이가 아프다" = "have a toothache"
@@ -1460,6 +1463,7 @@
 "배달하다" = "deliver"
 
 [odd]  # nouns that go by another word in such questions
+"산속" = "the mountains"
 "외국" = "foreign country/foreign countries"
 "식당 주인" = "restaurant owner"
 "가게 주인" = "shopkeeper"
@@ -1780,6 +1784,7 @@
 "나뭇잎" = "leaves"
 
 [takes]  # acts by the verb and what stands with it, before those of the other table: things, where only of these, and the act
+"지켜보다" = "watch"
 "흔들어 깨우다" = "wake"
 "흔들어깨우다" = "wake"
 "옮기다" = "move"
@@ -2047,6 +2052,17 @@
 "뜨다" = ""
 
 [beside]  # words behind a noun that say where or how
+"을 따라" = "along"
+"를 따라" = "along"
+"을 따라서" = "along"
+"를 따라서" = "along"
+"에 따라" = "depending on"
+"에 따라서" = "depending on"
+" 근처에서" = "near"
+" 근처에" = "near"
+" 가까이에" = "near"
+" 부근에서" = "near"
+" 부근에" = "near"
 " 사이로" = "through"
 " 틈으로" = "through"
 "을 보고" = "at"

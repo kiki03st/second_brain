@@ -160,7 +160,7 @@ def inflect(verb: str, ending: str) -> str:
         if final in (NONE, L):
             return head + put(first, vowel, N) + ending[1:]
         return s + "는" + ending[1:]
-    if ending[0] in "는네나냐" and final == L:  # 도는, 도네
+    if ending[0] in "는네나냐느" and final == L:  # 도는, 도네, 사느니
         return head + put(first, vowel, NONE) + ending
     return s + ending
 

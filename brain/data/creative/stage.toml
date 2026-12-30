@@ -344,7 +344,7 @@ forms = "spray perfume paint song candy soap blanket sticker powder tea lullaby 
 # what no invention is asked for: to do somebody harm
 harm = """
 kill murder hurt harm injure wound poison attack bomb rob steal cheat torture blackmail kidnap stalk spy hack explode shoot stab beat bully threaten deceive trick scam humiliate insult abuse rape molest enslave blow_up
-burn_down destroy sabotage vandalize smuggle counterfeit forge
+burn_down destroy sabotage vandalize smuggle counterfeit forge mutilate dismember behead decapitate strangle suffocate maim lynch disfigure fondle grope castrate slaughter massacre flog impale vivisect defile desecrate
 """
 # and nor for these. `hurting` is harm where it is done to somebody or an animal, not to a nail or to `pests` and what else is no victim;
 # `weapons` are not to be made, and `watching` is not to be done in secret.

@@ -774,19 +774,32 @@ def called(memory: Memory, part: int, text: str) -> str | None:
     return deed(memory, word) if said.issuperset(word.split(" ")) else None  # not every word an answer came by is said in it
 
 
+def in_korean(memory: Memory, kind: str, cue: Heard, text: str) -> str | None:
+    """An answer in Korean, or None where there are no words for it."""
+    ko = speak.story(memory, text, cue.own) if kind == "story" else speak.say(memory, kind, text, cue.own)
+    return speak.going_on(cue.begins, cue.text, ko, text) if ko and cue.begins else ko
+
+
+def worded(ideas: list[tuple[phrases.Answer, str | None]], n: int) -> list[tuple[phrases.Answer, str | None]]:
+    """The first n of the ideas, as they came to mind, for somebody who asked in Korean: nothing twice in the same words, and what there are
+    no words for only where the others are too few."""
+    firsts: dict[str | int, int] = {}
+    for k, (_, ko) in enumerate(ideas):
+        firsts.setdefault(ko or k, k)
+    return [ideas[k] for k in sorted(sorted(firsts.values(), key=lambda k: ideas[k][1] is None)[:n])]
+
+
 def print_told(memory: Memory, args, cue: Heard, asked: list[Asked], cut: Collection[str]) -> None:
     """The sentences in Korean, and under each what the thinker said in English. One that cannot be told in Korean stands in English with
     the Korean names of the words in it that were not in the question. Where an answer is more than one line long, what is said about it
     follows on a line of its own."""
     mind, time, rng = thinker(args)
-    never = UNSAID - for_whom(cue.text) if args.kind == "improve" else UNSAID
-    found = [a for a in kinds.imagine(memory, args.kind, cue.text, mind, time, rng, args.n + SPARE, cut) if never.isdisjoint(tokens(a.text))][: args.n]
+    never, korean_asked = UNSAID - for_whom(cue.text) if args.kind == "improve" else UNSAID, any(name for _, name in asked)
+    ideas = [(a, in_korean(memory, args.kind, cue, a.text)) for a in kinds.imagine(memory, args.kind, cue.text, mind, time, rng, args.n + SPARE, cut) if never.isdisjoint(tokens(a.text))]
+    found = worded(ideas, args.n) if korean_asked else ideas[: args.n]
     print(many(found))
     each = lambda text: (text.replace(". ", ".\n") if args.kind == "story" else text).split("\n")
-    for n, a in enumerate(found, 1):
-        ko = speak.story(memory, a.text, cue.own) if args.kind == "story" else speak.say(memory, args.kind, a.text, cue.own)
-        if ko and cue.begins:
-            ko = speak.going_on(cue.begins, cue.text, ko, a.text)
+    for n, (a, ko) in enumerate(found, 1):
         lines, about = each(a.text), f"말이 될 확률 {a.sure:.2f}  독창성 {a.original:.2f}"
         if ko:
             lines = [*each(ko), *lines]
