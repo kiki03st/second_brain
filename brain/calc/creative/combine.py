@@ -1,7 +1,8 @@
 """Two things that serve a purpose when they are put together: "catch butterflies" … "a curtain tied to a broomstick".
 
-What serves the purpose at all is what people need for it or say is there for it (`needed.serving`). One of the two is that, or what could do
-as it by the judge of uses. The other holds it, lengthens it, moves it or lights it (the list `joints` of `stage.toml`, by hand, source: design),
+What serves the purpose at all is what people need for it or say is there for it (`needed.serving`), and where they have told too little of it
+what is near to it in meaning. One of the two is that, or what could do
+as it by the judge of uses. The other holds it, lengthens it, moves it or lights it (the lists `joints_` of `stage.toml`, by hand, source: design),
 or serves the same purpose in another way, as a towel and a hair dryer do.
 """
 
@@ -12,14 +13,15 @@ from brain.calc.creative import improve, needed, uses
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.slots import Fill, filled, frames, meant
-from brain.calc.creative.stage import ARTIFACT, BUILT, FOOD, PLANT, STUFF, clean, known, named, one, plain, some
+from brain.calc.creative.stage import ARTIFACT, BUILT, FOOD, PLANT, STUFF, big, clean, known, named, one, plain, some
 from brain.calc.creative.words import tokens
 
 FRAMES = frames("combine")
+KEPT = dict(pair.split(" ") for pair in named("kept"))  # "keep the soup warm" is to warm it
 CARRIED = (ARTIFACT, FOOD, PLANT, STUFF)
 TOOLS, STANDS = 8, 6  # so many tools are thought of, and so many things for each
 ALIKE = 0.62  # two things so near in meaning are one thing twice
-SAME = "both"
+SAME, LOOSE = "both", "with"
 
 
 def handy(memory: Memory, thing: int) -> bool:
@@ -35,17 +37,32 @@ def serving(memory: Memory, verb: str, what: str) -> tuple[tuple[float, int, int
         out[tool] = max(out.get(tool, (0.0, tool)), (sure, tool))
         for w, i in [x for x in needed.stand_ins(memory, tool) if handy(memory, x[1])][:STANDS]:
             out[i] = max(out.get(i, (0.0, tool)), (sure * w, tool))
+    if len(out) < TOOLS:  # nobody has told what it takes: what comes to mind at the words
+        for near, i in minded(memory, verb, what):
+            out.setdefault(i, (0.5 * near, i))
     return tuple(sorted(((s, i, t) for i, (s, t) in out.items()), key=lambda x: (-x[0], x[1])))
+
+
+@lru_cache(maxsize=256)
+def minded(memory: Memory, verb: str, what: str) -> tuple[tuple[float, int], ...]:
+    """Things one can take in one's hands that are near in meaning to the deed first of all, and to what it is done to."""
+    act, to = memory.ids.get(verb), memory.find(what) if what else None
+    if act is None or memory.vector(act) is None:
+        return ()
+    near = lambda i: max(0.0, memory.near(i, act)) + (0.4 * max(0.0, memory.near(i, to)) if to is not None and memory.vector(to) is not None else 0.0)
+    return tuple(sorted(((near(i), i) for i in memory.things if i != to and memory.vector(i) is not None and handy(memory, i) and not big(memory, i)), key=lambda x: (-x[0], x[1]))[:TOOLS])
 
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     words = tokens(text)
     if not words:
         return []
+    if words[0] == "keep" and (so := next((KEPT[w] for w in words[1:] if w in KEPT), None)) is not None:
+        words = [so, *(w for w in words[1:] if w not in KEPT)]
     _, x = improve.first_named(memory, words[1:])
     about = meant(memory, text)
     own = [(s, i, t) for s, i, t in serving(memory, words[0], memory.texts[x] if x is not None else "") if i not in about]
-    joints = [i for i in known(memory, named("joints")) if i not in about]
+    joints = {way: [i for i in known(memory, named("joints_" + way)) if i not in about] for way, _ in FRAMES}
     out: list[Made] = []
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
@@ -55,9 +72,10 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     for sure, i, tool in own:
         new = uses.worth(memory, i, tool) if i != tool and i in memory.things else 0.0
         a = Fill(one(memory, i), (i,), {"sure": sure, "stands": float(i != tool), "new": new, "near": near(i)})
-        for j in some(rng, [j for j in joints if j != i and memory.near(i, j) < ALIKE], 4):
-            pools = {"a": [a], "b": [Fill(one(memory, j), (j,), {"other": near(j), "tie": max(0.0, memory.near(i, j))})]}
-            filled(some(rng, FRAMES, 2), rng, pools, put, 1, 0.2 + 0.8 * sure)
+        for way, frame in some(rng, [f for f in FRAMES if f[0] == LOOSE or not big(memory, i)], 5):  # nobody hangs a stove from a kite
+            for j in some(rng, [j for j in joints[way] if j != i and memory.near(i, j) < ALIKE], 2):
+                b = Fill(one(memory, j), (j,), {"other": near(j), "tie": max(0.0, memory.near(i, j))})
+                filled([(way, frame)], rng, {"a": [a], "b": [b]}, put, 1, 0.2 + 0.8 * sure)
     for n, (sure, i, tool) in enumerate(own):
         for other, j, tool_ in some(rng, own[n + 1 :], 3):
             if memory.near(i, j) < ALIKE:

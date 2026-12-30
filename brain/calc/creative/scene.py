@@ -1,9 +1,9 @@
-"""What a situation holds that is told in a few sentences: "You want to reach a book on the top shelf, but your ladder is broken." wants to
-reach the book and has no ladder.
+"""What a situation holds that is told in a few sentences: "You want to dry your socks before the party, but the dryer is broken." wants to
+dry the socks and has no dryer.
 
 By rules (source: design). What is wanted stands after "want to", "how could you" or "ways to". What is missing stands after "without" or
 "forgot", or before "is broken". Who else is in it is told of as "your roommate", "a neighbor" or by a name. A deed is a verb and what it is
-done to, said of you or of somebody else, and what is said not to be done is none.
+done to, said of you or of somebody else, done or only wished for, and what is said not to be done is none. Who does it is who is named first in the clause.
 """
 
 import re
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from brain.calc.creative.forms import VERB
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import OWN, TIME, heads, noun, root
+from brain.calc.creative.stage import OWN, TIME, heads, named, noun, root
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 WORD = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z]+)*")
@@ -37,6 +37,8 @@ IN = frozenset("in on at under behind near inside above below between".split()) 
 YOU, THEY = frozenset(("you", "i", "we")), frozenset(("he", "she", "they"))
 SAID = frozenset("want need have wish try plan hope be do go come let seem think know feel say start begin decide lie stand sit".split())  # what tells little of a deed
 ONLY_WITH = frozenset("like love get keep tell ask stop make take give put leave".split())  # and what does so only with what it is done to
+AFTER = frozenset(("the", "a", "an", *OWN.values()))  # what follows these is a thing: "the trumpet"
+NAMES = frozenset(named("first_names"))  # that are words as well: Rose, Mark, Jack
 NEAR = 5  # so many words at most stand between a verb and what it is done to
 FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher classmate brother sister mother father parent son daughter child kid baby cousin uncle aunt grandmother grandfather grandparent partner husband wife boyfriend girlfriend "
                  "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
@@ -89,15 +91,15 @@ def absent(memory: Memory, text: str) -> tuple[int, ...]:
 
 
 def named_so(memory: Memory, name: str) -> bool:
-    """Is it nothing but a name? Lena is, Mango and Monday are not."""
-    i = memory.find(name.lower())
-    return i is None and name.lower() not in GRAMMAR and root(memory, name.lower()) is None
+    """Is it nothing but a name, or a word that people are called by? Lena is, and Jack, Mango and Monday are not."""
+    low = name.lower()
+    return low in NAMES or memory.find(low) is None and low not in GRAMMAR and root(memory, low) is None
 
 
 def others(memory: Memory, text: str) -> tuple[tuple[str, int | None], ...]:
     """Who else is told of: "your roommate", "a neighbor" as "the neighbor", or by a name."""
     out: dict[str, int | None] = {}
-    first = {m[1] for m in re.finditer(r"(?:^|[.!?]\s+|\")([A-Z][a-z]{2,})\b(?=\s+(?:is|was|has|had|and|who|[a-z]+(?:s|ed))\b)", text)}  # a sentence begins with them
+    first = {name for name, then in re.findall(r"(?:^|[.!?]\s+|\")([A-Z][a-z]{2,}) ([a-z]+)\b", text) if then in ("is", "was", "has", "had", "and", "who") or then in VERB or then.endswith(("s", "ed"))}  # a sentence begins with them
     for name in dict.fromkeys(re.findall(r"\b[A-Z][a-z]{2,}\b", text)):
         start = re.search(rf"(?:^|[.!?]\s+|\"){name}\b", text)
         if (name in first if start else True) and named_so(memory, name) or re.search(rf"\b(?:named|called|friend|roommate|brother|sister|neighbor|colleague|coworker|boss|teacher) {name}\b", text):
@@ -119,16 +121,30 @@ def others(memory: Memory, text: str) -> tuple[tuple[str, int | None], ...]:
     return tuple(out.items())
 
 
-def deeds(memory: Memory, text: str) -> tuple[Deed, ...]:
+def then(memory: Memory, words: list[str]) -> list[str]:
+    """A clause without what tells at its beginning when it is: "on Monday", "in the morning"."""
+    k = next((k for k, w in enumerate(words[:4]) if (i := noun(memory, w)) is not None and memory.cat[i] == TIME), None)
+    return words if words[0] not in IN else words[k + 1 :] if k is not None else []
+
+
+def by_you(memory: Memory, words: Sequence[str], names: frozenset[str], before: bool) -> bool:
+    """Is it you who does what is told after these words? Where they name nobody it is who did the last thing."""
+    for w in words:
+        if w in YOU:
+            return True
+        if w in THEY or w in names or w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.55 and memory.cat[i] != TIME:
+            return False
+    return before
+
+
+def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset()) -> tuple[Deed, ...]:
     """Who does what to what. A verb is one that texts tell of as done by somebody or to something."""
     out: list[Deed] = []
     you = True
     for clause in CLAUSE.split(text):
         words = spoken(clause)
-        if not words or words[0] in IN:
+        if not words or not (words := then(memory, words)):
             continue
-        subject = next((w for w in words[:3] if w in YOU | THEY), None)
-        you = subject in YOU if subject else you if words[0] not in OWN.values() and words[0] not in ("the", "a", "an") else False
         often = not ALWAYS.isdisjoint(words)
         for k, w in enumerate(words):
             verb = root(memory, w) if w not in GRAMMAR else None
@@ -138,21 +154,24 @@ def deeds(memory: Memory, text: str) -> tuple[Deed, ...]:
             is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
             if not is_verb or not (memory.deeds("feels", name) or memory.deeds("then", name) or memory.deeds("doer", name)) or any(b in NOT or b.endswith("n't") for b in words[:k]):
                 continue
-            what, said = done_to(memory, words[k + 1 : k + 1 + NEAR])
+            you = by_you(memory, words[:k], names, you)
+            what, said = done_to(memory, words[k + 1 : k + 1 + NEAR], names)
             if what is None and name in ONLY_WITH:
                 continue
             out.append(Deed(name, what, " ".join([name, *said]), w, you, often))
     return tuple(dict.fromkeys(out))
 
 
-def done_to(memory: Memory, words: Sequence[str]) -> tuple[int | None, list[str]]:
+def done_to(memory: Memory, words: Sequence[str], names: frozenset[str] = frozenset()) -> tuple[int | None, list[str]]:
     """The first thing named after a verb, and the words up to it."""
     for k, w in enumerate(words):
-        if w.endswith("'s"):
+        if w.endswith("'s") or w in names:
             continue
+        if w in ("it", "him", "them", "me", "us") and not k:  # "lose it in the park" is not done to the park
+            break
         i = noun(memory, w) if w not in GRAMMAR else None
         follows = noun(memory, words[k + 1]) if k + 1 < len(words) and words[k + 1] not in GRAMMAR else None
-        if i is not None and memory.noun[i] > 0.55 and (follows is None or memory.noun[follows] < 0.55):
+        if i is not None and (memory.noun[i] > 0.55 or k and words[k - 1] in AFTER and memory.noun[i] > 0.4) and (follows is None or memory.noun[follows] < 0.55):
             return i, list(words[: k + 1])
         if w in ("to", "that", "who", "which", "and", "or") and k:
             break
@@ -161,8 +180,9 @@ def done_to(memory: Memory, words: Sequence[str]) -> tuple[int | None, list[str]
 
 def read(memory: Memory, text: str) -> Scene:
     people = others(memory, text)
-    who = {i for _, i in people}
-    missing, done = absent(memory, text), deeds(memory, text)
+    who, names = {i for _, i in people}, frozenset(name.lower() for name, i in people if i is None)
+    who |= {memory.find(name) for name in names}
+    missing, done = tuple(i for i in absent(memory, text) if i not in who), deeds(memory, text, names)
     verbs = {noun(memory, d.word) for d in done}  # "leaves dirty cups" is about no leaf
-    things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] != PERSON and memory.texts[i] not in UNSAID)
+    things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID)
     return Scene(wanted(text), missing, people, things, done)

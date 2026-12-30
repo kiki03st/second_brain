@@ -748,6 +748,11 @@ rake: people would rake up {them} in autumn; squirrels: squirrels would bury {th
 storm: after a storm the streets would be full of {them}; farmers: farmers would pick {them} by hand; fence: people would put a fence around every tree; scarecrows: scarecrows would guard {them}; seasons: there would be no {name} in winter
 """
 
+# ---- situations, `scene.py`: names of people that are words as well
+first_names = """
+tom paul peter jack max sam lily rose mark ben leo bill bob rob will frank grace hope faith joy dawn ivy daisy violet ruby jade amber pearl olive ginger holly iris heather hazel robin martin victor dean grant wade chase chuck
+art rich norm gene ray jean pat sue kay may june april summer autumn sky penny charity sandy cliff glen clay reed hank nick rod russ tony mike john mary jim tim dan ann amy kim lee dale jay al ed kate jane lucy emma mia anna
+"""
 # ---- feelings, `feel.py`: images of any of them, what a word for one may end in, {feeling} joy, {felt} happy, {image} what it is like
 feel_images = """
 volcano fog fountain storm thunder cave balloon carousel avalanche spring tide lantern cage elevator knot drum kite earthquake swamp desert rainbow firework iceberg waterfall mirror mask bubble tornado magnet echo tunnel labyrinth
@@ -800,20 +805,32 @@ taste: what do the {things} there taste of, and to whom; first: who was the firs
 lie: can the {living} there lie; time: how do the {living} there know what time it is; count: how many {things} does it take before the {living} there {count}; gone: what would become of the {living} there without the {things};
 cure: is there something in the {things} there that cures the hiccups; sleep: where do the {living} there sleep; funny: what do the {living} there find funny; back home: what would the {living} there miss if one took them home
 """
+# what is odd there: {do} what nobody there does, or what they do there and others do not
+research_never = """
+the last: who was the last one there who could {do}; instead: what do the {living} there do instead of {doing}; a word: do the {living} there have a word for {doing}; forbidden: is it forbidden there to {do}, and since when; taught: could one teach the {living} there to {do};
+one begins: what would become of the first one there who began to {do}; dream of: do the {living} there dream of {doing}; visitor: how do they explain it there when a visitor wants to {do}; in secret: does somebody there {do} in secret; since: what happened there on the day when they stopped {doing};
+never missed: does anybody there miss {doing}; babies: are the babies there born like that, or do they learn not to {do}
+"""
+research_also = """
+who taught: who taught the {living} to {do}; stop: can the {living} stop {doing} when they want to; better: do the {living} {do} better on Sundays; enjoy: do the {living} enjoy {doing}; first time: what did the {living} feel when they began to {do} for the first time; alone: do the {living} {do} when they are alone;
+what for: what do the {living} {do} for; get tired: do the {living} ever get tired of {doing}; forget: could the {living} forget how to {do}; like us: do the {living} {do} in the same way as we do; nothing else: what would the {living} do all day without {doing}; prove: how could one be sure that the {living} really {do}
+"""
 study_human = "tell each other stories; bury their dead; keep pets; have a word for luck; celebrate birthdays; hold grudges; take turns; have a leader; use tools; make music; have secrets; say goodbye; give presents; decorate their homes; have a sense of time; trade with each other; feel homesick; tell jokes; have bad dreams; vote; teach their young to count"
 study_lack = "light; money; clocks; mirrors; words; rain; doors; fire; music; sleep; neighbors; winter; salt; wheels; names"
 study_mystery = "what is it that one hears there at night; why does it smell the way it does there; is there a part of it that nobody has seen; what did it look like a thousand years ago; does time feel longer there; what is under it; who would be the best guide there; what would one have to unlearn to live there; does anything there never change"
+study_noises = "a vacuum cleaner; a rooster; a thunderstorm; a crying baby; a lawn mower; the sea; a quarrel; a whale; a school yard; a snoring man; a train; a heartbeat"
 study_count = "take notice; get tired of them; start to fight; leave; get used to them; begin to share"
 study_things = "umbrella mirror violin bicycle clock balloon book chair candle phone kite teapot pillow hat ladder lamp camera guitar toothbrush snowman ice_cream chocolate newspaper key ball drum"
 # {who} what the guess is about, {x} what it hangs on, {do} and {doing} what they do by it, {costume} one of them
 experiment = """
-two groups: take two groups of {who}, give only one of them {x}, and compare; take away: take the {x} away for a week and see what the {who} do; swap: swap the {x} for {thing} that looks the same and see whether the {who} notice;
+two groups: take two groups of {who}, give only one of them {x}, and compare; take away: take the {x} away for a week and see what the {who} do; swap: swap the {solid} for something that only looks like it and see whether the {who} notice;
 choose: let the {who} choose between {x} and {new}; film: hide a camera and film the {who} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
-strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {who} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {new} and compare; model: build a small model of it out of {stuff} and watch what happens;
+strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {who} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
 double: give the {who} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {who} to {do} for a cookie; blind: let somebody test the {who} who does not know which of them got {x};
 old and young: compare old {who} with young ones; interview: ask the {who} themselves, with drawings instead of words; fake: put {thing} among the {who} and see how long it takes until they notice; race: hold a race between {who} with {x} and {who} without;
 bet: let people bet on what the {who} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}; living: compare the {who} with {living};
-mirror: put up a mirror and see what the {who} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {who} the same joke every day and count how often they react
+half: see to it that {cond} for half of the {who} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {who} complain;
+in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {who} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {who} the same joke every day and count how often they react
 """
 
 # ---- titles of stories, `title.py`: {who} the fisherman, {thing} and {other} what it is about, {a_thing}, {things}, {image} what it is likened to,
@@ -835,9 +852,18 @@ great: great {things}; life of: the secret life of {things}; importance: the imp
 
 # ---- two things put together for a purpose, `combine.py`: {a} is what serves it, {b} what holds, lengthens, moves or lights it
 combine = """
-with: {a} and {b}; tied: {a} tied to {b}; taped: {a} taped to {b}; on: {a} on {b}; hung: {a} that hangs from {b}; stuck: {a} stuck onto {b}
+with: {a} and {b}; tied: {a} tied to {b}; taped: {a} taped to {b}; on: {a} on {b}; hung: {a} that hangs from {b}; stuck: {a} stuck onto {b}; wrapped: {a} wrapped in {b}; inside: {a} in {b}
 """
-joints = "stick broomstick rope string wire tape glue pole ladder balloon magnet bicycle fan umbrella chair spring hook lamp flashlight fishing_rod shoe hat skateboard bucket basket spoon drone remote_control sponge coat_hanger ruler"
+joints_with = "rope string wire tape glue flashlight remote_control sponge ladder mirror magnet battery whistle bell"
+joints_tied = "stick broomstick pole ladder balloon bicycle umbrella chair hat shoe skateboard fishing_rod drone kite dog"
+joints_taped = "stick broomstick pole ladder bicycle umbrella chair hat shoe skateboard fan spoon ruler drone wall mirror"
+joints_on = "stick pole skateboard bicycle spring fan chair hat ladder drone wheelbarrow turntable sled"
+joints_hung = "string rope wire balloon pole ladder hook coat_hanger fishing_rod umbrella spring lamp drone kite"
+joints_stuck = "stick broomstick pole spoon ruler shoe hat fan magnet umbrella bicycle fork"
+joints_wrapped = "blanket towel foil newspaper scarf sock plastic_bag curtain"
+joints_inside = "bucket basket sock box bag balloon jar backpack bowl"
+# what "to keep something so" is to do
+kept = "warm warm; hot heat; cool cool; cold cool; dry dry; clean clean; quiet calm; safe protect; awake wake; fresh cool; away scare; still hold; steady hold; closed close; shut close; together tie"
 
 # ---- problems of daily life, `solve.py`: what one could do
 

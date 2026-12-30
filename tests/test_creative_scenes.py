@@ -1,0 +1,170 @@
+"""Situations told in a few sentences, and what is made of them: problems of daily life, two things put together, titles, what to study and how to
+test it, the good side, feelings and nicknames, on the small world of `conftest.py`."""
+
+import random
+import re
+
+import pytest
+
+from brain.calc.creative import bright, combine, kinds, nick, scene, slots, stage, study, title
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.words import UNSAID
+
+KNOWN = [  # what people need things for, do after a deed, and how it feels
+    ("needs", "umbrella", "walk in the desert", 3), ("needs", "teapot", "warm honey", 4), ("needs", "candle", "warm bed", 3), ("then", "steal", "ride the bicycle to the castle", 3), ("then", "sleep", "open the closet", 3), ("leisure", "", "ride a bicycle", 3),
+    ("feels", "steal", "nervous", 3), ("feels", "steal", "happy", 2), ("feels", "steal", "curious", 2), ("feels", "steal honey", "guilty", 2), ("feels", "steal", "guilty", 2), ("felt", "umbrella", "happy", 3), ("moves", "happy", "open an umbrella", 3),
+    ("moves", "happy", "fold a shirt", 2), ("does", "cat", "howl", 5), ("does", "nurse", "steal", 5), ("doer", "ride", "king", 3), ("doer", "open", "butler", 3), ("doer", "fold", "nurse", 3),
+]
+FEELINGS = {"happy": (0, 0, (3, 3, 1, 0, 0)), "nervous": (0, 0, (0, 0, 1, 5, 4)), "curious": (0, 0, (5, 0, 0, 5, 0)), "guilty": (0, 0, (1, 0, 0, 0, 5)), "happiness": (1, 12, (3, 3, 1, 0, 0)), "curiosity": (1, 12, (5, 0, 0, 5, 0)), "guilt": (1, 12, (1, 0, 0, 0, 5)),
+            "nervousness": (1, 12, (0, 0, 1, 5, 4)), "warm": (0.1, 0, (3, 3, 3, 0, 0)), "monday": (1, 28, (1, 0, 0, 0, 0)), "people": (1, 14, (3, 1, 1, 1, 3)), "rose": (0.6, 20, (1, 1, 1, 0, 0)), "name": (1, 10, (1, 0, 0, 0, 1))}
+KINDS = {  # a question of each kind that the small world knows something of
+    "solve": "The nurse always steals your honey. You want to sleep, but your umbrella is broken.", "combine": "warm the honey", "title": "A king rides a bicycle through the desert. A cat steals his umbrella.",
+    "research": "You come to a castle where nobody sleeps.", "experiment": "You think that cats howl when somebody steals their pillow.", "bright": "You lost your umbrella in the desert.",
+    "feeling": "happiness", "feelings": "You steal honey.", "feels": "You steal honey.", "evoke": "happy", "nick": "umbrella",
+}
+
+
+@pytest.fixture
+def world(world_file, alter):
+    from brain.calc.creative.memory import blob, unit
+
+    words = [("insert into word (text, noun, cat, freq, conc, vec) values (?, ?, ?, 3.5, ?, ?)", (w, noun, cat, 2.0 if cat in (0, 12) else 4.0, blob(unit(list(map(float, v)))))) for w, (noun, cat, v) in FEELINGS.items()]
+    return Memory(alter(world_file, *words, *(("insert into deed values (?, ?, ?, ?)", row) for row in KNOWN)))
+
+
+def made(world, kind, cue=None, seeds=range(4)):
+    out = {}
+    for seed in seeds:
+        for m in kinds.MAKERS[kind](world, cue or KINDS[kind], random.Random(seed)):
+            out.setdefault(m.way, []).append(m)
+    return out
+
+
+def said(got):
+    return [m.text for some in got.values() for m in some]
+
+
+@pytest.mark.parametrize("text, goals, missing, people, deeds", [
+    ("You want to ride your bicycle, but the wheel is broken.", ("ride your bicycle",), ["wheel"], [], [("ride your bicycle", True, False)]),
+    ("The nurse always steals your honey.", (), [], ["the nurse"], [("steal your honey", False, True)]),
+    ("On Monday the butler folded a shirt.", (), [], ["the butler"], [("fold a shirt", False, False)]),
+    ("You never open the umbrella.", (), [], [], []),
+    ("You cannot find your umbrella.", (), ["umbrella"], [], []),
+    ("Lena rides the bicycle and you open the umbrella.", (), [], ["Lena"], [("ride the bicycle", False, False), ("open the umbrella", True, False)]),
+    ("Rose stole a kite.", (), [], ["Rose"], [("steal a kite", False, False)]),
+    ("How could you open the closet without a teapot?", ("open the closet",), ["teapot"], [], None),
+    ("You stole it in the desert.", (), [], [], [("steal", True, False)]),
+])
+def test_a_situation_is_read_as_who_wants_does_and_lacks_what(world, text, goals, missing, people, deeds):
+    got = scene.read(world, text)
+    assert got.goals == goals and [world.texts[i] for i in got.missing] == missing and [name for name, _ in got.people] == people
+    if deeds is not None:
+        assert [(d.said, d.you, d.often) for d in got.deeds] == deeds
+
+
+def test_who_is_told_of_is_no_thing_that_is_there(world):
+    got = scene.read(world, "Rose and the nurse ride a bicycle in the desert.")
+    assert [world.texts[i] for i in got.things] == ["bicycle", "desert"]
+
+
+def test_a_frame_with_an_empty_place_is_not_said_and_nobody_meets_themselves(world):
+    out = []
+    put = lambda way, text, parts, strong, **clues: out.append((way, text, clues))
+    one, two = slots.Fill("a cat", (1,), {"tie": 0.5}), slots.Fill("a crow", (2,), {"tie": 0.2})
+    slots.filled([("full", "{a} and {b}"), ("empty", "{a} and {c}"), ("none", "nobody")], random.Random(0), {"a": [one, two], "b": [one, two], "c": []}, put, 40)
+    assert {way for way, *_ in out} == {"full", "none"} and {text for _, text, _ in out} == {"a cat and a crow", "a crow and a cat", "nobody"}
+    assert {way: len([1 for w, *_ in out if w == way]) for way in ("full", "none")} == {"full": 2, "none": 1}
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_every_kind_says_something_whole_and_clean(world, kind):
+    got = made(world, kind)
+    assert got, kind
+    for m in [m for some in got.values() for m in some]:
+        assert m.text == " ".join(m.text.split()) and not re.search(r"[{}_]|\bNone\b", m.text) and m.strong > 0, m
+        assert all(i in world.texts for i in m.parts) and all(isinstance(w, float) for w in m.clues.values()), m
+        assert UNSAID.isdisjoint(m.text.lower().split()), m
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_the_same_luck_makes_the_same_and_another_makes_other_things(world, kind):
+    first, again, other = ([m.text for m in kinds.MAKERS[kind](world, KINDS[kind], random.Random(seed))] for seed in (1, 1, 2))
+    assert first == again and (set(first) != set(other) or kind in ("feeling",))
+
+
+def test_every_place_of_a_frame_is_filled_by_its_maker():
+    places = {
+        "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good"}, "solve_mishap": {"it", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
+        "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "combine": {"a", "b"},
+        "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
+        "experiment": {"who", "x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
+        "title": {"who", "thing", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
+        "bright": {"leisure", "a_leisure", "new", "a_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
+        "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"},
+    }
+    for key, known in places.items():
+        table = slots.frames(key)
+        assert table and len({way for way, _ in table}) == len(table), key
+        for way, frame in table:
+            assert set(slots.slots(frame)) <= known, (key, way)
+
+
+def test_what_is_missing_is_stood_in_for_and_who_makes_trouble_is_met(world):
+    got = made(world, "solve")
+    assert any("umbrella" in t for t in said(got)) and "instead" in got
+    assert all("umbrella" in m.text for m in got["instead"])
+    assert any("the nurse" in t and "honey" in t for t in said(got))
+
+
+def test_two_things_serve_what_is_wanted_and_nothing_big_is_hung_or_tied(world):
+    got = made(world, "combine")
+    texts = said(got)
+    assert any(t.startswith("a teapot") for t in texts) and not any("honey" in t for t in texts)
+    assert combine.made(world, "keep the honey warm", random.Random(1)) and {m.parts[0] for m in combine.made(world, "keep the honey warm", random.Random(1))} == {m.parts[0] for m in combine.made(world, "warm the honey", random.Random(1))}
+    big = [m for way, some in got.items() if way not in (combine.LOOSE, combine.SAME) for m in some if stage.big(world, m.parts[0])]
+    assert not big, big
+
+
+def test_a_title_is_written_as_titles_are(world):
+    assert title.titled("the old man and the sea") == "The Old Man and the Sea" and title.titled("never ride a bicycle") == "Never Ride a Bicycle"
+    texts = said(made(world, "title"))
+    assert any("Bicycle" in t for t in texts) and any("Umbrella" in t for t in texts) and all(t.split()[0][0].isupper() for t in texts)
+
+
+def test_what_is_odd_there_is_asked_about_but_not_where_nobody_has_been(world):
+    never = {way for way, _ in slots.frames("research_never")}
+    assert study.odd(world, KINDS["research"]) == ("sleep", True) and never & set(made(world, "research"))
+    assert study.odd(world, "You meet a cat that can open umbrellas.") == ("open umbrellas", False)
+    untouched = "You come to a castle that nobody has ever opened."
+    assert study.odd(world, untouched) is None and not never & set(made(world, "research", untouched)) and not any("the people" in t for t in said(made(world, "research", untouched)))
+
+
+def test_an_experiment_changes_what_the_guess_hangs_on(world):
+    got = made(world, "experiment")
+    assert study.condition(world, "cats howl when somebody steals their pillow") == "somebody steals their pillow"
+    assert any("whether somebody steals their pillow" in m.text for m in got["coin"]) and all("pillow" in m.text for m in got["two groups"])
+    assert not any("somebodies" in t for t in said(got)) and all("cat" in m.text for m in got["film"])
+
+
+def test_the_good_side_speaks_of_oneself(world):
+    assert bright.mine("walk their dog") == "walk my dog"
+    texts = said(made(world, "bright"))
+    assert any("ride a bicycle" in t or "riding a bicycle" in t for t in texts) and any("umbrella" in t for t in texts)
+
+
+def test_three_feelings_are_named_by_nouns_and_are_not_the_same_twice(world):
+    trios = [m.text for m in made(world, "feelings")["trio"]]
+    names = {"nervousness", "happiness", "curiosity", "guilt"}
+    assert trios and all(set(re.split(r", | and ", t)) <= names and len(set(re.split(r", | and ", t))) == 3 for t in trios)
+    assert all(m.text.startswith("happiness") for some in made(world, "feeling").values() for m in some)
+
+
+def test_what_makes_people_feel_so_is_done_by_somebody_unusual(world):
+    texts = said(made(world, "evoke"))
+    assert any("umbrella" in t for t in texts) and any("shirt" in t for t in texts) and not made(world, "evoke", "moth")
+    assert {t for t in texts} == {t for t in said(made(world, "evoke", "happiness"))}
+
+
+def test_a_nickname_is_two_words_and_not_the_name(world):
+    got = [m for some in made(world, "nick").values() for m in some]
+    assert got and all("umbrella" not in m.text for m in got) and nick.doer("make") == "maker" and nick.doer("carry") == "carrier"

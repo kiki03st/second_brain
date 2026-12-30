@@ -62,6 +62,7 @@ FIRST = frozenset("start begin decide want try love like need get have go keep b
 FUN = re.compile(r"^(?:have (?:some |more |a lot of )?fun|have a good time|relax|unwind|enjoy .+|be (?:entertained|creative|active|adventurous|happy|relaxed)|learn .+|pass the time|get (?:some )?exercise|exercise|spend time .+|try something new)$")  # what makes a deed one of leisure
 MUCH = re.compile(r"^(?:(?:they|to|will|would|feels?|felt|feeling|gets?|getting|becomes?|is|are|be|being|very|really|so|too|a|an|little|bit|lot|extremely|incredibly|much|more|quite|sort of|kind of|like|sense of|also|about it|the) )+| (?:about it|now|too|also|again|because of it)$")  # what stands around the word for a feeling
 NO_FEELING = frozenset("none nothing one two fine ok okay normal neutral same different like used wanted needed heard dead rich poor smart smarter intelligent knowledgeable informed educated fast clean dirty wet full broke pretty attractive healthy sick ill good bad better great nice terrible horrible awful social popular productive successful efficient competent capable skilled talented important useful responsible helpful prepared ready involved included connected enjoy enjoying wanting".split())  # how somebody is, and not how they feel
+HURT = frozenset("bite hit slap punch kick push shove trip beat burn choke scratch poke pinch spit insult bully mock tease curse fire cheat rob betray humiliate land hurt smack grab pull chase".split())  # nobody should do so to amuse others
 AT = frozenset(("at ease", "let down", "fed up", "out of control"))
 LONG = 7  # words of a deed at most
 MISSPELT = {"rid": "ride", "fee": "feed"}  # how ATOMIC writes "PersonX rides a bike" and "feeds the dog" when it puts them into the present
@@ -193,7 +194,7 @@ def count(said: Iterable[tuple[str, str, str]], plain: Plain) -> dict[tuple[str,
             if (feeling := plain.feeling(tail)) is None:
                 continue
             if relation == "oReact":
-                if act.split()[0] not in EMPTY and not {"my", "me", "i"} & set(act.split()):
+                if act.split()[0] not in EMPTY and {"my", "me", "i", *HURT}.isdisjoint(act.split()):
                     seen["moves", feeling][WHEN.sub("", act)].add(event)
                 continue
             for of in dict.fromkeys((plain.about(act), act.split()[0])):

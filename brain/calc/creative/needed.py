@@ -30,6 +30,8 @@ SAID = 3  # so many tell of it, and it is sure
 ITS_OWN = 0.4  # what goes with nearly every deed says nothing of this one
 FAR = 0.15  # what is no nearer to it in meaning is a purpose of something else that has the name
 SMALL = 0.25  # what stands in for a thing has to be so near in meaning
+ALSO = 0.55  # a verb so near in meaning to another is served by the same things
+LIKELY = 0.3  # what does it to one thing may do it to another: what scares people scares bears
 SERVING = 16  # so many things are thought of that could serve a deed
 STANDING = 14  # so many things are thought of that could stand in for what is gone
 SPARED = re.compile(r"\b(?:no longer|not|never|nobody|no one|none|nothing|without|cannot|\w+n['’]t)\b(?: \w+){0,4} (?:need|needs|needed|needing|require|requires|required|have to|has to|had to|having to)\b|\bno (?:more )?need\b|\b(?:unnecessary|needless|superfluous)\b")
@@ -161,17 +163,30 @@ def told_uses(memory: Memory) -> dict[str, tuple[tuple[int, tuple[str, ...]], ..
     return {verb: tuple(rows) for verb, rows in out.items()}
 
 
+@lru_cache(maxsize=1024)
+def likewise(memory: Memory, verb: str) -> tuple[tuple[float, str], ...]:
+    """Other verbs that mean nearly the same, "frighten" for "scare", with how nearly. The opposite is near in meaning, too, and is left out."""
+    v = memory.ids.get(verb)
+    if v is None or memory.vector(v) is None:
+        return ()
+    against = set(memory.out("anti", v)) | set(memory.into("anti", v))
+    got = ((memory.near(v, i), act) for act in told_uses(memory) if (i := memory.ids.get(act)) is not None and i != v and i not in against and memory.noun[i] < 0.6 and memory.texts[i] not in HARM and memory.vector(i) is not None)
+    return tuple((round(w, 3), act) for w, act in sorted((x for x in got if x[0] > ALSO), key=lambda x: (-x[0], x[1]))[:3])
+
+
 @lru_cache(maxsize=4096)
 def serving(memory: Memory, verb: str, what: str = "") -> tuple[tuple[float, int], ...]:
     """What could be used to do it, the surest first: what one needs for it, and what people say is there for that or for something like it."""
     got = {i: w for w, i in takes(memory, verb, what)}
     to = noun(memory, what.split(" ")[-1]) if what else None
     said: dict[int, list[float]] = {}
-    for i, rest in told_uses(memory).get(verb, ()):
-        if not plain(memory, i) or memory.texts[i] in (verb, what):
-            continue
-        own = max((1.0 if j == to else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.3 if not rest else 0.0) if to is not None else 0.6
-        said.setdefault(i, []).append(own)
+    for alike, act in ((1.0, verb), *likewise(memory, verb)):
+        for i, rest in told_uses(memory).get(act, ()):
+            if not plain(memory, i) or memory.texts[i] in (verb, what):
+                continue
+            own = max((1.0 if j == to else max(0.0, memory.near(j, to)) for w in rest if (j := noun(memory, w)) is not None), default=0.0) if to is not None else 0.6
+            own = max(own, LIKELY)
+            said.setdefault(i, []).append(own * alike)
     for i, owns in said.items():
         near = max((max(0.0, memory.near(i, j)) for j in known(memory, (verb, what))), default=0.0)
         got[i] = max(got.get(i, 0.0), min(1.0, max(owns) + 0.1 * (len(owns) - 1)) * min(1.0, 0.3 + near))

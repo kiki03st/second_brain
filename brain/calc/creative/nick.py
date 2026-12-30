@@ -18,8 +18,8 @@ FEW = 10
 
 
 def doer(act: str) -> str:
-    """Who does it: "make" is a maker, "drink" a drinker."""
-    return ends(act, "er")
+    """Who does it: "make" is a maker, "drink" a drinker, "carry" a carrier."""
+    return act[:-1] + "ier" if act.endswith("y") and act[-2] not in "aeiou" else ends(act, "er")
 
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
