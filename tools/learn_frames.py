@@ -42,8 +42,8 @@ from brain.calc.creative.words import GRAMMAR, LISTS
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
 OUT = LISTS / "frames.tsv"
-MARKS = ("# Learned from what small language models said of phrases the engine had made: Gemma 4 E4B, Ministral 3 8B, SmolLM3 3B and Ocsai 2, published under the Apache\n"
-         "# License 2.0, and Phi-4-mini, published under the MIT license. Made by tools/learn_frames.py.\n")
+MARKS = ("# Learned from what small language models said of phrases the engine had made: Gemma 4 E4B, Ministral 3 8B, SmolLM3 3B, Qwen3 8B, Granite 4.2 8B and Ocsai 2,\n"
+         "# published under the Apache License 2.0, and Phi-4-mini, published under the MIT license. Made by tools/learn_frames.py.\n")
 NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth: kind, what, clue, weight.\n" + MARKS
 TASTES = ("# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it, and at the end where purposes lie and in what directions\n"
           "# they differ most: kind, what, a number for every direction.\n") + MARKS
@@ -64,9 +64,12 @@ CUT = {  # from which mark on a yes counts as one, where not at even odds: who f
     "gemma": {"story": 1.6, "poem": 2.2},
     "ministral": {"next": None, "poem": None},  # and who cannot tell those apart does not teach the kind
     "phi": {"so": 2.3, "next": 4.6, "improve": 4.2, "story": 2.4, "poem": 3.5},
+    "qwen3": {"whatif": 11.5, "feelings": 11.9, "title": 9.7, "feels": 4.5, "nick": None},
+    "granite": {"feelings": 9.2, "feeling": -5.3},
 }
 PEOPLE = {  # what a judge of originality gives people's own answers to such questions on the mean: a phrase is original that is more so than those
-    "published": {"so": 3.06, "next": 2.93, "whatif": 1.6, "ask": 2.36, "why": 2.33, "improve": 2.23, "poem": 2.48, "story": 2.89},
+    "published": {"so": 3.06, "next": 2.93, "whatif": 1.6, "ask": 2.36, "why": 2.33, "improve": 2.23, "poem": 2.48, "story": 2.89,
+                  "solve": 2.55, "combine": 2.58, "title": 2.57, "research": 2.08, "experiment": 2.58, "bright": 2.58, "feeling": 2.52, "feelings": 2.21, "feels": 2.46, "evoke": 2.84, "nick": 2.15},
     "gemma": {"so": 1.95, "next": 2.74, "whatif": 1.81, "ask": 1.85, "why": 1.68, "improve": 1.66, "poem": 1.55, "story": 1.57},
     "ministral": {"next": 3.21, "whatif": 2.76, "why": 2.76, "improve": 2.8, "story": 3.02},
 }

@@ -277,6 +277,14 @@ def test_what_makes_people_feel_so_is_done_by_somebody_unusual(world):
 def test_a_nickname_is_two_words_and_not_the_name(world):
     got = [m for some in made(world, "nick").values() for m in some]
     assert got and all("umbrella" not in m.text for m in got) and nick.doer("make") == "maker" and nick.doer("carry") == "carrier"
+    every = [m for some in made(world, "nick", "cat").values() for m in some]
+    assert {m.text.split(" ")[0] for m in every if m.way == "a lot"} <= set(stage.named("nick_sirs")) and "Lady Howls-a-lot" in {m.text.replace("Sir", "Lady").replace("Mister", "Lady") for m in every}
+    assert {m.text.split(" ")[0] for m in every if m.way == "captain"} <= set(stage.named("nick_titles"))
+
+
+@pytest.mark.parametrize("a, b, so", [("candle", "king", 1.0), ("city", "sun", 1.0), ("knee", "night", 1.0), ("cheese", "castle", 0.0), ("apple", "ant", 0.0), ("bed", "tent", 0.0)])
+def test_two_words_that_begin_alike_ring(a, b, so):
+    assert nick.rings(a, b) == so
 
 
 def test_what_one_feels_there_is_what_people_name_oftener_there_than_elsewhere(world):

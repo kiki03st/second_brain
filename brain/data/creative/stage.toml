@@ -982,6 +982,8 @@ bright_who = "my mother; my best friend; the neighbors; my sister; my boss; the 
 # ---- nicknames, `nick.py`: what a thing can be to what is in it or on it, and what somebody may do with that
 nick_roles = "hotel harbor stage theater garage palace buffet landing_strip carousel taxi museum playground prison kingdom restaurant parking_lot airport hospital trampoline sauna"
 nick_deeds = "make hide catch carry hold polish wake warm swallow tickle chase keep paint collect tame"
+nick_titles = "Captain Professor Count Baron Doctor Uncle Aunt Queen King Lord Lady Princess Mister Granny"
+nick_sirs = "Sir Lady Mister"
 
 # ---- what one could study, and how to find out, `study.py`: {living} who lives there, {things}, {thing} and {it} what is there, {new} what is not
 research = """

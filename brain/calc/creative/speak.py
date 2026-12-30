@@ -231,7 +231,7 @@ def fits(memory: Memory, pieces: tuple[object, ...], text: str, own: Own = NONE,
 
 def stops(text: str, at: int, open_end: bool) -> Iterator[int]:
     """Where a phrase that begins here may end: at the end of a word."""
-    for m in re.finditer(r"(?=[\s,.?!:\"]|'s?\b|$)", text[at:]):
+    for m in re.finditer(r"(?=[\s,.?!:\"]|-a-|'s?\b|$)", text[at:]):
         if m.start():
             yield at + m.start()
         if open_end and text[at + m.start():][:1] in (".", "?", "!") and not text[at:at + m.start()].endswith((" mr", " mrs", " st")):
