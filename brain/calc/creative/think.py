@@ -50,6 +50,7 @@ class Mind:
 
 IDEAL = {  # the thinker: all the time in the world and everything weighed; how sure one must be differs with what is judged
     "uses": Mind(reach=10**9, strict=0.54, hold=0.5),  # for uses and for all that is said in sentences this is the least; `choosy` asks for more
+    "instead": Mind(reach=10**9, strict=0.3, hold=0.5),  # for some things there is little that would do in their place
     "link": Mind(reach=10**9, strict=0.0, hold=0.0),
     "apart": Mind(reach=10**9, strict=0.0, hold=0.5),
     "like": Mind(reach=10**9, strict=0.65, hold=0.5),

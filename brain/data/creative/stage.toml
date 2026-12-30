@@ -857,6 +857,21 @@ tom paul peter jack max sam lily rose mark ben leo bill bob rob will frank grace
 art rich norm gene ray jean pat sue kay may june april summer autumn sky penny charity sandy cliff glen clay reed hank nick rod russ tony mike john mary jim tim dan ann amy kim lee dale jay al ed kate jane lucy emma mia anna
 james david william joseph charles christopher donald steven andrew george timothy jason nicholas patrick adam christian roger terry arthur billy joe albert randy mason elizabeth karen sandra carol victoria kelly joan frances diana charlotte oliver
 """
+# what one can do nearly anything with, `serve.py`
+any_tool = "tool machine hand arm finger mouth foot"
+# first names that people have in Korean tales, by hand
+# first names of other countries as Korean writes them; left out are those that are common words, too (샘, 존, 마리)
+foreign_names = """
+소피=Sophie; 톰=Tom; 제인=Jane; 메리=Mary; 피터=Peter; 앨리스=Alice; 릴리=Lily; 루시=Lucy; 제임스=James; 마이클=Michael; 엠마=Emma; 올리버=Oliver; 찰리=Charlie; 빌리=Billy;
+루나=Luna; 미아=Mia; 노아=Noah; 레오=Leo; 에밀리=Emily; 안나=Anna; 사라=Sarah; 마크=Mark; 제리=Jerry; 해리=Harry; 로사=Rosa; 클라라=Clara; 엘라=Ella; 줄리=Julie; 데이비드=David;
+마야=Maya; 엘리=Ellie; 토미=Tommy; 잭슨=Jackson; 헨리=Henry; 조지=George; 윌리엄=William; 케빈=Kevin; 다니엘=Daniel; 소피아=Sophia; 올리비아=Olivia; 클레어=Claire; 하이디=Heidi; 한스=Hans; 피노=Pino
+"""
+korean_names = """
+민수 영수 철수 영희 지훈 민지 지민 수민 지수 민우 준호 민준 서준 예준 도윤 시우 하준 주원 지호 준서 준우 현준 도현 건우 우진 민재 선우 서진 연우 유준 정우 승우 승현 시윤 준혁 지환 승민
+유진 은우 지원 윤우 민성 준영 재윤 시후 태윤 서현 민서 하은 하윤 윤서 지유 지아 채원 은서 수아 다은 예은 지안 소율 예린 수빈 소윤 예원 지윤 유나 서윤 은지 혜진 미영 영호 동수 상철 순이
+영자 미경 은영 소영 지영 정민 성민 태호 진우 진수 경수 상민 재민 동현 성호 민호 세준 태현 유미 미나 나영 수지 다솜 소희 윤아 윤호 창민 서연 수진 지우 현우 민아 은정 수연 지은 혜원 정희 현정 미진
+성훈 재훈 동훈 정훈 상훈 태준 태민 재현 정현 종현 수현 지현 다현 소현 재석 영철 광수 순자 영숙 정숙 미숙 말숙 만수 길동 흥부 놀부 춘향 몽룡 콩쥐 팥쥐 심청 견우 직녀 온달 돌쇠 삼식 덕수 복순
+"""
 # ---- feelings, `feel.py`: images of any of them, what a word for one may end in, {feeling} joy, {felt} happy, {image} what it is like
 feel_images = """
 volcano fog fountain storm thunder cave balloon carousel avalanche spring tide lantern cage elevator knot drum kite earthquake swamp desert rainbow firework iceberg waterfall mirror mask bubble tornado magnet echo tunnel labyrinth

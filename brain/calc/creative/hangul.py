@@ -32,6 +32,16 @@ def put(first: int, vowel: int, final: int) -> str:
     return chr(BASE + (first * VOWELS + vowel) * FINALS + final)
 
 
+def romanized(name: str) -> str:
+    """A name in Latin letters, syllable by syllable, as the official rules of 2000 write names: 민수 is Minsu, 서연 Seoyeon."""
+    first = "g kk n d tt r m b pp s ss  j jj ch k t p h".split(" ")
+    vowels = "a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i".split(" ")
+    finals = " k k k n n n t l k m l l l p l m p p t t ng t t k t p t".split(" ")
+    out = "".join(first[a] + vowels[b] + finals[c] for a, b, c in map(parts, name))
+    out = re.sub(r"lr|l(?=[aeiouwy])", lambda m: "ll" if m[0] == "lr" else "r", out)  # 설란 is Seollan, 별이 Byeori
+    return out[:1].upper() + out[1:]
+
+
 def ends(text: str) -> int | None:
     """What the word ends in when it is said, `None` for a word that is not written in Korean. What stands in brackets is not said. Letters
     that are said one by one and numbers go by their Korean names: UFO가, 3을."""

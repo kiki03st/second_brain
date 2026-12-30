@@ -184,12 +184,13 @@ def weighed(memory: Memory, object: int, cut: Collection[str] = ()) -> Callable[
     return lambda t: math.prod(of(memory, object, t) ** (count / sum(n for _, n in parts)) for of, count in parts)
 
 
-def why(memory: Memory, object: int, thing: int, way: str = "") -> list[Reason]:
-    """Everything that speaks for the idea. First what belongs to the way it was found, then texts, people, looks and traits."""
+def why(memory: Memory, object: int, thing: int, way: str = "", others: bool = True) -> list[Reason]:
+    """Everything that speaks for the idea. First what belongs to the way it was found, then texts, people, looks and traits. What is told of
+    others that are like the object takes longest to find."""
     out = [Reason("broad", None, n)] if way == "broad" and (n := broad(memory, object).get(thing)) else []
     for own, kind, source in (("text", "like", "text"), ("told", "people", "people")):
         out += [Reason(own, None, n)] if (n := memory.served(source, object).get(thing)) else []
-        gave = {x: w * math.log1p(k) for x, w in likest(memory, object, source).items() if (k := memory.served(source, x).get(thing))}
+        gave = {x: w * math.log1p(k) for x, w in likest(memory, object, source).items() if (k := memory.served(source, x).get(thing))} if others else {}
         if gave:
             best = max(gave, key=lambda x: (gave[x], -x))
             out.append(Reason(kind, best, memory.served(source, best)[thing]))

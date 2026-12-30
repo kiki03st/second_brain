@@ -33,6 +33,9 @@ THESE = re.compile(r"(?:^|(?<= ))(?:이|그|저|위|위의) (?=(?:두|세|네|�
 FILLING = re.compile(r"^(?:다음|아래|주어진|세|네|두|다섯|여섯|\d+|모두|전부|다|함께|같이|꼭|반드시|각각|그리고|낱말|단어|키워드)(?: ?(?:가지|개))?(?:들)?(?:이|가|을|를|은|는|으로|로|의|도)?$")  # around the words of a list
 
 
+OBJECT = re.compile(r"^(?:[^,]+, )?((?:\S+ )??(?!(?:가을|마을|노을) )\S+[을를]) \S.*$")  # what is spoken of, and what it is to be is another thing: 얼음컵을 화분으로
+
+
 def readings(text: str) -> Iterator[tuple[str, list[str]]]:
     """The kinds it may be of and what it is asked about, one word, several, or the whole sentence, the likeliest first."""
     if TALES.search(text) and len(quoted := QUOTED.findall(text)) > 1:  # '책', '강', '직원'을 넣어 짧은 이야기를
@@ -43,14 +46,16 @@ def readings(text: str) -> Iterator[tuple[str, list[str]]]:
         if m := way.search(plain):
             got = m.groupdict()
             if got.get("list"):
-                words = re.split(r"[,\s|]+", got["list"] if kind == "tune" else re.sub(f"[{AROUND.strip()}]", "", got["list"]))
+                words = re.split(r"[,\s|]+" if kind == "tune" else r"[,.·/\s|]+", got["list"] if kind == "tune" else re.sub(f"[{AROUND.strip()}]", "", got["list"]))
                 words = [w for w in words if w and (kind == "tune" or w.lower() not in LITTLE and not FILLING.match(w))]
                 if words:
                     yield kind, words
+            elif got.get("as"):
+                yield kind, [got["x"].strip(AROUND), got["as"].strip(AROUND)]
             elif got.get("of"):
                 yield from ((kind, [x]) for x in topics(got["of"], text))
             else:
-                yield kind, [got["x"].strip(AROUND)] if got.get("x") else [text]
+                yield kind, [OBJECT.sub(r"\1", got["x"].strip(AROUND))] if got.get("x") else [text]
 
 
 def topics(said: str, text: str) -> Iterator[str]:
@@ -95,5 +100,5 @@ def names(word: str) -> list[str]:
     parts = word.split()
     rests = [" ".join(parts[n:]) for n in range(len(parts))]
     if re.search("[가-힣]", word):
-        return [name for rest in rests for name in (rest, *(rest.removesuffix(p) for p in PARTICLES if rest.endswith(p) and len(rest) > len(p)))]
+        return [name for rest in rests for name in (rest, *(rest.removesuffix(p) for p in PARTICLES if rest.endswith(p) and len(rest) > len(p) and not (p == "로" and rest.endswith("으로"))))]
     return rests

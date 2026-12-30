@@ -11,6 +11,7 @@ from collections.abc import Iterator, Sequence
 from functools import lru_cache
 
 from brain.calc.creative.forms import ONE, VERB, an, did, does, doing, many
+from brain.calc.creative.hangul import romanized
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, LISTS, PERSONS, UNSAID, singulars, tokens
 
@@ -29,6 +30,7 @@ def named(key: str) -> tuple[str, ...]:
 STUFFS, TWINS, COUNTED, SINGLE = (frozenset(named(k)) for k in ("stuffs", "twins", "counted", "single"))
 NO_ANIMALS, NO_PROPS, NO_TRADES, UNSEEN, HARM, BUSY = (frozenset(named(k)) for k in ("no_animals", "no_props", "no_trades", "unseen", "harm", "busy"))
 BUILT = frozenset(named("buildings"))
+CALLED = {name: romanized(name) for name in named("korean_names")} | dict(pair.split("=") for pair in named("foreign_names"))  # first names in Latin letters
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}
 PIECES = frozenset(("glass", "light", "iron"))  # stuffs that are one thing in a longer name: a wine glass, a traffic light
 THE = frozenset("a an the this that these those some every each".split()) | {*OWN.values(), "its"}  # what follows is a noun, or leads to one
@@ -285,8 +287,8 @@ def shape(text: str) -> str:
 
 
 def owner(text: str) -> str:
-    """Whose the things are that the beginning tells of."""
-    return next((OWN[w] for w in reversed(tokens(text)) if w in OWN), "the")
+    """Whose the things are that the beginning tells of. Of somebody known by name nothing says what else to call them than "they"."""
+    return next((OWN[w] for w in reversed(tokens(text)) if w in OWN), "their" if any(w in CALLED.values() for w in re.findall(r"[A-Z][a-z]+", text)) else "the")
 
 
 def kin(text: str) -> str:
