@@ -16,7 +16,7 @@ from functools import lru_cache
 from brain.calc.creative import uses
 from brain.calc.creative.forms import VERB, an, doing
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.stage import HARM, THE, countable, counted, known, more, named, noun, one, plain, props, root, some
+from brain.calc.creative.stage import BODY, FOOD, HARM, PLACE, THE, TIME, countable, counted, known, more, named, noun, plain, props, root, some
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID, tokens
 
 KIN = 0.72  # what is so near in meaning and of the same kind is needed for the same: a bike for a bicycle
@@ -24,6 +24,9 @@ MANY = 24  # so many purposes of a thing come to mind
 HANDLED = ("eat", "drink", "wear", "drive", "ride", "play", "read", "watch", "use")  # what one does with a thing first of all, else one uses it
 DUMMY = frozenset("user person people item object thing something someone somebody anything everything indoors outdoors".split())  # nobody would say so of what they do
 ASIDE = frozenset("what which that who how when where if etc eg other others up/down and/or".split())  # these begin a remark on what is done with it
+ACT = 4  # WordNet's field of what is done, games among them
+WITH_IT = frozenset("in on upon with from at by inside under".split())  # "swim in" is said of the lake
+TOWARDS = frozenset("go talk listen speak travel come belong stick point return write sing add like want try learn help".split())  # these are said with "to"
 SAME = 4  # so many of them may begin with the same verb: soap is there to wash the dishes, the feet, clothes and cars
 FRAMED = 3  # in so many ways it is said that one can no longer do so
 SAID = 3  # so many tell of it, and it is sure
@@ -32,7 +35,12 @@ FAR = 0.15  # what is no nearer to it in meaning is a purpose of something else 
 SMALL = 0.25  # what stands in for a thing has to be so near in meaning
 ALIKE = 0.85  # what is told of the deed done to a thing of the same sort counts so much
 WHICH = THE | frozenset("this that these those each every one no any some another what which".split())
-BARE = frozenset("home school work bed church town class college jail court lunch dinner breakfast supper help trouble place attention care part time advantage".split())  # these are said without "the"
+LITTLE = frozenset("look get put take keep go come be see hold have make give place lay turn use set stay let".split())  # these say little without what comes after them
+ASTRAY = frozenset("out off up down in on into over away back forth together or and quit quickly faster slowly".split())
+WORLDLY = frozenset("air water rain snow sun wind fire ice sand dust dirt mud smoke steam foot feet heat cold light dark music".split())  # "keep rain off"
+SIDES = frozenset("top bottom side end front back middle edge rest passage force center inside outside surface past future".split())  # there is one of it of what it is of
+NOT_ONE = ("ion", "ment", "ness", "ity", "ance", "ence", "ing", "ics", "side", "ff")  # words that end so are said without an article more often than not, "erosion", "reading", "inside"
+BARE = frozenset("home school work bed church town class college jail court lunch dinner breakfast supper help trouble place attention care part time advantage track pace shape sight hold fun space room".split())  # these are said without "the"
 ONE_OF = re.compile(r"\ban? (\w+)")
 KINDRED = 4  # a deed that begins with the same letters as a thing and is near to it in meaning is what one does with it
 ALSO = 0.55  # a verb so near in meaning to another is served by the same things
@@ -97,17 +105,18 @@ def told(memory: Memory, phrase: str) -> str | None:
     if verb is None or len(words) < 2 or len(words) > 5:
         return None
     does = memory.texts[verb]
+    if words[0] != does and words[0].endswith("s") or words[1] == "to" and does not in TOWARDS:  # "ducks to swim in", "place to swim"
+        return None
+    if words[-1] in WITH_IT and does in memory.deeds("alone", ""):  # "swim in": what one does with it, or there
+        return told(memory, " ".join(words[:-1])) if len(words) > 2 else does if does not in UNSAID | HARM | LITTLE else None
     if memory.noun[verb] > 0.6 and words[0] == does or does not in VERB.values() and not memory.deeds("doer", does) and not memory.deeds("taker", does) and does not in memory.deeds("alone", ""):
         return None
-    if ASIDE & set(words) or any(before == "and" and w.endswith("ing") for before, w in zip(words, words[1:])) or not all(w in memory.ids or w in GRAMMAR or w in THEIRS.values() or root(memory, w) is not None for w in words):
+    if ASIDE & set(words) or any(before in ("and", "or") and (w.endswith("ing") or w == "to") for before, w in zip(words, words[1:])) or not all(w in memory.ids or w in GRAMMAR or w in THEIRS.values() or root(memory, w) is not None for w in words):
         return None
     names = {memory.texts[i] for w in words if w not in GRAMMAR for i in (noun(memory, w), root(memory, w)) if i is not None}
-    if not (UNSAID | PERSONS | PEOPLES | HARM | DUMMY).isdisjoint(names | {*words, does}) or words[-1] in ("a", "the", "their", "to", "of", "and"):
+    if not (UNSAID | PERSONS | PEOPLES | HARM | DUMMY).isdisjoint(names | {*words, does}) or words[-1] in WITH_IT | {"a", "an", "the", "their", "to", "of", "and", "through", "into", "for", "about"}:
         return None
-    last = memory.ids.get(words[-1])  # "tell story" is how the source writes "tell a story"
-    if last is not None and words[-2] not in GRAMMAR | {"their"} and len(words) == 2 and memory.noun[last] > 0.7 and countable(memory, last) == "one" and memory.conc[last] > 0:
-        words[-1] = one(memory, last)
-    return " ".join([does, *words[1:]])
+    return full(memory, " ".join([does, *words[1:]]))
 
 
 def handled(memory: Memory, thing: int, them: str) -> str:
@@ -124,15 +133,13 @@ def purposes(memory: Memory, thing: int, deed: int | None = None) -> tuple[Purpo
     text = memory.texts[thing]
     for alike, i in kin(memory, thing):
         for act, n in memory.deeds("needs", memory.texts[i]).items():
-            found[act] = max(found.get(act, 0.0), alike * min(1.0, n / SAID))
+            found[full(memory, act)] = max(found.get(full(memory, act), 0.0), alike * min(1.0, n / SAID))
     for phrase in memory.uses(thing) if thing in memory.things else ():
         if act := told(memory, phrase):
             found[act] = max(found.get(act, 0.0), 2 / SAID)
     if deed is not None:
-        for act, n in memory.deeds("needs", memory.texts[deed]).items():
-            found[act] = max(found.get(act, 0.0), min(1.0, n / SAID))
-        for act, n in memory.deeds("aims", memory.texts[deed]).items():
-            found[act] = max(found.get(act, 0.0), min(1.0, n / SAID))
+        for act, n in (*memory.deeds("needs", memory.texts[deed]).items(), *memory.deeds("aims", memory.texts[deed]).items()):
+            found[full(memory, act)] = max(found.get(full(memory, act), 0.0), min(1.0, n / SAID))
     rows = (Purpose(act, said, max(close(memory, i, act) for i in {thing, deed} - {None})) for act, said in found.items() if text not in act.split())
     rows = (p for p in rows if p.said == 1 or p.near > FAR)  # the bridge that holds dentures is another
     best: dict[str, Purpose] = {}
@@ -219,20 +226,36 @@ def shared(memory: Memory, kind: str) -> dict[str, float]:
     return {what: 1.0 - math.log(n) / math.log(of) for told in (f"select b, count(*) {mine} group by b", of_any) for what, n in memory.db.execute(told, (kind,))}
 
 
-@lru_cache(maxsize=8192)
-def bare(memory: Memory, act: str) -> bool:
-    """Is there one of something in it without saying which, "buy new cup"? "Go to school" and "travel by car" are said so."""
-    words = act.split()
+def missing(memory: Memory, words: list[str]) -> tuple[int, int] | None:
+    """Where one of something is named without saying which, "buy new cup": before which word that is missing, and what is named. "Go to school" and
+    "travel by car" are said so."""
     for k, w in enumerate(words[1:], 1):
-        if w in GRAMMAR or w in BARE or words[k - 1] == "by" or words[k + 1 : k + 2] and (n := noun(memory, words[k + 1])) is not None and memory.noun[n] > 0.6 and words[k + 1] not in GRAMMAR:
+        if w in GRAMMAR or w in BARE or words[k - 1] == "by" or w.endswith(NOT_ONE) or words[0] in ("play", "dance") and k == 1 and (w.endswith("ball") or (g := noun(memory, w)) is not None and memory.cat[g] == ACT) or words[k + 1 : k + 2] and (n := noun(memory, words[k + 1])) is not None and memory.noun[n] > 0.6 and words[k + 1] not in GRAMMAR:
             continue
         i = noun(memory, w)
-        if i is None or memory.noun[i] < 0.6 or memory.texts[i] != w or memory.conc[i] < 3.5 or countable(memory, i) != "one":
+        if i is None or memory.noun[i] < 0.6 or memory.texts[i] != w or memory.conc[i] < 3.5 or countable(memory, i) != "one" or memory.cat[i] in (FOOD, TIME) or w in WORLDLY:
+            continue
+        if words[k + 1 : k + 2] and words[k + 1] not in GRAMMAR and memory.find(words[k + 1]) is not None and words[k + 1].endswith("s"):  # "crossword puzzles"
             continue
         start = next((n for n in range(k - 1, -1, -1) if words[n] in GRAMMAR or not n), 0)  # the last small word before it, or the verb
-        if words[start] not in WHICH and not any(x.endswith("'s") for x in words[start:k]):
-            return True
-    return False
+        if words[start] not in WHICH and words[max(0, start - 1)] not in ("lots", "kinds", "plenty", "pair", "type", "kind") and not any(x.endswith("'s") for x in words[start:k]):
+            return start + 1, i
+    return None
+
+
+@lru_cache(maxsize=8192)
+def full(memory: Memory, act: str) -> str:
+    """A deed told in shorthand, "sweeten cup of tea", "keep head dry", as one says it."""
+    words = act.split()
+    for _ in range(3):
+        if (found := missing(memory, words)) is None:
+            break
+        k, i = found
+        at = words.index(memory.texts[i], k)
+        parts = [j for j in range(k, at) if words[j] in ASTRAY]  # "lock out outside world": what belongs to the verb stays there
+        k = parts[-1] + 1 if parts else k
+        words.insert(k, "their" if memory.cat[i] == BODY or memory.texts[i] == "body" else "the" if memory.texts[i] in SIDES or memory.texts[i] in named("lone") or memory.cat[i] == PLACE else an(words[k]).split(" ")[0])
+    return " ".join(words)
 
 
 def of_sort(verb: str, field: int) -> str:
@@ -255,8 +278,9 @@ def beside(memory: Memory, kind: str, verb: str, what: str = "") -> tuple[Beside
             if "#" in act:  # the thing itself, whatever it was where they told of it
                 belongs, act = told[act], ONE_OF.sub(lambda m: an(m[1]), act.replace("#s", more(memory, x)).replace("#", memory.texts[x]))
                 moved[act] = max(moved.get(act, 0.0), belongs)
-            if not again(act) and not bare(memory, act) and (share == 1.0 or not any(i is not None and memory.texts[i] in other for i in nouns(act.partition(" ")[2]))):
-                got[act] = max(got.get(act, 0.0), share * min(1.0, n / SAID))
+            if not again(act) and (share == 1.0 or not any(i is not None and memory.texts[i] in other for i in nouns(act.partition(" ")[2]))):
+                moved[full(memory, act)] = max(moved.get(full(memory, act), 0.0), own(act))
+                got[full(memory, act)] = max(got.get(full(memory, act), 0.0), share * min(1.0, n / SAID))
     to = tuple(i for i in (memory.ids.get(verb), *its) if i is not None)
     rows = (Beside(act, said, max((close(memory, i, act) for i in to), default=0.0), own(act)) for act, said in got.items() if own(act) > ITS_OWN)
     return tuple(sorted(rows, key=lambda r: (-r.sure, r.act)))[:MANY]

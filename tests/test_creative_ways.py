@@ -12,12 +12,12 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import count_needs
 
-from brain.calc.creative import kinds, needed, stage, ways
+from brain.calc.creative import kinds, needed, stage, suppose, ways, whatif
 from brain.calc.creative.memory import Memory
 
 KNOWN = [  # what people need things for, do something for, and do before and after it
     ("needs", "umbrella", "walk in the desert", 3), ("needs", "bicycle", "ride to the castle", 3), ("aims", "howl", "steal honey", 3), ("then", "howl", "sleep in the closet", 3), ("led", "howl", "open the closet", 3),
-    ("leisure", "", "ride a bicycle", 3), ("lack", "sleep", "nightmare", 0.5), ("does", "cat", "howl", 5),
+    ("alone", "", "sleep", 5), ("leisure", "", "ride a bicycle", 3), ("lack", "sleep", "nightmare", 0.5), ("does", "cat", "howl", 5),
 ]
 SLOTS = {  # what the frames of each table may ask for
     "if_only": {"new_them", "act", "doing", "who"}, "if_only_food": {"new_them"}, "if_no_other": {"them", "act"}, "if_together": {"act", "doing", "who", "did"}, "if_loud": set(), "if_shaking": set(), "if_still": set(),
@@ -26,6 +26,9 @@ SLOTS = {  # what the frames of each table may ask for
     "if_up_price": {"them", "one", "use", "single"}, "if_down_price": {"them"}, "if_up_pay": set(), "if_up_pay_other": {"other"}, "if_down_pay": set(), "if_up_life": set(), "if_up_life_other": {"other"},
     "if_down_life": set(), "if_up_free": set(), "if_up_free_other": {"other"}, "if_down_free": set(), "if_up_thing": {"them"}, "if_down_thing": {"them"}, "if_up_people": set(), "if_down_people": set(),
     "if_missed": {"act", "doing", "them"}, "if_lacking": {"effect"}, "if_spared": {"act", "other"},
+    "if_endless": {"doing"}, "if_endless_nonstop": {"doing"}, "if_endless_daily": {"doing"}, "if_endless_weather": {"it"}, "if_endless_goods": {"them"}, "if_shared": {"it", "them", "other", "own"},
+    "if_shared_name": set(), "if_shared_face": set(), "if_shared_birthday": set(), "if_second": {"it"}, "if_second_sun": set(), "if_second_moon": set(), "if_must": {"act", "doing"}, "if_whenever": {"act", "doing"},
+    "if_only_do": {"other", "other_doing"}, "if_ageless": set(), "if_free": {"them"}, "if_one_only": set(), "if_time_stops": set(), "if_night_is_day": set(),
 }
 
 
@@ -53,6 +56,13 @@ def made(world, kind, cue, seeds=(1,)):
     ("What if cats ruled the castle?", "ruled", "cat", "", "castle", None), ("What if hotels were run by cats?", "ruled", "cat", "", "hotel", None), ("What if elephants took over the castles?", "ruled", "elephant", "", "castle", None),
     ("What if nightmares could be folded?", "possible", None, "fold", "nightmare", None), ("What if aliens moved in next door?", "there", None, "", "alien", None), ("What if aliens really existed?", "there", None, "", "alien", None),
     ("What if the price of honey doubled?", "up", None, "", "honey", None), ("What if honey were twice as expensive?", "up", None, "", "honey", None), ("What if honey cost only half as much?", "down", None, "", "honey", None),
+    ("What if honey cost as much as castles?", "up", None, "", "honey", None), ("What if honey cost nothing?", "free", None, "", "honey", None),
+    ("What if cats howled all night long?", "endless", "cat", "howl", None, None), ("What if the cat never stopped howling?", "endless", "cat", "howl", None, None), ("What if people rode bicycles every day?", "endless", None, "ride", None, None),
+    ("What if the nightmare never ended?", "endless", None, "", "nightmare", None), ("What if everybody had the same umbrella?", "shared", None, "", "umbrella", None), ("What if there were two moons?", "second", None, "", "moon", None), ("What if there were a second moon in the sky?", "second", None, "", "moon", None),
+    ("What if we had to open every closet ourselves?", "must", None, "open", None, None), ("What if it were compulsory to fold a shirt?", "must", None, "fold", None, None), ("What if the candle glowed every time somebody whispered?", "whenever", None, "whisper", None, None),
+    ("What if umbrellas howled when they were folded?", "whenever", None, "fold", "umbrella", None), ("What if every whisper turned a candle green?", "whenever", None, "whisper", None, None), ("What if people never got old?", "ageless", None, "", None, None),
+    ("What if aliens could only whisper?", "only_do", "alien", "whisper", None, None), ("What if people could only whisper?", "only_do", None, "whisper", None, None), ("What if cats could howl only backwards?", "manner", "cat", "howl", None, None), ("What if one could open the closet only once a year?", "manner", None, "open", None, None),
+    ("What if there were only one castle in the world?", "one_only", None, "", "castle", None), ("What if time stopped for an hour every day?", "time_stops", None, "", None, None), ("What if day and night switched places?", "night_is_day", None, "", None, None),
     ("What if people lived twice as long?", "up", None, "", None, None), ("What if we lived for a thousand years?", "up", None, "", None, None), ("What if the number of cats tripled?", "up", None, "", "cat", None),
 ])
 def test_what_is_done_in_another_way(world, asked, how, who, verb, what, other):
@@ -76,6 +86,40 @@ def test_of_what_there_is_more(world, asked, act):
 # ---- what follows
 
 
+@pytest.mark.parametrize("asked, plain", [
+    ("What if the river dried up?", "What if the river disappeared?"), ("What if the river ran dry for a week?", "What if the river disappeared?"), ("What if the moon went out tomorrow?", "What if the moon disappeared?"),
+    ("What if we went out every night?", None), ("What if candles had feelings?", "What if candles were alive?"), ("What if you woke up as a cat?", "What if you were a cat?"), ("What if you turned into a moth?", "What if you were a moth?"),
+    ("What if we swapped cats and kings?", "What if cats and kings switched places?"), ("What if love were weaker?", "What if love were cut in half?"), ("What if we ran out of honey?", None), ("What if the cat had a bicycle?", None),
+])
+def test_other_words_for_the_same_are_read_alike(asked, plain):
+    assert whatif.plainly(asked) == (plain or asked)
+
+
+def test_who_does_something_new_is_named_or_the_question_is_not_read(world):
+    new = lambda asked: suppose.read(world, asked)
+    assert new("What if umbrellas howled at you?").act == "howl at people" and world.texts[new("What if umbrellas howled at you?").who] == "umbrella" and new("What if you opened your closet?").act == "open their closet"
+    assert new("What if love opened the closet?").who == world.ids["love"] and new("What if whatever opened the closet?") is None
+
+
+def test_what_can_never_be_done_is_missed_not_the_thing(world):
+    assert world.texts[whatif.topic(world, "What if umbrellas could never be folded?")] in ("folding", "fold")
+
+
+@pytest.mark.parametrize("phrase, act", [
+    ("floating in", None), ("sleep in", "sleep"), ("cats to sleep in", None), ("sleep on a boat", "sleep on a boat"), ("open closet", "open a closet"), ("fold shirt", "fold a shirt"), ("fold shirt in bin", "fold a shirt in a bin"),
+])
+def test_uses_told_in_shorthand_are_said_in_full(world, phrase, act):
+    assert needed.told(world, phrase) == act
+
+
+@pytest.mark.parametrize("table, slots", [("manner", {"who", "act", "doing", "them"}), ("acts", {"who", "name"})])
+def test_what_follows_by_the_manner_or_the_kind_of_deed_has_only_places_that_are_filled(table, slots):
+    for name, of in stage.NAMES[table].items():
+        frames = [f.strip().split(": ", 1) for f in of["said"].split(";")]
+        assert all(len(f) == 2 for f in frames) and len({way for way, _ in frames}) == len(frames), name
+        assert set(re.findall(r"\{(\w+)\}", of["said"])) <= slots and of["of"].split(), name
+
+
 @pytest.mark.parametrize("key", [*SLOTS])
 def test_every_frame_asks_only_for_what_there_is(key):
     frames = ways.said(key)
@@ -97,6 +141,24 @@ def test_all_do_it_at_once(world):
     got = made(world, "whatif", "What if everybody howled at the same time?")
     assert "all the windows would break" in got["windows"] and "a clock would tell everybody when to howl" in got["the sign"]
     assert got["then all"] == {"then everybody would sleep in the closet at the same time, too"} and "quake" not in got
+
+
+def test_what_never_ends_is_a_holiday_when_it_does(world):
+    cats, dream = made(world, "whatif", "What if cats howled all night long?"), made(world, "whatif", "What if the nightmare never ended?")
+    assert "a day without howling would be a national holiday" in cats["day off"] and "one would hear it on the moon" in cats["on the moon"]
+    assert f"a day without {stage.more(world, world.ids['nightmare'])} would be a national holiday" in dream["day off"]
+    assert "nobody would need a calendar" in made(world, "whatif", "What if people rode bicycles every day?")["calendar"]
+
+
+def test_what_all_have_alike_and_what_there_is_twice(world):
+    same, two = made(world, "whatif", "What if everybody had the same umbrellas?"), made(world, "whatif", "What if there were two moons?")
+    assert "nobody could be told by umbrellas any more" in same["tell apart"] and "people would secretly dream of umbrellas of their own" in same["of their own"]
+    assert "people would vote on a name for the new moon" in two["a name"] and "every country would race to the second moon" in two["second flag"]
+
+
+def test_what_one_must_do_is_no_fun_and_what_shows_a_deed_is_talked_about(world):
+    must, when = made(world, "whatif", "What if everybody had to fold a shirt?"), made(world, "whatif", "What if the candle glowed every time somebody whispered?")
+    assert "nobody would fold a shirt for fun any more" in must["no fun"] and "nobody would whisper in public any more" in when["in public"]
 
 
 def test_what_takes_the_place_of_something_is_needed_for_the_same(world):
@@ -153,8 +215,10 @@ def test_what_goes_with_every_deed_says_nothing_of_this_one(world_file, alter):
 
 
 def test_who_can_do_something_new_does_it_for_something(world):
-    got = made(world, "whatif", "What if cats could howl?")
-    assert "cats would howl to steal honey" in got["what for"] and "after howling, cats would sleep in the closet" in got["afterwards"]
+    got = made(world, "whatif", "What if everybody could howl?")
+    assert "people would howl to steal honey" in got["what for"] and "after howling, people would sleep in the closet" in got["afterwards"]
+    cats = made(world, "whatif", "What if umbrellas could whisper?")
+    assert "what for" not in cats and "nobody would tell a secret in front of umbrellas any more" in cats["secrets"]
     assert "nobody would buy bicycles any more" in made(world, "whatif", "What if everybody could ride to the castle?")["no need"]
 
 

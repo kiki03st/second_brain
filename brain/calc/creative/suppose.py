@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from brain.calc.creative import needed, uses
 from brain.calc.creative.forms import DID, VERB, doing, many
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.stage import FOOD, acts, animals, around, big, cast, countable, counted, far, heads, known, more, named, one, plain, root, some, tied, with_it, workers
+from brain.calc.creative.stage import FOOD, NAMES, acts, animals, around, big, cast, countable, counted, far, heads, known, more, named, noun, one, plain, root, some, tied, with_it, workers
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, tokens
 
@@ -27,6 +27,7 @@ LESS = frozenset(  # one of them is in every loss
 WHERE = frozenset("in on at under over through into".split())  # an act with one of them is somewhere already
 IF_CAN = tuple(tuple(f.split(": ", 1)) for f in named("if_can"))  # what follows where somebody can do something: its name, what is said
 A_NOUN = frozenset("a an the my your our his her their its this that of in on at with no some".split())  # what follows one of them is no verb
+THEIRS = {"my": "their", "our": "their", "your": "their", "myself": "themselves", "ourselves": "themselves", "yourself": "themselves", "yourselves": "themselves", "me": "them", "us": "them", "you": "them"}
 JUST = frozenset("suddenly all also now ever really just always only".split())
 ALL_DAY = re.compile(r"\b(all (?:the )?(?:day|night|week|month|year|morning|afternoon|evening|spring|summer|autumn|winter|weekend|time)\b(?: long)?)")
 WHEN = re.compile(rf"{ALL_DAY.pattern}|\b(?:every|each|at night|at noon|at midnight|forever|for a|for the|in the (?:morning|afternoon|evening)|once|twice)\b")
@@ -77,6 +78,13 @@ def read(memory: Memory, text: str) -> New | None:
     def first(part: str) -> int | None:
         return next((i for i in heads(memory, part) if memory.texts[i] not in PERSONS), None)
 
+    def doer(part: str) -> tuple[bool, int | None]:
+        """Is it told who does it, and who: nobody in particular is None."""
+        who = last(part)
+        if who is None and FOLK.isdisjoint(tokens(part)):  # the wind
+            who = next((i for w in reversed(tokens(part)) if w not in GRAMMAR and w not in PERSONS and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5), None)
+        return who is not None or not FOLK.isdisjoint(tokens(part)), who
+
     def of(who: int | None, got: int | None, words: str) -> New | None:
         several = got is not None and not re.search(rf"\b{re.escape(memory.texts[got])}\b", words)
         return New("has", who, got, several=several, folk=who is None and not FOLK.isdisjoint(tokens(words))) if got is not None and memory.conc[got] > 4.2 else None
@@ -85,7 +93,8 @@ def read(memory: Memory, text: str) -> New | None:
         x, stuff = last(text[: m.start()]), next((memory.ids[w] for w in tokens(text[m.end():]) if w in memory.ids and w not in GRAMMAR), None)
         return New("made", x, stuff) if x is not None and stuff is not None and x != stuff else None
     if (m := CAN.search(text)) and (act := done(memory, text[m.end():])) and not act[0].startswith("have "):
-        return New("can", last(text[: m.start()]), act[1], act[0])
+        there, who = doer(text[: m.start()])
+        return New("can", who, act[1], theirs(act[0], who is not None)) if there else None
     if m := THERE.search(text):
         return of(None, first(text[m.end():]), text)
     if (m := FALLS.search(text)) and (falls := root(memory, m[1])) is not None:
@@ -102,9 +111,14 @@ def read(memory: Memory, text: str) -> New | None:
         verb = root(memory, w)
         as_before = DID.get(w) == w and memory.noun[verb] < 0.5 and words[k - 1] not in A_NOUN if verb is not None else False  # "people read books"
         if verb is not None and (w in VERB or w.endswith("ed") and memory.texts[verb] != w or as_before):
-            act = done(memory, " ".join([memory.texts[verb], *words[k + 1:]]))
-            return New("can", last(" ".join(words[:k])), act[1], act[0]) if act else None
+            act, (there, who) = done(memory, " ".join([memory.texts[verb], *words[k + 1:]])), doer(" ".join(words[:k]))
+            return New("can", who, act[1], theirs(act[0], who is not None)) if act and there else None
     return None
+
+
+def theirs(act: str, thing: bool) -> str:
+    """A deed as said of others: "talk to your younger self" is "talk to their younger self", and an umbrella that follows you follows people."""
+    return " ".join("people" if thing and w in ("me", "us", "you") else THEIRS.get(w, w) for w in act.split())
 
 
 def done(memory: Memory, text: str) -> tuple[str, int] | None:
@@ -164,8 +178,12 @@ def able_to(memory: Memory, new: New, put: Callable[..., None], rng: random.Rand
     folk, act, (verb, _, rest) = new.who is None, new.act, new.act.partition(" ")
     if verb == "be":
         return
+    for of in NAMES["acts"].values() if not folk else ():
+        for frame in of["said"].split(";") if verb in of["of"].split() else ():
+            way, said_ = frame.strip().split(": ", 1)
+            put(way, said_.format(who=more(memory, new.who), name=memory.texts[new.who]), (new.who, new.what), 0.45)
     who, parts_ = "people" if folk else more(memory, new.who), lambda words: known(memory, [w for w in words.split() if w not in GRAMMAR])
-    for kind, way, words in ("aims", "what for", f"{who} would {act} to {{}}"), ("then", "afterwards", f"after {doing(act)}, {who} would {{}}"):
+    for kind, way, words in (("aims", "what for", f"{who} would {act} to {{}}"), ("then", "afterwards", f"after {doing(act)}, {who} would {{}}")) if folk else ():
         for b in needed.beside(memory, kind, verb, rest):
             put(way, words.format(b.act), parts_(b.act), 0.3 + 0.5 * b.sure, **b.clues)
     for sure, i in needed.takes(memory, verb, rest) if folk else ():

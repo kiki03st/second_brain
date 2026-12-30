@@ -350,7 +350,7 @@ def test_nobody_is_supposed_to_be_of_a_people_and_nothing_a_weapon(world, asked)
 
 def test_every_frame_of_what_is_something_else_is_filled():
     known = {"they", "them", "their", "are", "were", "one", "name", "q", "others", "other", "some", "time", "times", "things"}
-    of_ways = tuple("if_only if_no_other if_together if_loud if_shaking if_still if_runs if_instead if_ruled if_ruler if_possible if_kept if_traded if_there if_up if_down".split())  # `test_creative_ways.py` has these
+    of_ways = tuple("if_only if_no_other if_together if_loud if_shaking if_still if_runs if_instead if_ruled if_ruler if_possible if_kept if_traded if_there if_up if_down if_endless if_shared if_second if_must if_whenever if_ageless if_free if_one_only if_time_stops if_night_is_day".split())  # `test_creative_ways.py` has these
     others = {"if_gone", "if_scarce", "if_can", *needed.FRAMES, *(key for key in stage.NAMES if key.startswith(of_ways))}
     tables = [words for key in stage.NAMES if key.startswith("if_") and key not in others for _, words in were.frames(key)]
     tables += [words for at in stage.NAMES["there"].values() for key in ("folk", "said") for _, words in were.phrases(at[key])] + [w for at in stage.NAMES["there"].values() for w in at["things"].split("; ")]

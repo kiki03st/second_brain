@@ -436,6 +436,79 @@ empty houses: every second house would be empty; seats: everybody would get a se
 if_down_thing = """
 rarer: {them} would become rare; fight: people would fight over {them}; protected: {them} would be protected by law; counted: somebody would count {them} every evening; early birds: only early birds would get {them}
 """
+# what follows when {who} {act} without end, or day after day; {doing} is the noun for it
+if_endless = """
+day off: a day without {doing} would be a national holiday; not noticed: after a year nobody would notice it any more; five minutes: people would pay for five minutes without {doing}; doctors: doctors would prescribe a week without {doing};
+quiet island: somebody would get rich with an island without {doing}; grandparents: grandparents would tell of the days before all the {doing}; one word: the weather forecast would warn of still more {doing}
+"""
+if_endless_nonstop = "when it is over: the newspapers would write about it only when it is over; in turns: people would sleep in turns so that it goes on; worn out: after a month everybody would be too tired to go on"
+if_endless_daily = "calendar: nobody would need a calendar; every day the same: people would no longer know which day it is; bored: after a month children would beg for something else; special: it would no longer be anything special"
+# there is only one {it} for all
+if_one_only = """
+share: the whole world would have to share it; line: there would be a line around the world for it; guarded: it would be guarded day and night; no choice: nobody would ever have to choose again; no name: nobody would need a name for it any more; tired of it: after a year everybody would be tired of it;
+own it: whoever owns it would rule the world; second: people would secretly make a second one; quarrel: countries would quarrel about where it belongs; understand: everybody would know what one is talking about
+"""
+if_night_is_day = """
+breakfast: people would have breakfast in the moonlight; roosters: roosters would crow at midnight; owls: owls would need sunglasses; to school: children would walk to school with flashlights; sunburn: one would get a sunburn in bed; stars: everybody would know the stars by name; flowers: flowers would open at midnight; watchman: night watchmen would see the sun for the first time;
+picnic: people would have picnics under the stars; vampires: vampires would open the shops; curtains: everybody would need black curtains; sunglasses: people would wear sunglasses to bed; fireworks: there would be fireworks at lunch
+"""
+# time stands still for a while
+if_time_stops = """
+soup: the soup would never get cold; late: nobody would ever be late; race: a snail could win a race against a horse; not older: nobody would get older in between; clocks: clockmakers would take a vacation; kiss: a kiss would last as long as one likes; raindrops: one could walk between the raindrops; thieves: thieves would wait for just that moment;
+hummingbird: one could look at a hummingbird in peace; nap: everybody would take a nap without missing anything; toast: a falling piece of toast would never land on the butter; exam: students would look up the answers in the middle of the exam
+"""
+# and when it rains or snows without end, {it}
+if_endless_weather = """
+day without: a day without {it} would be a national holiday; forecast: the weather forecast would have only one word; blue sky: people would pay to look at a photo of a blue sky; grandparents: grandparents would tell children what the sun looked like; indoors: soccer would be played only in halls;
+lamps: people would sit in front of lamps instead of on the beach; small talk: people would have nothing left to complain about but the {it}; vacation: the only vacation people want would be a dry one; roofs: roofers would be the richest people in town; streets with a roof: every street would get a roof
+"""
+if_endless_goods = "own five: everybody would own five {them}; sold out: shops would run out of {them}; present: people would give each other {them} for every birthday"
+# what follows when all have the same {it}, {them}
+if_shared = """
+tell apart: nobody could be told by {it} any more; wrong one: people would take the wrong {it} home and never notice; one kind: shops would have only one shelf for {them}; black market: {other} would cost a fortune on the black market; envy: nobody would envy anybody for {it};
+of their own: people would secretly dream of {own}; marked: people would mark their {it} with a dot of paint; swap: people could swap {them} at any time; dull: talking about {them} would be the dullest thing in the world; first other: the first one with {other} would be on the front page
+"""
+if_shared_name = """
+turns around: one would call one person and the whole street would turn around; mail: letters would always come to the wrong house; numbers: people would be told apart by numbers; nicknames: everybody would need a nickname; teacher: a teacher would call one child and the whole class would stand up;
+easy: nobody would ever forget a name again; signature: anybody could sign for anybody; phone book: the phone book would be useless; tattoo: people would introduce themselves by their shoe size; baby: parents would no longer quarrel about the name of the baby
+"""
+if_shared_face = """
+mirror: nobody would need a mirror; police: the police would always catch the wrong person; one photo: one photo would do for all passports; hats: people would tell each other apart by their hats; wrong kiss: people would kiss the wrong person at the station; alibi: nobody would believe an alibi
+"""
+if_shared_birthday = """
+bakers: bakers would sleep for a whole year and then bake for one night; no cake left: nobody would be left to be a guest; candles: the candles would light up the whole sky; quiet year: the rest of the year would be very quiet; presents: shops would be empty a week before; nobody forgets: nobody would ever forget a birthday again
+"""
+# there is a second {it}, or more {them}
+if_second = """
+which one: every song would have to say which {it} it means; a name: people would vote on a name for the new {it}; the real one: people would argue about which {it} is the real one; spare: one {it} would be kept as a spare; turns: one {it} could rest while the other works; half as much: poets would have to write everything twice;
+jealous: the old {it} would be jealous of the new one; favorite: everybody would have a favorite {it}; new books: all the school books would have to be printed again; collision: some would be afraid that the two bump into each other
+"""
+if_second_sun = "no night: it would never get really dark; two shadows: everybody would have two shadows; sunburn: people would get sunburned on both sides at once; sunglasses: sunglasses would need four lenses; crops: farmers would harvest twice a year"
+if_second_moon = "bright night: nobody would need street lamps; tide: the sea would not know which moon to follow; wolves: wolves would howl twice as long; second flag: every country would race to the second moon"
+# all have to {act}; {doing} is the noun for it
+if_must = """
+check: the police would check who does not {act}; excuse: doctors would write letters that excuse one from {doing}; pay others: rich people would pay others to {act} for them; hide: some would hide in the woods so that they do not have to {act}; first lesson: children would learn {doing} before they learn to read;
+no fun: nobody would {act} for fun any more; proof: one would have to show a paper that says that one can {act}; excuses: there would be a book with the hundred best excuses for not {doing}; strike: people would go on strike against {doing}; proud: some would claim that they had always liked to {act}; machine: somebody would invent a machine that does it for them
+"""
+# it happens whenever somebody does it: {act}, {doing}
+if_whenever = """
+in public: nobody would {act} in public any more; on purpose: children would {act} on purpose just to see it; at once: teachers would know at once who has been {doing}; blame: everybody would say that it was somebody else; pills: one could buy pills against it; in the basement: people would go down to the basement to {act};
+contest: there would be a contest in {doing} without anybody noticing; detectives: detectives would only have to wait until it happens; actors: actors would have to learn to {act} without it; why: scientists would have to {act} all day to find out why it happens; used to: after a year nobody would be surprised any more
+"""
+# {who} can only {act}, and no longer {other}, {other_doing}
+if_only_do = """
+no other: nobody could {other} any more; in secret: some would learn {other_doing} in secret; old films: people would watch old films to see how others {other}; famous: whoever could still {other} would be famous; taught: grandparents would tell how they used to {other}
+"""
+# {who} grow no older
+if_ageless = """
+toys: toy shops would be the richest shops in town; school: school would never end; bedtime: nobody would be there to say that it is bedtime; tree houses: kings would live in tree houses instead of castles; same cake: every birthday cake would have the same number of candles; clothes: nobody would ever grow out of their shoes;
+kitchen: there would be spaghetti every day; serious work: nobody would know how to pay taxes; tall shelves: the top shelves would stay empty forever; patience: nobody would hear "you will understand when you are older" any more; babysitters: babysitters would have work forever
+"""
+# one no longer pays for {them}, {one}
+if_free = """
+lines: there would be long lines wherever {them} are; greedy: some would take home more {them} than they could ever use; no thieves: nobody would steal {them} any more; careless: people would throw {them} away after a day; present: {them} would no longer be a present; other work: whoever sells {them} would have to look for other work;
+share: nobody would have to share {them} any more; run out: by noon there would be no {them} left
+"""
 done_loud = "sneeze clap laugh shout scream sing cry cough snore yell roar bark howl whistle cheer applaud knock hiccup burp"
 done_shaking = "jump dance stamp hop run march fall skip leap stomp"
 done_still = "sleep nap rest dream doze meditate faint"
@@ -1419,3 +1492,58 @@ fault = "guilty ashamed regretful embarrassed"
 bad = "disappointed sad embarrassed frustrated"
 taken = "angry annoyed disappointed irritated"
 grave = "sad worried scared helpless hopeful"
+
+# ---- done only in one manner: {who} can {act} only so, {doing} is the noun for it
+[manner.backwards]
+of = "backwards backward in_reverse"
+said = "mirrors: everybody would need a mirror in front of their eyes; bumps: {who} would bump into each other all day; goodbye: one would see only where one has been; stiff neck: everybody would have a stiff neck; lights: the red lights would have to be in front; stairs: nobody would dare to take the stairs; race: in a race the last one would see all the others"
+[manner.sideways]
+of = "sideways to_the_side to_the_left to_the_right"
+said = "crabs: crabs would give lessons in {doing}; wide streets: all the streets would have to be wider; one way: whoever wants to go back would have to go around the world; doors: doors would have to be as wide as walls; dance: every street would look like a dance floor; dizzy: everybody would be dizzy by noon"
+[manner.circles]
+of = "in_circles in_a_circle around_in_circles in_spirals"
+said = "nowhere: nobody would ever arrive; dizzy: everybody would be dizzy by noon; round: all the streets would be round; merry-go-round: nobody would pay for a merry-go-round any more; late: everybody would have the same excuse for being late; middle: the best houses would stand in the middle"
+[manner.upside_down]
+of = "upside_down on_their_heads on_their_hands on_your_head on_your_hands on_their_head"
+said = "pockets: everything would fall out of the pockets; red heads: everybody would have a red face; shoes: people would wear shoes on their hands; bats: bats would laugh at everybody; ceiling: pictures would hang just above the floor; hats: hats would need a strap"
+[manner.night]
+of = "at_night by_night in_the_dark after_dark after_midnight during_the_night"
+said = "owls: owls would complain about the noise; lamps: lamps would be sold out; sleep by day: people would sleep through the day; moon: a full moon would be a holiday; yawning: everybody would yawn at work; curtains: people would need black curtains; stars: everybody would know the stars by name"
+[manner.one_leg]
+of = "on_one_leg on_one_foot with_one_leg by_hopping"
+said = "storks: storks would give lessons in {doing}; one shoe: shoes would be sold one by one; strong leg: everybody would have one very strong leg; ice: nobody would leave the house when it is icy; stairs: elevators would be everywhere; other leg: people would forget what the other leg is for"
+[manner.all_fours]
+of = "on_all_fours on_their_hands_and_knees on_hands_and_knees on_their_knees"
+said = "knees: trousers would have holes at the knees after a day; tables: tables would be as low as chairs; dogs: dogs would feel at home everywhere; view: nobody would see over a fence any more; gloves: one would need four shoes; ceilings: houses would be built half as high"
+[manner.rhymes]
+of = "in_rhymes in_rhyme in_verse in_verses in_poems in_poetry in_songs"
+said = "poets: poets would be the best lawyers; orange: nobody would order an orange; slow: every meeting would last twice as long; news: the news would sound like a nursery rhyme; quarrel: a quarrel would sound like a love song; dictionary: everybody would carry a dictionary of rhymes; silent: some would never say a word again"
+[manner.slow]
+of = "in_slow_motion slowly very_slowly at_a_snails_pace step_by_step"
+said = "snails: snails would win a race for the first time; lunch: lunch would last until dinner; early: one would have to leave for work the night before; thieves: the police would catch every thief by walking; films: films would last a week; calm: nobody would be stressed any more"
+[manner.water]
+of = "underwater under_water in_water in_the_water in_the_sea in_the_ocean"
+said = "breath: everybody could hold their breath for ten minutes; fish: fish would complain about the crowd; towels: towels would never be dry; wrinkled: everybody would have wrinkled fingers; goggles: goggles would be worn at weddings; desert: nobody would live in the desert any more"
+[manner.blind]
+of = "with_their_eyes_closed with_eyes_closed with_closed_eyes blindfolded with_your_eyes_closed with_our_eyes_closed"
+said = "bumps: {who} would bump into each other all day; ears: people would learn to see with their ears; bats: bats would give lessons; pillows: the streets would be lined with pillows; painters: painters would paint by smell; surprise: everything would be a surprise"
+[manner.once]
+of = "once once_a_year once_a_month once_in_their_life once_in_a_lifetime once_a_week once_a_day once_in_their_lives one_time once_in_our_life"
+said = "save it: people would save it for a very special day; practice: people would practice for years without really daring to {act}; remember: everybody would remember to the end of their life how it was to {act}; wasted: some would be angry for the rest of their life that they wasted it; sell: some would sell their turn for a fortune; witnesses: whole families would come to watch somebody {act}; never dared: many would never dare to {act} at all"
+
+# ---- what follows when a thing or an animal can do what it never could, by the kind of deed; {who} are they, {name} is one of them
+[acts.flying]
+of = "fly float hover glide"
+said = "roofs: {who} would sleep on the roofs; umbrellas: people would carry umbrellas against {who}; fences: no fence would keep {who} in any more; airports: airports would have to close because of {who}; south: {who} would go south in the winter; crowd: birds would complain about the crowd up there; windows: {who} would look in at the windows of the tenth floor; nests: {who} would build nests in the trees"
+[acts.moving]
+of = "walk run move jump travel swim climb crawl roll wander march hop dance leave ski skate"
+said = "not there: in the morning {who} would never be where one left them; leash: people would take {who} for a walk on a leash; crossing: {who} would have to wait at the traffic light; warmer: {who} would move to where it is warmer; race: people would bet on {who} in races; tied down: one would have to tie {who} down at night; hide and seek: children would play hide and seek with {who}; run away: {who} would run away from whoever is not nice to them; visits: {who} would visit each other on Sundays; first steps: people would film the first steps of a young {name}"
+[acts.talking]
+of = "talk speak tell sing whisper answer chat gossip laugh complain shout argue lie"
+said = "secrets: nobody would tell a secret in front of {who} any more; witnesses: the police would question {who}; complain: {who} would complain about how people treat them; telephone: {who} would want telephones of their own; interview: there would be interviews with {who} in the newspaper; be quiet: people would ask {who} to be quiet at night; old stories: {who} would tell what they have seen; vote: {who} would want to vote; not alone: nobody would ever feel alone; sorry: people would have to say sorry to {who}; advice: {who} would give advice that nobody asked for"
+[acts.thinking]
+of = "think feel remember dream understand read learn know see hear smell love hate cry"
+said = "sorry: people would have to say sorry to {who}; bored: {who} would get bored; names: everybody would give a name to their {name}; plans: {who} would make plans behind our backs; day off: {who} would want a day off; favorite: {who} would have a favorite person; lawyers: {who} would hire lawyers; insulted: one could insult {who}; diary: {who} would keep a diary"
+[acts.working]
+of = "work cook clean drive build write paint vote teach play sew bake repair"
+said = "pay: {who} would want to be paid; break: {who} would want a break every hour; boss: somebody would have a {name} as a boss; strike: {who} would go on strike; lazy: people would become lazy; better at it: {who} would be better at it than people; union: {who} would found a union; retired: old {who} would want to retire"

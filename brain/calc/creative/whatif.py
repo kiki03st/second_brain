@@ -27,6 +27,15 @@ from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FEELING, FOOD, N
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
+AFTER_ALL = re.compile(r"\b(disappeared) (?:for (?:a|an|one|two|three|some) (?:day|week|month|year|hour|while|time)s?|tomorrow|tonight|today|overnight|everywhere|for good|for ever|forever|one (?:day|morning|night))(?=\W*$)")  # "for a week" is not what is gone
+VANISHED = re.compile(r"(?<!\bwe)(?<!\bthey)(?<!\byou)(?: (?:had|have|has|all|suddenly|just|simply|completely|finally))* (?:dried up|dried out|ran dry|evaporated|melted(?: away)?|went out|burned out|burnt out|burned down|burnt down|broke down|crashed|collapsed"
+                      r"|stopped working|ran out(?! of)|died out|went extinct|became extinct|went missing|(?:was|were|got) (?:destroyed|abolished|wiped out|used up|deleted|erased|taken away))(?= ?(?:$|[?.!,]| (?:one|tomorrow|tonight|today|forever|overnight|everywhere|for (?:good|a|ever))\b))")
+PLAINLY = ((VANISHED, " disappeared"), (AFTER_ALL, r"\1"),
+           (re.compile(r"\bif (?:we|you|people|they|somebody|someone|everybody|everyone) (?:swapped|switched|exchanged|reversed) (?:the )?(\w+) (?:and|with|for) (?:the )?(\w+)(?=\W*$)"), r"if \1 and \2 switched places"),
+           (re.compile(r"\bif (?:the )?(\w+) and (?:the )?(\w+) (?:were|was|got) (?:swapped|switched|exchanged|reversed)(?=\W*$)"), r"if \1 and \2 switched places"),
+           (re.compile(r"\b(?:were|was|became|got) (?:suddenly )?(?:weaker|only half as strong|less strong|half as strong)\b"), "were cut in half"),
+           (re.compile(r"\b(?:had|have|has) (?:real |human )?(?:feelings|emotions|a soul|souls|(?:a )?(?:life|lives|minds?|wills?) of (?:their|its) own)\b"), "were alive"),
+           (re.compile(r"\b(?:you|we|i) (?:suddenly )?(?:woke up (?:one morning )?(?:as|and were)|(?:were|was) (?:suddenly )?turned into|turned into|became|changed into) an?\b"), "you were a"))
 FELT = (9, 12, 26, 28)  # WordNet's fields of what one has without having it in one's hand: dreams, fear, sleep, weekends
 IF_GONE = tuple(tuple(f.split(": ", 1)) for f in named("if_gone"))  # what follows from any loss: its name, what is said
 IF_SCARCE = tuple(tuple(f.split(": ", 1)) for f in named("if_scarce"))  # and from there being less of it
@@ -119,8 +128,15 @@ def hangs(memory: Memory, thing: int) -> dict[int, tuple[float, float]]:
     return out
 
 
+def plainly(text: str) -> str:
+    """A supposition in other words that say the same: what dries up, goes out or breaks down is gone, what has feelings is alive, who wakes up as a cat is one."""
+    for words, plain_ in PLAINLY:
+        text = words.sub(plain_, text)
+    return text
+
+
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
-    out: list[Made] = []
+    out, text = [], plainly(text)
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
@@ -366,6 +382,8 @@ def topic(memory: Memory, text: str) -> int | None:
         if who is not None and words[after - 1] not in PERSONS | VAGUE | GRAMMAR and who not in animals(memory) and memory.noun[who] > 0.5:
             return who
     rest = words[after + 1:]
+    if rest[:1] == ["be"] and words[after] in CAN and rest[1:] and (does := root(memory, rest[1])) is not None and memory.texts[does] != rest[1]:
+        return memory.ids.get(doing(memory.texts[does]), does)  # "pencils could never be erased"
     for least, some_ in ((0.3, rest), (0.1, rest), (0.3, words)):
         for k, w in enumerate(some_):
             if w in GRAMMAR or w in VAGUE or w in THERE and any((there := noun(memory, v)) is not None and memory.noun[there] > 0.5 and v not in GRAMMAR | VAGUE for v in some_[k + 1:]):  # nobody went to school

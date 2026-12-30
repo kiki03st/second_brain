@@ -30,6 +30,7 @@ SAME, ALIVE, BRAVE = (frozenset(named(k)) for k in ("same", "animate", "surpasse
 NOW = re.compile(r"^(?:it|the time|now) (?:were|was) (?:already |still |suddenly |now )?((?:the )?\w+)(?: now| right now| today)?\W*$")  # it were night
 ALWAYS = re.compile(r"\b(?:always|forever|constantly|permanently|never ended|all the time|all year(?: round| long)?|all day(?: long)?|all night(?: long)?|the whole (?:year|day)|every (?:single )?(?:day|night|month)|all days|around the clock)\b")
 OPPOSITE = dict(x.split(":") for x in named("opposite"))
+FELT_AS = {"dark": "night", "light": "day", "bright": "day", "cold": "winter", "freezing": "winter", "hot": "summer", "warm": "summer", "sunny": "summer"}  # "it was always dark"
 USUAL = {("day", "hour"): 24, ("week", "day"): 7, ("month", "day"): 30, ("year", "day"): 365, ("year", "month"): 12, ("year", "week"): 52, ("hour", "minute"): 60, ("minute", "second"): 60}
 NUMBERS = dict(zip("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), range(1, 20))) | dict(
     zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
@@ -108,7 +109,7 @@ def timed(memory: Memory, text: str) -> Were | None:
             return Were(how, time)
     if m := ALWAYS.search(text) or NOW.search(text):
         rest = suppose.parts(text[: m.start()] + " " + text[m.end():] if m.re is ALWAYS else m[1])
-        time = next((i for w in reversed(rest) if (i := noun(memory, w)) is not None and memory.texts[i] in OPPOSITE), None)
+        time = next((i for w in reversed(rest) if (i := noun(memory, FELT_AS.get(w, w) if rest[0] == "it" else w)) is not None and memory.texts[i] in OPPOSITE), None)
         if time is not None:
             return Were("always", None, time)
     return None

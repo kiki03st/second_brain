@@ -99,7 +99,7 @@ def test_what_comes_after_a_deed_is_known_from_the_same_deed_done_to_another_thi
 
 @pytest.mark.parametrize("act, so", [("fold umbrella", True), ("fold the umbrella", False), ("open the king's umbrella", False), ("travel by raft", False), ("go to bed", False), ("ride the bicycle to castle", True), ("steal honey", False)])
 def test_one_of_something_is_not_said_without_saying_which(world, act, so):
-    assert needed.bare(world, act) is so
+    assert (needed.missing(world, act.split()) is not None) is so
 
 
 def test_who_is_told_of_is_no_thing_that_is_there(world):
