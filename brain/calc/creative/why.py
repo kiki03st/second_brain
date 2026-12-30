@@ -72,6 +72,7 @@ class Odd:
     person: bool
     liked: str = ""  # whom or what the living like: "the gardener"
     alive: bool = True  # and whether that lives
+    many_liked: bool = False  # several things: "the old boxes"
 
     @property
     def not_done(self) -> bool:
@@ -192,30 +193,31 @@ def odd(memory: Memory, text: str) -> Odd | None:
         happens = (verb, *(i for i in happens if i != verb))
         things = tuple(i for i in things if i == x or not any(noun(memory, w) == i and root(memory, w) == verb for w in said))
         kinds = tuple(k for k in kinds if k in OF_DEEDS)  # who paints the house red has not turned red
-    whom, alive = liked(memory, text) if living and not never and not ended else ("", True)
-    return Odd(x, things, living, happens, kinds, signs, ended, never, deed, several, person, whom, alive)
+    whom, alive, many_liked = liked(memory, text) if living and not never and not ended else ("", True, False)
+    return Odd(x, things, living, happens, kinds, signs, ended, never, deed, several, person, whom, alive, many_liked)
 
 
-def liked(memory: Memory, text: str) -> tuple[str, bool]:
-    """Whom or what somebody likes, "one of the friends", "the gardener", "jazz", or "whoever they like" where that cannot be told, and whether
-    it lives. Who sings like a crow likes nobody."""
+def liked(memory: Memory, text: str) -> tuple[str, bool, bool]:
+    """Whom or what somebody likes, "one of the friends", "the gardener", "jazz", or "whoever they like" where that cannot be told, whether
+    it lives, and whether several things are liked. Who sings like a crow likes nobody."""
     if (m := LIKING.search(text)) is None:
-        return "", True
+        return "", True, False
     before = [w for w in tokens(text[:m.start()]) if w not in GRAMMAR and w not in AUX]
     if m[1] == "like" and len(before) > 1 and (verb := root(memory, before[-1])) is not None and memory.noun[verb] < 0.45 \
             and (memory.texts[verb] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[verb])):
-        return "", True
+        return "", True, False
     said = tokens(THEN.split(m[2])[0])
     who = next(((w, i) for w in said if w not in GRAMMAR and w not in EMPTY and (i := noun(memory, w)) is not None and memory.noun[i] >= 0.45), None)
     if who is None:
-        return "whoever they like", True
+        return "whoever they like", True, False
     word, i = who
     alive = memory.cat[i] in (ANIMAL, PERSON) or not PERSONS.isdisjoint((word, memory.texts[i]))
     if said[:2] == ["one", "of"]:
-        return f"one of the {word}", alive
+        return f"one of the {word}", alive, False
     if countable(memory, i) == "mass" and not alive:
-        return word, alive
-    return (f"the {word}" if word == memory.texts[i] and countable(memory, i) != "many" else "whoever they like" if alive else f"the {word}"), alive
+        return word, alive, False
+    several = word != memory.texts[i] or countable(memory, i) == "many"
+    return "whoever they like" if several and alive else f"the {word}", alive, several and not alive
 
 
 @lru_cache(maxsize=4096)
@@ -375,6 +377,12 @@ def fond_of(memory: Memory, beast: int) -> list[tuple[int, float]]:
     return sorted(likes.items(), key=lambda x: (-x[1], x[0]))
 
 
+def of_several(words: str) -> str:
+    """What is said of one thing that is liked, said of several: "{whom} tells them stories" becomes "{whom} tell them stories", and it is one of them that is somebody in disguise."""
+    words = words.replace("{whom} is one of them", "{whom} are family").replace("{whom} is {a_being}", "one of {whom} is {a_being}")
+    return re.sub(r"(?<!of )\{whom\} ([a-z]+)s ", r"{whom} \1 ", words)
+
+
 def by_liking(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
     """Why they like whom or what they like."""
     beast = what.x if what.x in what.living else what.living[0]
@@ -385,7 +393,7 @@ def by_liking(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
         of = next((k for k in pools if k in words), None)
         for i in pools[of] if of else (None,):
             fill = {} if i is None else {of[1:-1]: more(memory, i) if of == "{foods}" else one(memory, i)}
-            yield Made(words.format(**fixed, **fill), "liked " + way, () if i is None else (i,), 0.4, {} if i is None else {"far": far(memory, i, (beast,))})
+            yield Made((of_several(words) if what.many_liked else words).format(**fixed, **fill), "liked " + way, () if i is None else (i,), 0.4, {} if i is None else {"far": far(memory, i, (beast,))})
 
 
 def by_purpose(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:

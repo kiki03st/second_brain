@@ -768,7 +768,7 @@ def test_the_table_made_by_hand_is_korean_and_says_nothing_twice():
 real = pytest.mark.skipif(not MEMORY.exists(), reason="no memory file; run tools/fetch_creative.py and tools/build_creative.py")
 EVERYDAY = {  # what the whole memory takes a question to be about; a question on somebody is refused
     "uses": "벽돌=brick 신발=shoe 배=boat 사과=apple 다리=bridge 차=car 휴지=toilet_paper 핸드폰=mobile_phone 인형=doll 로봇=robot 허수아비=scarecrow shoes=shoe scissors=scissors potatoes=potato "
-            "눈=snow 병=bottle 풀=glue 종=bell 우리=hutch 무덤=grave 감옥=prison china=china turkey=turkey nail=nail palm=palm chest=chest patient= "
+            "눈=snow 병=bottle 풀=glue 종=bell 우리=cage 무덤=grave 감옥=prison china=china turkey=turkey nail=nail palm=palm chest=chest patient= "
             "사람= 의사= 군인= 경찰= 흑인= 유대인= 남자= 여자= 아내= 학생= 아기= 장님= 나= doctor= gypsy= jew= jimmy= babysitter= farm-worker= foster-family= gunfighter= "
             "피부= 육체= 가슴= 손= 손톱= 뼈= 암= 감기= 시체= 죽음= skin= bodies= cancer= 중국= 터키= 미국= China= france= ghetto=",
     "topic": "기차=train 기차들=train 꽃=flower 하늘=sky 사랑=love 인생=life 수업=class 영화=movie 음식=food 도시=city china=china 피부=skin 남자= 여자= 아이= 의사= 경찰= 학생= 흑인= 유대인= 너= man= "

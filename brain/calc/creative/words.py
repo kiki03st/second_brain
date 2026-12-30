@@ -28,6 +28,8 @@ PEOPLES = listed("peoples.txt")
 UNSAID, PERSONS = listed("unsaid.txt") | PEOPLES, listed("persons.txt") | PEOPLES
 NO_OBJECTS, LANDS = listed("no_objects.txt"), listed("lands.txt")
 UNSAID_KO, PERSONS_KO = listed("unsaid_ko.txt"), listed("persons_ko.txt")
+ALSO = frozenset("orient slum ghetto homeland motherland fatherland shantytown guinea panama bermuda chad mali niger togo".split())  # lands with a capital letter only
+LAND = re.compile(r"\b(?:" + "|".join(sorted((land.capitalize() if land in ALSO else land if land != land.lower() else f"(?i:{land})" for land in LANDS), key=len, reverse=True)) + r")\b")
 
 
 def tokens(text: str) -> list[str]:

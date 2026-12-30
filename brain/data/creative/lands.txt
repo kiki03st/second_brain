@@ -65,6 +65,166 @@ usa
 ussr
 vietnam
 #
+# The other countries, which the memory knows little of; a question may name them all the same. With a small letter some are
+# other words: mali, niger, chad.
+afghanistan
+albania
+algeria
+andorra
+angola
+argentina
+armenia
+austria
+azerbaijan
+bahrain
+bangladesh
+barbados
+belarus
+belgium
+belize
+benin
+bhutan
+bolivia
+bosnia
+botswana
+brunei
+bulgaria
+burkina faso
+burundi
+cambodia
+cameroon
+cape verde
+catalonia
+chad
+chechnya
+chile
+colombia
+comoros
+congo
+costa rica
+crimea
+croatia
+cyprus
+czech republic
+denmark
+djibouti
+dominica
+dominican republic
+ecuador
+el salvador
+eritrea
+estonia
+eswatini
+fiji
+finland
+gabon
+gambia
+ghana
+grenada
+guatemala
+guyana
+haiti
+honduras
+hong kong
+hungary
+indonesia
+ivory coast
+kazakhstan
+kenya
+kiribati
+korea
+kosovo
+kuwait
+kyrgyzstan
+laos
+latvia
+lesotho
+liberia
+libya
+liechtenstein
+lithuania
+luxembourg
+madagascar
+malawi
+malaysia
+maldives
+mali
+malta
+marshall islands
+mauritania
+mauritius
+micronesia
+moldova
+monaco
+mongolia
+montenegro
+mozambique
+myanmar
+namibia
+nauru
+nepal
+netherlands
+new zealand
+nicaragua
+niger
+nigeria
+north korea
+northern ireland
+oman
+pakistan
+palau
+palestine
+papua new guinea
+paraguay
+peru
+philippines
+poland
+portugal
+qatar
+romania
+rwanda
+samoa
+saudi arabia
+scotland
+senegal
+serbia
+seychelles
+sierra leone
+singapore
+slovakia
+slovenia
+solomon islands
+somalia
+south africa
+south korea
+south sudan
+sri lanka
+sudan
+suriname
+sweden
+syria
+taiwan
+tajikistan
+tanzania
+thailand
+tibet
+togo
+tonga
+tunisia
+turkmenistan
+tuvalu
+uganda
+ukraine
+united kingdom
+uruguay
+uzbekistan
+vanuatu
+venezuela
+wales
+yemen
+zambia
+zimbabwe
+#
 # Korean names whose English word is a thing, too.
 중공
 중국

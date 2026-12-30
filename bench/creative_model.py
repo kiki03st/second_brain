@@ -79,6 +79,7 @@ WORK = (
 TAKERS, MOST = 200, 12  # people it stands for, and uses it is asked for at most
 SURE = 12.0  # log odds beyond that say no more
 ROOM = 1000  # tokens it reads at once
+ONCE = 1024  # what a batch holds
 FEW = 0.15  # a rater who says yes or no to fewer lines than that does not tell them apart by a yes
 SOME = 60  # of the things people named for an object, to check a rater
 OFTEN = 5  # sets of answers in which a thing has to be named to tell how useful it is whatever the object
@@ -109,10 +110,10 @@ class Model:
         self.c, self.width, self.held = llama_cpp, width, []
         self.whole = llama_cpp.Llama(str(path), n_ctx=64, verbose=False)
         room = llama_cpp.llama_context_default_params()
-        room.n_ctx, room.n_batch, room.n_ubatch, room.n_seq_max, room.n_threads, room.n_threads_batch = 6144, 1024, 512, width + 1, 4, 4
+        room.n_ctx, room.n_batch, room.n_ubatch, room.n_seq_max, room.n_threads, room.n_threads_batch = 6144, ONCE, 512, width + 1, 4, 4
         room.kv_unified = room.swa_full = True
         self.context = llama_cpp.llama_init_from_model(self.whole._model.model, room)
-        self.memory, self.batch, self.words = llama_cpp.llama_get_memory(self.context), llama_cpp.llama_batch_init(1024, 0, 1), self.whole.n_vocab()
+        self.memory, self.batch, self.words = llama_cpp.llama_get_memory(self.context), llama_cpp.llama_batch_init(ONCE, 0, 1), self.whole.n_vocab()
         spelled = lambda token: self.whole.detokenize([token], special=True).decode(errors="ignore")
         ends = {"eos_token": spelled(self.whole.token_eos()), "bos_token": spelled(self.whole.token_bos())}
         self.form = Jinja2ChatFormatter(template=self.whole.metadata["tokenizer.chat_template"], **ends)
@@ -165,8 +166,8 @@ class Model:
                     self.forget(whose)
         return [out[pair] for pair in pairs]
 
-    def writes(self, texts: Sequence[str], lines: Sequence[int], rng: np.random.Generator) -> list[str]:
-        """What it writes, so many lines at most. Every word is drawn as likely as it expects it."""
+    def writes(self, texts: Sequence[str], lines: Sequence[int], rng: np.random.Generator, heat: float = 1.0) -> list[str]:
+        """What it writes, so many lines at most. Every word is drawn as likely as it expects it, or, with less heat, the likelier ones more often."""
         asked = [self.tokens(t) for t in texts]
         start = shared(asked)
         self.begin(asked[0][:start])
@@ -178,7 +179,7 @@ class Model:
             for whose, (n, wrote) in live.items():
                 last[whose] = len(items)
                 items.append((wrote[-1], len(asked[n]) + len(wrote) - 1, whose, True))
-            while waiting and free:
+            while waiting and free and len(items) + len(asked[waiting[-1]]) - start <= ONCE:
                 n, whose = waiting.pop(), free.pop()
                 self.c.llama_memory_seq_cp(self.memory, 0, whose, -1, -1)
                 items += [(t, place, whose, place == len(asked[n]) - 1) for place, t in enumerate(asked[n][start:], start)]
@@ -187,7 +188,7 @@ class Model:
             for whose, item in last.items():
                 (n, wrote), expects = live[whose], self.after(item)
                 near = np.flatnonzero(expects > expects.max() - 20)
-                chance = np.exp(expects[near] - expects.max())
+                chance = np.exp((expects[near] - expects.max()) / heat)
                 token = int(rng.choice(near, p=chance / chance.sum()))
                 text = self.whole.detokenize(wrote).decode(errors="ignore")
                 if token in end or text.count("\n") >= lines[n] or len(wrote) > 14 * lines[n]:

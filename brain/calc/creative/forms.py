@@ -8,8 +8,9 @@ from brain.calc.creative.words import DONE
 MANY = dict(pair.split(":") for pair in (
     "man:men woman:women child:children person:people foot:feet tooth:teeth goose:geese mouse:mice louse:lice ox:oxen die:dice penny:pennies "
     "knife:knives wife:wives life:lives leaf:leaves loaf:loaves half:halves calf:calves shelf:shelves elf:elves self:selves wolf:wolves thief:thieves scarf:scarves hoof:hooves "
-    "sheep:sheep deer:deer fish:fish moose:moose shrimp:shrimp salmon:salmon trout:trout aircraft:aircraft spacecraft:spacecraft species:species series:series samurai:samurai "
-    "pants:pants scissors:scissors pliers:pliers glasses:glasses jeans:jeans pajamas:pajamas trousers:trousers shorts:shorts tights:tights stairs:stairs clothes:clothes tongs:tongs tweezers:tweezers binoculars:binoculars "
+    "police:police sheep:sheep deer:deer fish:fish moose:moose shrimp:shrimp salmon:salmon trout:trout aircraft:aircraft spacecraft:spacecraft species:species series:series samurai:samurai "
+    "pants:pants scissors:scissors pliers:pliers glasses:glasses jeans:jeans pajamas:pajamas trousers:trousers shorts:shorts tights:tights stairs:stairs clothes:clothes tongs:tongs tweezers:tweezers binoculars:binoculars goods:goods groceries:groceries leftovers:leftovers headphones:headphones earphones:earphones sunglasses:sunglasses "
+    "shoes:shoes socks:socks chopsticks:chopsticks gloves:gloves mittens:mittens boots:boots sneakers:sneakers slippers:slippers news:news means:means "
     "potato:potatoes tomato:tomatoes hero:heroes echo:echoes mosquito:mosquitoes volcano:volcanoes mango:mangoes tornado:tornadoes cactus:cacti fungus:fungi").split())
 ONE = {more: one for one, more in MANY.items() if one != more}
 DID = dict(pair.split(":") for pair in (
@@ -19,10 +20,15 @@ DID = dict(pair.split(":") for pair in (
     "lay:laid lead:led leave:left lend:lent let:let lie:lay light:lit lose:lost make:made mean:meant meet:met pay:paid put:put read:read ride:rode ring:rang rise:rose run:ran say:said see:saw "
     "sell:sold send:sent set:set sew:sewed shake:shook shine:shone shoot:shot shut:shut sing:sang sink:sank sit:sat sleep:slept slide:slid speak:spoke spend:spent spin:spun split:split spread:spread "
     "spring:sprang stand:stood steal:stole stick:stuck sting:stung strike:struck swallow:swallowed sweep:swept swim:swam swing:swung take:took teach:taught tear:tore tell:told think:thought throw:threw "
-    "wake:woke wear:wore weave:wove weep:wept win:won wind:wound write:wrote").split())
+    "wake:woke wear:wore weave:wove weep:wept win:won wind:wound write:wrote "
+    "arise:arose awake:awoke bet:bet bind:bound bleed:bled breed:bred broadcast:broadcast cast:cast cling:clung fling:flung forbid:forbade forgive:forgave kneel:knelt overcome:overcame quit:quit rid:rid seek:sought "
+    "shed:shed shrink:shrank slay:slew sling:slung slit:slit speed:sped spit:spat stink:stank stride:strode string:strung swear:swore thrust:thrust tread:trod undergo:underwent understand:understood undertake:undertook "
+    "upset:upset withdraw:withdrew withhold:withheld withstand:withstood wring:wrung").split())
 OVER = DONE | {"be": "been", "begin": "begun", "come": "come", "do": "done", "feed": "fed", "go": "gone", "have": "had", "hear": "heard", "hit": "hit", "keep": "kept", "lay": "laid", "leave": "left", "light": "lit",
-               "read": "read", "ride": "ridden", "run": "run", "say": "said", "speak": "spoken", "stick": "stuck", "swim": "swum", "win": "won"}
-VERB = {form: verb for table in (OVER, DID) for verb, form in table.items() if form not in DID and form not in ("ground", "rose", "wound")}  # whose form it is: "grown" is of "grow"
+               "read": "read", "ride": "ridden", "run": "run", "say": "said", "speak": "spoken", "stick": "stuck", "swim": "swum", "win": "won", "arise": "arisen", "awake": "awoken", "become": "become",
+               "forbid": "forbidden", "forgive": "forgiven", "overcome": "overcome", "sew": "sewn", "shake": "shaken", "show": "shown", "shrink": "shrunk", "slay": "slain", "spring": "sprung", "stink": "stunk",
+               "stride": "stridden", "swear": "sworn", "tread": "trodden", "undergo": "undergone", "undertake": "undertaken", "withdraw": "withdrawn"}
+VERB = {form: verb for table in (OVER, DID) for verb, form in table.items() if form not in DID and form not in ("ground", "rose", "wound", "bound")}  # whose form it is: "grown" is of "grow"
 GROWN = ("shelf", "knife", "wife", "leaf", "loaf", "wolf", "thief", "tooth", "foot", "goose", "mouse", "child", "fish", "sheep", "glasses", "pants", "shorts", "clothes")  # also at the end of a longer word
 VOWELS = "aeiou"
 BEFORE = ("un", "re", "out", "over")  # what may stand before a verb that doubles its last letter: "unzip"
@@ -54,6 +60,8 @@ def many(noun: str) -> str:
             return word[:-3] + "men"
         if word.endswith("y") and word[-2:-1] not in VOWELS:
             return word[:-1] + "ies"
+        if word.endswith(("ies", "ches", "shes", "sses", "xes")) and len(word) > 5:  # supplies, dishes: they are many already
+            return word
         return word + ("es" if hiss(word) else "s")
 
     return last(noun, one)
@@ -109,12 +117,17 @@ def does(act: str) -> str:
     return first(act, one)
 
 
+def own_form(table: dict[str, str], verb: str) -> str | None:
+    """The form a verb has of its own. Who undoes something undid it, and who rewinds a clock rewound it."""
+    return table.get(verb) or next((front + table[verb[len(front):]] for front in BEFORE if verb.startswith(front) and verb[len(front):] in table and verb != "relay"), None)
+
+
 def did(act: str) -> str:
-    return first(act, lambda verb: DID.get(verb) or ends(verb, "ed"))
+    return first(act, lambda verb: own_form(DID, verb) or ends(verb, "ed"))
 
 
 def done(act: str) -> str:
-    return first(act, lambda verb: OVER.get(verb) or DID.get(verb) or ends(verb, "ed"))
+    return first(act, lambda verb: own_form(OVER, verb) or own_form(DID, verb) or ends(verb, "ed"))
 
 
 def doing(act: str) -> str:

@@ -85,7 +85,7 @@ def made(memory: Memory, words: list[str], rng: random.Random) -> list[Made]:
             scene = Scene(stock, rng, first, " ".join(memory.texts[i] for i in so), order, chores, hero, other, rng.choice(named("places")), rng.choice(named("heard")))
             if (told := plot(scene)) is None:
                 continue
-            text = told.before + [f"The neighbors blamed the {memory.texts[i]}." for i in scene.rest]
+            text = told.before + [f"The {who} blamed the {memory.texts[i]}." for who, i in zip(("neighbors", *(memory.texts[i] for i in scene.rest)), scene.rest)]
             clues = {"tie": ties[hero], "far": far(memory, hero, stock.given)} | told.clues
             troubles = [t for t in TROUBLES if t != "everybody must" or plot.__name__ == "befalls"]  # there is something to be heard
             for deed, how in zip(scene.deeds, rng.sample(troubles, len(troubles)) * len(deeds)):

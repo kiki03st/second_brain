@@ -1,0 +1,311 @@
+"""Whole questions in Korean and answers told in Korean: the forms words take, what a question means, and how an answer is said."""
+
+import re
+import string
+
+import pytest
+
+from brain.calc.creative import hangul, hear, speak
+from brain.calc.creative.asked import readings
+from brain.calc.creative.hangul import inflect, particle, stems
+from brain.calc.creative.memory import Memory
+from brain.calc.creative.words import UNSAID_KO
+
+NAMES = {
+    "bed": "침대", "tent": "텐트", "closet": "옷장", "king": "왕", "alien": "외계인", "moon": "달", "river": "강", "castle": "성", "crow": "까마귀", "whale": "고래", "bicycle": "자전거", "candle": "양초",
+    "elephant": "코끼리", "bathtub": "욕조", "teapot": "찻주전자", "sky": "하늘", "chocolate": "초콜릿", "pillow": "베개", "raft": "뗏목", "nightmare": "악몽", "parachute": "낙하산", "litter": "쓰레기", "wheel": "바퀴",
+}
+
+
+def named():
+    """What gives everything a question here may speak of a Korean name in the small world."""
+    return [order for en, ko in NAMES.items() for order in (f"insert into name select id, '{ko}' from word where text = '{en}'", f"insert into ko values ('{ko}', '명사', 1, 0, '{en}', '', '', '{en}')")]
+
+
+@pytest.fixture
+def memory(world_file, alter):
+    return Memory(alter(world_file, *named()))
+
+
+# ---- the forms words take
+
+
+@pytest.mark.parametrize("word, which, said", [
+    ("우산", "은", "우산은"), ("의자", "은", "의자는"), ("연필", "으로", "연필로"), ("성", "으로", "성으로"), ("바다", "과", "바다와"), ("나", "이", "내가"), ("너", "의", "네"), ("키 큰 나", "이", "키 큰 내가"),
+    ("boat", "이", "boat이(가)"), ("우산(umbrella)", "을", "우산(umbrella)을"), ("의자", "이라는", "의자라는"), ("우산", "이라는", "우산이라는"), ("자유", "이여", "자유여"), ("기억", "이여", "기억이여"), ("의자", "이었다", "의자였다"),
+    ("'옷장을'", "이라는", "'옷장을'이라는"),
+    ("UFO", "이", "UFO가"), ("TV", "을", "TV를"), ("LED", "은", "LED는"), ("HTML", "을", "HTML을"), ("PC", "으로", "PC로"), ("A4", "을", "A4를"), ("3", "을", "3을"), ("10", "이", "10이"), ("100", "으로", "100으로"),
+    ("그루", "이나", "그루나"), ("명", "이나", "명이나"),
+])
+def test_a_particle_goes_by_the_last_sound(word, which, said):
+    assert particle(word, which) == said
+
+
+@pytest.mark.parametrize("verb, forms", [  # does, that does, who has done, to be done, and so, did, if
+    ("가다", "간다 가는 간 갈까 가서 갔다 가면"), ("먹다", "먹는다 먹는 먹은 먹을까 먹어서 먹었다 먹으면"), ("놀다", "논다 노는 논 놀까 놀아서 놀았다 놀면"), ("걷다", "걷는다 걷는 걸은 걸을까 걸어서 걸었다 걸으면"),
+    ("파묻다", "파묻는다 파묻는 파묻은 파묻을까 파묻어서 파묻었다 파묻으면"), ("돕다", "돕는다 돕는 도운 도울까 도와서 도왔다 도우면"), ("줍다", "줍는다 줍는 주운 주울까 주워서 주웠다 주우면"),
+    ("입다", "입는다 입는 입은 입을까 입어서 입었다 입으면"), ("짓다", "짓는다 짓는 지은 지을까 지어서 지었다 지으면"), ("부르다", "부른다 부르는 부른 부를까 불러서 불렀다 부르면"),
+    ("따르다", "따른다 따르는 따른 따를까 따라서 따랐다 따르면"), ("쓰다", "쓴다 쓰는 쓴 쓸까 써서 썼다 쓰면"), ("모으다", "모은다 모으는 모은 모을까 모아서 모았다 모으면"), ("하다", "한다 하는 한 할까 해서 했다 하면"),
+    ("보다", "본다 보는 본 볼까 봐서 봤다 보면"), ("마시다", "마신다 마시는 마신 마실까 마셔서 마셨다 마시면"), ("비다", "빈다 비는 빈 빌까 비어서 비었다 비면"), ("되다", "된다 되는 된 될까 돼서 됐다 되면"),
+    ("쓸모가 없다", "쓸모가 없다 쓸모가 없는 쓸모가 없은 쓸모가 없을까 쓸모가 없어서 쓸모가 없었다 쓸모가 없으면"),
+])
+def test_a_verb_takes_its_endings(verb, forms):
+    said = [inflect(verb, ending) for ending in ("ㄴ다", "는", "은", "을까", "아서", "았다", "면")]
+    before = verb.rpartition(" ")[0]
+    assert said == [f"{before} {form}".strip() for form in re.sub(f"{before} " if before else "$^", "", forms).split()]
+
+
+@pytest.mark.parametrize("verb, ending, said", [
+    ("빨갛다", "은", "빨간"), ("빨갛다", "아지다", "빨개지다"), ("좋다", "아지다", "좋아지다"), ("얇다", "아서", "얇아서"), ("푸르다", "아서", "푸르러서"), ("먹다", "라고", "먹으라고"), ("놀다", "라고", "놀라고"), ("먹다", "ㅂ니다", "먹습니다"),
+    ("팔다", "ㅂ니다", "팝니다"), ("재미있다", "ㄴ다", "재미있다"), ("춥다", "ㄴ가", "추운가"), ("춥다", "지 않다", "춥지 않다"), ("살다", "는 법", "사는 법"), ("먹다", "을 때마다", "먹을 때마다"),
+])
+def test_endings_that_go_their_own_way(verb, ending, said):
+    assert inflect(verb, ending) == said
+
+
+def test_every_verb_of_the_tables_comes_back_from_every_form():
+    verbs = sorted(v for v in {ko.split(" ")[-1] for ko in hear.lasts()} | {v.split(" ")[-1] for v in hear.taking()} if v.endswith("다"))
+    lost = [(v, e) for v in verbs for e in dict.fromkeys((*hear.IF, *hear.SAID, *hear.OF, *hear.THEN, "게", "지", "기", "려면", "도록", "아야")) if v not in stems(inflect(v, e).split(" ")[-1], e)]
+    assert len(verbs) > 500 and lost == []
+
+
+# ---- the tables
+
+
+def places(text):
+    return {m[1] or m[2] for m in speak.OPEN.finditer(text)}
+
+
+@pytest.mark.parametrize("kind", ["whatif", "why", "improve", "added", "next", "so", "ask", "poem", "story"])
+def test_a_korean_frame_takes_up_only_what_the_english_one_has(kind):
+    for english, korean in speak.told()[kind].items():
+        have = places(english)
+        want = {{"in": "in", "inl": "in", "ine": "in", "in2": "in2", "inl2": "in2"}.get(m[1], m[1]) for m in speak.FILL.finditer(korean)}
+        assert want <= have and (want or hangul.HANGUL.search(korean)) and korean.count("{") == korean.count("}"), (english, korean)
+
+
+def test_what_one_does_is_told_as_dictionaries_have_it():
+    told = speak.told()
+    verbs = [verb for value in told["acts"].values() for part in value.split("; ") for verb in [part.partition(": ")[2] or part]]
+    assert [v for v in (*verbs, *told["alone"].values(), *told["whole"].values(), *told["so_is"].values()) if not v.endswith("다")] == []
+
+
+def test_no_name_that_is_left_out_stands_in_the_tables():
+    told = speak.told()
+    assert UNSAID_KO.isdisjoint((*told["nouns"].values(), *told["fixed"].values(), *told["added"].values()))
+
+
+# ---- how an answer is said
+
+
+@pytest.mark.parametrize("kind, english, korean", [
+    ("whatif", "cats would lose their jobs", None), ("whatif", "people would pay cats to sleep for them", "사람들이 고양이들에게 돈을 주고 대신 자게 한다"), ("whatif", 'there would be posters that say "bring back sleep"', "'잠을 돌려 달라'는 벽보가 나붙는다"),
+    ("why", "they have lost a bet with a moth", "나방과 한 내기에서 졌다"), ("why", "a king is chasing it", "왕이 쫓고 있다"), ("ask", "would an umbrella float in honey?", "우산은 꿀에 뜰까?"), ("ask", "can you open an umbrella on the moon?", "달에서 우산을 펼 수 있을까?"),
+    ("improve", "an umbrella that runs on old coffee", "식은 커피로 움직이는 우산"), ("improve", "an umbrella that folds out into a tent", "펼치면 텐트가 되는 우산"), ("next", "my umbrella grew wings", "우산에 날개가 돋았다"),
+    ("next", "the king grew wings", "왕에게 날개가 돋았다"), ("next", "that my umbrella floated up into the air", "우산이 공중으로 떠올랐다"), ("so", "a bathtub full of candles", "양초가 가득한 욕조"),
+    ("whatif", "zebras would sleep for a living", None), ("whatif", "every film would begin with the end", "영화마다 끝 장면부터 시작한다"), ("whatif", "the way to castles would take three days", "성까지 가는 데 사흘이 걸린다"),
+    ("whatif", "umbrellas would go on strike", "우산이 파업을 한다"), ("whatif", "I would be afraid of my own reflection", "나는 거울에 비친 내 모습을 무서워한다"), ("whatif", "a king would be blamed for painting the moon green", "왕이 달을 초록색으로 칠했다는 누명을 쓴다"),
+    ("whatif", "all songs about the moon would have to be rewritten", "달에 대한 노래를 모두 고쳐 써야 한다"),
+])
+def test_an_answer_is_said_by_its_frame(memory, kind, english, korean):
+    assert speak.say(memory, kind, english) == korean
+
+
+@pytest.mark.parametrize("english, korean", [
+    ("eat more honey", "꿀을 더 많이 먹다"), ("eat less honey", "꿀을 덜 먹다"), ("riding a bicycle at night", "밤에 자전거를 타다"), ("help kings sleep better", "왕이 더 잘 자게 돕다"), ("make a tent warmer", "텐트를 더 따뜻하게 하다"),
+    ("stop cats from stealing honey", "고양이가 꿀을 훔치지 못하게 하다"), ("protect cats from kings", "왕에게서 고양이를 지키다"), ("protect a castle from the river", "강에서 성을 지키다"), ("teach a cat to sing", "고양이에게 노래하는 법을 가르치다"),
+    ("wave at every king", "모든 왕에게 손을 흔들다"), ("walk to the castle", "성까지 걸어가다"), ("be birds", None), ("frobnicate the moon", None),
+])
+def test_what_one_does_is_said_with_the_particles_the_verb_wants(memory, english, korean):
+    said = speak.act(memory, english)
+    assert (said.text if said else None) == korean
+
+
+@pytest.mark.parametrize("english, korean", [
+    ("a sleeping crow", "자는 까마귀"), ("the singing king", "노래하는 왕"), ("burning candles", "타는 양초"), ("a stray cat", "길고양이"), ("people in wheelchairs", "휠체어를 탄 사람들"), ("every whale", "모든 고래"),
+])
+def test_a_name_has_before_it_what_is_said_of_it(memory, english, korean):
+    assert speak.name(memory, english).text == korean
+
+
+def test_people_are_somebody_however_they_are_called(memory):
+    assert all(speak.living(memory, who) for who in ("people in wheelchairs", "lonely old people", "deaf people", "whoever they like", "kings", "sleeping crows")) and not speak.living(memory, "a bed for people")
+
+
+def test_who_dreams_of_doing_something_dreams_no_doing(memory):
+    assert speak.say(memory, "whatif", "people would dream of laughing every night") == "사람들이 밤마다 웃는 꿈을 꾼다"
+
+
+def test_things_go_by_the_names_the_question_gave_them(memory):
+    own = speak.Own(things={"umbrella": "양산", "umbrellas": "양산"}, acts={"sleep": "단잠을 자다"})
+    assert speak.say(memory, "ask", "would an umbrella float in honey?", own) == "양산은 꿀에 뜰까?"
+    assert speak.say(memory, "whatif", "people would pay cats to sleep for them", own) == "사람들이 고양이들에게 돈을 주고 대신 단잠을 자게 한다"
+
+
+def test_an_invention_for_a_purpose_says_it_as_it_was_asked(memory):
+    own = speak.Own(goal="방을 시원하게 하다")
+    assert speak.say(memory, "improve", "a robot cat that frobnicates the attic", own) == "방을 시원하게 하는 로봇 고양이"
+    assert speak.say(memory, "improve", "a robot cat that frobnicates the attic") is None
+
+
+def test_a_story_is_told_whole_or_not_at_all(memory):
+    first = "The king had lost a bet and had to look after a teapot for a year."
+    assert (told := speak.story(memory, first)) and "왕" in told and "찻주전자" in told and told.endswith(".")
+    assert speak.story(memory, f"{first} Then something nobody has a frame for happened.") is None
+
+
+@pytest.mark.parametrize("english, korean", [
+    ("how many cats would it take to build a castle?", "성을 만들려면 고양이가 몇 마리나 필요할까?"), ("how many kings would fit into a teapot?", "찻주전자 안에 왕이 몇 명이나 들어갈까?"),
+    ("how many umbrellas would fit into a whale?", "고래 안에 우산이 몇 개나 들어갈까?"),
+])
+def test_things_are_counted_by_what_one_counts_them_by(memory, english, korean):
+    assert speak.say(memory, "ask", english) == korean
+    assert [speak.Word(ko).counted for ko in ("책", "소나무", "자전거", "양말", "구름")] == ["몇 권이나", "몇 그루나", "몇 대나", "몇 켤레나", "몇 개나"]
+
+
+def test_a_colour_is_told_as_one_tells_it(memory):
+    assert speak.say(memory, "whatif", "people would close their eyes to remember how blue the sky was") == "사람들이 하늘이 얼마나 파랬는지 떠올리려고 눈을 감는다"
+    assert speak.say(memory, "whatif", "people would close their eyes to remember how green the sky was") == "사람들이 하늘이 얼마나 초록색이었는지 떠올리려고 눈을 감는다"
+
+
+def test_blame_goes_from_one_to_the_next(memory):
+    told_ = speak.story(memory, "One night the river began to sing, so loud that even the moon woke up. The neighbors blamed the cat. The cat blamed the umbrella.")
+    assert told_ == "어느 날 밤 강이 노래하기 시작했다. 어찌나 시끄러운지 달까지 잠에서 깼다. 이웃들은 고양이 탓을 했다. 고양이는 우산 탓을 했다."
+
+
+# ---- what a question means
+
+
+@pytest.mark.parametrize("kind, asked, english", [
+    ("whatif", "고양이가 말을 할 수 있다면?", "What if cats could talk?"), ("whatif", "만약에 고양이가 말을 할 수 있다면 어떻게 될까요?", "What if cats could talk?"), ("whatif", "우산이 없다면?", "What if there were no more umbrellas?"),
+    ("whatif", "아무도 자지 않는다면?", "What if nobody slept?"), ("whatif", "달이 초콜릿으로 만들어졌다면?", "What if the moon were made of chocolate?"), ("whatif", "하늘에서 꿀이 내린다면?", "What if it rained honey?"),
+    ("whatif", "코끼리가 고양이만큼 작다면?", "What if elephants were as small as cats?"), ("whatif", "고양이가 자전거를 탄다면 어떻게 될까?", "What if cats rode bicycles?"), ("whatif", "고양이가 날지 못한다면?", "What if cats could not fly?"),
+    ("why", "우산이 모두 사라졌다. 왜 그럴까?", "All the umbrellas disappeared."), ("why", "왜 아무도 성에 가지 않을까?", "Nobody goes to castles."), ("why", "고양이는 왜 밤마다 노래를 부를까?", "The cats sing every night."),
+    ("next", "옷장을 열었더니...", "When I opened the closet..."), ("next", "내가 성에 갔을 때", "When I went to the castle..."), ("next", "왕은 옷장을 열었다. 그런데...", "The king opened the closet. Suddenly"),
+    ("improve", "고양이가 옷장에 들어가지 못하게 하는 장치", "stop cats from going into closets"), ("improve", "방을 시원하게 하는 물건", "make rooms cooler"), ("improve", "사람들이 잠을 더 잘 자게 하려면?", "help people sleep better"),
+    ("improve", "어떻게 하면 왕을 웃게 할 수 있을까?", "make kings laugh"),
+])
+def test_a_korean_question_is_put_into_english(memory, kind, asked, english):
+    assert (heard := hear.read(memory, kind, asked)) and heard.text == english
+
+
+@pytest.mark.parametrize("asked, english", [
+    ("내가 왕이라면?", "What if I were a king?"), ("고양이가 왕이라면?", "What if cats were kings?"), ("달이 우산이라면?", "What if the moon were an umbrella?"), ("우산이 살아 있다면?", "What if umbrellas were alive?"),
+    ("우산이 살아난다면?", "What if umbrellas came to life?"), ("우산이 성만 하다면?", "What if umbrellas were the size of castles?"), ("고양이가 코끼리보다 크다면?", "What if cats were bigger than elephants?"),
+    ("키가 3미터라면?", "What if people were 3 meters tall?"), ("내 키가 100미터라면?", "What if I were 100 meters tall?"), ("사람의 눈이 세 개라면?", "What if people had three eyes?"),
+    ("고양이의 얼굴이 모두 똑같다면?", "What if cats looked the same?"), ("모든 성이 똑같이 생겼다면?", "What if castles looked the same?"),
+    ("언제나 밤이라면?", "What if it were always night?"), ("하루가 48시간이라면?", "What if a day had 48 hours?"), ("일주일이 열흘이라면?", "What if a week had ten days?"),
+    ("시간이 거꾸로 간다면?", "What if time ran backwards?"), ("꿈이 모두 이루어진다면?", "What if dreams came true?"), ("내가 꾼 꿈이 현실이 된다면?", "What if dreams came true?"),
+    ("우산이 나무에서 열린다면?", "What if umbrellas grew on trees?"), ("나무에 우산이 열린다면?", "What if umbrellas grew on trees?"), ("성이 바닷속에 있다면?", "What if castles were under water?"),
+    ("바닷속에 성이 있다면?", "What if castles were under water?"), ("사람들이 달에 산다면?", "What if people lived on the moon?"), ("고양이와 까마귀가 바뀐다면?", "What if cats and crows changed places?"),
+    ("하늘이 파란색이 아니라면?", "What if the sky were not blue?"),
+    ("왕과 고양이가 역할을 바꾼다면?", "What if kings and cats changed places?"), ("내가 고양이와 몸이 바뀐다면?", "What if cats and I changed places?"),
+])
+def test_what_is_something_else_or_somewhere_else_is_heard(memory, asked, english):
+    assert (heard := hear.read(memory, "whatif", asked)) and heard.text == english
+
+
+def test_what_says_what_a_thing_is_runs_together_with_no_consonant():
+    said = lambda verb: (inflect(verb, "았다"), inflect(verb, "아서"), inflect(verb, "던"))
+    assert said("파란색이다") == ("파란색이었다", "파란색이어서", "파란색이던") and said("먼지투성이다") == ("먼지투성이였다", "먼지투성이여서", "먼지투성이던") and said("붙이다")[0] == "붙였다"
+
+
+def test_what_shines_is_said_as_going_on(memory):
+    word = speak.Word("빛나다", verb=True)
+    assert (word.put("ㄴ"), word.put("ㄴ지를"), word.put("다"), word.put("지 않던")) == ("빛나는", "빛나는지를", "빛난다", "빛나지 않던") and speak.Word("달다", verb=True).put("ㄴ") == "단"
+
+
+def test_a_question_keeps_the_words_it_was_asked_in(memory):
+    heard = hear.read(memory, "whatif", "고양이가 자전거를 탄다면?")
+    assert heard.own.things["cats"] == "고양이" and heard.own.things["bicycle"] == "자전거" and heard.own.acts["ride bicycles"] == "자전거를 타다" and heard.begins is None
+    assert hear.read(memory, "improve", "고양이가 옷장에 들어가지 못하게 하는 장치").own.goal == "고양이가 옷장에 들어가지 못하게 하다"
+    assert hear.read(memory, "next", "왕은 옷장을 열었다. 그런데...").begins == "왕은 옷장을 열었다. 그런데"
+
+
+@pytest.mark.parametrize("kind, asked, english", [
+    ("whatif", "만약 고양이가 말을 할 수 있다면, 세상은 어떻게 변할까?", "What if cats could talk?"), ("whatif", "지금이 밤이라면?", "What if it were night?"), ("whatif", "옷장에 바퀴를 달면 어떻게 될까?", "What if closets had wheels?"),
+    ("whatif", "왕이 하늘을 나신다면?", "What if kings flew?"), ("whatif", "왕이 성에 안 오신다면 어떻게 될까?", "What if kings never came to castles?"), ("whatif", "우리가 외국에서 산다면?", "What if people lived abroad?"),
+    ("why", "이상한 일이 생겼어요. 우산이 저절로 움직였어요. 왜 그럴까요?", "The umbrella moved by itself."), ("why", "우산이 모두 사라졌어. 이유는 무엇일까?", "All the umbrellas disappeared."),
+    ("next", "고양이가 자고 있었다. 갑자기 옷장이 열렸다.", "The closet opened. Suddenly"), ("next", "왕이 옷장을 열었어. 이제 무슨 일이 벌어질지 궁금한데 이야기해줘.", "The king opened the closet. Suddenly"),
+    ("next", "내 옆에 있던 고양이가 일어났다.", "The cat next to me woke up. Suddenly"),
+])
+def test_a_question_may_be_asked_in_many_ways(memory, kind, asked, english):
+    assert (heard := hear.read(memory, kind, asked)) and heard.text == english
+
+
+@pytest.mark.parametrize("asked, english, goal", [  # what is wrong, with and without a word of what is wanted, and in how few words it may be told
+    ("양초가 잘 안 켜질 때 어떻게 해야 하나요?", "help candles turn on", "양초가 켜지게 하다"), ("옷장 열기가 힘든데, 쉽게 열 수 있는 방법이 있을까요?", "open closets more easily", "옷장을 더 쉽게 열다"),
+    ("열기 쉬운 옷장을 만드는 방법", "open closets more easily", "옷장을 더 쉽게 열다"), ("우산을 오래 쓰는 방법", "help umbrellas last long", "우산을 오래 가게 하다"), ("침대 옮기는 방법", "carry beds", "침대를 옮기다"),
+    ("머리가 아플 때 더 좋은 방법은 없을까?", "stop people from having a headache", "머리가 아프지 않게 하다"), ("설거지하기 싫은데 빨리 끝내는 방법", "help people wash dishes faster", "더 빨리 설거지하게 돕다"),
+    ("설거지하기 귀찮은데 어떻게 하면 좋을까?", "help people wash dishes more easily", "더 쉽게 설거지하게 돕다"), ("우산이 불편하게 꼬였어요, 어떻게 하면 더 좋게 만들 수 있을까요?", "make umbrellas better", "우산을 더 좋게 만들다"),
+])
+def test_a_complaint_says_what_is_wanted(memory, asked, english, goal):
+    assert (heard := hear.read(memory, "improve", asked)) and (heard.text, heard.own.goal) == (english, goal)
+
+
+@pytest.mark.parametrize("asked", ["어떻게 하면 좋을까?", "더 좋은 방법 없을까?", "고민이 생겼어, 좋은 방법 없을까?"])
+def test_a_wish_for_something_better_that_does_not_say_what_for_is_none(memory, asked):
+    assert hear.read(memory, "improve", asked) is None
+
+
+@pytest.mark.parametrize("kind, asked, missed", [
+    ("whatif", "고양이가 탱크를 몬다면?", "탱크를"), ("why", "왜 기린이 웃을까?", "기린이"), ("improve", "탱크를 고치는 방법", "탱크를"), ("next", "탱크를 열었더니", "탱크를"), ("whatif", "오늘 날씨 어때?", "날씨"),
+])
+def test_what_is_not_known_is_not_guessed_at(memory, kind, asked, missed):
+    assert hear.read(memory, kind, asked) is None and hear.missed(memory, asked) == missed
+
+
+@pytest.mark.parametrize("asked", ["", "?", "다", "면", "가 나 다 라면", "ㅋㅋㅋ", "(고양이", "고양이" * 40 + "라면", string.punctuation, "않다면", "수 있다면", "의 의 의", "1 2 3 4"])
+def test_nothing_one_may_type_makes_it_fall_over(memory, asked):
+    for kind in ("whatif", "why", "next", "improve"):
+        hear.read(memory, kind, asked)
+    hear.missed(memory, asked)
+
+
+# ---- through the command
+
+
+@pytest.fixture
+def create(cli, world_file, alter):
+    path = alter(world_file, *named())
+    return lambda *args: cli("create", "--memory", str(path), *args)
+
+
+def told(out):
+    """The lines of every answer."""
+    return [re.sub(r"\s*말이 될 확률.*", "", block).rstrip().split("\n     ") for block in re.split(r"^  \d+  ", out.partition("생각  ")[2], flags=re.M)[1:]]
+
+
+@pytest.mark.parametrize("args, asked, english, first", [
+    (("why", "우산이 모두 사라졌다. 왜 그럴까?"), '"우산이 모두 사라졌다. 왜 그럴까?"', "All the umbrellas disappeared.", "외계인들의 비밀 계획의 일부다"),
+    (("why", "우산이 모두 사라졌다."), '"우산이 모두 사라졌다." 왜 그럴까', "All the umbrellas disappeared.", "외계인들의 비밀 계획의 일부다"),
+    (("next", "내가 성에 갔을 때"), '"내가 성에 갔을 때" 다음에 이어질 말', "When I went to the castle...", "내가 성에 갔을 때 거기 있던 모든 것이 초콜릿으로 변했다"),
+    (("improve", "고양이가 옷장에 들어가지 못하게 하는 장치"), '"고양이가 옷장에 들어가지 못하게 하는 장치" 이 일을 해낼 발명', "stop cats from going into closets", "고양이가 옷장에 들어가지 못하게 하는 기계를 아이들이 발명하는 대회"),
+])
+def test_a_korean_question_gets_korean_answers(create, args, asked, english, first):
+    code, out, err = create(*args, "-n", "4")
+    assert (code, err) == (0, "") and out.startswith(f"물음  {asked}\n영어로  {english}\n")
+    answers = told(out)
+    assert any(lines[0] == first for lines in answers) and all(len(lines) == 2 and hangul.HANGUL.search(lines[0]) and not hangul.HANGUL.search(lines[1]) for lines in answers if len(lines) > 1)
+
+
+@pytest.mark.parametrize("asked, kind", [("고양이가 말을 할 수 있다면 어떻게 될까?", "whatif"), ("고양이는 왜 밤마다 노래를 부를까?", "why"), ("옷장을 열었더니", "next"), ("방을 시원하게 하는 물건", "improve")])
+def test_what_kind_a_korean_question_is_of_is_heard(create, asked, kind):
+    code, out, err = create("question", asked)
+    assert (code, err) == (0, "") and out.startswith(f'알아들음  create {kind} "{asked}"\n물음  "{asked}"')
+
+
+@pytest.mark.parametrize("asked, kind, about", [
+    ("우산을 화분으로 쓸 수 있을까?", "uses", ["우산을"]), ("우산으로 뭐 할 수 있어?", "uses", ["우산으로"]), ("우산 고양이 성, 이 세 낱말이 들어가는 이야기를 지어 줘", "story", ["우산", "고양이", "성"]),
+    ("고양이가 창밖을 보다가 울었다. 과연 무슨 일이 일어날까?", "next", None), ("만약 비가 안 오면 무슨 일이 일어날까?", "whatif", None),
+])
+def test_what_is_asked_about_is_no_other_word_of_the_question(asked, kind, about):
+    assert next(readings(asked)) == (kind, about or [asked])
+
+
+@pytest.mark.parametrize("asked, reason", [
+    ("고양이가 탱크를 몬다면?", "'탱크를'이라는 말을 알아듣지 못했습니다"), ("옷장이 침대보다", "문장의 짜임을 풀지 못했습니다"),
+])
+def test_a_korean_question_that_is_not_taken_exits_2_and_says_why(create, asked, reason):
+    code, out, err = create("whatif", asked)
+    assert (code, out) == (2, "") and reason in err

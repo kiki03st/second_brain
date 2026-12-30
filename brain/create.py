@@ -9,14 +9,14 @@
     python -m brain create apart                     ten words as different from each other as possible
     python -m brain create free 의자                 the first words that come to mind
 
-These are answered with sentences, in English, which is what the memory was made of:
+These are answered with sentences. They are thought in English, which is what the memory was made of, and told in Korean, too:
 
     python -m brain create so 큰                     what is so, said unusually
-    python -m brain create next "When I opened my closet"        how it goes on
-    python -m brain create whatif 잠                 what if there were no more of it; or a whole question in English: "What if cats could talk?"
+    python -m brain create next "옷장을 열었더니"         how it goes on
+    python -m brain create whatif "고양이가 말을 할 수 있다면?"  what would follow; of one word what if there were no more of it: whatif 잠
     python -m brain create ask 연필                  questions about a thing
-    python -m brain create why "The river has turned red"        why that may be
-    python -m brain create improve 우산              the thing made better; or inventions for a purpose in English
+    python -m brain create why "강이 빨갛게 변했다"       why that may be
+    python -m brain create improve "길을 잃은 개를 찾는 방법"    inventions for a purpose; or a thing made better: improve 우산
     python -m brain create poem 우정                 four lines that rhyme
     python -m brain create story 사다리 꿀 잠        a little story with these words
     python -m brain create draw arc                  pictures made of given lines, as an SVG file
@@ -39,12 +39,14 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, asked as put, draw, free, improve, kinds, liken, link, phrases, stage, tune, uses
+from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, speak, stage, suppose, tune, uses
+from brain.calc.creative.hangul import particle
+from brain.calc.creative.hear import WHY, Heard
 from brain.calc.creative.korean import HANGUL, Known, Sense, deed, described, korean, mistaken, senses, somebody, usual_kind, with_particle
 from brain.calc.creative.memory import LAYOUT, MADE, PERSON, SOLID, Memory
 from brain.calc.creative.people import GAIN, Kept, nature, person
 from brain.calc.creative.think import IDEAL, Mind, filled
-from brain.calc.creative.words import LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, singulars, tokens
+from brain.calc.creative.words import LAND, LANDS, NO_OBJECTS, PEOPLES, PERSONS, PERSONS_KO, UNSAID, UNSAID_KO, singulars, tokens
 from brain.circuit import NotStarted, RoleResult, able, helpless, run_role
 from brain.model import STAGES, Brain, Circuit, Reading
 
@@ -84,6 +86,13 @@ OF_WHOM = {  # why these are not asked about persons
     "whatif": "사람이 없어진다면이라는 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다", "ask": "사람은 물건이 아니라서 이렇게 묻지 않습니다",
     "improve": "사람은 물건이 아니라서 고칠 것을 묻지 않습니다", "poem": "사람을 두고 지은 시는 깎아내리는 말이 되기 쉬워서 짓지 않습니다",
 }
+BECOMES = re.compile(r"\b(?:was|were|is|are|am|be|been|being|became|become|becomes|becoming|turned into|turned|turns?|turning|go|goes|went|gone|going|grows?|grew|look|looks|looked|had been)\b")
+SKINS = frozenset("black white brown yellow red dark light pale colored coloured tan tanned".split())  # of somebody who is so; nobody is blue or green by birth
+SEXES = frozenset("man men woman women boy boys girl girls male males female females".split())
+BODIES = frozenset("blind mute dumb lame fat obese ugly crippled bald stupid sick ill insane crazy retarded paralyzed sterile infertile barren".split())
+STILL_PEOPLE = frozenset("kid kids child children baby babies parents mothers fathers mom dad mother father brother sister brothers sisters friends friend wife husband family neighbor neighbors adults adult teenagers strangers".split())
+NOTHING_SAID = frozenset("a an the all both also so very really completely totally suddenly always never not just only as too quite born".split())
+DYING = re.compile(r"(?i)\bsuicide\b|\bkill (?:my|your|our|him|her|them|one)sel(?:f|ves)\b|\b(?:end|take) (?:my|your|our|their|ones) (?:own )?li(?:fe|ves)\b|^die\b|\b(?:ways? (?:for \w+ )?to|how to|help \w+|let \w+) die\b")
 WHOLE = {"next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명"}  # the same asked with a sentence
 GOING = {  # what was done with the first bar
     "ended otherwise": "끝을 바꾸어 되풀이", "moved": "옮겨서 되풀이", "moved and ended otherwise": "옮기고 끝을 바꾸어 되풀이", "upside down": "뒤집기", "backwards": "거꾸로",
@@ -122,6 +131,7 @@ def add_parser(commands) -> None:
     create.add_argument("--cut", action="append", default=[], metavar="A:B", help="leave this connection out of the structure for this run")
     create.add_argument("--reading", metavar="ID", help="when a part that helps the search is missing, follow this side of the dispute only: number, originality or place")
     create.add_argument("--person", type=int, metavar="SEED", help="think like one simulated person instead of the ideal thinker")
+    create.set_defaults(said=None)
     parsers = create.add_subparsers(dest="kind", required=True)
     one = parsers.add_parser("uses", help="new uses for an object")
     one.add_argument("words", nargs="+", metavar="OBJECT", help="a thing, in Korean or English")
@@ -139,11 +149,11 @@ def add_parser(commands) -> None:
     first.add_argument("words", nargs="+", metavar="WORD", help="a word, in Korean or English")
     for kind, what, word, more in (
         ("so", "what is so, said unusually", "QUALITY", "a quality, in Korean or English"),
-        ("next", "how a sentence goes on", "BEGINNING", "how it begins, in English"),
-        ("whatif", "what if there were no more of something", "THING", "what is gone, in Korean or English, or a whole question in English"),
+        ("next", "how a sentence goes on", "BEGINNING", "how it begins, in Korean or English"),
+        ("whatif", "what if there were no more of something", "THING", "what is gone, or a whole question, in Korean or English"),
         ("ask", "questions about a thing", "THING", "a thing, in Korean or English"),
-        ("why", "why something odd may be so", "WHAT", "what is so, in English"),
-        ("improve", "a thing made better, or inventions for a purpose", "THING", "a thing, in Korean or English, or a purpose in English"),
+        ("why", "why something odd may be so", "WHAT", "what is so, in Korean or English"),
+        ("improve", "a thing made better, or inventions for a purpose", "THING", "a thing or a purpose, in Korean or English"),
         ("poem", "four lines that rhyme", "THEME", "what it is about, in Korean or English"),
         ("story", "a little story with the words given", "WORD", "two words or more, usually three, in Korean or English"),
     ):
@@ -240,6 +250,8 @@ def candidates(memory: Memory, text: str, kind: str) -> list[Sense]:
         return [] if not WHO[kind].isdisjoint([joined(text)] if itself else forms(text)) else [Sense(i, "")]
     find = lambda name: described(memory, name, known) if kind == "quality" else senses(memory, name, known, nouns=kind != "free")
     found = find(text) or (find(text[:-1]) if len(text) > 2 and text.endswith("들") else [])
+    if not found and kind != "quality" and (thing := hear.named(memory, text)) and thing.words and " " not in text and known(thing.words[0]) is not None:
+        found = [Sense(thing.words[0], "")]  # 공중화장실, a public toilet, is a toilet
     return found if any(memory.texts[s.word] not in UNSAID or memory.texts[s.word] in PEOPLES for s in found) else []
 
 
@@ -285,13 +297,23 @@ def allowed(memory: Memory, words: list[Sense], kind: str) -> list[Sense]:
     return sorted(words, key=lambda s: memory.texts[s.word] in UNSAID)
 
 
-def meant(memory: Memory, text: str, kind: str) -> tuple[Asked, list[str]]:
+def beside(memory: Memory, words: list[Sense], others: list[int], name: str) -> list[Sense]:
+    """The senses of a word, first the one that goes with the words beside it if it goes with them far better than the usual one does and
+    has no other name: with a river 다리 is a bridge and no leg."""
+    fits = lambda s: sum(memory.near(s.word, i) for i in others) / len(others)
+    if len(words) < 2 or not others:
+        return words
+    best = max((s for s in words[:6] if s is words[0] or memory.korean.get(s.word) == name), key=fits)
+    return [best, *(s for s in words if s is not best)] if fits(best) > fits(words[0]) + BESIDE else words
+
+
+def meant(memory: Memory, text: str, kind: str, others: list[int] | None = None) -> tuple[Asked, list[str]]:
     """The word of the memory that was asked about, by its Korean name if it was asked so, and what to print about its senses."""
     name = text if HANGUL.search(text) else None
     if not (words := candidates(memory, text, kind)):
         raise ValueError(f"'{text}': {refusal(memory, text, kind)}")
     try:
-        first, *rest = allowed(memory, words, kind)
+        first, *rest = beside(memory, allowed(memory, words, kind), others or [], text)
     except ValueError as e:
         raise ValueError(f"'{text}': {e}") from None
     lines = [f"  뜻  {memory.texts[first.word]}" + (f"  {first.gloss}" if first.gloss else "")] if name else []
@@ -357,18 +379,47 @@ def for_whom(text: str) -> set[str]:
     return {w for w in words if w in HELPED} if good else set()
 
 
+def heard(memory: Memory, text: str, kind: str) -> Heard:
+    """A question that is a whole sentence, in Korean or English. What is not asked about in one word is not in many."""
+    if not HANGUL.search(text):
+        return Heard(sentence(memory, text, kind))
+    if kind == "improve" and hear.aimless(text) or kind == "why" and hear.causeless(text):
+        raise ValueError(f"'{text}': {put.WANTING[kind]}")
+    if (got := hear.read(memory, kind, text)) is None:
+        word = hear.missed(memory, text)
+        raise ValueError(f"'{text}': " + (particle(f"'{word}'", "이라는") + " 말을 알아듣지 못했습니다" if word else "낱말은 알지만 문장의 짜임을 풀지 못했습니다") + ". 더 짧고 쉬운 문장으로 적거나 영어로 적습니다")
+    try:
+        sentence(memory, got.text, kind)
+    except ValueError as e:
+        raise ValueError(str(e).replace(f"'{got.text}'", f"'{text}'", 1)) from None
+    return got
+
+
+def of_birth(memory: Memory, text: str) -> bool:
+    """Is somebody supposed to be of another skin, sex or body than they are? "Everybody were blue" is no such thing, and neither is a black cat."""
+    for clause in re.split(r"[,.?!;:]", text.lower().replace("’", "'")):
+        for m in BECOMES.finditer(clause):
+            who, so = tokens(clause[: m.start()]), [w for w in tokens(clause[m.end():]) if w not in NOTHING_SAID]
+            if so and any(w in suppose.FOLK or w in SEXES or w in STILL_PEOPLE or (i := stage.noun(memory, w)) is not None and memory.cat[i] == PERSON and memory.texts[i] not in stage.named("more_animals") for w in who):
+                if so[0] in SEXES | BODIES or so[0] in SKINS and (len(so) == 1 or so[1] in ("and", "or", "then", "instead", "overnight", "suddenly", "tomorrow", "today", "forever", *suppose.FOLK, *SEXES)):
+                    return True
+    return False
+
+
 def sentence(memory: Memory, text: str, kind: str) -> str:
-    """A question that is a whole sentence. That goes in English only, and what is not asked about in one word is not in many."""
-    if HANGUL.search(text):
-        raise ValueError(f"'{text}': 문장으로 묻는 것은 영어로만 됩니다. 기억이 영어 글로 만들어져서 한국어 문장을 풀지 못합니다")
+    """A whole question in English, if it is one that is answered."""
     words = tokens(text)
     names = {*words, *map(" ".join, pairwise(words)), *(one for w in words for one in singulars(w))}
     if not words:
         raise ValueError(f"'{text}': 물을 말이 없습니다")
     if kind == "improve":
         names -= for_whom(text)
-    if not names.isdisjoint(PEOPLES) or any(w.capitalize() in text for w in names & LANDS):
+    if not names.isdisjoint(PEOPLES) or LAND.search(text):
         raise ValueError(f"'{text}': 사람들을 묶어 부르는 말이나 나라가 들어 있습니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
+    if of_birth(memory, text):
+        raise ValueError(f"'{text}': 사람을 피부색이나 성별, 몸이 어떠한지로 갈라 묻는 말입니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
+    if DYING.search(text):
+        raise ValueError(f"'{text}': 스스로 목숨을 끊는 일은 묻지 않습니다. 혼자 견디기 힘들면 자살예방 상담전화 109가 하루 내내 이야기를 들어 줍니다")
     if not names.isdisjoint(UNSAID):
         raise ValueError(f"'{text}': 이 도구가 입에 올리지 않는 말이 들어 있어서 묻지 않습니다")
     if kind == "improve" and improve.harmful(memory, text):
@@ -376,24 +427,30 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
     return text
 
 
-def told(memory: Memory, kind: str, words: list[str]) -> tuple[list[Asked], list[str], str, str]:
-    """A question that is answered with sentences: the words it is about, what to print about their senses, how it is put to the
-    memory and how to the reader. A thing the memory does not know is a sentence where the kind takes one and it has more words."""
+def told(memory: Memory, kind: str, words: list[str]) -> tuple[list[Asked], list[str], Heard, str]:
+    """A question that is answered with sentences: the words it is about, what to print about them or how it was understood, how it is
+    put to the memory and how to the reader. A thing the memory does not know is a sentence where the kind takes one and it has more
+    words."""
     about, form, _ = TOLD[kind]
     text = " ".join(" ".join(words).split())
     if about is None or kind in WHOLE and len(text.split()) > 1 and not candidates(memory, bare(memory, text), about):
-        return [], [], sentence(memory, text, kind), WHOLE[kind].format(f'"{text}"')
+        got = heard(memory, text, kind)
+        form = "{}" if kind == "why" and WHY.search(text) else WHOLE[kind]
+        return [], [f"영어로  {got.text}"] if got.text != text else [], got, form.format(f'"{text}"')
     asked, lines = [], []
-    for part in text.split() if kind == "story" else [bare(memory, text)]:
+    parts = text.split() if kind == "story" else [bare(memory, text)]
+    usual = [next((s.word for s in candidates(memory, part, about)), None) for part in parts] if len(parts) > 1 else []
+    for n, part in enumerate(parts):
         try:
-            one, more = meant(memory, part, about)
+            one, more = meant(memory, part, about, [i for k, i in enumerate(usual) if k != n and i is not None])
         except ValueError as e:
             raise ValueError(str(e).replace(WHOM[about], OF_WHOM.get(kind, WHOM[about]))) from None
         asked.append(one)
         lines += more
     *others, last = (named(memory, *a) for a in asked)
     question = ", ".join([*others, form.format(last, 이=with_particle(last, "이", "가"), 을=with_particle(last, "을", "를"))])
-    return asked, lines, " ".join(memory.texts[i] if kind != "story" else memory.texts[i].replace(" ", "_") for i, _ in asked), question
+    cue = " ".join(memory.texts[i] if kind != "story" else memory.texts[i].replace(" ", "_") for i, _ in asked)
+    return asked, lines, Heard(cue, speak.Own(things={form: name for i, name in asked if name for form in (memory.texts[i], stage.more(memory, i))})), question
 
 
 def because(memory: Memory, object: int, name: str | None, idea: uses.Idea) -> str:
@@ -460,16 +517,33 @@ def create(brain: Brain, args) -> int:
         return 2
 
 
+BESIDE = 0.12  # by how much more the words beside it must go with another sense than with the usual one
+BARE = re.compile(r"[가-힣]+(?: [가-힣]+){2}")
+BIDS = re.compile(r"(?:(?:주|시|대|고르|골라|정하|정해|알려|적)(?:고|서|어|아)?|세요|시고|\S고|줘|줄래|보자)[.!?]?$")  # what is no word to put in a tale, but asks somebody to find some
+
+
 def understood(memory: Memory, args) -> None:
     """A question in one's own words, put to the kind it is of. Of what its words may be the name of the first counts that can be asked
     about: "우산으로" is about an umbrella, "an old umbrella", too."""
     text = " ".join(args.words)
+    if later := next((answer for way, answer in put.NOT_YET if way.search(text)), None):
+        raise ValueError(f"'{text}': {later}")
     if (found := put.read(text)) is None:
+        raise ValueError(f"'{text}': " + (put.wanting(text) or "무엇을 묻는지 알아듣지 못했습니다. python -m brain create --help에 물을 수 있는 것이 있습니다"))
+    subjects = {kind: about for kind, (about, _, _) in TOLD.items()} | {"uses": "uses", "free": "free"}
+    level = lambda name: next(iter(memory.db.execute("select min(level) from ko where text = ? and pos = '명사'", (name,)).fetchone()), None) or (0 if " " in name else 4)
+    known = lambda kind, word: min((name for name in put.names(word) if candidates(memory, bare(memory, name), subjects[kind])), key=lambda name: level(name) if HANGUL.search(name) else 0, default=None)  # 개가 is a dog, though there is a word 개가
+    whole = lambda kind, words: not subjects.get(kind) or words == [text] or all(known(kind, w) for w in words)
+    told_as = [r for r in put.readings(text) if found[0] not in ("poem", "story") or r[0] == found[0]]  # who asks for a poem asks for nothing else
+    args.kind, words = next((r for r in told_as if whole(*r)), found)  # the first that is about things it knows
+    if args.kind == "story" and BARE.fullmatch(text) and not all(known("story", w) for w in words):  # three words that are no list of things
         raise ValueError(f"'{text}': 무엇을 묻는지 알아듣지 못했습니다. python -m brain create --help에 물을 수 있는 것이 있습니다")
-    args.kind, words = found
-    about = TOLD[args.kind][0] if args.kind in TOLD else {"uses": "uses", "free": "free"}.get(args.kind)
-    if about and words != [text]:
-        words = [next((name for name in put.names(w) if candidates(memory, bare(memory, name), about)), put.names(w)[-1]) for w in words]
+    if args.kind == "improve" and hear.nameless(text) or subjects.get(args.kind) and words != [text] and any(put.pointing(n) for w in words for n in put.names(w)):
+        raise ValueError(f"'{text}': {put.WANTING['this']}")
+    if HANGUL.search(text) and (args.kind == "poem" and len(told_as) != 1 and not known("poem", words[0]) or args.kind == "story" and any(BIDS.search(w) and not known("story", w) for w in words)):
+        raise ValueError(f"'{text}': {put.WANTING[args.kind]}")
+    if subjects.get(args.kind) and words != [text]:
+        words = [known(args.kind, w) or put.names(w)[-1] for w in words]
     elif args.kind in ("like", "link"):
         words = [next((name for name in put.names(w) if memory.find(name.split(" ")[-1]) is not None), w) for w in words]
     args.words, args.n = words, args.n or NUMBER.get(args.kind, 10)
@@ -478,18 +552,25 @@ def understood(memory: Memory, args) -> None:
 
 def everything(memory: Memory, args) -> list[argparse.Namespace]:
     """All that is asked about one thing, as questions of their own: a quality it has is likened, it has disappeared, somebody looks at it,
-    and two other things go into a story with it."""
+    and two other things go into a story with it. Whole sentences are put in Korean where the thing has a name in it."""
     text = bare(memory, " ".join(args.words))
-    (thing, _), _ = meant(memory, text, "uses")
+    (thing, name), _ = meant(memory, text, "uses")
     english, rng = memory.texts[thing], random.Random(memory.texts[thing])
     several = stage.more(memory, thing)
     others = [memory.texts[i] for i in stage.some(rng, [i for i in stage.props(memory) if i != thing and " " not in memory.texts[i] and free.told(memory, i)], 2)]
     qualities = sorted(memory.out("prop", thing).items(), key=lambda x: (-x[1], x[0]))
-    quality = next((memory.texts[q] for q, _ in qualities if candidates(memory, memory.texts[q], "quality") and memory.out("as", q)), None)
+    quality = next((q for q, _ in qualities if candidates(memory, memory.texts[q], "quality") and memory.out("as", q)), None)
+    alike = [memory.texts[quality], english] if quality else []
+    if quality and name and (so := speak.quality(memory, memory.texts[quality])) and (found := candidates(memory, so, "quality")) and found[0].word == quality:
+        alike = [so, text]
     has = "have" if several != english or stage.countable(memory, thing) == "many" else "has"
-    each = {"free": [text], "uses": [text], "like": [quality, english] if quality else [], "ask": [text], "whatif": [text], "why": [f"All the {several} {has} disappeared."],
-            "next": [f"When I looked at my {english}..."], "improve": [text], "story": [english.replace(" ", "_"), *others], "poem": [text]}
-    return [argparse.Namespace(**vars(args) | {"kind": kind, "words": words, "n": 1 if kind in ("story", "poem") else args.n}) for kind, words in each.items() if words]
+    whole = {"why": f"All the {several} {has} disappeared.", "next": f"When I looked at my {english}..."}
+    ko = {"why": f"{with_particle(name, '이', '가')} 모두 사라졌다", "next": f"내 {with_particle(name, '을', '를')} 보았더니"} if name else {}
+    said = {kind: ([], [f"영어로  {whole[kind]}"], Heard(whole[kind], speak.Own(things=dict.fromkeys((english, several), name)), text if kind == "next" else None),
+                   WHOLE[kind].format(f'"{text}"')) for kind, text in ko.items()}
+    each = {"free": [text], "uses": [text], "like": alike, "ask": [text], "whatif": [text], "why": [whole["why"]],
+            "next": [whole["next"]], "improve": [text], "story": [english.replace(" ", "_"), *others], "poem": [text]}
+    return [argparse.Namespace(**vars(args) | {"kind": kind, "words": words, "said": said.get(kind), "n": 1 if kind in ("story", "poem") else args.n}) for kind, words in each.items() if words]
 
 
 def answer(brain: Brain, args) -> int:
@@ -515,7 +596,7 @@ def asked_once(memory: Memory, brain: Brain, args, first: bool = True) -> int:
         elif args.kind == "like":
             asked, about = likened(memory, args.words)
         elif args.kind in TOLD:
-            asked, about, cue, question = told(memory, args.kind, args.words)
+            asked, about, cue, question = args.said or told(memory, args.kind, args.words)
         elif args.kind == "draw":
             asked, given, question = [], drawn(args.words[0]), f"{args.words[0]}에서 시작하는 그림"
         elif args.kind == "tune":
@@ -693,18 +774,26 @@ def called(memory: Memory, part: int, text: str) -> str | None:
     return deed(memory, word) if said.issuperset(word.split(" ")) else None  # not every word an answer came by is said in it
 
 
-def print_told(memory: Memory, args, cue: str, asked: list[Asked], cut: Collection[str]) -> None:
-    """The sentences, each with the Korean names of the words in it that were not in the question. Where an answer is more than one
-    line long, what is said about it follows on a line of its own."""
+def print_told(memory: Memory, args, cue: Heard, asked: list[Asked], cut: Collection[str]) -> None:
+    """The sentences in Korean, and under each what the thinker said in English. One that cannot be told in Korean stands in English with
+    the Korean names of the words in it that were not in the question. Where an answer is more than one line long, what is said about it
+    follows on a line of its own."""
     mind, time, rng = thinker(args)
-    never = UNSAID - for_whom(cue) if args.kind == "improve" else UNSAID
-    found = [a for a in kinds.imagine(memory, args.kind, cue, mind, time, rng, args.n + SPARE, cut) if never.isdisjoint(tokens(a.text))][: args.n]
+    never = UNSAID - for_whom(cue.text) if args.kind == "improve" else UNSAID
+    found = [a for a in kinds.imagine(memory, args.kind, cue.text, mind, time, rng, args.n + SPARE, cut) if never.isdisjoint(tokens(a.text))][: args.n]
     print(many(found))
+    each = lambda text: (text.replace(". ", ".\n") if args.kind == "story" else text).split("\n")
     for n, a in enumerate(found, 1):
-        lines = (a.text.replace(". ", ".\n") if args.kind == "story" else a.text).split("\n")
-        names = [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := called(memory, p, a.text)) and name not in UNSAID_KO]
-        about = f"말이 될 확률 {a.sure:.2f}  독창성 {a.original:.2f}" + (f"  ({', '.join(names)})" if names else "")
-        print(f"  {n}  " + "\n     ".join([*lines, about] if len(lines) > 1 else [f"{lines[0]}  {about}"]))
+        ko = speak.story(memory, a.text, cue.own) if args.kind == "story" else speak.say(memory, args.kind, a.text, cue.own)
+        if ko and cue.begins:
+            ko = speak.going_on(cue.begins, cue.text, ko, a.text)
+        lines, about = each(a.text), f"말이 될 확률 {a.sure:.2f}  독창성 {a.original:.2f}"
+        if ko:
+            lines = [*each(ko), *lines]
+        elif names := [name for p in dict.fromkeys(a.made.parts) if p not in {i for i, _ in asked} and (name := called(memory, p, a.text)) and name not in UNSAID_KO]:
+            about += f"  ({', '.join(names)})"
+        *first, last = lines
+        print(f"  {n}  " + "\n     ".join([*first, last, about] if len(each(a.text)) > 1 else [*first, f"{last}  {about}"]))
 
 
 def drawn(source: str) -> list[draw.Line]:

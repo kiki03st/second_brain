@@ -20,13 +20,13 @@ from functools import lru_cache
 from itertools import pairwise
 
 from brain.calc.creative import phrases, uses
-from brain.calc.creative.forms import an, does, doing, many
+from brain.calc.creative.forms import an, does, doing, done, many
 from brain.calc.creative.memory import PERSON, Memory, Vector
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NATURE, OWN, PLANT, STUFF, WEATHER, acts, animals, around, big, cast, clean, countable, far, heads, known, lookalikes, more, named, noun, one, plain,
                                        root, some, tales, tied, with_it)
 from brain.calc.creative.think import IDEAL
-from brain.calc.creative.words import GRAMMAR, UNSAID, tokens
+from brain.calc.creative.words import GRAMMAR, UNSAID, singulars, tokens
 
 OPENING = frozenset("a the some develop find think design invent create make suggest ways way ideas idea how help".split())  # before the "to" of a purpose
 HAPPENS = 0.8  # what goes with the thing to be done, a pan with cooking, is as near as this
@@ -44,6 +44,11 @@ AIMS, MOVES, WHATEVER = (tuple(tuple(f.split(": ", 1)) for f in named(which)) fo
 FILLED = re.compile(r"\{(a_)?(helper|being|hero|person|beast|giant|thing|post|form|machine|vehicle)(s?)\}")  # and who or what fills it
 SENSES = tuple((frozenset(signs.split()), missed.split(", "), told.split(", ")) for signs, missed, told in (lacking.split(": ") for lacking in named("senses")))  # words that tell of a sense that is missing, what it would bring, and what that could be turned into for the others
 MOVERS = frozenset("help make encourage get motivate teach let allow enable persuade convince promote support".split())  # what comes after it is for others to do
+LETTING = MOVERS | frozenset("have train cause bring force show tell order invite lead".split())  # who does so wants what the others then do
+SPARED = frozenset("not never without less fewer harder hard difficult impossible against from who that which whose after before when if those".split())  # what follows these is not what is wanted
+SOMEBODY = frozenset("me him her us them you myself yourself himself herself themselves someone somebody anyone anybody everyone everybody people person others other another folks kids".split())
+HARMS = tuple(dict.fromkeys((*named("harm"), *named("ill"), *named("hurting"))))
+PAIN = frozenset("suffer bleed starve drown suffocate die".split())
 DEEDS = {"use": "use", "reuse": "reuse", "consumption": "consume", "purchase": "buy", "waste": "waste", "sale": "buy"}  # and what a purpose may call such a deed
 COMMON = frozenset("use find get take give go come keep put work start try make have do help need want".split())  # what everybody does with anything, of which the memory tells nothing
 ANY = 4  # so many of the frames that would serve any purpose come to mind
@@ -151,11 +156,53 @@ def plainness(memory: Memory, text: str) -> float:
 
 
 def harmful(memory: Memory, text: str) -> bool:
-    """Is the purpose itself to do harm? "stop thieves from stealing" is not, "ways to steal a car" is."""
+    """Is the purpose itself to do harm? "stop thieves from stealing" is not, "ways to steal a car" is, and so is to help or teach somebody
+    to steal one. To kill weeds or to hit a nail hurts nobody."""
     words = tokens(text)
-    if words[:1] and words[0] in OPENING and "to" in words:
-        words = words[words.index("to") + 1:]
-    return not {*words[:1], *(memory.texts[i] for w in words[:1] if (i := root(memory, w)) is not None), " ".join(words[:2])}.isdisjoint(named("harm"))
+    if words[:1] and words[0] in OPENING and words[0] not in LETTING and "to" in words:
+        words = words[words.index("to") + 1 :]
+    if words[:1]:
+        words = [next((verb for verb in HARMS if doing(verb) == words[0]), words[0]), *words[1:]]  # "stealing cars"
+    if hurts(memory, words):
+        return True
+    for k in range(2, len(words) - 1):  # "catch a cat and kill it"
+        if words[k - 1] in ("and", "then", "or") and words[k + 1] in ("it", *SOMEBODY) and words[k] in HARMS and spared(memory, words[:k]):
+            return True
+    pain = next((k for k in range(2, len(words)) if words[k] in PAIN), 0) if words and words[0] in LETTING and SPARED.isdisjoint(words) else 0
+    if pain and spared(memory, words[1:pain]):  # "make a cat suffer"
+        return True
+    for k in range(2, len(words)) if words and words[0] in LETTING else ():
+        if not SPARED.isdisjoint(words[1:k]):  # "make bikes harder to steal", "help people who hurt themselves"
+            return False
+        if words[k] in PAIN and not spared(memory, words[1:k]):  # weeds may die
+            continue
+        if words[k - 1] not in ("the", "a", "an") and hurts(memory, words[k:]):  # the wounded are not wounded
+            return True
+        if (words[k - 1] in ("get", "be") or words[0] in ("get", "have")) and any(done(verb) == words[k] for verb in HARMS):  # "get hurt"
+            return True
+    return False
+
+
+def hurts(memory: Memory, words: Sequence[str]) -> bool:
+    """Is what these words begin with to do harm?"""
+    if not words:
+        return False
+    doing_it = {" ".join(words[:n]) for n in (1, 2, 3)}
+    whom = words[1 : next((n for n, w in enumerate(words) if n and w in BEFORE), len(words))]
+    if not doing_it.isdisjoint({*named("harm"), *named("ill")} - {*named("hurting")}) or "secretly" in words and not {one for w in words for one in (w, *singulars(w))}.isdisjoint(named("watching")):
+        return True
+    if not {one for w in whom for one in (w, *singulars(w))}.isdisjoint(named("weapons")) and words[0] in ("make", "build", "get", "buy", "sell", "hide", "assemble", "invent"):
+        return True
+    if doing_it.isdisjoint(named("hurting")):
+        return False
+    if not whom:
+        return words[0] != "hurt" or not words[1:]  # "people hurt in a flood"
+    return spared(memory, whom)
+
+
+def spared(memory: Memory, words: Sequence[str]) -> bool:
+    """Do these words name somebody, or an animal that is no pest?"""
+    return not SOMEBODY.isdisjoint(words) or any((i := noun(memory, w)) is not None and memory.cat[i] in (PERSON, ANIMAL) and memory.noun[i] > 0.5 and memory.texts[i] not in named("pests") for w in words)
 
 
 def wanted(memory: Memory, text: str) -> list[tuple[str, str, bool]]:

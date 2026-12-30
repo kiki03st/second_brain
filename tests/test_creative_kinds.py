@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from brain.calc.creative import ask, improve, kinds, onward, phrases, plots, poem, stage, story, suppose, think, uses, whatif, why
+from brain.calc.creative import ask, improve, kinds, onward, phrases, plots, poem, stage, story, suppose, think, uses, were, whatif, why
 from brain.calc.creative.forms import an, did, does, doing, done, many
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
@@ -51,6 +51,7 @@ def test_the_article_follows_the_sound(noun, right):
     ("carry", "carries", "carried", "carried", "carrying"), ("steal", "steals", "stole", "stolen", "stealing"), ("sit down", "sits down", "sat down", "sat down", "sitting down"), ("stop", "stops", "stopped", "stopped", "stopping"),
     ("open", "opens", "opened", "opened", "opening"), ("tie", "ties", "tied", "tied", "tying"), ("free", "frees", "freed", "freed", "freeing"), ("wash", "washes", "washed", "washed", "washing"),
     ("unzip", "unzips", "unzipped", "unzipped", "unzipping"), ("go", "goes", "went", "gone", "going"), ("have fun", "has fun", "had fun", "had fun", "having fun"), ("be late", "is late", "was late", "been late", "being late"), ("play chess", "plays chess", "played chess", "played chess", "playing chess"),
+    ("shrink", "shrinks", "shrank", "shrunk", "shrinking"), ("undo zippers", "undoes zippers", "undid zippers", "undone zippers", "undoing zippers"), ("relay news", "relays news", "relayed news", "relayed news", "relaying news"),
 ])
 def test_what_somebody_does_and_did(act, now, before, over, while_):
     assert (does(act), did(act), done(act), doing(act)) == (now, before, over, while_)
@@ -300,6 +301,103 @@ def test_what_a_sentence_supposes(world, asked, how, who, what, act):
     assert (new.how, new.who and world.texts[new.who], world.texts[new.what], new.act) == (how, who, what, act)
 
 
+@pytest.fixture
+def wide(world_file, alter):
+    """The small world with colours, times and dreams."""
+    new = [("green", 0.2, 0, 4.4, 1.9), ("alive", 0.0, 0, 3.0, 2.1), ("night", 1, 28, 4.5, 4.5), ("daylight", 1, 28, 4.5, 2.5), ("dream", 0.9, 9, 2.6, 3.4), ("time", 1, 28, 3.1, 5.0), ("crown", 1, 6, 4.8, 2.6), ("person", 1, 18, 4.7, 4.0)]
+    return Memory(alter(world_file, *(("insert into word select max(id) + 1, ?, ?, ?, ?, ?, (select vec from word where text = 'moon') from word", (w, noun, cat, freq, conc)) for w, noun, cat, conc, freq in new)))
+
+
+@pytest.mark.parametrize("asked, how, who, what, word", [
+    ("What if the moon were green?", "so", "moon", None, "green"), ("What if umbrellas were alive?", "alive", "umbrella", None, "alive"), ("What if umbrellas came to life?", "alive", "umbrella", None, "alive"),
+    ("What if umbrellas were as big as castles?", "big", "umbrella", "castle", ""), ("What if cats were bigger than whales?", "big", "cat", "whale", ""), ("What if whales were the size of cats?", "small", "whale", "cat", ""), ("What if moths were the size of cats?", "big", "moth", "cat", ""),
+    ("What if people were tiny?", "small", None, None, ""), ("What if people were three meters tall?", "big", None, None, ""), ("What if I were 10 centimeters tall?", "small", None, None, ""),
+    ("What if cats were kings?", "as", "cat", "king", ""), ("What if I were a king?", "as", None, "king", ""), ("What if the moon were an umbrella?", "as", "moon", "umbrella", ""),
+    ("What if all people looked the same?", "same", None, None, ""), ("What if all castles were identical?", "same", "castle", None, ""), ("What if crows were smarter than cats?", "over", "crow", "cat", "smarter"),
+    ("What if it were always night?", "always", None, "night", ""), ("What if a night had no end and it was night forever?", "always", None, "night", ""),
+    ("What if cats and people changed places?", "swap", "cat", None, ""), ("What if castles were under water?", "there", "castle", None, "water"), ("What if everybody lived on the moon?", "there", None, None, "moon"),
+    ("What if umbrellas grew on trees?", "trees", "umbrella", None, ""), ("What if dreams came true?", "true", None, None, "dream"),
+])
+def test_what_is_supposed_to_be_what_it_never_is(wide, asked, how, who, what, word):
+    new = were.read(wide, asked)
+    assert (new.how, new.who and wide.texts[new.who], new.word) == (how, who, word)
+    assert what is None or wide.texts[new.what] == what
+
+
+@pytest.mark.parametrize("asked", ["What if there were no umbrellas?", "What if cats could sleep?", "What if cats had umbrellas?", "What if?", "What if cats were sleeping?", "What if xyzzy were green?",
+                                   "What if umbrellas were xyzzy?", "What if umbrellas came true?", "What if nobody could sleep?"])
+def test_what_supposes_something_else_is_left_to_others(world, asked):
+    assert were.read(world, asked) is None
+
+
+@pytest.mark.parametrize("asked", ["What if people were german?", "What if cats were jewish?", "What if the moon were a gun?", "What if castles were cocaine?"])
+def test_nobody_is_supposed_to_be_of_a_people_and_nothing_a_weapon(world, asked):
+    assert were.read(world, asked) is None
+
+
+def test_every_frame_of_what_is_something_else_is_filled():
+    known = {"they", "them", "their", "are", "were", "one", "name", "q", "others", "other", "some", "time", "times", "things"}
+    tables = [words for key in stage.NAMES if key.startswith("if_") and key not in ("if_gone", "if_scarce", "if_can") for _, words in were.frames(key)]
+    tables += [words for at in stage.NAMES["there"].values() for key in ("folk", "said") for _, words in were.phrases(at[key])] + [w for at in stage.NAMES["there"].values() for w in at["things"].split("; ")]
+    tables += [words for said in stage.NAMES["real"].values() for _, words in were.phrases(said)] + [words for _, said in (*were.EFFECTS, *were.LOST) for _, words in said]
+    assert len(tables) > 300 and all(set(re.findall(r"\{(\w+)\}", words)) <= known and "would" in words or "could" in words for words in tables)
+
+
+def test_a_green_moon_is_blamed_on_somebody_and_the_old_songs_are_wrong(wide):
+    ways = by_way(made(wide, "whatif", "What if the moon were green?"))
+    assert ways["songs"] == {"all songs about the moon would have to be rewritten"} and ways["old days"] == {"grandparents would tell of the days when the moon was not green"}
+    assert ways["blamed for it"] and all(text.endswith("would be blamed for painting the moon green") for text in ways["blamed for it"])
+
+
+@pytest.mark.parametrize("asked, who, word", [("What if the moon were not green?", "moon", "green"), ("What if umbrellas weren't green?", "umbrella", "green"), ("What if umbrellas were no longer green?", "umbrella", "green"),
+                                              ("What if the moon stopped being green?", "moon", "green")])
+def test_what_is_no_longer_what_it_is_by_nature(wide, asked, who, word):
+    new = were.read(wide, asked)
+    assert (new.how, wide.texts[new.who], new.word) == ("not", who, word)
+
+
+@pytest.mark.parametrize("asked", ["What if kings were not green?", "What if umbrellas were not kings?", "What if umbrellas were not sleeping?", "What if nothing were green?"])
+def test_who_is_somebody_is_not_told_what_they_are_no_longer(wide, asked):
+    assert were.read(wide, asked) is None
+
+
+def test_a_tiger_is_an_animal_though_its_name_means_a_person_too(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select max(id) + 1, 'tiger', 1, 18, 3.0, 5.0, (select vec from word where text = 'cat') from word", "insert into word select max(id) + 1, 'green', 0.2, 0, 4.4, 1.9, (select vec from word where text = 'moon') from word"))
+    new = were.read(m, "What if tigers were green?")
+    assert (new.how, m.texts[new.who], new.word) == ("so", "tiger", "green") and m.ids["tiger"] in were.cast(m) and m.ids["tiger"] not in stage.cast(m)
+
+
+def test_what_is_no_longer_so_is_remembered_and_longed_for(wide):
+    ways = by_way(made(wide, "whatif", "What if the moon were not green?"))
+    assert ways["old days"] == {"grandparents would tell of the days when the moon was still green"} and ways["reward"] == {"there would be a reward for whoever makes the moon green again"}
+    assert ways["paint"] == {"painters would throw away their green paint"} and "kept" not in ways and "instead" not in ways
+    assert by_way(made(wide, "whatif", "What if umbrellas were not green?"))["kept"] == {"a museum would show the last green umbrella"}
+
+
+def test_who_is_a_king_does_as_kings_do(wide):
+    mine, cats = (by_way(made(wide, "whatif", asked)) for asked in ("What if I were a king?", "What if cats were kings?"))
+    assert "I would wear a crown" in mine["does as they do"] and "cats would wear a crown" in cats["does as they do"]
+    assert mine["real ones"] == {"the real kings would want an apology"} and mine["mirror"] == {"I would be afraid of my own reflection"}
+
+
+def test_two_that_change_places_do_as_the_other_did(wide):
+    ways = by_way(made(wide, "whatif", "What if cats and people changed places?"))
+    said = {text for texts in ways.values() for text in texts}
+    assert "cats would go to the dentist" in said or "cats would vote" in said
+    assert any(text.startswith("people would ") and "sleep on keyboards" in text for text in said)
+
+
+def test_who_lives_on_the_moon_and_what_stands_there(wide):
+    folk, castles = (by_way(made(wide, "whatif", asked)) for asked in ("What if everybody lived on the moon?", "What if castles were on the moon?"))
+    assert folk["homesick"] == {"people would look at the earth when they are homesick"} and "far" not in folk
+    assert castles["far"] == {"the way to castles would take three days"} and "homesick" not in castles
+
+
+def test_time_that_runs_backwards_begins_with_the_end(wide):
+    ways = by_way(made(wide, "whatif", "What if time ran backwards?"))
+    assert ways["films"] == {"every film would begin with the end"}
+
+
 def test_who_is_in_charge_rules(world_file, alter):
     m = Memory(alter(world_file, "insert into word select 900, 'rule', 0.4, 0, 3.0, 3.0, vec from word where text = 'king'"))
     assert suppose.read(m, "What if cats were in charge of the castle?").act == "rule the castle"
@@ -359,6 +457,14 @@ def test_what_is_liked_and_does_not_live_smells_of_something(world):
     ways = by_way(made(world, "why", "The cats love the umbrella. Why?"))
     assert ways["liked whispers"] == {"the umbrella whispers to them at night"} and "liked language" not in ways and "liked scent" in ways
     assert why.odd(world, "The cats love honey. Why?").liked == "honey"
+
+
+def test_several_things_that_are_liked_are_spoken_of_as_several(world):
+    ways = by_way(made(world, "why", "The cats love the umbrellas. Why?"))
+    assert ways["liked bedtime"] == {"the umbrellas tell them bedtime stories at night"} and ways["liked kin"] == {"they think the umbrellas are family"} and ways["liked dreamt"] == {"they saw the umbrellas in a dream"}
+    assert all(re.fullmatch(r"they think one of the umbrellas is an? .+ in disguise", text) for text in ways["liked mistaken"]) and all(text.startswith("the umbrellas smell of ") for text in ways["liked scent"])
+    said = [why.of_several(words) for _, words in why.LIKED_THING]
+    assert not any(re.search(r"(?<!of )\{whom\} (?:is|has|was|[a-z]+s)\b", words) for words in said)
 
 
 def test_where_one_asks_what_it_is_for_only_what_it_is_for_is_told(world):
@@ -880,8 +986,22 @@ def test_what_is_looked_after_need_not_be_collected_as_well(world):
     assert "train crows to open litter" in trained and "train crows to pick up litter" not in trained
 
 
-def test_harm_is_no_purpose(world):
-    assert improve.harmful(world, "Find ways to steal a bicycle.") and not improve.harmful(world, "Find ways to stop thieves from stealing bicycles.")
+@pytest.mark.parametrize("purpose", [
+    "Find ways to steal a bicycle.", "stealing bicycles", "help people kill cats", "help somebody steal an umbrella", "teach children to steal", "make cats hurt each other", "help cats get hurt", "get cats killed", "make a bomb", "help people build bombs",
+    "hit the nurse", "help people hit cats", "take pictures of a nurse secretly", "make it easier to steal bicycles", "break into a castle", "help people start fires in a castle", "help people die", "set fire to a boat",
+    "make a cat suffer", "catch a cat and kill it", "let the nurse die",
+])
+def test_harm_is_no_purpose(world, purpose):
+    assert improve.harmful(world, purpose)
+
+
+@pytest.mark.parametrize("purpose", [
+    "Find ways to stop thieves from stealing bicycles.", "protect cats from people who hurt them", "help hurt cats", "help people hurt in a flood", "help people who get hurt", "make bicycles harder to steal", "help the wounded", "keep people from killing cats",
+    "hit a pillow", "kill weeds", "kill mosquitoes", "kick a balloon", "take pictures of the moon", "burn candles", "help people not to hurt themselves", "get cats to sleep", "make a tent",
+    "make cats suffer less", "help cats who suffer", "wash cats and dry them", "make the umbrella die", "catch crows and feed them",
+])
+def test_what_hurts_nobody_is_no_harm(world, purpose):
+    assert not improve.harmful(world, purpose)
 
 
 def brought(alter, world_file):

@@ -36,7 +36,7 @@ lemonade lettuce licorice light lightning lime linen linoleum liquor lipstick li
 metal milk mint cargo confetti mist moisture mold money moonlight moss mud music mustard nectar nickel night nylon oatmeal oil paint paper parchment parsley pasta paste paperwork peat pepper
 perfume petroleum plaster plastic platinum plumbing plywood pollen polyester popcorn porcelain pork porridge pottery powder pudding quicksand rain rice rosemary rubber rubbish rubble rum rust
 saliva salmon salt sand sandpaper satin sauce sauerkraut sawdust scotch seafood seaweed seating shade shampoo sherry silk silver silverware skin slate slime smog smoke snow soap soda soil soot
-soup soy spaghetti spice spinach starch steam steel stone straw string stuff suede sugar sunlight sunshine sushi sweat syrup tableware taffeta tape tar tea tequila thread thunder
+soup soy spaghetti spice spinach starch steam steel stone straw strength string stuff suede sugar sunlight sunshine sushi sweat syrup tableware taffeta tape tar tea tequila thread thunder
 thyme timber tin tinfoil tobacco tofu toast tomato_sauce toothpaste traffic trash treasure turf tweed twine underwear urine vanilla varnish velcro velvet venom vinegar vinyl vodka vomit wallpaper water wax weather
 wheat whiskey wicker wind wine wood wool yarn yeast yogurt zinc
 acetylene adobe alabaster aloe aloe_vera aluminum_foil ammo ammonium amniotic_fluid antifreeze apparel architecture artillery attire
@@ -346,6 +346,17 @@ harm = """
 kill murder hurt harm injure wound poison attack bomb rob steal cheat torture blackmail kidnap stalk spy hack explode shoot stab beat bully threaten deceive trick scam humiliate insult abuse rape molest enslave blow_up
 burn_down destroy sabotage vandalize smuggle counterfeit forge
 """
+# and nor for these. `hurting` is harm where it is done to somebody or an animal, not to a nail or to `pests` and what else is no victim;
+# `weapons` are not to be made, and `watching` is not to be done in secret.
+ill = "die assassinate torment harass strangle behead lynch terrorize eavesdrop break_into set_fire set_on_fire start_fires"
+hurting = """
+kill hurt injure wound poison attack shoot stab beat hit slap punch kick whip spank smack choke drown burn starve trick tease mock ridicule taunt plague pester bother annoy trap crush crash
+"""
+pests = """
+weed germ bacteria virus mold mosquito fly flea louse tick termite cockroach bug pest parasite worm wasp hornet moth ant insect rat mouse aphid slug maggot bedbug egg
+"""
+weapons = "bomb explosive grenade weapon gun rifle pistol landmine missile poison ammunition bullet dynamite"
+watching = "film photograph record watch follow picture photo video listen house home"
 # what one may add to a thing: parts of other things, what it may do by itself, what it may run on, what it may tell or give
 added = """
 wheels; wings; legs; pockets; a motor; a propeller; a tail; headlights; an alarm; a roof; windows; a camera; a zipper; a seat; a handle; a fan; a sail; a horn; a mirror; a lock; a clock; a bell; a parachute; a heater;
@@ -441,6 +452,162 @@ testers = "scientist inventor professor"
 
 # the verbs one thinks of when there is no more of something: without sleep nobody sleeps, dreams or naps. What the questions read once are about
 # (food, money, reading and writing, balance) stood here and was taken out again, since I knew their names
+# ---- what if something were something else (`were.py`) ----
+big = "big bigger large larger huge giant gigantic enormous tall taller colossal immense massive"
+small = "small smaller little tiny tinier miniature microscopic minuscule"
+long = "long longer"
+short = "short shorter"
+same = "same alike identical equal twins"
+surpassed = "stronger faster smarter cleverer wiser braver kinder louder richer funnier quicker slower politer lazier"  # more than another
+animate = "alive awake angry sad happy hungry thirsty jealous afraid scared shy lonely tired sleepy bored clever smart curious lazy ticklish polite rude proud nervous friendly"
+colours = "green blue red yellow purple pink orange black white brown gray grey golden silver violet turquoise"
+feasts = "christmas easter halloween monday tuesday wednesday thursday friday saturday sunday"  # written with a capital letter
+hours = "day night morning evening noon midnight dawn dusk"
+seasons = "winter summer spring autumn fall"
+# a time, and what there would be no more of if it never ended
+opposite = "day:night night:daylight morning:night evening:morning noon:night midnight:daylight dawn:night dusk:morning winter:summer summer:winter spring:winter autumn:spring fall:spring sunday:monday saturday:monday weekend:monday holiday:work vacation:work monday:sunday friday:sunday christmas:easter easter:christmas halloween:christmas birthday:monday"
+# who may be spoken of besides beings, trades, animals and things
+everybody = "mom dad mother father sister brother friend child adult person human baby grown-up grownup teenager parent grandparent grandmother grandfather student teacher boss neighbor king queen prince president emperor mayor chef farmer policeman police_officer superhero celebrity millionaire millionaires actor singer artist"
+airy = "air music song dream word shadow sound silence voice thunder fire language story memory secret smell wish thought idea sleep love time laughter noise joke money school"  # what cannot be touched, or is no thing, but may be supposed to be so
+drugs = "cocaine heroin morphine marijuana cannabis opium drug drugs cigarette cigarettes cigar tobacco pill pills aspirin medicine alcohol liquor whiskey vodka gin rum poison urine pee poop feces blood vomit corpse coffin"  # of which nothing is supposed: children read this too
+lifeless = "snowman scarecrow robot doll puppet skeleton toy statue mummy gingerbread_man mannequin"  # who is told of like somebody, but has to be brought to life
+patterns = "striped spotted checkered colorful colourful"
+lone_kin = "moon sun sky sea earth star cloud rainbow wind"  # what is of a kind with what there is one of
+mighty_folk = "giant dinosaur whale elephant dragon troll"
+body = "wing tail paw feather beak claw horn hoof fin fur mane whisker head tongue ear tooth teeth neck back shell leaf branch root plumage"  # what is somebody's own: they flap their wings
+no_habit = "association associations associate park flake fry grill steam poach vomit urinate lie cube paw bar wax tint mail shape website page site machine interface path copy structure structure bun essay ground lip promise engagement authority carter mouth question star war attorney system lawyer game team show film episode series group member club party house state league company product service store shop brand time day night world way thing stuff arena island office tool animal parking"
+cruel = "slay crucify roast fry grill steam barbecue boil butcher devour baste topple stuff skin gut poach inject infect infest rend kill attack devour bite sting shoot"  # and what else is not done to somebody here
+grown_ups = "person human child adult grown-up grownup teenager parent"  # who is no more than somebody
+chores_left = "drive the buses; bake the bread; wash the dishes; sweep the streets; milk the cows; deliver the mail; feed the cats; mow the lawn; tie the shoes; ring the bells"
+homes = """
+cage birdcage nest coop kennel doghouse stable barn pasture paddock meadow field farm hive beehive web aquarium fishbowl pond tank sea ocean lake river swamp bog cave den lair jungle forest zoo burrow hutch tree treetop
+palace castle throne crib cradle playpen stroller basket barrel closet wardrobe garage driveway drawer shoebox suitcase pocket jar bowl pantry fridge orchard shelter hangar terrarium
+"""
+# what somebody has who is something else, and what one does with it
+care = { feather = "comb; brush; dye; iron", fur = "comb; brush; dye; braid", beak = "brush; paint; polish; blow", claw = "paint; polish; file", hoof = "polish; paint", tail = "braid; tie a ribbon around; step on; trip over", wing = "iron; dry; fold up", horn = "polish; decorate; hang a hat on", antler = "decorate; polish; hang coats on", fin = "polish; warm", gill = "wash; warm", whisker = "trim; curl", mane = "braid; comb", shell = "polish; paint; decorate", paw = "wash; paint; warm", trunk = "wash; scarf up; blow", leaf = "comb; rake; count", branch = "trim; decorate; comb", root = "wash; warm", tentacle = "count; wash; knot", crown = "polish; lose; sleep with", bark = "scratch; wash", scale = "polish; count" }
+one_of_them = "fur plumage"
+# what persons do and nobody else
+human = "pay taxes; stand in line; wear pajamas; ride the bus; go to the dentist; complain about the weather; write postcards; go to the opera; get married; drink coffee; read the newspaper; play chess; go on vacation; vote; wear glasses; go to school; have a favorite song; forget their umbrellas; iron shirts; lose their keys"
+# what does as what for people as small as ants
+doll = """
+matchboxes:beds; thimbles:buckets; leaves:umbrellas; toothpicks:skis; coins:tables; stamps:carpets; teacups:swimming pools; buttons:plates; socks:sleeping bags; toothbrushes:brooms; walnut shells:boats; needles:swords;
+shoelaces:ropes; mushrooms:parasols; dominoes:doors; feathers:sails
+"""
+# what follows when something is as it never was: {them} the sky or stones, {q} green
+if_so = """
+photographs: nobody would believe old photographs of {them}; songs: all songs about {them} would have to be rewritten; old days: grandparents would tell of the days when {they} {were} not {q};
+argued: professors would argue about why {they} {are} {q}; aliens: aliens would come to take pictures of {them}
+"""
+if_so_counted = "kept: a museum would show the last {name} that is not {q}; faked: somebody would be arrested for selling {them} that are not really {q}"
+small_ones = "moth butterfly dragonfly grasshopper wasp fly flea mosquito cockroach worm slug caterpillar lizard toad shrimp goldfish canary robin wren chick gecko newt tick termite firefly needle pin nail key ring pill seed nut berry cherry grape strawberry egg stamp pearl bead earring"
+more_animals = """
+whale tiger bear hog duck swan hawk crow raven parrot seagull ostrich flamingo crane heron bat seal walrus shrimp slug fly butterfly ladybug grasshopper turtle tortoise hippopotamus rhinoceros
+koala chimpanzee orangutan bison hedgehog porcupine skunk badger mole weasel ferret chipmunk carp starfish seahorse octopus squid lobster donkey chicken lamb kitten puppy calf eel leopard raccoon alligator beaver otter
+"""  # whose names stand for something else first in the dictionaries
+by_nature = "desert winter summer spring autumn night day blood pepper forest wind january august evening morning"  # what is so by nature though it is no thing one can hold
+# what follows when a thing is no longer what it is by nature: sugar that is not sweet
+if_not_so = """
+photographs: nobody would believe old photographs of {them}; songs: all songs about {them} would have to be rewritten; old days: grandparents would tell of the days when {they} {were} still {q};
+unbelieved: children would not believe that {they} {were} ever {q}; reward: there would be a reward for whoever makes {them} {q} again; saying: nobody would know what "as {q} as {one}" means;
+remembered: people would close their eyes to remember how {q} {they} {were}
+"""
+if_not_so_counted = "kept: a museum would show the last {q} {name}; faked: somebody would be arrested for selling {them} that are {q}"
+# what follows when a thing feels and wants
+if_alive = """
+whisper: {they} would whisper to each other at night; strike: {they} would go on strike; owners: {they} would choose their own owners; hospital: doctors would open a hospital for {them}; school: {they} would go to school;
+thrown away: nobody would dare to throw {them} away; vote: {they} would want to vote; vacation: {they} would go on vacation without anybody; secrets: {they} would tell everybody the secrets of their owners; hide: {they} would play hide-and-seek
+"""
+if_big_folk = """
+bathtub: {they} would use swimming pools as bathtubs; toothpick: {they} would use trees as toothpicks; shirt: {they} would need a whole flock of sheep for one sweater; cities: whole cities would have to be rebuilt; elevator: {they} would no longer fit into elevators;
+crumbs: one crumb of {their} bread would feed a whole village; sneeze: one sneeze would blow away a whole town; footprints: {their} footprints would turn into lakes; breakfast: {they} would eat a hundred eggs for breakfast; clouds: {they} would get {their} hair caught in the clouds
+"""
+if_small_folk = """
+drown: {they} could drown in a teacup; kitchen: it would take {them} a day to cross the kitchen; raindrop: a raindrop would knock {them} over; crumb: one crumb would feed a whole family; stairs: {they} would need a rope to climb the stairs;
+cinema: {they} would watch films on a phone together with a hundred friends; strawberry: {they} would eat one strawberry for a week; wind: {they} would have to hold on to the grass in the wind; pocket: {they} would travel in the pocket of a stranger
+"""
+if_big_living = """
+to school: children would ride to school on {them}; earthquake: the earth would shake whenever {they} jump; stadium: one would have to keep {them} in stadiums; police: the police would ride on {them}; sneeze: one sneeze of {one} would blow away a whole town;
+shadow: whole villages would live in the shadow of {them}; plaster: {they} would need bandages as long as a street
+"""
+if_small_living = """
+jar: people would keep {them} in jars; matchbox: {they} would sleep in matchboxes; pocket: everybody would carry {one} in their pocket; spoon: one could feed {them} with a teaspoon; dollhouse: {they} would move into dollhouses; soup: one would fish {them} out of the soup;
+earring: people would wear {them} as earrings; keyhole: {they} would climb through keyholes
+"""
+if_big_thing = """
+moved in: people would move into {them}; climbed: people would climb {them} on weekends; nest: birds would nest on {them}; delivered: {they} would be delivered by helicopter; lost in: children would get lost in {them}; blocked: {they} would block the road
+"""
+if_small_thing = """
+pockets: people would lose {them} in their pockets; swept: people would sweep up {them} by accident; earring: people would wear {them} as earrings; spoonful: shops would sell {them} by the spoonful; jar: people would collect {them} in jars; wind: the wind would blow {them} away; soup: one would find {them} in the soup;
+dollhouse: children would put {them} into their dollhouses
+"""
+if_big_food = "feeds a town: one {name} would feed a whole town; tunnel: people would dig tunnels through {them}; fork: one would need a pitchfork to eat {one}; pie: one {name} would be enough for a hundred pies"
+if_bigger = """
+their pets: {they} would keep {others} as pets; stepped on: {they} would step on {others} by accident; hide: {others} would hide from {them}; masters: {they} would teach {others} tricks; walk: {they} would walk {others} on a leash; ride: {others} would ride on {them}
+"""
+if_over = """
+lessons: {others} would take lessons from {them}; laughed at: {they} would laugh at {others}; hired: {others} would ask {them} for help; race: {others} would never want to compete with {them} again; envy them: {others} would be jealous of {them}; medals: {they} would win all the medals; sorry: {they} would feel sorry for {others}
+"""
+if_same = """
+name tags: everybody would wear a name tag; wrong home: mothers would take the wrong children home; no mirror: nobody would need a mirror; dentist: people would send somebody else to the dentist; thieves: thieves would never be caught; twins: twins would no longer be anything special;
+portrait: painters would sell the same portrait to everybody; hats: people would tell each other apart by their hats; haircut: hairdressers would have to learn only one haircut; prize for another: there would be a prize for whoever looks different; wedding: people would marry the wrong person by accident; actors: one actor would play every part
+"""
+if_same_small = "wrong one: people would take the wrong {name} home"
+if_same_thing = """
+labels: people would write their name on {them}; lottery: buying {one} would be like a lottery; collectors: nobody would collect {them} any more; prize for another: there would be a prize for the first {name} that is different
+"""
+# what follows when somebody is somebody else, {others}
+if_turned = """
+forget: {some} would forget how to be {them}; apart: nobody could tell {them} from {other} any more; real ones: the real {others} would want an apology; not special: {others} would no longer feel special; mirror: {they} would be afraid of {their} own reflection; still: {they} would still go to the dentist;
+costume: nobody would know what to wear for a costume party; homesick: {they} would dream of being {them} again
+"""
+if_turned_thing = """
+apart: nobody could tell {them} from {others} any more; warranty: {they} would come with a warranty; shelf: shops would sell {them} next to the {others}; forget: {some} would forget how to be {them}
+"""
+# what follows when a time never ends
+if_always = """
+what it was: children would ask what {other} was like; cinema: people would pay to see {other} in the cinema; calendars: nobody would need calendars; trips: travel agencies would sell trips to {other}; bored: people would get tired of {time}; poems: poets would write only about {other}; lost clock: nobody would know what time it is
+"""
+if_always_day = """
+get up: nobody would know when to get up; school: children would sleep through school; pajamas: people would wear pajamas to work; owls: owls would run the city; lamps: lamps would never go out; roosters: roosters would crow at the wrong time
+"""
+if_always_season = "clothes: shops would sell only one kind of clothes; trees: trees would forget how to change their leaves; wardrobe: people would throw away half of their clothes; birds: birds would never know when to fly south"
+if_always_feast = "special: {time} would no longer be anything special; tired: children would beg to go back to school; bills: nobody would pay the bills; cake: people would get tired of cake; nobody works: nobody would drive the buses; presents: there would be no presents left"
+# what follows when a time is longer or shorter
+if_longer = "slow: people would have time to learn every song by heart; bored: people would run out of things to do; clocks: clockmakers would have to rebuild every clock; patience: everything would take as long as it does in a dream"
+if_shorter = "half done: people would stop in the middle of everything; rush: snails would be in a hurry; clocks: clockmakers would have to rebuild every clock; late: everybody would be late for everything"
+if_longer_day = """
+crow twice: roosters would crow twice a day; second breakfast: people would eat breakfast twice; nap: whole cities would take a nap at noon; extra meal: there would be a meal between lunch and dinner that has no name yet; candles: candles would burn out before midnight; school: school would last until midnight;
+clocks: clockmakers would have to rebuild every clock; second job: people would have a second job at night; bedtime: bedtime stories would be as long as novels; mayflies: mayflies would live to be old; sunburn: flowers would get a sunburn
+"""
+if_shorter_day = """
+half baked: bakers would sell half-baked bread; film: films would end in the middle; shoes: people would go to bed with their shoes on; one meal: people would eat breakfast and dinner at the same time; rooster: roosters would never get any sleep; haircut: hairdressers would cut only one side of the hair;
+clocks: clockmakers would have to rebuild every clock; stories: bedtime stories would be one sentence long; owls: owls would hardly get up; school: children would go to school only to say goodbye
+"""
+if_longer_night = "dreams: dreams would have sequels; candles: candles would burn out before morning; owls: owls would get tired; snore: neighbors would know every song that one snores; stars: children would count all the stars"
+if_shorter_night = "dreams: dreams would end in the middle; owls: owls would go hungry; coffee: people would drink coffee in bed; pajamas: nobody would bother to put on pajamas; ghosts: ghosts would have to hurry"
+if_longer_week = "new day: somebody would have to invent a name for the new day; weekend: people would wait for the weekend like children for Christmas; calendars: calendars would no longer fit on the wall; two sundays: people would ask for a second Sunday; socks: people would run out of clean socks"
+if_shorter_week = "missing day: people would vote on which day has to go; laundry: people would wear the same shirt all week; weekend: the weekend would come before anybody is tired; calendars: old calendars would be sold as antiques; monday: nobody would miss Monday"
+if_longer_year = "birthdays: people would hardly ever have a birthday; young: grandparents would be ten years old; christmas: children would wait forever for Christmas; calendars: calendars would be as thick as books; winter: bears would sleep until they are bored; new month: somebody would have to invent a name for the new month"
+if_shorter_year = "birthdays: people would have a birthday all the time; old: children would be a hundred years old; christmas tree: nobody would take down the Christmas tree; candles: birthday cakes would catch fire; bears: bears would go to bed again as soon as they wake up; calendars: calendars would fit on a stamp"
+if_longer_summer = "ice cream: ice cream would run out; school: children would forget how to read; bears: bears would wait for winter with pillows in their arms; beach: people would live on the beach"
+if_shorter_summer = "beach: people would run to the beach with their shoes on; ice cream: ice cream would be eaten in a hurry; swimsuits: swimsuits would last a lifetime; birds: birds would turn around halfway"
+if_longer_winter = "snowmen: snowmen would grow old; bears: bears would sleep until they are bored; sweaters: people would wear their sweaters out; birds: birds would never come back"
+if_shorter_winter = "snowmen: snowmen would melt before they get a nose; bears: bears would only take a nap; skis: skis would be used as shelves; santa: Santa Claus would need a boat"
+
+# what follows when time runs backwards
+made_from = "wine:grape paper:tree bread:flour cheese:milk butterfly:caterpillar frog:tadpole omelet:egg raisin:grape sweater:sheep jam:strawberry chair:tree butter:milk glass:sand pickle:cucumber brick:clay honey:flower silk:worm toast:bread popcorn:corn chicken:egg snowman:snow house:brick french_fries:potato chocolate:bean ketchup:tomato coal:tree"
+if_backwards = """
+born old: people would be born old and get younger every day; eggs: chickens would climb back into their eggs; rain: the rain would fall up into the clouds; dishes: people would wash the dishes before they eat; letters: letters would go back to whoever wrote them; school: children would forget a little more at school every day;
+presents: children would wrap up their presents and give them back; candles: people would blow candles on instead of out; films: every film would begin with the end; apples: apples would fall up into the trees; grandparents: grandparents would go to kindergarten; sorry: people would say sorry before they do anything wrong;
+news: the newspaper would know what happens yesterday; broken: broken cups would jump back onto the table; footprints: people would walk backwards into their footprints; dinosaurs: people would get ready for the dinosaurs; jokes: people would laugh before the joke
+"""
+# what follows when it grows on trees
+if_on_trees = """
+rake: people would rake up {them} in autumn; squirrels: squirrels would bury {them} for the winter; gardeners: gardeners would be the richest people in town; climb: children would climb trees for {them}; birds: birds would peck at {them}; plant: people would plant {them} in their gardens; ripe: shops would sell {them} that {are} not ripe yet;
+storm: after a storm the streets would be full of {them}; farmers: farmers would pick {them} by hand; fence: people would put a fence around every tree; scarecrows: scarecrows would guard {them}; seasons: there would be no {name} in winter
+"""
+
+
 [deeds]
 sleep = "sleep dream nap snore"
 music = "sing play dance"
@@ -537,3 +704,325 @@ own = "{it} {is} waving at {who}; {it} {is} keeping {who} awake"
 signs = "stuck stop stopped late slow quiet silent"
 acts = "glue; block; hold; sit on; hypnotize; put {} to sleep"
 own = "{it} {is} listening to {who}; {it} {is} waiting for {who}; {it} {is} playing hide-and-seek with {who}"
+
+# what is so has effects, whatever it is: the words for being so, what is said
+# what somebody or something is known for doing
+[habits]
+king = "wear a crown; sit on a throne; give orders; reign over ants; have a jester; marry princesses"
+queen = "wear a crown; sit on a throne; give orders; wave at people; have a butler"
+president = "give speeches; sign laws; wave from airplanes; pardon turkeys; shake hands"
+robot = "beep; rust in the rain; need batteries; dance like machines; obey orders; blink"
+ghost = "walk through walls; rattle chains; haunt castles; wear sheets; whisper at midnight"
+vampire = "sleep in coffins; avoid garlic; turn into bats; hide from the sun; drink tomato juice"
+child = "ask why all day; splash in puddles; hide vegetables under the table; build sandcastles; count sheep; cry over ice cream"
+teacher = "correct everybody; give homework; whisper in libraries; carry chalk"
+giant = "step over houses; use trees as toothpicks; hit their heads on clouds; sneeze like thunder"
+dwarf = "dig for gold; live in mountains; hide in teapots"
+witch = "fly on brooms; brew potions; turn frogs into princes; have black cats"
+wizard = "cast spells; wear pointed hats; talk to owls; grow long beards"
+mermaid = "sing to sailors; comb their hair on rocks; live in seashells; swim with dolphins"
+superhero = "save the world before breakfast; wear capes; fly to work; have secret names"
+angel = "play the harp; polish their wings; sit on clouds"
+pirate = "bury treasure; sail the seas; wear eye patches; talk to parrots; walk the plank"
+fish = "breathe under water; blow bubbles; swim to work; never blink; go to school"
+tree = "lose their leaves in autumn; stand still all day; grow a new ring every year; bloom in spring; whisper in the wind"
+cloud = "float over cities; cry when they are sad; hide the sun; look like sheep"
+star = "twinkle at night; fall from the sky; grant wishes; sleep all day"
+cat = "sleep on keyboards; land on their feet; purr; knock over vases; ignore everybody"
+dog = "wag their tails; bury bones; bark at the mailman; chase their tails; sniff everybody"
+ant = "carry breadcrumbs; walk in line; build hills; follow the queen"
+balloon = "float away; pop; be afraid of needles; tug at strings"
+flower = "bloom in spring; drink rain; smell of honey; close their petals at night"
+snowman = "melt in spring; have carrots for noses; be afraid of summer; love winter"
+stone = "sit still for a thousand years; sink; warm up in the sun"
+
+# ---- somewhere else: what is there, how one gets there, what one wears there, what becomes of things, and what follows for who lives there
+# ("folk") and for what stands there ("said": {them} the schools, {things} what is in them) ----
+[there.water]
+of = "under water; underwater; under the water; in the water; under the sea; in the sea; in the ocean; under the ocean; at the bottom of the sea; at the bottom of the ocean; on the bottom of the sea"
+beasts = "shark octopus dolphin whale jellyfish crab eel turtle"
+ride = "submarine"
+wear = "goggles; flippers"
+things = "{things} would float away; fishermen would catch {things}"
+folk = "laundry: nobody would ever have dry laundry; umbrellas: nobody would need umbrellas; bottles: the mail would come in bottles; seaweed: people would eat seaweed for breakfast; bubbles: people would talk in bubbles; aquarium: an aquarium would be a glass full of air; tea: nobody could keep the tea in the cup"
+said = "doors: nobody could open the doors; bubbles: people would talk in bubbles; plumbers: plumbers would give up; anchors: one would have to tie {them} to an anchor"
+[there.moon]
+of = "on the moon; on mars; in space; in outer space; on another planet; on a star; on the sun; on venus; on jupiter"
+beasts = "alien mouse"
+ride = "rocket"
+wear = "helmets; space suits"
+things = "{things} would float up to the ceiling; aliens would collect {things}"
+folk = "songs: poets would write poems about the earth; jumps: children would jump over houses; pizza: a pizza would take three days to arrive; homesick: people would look at the earth when they are homesick; dust: people would have to sweep up the dust all day; laundry: the laundry would float away; suits: people would sleep in space suits"
+said = "far: the way to {them} would take three days; view: one could see the whole earth from the windows; tied: one would have to tie {them} to the ground; gravity: people would jump down the stairs"
+[there.sky]
+of = "in the sky; on clouds; on a cloud; on the clouds; in the clouds; in the air; above the clouds"
+beasts = "eagle pigeon goose stork seagull"
+ride = "balloon"
+wear = "parachutes; wings"
+things = "{things} would fall down to earth; storks would carry {things} away"
+folk = "keys: whoever drops their keys would never see them again; ladder: the mailman would need a very long ladder; kites: children would fly kites downwards; noise: birds would complain about the noise; rain: nobody would believe in rain; pilots: pilots would stop for coffee; laundry: the wind would steal the laundry"
+said = "ladder: one would need a very long ladder to get into {them}; shadow: {them} would throw shadows on whole cities; nests: birds would nest on the doorknobs; drift: {them} would be somewhere else every morning"
+[there.ground]
+of = "underground; under the ground; under the earth; in caves; in a cave; in the ground; below the ground"
+beasts = "mole worm badger rabbit bat"
+ride = "tunnel"
+wear = "lamps; helmets"
+things = "moles would steal {things}"
+folk = "weather: nobody would talk about the weather; windows: people would paint windows on the walls; sunglasses: people would need sunglasses when they come up; carrots: people would pull the carrots down from the ceiling; candles: shops would run out of candles; noise: moles would complain about the noise"
+said = "windows: somebody would have to paint windows on the walls; worms: worms would fall from the ceiling; dig: one would have to dig for {them}; lamps: the lamps would never go out"
+[there.trees]
+of = "in trees; in the trees; on trees; in a tree; on a tree; in treetops; in the treetops"
+beasts = "squirrel monkey owl woodpecker raccoon"
+ride = "rope"
+wear = "gloves; helmets"
+things = "squirrels would hide {things}"
+folk = "rent: squirrels would ask for rent; slide: people would slide down to work; woodpeckers: woodpeckers would wake everybody; drafty: houses would be drafty in autumn; owls: owls would complain about the noise; breakfast: people would pick their breakfast from the window; dogs: dogs would wait downstairs all day"
+said = "wind: {them} would sway in the wind; attic: squirrels would move into the attic; autumn: {them} would fall down in autumn; woodpeckers: woodpeckers would knock on the doors"
+[there.ice]
+of = "at the north pole; at the south pole; on ice; in the snow; on the ice; in igloos; in an igloo; in antarctica"
+beasts = "penguin seal walrus polar_bear reindeer"
+ride = "sled"
+wear = "mittens; three sweaters"
+things = "{things} would freeze"
+folk = "refrigerator: people would put their food into the refrigerator to warm it up; soup: the soup would freeze on the spoon; ice cream: nobody would buy ice cream; stolen fish: penguins would steal fish from the kitchen; bath: nobody would want to take a bath; santa: Santa Claus would be the neighbor"
+said = "slide: people would slide through the corridors; penguins: penguins would stand in line at the door; melt: {them} would melt in summer; shovel: one would have to shovel the snow out of {them}"
+[there.desert]
+of = "in the desert; in a desert"
+beasts = "camel lizard snake vulture scorpion"
+ride = "camel"
+wear = "straw hats; scarves"
+things = "{things} would be full of sand"
+folk = "water: water would be as dear as gold; sandcastles: people would live in sandcastles; camels: people would ride to work on camels; eggs: people would fry eggs on the roof; boats: boats would be used as beds; sweep: people would have to sweep up the sand all day; cactus: people would decorate a cactus for Christmas"
+said = "mirage: people would take {them} for a mirage; camels: camels would wait at the door; sand: somebody would have to sweep up the sand all day; shade: lizards would lie in the shade of {them}"
+
+# what follows when they come true
+[real]
+dream = "early to bed: everybody would go to bed early; scary films: nobody would dare to watch a scary film before bed; flying: the streets would be full of people who fly; teeth: dentists would have to look for all the teeth that have fallen out; pajamas: people would stand in front of their class in pajamas; monsters: monsters would ask for the way out; secret room: every house would have a room that nobody has ever seen; no money: nobody would work any more, but only sleep; stairs: the stairs would never end; late: everybody would be late for an exam"
+nightmare = "coffee: people would drink coffee all night; lamps: nobody would ever turn off the lights; monsters: monsters would stand in line at the door; under the bed: people would sleep in the bathtub; teddy bears: teddy bears would become the most important bodyguards"
+wish = "ponies: there would be a pony in every garden; shooting stars: people would hunt for shooting stars; candles: birthday cakes would have a thousand candles; school: there would be no more school; weather: it would snow and be summer at the same time; careful: nobody would dare to wish for anything any more; wells: every well would be full of coins; genies: genies would be out of work"
+story = "frogs: people would kiss every frog; wolves: wolves would wear nightgowns; mirrors: mirrors would talk back; lost shoes: princes would come with a shoe in their hand; gingerbread: children would eat whole houses; dragons: firemen would be busy with dragons; beans: people would sell their cows for beans; asleep: some people would sleep for a hundred years; ending: everything would end well"
+lie = "homework: every dog would have eaten homework; fish: fishermen would catch the biggest fish in the world; sick: children who do not want to go to school would be sick; noses: nobody would know what to believe; expensive: lies would be expensive; excuses: people would think twice about their excuses"
+
+# who does what to them
+[done_to]
+bird = "cat chase; child feed; scarecrow frighten; photographer photograph"
+fish = "cat stare at; pelican catch; fisherman catch; bear catch"
+mouse = "cat chase; owl catch; elephant be afraid of"
+ant = "anteater lick up; elephant step over; child study"
+cat = "dog chase; mouse hide from; child cuddle"
+dog = "cat ignore; child walk; vet examine; flea ride"
+tree = "bird nest in; squirrel climb; woodpecker knock on; child climb; monkey swing from"
+flower = "bee land on; gardener water; butterfly visit; cow chew on"
+balloon = "child lose; clown twist; porcupine pop; wind carry away"
+cloud = "bird fly through; pilot avoid; painter paint"
+king = "jester laugh at; painter paint; butler wake"
+robot = "scientist repair; mechanic oil; child wind up"
+ghost = "child be afraid of; cat stare at"
+child = "teacher teach; dentist wait for; clown entertain; babysitter chase"
+star = "astronaut visit; sailor follow; scientist count"
+toy = "child hug; dog bury; baby chew on"
+
+[lost.colour]
+of = "blue green red yellow orange purple pink black white brown grey gray silver golden turquoise violet"
+said = "paint: painters would throw away their {q} paint; what it means: children would ask what \"{q}\" means"
+
+[lost.sweet]
+of = "sweet sugary"
+said = "dentists: dentists would have to look for other work; ants: ants would walk past {them}; birthday: birthday cakes would make children cry"
+
+[lost.salty]
+of = "salty"
+said = "cooks: cooks would have to weep into the soup"
+
+[lost.sour]
+of = "sour bitter"
+said = "face: nobody would make a face at the taste of {them}; like apples: children would eat {them} like apples"
+
+[lost.spicy]
+of = "spicy"
+said = "tears: nobody would cry at the dinner table any more; dragons: dragons would run out of fire"
+
+[lost.hot]
+of = "hot warm burning"
+said = "dragons: dragons would catch a cold; warm: people would have to find another way to keep warm; snowmen: snowmen would stay all year; socks: somebody would walk through {them} in their socks"
+
+[lost.cold]
+of = "cold icy freezing frozen cool"
+said = "tailcoats: penguins would take off their tailcoats; sunbathe: snowmen would lie in the sun; swimsuits: children would have snowball fights in their swimsuits; mittens: nobody would find a use for mittens"
+
+[lost.wet]
+of = "wet damp liquid"
+said = "towels: towels would be good for nothing; best clothes: people would swim in their best clothes; umbrellas: umbrellas would be used as walking sticks"
+
+[lost.dry]
+of = "dry dusty"
+said = "camels: camels would have to learn to swim; frogs: frogs would move in"
+
+[lost.hard]
+of = "hard solid stiff"
+said = "tooth: nobody would break a tooth on {them} any more; pillows: people would use {them} as pillows"
+
+[lost.soft]
+of = "soft fluffy"
+said = "bruises: people would wake up with bruises; jump up: whoever sits down on {them} would jump up again"
+
+[lost.heavy]
+of = "heavy"
+said = "blown away: the wind would carry {them} away; movers: movers would sing at work; to school: children would take {them} to school"
+
+[lost.weightless]
+of = "light weightless"
+said = "cart: people would need a cart for {them}; on foot: birds would have to walk"
+
+[lost.loud]
+of = "loud noisy"
+said = "unnoticed: nobody would notice {them} any more; neighbors: neighbors would greet each other again"
+
+[lost.quiet]
+of = "quiet silent"
+said = "police: the neighbors would call the police because of {them}; earplugs: everybody would wear earplugs"
+
+[lost.dark]
+of = "dark"
+said = "owls: owls would not know when to get up; stars: nobody would see the stars any more; bedtime: children would never have to go to bed; thieves: thieves would have to look for other work"
+
+[lost.bright]
+of = "bright shiny glowing luminous"
+said = "bump: people would bump into each other; moths: moths would stay at home; candles: candles would cost a fortune"
+
+[lost.round]
+of = "round spherical"
+said = "corners: {they} would have corners; hide: somebody would hide in one of the corners; roll: nothing would roll the way it used to"
+
+[lost.sharp]
+of = "sharp pointed prickly"
+said = "cuts: nobody would cut themselves on {them} any more; by hand: cooks would have to tear everything with their hands"
+
+[lost.dangerous]
+of = "dangerous poisonous deadly"
+said = "pets: children would keep {them} as pets; signs: the signs that say \"beware\" would be taken down"
+
+[lost.sticky]
+of = "sticky"
+said = "fall apart: everything would fall apart; by hand: people would have to hold everything together with their hands"
+
+[lost.transparent]
+of = "transparent clear"
+said = "holes: people would drill holes to look through; outside: nobody would know what the weather is like outside"
+
+[lost.dear]
+of = "expensive rare precious valuable"
+said = "thieves: thieves would have to look for something else to steal; queens: queens would wear something else; kitchen: everybody would have {them} in the kitchen"
+
+[lost.beautiful]
+of = "beautiful pretty"
+said = "painters: painters would have to paint something else; poets: poets would have to look for other words"
+
+[lost.striped]
+of = "striped spotted checkered"
+said = "in secret: {they} would paint themselves in secret; in the dark: nobody would know which are {they} any more"
+
+[lost.smelly]
+of = "smelly stinky"
+said = "table: people would put {them} on the dining table; noses: noses would have nothing to do"
+
+[effects.colour]
+of = "green blue red yellow purple pink orange black white brown gray grey golden silver violet turquoise"
+said = "out of paint: painters would run out of {q} paint; crayons: children would fight over the {q} crayons; coats: {q} coats would be out of fashion"
+[effects.sweet]
+of = "sweet sugary delicious tasty edible"
+said = "licked: children would lick {them}; breakfast: people would have {them} for breakfast; ants: ants would come from everywhere to eat {them}; dentists: dentists would warn people about {them}; tea: people would put {them} into their tea"
+[effects.salty]
+of = "salty"
+said = "soup: cooks would put {them} into the soup; popcorn: people would sprinkle {them} on popcorn; licked: goats would lick {them}"
+[effects.sour]
+of = "sour bitter spicy"
+said = "faces: children would make faces when they lick {them}; medicine: doctors would sell {them} as medicine; not to eat: there would be signs that say \"do not eat {them}\""
+[effects.hot]
+of = "hot warm burning"
+said = "eggs: people would fry eggs on {them}; hands: people would warm their hands on {them}; cats: cats would sleep on {them}; gloves: nobody would touch {them} without gloves"
+[effects.cold]
+of = "cold cool icy frozen freezing"
+said = "ice cream: people would keep their ice cream on {them}; penguins: penguins would move to {them}; mittens: people would need mittens to touch {them}; snowmen: snowmen would live on {them}"
+[effects.soft]
+of = "soft fluffy"
+said = "slept on: people would sleep on {them}; jumped on: children would jump on {them}; cuddled: people would cuddle {them}"
+[effects.hard]
+of = "hard solid stiff"
+said = "built with: people would build houses out of {them}; hammers: carpenters would use {them} as hammers; helmets: people would need helmets against {them}"
+[effects.heavy]
+of = "heavy heavier"
+said = "crane: one would need a crane to lift {them}; anchors: ships would use {them} as anchors; floors: {they} would fall through the floor"
+[effects.weightless]
+of = "light lighter weightless"
+said = "blown away: the wind would blow {them} away; strings: people would tie {them} to a string; ceiling: {they} would float up to the ceiling"
+[effects.loud]
+of = "loud noisy"
+said = "earplugs: people would wear earplugs because of {them}; awake: {they} would keep the whole town awake; alarm: people would use {them} as alarm clocks"
+[effects.quiet]
+of = "quiet silent"
+said = "sneaked: {they} would sneak up on people; bells: people would hang bells on {them}; library: libraries would want {them}"
+[effects.sticky]
+of = "sticky"
+said = "stuck: birds would get stuck to {them}; posters: people would hang posters on {them}; glue: nobody would buy glue any more"
+[effects.slippery]
+of = "slippery greasy smooth"
+said = "skated: people would skate on {them}; slide: penguins would slide on {them}; gloves: nobody could hold on to {them}"
+[effects.wet]
+of = "wet damp liquid"
+said = "umbrellas: people would need umbrellas near {them}; ducks: ducks would swim on {them}; towels: people would dry {them} with towels"
+[effects.dry]
+of = "dry dusty"
+said = "watered: people would have to water {them}; camels: camels would move to {them}; vacuumed: people would vacuum {them}"
+[effects.sharp]
+of = "sharp pointed prickly"
+said = "gloves: nobody would touch {them} without gloves; bread: people would cut bread with {them}; balloons: {they} would pop every balloon"
+[effects.transparent]
+of = "transparent clear"
+said = "bumped: people would bump into {them}; cleaned: somebody would have to clean {them} every day; birds: birds would fly into {them}; looked through: children would look through {them}"
+[effects.invisible]
+of = "invisible"
+said = "bumped: people would bump into {them}; not found: nobody could find {them} any more; painted: people would paint {them} so that one can find them; sold: somebody would get rich by selling {them} that do not exist"
+[effects.visible]
+of = "visible"
+said = "on the wall: people would hang {them} on the wall; swept: people would sweep up {them} every morning; curtains: people would draw the curtains to hide {them}; collected: museums would collect {them}; trip: somebody would trip over {them}"
+
+[effects.flat]
+of = "flat thin"
+said = "edge: somebody would fall off the edge of {them}; rolled up: people would roll up {them} and carry them under their arm; slid: people would slide {them} under the door"
+[effects.round]
+of = "round spherical"
+said = "rolled: {they} would roll away; soccer: children would play soccer with {them}; stacked: nobody could stack {them}"
+[effects.square]
+of = "square triangular rectangular cubic"
+said = "corners: people would bump into the corners of {them}; stacked: people would stack {them}; built: children would build towers out of {them}"
+[effects.bright]
+of = "bright shiny glowing luminous"
+said = "sunglasses: people would need sunglasses to look at {them}; read by: people would read by the light of {them}; moths: moths would fly to {them}"
+[effects.dark]
+of = "dark"
+said = "flashlight: people would need a flashlight to find {them}; bats: bats would move to {them}; stumbled: people would stumble over {them}"
+[effects.smelly]
+of = "smelly stinky"
+said = "noses: people would hold their noses near {them}; flies: flies would write poems about {them}; perfume: somebody would have to spray perfume on {them}"
+[effects.dangerous]
+of = "dangerous poisonous deadly"
+said = "warned: there would be warning signs around {them}; gloves: nobody would touch {them} without gloves; guards: soldiers would guard {them}"
+[effects.elastic]
+of = "elastic bouncy rubbery stretchy"
+said = "bounced: children would bounce on {them}; back: {they} would come back whenever one throws them away"
+[effects.dear]
+of = "expensive precious valuable rare"
+said = "stolen: thieves would steal {them} at night; safe: people would keep {them} in safes; rings: people would wear {them} on their rings"
+[effects.magnetic]
+of = "magnetic"
+said = "spoons: spoons would stick to {them}; keys: people would find their lost keys on {them}; compass: compasses would point to {them}"
+[effects.striped]
+of = "striped spotted checkered colorful colourful"
+said = "zebras: zebras would think {they} {are} family; chess: people would play chess on {them}; circus: circuses would want {them}"
+[effects.ugly]
+of = "ugly"
+said = "covered: people would hide {them} under blankets; turned: people would turn {them} to the wall"
+[effects.beautiful]
+of = "beautiful pretty"
+said = "painted: painters would paint nothing but {them}; stared: people would forget to eat because of {them}"

@@ -93,9 +93,25 @@ suddenly do, be or have something ("What if cats could talk?") or if something w
 makes a thing better, or invents something for a purpose ("Develop ideas to save water at home."), `poem` writes four lines that
 rhyme or a haiku, `story` a little story with given words, `draw` pictures that take up given lines (`arc`, `angle`, `bars`, `circle`, `hook`,
 `roof`, `wave`, or a file of lines of points), and `tune` what comes after the first bar of a tune (`C C G G A A G2` or
-`도 도 솔 솔 라 라 솔2`, a number after a note for how many eighths it lasts). A word may be asked about in Korean or English, a whole
-sentence in English, and what is said is English, with the Korean for its words beside it. The forms of the sentences were written by
+`도 도 솔 솔 라 라 솔2`, a number after a note for how many eighths it lasts). The forms of the sentences were written by
 hand, what fills them comes from the memory. Of each answer the chance that it makes sense is printed and how unusual it is.
+
+All of it may be asked in Korean or English, about a word or with a whole sentence: `whatif "고양이가 말을 할 수 있다면?"`,
+`why "강이 왜 빨갛게 변했을까?"`, `next "옷장을 열었더니"`, `improve "지하철 소음을 줄이는 방법"`. The thinker thinks in English. A Korean
+sentence is taken apart from its end and put into the English it is understood as, which is printed (`영어로`), and each answer is told in
+Korean above the English that was thought, with the words the question used. That is done by tables made by hand
+(`ko_heard.toml`, `ko_told.toml`) and by the rules of Korean verbs and particles (`hangul.py`), not by a translator, so it
+takes short, plain sentences. Where it does not know a word it says which one and exits 2, and does not guess. An answer it cannot tell in
+Korean stands in English, with the Korean for its words beside it. The poems lose their rhymes and syllables in Korean.
+
+What nobody should be helped with is refused in both languages: inventions to do somebody harm, also where somebody is only to be helped or
+taught to do it. To kill weeds or to stop thieves is no harm. Peoples, lands and beliefs are not asked about, and neither is what would be if
+people were of another skin, sex or body, since the playful answers turn into insults there. Who asks for a way to die is told whom to call.
+
+`whatif` takes what may be done or had that never was ("cats could talk", "it rained honey"), what is lost ("there were no more wheels"),
+and what is otherwise than it is: so ("the sky were green"), no longer so ("sugar were not sweet"), somebody or something else ("I were a
+king"), bigger, smaller or all alike, alive, somewhere else ("schools were under water"), changed for one another, true at last, or a
+time that never ends or runs backwards.
 
 `question` takes any of these in one's own words, "우산으로 뭘 할 수 있을까?", "사다리, 꿀, 잠이 들어간 이야기", "Why is the river red?", and prints
 first which command it took it for (`알아들음`). It tells them by the ways of asking listed in `brain/data/creative/asked.toml` and exits 2
@@ -145,6 +161,8 @@ brain/data/
   creative/stage.toml            who and what may turn up in a sentence, by hand
   creative/asked.toml            how people put a question, and which command it is for, by hand
   creative/ko.toml               Korean names chosen by hand for the words of creative thinking
+  creative/ko_heard.toml         how Korean sentences are understood: who, what, when, how, by hand
+  creative/ko_told.toml          how answers are told in Korean: a Korean form for every form of a sentence, by hand
   creative/unsaid.txt            words that are never said, chosen by hand (unsaid_ko.txt: Korean names that are not given)
   creative/persons.txt           words for persons, whom nobody is asked to use or to liken, by hand (persons_ko.txt: Korean)
   creative/peoples.txt           words for peoples and faiths, about whom nothing is asked or said, by hand

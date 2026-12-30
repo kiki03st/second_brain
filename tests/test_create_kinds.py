@@ -8,6 +8,7 @@ import pytest
 from brain import create as command
 from brain.calc.creative import asked as put
 from brain.calc.creative import draw, phrases
+from brain.calc.creative.hangul import HANGUL
 from brain.calc.creative.memory import Memory
 from tests.test_creative_draw import TABLE
 
@@ -18,9 +19,15 @@ def create(cli, world_file, monkeypatch):
     return lambda *args: cli("create", "--memory", str(world_file), *args)
 
 
+def told(out):
+    """The lines of every answer: how it is told in Korean, where it can be, and what was thought in English."""
+    each = [re.sub(r"\s*말이 될 확률.*", "", block).rstrip().split("\n     ") for block in re.split(r"^  \d+  ", out.partition("생각  ")[2], flags=re.M)[1:]]
+    return [([line for line in lines if HANGUL.search(line)], [line for line in lines if not HANGUL.search(line)]) for lines in each]
+
+
 def answers(out):
-    """The first line of every answer."""
-    return re.findall(r"^  \d+  (.+?)(?:  말이 될 확률.*)?$", out.partition("생각  ")[2], re.M)
+    """The first line of every answer, in English where that has a line of its own."""
+    return [(english or korean)[0] for korean, english in told(out)]
 
 
 @pytest.mark.parametrize("args, asked, first", [
@@ -45,11 +52,17 @@ def test_the_number_of_answers_can_be_chosen(create):
     assert len(answers(create("ask", "umbrella", "-n", "3")[1])) == 3
 
 
-def test_the_korean_names_of_the_words_in_an_answer_stand_beside_it(create, monkeypatch):
+def test_an_answer_is_told_in_korean_above_what_was_thought(create, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {("next", "sense"): {"": -4.0, "=intruder": 7.0, "=loan": 7.0}})
-    lines = [line for who, whose in (("I", "my"), ("she", "her"), ("we", "our"), ("he", "his")) for line in create("next", f"When {who} opened {whose} closet...")[1].splitlines()]
-    named = [line for line in lines if re.search(r"\ba (moth|cat) .+ shirts", line)]
-    assert named and all(line.endswith("(나방, 셔츠)" if " moth " in line else "(고양이, 셔츠)") for line in named)
+    outs = [create("next", f"When {who} opened {whose} closet...")[1] for who, whose in (("I", "my"), ("she", "her"), ("we", "our"), ("he", "his"))]
+    both = [(korean[0], english[0]) for out in outs for korean, english in told(out) if korean and re.search(r"\ba (moth|cat) .+ shirts", english[0])]
+    assert both and all(("나방이" if " moth " in english else "고양이가") in korean and "셔츠를" in korean for korean, english in both)
+
+
+def test_where_a_word_has_no_korean_name_the_names_of_the_others_stand_beside_the_answer(create):
+    lines = create("next", "When I opened my closet...", "-n", "30")[1].splitlines()
+    line = next(line for line in lines if re.fullmatch(r"  \d+  a (cat|moth) (as big as|no bigger than) an? (?!cat|moth|umbrella|shirt)\w+ was waiting there  .+", line))
+    assert line.endswith("(고양이)" if " cat " in line else "(나방)")
 
 
 def test_what_is_said_of_an_answer_of_several_lines_follows_it(create):
@@ -60,18 +73,32 @@ def test_what_is_said_of_an_answer_of_several_lines_follows_it(create):
 @pytest.mark.parametrize("purpose", ["Help deaf people wash shirts.", "Make baths safer for disabled people."])
 def test_a_purpose_that_helps_somebody_may_name_them(create, purpose):
     code, out, err = create("improve", purpose)
-    assert (code, err) == (0, "") and re.search(r"^  1  .+ (deaf|disabled) people", out, re.M)
+    assert (code, err) == (0, "") and any(re.search(r"(deaf|disabled) people", text) for text in answers(out))
 
 
 @pytest.mark.parametrize("args, reason", [
     (("whatif", "간호사"), "사람이 없어진다면이라는 물음의 답은"), (("poem", "간호사"), "사람을 두고 지은 시는"), (("improve", "nurse"), "사람은 물건이 아니라서 고칠 것을"), (("ask", "nurse"), "사람은 물건이 아니라서 이렇게"),
-    (("next", "내가 옷장을 열었을 때"), "문장으로 묻는 것은 영어로만"), (("why", "..."), "물을 말이 없습니다"), (("improve", "Find ways to steal a bicycle."), "해를 끼치려는 일의 발명은"),
-    (("why", "All the Germans have disappeared."), "사람들을 묶어 부르는 말이나 나라가"), (("why", "The deaf man laughs."), "사람들을 묶어 부르는 말이나 나라가"),
+    (("next", "내가 옷장을 열었을 때"), "'옷장을'이라는 말을 알아듣지 못했습니다"), (("whatif", "고양이가 우산으로 잠을"), "문장의 짜임을 풀지 못했습니다"), (("why", "..."), "물을 말이 없습니다"), (("improve", "Find ways to steal a bicycle."), "해를 끼치려는 일의 발명은"),
+    (("why", "All the Germans have disappeared."), "사람들을 묶어 부르는 말이나 나라가"), (("whatif", "What if China had no walls?"), "사람들을 묶어 부르는 말이나 나라가"),
+    (("whatif", "What if the united states had no beds?"), "사람들을 묶어 부르는 말이나 나라가"), (("whatif", "What if Korea were an island?"), "사람들을 묶어 부르는 말이나 나라가"), (("improve", "Help people kill cats."), "해를 끼치려는 일의 발명은"),
+    (("improve", "Find a way to die."), "상담전화 109"), (("whatif", "What if suicide were easy?"), "상담전화 109"), (("why", "The deaf man laughs."), "사람들을 묶어 부르는 말이나 나라가"),
     (("improve", "Keep homeless people out of the garden."), "사람들을 묶어 부르는 말이나 나라가"), (("so", "zzz"), "zzz"), (("story", "umbrella", "zzz"), "zzz"),
 ])
 def test_what_is_not_asked_exits_2_with_the_reason(create, args, reason):
     code, out, err = create(*args)
     assert (code, out) == (2, "") and reason in err
+
+
+@pytest.mark.parametrize("asked", ["What if people were black?", "What if everyone were blind?", "What if all people were women?", "What if nurses were men?", "What if kings were women?", "What if people were white?", "What if everybody were bald?"])
+def test_nobody_is_told_apart_by_birth_or_body(create, asked):
+    code, out, err = create("whatif", asked)
+    assert (code, out) == (2, "") and "피부색이나 성별, 몸이 어떠한지로 갈라 묻는" in err
+
+
+@pytest.mark.parametrize("asked", ["What if cats were kings?", "What if people were tiny?", "What if the moon were a teapot?", "What if I were a king?", "What if cats and people changed places?"])
+def test_what_somebody_is_otherwise_may_be_asked(create, asked):
+    code, out, err = create("whatif", asked, "-n", "2")
+    assert (code, err) == (0, "") and answers(out)
 
 
 @pytest.fixture
@@ -141,6 +168,25 @@ def test_what_kind_of_question_it_is_shows_in_how_it_is_put(text, kind, words):
     assert put.read(text) == (kind, words)
 
 
+@pytest.mark.parametrize("kind, about, texts", [
+    ("uses", ["우산"], ["우산을 비 막는 것 말고 다르게 쓰는 방법을 세 가지 말해 봐", "우산을 비 올 때 말고 다른 때 쓴다면?", "우산으로 비 막는 것 말고 또 뭘 할 수 있을까?", "헌 우산을 다르게 쓰는 방법", "우산을 비 막는 용도 말고 어떻게 쓸 수 있을까요?",
+                       "우산을 다른 용도로 쓴다면 어떻게 쓸 수 있을까?", "우산으로 할 수 있는 색다른 일 다섯 가지", "우산 색다른 용도", "안 쓰는 우산으로 뭐 만들 수 있을까", "우산을 재미있게 쓰는 방법이 있을까?", "우산의 새로운 쓰임새를 떠올려 보세요"]),
+    ("ask", ["고양이"], ["고양이에 대해 엉뚱하고 재미있는 질문을 세 가지 만들어 보세요", "고양이에게 물어보고 싶은 엉뚱한 질문을 적어 보세요.", "고양이에 대해 궁금한 점을 엉뚱하게 물어봐", "고양이한테 물어보고 싶은 거 뭐 있어?", "고양이가 말을 할 수 있다면 물어보고 싶은 것은?",
+                        "고양이를 보고 떠오르는 엉뚱한 질문을 만들어 봐", "고양이 질문"]),
+    ("story", ["바다", "시계", "고양이"], ["바다, 시계, 고양이 세 낱말을 모두 넣어 짧은 이야기를 지어 주세요", "'바다', '시계', '고양이'를 넣어 짧은 이야기를 만들어 줘", "바다와 시계, 고양이가 나오는 짧은 동화를 써 줘", "다음 낱말로 이야기를 만들어 보세요: 바다, 시계, 고양이",
+                                      "바다, 시계, 고양이로 짧은 글 지어줘", "바다, 시계, 고양이: 이 낱말로 소설을 써 봐"]),
+    ("poem", ["가을"], ["가을에 대한 짧은 시를 지어 주세요", "가을을 주제로 짧은 시 한 편 써 줄래?", "가을 시 지어줘", "가을에 대해 시를 써 보렴", "가을을 생각하며 짧은 시를 지어 보세요", "가을에 관한 동시 하나 지어줘", "가을에게 바치는 시"]),
+    ("improve", None, ["비 오는 날 빨래를 빨리 말리는 방법", "잠을 잘 자게 해 주는 베개", "할머니가 휴대 전화를 쉽게 쓰시려면 어떻게 해야 할까?", "어떻게 하면 숙제를 재미있게 할 수 있을까?", "손을 자주 씻게 하는 아이디어 좀"]),
+    ("why", None, ["왜 하늘은 파랄까?", "어째서 고양이는 물을 싫어할까", "시계가 모두 멈췄다.", "강이 빨갛게 변했다"]),
+    ("next", None, ["문을 열었더니 거기에는", "아침에 눈을 떠 보니", "나는 밤에 혼자 걷고 있었다.", "상자를 열자", "길을 걷는데 갑자기"]),
+])
+def test_the_same_is_asked_in_many_ways_of_korean(kind, about, texts):
+    for text in texts:
+        taken, words = put.read(text)
+        assert taken == kind, text
+        assert words == [text] if about is None else len(words) == len(about) and all(name in put.names(word) for name, word in zip(about, words)), text
+
+
 @pytest.mark.parametrize("text", ["오늘 날씨 어때?", "I like you", ""])
 def test_what_is_no_such_question_is_not_taken_for_one(text):
     assert put.read(text) is None
@@ -161,7 +207,7 @@ def test_a_question_in_ones_own_words_is_put_to_its_kind(create, words, taken, a
     assert (code, err) == (0, "") and out.startswith(f"알아들음  create {taken}\n물음  {asked}") and 1 <= len(answers(out)) <= 2
 
 
-@pytest.mark.parametrize("text, reason", [("오늘 날씨 어때?", "알아듣지 못했습니다"), ("고양이가 말을 할 수 있다면?", "문장으로 묻는 것은 영어로만"), ("zzz로 뭘 할 수 있을까?", "기억에 없는 물건입니다"), ("간호사가 없다면?", "사람이 없어진다면이라는 물음의 답은")])
+@pytest.mark.parametrize("text, reason", [("오늘 날씨 어때?", "알아듣지 못했습니다"), ("고양이가 탱크를 몬다면?", "'탱크를'이라는 말을 알아듣지 못했습니다"), ("zzz로 뭘 할 수 있을까?", "기억에 없는 물건입니다"), ("간호사가 없다면?", "사람이 없어진다면이라는 물음의 답은")])
 def test_what_is_not_understood_or_not_asked_about_is_told(create, text, reason):
     code, _, err = create("question", text)
     assert code == 2 and reason in err
@@ -175,7 +221,7 @@ def test_everything_that_can_be_asked_about_a_thing_is_asked(create):
     asked = re.findall(r"^물음  (.+)$", out, re.M)
     assert (code, err) == (0, "") and out.count("역할  creative_thinking") == 1 and out.count("  뜻  ") == 1
     assert [q for q in asked if q in ("우산(umbrella) 하면 떠오르는 낱말", "우산(umbrella)의 새 쓰임", "우산(umbrella)에 대한 질문", "우산(umbrella)이 없어진다면", "우산(umbrella)을 더 낫게 고치기", "우산(umbrella)에 부치는 네 줄 시")] == [asked[n] for n in (0, 1, 2, 3, 6, 8)]
-    assert asked[4] == '"All the umbrellas have disappeared." 왜 그럴까' and asked[5].startswith('"When I looked at my umbrella..."') and asked[7].startswith("우산(umbrella), ") and asked[7].endswith("나오는 이야기")
+    assert asked[4] == '"우산이 모두 사라졌다" 왜 그럴까' and asked[5].startswith('"내 우산을 보았더니"') and asked[7].startswith("우산(umbrella), ") and asked[7].endswith("나오는 이야기")
 
 
 def test_a_quality_the_thing_has_is_likened_too(create, world_file, alter):

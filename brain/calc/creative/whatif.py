@@ -18,7 +18,7 @@ import re
 from collections.abc import Callable
 from functools import lru_cache
 
-from brain.calc.creative import suppose, uses
+from brain.calc.creative import suppose, uses, were
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
@@ -149,7 +149,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(said, way, tuple(parts), max(1e-6, strong), clues))
 
-    if (x := topic(memory, text)) is not None:
+    if (other := were.read(memory, text)) is not None:
+        were.follows(memory, other, put, rng)
+    elif (x := topic(memory, text)) is not None:
         if LESS.isdisjoint(tokens(text)):
             lost(memory, x, text, put, rng)
         else:
@@ -353,6 +355,7 @@ CAN = frozenset("to could can cannot nobody never not longer".split())  # what o
 VAGUE = frozenset("nobody none no-one more any sense ability need use result end world people everyone everybody society kind sort lack idea half how again anymore needed wanted used longer every each all whole suddenly humans we you they".split())
 WITH = frozenset("tell see hear feel make take get find buy wear eat drink own keep play give know believe watch speak catch pay tie have".split())  # verbs that mean little without what comes after them
 OWN = frozenset("a an the any their his her its our your my in".split())  # what may stand between a verb and what it is done to: "believe in ghosts"
+THERE = frozenset("go goes going went visit visits visiting visited attend attends attending attended own owns owned buy buys bought wear wears wore".split())  # what one only does because the thing is there
 ARTICLE = re.compile(r"^(?:the|a|an) ")
 
 
@@ -375,7 +378,7 @@ def topic(memory: Memory, text: str) -> int | None:
     rest = words[after + 1:]
     for least, some_ in ((0.3, rest), (0.1, rest), (0.3, words)):
         for k, w in enumerate(some_):
-            if w in GRAMMAR or w in VAGUE:
+            if w in GRAMMAR or w in VAGUE or w in THERE and any((there := noun(memory, v)) is not None and memory.noun[there] > 0.5 and v not in GRAMMAR | VAGUE for v in some_[k + 1:]):  # nobody went to school
                 continue
             verb = root(memory, w)
             if verb is not None and (k and some_[k - 1] in CAN or not k and after >= 0 and words[after] in CAN | {"stopped"}) and (memory.noun[verb] < 0.7 or memory.texts[verb] != w):

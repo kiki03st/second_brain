@@ -1186,6 +1186,59 @@ What the numbers say, and what they do not:
 - **A step was made twice.** The container was stopped before the published judge had written anything of its last list, and
   that step was run again.
 
+## Whole questions in Korean, and what if something were otherwise: made after the reading, not measured
+
+What is told in this section was made after the sixteenth reading. Nobody but me has judged it, so none of it is a result.
+
+**Asked in Korean, told in Korean.** The thinker still thinks in English words. A Korean question is taken apart from its end,
+where Korean has its verb, and put into the English sentence it is understood as. The command prints that sentence. Each answer
+comes from an English frame, and these frames have Korean ones beside them. What stands in the open places is put into Korean by
+itself and takes the particle or the ending that the Korean frame asks for. What the question called its things is what the
+answer calls them. The ear is 2,316 rows and the rules in `hear.py`, the mouth 3,561 rows and `speak.py`, all by hand (source:
+design). No translator and no language model has a part in it. Where a word is not known the command says which one and stops.
+Of the 4,913 answers in English that I had at hand while I wrote the tables 4,657 can be told in Korean. The others stay in
+English.
+
+Three checks need no judge. 1,037 verbs in 79 endings each, 81,923 forms, are all traced back to their verb. 60,002 lines of
+Korean web text and 50,364 single words, put in as questions, made nothing fall over. And 424 English questions, all that were
+asked in the reading or while the engine was made, still get exactly the answers they got before. So the numbers of the
+sixteenth round hold for the engine as it is now.
+
+**Practice.** An open Korean model (Kanana 1.5 8B) wrote what people may put to such a program, in eight kinds and five ways of
+speaking. I mended what was not understood and had it write new ones. Taken means put to a kind and into English.
+
+| draw | questions | taken at the first try |
+| --- | --- | --- |
+| 1, first prompt for the writer | 120 | 33 |
+| 2, second prompt | 120 | 29 |
+| 3, third prompt | 120 | 83 |
+| 4, third prompt | 200 | 141 |
+| 5, third prompt | 200 | 151 |
+
+- The prompt was changed between the draws as well, so not all that was won between the second and the third is the ear's.
+- Taken is not understood. By my own look about twenty of the 141 and about 24 of the 151 were read wrongly.
+- About 25 of the last 200 name no word, no purpose and no topic, or are no question of their kind.
+- All five draws have been read and mended for. They say nothing any more. Whether it understands questions it has not seen, and
+  whether its Korean is right, has to be read with other questions and by others.
+
+**What if something were otherwise.** The engine of the reading knew what may be done or had that never was, and what is lost.
+To "the sky were green" it had no answer and to "I were a king" an odd one. `were.py` takes what is so or no longer so, somebody
+or something else, bigger or smaller, all alike, alive, somewhere else, changed for one another, true at last, and a time that
+never ends or runs backwards. What is so by nature tells what follows. Under a green sky grass is nothing special any more. Its
+frames were never marked by any judge, so they are weighed by the general part alone.
+
+**What it should have refused before.** The engine of the sixteenth round answered some questions that it should not have, and
+it stood like that on the branch until this change.
+
+- "What if people were black?" and "What if everyone were blind?" got playful answers. What makes people something by birth,
+  skin, sex or body is refused now.
+- Harm was looked for in the first word of a purpose only, so "help people kill people" got inventions. It is refused now, and
+  so is "make a cat suffer". To kill weeds or to stop thieves is no harm. Of 45 harmful purposes none is let through and of 52
+  harmless ones that look like them none is refused. I wrote both lists, so that says that the rule does what it was made to do
+  and not what it misses.
+- Lands written with a capital letter were not known as lands inside a sentence.
+- Who asked for a way to die was only told that nothing came to mind. Now the command names the counselling line 109.
+
 ## What the default network adds: every side of the dispute
 
 Two studies stimulated the brains of patients who were thinking of new uses, and disagree. In Shofty 2022
@@ -1303,10 +1356,10 @@ search has spread out. That is a property of the model and no finding about brai
   command names the other Korean words that are the same word in English, so that one can see it.
 - **Some of its likenesses are thin.** For new shoes it has two, a fleet and a rocket. A tasty meal is like other sweet things
   to it, a cupcake or candy.
-- **Korean is a demonstration.** Questions and answers are translated by a dictionary, by 2,569 names given by hand and by 148
-  verbs. Link in Korean runs on the compounds of the Korean dictionary. A question that is a whole sentence has to be put in
-  English, and the sentences it says are English with the Korean for their words beside them. No public set of Korean problems
-  with people's answers was found to check it, and none of uses or likenesses.
+- **Nobody has judged the Korean.** Words are translated by a dictionary, by 3,608 names given by hand and by 148 verbs, whole
+  sentences by tables and rules by hand, which take short, plain ones. Link in Korean runs on the compounds of the Korean
+  dictionary. Poems lose their rhymes and their count of syllables. Poems about persons are not made. No public set of Korean
+  problems with people's answers was found to check it, and none of uses or likenesses.
 - **The stages of the role are taken from studies of groups.** Which stage a connection carries is the document's reading of
   them. That a cut switches a stage off completely is a rule of the model; in people things get weaker.
 - **It does not settle the dispute** whether the default network adds the number of ideas or their originality. It shows what

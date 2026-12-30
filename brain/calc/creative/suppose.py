@@ -97,7 +97,7 @@ def read(memory: Memory, text: str) -> New | None:
     words = parts(text)
     for k, w in enumerate(words[1:], 1):
         verb = root(memory, w)
-        if w in VERB or w.endswith("ed") and verb is not None and memory.texts[verb] != w:
+        if verb is not None and (w in VERB or w.endswith("ed") and memory.texts[verb] != w):
             act = done(memory, " ".join([memory.texts[verb], *words[k + 1:]]))
             return New("can", last(" ".join(words[:k])), act[1], act[0]) if act else None
     return None
