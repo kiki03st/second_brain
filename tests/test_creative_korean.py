@@ -6,7 +6,7 @@ import string
 import pytest
 
 from brain import create as command
-from brain.calc.creative import hangul, hear, speak
+from brain.calc.creative import hangul, hear, speak, stage
 from brain.calc.creative.asked import readings
 from brain.calc.creative.hangul import inflect, particle, stems
 from brain.calc.creative.memory import Memory
@@ -348,8 +348,8 @@ def told(out):
 
 
 @pytest.mark.parametrize("args, asked, english, first", [
-    (("why", "우산이 모두 사라졌다. 왜 그럴까?"), '"우산이 모두 사라졌다. 왜 그럴까?"', "All the umbrellas disappeared.", "외계인들이 꾸민 비밀 계획의 일부이기 때문이다"),
-    (("why", "우산이 모두 사라졌다."), '"우산이 모두 사라졌다." 왜 그럴까', "All the umbrellas disappeared.", "외계인들이 꾸민 비밀 계획의 일부이기 때문이다"),
+    (("why", "우산이 모두 사라졌다. 왜 그럴까?"), '"우산이 모두 사라졌다. 왜 그럴까?"', "All the umbrellas disappeared.", "누가 빌려 갔기 때문이다"),
+    (("why", "우산이 모두 사라졌다."), '"우산이 모두 사라졌다." 왜 그럴까', "All the umbrellas disappeared.", "누가 빌려 갔기 때문이다"),
     (("next", "내가 성에 갔을 때"), '"내가 성에 갔을 때" 다음에 이어질 말', "When I went to the castle...", "내가 성에 갔을 때 거기 있던 모든 것이 초콜릿으로 변했다"),
     (("improve", "고양이가 옷장에 들어가지 못하게 하는 장치"), '"고양이가 옷장에 들어가지 못하게 하는 장치" 이 일을 해낼 발명', "stop cats from going into closets", "고양이가 옷장에 들어가지 못하게 해 주는 기계를 만드는 어린이 발명 대회"),
 ])
@@ -382,3 +382,36 @@ def test_what_is_asked_about_is_no_other_word_of_the_question(asked, kind, about
 def test_a_korean_question_that_is_not_taken_exits_2_and_says_why(create, asked, reason):
     code, out, err = create("whatif", asked)
     assert (code, out) == (2, "") and reason in err
+
+
+# ---- what the seventeenth round says besides
+
+
+@pytest.mark.parametrize("said, korean", [
+    ("keep her chocolate in the closet", "벽장에 초콜릿을 넣어 두다"), ("put the umbrella on the bed", "침대 위에 우산을 놓다"), ("hide it under the pillow", "베개 밑에 그것을 숨기다"),
+    ("leave the bicycle in the castle", "성에 자전거를 놓아두다"), ("keep a whale in the bathtub", "욕조에서 고래를 기르다"),
+    ("put them to sleep", "재우다"), ("putting the king to bed", "왕을 재우다"), ("leaving it behind", "두고 가다"),
+    ("fly upside down", "거꾸로 날다"), ("walk on one leg", "한 발로 걷다"), ("lie", "거짓말하다"),
+])
+def test_where_things_are_put_and_how_something_is_done(memory, said, korean):
+    assert speak.act(memory, said).text == korean
+
+
+@pytest.mark.parametrize("kind, said, korean", [
+    ("whatif", "there would be a library of folded umbrellas", "접은 우산을 모아 둔 도서관이 생길 것이다"),
+    ("whatif", "a day without rain would be a national holiday", "비가 내리지 않는 날은 국경일이 될 것이다"),
+    ("whatif", "one could walk between the raindrops", "빗방울 사이로 걸어 다닐 수 있을 것이다"),
+    ("whatif", "people would hide umbrellas under the mattress", "사람들이 우산을 매트리스 밑에 숨길 것이다"),
+    ("why", "the king takes it for a candle", "왕은 그걸 양초로 착각했기 때문이다"), ("why", "they take them for umbrellas", "그걸 우산으로 착각했기 때문이다"),
+    ("why", "there is no more room in the closet", "벽장에 더 들어갈 자리가 없기 때문이다"), ("why", "the king has mixed up the umbrella and the parachute", "왕은 우산과 낙하산을 헷갈렸기 때문이다"),
+    ("why", "it is cleaning day", "청소하는 날이기 때문이다"), ("why", "they have run out of umbrellas", "우산이 떨어졌기 때문이다"),
+])
+def test_the_new_sentences_in_korean(memory, kind, said, korean):
+    assert speak.say(memory, kind, said) == korean
+
+
+def test_every_everyday_reason_can_be_told(memory):
+    one = {"it": "it", "is": "is", "has": "has", "wants": "wants", "its": "its", "them": "it"}
+    many = {"it": "they", "is": "are", "has": "have", "wants": "want", "its": "their", "them": "them"}
+    said = [words.strip().format(**forms) for of in stage.NAMES["changes"].values() for key in ("any_day", "any_day_of_the_living") for words in of.get(key, "").split(";") if words.strip() for forms in (one, many)]
+    assert len(said) > 150 and [words for words in said if not speak.say(memory, "why", words)] == []

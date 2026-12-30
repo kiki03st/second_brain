@@ -115,7 +115,7 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
         if verb is None or memory.noun[verb] >= 0.7 and memory.texts[verb] not in memory.deeds("alone", "") and not does_so(memory, rest[0], (rest + [""])[1]):
             return None
         said = [memory.texts[verb], *rest[1:LONG]]
-        while len(said) > 1 and said[-1] in ("every", "each", "a", "an", "the", "at", "all"):  # what was cut off
+        while len(said) > 1 and said[-1] in ("every", "each", "a", "an", "the", "at", "all") + (("in", "on", "near", "behind", "under", "of", "with") if len(rest) > LONG else ()):  # what was cut off
             said.pop()
         return verb, NAMED.sub(lambda m: m[0].capitalize(), " ".join(said))
 

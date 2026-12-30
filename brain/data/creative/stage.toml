@@ -389,11 +389,11 @@ in the park: {them} would {act} in the park; at night: {them} would {act} all ni
 """
 # what follows when something costs twice as much, or half: {use} is what one does with it
 if_up_price = """
-safe: people would lock {them} up in a safe; wedding: people would give each other {them} for their wedding; one each: every family would have only one {single}; loan: one would need a loan to buy {one}; make their own: people would make their own {them} at home; steal: thieves would steal {them} instead of jewels;
-kings only: only kings could still {use}; share: neighbors would share {them}; borrowed: people would borrow {them} for special days; show off: people would {use} just to show that they are rich
+safe: people would lock {small} up in a safe; wedding: people would give each other {them} for their wedding; one each: every family would have only one {single}; loan: one would need a loan to buy {one}; make their own: people would make their own {them} at home; steal: thieves would steal {them} instead of jewels;
+kings only: only kings could still {use}; share: neighbors would share {them}; borrowed: people would borrow {kept} for special days; show off: people would {use} just to show that they are rich
 """
 if_down_price = """
-heaps: people would have heaps of {them} at home; every room: there would be {them} in every room; thrown away: people would throw {them} away after one day; given away: shops would give {them} away for free; everybody has: even beggars would have {them}
+heaps: people would have heaps of {small} at home; every room: there would be {small} in every room; thrown away: people would throw {small} away after one day; given away: shops would give {them} away for free; everybody has: even beggars would have {them}
 """
 if_up_pay = """
 half as long: people would work only half as long; tips: waiters would give the guests a tip; early: people would stop working at forty; quit: people would tell their boss what they think of him
@@ -524,8 +524,11 @@ toys: toy shops would be the richest shops in town; school: school would never e
 kitchen: there would be spaghetti every day; serious work: nobody would know how to pay taxes; tall shelves: the top shelves would stay empty forever; patience: nobody would hear "you will understand when you are older" any more; babysitters: babysitters would have work forever
 """
 # one no longer pays for {them}, {one}
+if_free_ride = """
+full: {them} would always be full; all day: people would ride {them} all day; asleep: some would sleep in {them} every night; walk: nobody would walk any more; far away: people would have breakfast at the other end of the country; no tickets: nobody would ask for a ticket any more; seat: a seat would be worth more than gold
+"""
 if_free = """
-lines: there would be long lines wherever {them} are; greedy: some would take home more {them} than they could ever use; no thieves: nobody would steal {them} any more; careless: people would throw {them} away after a day; present: {them} would no longer be a present; other work: whoever sells {them} would have to look for other work;
+lines: there would be long lines wherever {them} {are}; greedy: some would take home more {small} than they could ever use; no thieves: nobody would steal {them} any more; careless: people would throw {small} away after a day; present: {small} would no longer be a present; other work: whoever sells {them} would have to look for other work;
 share: nobody would have to share {them} any more; run out: by noon there would be no {them} left
 """
 done_loud = "sneeze clap laugh shout scream sing cry cough snore yell roar bark howl whistle cheer applaud knock hiccup burp"

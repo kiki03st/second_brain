@@ -151,7 +151,8 @@ def reasons(memory: Memory, deed: str, forms: dict[str, str]) -> Iterator[Made]:
             if i != m.where:
                 yield Made(f"there is no more room in the {memory.texts[i]}", "no more room", (i, *about), 0.3 + 0.5 * w, {"sure": w})
     for way, said in THERE if m.where is not None and m.verb not in PUTS and m.said.split()[0] in AT else ():
-        yield Made(said.format(**forms), way, about, 0.35)
+        if way != "hiding" or "neighbor" not in forms["it"]:  # nobody hides from themselves
+            yield Made(said.format(**forms), way, about, 0.35)
     if m.where is not None and m.thing is None or m.tool is not None:
         for w, i in usually:
             if i in about:

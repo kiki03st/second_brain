@@ -17,7 +17,7 @@ from brain.calc.creative import korean
 from brain.calc.creative.forms import DID, ONE, OVER, did, does, doing
 from brain.calc.creative.hangul import inflect, particle
 from brain.calc.creative.memory import MADE, PERSON, Memory
-from brain.calc.creative.stage import ANIMAL, animals, cast, known, named, noun, verbs
+from brain.calc.creative.stage import ANIMAL, NATURE, PLACE, animals, big, cast, known, named, noun, verbs
 from brain.calc.creative.words import UNSAID_KO, singulars
 
 TOLD = Path(__file__).resolve().parents[2] / "data" / "creative" / "ko_told.toml"
@@ -27,6 +27,10 @@ PLACES = ("앞에", "옆에", "밑에", "밑에서", "밑을", "위로", "위에
 BEFORE = re.compile(r"^(?:the last|all the|the|a|an|my|our|your|their|his|her|its|some) ")
 EVERY = re.compile(r"(every|each|one of) (?:the |my |our |your |their |his |her )?(.+)")
 THIS = {"this": "이", "these": "이", "that": "그", "those": "그"}
+MANNERS = {  # how something is done
+    "to each other": "서로", "more": "더 많이", "less": "덜", "upside down": "거꾸로", "backwards": "거꾸로", "backward": "거꾸로", "sideways": "옆으로", "on one leg": "한 발로", "on all fours": "네 발로", "in circles": "빙빙 돌며",
+    "in rhymes": "운을 맞춰", "in slow motion": "느릿느릿", "in secret": "몰래", "with their eyes closed": "눈을 감고", "on their hands": "물구나무서서", "in public": "남들 앞에서",
+}
 MUCH = {"more ": "더 많이 ", "less ": "덜 ", "fewer ": "덜 "}  # who reads more books reads books more: 책을 더 많이 읽다
 PRONOUN = frozenset(("it", "them"))
 PAIRED = frozenset("glasses woods jeans tights fireworks comics greens overalls tongs droppings checkers loafers teeth scales spectacles shears briefs jacks aids".split())  # things of their own, though said as more than one
@@ -54,6 +58,15 @@ CAUSED = (  # acts that make something be somehow, or somebody do something
     ("use <n> as <m>", "{whom_it} {as_it} 쓰다"), ("turn <n> into <m>", "{whom_it} {as_it} 바꾸다"), ("mistake <n> for <m>", "{whom_it} {as_it} 잘못 보다"),
     ("(?:stop|keep|prevent) <n> (?:from )<a>", "{whom_is} {never} 하다"), ("teach <n> to <a>", "{whom_to} {how} 법을 가르치다"), ("show <n> how to <a>", "{whom_to} {how} 법을 보여 주다"),
 )
+DONE_WITH_IT = (  # what is done to somebody or something in two words, one before and one behind it
+    ("put <n> to (?:sleep|bed)", "재우다"), ("leave <n> behind", "두고 가다"), ("leave <n> alone", "내버려 두다"), ("take <n> home", "집에 가져가다"), ("bring <n> home", "집에 가져오다"), ("set <n> free", "풀어 주다"),
+    ("set <n> on fire", "불태우다"), ("take <n> apart", "분해하다"), ("take <n> for a walk", "산책시키다"), ("give <n> away", "나눠 주다"), ("blow <n> out", "불어 끄다"),
+)
+PUTTING = {  # where something is put: the verb for a thing that comes into another one, and for one that comes to be somewhere
+    "put": ("넣다", "놓다"), "keep": ("넣어 두다", "두다"), "leave": ("놓아두다", "놓아두다"), "hide": ("숨기다", "숨기다"), "store": ("보관하다", "보관하다"), "hang": ("걸다", "걸다"), "place": ("넣다", "놓다"), "lay": ("눕히다", "눕히다"),
+    "stuff": ("쑤셔 넣다", "쑤셔 넣다"), "throw": ("던지다", "던지다"), "pack": ("넣다", "놓다"), "plant": ("심다", "심다"), "pour": ("붓다", "붓다"), "drop": ("떨어뜨리다", "떨어뜨리다"), "stick": ("꽂다", "꽂다"),
+}
+WHITHER = {"in": "에", "into": "에", "inside": "안에", "on": "위에", "onto": "위에", "under": "밑에", "behind": "뒤에", "near": "옆에", "beside": "옆에", "by": "옆에", "over": "너머로", "at": "에"}
 BETTER = {"better": "good", "worse": "bad", "farther": "far"}
 HOW = frozenset(("color", "colors", "way", "ways", "style", "language", "languages", "voice"))  # what one does something in that is no place
 ADRIFT = ("up", "down", "out", "off", "on", "away", "over", "in", "together", "apart", "aside", "back", "open", "through", "around", "along")  # words that may leave their verb: "switch it off"
@@ -68,7 +81,7 @@ MOVING = frozenset(  # what one does out or up when one does it that way; who fi
 HOWEVER = re.compile(r" \w+ly$|s well$")  # "roads well" is no well, "way easily" no thing
 PLAINLY = (("는 일 꿈", "는 꿈"), ("그것에서", "거기서"), ("거꾸로 되어 있게", "거꾸로"))  # 웃는 꿈, what jumped out of it
 CLOSELY = frozenset((  # how something is done
-    *"잘 바르게 깊이 꾸준히 열심히 몰래 가까이 높이 멀리 똑바로 빨리 오래 일찍 덜 자주 즐겁게 안전하게 크게 조용히 천천히 거꾸로 활짝 쉽게 효과적으로 효율적으로 살며시 위로 아래로 안으로 밖으로 한꺼번에".split(" "),
+    "한 발로", "네 발로", *"옆으로 느릿느릿 잘 바르게 깊이 꾸준히 열심히 몰래 가까이 높이 멀리 똑바로 빨리 오래 일찍 덜 자주 즐겁게 안전하게 크게 조용히 천천히 거꾸로 활짝 쉽게 효과적으로 효율적으로 살며시 위로 아래로 안으로 밖으로 한꺼번에".split(" "),
     *(f"더 {how}" for how in "빨리 오래 자주 많이 안전하게 쉽게 천천히 잘".split(" ")),
 ))
 COUNTED = {"a": "한", "one": "한", "two": "두", "three": "세", "four": "네", "five": "다섯", "six": "여섯", "seven": "일곱", "eight": "여덟", "nine": "아홉", "ten": "열", "a hundred": "백"}
@@ -242,6 +255,8 @@ def place(memory: Memory, slot: str, phrase: str, own: Own) -> Word | None:
     if kind == "so":
         ko = being(memory, phrase, own)
         return Word(ko, verb=True) if ko else None
+    if kind == "ed":  # what was done to it, before its name: folded kites
+        return next((of for verb in (*(v for v in OVER if OVER[v] == phrase), *verbs(phrase)) if (of := act(memory, verb, own))), None)
     if kind == "pp":  # what is done to them: "refuse to be unwrapped"
         first, _, rest = phrase.partition(" ")
         return next((of for verb in (*(v for v in OVER if OVER[v] == first), *(v for v in DID if DID[v] == first), *verbs(first)) if (of := act(memory, " ".join((verb, *([rest] if rest else []), "them")), own))), None)
@@ -409,7 +424,7 @@ def pointed(case: str, verb: str) -> str:
 def tails() -> dict[str, str]:
     """When and how something is done, by the English words that stand behind the act."""
     when = tomllib.loads(HEARD.read_text(encoding="utf-8"))["when"]
-    return {en.lower(): ko for ko, en in reversed(when.items()) if en} | {"to each other": "서로", "more": "더 많이", "less": "덜"}
+    return {en.lower(): ko for ko, en in reversed(when.items()) if en} | MANNERS
 
 
 def lasting(tail: str) -> str | None:
@@ -449,7 +464,7 @@ def act(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
             continue
         if (ko := tails().get(tail) or lasting(tail)) and (does_it := act(memory, " ".join(words[:n]), own)) is not None:
             return Word(put_in(ko, does_it.text), verb=True)
-    for way in (simple, around):
+    for way in (put_there, simple, around):
         for verb in forms:
             if (ko := way(memory, f"{verb} {rest}".strip(), own)) is not None:
                 return Word(ko, verb=True)
@@ -463,8 +478,30 @@ def put_in(how: str, does_it: str) -> str:
     return f"{does_it[:of + 1]} {how}{does_it[of + 1:]}"
 
 
+def put_there(memory: Memory, said: str, own: Own = NONE) -> str | None:
+    """Where something is put, kept or left: "keep shoes in the refrigerator" is 냉장고에 신발을 넣어 두다."""
+    verb, _, rest = said.partition(" ")
+    for m in re.finditer(rf" ({'|'.join(WHITHER)}) ", rest) if verb in PUTTING else ():
+        what, where = rest[:m.start()], rest[m.end():]
+        thing = "그것을" if what in PRONOUN else particle(of.text, "을") if (of := name(memory, what, own)) else None
+        there, at = name(memory, where, own), noun(memory, where.split(" ")[-1])
+        if thing is None or there is None or at is None:
+            continue
+        if verb == "keep" and what not in PRONOUN and of.alive:
+            return f"{there.text}에서 {thing} 기르다" if m[1] in ("in", "at") else None
+        into = m[1] in ("in", "into", "inside") and (at in known(memory, named("holds")) or memory.cat[at] not in (PLACE, NATURE) and not big(memory, at))
+        return f"{there.text} {WHITHER[m[1]]} {thing} {PUTTING[verb][0 if into else 1]}" if WHITHER[m[1]] != "에" else f"{particle(there.text, '에')} {thing} {PUTTING[verb][0 if into else 1]}"
+    return None
+
+
 def meant(memory: Memory, said: str, own: Own = NONE) -> str | None:
     """What somebody or something is made to do or to be: "make a room cooler" is 방을 더 시원하게 하다."""
+    for pattern, ko in DONE_WITH_IT:
+        for m in every(pattern, said):
+            if m["n"] in PRONOUN:
+                return ko
+            if noun(memory, m["n"].split(" ")[-1]) is not None and (whom := name(memory, m["n"], own)) is not None:
+                return f"{particle(whom.text, '을')} {ko}"
     for pattern, ko in CAUSED:
         for m in every(pattern, said):
             got = m.groupdict()
@@ -551,7 +588,7 @@ def around(memory: Memory, said: str, own: Own = NONE) -> str | None:
         if m[1] == "around" and to.split(" ")[0].endswith("ing"):  # "walk around smelling"
             return f"{inflect(also.text, '며')} 돌아다니다" if (also := act(memory, to, own)) else None
         if (of := name(memory, to, own)) is not None:
-            case = "에서" if m[1] == "from" and not of.alive else "으로" if m[1] == "in" and to.split(" ")[-1] in HOW else WITH[m[1]]  # 늑대에게서, but 홍수에서; 새 색으로
+            case = "과" if m[1] == "with" and of.alive else "에서" if m[1] == "from" and not of.alive else "으로" if m[1] == "in" and to.split(" ")[-1] in HOW else WITH[m[1]]  # 늑대에게서, but 홍수에서; 새 색으로
             return f"{of.text} {case} {does_it}" if case in PLACES or case[:1] in "위밑옆곁안속앞뒤둘대없때쪽" else f"{particle(of.text, case)} {does_it}"
     return None
 
@@ -562,6 +599,8 @@ def say(memory: Memory, kind: str, text: str, own: Own = NONE) -> str | None:
     text, first, theirs = lowered(text), None, frozenset(own.acts.values())
     if kind == "next":  # "Let me tell you | that they found an egg"
         text = text.removeprefix("that ")
+    if kind == "poem":  # an island that lies tells no lies
+        text = re.sub(r"\bthat lie(s?)\b", r"that lie\1 down", text)
     for got, ko in ((got, ko) for pieces, ko in frames(kind) for got, _ in fits(memory, pieces, text, own)):
         if not theirs or any(word.verb and word.text in theirs for word in got.values()):
             return filled(got, ko)

@@ -23,12 +23,12 @@ SLOTS = {  # what the frames of each table may ask for
     "if_only": {"new_them", "act", "doing", "who"}, "if_only_food": {"new_them"}, "if_no_other": {"them", "act"}, "if_together": {"act", "doing", "who", "did"}, "if_loud": set(), "if_shaking": set(), "if_still": set(),
     "if_runs_out": {"them"}, "if_instead": {"them", "old_them", "old_name"}, "if_ruled": {"rulers", "ruler", "name", "place"}, "if_ruler_does": {"act", "doing"}, "if_ruler_likes": {"them"},
     "if_possible": {"act", "doing", "done", "them"}, "if_kept": {"done", "them"}, "if_traded": {"them"}, "if_there": {"them", "one"}, "if_there_does": {"them", "act", "doing"},
-    "if_up_price": {"them", "one", "use", "single"}, "if_down_price": {"them"}, "if_up_pay": set(), "if_up_pay_other": {"other"}, "if_down_pay": set(), "if_up_life": set(), "if_up_life_other": {"other"},
+    "if_up_price": {"them", "one", "use", "single", "small", "kept"}, "if_down_price": {"them", "small"}, "if_up_pay": set(), "if_up_pay_other": {"other"}, "if_down_pay": set(), "if_up_life": set(), "if_up_life_other": {"other"},
     "if_down_life": set(), "if_up_free": set(), "if_up_free_other": {"other"}, "if_down_free": set(), "if_up_thing": {"them"}, "if_down_thing": {"them"}, "if_up_people": set(), "if_down_people": set(),
     "if_missed": {"act", "doing", "them"}, "if_lacking": {"effect"}, "if_spared": {"act", "other"},
     "if_endless": {"doing"}, "if_endless_nonstop": {"doing"}, "if_endless_daily": {"doing"}, "if_endless_weather": {"it"}, "if_endless_goods": {"them"}, "if_shared": {"it", "them", "other", "own"},
     "if_shared_name": set(), "if_shared_face": set(), "if_shared_birthday": set(), "if_second": {"it"}, "if_second_sun": set(), "if_second_moon": set(), "if_must": {"act", "doing"}, "if_whenever": {"act", "doing"},
-    "if_only_do": {"other", "other_doing"}, "if_ageless": set(), "if_ageless_animals": {"who"}, "if_free": {"them"}, "if_one_only": set(), "if_time_stops": set(), "if_night_is_day": set(),
+    "if_only_do": {"other", "other_doing"}, "if_ageless": set(), "if_ageless_animals": {"who"}, "if_free": {"them", "are", "small"}, "if_free_ride": {"them"}, "if_one_only": set(), "if_time_stops": set(), "if_night_is_day": set(),
 }
 
 

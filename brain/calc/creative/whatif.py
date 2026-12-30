@@ -22,7 +22,7 @@ from brain.calc.creative import needed, suppose, uses, ways, were
 from brain.calc.creative.forms import an, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, BUILT, FEELING, FOOD, NAMES, NATURE, NO_PROPS, PLANT, POSSESSION, SOLID, STUFF, WEATHER, acts, animals, cast, countable, counted, far, known,
                                        livers, lookalikes, more, named, noun, one, plain, root, several, some, tied, with_it, workers)
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
@@ -326,7 +326,7 @@ def idle(memory: Memory, x: int, deeds: tuple[int, ...], there: dict[int, float]
     """What becomes of the things, the persons and the places that were there for it."""
     trades, rank = workers(memory), sorted(hang, key=lambda i: (-hang[i][0], i))
     first = sorted((i for i in there if i in memory.things), key=lambda i: (-there[i], i))[:16]
-    things = first + [i for i in rank if i in memory.things and plain(memory, i) and i not in trades and i not in first and x not in memory.out("isa", i)][: 32 - len(first)]
+    things = [i for i in first + [i for i in rank if i in memory.things and plain(memory, i) and i not in trades and i not in first and x not in memory.out("isa", i)][: 32 - len(first)] if memory.cat[i] != BODY]
     for k, i in enumerate(things):
         sure, near = max(there.get(i, 0.0), hang.get(i, (0.0, 0.0))[0]), max(0.0, memory.near(x, i))
         clues = {"sure": sure, "near": near, "meant": there.get(i, 0.0)}

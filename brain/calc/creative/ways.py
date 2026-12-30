@@ -60,6 +60,7 @@ TIME_STOPS = re.compile(r"^(?:the )?time (?:suddenly )?(?:stopped|stops|stood st
 WHENEVER = re.compile(r"^(?P<then>.+?),? (?:every time|each time|whenever|any time|as soon as|when) (?P<when>[^,]+)$|^(?:every time|each time|whenever|any time|as soon as) (?P<first>[^,]+), ?.+$")
 AGELESS = re.compile(r"^(?P<who>nobody|no one|.+?) (?:(?:would )?(?:never|(?<=nobody )(?:ever )?|(?<=no one )(?:ever )?)(?: |(?<= ))(?:grew|grow|got|get|became|become|turned) (?:up|old|older|adults?|grown[- ]ups?)|(?:stayed|remained) (?:young|children|kids|a child)(?: forever| all their lives| all our lives)?"
                      r"|(?:stopped|did not|did ?n['’]?t) (?:age|aging|ageing|growing (?:up|old|older)|get older|getting older|grow (?:up|old|older)))$")
+RIDDEN = frozenset(("ride", "board", "ride in", "ride on"))  # done with what takes one somewhere
 DEAR = re.compile(r"^(?P<what>.+?) (?:suddenly )?(?:costs? (?:as much as|more than|a fortune|a (?:million|thousand|hundred)|millions|thousands|an arm)|(?:was|were|became) (?:as|more) (?:expensive|dear|valuable|precious) (?:as|than))\b.*$")
 FREE = re.compile(r"^(?P<what>.+?) (?:suddenly )?(?:costs? (?:nothing|next to nothing|almost nothing|a (?:penny|cent))|(?:was|were|became) (?:all )?(?:for free|free of charge|given away(?: for free)?|free))(?: for (?:all|everybody))?$")
 ONLY_DO = re.compile(r"^(?P<who>.+?) (?:could|can|would|will|(?:were|was) (?:able|allowed) to|had to) (?:only|just) (?P<verb>[a-z]+)$")
@@ -395,7 +396,8 @@ def one_only(memory: Memory, new: Way, put: Callable[..., None], rng: random.Ran
 
 def free(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
     x = new.what
-    tell("if_free", put, names(memory, x), (x,), 0.45)
+    fields = names(memory, x)
+    tell("if_free_ride" if RIDDEN & memory.deeds("done", memory.texts[x]).keys() and big(memory, x) else "if_free", put, fields | owned(memory, x, fields["them"]), (x,), 0.45)
     for sure, w in livers(memory, x)[:3]:
         put("other work", f"{more(memory, w)} would have to look for other work", (w,), 0.4 + 0.4 * sure, sure=sure)
 
@@ -478,11 +480,18 @@ def there(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random
         put("shops sell", f"shops would sell {more(memory, i)} for {fields['them']}", (i, x), 0.3 + 0.5 * tied(memory, x, i), tie=tied(memory, x, i))
 
 
+def owned(memory: Memory, x: int, them: str) -> dict[str, str]:
+    """What one can have heaps of at home, and what one can lend as well."""
+    small = not big(memory, x)
+    return ({"small": them} if small else {}) | ({"kept": them} if small and memory.cat[x] != FOOD else {})
+
+
 def amount(memory: Memory, new: Way, put: Callable[..., None], rng: random.Random) -> None:
     x, kind = new.what, new.act or "thing"
     key = f"if_{new.how}_{kind}"
     fields = names(memory, x) | {"name": memory.texts[x]} if x is not None else {}
     if kind == "price" and x is not None:
+        fields |= owned(memory, x, fields["them"])
         fields["use"] = needed.handled(memory, x, fields["them"])
         fields |= {"single": memory.texts[x]} if countable(memory, x) == "one" else {}
     tell(key, put, fields, (x,) if x is not None else (), 0.45)
