@@ -3349,3 +3349,67 @@ My guess is that fewer than a quarter of the test part is answered and rightly u
 
 **What this would show.** That the command can be used in Korean for plain questions of these kinds, about as well as if a small
 translator stood before and behind it. Not that Korean speakers like what they read. No person is asked.
+
+**What came out**, read once, on 2026-12-30 at the commit that holds the text above (`runs/creative/korean_once.json`). Three of
+the five are met, and the two that matter most are missed, as I had expected (3.0 by the sum of the guesses, mean square of their
+errors 0.03).
+
+*Two things about how it was read.* A.X wrote few requests of two kinds that are complete, 17 that ask for questions and 9 for
+poems, so there are 146 questions and not 160. And the job ran into its own time limit while the third rater was marking. It was
+started again with the same files and went on from the marks that were kept. Nothing marked was asked again.
+
+| | met when | my guess | measured | |
+|---|---|---|---|---|
+| of all questions, those answered and rightly understood, as every rater says | lower end above 0.50 | 0.15 | 0.26 [0.19, 0.34] | missed |
+| what it understood asks for the same as often as the model's translation does | above -0.10 | 0.25 | -0.33 [-0.41, -0.24] | missed |
+| its answers are correct Korean as often as the model's | above -0.10 | 0.85 | -0.01 [-0.07, 0.05] | met |
+| they say what was thought as often as the model's | above -0.10 | 0.90 | +0.07 [0.02, 0.12] | met |
+| its answer to a question is told from its answer to another one | lower end above 0.50 | 0.85 | 0.67 [0.60, 0.74] | met |
+
+All three raters tell the yardsticks apart in all four questions, so all three count everywhere. Their shares of yes:
+
+| | Granite | Qwen3 | Tri | mean |
+|---|---|---|---|---|
+| **asks for the same**: the model's translation | 0.93 | 0.97 | 0.96 | 0.95 [0.93, 0.98] |
+| what the engine understood | 0.57 | 0.56 | 0.76 | 0.63 [0.54, 0.72] |
+| what it understood of another question | 0.01 | 0.00 | 0.03 | 0.01 [0.00, 0.03] |
+| **correct Korean**: the engine's answers | 0.36 | 0.88 | 0.78 | 0.67 [0.62, 0.73] |
+| the model's | 0.54 | 0.75 | 0.76 | 0.68 [0.62, 0.74] |
+| people's sentences from the web | 0.56 | 0.86 | 0.94 | 0.79 [0.74, 0.83] |
+| the same with one wrong particle | 0.24 | 0.26 | 0.25 | 0.25 [0.20, 0.30] |
+| the same with their words thrown about | 0.02 | 0.03 | 0.05 | 0.03 [0.01, 0.06] |
+| **says the same**: the engine's Korean | 0.30 | 0.91 | 0.98 | 0.73 [0.69, 0.77] |
+| the model's | 0.24 | 0.78 | 0.95 | 0.66 [0.61, 0.70] |
+| the answer to another question | 0.00 | 0.04 | 0.03 | 0.03 [0.00, 0.06] |
+| **belongs to its question**: the model's answers | 0.92 | 0.77 | 0.87 | 0.85 [0.81, 0.89] |
+| the engine's | 0.79 | 0.52 | 0.71 | 0.67 [0.59, 0.74] |
+
+| kind | questions | answered | rightly understood by all three |
+|---|---|---|---|
+| what if | 20 | 11 | 4 |
+| why | 20 | 15 | 9 |
+| designs and purposes | 20 | 13 | 10 |
+| how it goes on | 20 | 9 | 2 |
+| other uses | 20 | 12 | 2 |
+| asks for questions | 17 | 3 | 0 |
+| stories | 20 | 12 | 9 |
+| poems | 9 | 4 | 2 |
+| all | 146 | 79 | 38 |
+
+- *It hears badly.* Of what it had not been mended on it answers half (0.54, and 202 of the whole draw of 400), and of what it
+  answers half is what was asked. Practice had looked more than twice as good (50 of 80). There the ear had been mended on the questions and
+  the wordings chosen by the marks.
+- *What it says is Korean.* It is taken for correct as often as what a language model of seven billion weights writes, and less
+  often than people's sentences are. Granite alone would call it worse than the model's by 0.18 [0.08, 0.27], Qwen3 better by 0.13
+  [0.04, 0.21]. The frames say what was thought a little more often than the model's translation does.
+- *An answer belongs to its question less often than the model's own*, by 0.21 [0.12, 0.30]. That is not the ear: it is 0.62 for
+  the 38 questions that were rightly understood and 0.72 for the 41 others. Some of what the thinker says would do for another
+  question of the kind as well, such as that a wizard has mixed up two spells.
+- *Of the 17 that should ask for questions 16 are strange questions themselves*, such as what space would taste like to a cat. No
+  kind of the engine answers these. Both sorters had let them through, so they count.
+
+**What went wrong, by my own look, now that they are read.** Of the 67 without an answer about half tell more than one thing, a
+scene before the question or a second question behind it. The beginnings of stories have names in them (Minsu, Jihun) that the
+ear does not know as names. Of the 41 that were taken for something else some lost their second half, "if bread could fly, how would
+people travel on it" became bread that can fly. Whether a sock would do as a key ring was taken for a question about socks at
+large. And a few were read as nonsense, grapes that go bad as help for "bottoms". They are practice from now on.
