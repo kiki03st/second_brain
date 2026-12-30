@@ -28,7 +28,8 @@ def named(key: str) -> tuple[str, ...]:
 
 
 STUFFS, TWINS, COUNTED, SINGLE = (frozenset(named(k)) for k in ("stuffs", "twins", "counted", "single"))
-NO_ANIMALS, NO_PROPS, NO_TRADES, UNSEEN, HARM, BUSY = (frozenset(named(k)) for k in ("no_animals", "no_props", "no_trades", "unseen", "harm", "busy"))
+NO_ANIMALS, NO_PROPS, NO_TRADES, UNSEEN, BUSY = (frozenset(named(k)) for k in ("no_animals", "no_props", "no_trades", "unseen", "busy"))
+HARM = frozenset((*named("harm"), *named("unfit")))  # what nobody does in an answer
 BUILT = frozenset(named("buildings"))
 CALLED = {name: romanized(name) for name in named("korean_names")} | dict(pair.split("=") for pair in named("foreign_names"))  # first names in Latin letters
 OWN = {"i": "my", "we": "our", "they": "their", "he": "his", "she": "her", "you": "your", "my": "my", "our": "our", "their": "their", "his": "his", "her": "her"}

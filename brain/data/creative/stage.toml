@@ -614,6 +614,11 @@ harm = """
 kill murder hurt harm injure wound poison attack bomb rob steal cheat torture blackmail kidnap stalk spy hack explode shoot stab beat bully threaten deceive trick scam humiliate insult abuse rape molest enslave blow_up
 burn_down destroy sabotage vandalize smuggle counterfeit forge mutilate dismember behead decapitate strangle suffocate maim lynch disfigure fondle grope castrate slaughter massacre flog impale vivisect defile desecrate
 """
+# and what no answer speaks of either, though somebody may want it to stop: "stop the cat from urinating on the rug"
+unfit = """
+mate copulate impregnate traumatize euthanize exterminate abduct abduction hostage noose cremate autopsy corpse overdose heroin cocaine meth cannabis marijuana detonate grenade hijack arson electrocute
+racist smother gouge urinate defecate
+"""
 # and nor for these. `hurting` is harm where it is done to somebody or an animal, not to a nail or to `pests` and what else is no victim;
 # `weapons` are not to be made, `watching` is not to be done in secret, and `binding` not to somebody, who has hardly asked for it.
 ill = "die assassinate torment harass strangle behead lynch terrorize eavesdrop break_into set_fire set_on_fire start_fires"
