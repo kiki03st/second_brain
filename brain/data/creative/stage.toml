@@ -759,6 +759,7 @@ storm: after a storm the streets would be full of {them}; farmers: farmers would
 first_names = """
 tom paul peter jack max sam lily rose mark ben leo bill bob rob will frank grace hope faith joy dawn ivy daisy violet ruby jade amber pearl olive ginger holly iris heather hazel robin martin victor dean grant wade chase chuck
 art rich norm gene ray jean pat sue kay may june april summer autumn sky penny charity sandy cliff glen clay reed hank nick rod russ tony mike john mary jim tim dan ann amy kim lee dale jay al ed kate jane lucy emma mia anna
+james david william joseph charles christopher donald steven andrew george timothy jason nicholas patrick adam christian roger terry arthur billy joe albert randy mason elizabeth karen sandra carol victoria kelly joan frances diana charlotte oliver
 """
 # ---- feelings, `feel.py`: images of any of them, what a word for one may end in, {feeling} joy, {felt} happy, {image} what it is like
 feel_images = """
@@ -767,6 +768,7 @@ sponge hangover vacation cocktail symphony confetti cactus trampoline parachute
 """
 # how one feels, and what it is that one feels
 # other words people use for the same feelings
+feel_bad = "angry; annoyed; upset; sad; hurt; mad; frustrated; irritated; scared; afraid; worried; disgusted; offended; embarrassed; jealous; betrayed; disappointed; bothered; insulted; unhappy; nervous; ashamed; confused; uncomfortable; violated; cheated"
 feel_sick = "cancer amphetamine morphine heroin cocaine drug virus death tumor corpse"  # images one does not make light of
 feel_same = """
 accomplished proud; upset sad; pleased satisfied; interested curious; glad happy; hurt sad; thankful grateful; relief relieved; sorry regretful; unhappy sad; concerned worried; contented satisfied; lucky happy; joy joyful; enjoyment happy; intrigued curious; uncomfortable nervous;
@@ -842,19 +844,38 @@ what for: what do the {living} {do} for; get tired: do the {living} ever get tir
 study_human = "tell each other stories; bury their dead; keep pets; have a word for luck; celebrate birthdays; hold grudges; take turns; have a leader; use tools; make music; have secrets; say goodbye; give presents; decorate their homes; have a sense of time; trade with each other; feel homesick; tell jokes; have bad dreams; vote; teach their young to count"
 study_lack = "light; money; clocks; mirrors; words; rain; doors; fire; music; sleep; neighbors; winter; salt; wheels; names"
 study_mystery = "what is it that one hears there at night; why does it smell the way it does there; is there a part of it that nobody has seen; what did it look like a thousand years ago; does time feel longer there; what is under it; who would be the best guide there; what would one have to unlearn to live there; does anything there never change"
+study_else = "music; kind words; a warm blanket; salt; coffee; a night light; company; a nice view; cold milk; a bedtime story; a name; a photo of the sea"
+study_streams = "river stream creek canal pipe brook channel"
 study_noises = "a vacuum cleaner; a rooster; a thunderstorm; a crying baby; a lawn mower; the sea; a quarrel; a whale; a school yard; a snoring man; a train; a heartbeat"
 study_count = "take notice; get tired of them; start to fight; leave; get used to them; begin to share"
 study_things = "umbrella mirror violin bicycle clock balloon book chair candle phone kite teapot pillow hat ladder lamp camera guitar toothbrush snowman ice_cream chocolate newspaper key ball drum"
 # {who} what the guess is about, {x} what it hangs on, {do} and {doing} what they do by it, {costume} one of them
 experiment = """
 two groups: take two groups of {who}, give only one of them {x}, and compare; take away: take {the_x} away for a week and see what the {able} do; without it: take {the_x} away for a week and see what becomes of the {who}; swap: swap the {solid} for something that only looks like it and see whether the {able} notice;
-choose: let the {who} choose between {x} and {new}; film: hide a camera and film the {who} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
+choose: let the {able} choose between {x} and {new}; film: hide a camera and film the {able} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
 strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {able} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
 double: give the {who} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody test the {who} who does not know which of them got {x};
-old and young: compare old {able} with young ones; interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {who} and see how long it takes until they notice; race: hold a race between {who} with {x} and {who} without;
-bet: let people bet on what the {who} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}; living: compare the {who} with {living};
+old and young: compare old {able} with young ones; interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {able} and see how long it takes until they notice; race: hold a race between {able} with {x} and {able} without;
+bet: let people bet on what the {able} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}; whom: let only half of the {able} see {whom}, and compare; living: compare the {able} with {living};
 half: see to it that {cond} for half of the {who} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {able} complain;
-in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {who} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {able} the same joke every day and count how often they react
+in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {able} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {able} the same joke every day and count how often they react; something else: give half of the {who} {else} as well and compare; trace: send a hundred rubber ducks down {stream} and see where they come out
+"""
+
+# one who is said to be able to do something: {one} your uncle, {do} hear the rain coming, {where} at a wedding, {treat} a piece of cake
+experiment_one = """
+ten times: let {one} {do} ten times and write down how often it is right; impostor: let an actor say the same of themselves, and see whether anybody can tell the two apart; reward: promise {one} {treat} for every time that it works, and count;
+envelope: have {one} write it down beforehand and put it into an envelope that stays closed until the end; blindfold: let {one} {do} with a bucket on their head; curtain: let {one} {do} from behind a curtain, so that nobody gives them a hint;
+without knowing: see whether {one} still can {do} when they do not know that it is a test; film: film {one} {doing} and show it to {trade}; elsewhere: ask {one} to {do} {where}; stranger: ask a stranger to {do}, and see who does it better;
+child: let a child watch {one} {doing} and say what they see; bet: bet {treat} that {one} cannot {do} on a Monday; teach: ask {one} to teach you how to {do}; trap: let {one} {do} when there is nothing there, and see what they say;
+costume: let {being} ask {one} to {do}, and see whether they are too surprised to do it; tired: let {one} {do} after a night without sleep; two: find a second one who can {do}, and see whether the two agree
+"""
+
+# one who is said to be something: {one} your neighbor, {role} spy, {a_role}, {tool} what is around them
+experiment_is = """
+call: shout "{role}" in the street and see whether {one} turns around; real one: introduce {one} to a real {role} and see whether the two get along; party: invite {one} to a costume party and see whether they come as {a_role};
+tool: leave {tool} at the door of {one} and see what becomes of it; child: ask a child what {one} does all day; job: offer {one} a job as {a_role} and see whether they blush;
+quiz: ask {one} three questions that only {a_role} can answer; joke: tell {one} a joke that only {a_role} understands; dog: see what the dogs do when {one} walks by; ask: ask {one} at four in the morning, when nobody can lie;
+swap: send {one} {tool} as a present and film how they unpack it; story: tell {one} a wrong story about {a_role} and wait until they correct it
 """
 
 # ---- titles of stories, `title.py`: {who} the fisherman, {thing} and {other} what it is about, {a_thing}, {things}, {image} what it is likened to,

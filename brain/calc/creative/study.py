@@ -14,15 +14,22 @@ from functools import lru_cache
 from brain.calc.creative.forms import an, doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import NOT, Scene, deeds, done_to, read, spoken, unknown
+from brain.calc.creative.scene import NOT, Scene, deeds, done_to, named_so, read, spoken, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FOOD, NATURE, OWN, PLACE, PLANT, animals, around, big, clean, countable, far, heads, known, more, named, noun, one, plain, root, some, tales,
                                        tied, workers)
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
-RESEARCH, NEVER, ALSO, EXPERIMENT = frames("research"), frames("research_never"), frames("research_also"), frames("experiment")
+RESEARCH, NEVER, ALSO, EXPERIMENT, ABILITY, ROLE = (frames(key) for key in ("research", "research_never", "research_also", "experiment", "experiment_one", "experiment_is"))
 ANYWHERE = tuple((way, there) for way, frame in RESEARCH if " there" not in (there := frame.replace("{living} there", "{living}")) and "{things}" not in there and "{mystery}" not in there)
-THINK = re.compile(r"^\s*(?:you|i|we|somebody|someone|people|one)?\s*(?:think|believe|suspect|guess|assume|are sure|have the feeling|have noticed|suppose)s?(?: that)?\s+", re.I)
+CLAIM = re.compile(r"(?:^|(?<=[.!?] ))(?P<who>[A-Za-z' ]*?)\b(?:(?:thinks?|believes?|suspects?|guess(?:es)?|assumes?|claims?|says?|hypothesi[sz]es?|supposes?|wonders?|has a theory|have a theory)|(?:is|are) sure|has the feeling|have the feeling|have noticed|has noticed)\b"
+                   r"(?: (?:that|whether|if))? (?P<claim>[^.?!]+)", re.I)  # "you think that …", "your uncle says that …"
+ASKED = re.compile(r"^\s*(?:how|what|which|design|describe|find|name|think of|suggest)\b", re.I)  # that is the task and no guess
+CAUSES = re.compile(r"^(?P<x>.+?) (?:(?:can|could|may|might|will|would) )?(?:determines?|affects?|influences?|decides?|controls?) (?:(?:how(?: (?:much|many|well|fast|long|often|big|tall|happy|good))?|whether|when|if|what) )?(?P<y>.+)$", re.I)
+MAKES = re.compile(r"^(?P<x>.+?) (?:(?:can|could|may|might|will|would) )?(?:makes?|helps?|lets?|causes?) (?P<y>(?:(?:the|a|an|your|my|our|their) )?(?P<of>[a-z]+) (?P<how>[a-z]+)\b.*)$", re.I)
+ABLE = re.compile(r"^(?P<one>(?i:your|my|our|his|her|their|the) (?:[a-z]+'s )?[a-z]+|[A-Z][a-z]+|(?i:he|she|they|it)) can (?P<do>[a-z][^,;]+)")  # one who is said to be able to do something
+IS_ONE = re.compile(r"^(?P<one>(?i:your|my|our|his|her|their|the) (?:[a-z]+'s )?[a-z]+|[A-Z][a-z]+|(?i:he|she|they)) (?:is|are) (?:really |secretly |actually |in fact |in truth )?an? (?P<what>[a-z]+)$")  # "your neighbor is a spy"
+ONLY = re.compile(r"\b(?:only|nothing else|alone)\b", re.I)
 WHEN = re.compile(r"\b(?:when|if|because|whenever|as soon as|once)\s+([^.,;?!]+)", re.I)
 HANGS = re.compile(r"\b(?:when|if|because|after|by|with|without|from|near|during|on)\b", re.I)
 SENSED = frozenset("music light sleep color noise smell rain sound song story dream weather temperature wind sunlight laughter".split())  # one cannot take them in one's hands, but can take them away
@@ -53,12 +60,17 @@ def there(memory: Memory, about: tuple[int, ...]) -> tuple[tuple[float, int], ..
     return tuple(sorted(((w, i) for i, w in got.items()), key=lambda x: (-x[0], x[1])))[:THERE]
 
 
+def of_many(memory: Memory, text: str, i: int) -> str:
+    """The thing as one says it of many, "chickens" where the text says so."""
+    return next((w for w in spoken(text) if w.endswith("s") and w not in GRAMMAR and noun(memory, w) == i and w != memory.texts[i]), more(memory, i))
+
+
 def alive(memory: Memory, text: str, about: tuple[int, ...]) -> list[Fill]:
     """Who or what lives there, as one says it of many: "the bats", "the people", "the robots"."""
     text = UNTOUCHED.sub("", text)
     out = [Fill("people" if w in ALL else w if w.endswith("s") or w in ("children", "men", "women") else more(memory, i), (i,), {"told": 1.0})
            for w in dict.fromkeys("people" if w in GROUPS else w for w in spoken(text)) if w in FOLK and (i := noun(memory, "people" if w in ALL else w)) is not None]
-    out += [Fill(more(memory, i), (i,), {"told": 1.0}) for i in about if memory.cat[i] == ANIMAL or memory.texts[i] in ("robot", "alien", "ghost")]
+    out += [Fill(of_many(memory, text, i), (i,), {"told": 1.0}) for i in about if memory.cat[i] == ANIMAL or memory.texts[i] in ("robot", "alien", "ghost", "animal", "creature", "pet")]
     ties = {b: max((tied(memory, b, a) for a in about), default=0.0) for b in animals(memory)}
     out += [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:8]]
     return out
@@ -163,12 +175,80 @@ def condition(memory: Memory, text: str) -> str:
     return m[1].strip()
 
 
+def guess(memory: Memory, text: str) -> tuple[str, str]:
+    """What somebody thinks is so, and who says so: "your uncle says that he can hear the rain". What makes something so is told after it: that music makes
+    plants grow is that plants grow with music."""
+    told = CLAIM.search(text)
+    claim, who = (told["claim"], told["who"].strip()) if told else (" ".join(s for s in re.split(r"(?<=[.!?])\s+", text) if not ASKED.match(s)).rstrip(" .?!") or text, "")
+    claim = re.sub(r"^(?:only|just) ", "", claim.strip(), flags=re.I)
+    if (m := CAUSES.match(claim)) and heads(memory, m["y"]):
+        return f"{m['y']} with {m['x']}", who
+    if (m := MAKES.match(claim)) and noun(memory, m["of"].lower()) is not None and m["how"].lower() not in GRAMMAR and (m["how"].endswith("er") or root(memory, m["how"].lower()) is not None or (i := memory.find(m["how"].lower())) is not None and memory.noun[i] < 0.4):
+        return f"{m['y']} with {m['x']}", who
+    return claim, who
+
+
+def whom(memory: Memory, one: str, who: str) -> str:
+    """The single one a guess is about, as one calls them. "He" is who says so, and "her cat" is Lena's where Lena is sure of it. Nobody where it is about all
+    of them, as in "cows can swim"."""
+    alone, told = one.lower() in ("he", "she", "they", "it"), who if who and who.lower() not in ("i", "you", "we") else ""
+    if told and not named_so(memory, told.split()[0]):
+        told = told[0].lower() + told[1:]
+    if alone:
+        return told
+    if " " not in one:
+        return one if named_so(memory, one) else ""
+    if (last := spoken(one)[-1]).endswith("s") and last not in memory.ids and last not in GROUPS and noun(memory, last) is not None:
+        return ""
+    first, _, rest = one.lower().partition(" ")
+    return f"{told}'s {rest}" if told and first in ("his", "her", "their") else one.lower()
+
+
+def is_one(memory: Memory, text: str, rng: random.Random) -> list[Made]:
+    """How one could find out whether somebody is what is said of them: "your neighbor is a spy"."""
+    claim, who = guess(memory, text)
+    m = IS_ONE.match(claim)
+    role = noun(memory, m["what"]) if m else None
+    if role is None or not (one := whom(memory, m["one"], who)) or role not in (*tales(memory), *workers(memory)) and memory.cat[role] != PERSON or memory.texts[role] in PERSONS | UNSAID:
+        return []
+    name = memory.texts[role]
+    with_ = {i: w for i, w in around(memory, role).items() if plain(memory, i) and memory.cat[i] == ARTIFACT and not big(memory, i) and memory.texts[i] not in HOUSES}
+    pools = {"one": [Fill(one, meant(memory, one), {"told": 1.0})], "a_role": [Fill(an(name), (role,), {"told": 1.0})], "role": [Fill(name, (role,), {"told": 1.0})],
+             "tool": [Fill(one_, (i,), {"tie": min(1.0, w)}) for i, w in sorted(with_.items(), key=lambda x: (-x[1], x[0]))[:6] for one_ in (memory.texts[i] if countable(memory, i) == "mass" else an(memory.texts[i]),)]}
+    out: list[Made] = []
+    filled(ROLE, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues)), 4)
+    return out
+
+
+def able_to(memory: Memory, text: str, rng: random.Random) -> list[Made]:
+    """How one could find out whether somebody really can do what is said of them: "your uncle says that he can hear the rain coming"."""
+    claim, who = guess(memory, text)
+    m = ABLE.match(claim)
+    if m is None or not (one := whom(memory, m["one"], who)):
+        return []
+    do = re.sub(r"\b(?:his|her)\b", "their", m["do"])
+    first, _, rest = do.partition(" ")
+    if root(memory, first) is None:
+        return []
+    parts = meant(memory, do)
+    pools = {"one": [Fill(one, meant(memory, one), {"told": 1.0})], "do": [Fill(do, parts, {"told": 1.0})], "doing": [Fill(f"{doing(memory.texts[root(memory, first)])} {rest}".strip(), parts, {"told": 1.0})],
+             "trade": [Fill(one_, (w,), {"tie": max((max(0.0, memory.near(w, a)) for a in parts), default=0.0)}) for w in some(rng, workers(memory), 12) for one_ in (an(memory.texts[w]),)],
+             "being": [Fill(an(memory.texts[i]), (i,)) for i in some(rng, tales(memory), 6)], "where": listed(memory, "feel_where"), "treat": listed(memory, "solve_treats")}
+    out: list[Made] = []
+    filled(ABILITY, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues)), 4)
+    return out
+
+
 def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     """How one could find out whether it is so."""
-    text = THINK.sub("", text)
+    if out := able_to(memory, text, rng) or is_one(memory, text, rng):
+        return out
+    alone = ONLY.search(text) is not None
+    text = guess(memory, text)[0]
     pools, about = pools_of(memory, text, rng)
     told = [f for f in pools["living"] if f.clues.get("told")]
-    subject = told[:1] or [Fill(more(memory, i), (i,)) for i in about[:1]]
+    before = set(meant(memory, HANGS.split(text, maxsplit=1)[0]))  # "a flower grows with water" is about flowers
+    subject = told[:1] or [Fill(of_many(memory, text, i), (i,)) for i in sorted(about, key=lambda i: i not in before)[:1]]
     if not subject:
         return []
     who = {i for f in subject for i in f.parts}
@@ -179,10 +259,11 @@ def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     sound = memory.ids.get("sound")
     if happens := condition(memory, text):
         pools["cond"] = [Fill(happens, meant(memory, happens), {"told": 1.0})]
-    pools |= {"who": subject, "able": [f for f in subject if all(memory.cat[i] in (ANIMAL, PERSON) or memory.texts[i] in ("robot", "alien", "ghost", "people") for i in f.parts)], "x": x(on), "more_x": x([i for i in on if as_said(memory, text, i).split()[0] not in THE_ONE], lambda i: ("much " if amount(i) == memory.texts[i] else "many ") + amount(i)),
+    pools |= {"who": subject, "able": [f for f in subject if all(memory.cat[i] in (ANIMAL, PERSON) or memory.texts[i] in ("robot", "alien", "ghost", "people", "animal", "creature", "pet") for i in f.parts)], "x": x([i for i in on if memory.cat[i] != PERSON]), "whom": x([i for i in on if memory.cat[i] == PERSON]), "more_x": x([i for i in on if as_said(memory, text, i).split()[0] not in THE_ONE], lambda i: ("much " if amount(i) == memory.texts[i] else "many ") + amount(i)),
               "the_x": x(on, lambda i: said if (said := as_said(memory, text, i)).split()[0] in THE_ONE - {"a", "an"} else f"the {said.removeprefix('a ').removeprefix('an ')}"),
               "heard": x([i for i in on if sound is not None and memory.near(i, sound) > HEARD]), "noise": listed(memory, "study_noises"), "solid": x([i for i in on if plain(memory, i) and memory.texts[i] not in SENSED], lambda i: as_said(memory, text, i).removeprefix("the ").removeprefix("a ").removeprefix("an ")), "do": done, "doing": [Fill(f"{doing(f.said.split()[0])} {f.said.partition(' ')[2]}".strip(), f.parts) for f in done], "stuff": listed(memory, "made_of"),
-              "costume": [Fill(an(memory.texts[i]), (i,)) for i in who if memory.cat[i] in (ANIMAL, PERSON, PLANT)]}
+              "costume": [Fill(an(memory.texts[i]), (i,)) for i in who if memory.cat[i] in (ANIMAL, PERSON, PLANT)],
+              "else": listed(memory, "study_else") if alone else [], "stream": x([i for i in on if memory.texts[i] in named("study_streams")], lambda i: f"the {memory.texts[i]}")}
     out: list[Made] = []
     filled(EXPERIMENT, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues)), 4)
     return out

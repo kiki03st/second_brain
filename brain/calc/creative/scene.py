@@ -22,6 +22,9 @@ ASKS = re.compile(r"\b(?:how (?:else )?(?:can|could|do|would|might|will|should) 
                   r"(?:you|i|we|one) (?:do|use|try)(?: \w+){0,3}? (?:to|so that you(?: can)?)|in order to) (?P<goal>[^.,;?!]+)", re.I)
 ASKED = re.compile(r"^\s*(?:please )?(?:name|list|give|find|think of|come up with|suggest)\b[^.?!]*?\b(?:to|how|for|of)\b", re.I)  # the request itself
 STOPS = re.compile(r"\b(?:but|because|so that|before|after|when|while|which|who|without|unless|even though|although|and (?:you|he|she|they|it|there|[a-z]+ed|forgot|lost|broke|left|fell|got|had|was|were|did))\b.*$", re.I)
+AT_A_LOSS = re.compile(r"\b(?:not sure|unsure|(?:does|did|do)(?: not|n't) know|wonder(?:s|ed|ing)?|decided?|wants?|wanted|needs?|needed|should|has to|had to|would like|hop(?:es|ed|ing)|tr(?:ies|ied|ying) to)\b", re.I)
+UNDER_WAY = re.compile(r"\bon (?:your|my|the|his|her|their) $", re.I)  # "on your way to work"
+TOLD_TO = re.compile(r"\b(?:directed|asked|told|ordered|expected|hired|forced) (?P<who>[A-Za-z]+(?: [A-Za-z]+)?) to (?P<goal>[^.,;?!]+)", re.I)  # "asked Scott to improve the situation"
 NOT_SO = re.compile(r"\b(?:does not|doesn't|do not|don't|did not|didn't|never|will not|won't|refuses?)\s*$", re.I)
 WHEN_SO = re.compile(r"(?: (?:today|tonight|tomorrow|now|soon|again)| (?:this|next|every|on|by) (?:day|week|weekend|month|year|morning|evening|afternoon|night|summer|winter|spring|fall|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)"
                      r"| in the (?:morning|evening|afternoon))+$", re.I)  # "give a speech tomorrow"
@@ -35,6 +38,7 @@ MISSING = [re.compile(way, re.I) for way in (
 )]
 NOT = frozenset("not no never without cannot nobody nothing hardly neither nor".split())
 ALWAYS = frozenset("always never often keeps constantly every sometimes frequently usually".split())
+PAUSES = tuple(f"{w} breaks" for w in "lunch coffee tea smoke spring summer winter school bathroom commercial".split())  # nothing is broken
 STATE = frozenset("is are was were be been being am".split())
 BEFORE_VERB = frozenset("i you he she they we to can could will would must should may might did does do".split())
 IN = frozenset("in on at under behind near inside above below between".split())  # "in its place lies a coin" tells of no deed
@@ -61,6 +65,7 @@ class Deed:
     word: str  # the form of the verb that stands there
     you: bool  # done by you and not by somebody else
     often: bool  # again and again
+    who: str = ""  # who else does it, as one calls them, where the clause tells
 
 
 @dataclass(frozen=True)
@@ -77,18 +82,22 @@ def spoken(text: str) -> list[str]:
     return [w.lower().replace("’", "'") for w in WORD.findall(text)]
 
 
-def wanted(memory: Memory, text: str, names: frozenset[str] = frozenset()) -> tuple[str, ...]:
+def wanted(memory: Memory, text: str, names: frozenset[str] = frozenset(), own: str = "") -> tuple[str, ...]:
     """What is asked for or wished, in the words of who tells it. What others want is no goal of yours, but what they do not want may be one:
     "your son does not want to eat vegetables" is told by somebody who would like to get their son to eat vegetables."""
-    found = [m["goal"] for m in ASKS.finditer(text)][::-1]
+    found = [m["goal"] for m in ASKS.finditer(text) if not UNDER_WAY.search(text[: m.start()])][::-1]
     for m in WANTS.finditer(text):
         before = CLAUSE.split(text[: m.start()])[-1]
-        if by_you(memory, spoken(before), names, True):
+        if by_you(memory, spoken(before), names, True, own):
             found.append(m["goal"])
         elif (not_ := NOT_SO.search(before)) and m[0].split()[0].lower() in ("want", "like", "try", "plan", "need"):
             who = before[: not_.start()].strip()
             found.append(f"get {who if who.lower() in names else who[:1].lower() + who[1:]} to {m['goal']}")
+    if own:  # what one has been told to do
+        found = [m["goal"] for m in TOLD_TO.finditer(text) if own in m["who"].lower().split()] + found
     said = (WHEN_SO.sub("", " ".join(STOPS.sub("", g).split())) for g in found)
+    if own:
+        said = (re.sub(r"\b(?:his|her)\b", "your", re.sub(r"\b(?:himself|herself)\b", "yourself", g)) for g in said)
     return tuple(dict.fromkeys(g[0].lower() + g[1:] for g in said if g and g.split()[0].lower() not in ("be", "do", "have", "it", "this", "that", "solve", "go") or len(g.split()) > 2))
 
 
@@ -98,7 +107,7 @@ def absent(memory: Memory, text: str) -> tuple[int, ...]:
     for way in MISSING:
         for m in way.finditer(text):
             words = m["what"].lower().split()
-            if words[-1] in ("it", "he", "she", "they", "you", "i", "we", "there"):  # "in the morning it is gone"
+            if words[-1] in ("it", "he", "she", "they", "you", "i", "we", "there") or m[0].lower().endswith(PAUSES):  # "in the morning it is gone"
                 continue
             pair = memory.find(" ".join(words)) if len(words) > 1 else None
             i = pair if pair is not None and memory.noun[pair] > 0.5 else next((i for w in (words if len(words) == 1 or words[1] in GRAMMAR else words[::-1]) if w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5), None)
@@ -144,20 +153,41 @@ def then(memory: Memory, words: list[str]) -> list[str]:
     return words if words[0] not in IN else words[k + 1 :] if k is not None else []
 
 
-def by_you(memory: Memory, words: Sequence[str], names: frozenset[str], before: bool) -> bool:
-    """Is it you who does what is told after these words? Where they name nobody it is who did the last thing."""
+def hero(text: str, names: Sequence[str]) -> str:
+    """Whom a story is about in which there is no "you": who is told to do something, or the first who is named, where somebody wants something or does not
+    know what to do."""
+    if not AT_A_LOSS.search(text) or any(w in YOU or w in ("your", "my", "our", "me") for w in spoken(text)):
+        return ""
+    told = [n for m in TOLD_TO.finditer(text) for n in names if n in m["who"].split()]
+    return next(iter(told + sorted((n for n in names if n), key=text.find)), "").lower()
+
+
+def by_you(memory: Memory, words: Sequence[str], names: frozenset[str], before: bool, own: str = "") -> bool:
+    """Is it you who does what is told after these words, or `own`, whom the story is about? Where they name nobody it is who did the last thing."""
     for w in words:
-        if w in YOU:
+        if w in YOU or own and w == own:
             return True
+        if own and w in ("he", "she"):
+            return before
         if w in THEY or w in names or w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.55 and memory.cat[i] != TIME:
             return False
     return before
 
 
-def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset()) -> tuple[Deed, ...]:
+def called(memory: Memory, words: Sequence[str], people: Sequence[tuple[str, int | None]]) -> str:
+    """The last of these words that is one of the people told of, as one calls them."""
+    for w in reversed(words):
+        i = noun(memory, w) if w not in GRAMMAR else None
+        for name, of in people:
+            if name.lower() == w or of is not None and of == i:
+                return name
+    return ""
+
+
+def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset(), people: Sequence[tuple[str, int | None]] = (), own: str = "") -> tuple[Deed, ...]:
     """Who does what to what. A verb is one that texts tell of as done by somebody or to something."""
     out: list[Deed] = []
-    you = True
+    you, who = True, ""
     for clause in CLAUSE.split(text):
         words = spoken(clause)
         if not words or not (words := then(memory, words)):
@@ -173,11 +203,12 @@ def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset()) -> tup
             is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
             if not is_verb or not (memory.deeds("feels", name) or memory.deeds("then", name) or memory.deeds("doer", name)) or any(b in NOT or b.endswith("n't") for b in words[:k]):
                 continue
-            you = by_you(memory, words[:k], names, you)
+            you = by_you(memory, words[:k], names, you, own)
+            who = "" if you else called(memory, words[:k], people) or who
             what, said = done_to(memory, words[k + 1 : k + 1 + NEAR], names)
             if what is None and name in ONLY_WITH:
                 continue
-            out.append(Deed(name, what, " ".join([name, *said]), w, you, often))
+            out.append(Deed(name, what, " ".join([name, *said]), w, you, often, who))
     return tuple(dict.fromkeys(out))
 
 
@@ -207,10 +238,13 @@ def read(memory: Memory, text: str) -> Scene:
     people = others(memory, text)
     who, names = {i for _, i in people}, frozenset(name.lower() for name, i in people if i is None)
     who |= {memory.find(name) for name in names}
-    missing, done = tuple(i for i in absent(memory, text) if i not in who), deeds(memory, text, names)
+    own = hero(text, [name for name, i in people if i is None])
+    if own:  # it is not somebody else
+        people = tuple((name, i) for name, i in people if name.lower() != own)
+    missing, done = tuple(i for i in absent(memory, text) if i not in who), deeds(memory, text, names, people, own)
     verbs = {noun(memory, d.word) for d in done}  # "leaves dirty cups" is about no leaf
     things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID)
-    return Scene(wanted(memory, text, names), missing, people, things, done)
+    return Scene(wanted(memory, text, names, own), missing, people, things, done)
 
 
 def unknown(memory: Memory, text: str) -> bool:

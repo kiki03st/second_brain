@@ -69,6 +69,7 @@ from emit import CACHE
 
 from brain.calc.creative import judge, liken, uses
 from brain.calc.creative.memory import INDEX, LAYOUT, PERSON, SCHEMA, SOLID, Memory, blob, numbers, unit
+from brain.calc.creative.stage import ANIMAL
 from brain.calc.creative.think import soft
 from brain.calc.creative.words import GRAMMAR
 
@@ -103,6 +104,8 @@ APART = 2.0  # the spread of the odds that these marks are read as
 PARTS = 4  # processes that learn side by side
 ANY = 100.0  # lets the start be anything
 OBJECTS = 40  # of the rated ones, by which it is told how easily anything does as a thing
+BEASTS = frozenset("albatross alligator alpaca beaver canary catfish chameleon chicken cub cuckoo donkey duckling eel emu gull leopard lobster lynx mole octopus ostrich otter partridge piranha quail raccoon seal skunk sloth slug squid swordfish "
+                   "tiger turtle weasel whale yak".split())  # the dictionary has another sense of them first, a whale is a large person there (source: design)
 ALOUD = ("leisure", "moves")  # the deeds that are told as they stand
 LITERAL = 3  # what so many tell of having done is no saying
 COMMON = 100  # an action needs this many normed things to get a direction
@@ -318,7 +321,7 @@ def wordnet(m: Draft, src: Path) -> None:
         if key in nouns:
             share = count[key, "1"] / sum(count[key, p] for p in "12345")
             sense = next((s for s in first[w] if w not in synsets[s][4]), first[w][0])  # a crane is no Stephen Crane
-            m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, synsets[sense][3], m.ids[w]))
+            m.db.execute("update word set noun = ?, cat = ? where id = ?", (share, ANIMAL if w in BEASTS else synsets[sense][3], m.ids[w]))
             if first[w][0] in harm or all(synsets[sense][3] == PERSON for sense in first[w]):
                 m.never.add(m.ids[w])
         for sense in first.get(w, [])[:2]:

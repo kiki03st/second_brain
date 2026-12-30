@@ -25,6 +25,8 @@ from brain.calc.creative.words import PERSONS, UNSAID, tokens
 FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "mishap", "any")}
 MISHAPS, DESIGNS = frozenset(named("mishaps")), frozenset(named("solve_designs"))
 OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself": "themselves", "herself": "themselves", "itself": "themselves"}  # nobody is told whether somebody is a he or a she
+BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting"))
+FEW_TOLD = 2.0  # what so many tell of a deed counts as much as what is told of any
 ABLE = 0.12  # whose trade is no nearer to it has nothing to do with it
 
 
@@ -40,10 +42,27 @@ def theirs(text: str) -> str:
     return " ".join(OURS.get(w, w) for w in text.split())
 
 
-def who_troubles(scene: Scene) -> tuple[str, Deed] | None:
-    """Who else in it does something, and what: what they do again and again before what they did once."""
-    done = sorted((d for d in scene.deeds if not d.you), key=lambda d: (not d.often, d.what is None))
-    return (scene.people[0][0], done[0]) if scene.people and done else None
+@lru_cache(maxsize=1)
+def annoying(memory: Memory) -> dict[str, float]:
+    """By verb how much oftener than after any deed others feel bad after it, of 0 to 1: after one steals, and not after one sings."""
+    bad, all_ = {}, {}
+    for of, act, n in memory.db.execute("select a, b, w from deed where kind = 'moves'"):
+        verb = act.split()[0]
+        all_[verb] = all_.get(verb, 0.0) + n
+        if of in BAD:
+            bad[verb] = bad.get(verb, 0.0) + n
+    usual = sum(bad.values()) / max(1.0, sum(all_.values()))
+    return {verb: (bad.get(verb, 0.0) + usual * FEW_TOLD) / (n + FEW_TOLD) for verb, n in all_.items()}
+
+
+def bad(memory: Memory, d: Deed) -> float:
+    return max(1.0 if d.verb in HURTING else 0.0, annoying(memory).get(d.verb, 0.0))
+
+
+def who_troubles(memory: Memory, scene: Scene) -> tuple[str, Deed] | None:
+    """Who else in it does something, and what: what others feel bad about first of all, and what they do again and again before what they did once."""
+    done = sorted((d for d in scene.deeds if not d.you), key=lambda d: (-round(bad(memory, d) + 0.3 * d.often, 1), d.what is None))
+    return (done[0].who or scene.people[0][0], done[0]) if scene.people and done else None
 
 
 def mishaps(memory: Memory, scene: Scene) -> tuple[Deed, ...]:
@@ -91,7 +110,7 @@ def by_goal(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.
 
 def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
     """How to get on with who makes the trouble."""
-    if (trouble := who_troubles(scene)) is None:
+    if (trouble := who_troubles(memory, scene)) is None:
         return
     who, d = trouble
     said = theirs(d.said)

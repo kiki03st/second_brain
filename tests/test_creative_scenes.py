@@ -98,7 +98,8 @@ def test_every_place_of_a_frame_is_filled_by_its_maker():
         "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good"}, "solve_mishap": {"it", "small", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
         "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "combine": {"a", "b"},
         "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
-        "experiment": {"who", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
+        "experiment_one": {"one", "do", "doing", "trade", "being", "where", "treat"}, "experiment_is": {"one", "role", "a_role", "tool"},
+        "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being"},
         "title": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
         "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
         "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"},
@@ -147,6 +148,30 @@ def test_an_experiment_changes_what_the_guess_hangs_on(world):
     assert study.condition(world, "cats howl when somebody steals their pillow") == "somebody steals their pillow"
     assert any("whether somebody steals their pillow" in m.text for m in got["coin"]) and all("pillow" in m.text for m in got["two groups"])
     assert not any("somebodies" in t for t in said(got)) and all("cat" in m.text for m in got["film"])
+
+
+@pytest.mark.parametrize("text, claim, who", [
+    ("You think that cats howl when it rains.", "cats howl when it rains", "You"), ("Your uncle says that he can hear the rain.", "he can hear the rain", "Your uncle"),
+    ("Music makes cats howl louder.", "cats howl louder with Music", ""), ("You think that only bread and milk determine how big a cat grows. How could you test that?", "a cat grows with bread and milk", "You"),
+    ("Cats make more noise when it rains.", "Cats make more noise when it rains", ""), ("How could one find out whether cats dream?", "How could one find out whether cats dream?", ""),
+])
+def test_what_makes_something_so_is_told_after_it(world, text, claim, who):
+    assert study.guess(world, text) == (claim, who)
+
+
+@pytest.mark.parametrize("one, who, whom", [
+    ("he", "Your uncle", "your uncle"), ("her cat", "Lena", "Lena's cat"), ("your cat", "You", "your cat"), ("he", "You", ""), ("the cats", "You", ""), ("Tom", "You", "Tom"), ("Cats", "You", ""), ("their king", "Your nurse", "your nurse's king"),
+])
+def test_a_guess_is_about_a_single_one_or_about_all_of_them(world, one, who, whom):
+    assert study.whom(world, one, who) == whom
+
+
+def test_what_somebody_says_they_can_do_or_are_is_tried_on_them(world):
+    can = made(world, "experiment", "Lena is sure that her cat can steal bread.")
+    assert "blindfold" in can and all("Lena's cat" in m.text for way in ("blindfold", "teach", "film") for m in can[way]) and all("steal bread" in m.text for m in can["stranger"])
+    is_ = made(world, "experiment", "You suspect that your nurse is a butler.")
+    assert "party" in is_ and all("your nurse" in m.text and "a butler" in m.text for m in is_["party"]) and "two groups" not in is_
+    assert "film" in made(world, "experiment", "You think that cats can steal bread.") and "blindfold" not in made(world, "experiment", "You think that cats can steal bread.")
 
 
 def test_the_good_side_speaks_of_oneself(world):
