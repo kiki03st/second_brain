@@ -16,7 +16,7 @@ from brain.calc.creative import improve, needed, uses
 from brain.calc.creative.forms import did, does, doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import Deed, Scene, read
+from brain.calc.creative.scene import Deed, Scene, read, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.stage import ARTIFACT, BUILT, PLACE, animals, big, clean, far, known, more, named, one, plain, some, tied, workers
 from brain.calc.creative.think import IDEAL
@@ -120,6 +120,8 @@ def by_mishap(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     scene, out = read(memory, text), []
+    if unknown(memory, text):
+        return out
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))

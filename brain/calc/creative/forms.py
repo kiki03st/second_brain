@@ -3,6 +3,8 @@
 English spelling only. The words that go their own way are listed; what is not listed is taken to be regular.
 """
 
+import re
+
 from brain.calc.creative.words import DONE
 
 MANY = dict(pair.split(":") for pair in (
@@ -35,6 +37,25 @@ BEFORE = ("un", "re", "out", "over")  # what may stand before a verb that double
 LOUD_END = frozenset("admit begin commit compel control equip expel forbid forget occur omit patrol permit prefer propel quit quiz refer regret submit transfer transmit".split())
 AN = ("hour", "honest", "honor", "heir")  # said without their h
 A = ("uni", "use", "eu", "one", "ukulele", "ufo", "utensil", "urin")  # said as if a consonant came first
+
+
+BRITISH = dict(pair.split(":") for pair in (  # the memory was made of American texts
+    "neighbour:neighbor neighbourhood:neighborhood colour:color coloured:colored favourite:favorite flavour:flavor honour:honor humour:humor labour:labor rumour:rumor harbour:harbor behaviour:behavior armour:armor "
+    "odour:odor vapour:vapor parlour:parlor tumour:tumor saviour:savior theatre:theater centre:center metre:meter litre:liter fibre:fiber kilometre:kilometer centimetre:centimeter grey:gray jewellery:jewelry "
+    "jeweller:jeweler pyjamas:pajamas tyre:tire aeroplane:airplane moustache:mustache cosy:cozy mum:mom programme:program cheque:check plough:plow aluminium:aluminum licence:license defence:defense "
+    "practise:practice traveller:traveler travelled:traveled travelling:traveling cancelled:canceled cancelling:canceling marvellous:marvelous woollen:woolen sceptical:skeptical organise:organize realise:realize "
+    "recognise:recognize apologise:apologize memorise:memorize analyse:analyze lorry:truck nappy:diaper").split())
+BRITISH |= {one + "s": american + "s" for one, american in BRITISH.items() if one[-1] not in "sdgy"} | {"lorries": "trucks", "nappies": "diapers"}
+SPELT = re.compile(rf"\b(?:{'|'.join(sorted(BRITISH, key=len, reverse=True))})\b", re.I)
+
+
+def american(text: str) -> str:
+    """The spelling the memory knows: "the neighbours" are "the neighbors"."""
+    def put(m: re.Match[str]) -> str:
+        word = BRITISH[m[0].lower()]
+        return capital(word) if m[0][0].isupper() else word
+
+    return SPELT.sub(put, text)
 
 
 def last(phrase: str, change) -> str:

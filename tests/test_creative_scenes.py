@@ -6,7 +6,8 @@ import re
 
 import pytest
 
-from brain.calc.creative import bright, combine, kinds, nick, scene, slots, stage, study, title
+from brain.calc.creative import bright, combine, feel, kinds, nick, scene, slots, stage, study, title
+from brain.calc.creative.forms import american
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import UNSAID
 
@@ -168,3 +169,49 @@ def test_what_makes_people_feel_so_is_done_by_somebody_unusual(world):
 def test_a_nickname_is_two_words_and_not_the_name(world):
     got = [m for some in made(world, "nick").values() for m in some]
     assert got and all("umbrella" not in m.text for m in got) and nick.doer("make") == "maker" and nick.doer("carry") == "carrier"
+
+
+def test_what_one_feels_there_is_what_people_name_oftener_there_than_elsewhere(world):
+    got = feel.felt(world, "You steal honey.")
+    assert max(got, key=got.get) == "guilty" and got["guilty"] == 1.0 and all(0 < w <= 1 for w in got.values())
+    assert feel.felt(world, "You open the umbrella.")["happy"] == 1.0
+    assert feel.felt(world, "zzz qqq") == {} == feel.felt(world, "You whisper.")
+
+
+def test_what_means_the_same_is_one_feeling(world_file, alter):
+    from brain.calc.creative.memory import blob, unit
+
+    words = [("insert into word (text, noun, cat, freq, conc, vec) values (?, ?, ?, 3.5, 2.0, ?)", (w, noun, cat, blob(unit([1.0, 0, 0, 0, k + 1.0])))) for k, (w, noun, cat) in enumerate((("sad", 0, 0), ("sadness", 1, 12), ("happy", 0, 0), ("happiness", 1, 12)))]
+    memory = Memory(alter(world_file, *words, *(("insert into deed values ('feels', ?, ?, ?)", row) for row in (("steal", "upset", 5), ("steal", "unhappy", 2), ("ride", "glad", 9)))))
+    assert feel.shares(memory, "feels", "steal") == {"sad": 7.0} and feel.common(memory) == {"sad": 7 / 16, "happy": 9 / 16}
+
+
+@pytest.mark.parametrize("text, dead", [("Your friend died yesterday.", True), ("The king's funeral is on Monday.", True), ("Your grandmother passed away.", True), ("The cat was buried in the desert.", True), ("My phone died.", False),
+                                        ("The umbrella is broken.", False), ("The nurse is late.", False)])
+def test_somebody_dead_is_told_from_a_phone_that_died(world, text, dead):
+    assert scene.mourning(world, text) is dead
+
+
+@pytest.mark.parametrize("text, so", [("Your sister is in the hospital.", True), ("Your mother has cancer.", True), ("The king had a heart attack.", True), ("Your heart is with the king.", False), ("You missed the train.", False)])
+def test_what_is_no_matter_for_a_joke_is_known(text, so):
+    assert scene.grave(text) is so
+
+
+def test_the_good_side_of_something_grave_is_told_gently(world):
+    ways = {way for way, _ in bright.GENTLE}
+    got = made(world, "bright", "The nurse had an accident with your bicycle in the desert.")
+    assert got and set(got) <= ways and not ways & {way for way, _ in bright.FRAMES}
+    assert not set(made(world, "bright", "The nurse stole your bicycle in the desert.")) & ways
+
+
+def test_a_sentence_about_something_grave_makes_no_joke(world):
+    got = made(world, "feels", "You steal honey in the hospital.")
+    assert set(got) <= set(feel.GENTLE) < {way for way, _ in feel.SENTENCES}
+
+
+@pytest.mark.parametrize("text, so", [
+    ("Your neighbour's favourite colour is grey.", "Your neighbor's favorite color is gray."), ("What if lorries flew?", "What if trucks flew?"), ("Mum lost her jewellery", "Mom lost her jewelry"),
+    ("The four of us pour flour.", "The four of us pour flour."), ("An hour of labour in the harbour", "An hour of labor in the harbor"), ("programmers", "programmers"),
+])
+def test_british_spelling_is_read_as_the_memory_spells(text, so):
+    assert american(text) == so

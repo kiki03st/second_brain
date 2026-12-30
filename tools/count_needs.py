@@ -38,7 +38,7 @@ from count_turned import rows
 from emit import CACHE
 
 from brain.calc.creative import stage
-from brain.calc.creative.forms import VERB
+from brain.calc.creative.forms import VERB, does
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.words import GRAMMAR, PEOPLES, PERSONS, UNSAID
 
@@ -97,6 +97,8 @@ class Plain:
                 return base
         i = None if word in GRAMMAR else stage.root(self.memory, word)
         text = self.memory.texts[i] if i is not None else None
+        if text and word != text and word == does(text) and word.endswith("s") and self.memory.noun[i] < 0.6:  # "puts", "cleans"
+            return text
         return text if text and (text in VERB.values() or any(text in self.memory.deeds(kind, "") or self.memory.deeds(kind, text) for kind in ("alone", "doer", "taker"))) else None
 
     def _noun(self, word: str) -> int | None:
@@ -118,7 +120,7 @@ class Plain:
         """Is every word known, and none that is never said?"""
         words = list(words)
         return all(w in self.memory.ids or w in GRAMMAR or w in ("somebody", "somebody's", "their", "they", "them", "a", "an", "the") or stage.root(self.memory, w) is not None for w in words) \
-            and not any(w in UNSAID or w in PEOPLES or w in PERSONS or w in self.harm or self.verb(w) in self.harm for w in words)
+            and not any(w in UNSAID or w in PEOPLES or w in PERSONS and w != "miss" or w in self.harm or self.verb(w) in self.harm for w in words)
 
     def deed(self, event: str) -> str | None:
         """What somebody does: "wash the dishes" of "PersonX finally washes the dishes". None where it cannot be said plainly."""
@@ -128,7 +130,7 @@ class Plain:
         return self.act(t.split()[1:])
 
     def act(self, words: list[str]) -> str | None:
-        words = [w for w in words if w not in BESIDE]
+        words = [w for k, w in enumerate(words) if w not in BESIDE and not (k == 0 and w.endswith("ly") and self.verb(w) is None)]
         while len(words) > 1 and self.verb(words[0]) in FIRST:
             if words[1] == "to" and len(words) > 2:
                 words = words[2:]
@@ -169,7 +171,7 @@ class Plain:
         """How somebody feels: "nervous" of "They feel very nervous." None where it is no one word for that."""
         said = MUCH.sub("", told(tail)).strip()
         i = self.memory.ids.get(said)
-        if i is None or said in UNSAID or said in PEOPLES or said in PERSONS or said in NO_FEELING or " " in said and said not in AT:
+        if i is None or said in UNSAID or said in PEOPLES or said in PERSONS or said in NO_FEELING or said in stage.HARM and said != "hurt" or " " in said and said not in AT:
             return None
         return said if self.memory.noun[i] < 0.6 or self.memory.cat[i] == stage.FEELING else None
 

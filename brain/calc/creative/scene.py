@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from brain.calc.creative.forms import VERB
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import OWN, TIME, heads, named, noun, root
+from brain.calc.creative.stage import ANIMAL, OWN, TIME, heads, named, noun, root
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 WORD = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z]+)*")
@@ -42,6 +42,10 @@ NAMES = frozenset(named("first_names"))  # that are words as well: Rose, Mark, J
 NEAR = 5  # so many words at most stand between a verb and what it is done to
 FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher classmate brother sister mother father parent son daughter child kid baby cousin uncle aunt grandmother grandfather grandparent partner husband wife boyfriend girlfriend "
                  "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
+
+
+DEATH, GRAVE = frozenset(named("death")), frozenset(named("grave"))
+PASSED = re.compile(r"\bpass(?:ed|es|ing)? away\b", re.I)
 
 
 @dataclass(frozen=True)
@@ -186,3 +190,21 @@ def read(memory: Memory, text: str) -> Scene:
     verbs = {noun(memory, d.word) for d in done}  # "leaves dirty cups" is about no leaf
     things = tuple(i for i in heads(memory, ASKED.sub("", text)) if i not in who and i not in missing and i not in verbs and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID)
     return Scene(wanted(text), missing, people, things, done)
+
+
+def unknown(memory: Memory, text: str) -> bool:
+    """Has the memory no word of it?"""
+    return memory.phrase(w.lower() for w in WORD.findall(text)) is None
+
+
+def mourning(memory: Memory, text: str) -> bool:
+    """Is somebody dead in it, or an animal? A phone that died is none of them."""
+    words = [w.lower() for w in WORD.findall(text)]
+    somebody = lambda w: w in FOLK or w in ("he", "she", "they", "someone", "somebody", "everyone", "everybody", "you", "i") or (i := noun(memory, w)) is not None and memory.cat[i] in (PERSON, ANIMAL) and memory.noun[i] > 0.5
+    return PASSED.search(text) is not None or not DEATH.isdisjoint(words) and any(somebody(w.removesuffix("'s")) for w in words)
+
+
+def grave(text: str) -> bool:
+    """Is it about an illness, an accident, violence or need, where a joke would hurt?"""
+    words = [w.lower() for w in WORD.findall(text)]
+    return not GRAVE.isdisjoint((*words, *map(" ".join, zip(words, words[1:]))))

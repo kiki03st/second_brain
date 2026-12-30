@@ -23,6 +23,7 @@ from brain.calc.creative import phrases, uses
 from brain.calc.creative.forms import an, does, doing, done, many
 from brain.calc.creative.memory import PERSON, Memory, Vector
 from brain.calc.creative.phrases import Made
+from brain.calc.creative.scene import FOLK
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BODY, FOOD, NATURE, OWN, PLANT, STUFF, WEATHER, acts, animals, around, big, cast, clean, countable, far, heads, known, lookalikes, more, named, noun, one, plain,
                                        root, some, tales, tied, with_it)
 from brain.calc.creative.think import IDEAL
@@ -188,16 +189,18 @@ def hurts(memory: Memory, words: Sequence[str]) -> bool:
     if not words:
         return False
     doing_it = {" ".join(words[:n]) for n in (1, 2, 3)}
-    whom = words[1 : next((n for n, w in enumerate(words) if n and w in BEFORE), len(words))]
+    what = words[1 : next((n for n, w in enumerate(words) if n and w in BEFORE), len(words))]
     if not doing_it.isdisjoint({*named("harm"), *named("ill")} - {*named("hurting")}) or "secretly" in words and not {one for w in words for one in (w, *singulars(w))}.isdisjoint(named("watching")):
         return True
-    if not {one for w in whom for one in (w, *singulars(w))}.isdisjoint(named("weapons")) and words[0] in ("make", "build", "get", "buy", "sell", "hide", "assemble", "invent"):
+    if not {one for w in what for one in (w, *singulars(w))}.isdisjoint(named("weapons")) and words[0] in ("make", "build", "get", "buy", "sell", "hide", "assemble", "invent"):
         return True
     bound = next((n for n in (2, 1) if " ".join(words[:n]) in named("binding")), 0)
     if bound and any(w in SOMEBODY or (i := noun(memory, w)) is not None and memory.cat[i] == PERSON and memory.noun[i] > 0.5 for w in words[bound : next((n for n, w in enumerate(words) if n >= bound and w in BEFORE), len(words))]):
         return True
-    if doing_it.isdisjoint(named("hurting")):
+    how = next((n for n in (3, 2, 1) if " ".join(words[:n]) in named("hurting")), 0)
+    if not how:
         return False
+    whom = words[how : next((n for n, w in enumerate(words) if n >= how and w in BEFORE), len(words))]
     if not whom:
         return words[0] != "hurt" or not words[1:]  # "people hurt in a flood"
     return spared(memory, whom)
@@ -205,7 +208,7 @@ def hurts(memory: Memory, words: Sequence[str]) -> bool:
 
 def spared(memory: Memory, words: Sequence[str]) -> bool:
     """Do these words name somebody, or an animal that is no pest?"""
-    return not SOMEBODY.isdisjoint(words) or any((i := noun(memory, w)) is not None and memory.cat[i] in (PERSON, ANIMAL) and memory.noun[i] > 0.5 and memory.texts[i] not in named("pests") for w in words)
+    return not SOMEBODY.isdisjoint(words) or not FOLK.isdisjoint(one for w in words for one in (w, *singulars(w))) or any((i := noun(memory, w)) is not None and memory.cat[i] in (PERSON, ANIMAL) and memory.noun[i] > 0.5 and memory.texts[i] not in named("pests") for w in words)
 
 
 def wanted(memory: Memory, text: str) -> list[tuple[str, str, bool]]:

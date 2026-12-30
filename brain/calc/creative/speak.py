@@ -168,7 +168,7 @@ def fixed(key: str) -> dict[str, str]:
 def frames(kind: str) -> tuple[tuple[tuple[object, ...], str], ...]:
     """The frames of a kind, each the English in pieces (a pattern for what is written there, or the name of an open place) and the Korean."""
     out = []
-    rows = [row for en, ko in told()[kind].items() for row in (((f"the {{it}}{en[4:]}", "{it:은} " + ko), (en, ko)) if en.startswith("<it> ") else ((en, ko),))]
+    rows = [row for en, ko in told().get(kind, {}).items() for row in (((f"the {{it}}{en[4:]}", "{it:은} " + ko), (en, ko)) if en.startswith("<it> ") else ((en, ko),))]
     for en, ko in sorted(rows, key=lambda row: -len(OPEN.sub("", row[0]))):  # what says most by itself first
         pieces: list[object] = []
         for part, m in split(en.lower()):

@@ -9,6 +9,7 @@ What a feeling is like comes from what texts liken it to, what one feels at a de
 told of it (`needs.tsv`, the lists `feels`, `felt` and `moves`). Images by hand and all frames (source: design) are in `stage.toml`, in the tables `feel_`.
 """
 
+import math
 import random
 from functools import lru_cache
 
@@ -16,15 +17,19 @@ from brain.calc.creative import liken
 from brain.calc.creative.forms import does, doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import read
+from brain.calc.creative.scene import grave, read
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.stage import FEELING, animals, cast, clean, known, more, named, one, plain, some, tales
 from brain.calc.creative.words import PERSONS, UNSAID, tokens
 
 SENTENCES, EVOKED = frames("feel_like"), frames("feel_evoke")
+GENTLE = ("in me", "is an image", "carry")  # the sentences for what is no matter for a joke
 NOUN_OF = dict(pair.split(" ") for pair in named("feel_nouns"))
 KINDS_OF = {name: adjective for adjective, name in reversed(NOUN_OF.items())} | {"laughter": "amused", "envy": "jealous", "astonishment": "surprised", "delight": "happy", "tears": "sad", "aggression": "angry"}
 FEW = 8  # so many images of a feeling are thought of
+SAME = {name.replace("_", " "): of for name, of in (pair.split(" ") for pair in named("feel_same"))}
+FEW_TOLD = 8.0  # what this many tell of a thing counts as much as what is told of everything
+LEAST = 0.15  # a feeling is named that is at least so likely beside the likeliest
 APART = 0.62  # two feelings nearer to each other than that are one twice
 
 
@@ -39,19 +44,45 @@ def images(memory: Memory, feeling: int) -> tuple[tuple[float, int], ...]:
     return tuple(sorted(((w, i) for i, w in out.items() if i != feeling), key=lambda x: (-x[0], x[1])))
 
 
+def shares(memory: Memory, kind: str, of: str) -> dict[str, float]:
+    """How many told of each feeling there, what means the same as one."""
+    out: dict[str, float] = {}
+    for said, n in memory.deeds(kind, of).items():
+        name = SAME.get(said, said)
+        if name in NOUN_OF and memory.ids.get(name) is not None:
+            out[name] = out.get(name, 0.0) + n
+    return out
+
+
+@lru_cache(maxsize=1)
+def common(memory: Memory) -> dict[str, float]:
+    """How often each feeling is named over all."""
+    out: dict[str, float] = {}
+    for said, n in memory.db.execute("select b, sum(w) from deed where kind in ('feels', 'felt') group by b"):
+        name = SAME.get(said, said)
+        if name in NOUN_OF and memory.ids.get(name) is not None:
+            out[name] = out.get(name, 0.0) + n
+    every = sum(out.values()) or 1.0
+    return {name: n / every for name, n in out.items()}
+
+
+@lru_cache(maxsize=64)
 def felt(memory: Memory, text: str) -> dict[str, float]:
-    """What people say one feels there, by the deeds and the things that are told of. Who is "learned" or "strong" does not feel so."""
-    scene, out = read(memory, text), {}
+    """What one may feel there, the likeliest 1. What is done counts most, then what it is done to and what else is named: how much oftener than
+    anywhere else people told of the feeling with each of them, few of whom prove little."""
+    scene, usual, found = read(memory, text), common(memory), []
     for d in scene.deeds:
-        for key, share in ((f"{d.verb} {memory.texts[d.what]}" if d.what is not None else d.verb, 1.0), (d.verb, 0.4)):
-            told = memory.deeds("feels", key)
-            for name, n in told.items():
-                out[name] = out.get(name, 0.0) + share * n / sum(told.values())
-    for i in (*scene.things, *scene.missing):
-        told = memory.deeds("felt", memory.texts[i])
-        for name, n in told.items():
-            out[name] = out.get(name, 0.0) + 0.7 * n / sum(told.values())
-    return {name: w for name, w in out.items() if name in NOUN_OF and memory.ids.get(name) is not None}
+        found.append((0.6, shares(memory, "feels", d.verb)))
+        if d.what is not None:
+            found.append((0.6, shares(memory, "feels", f"{d.verb} {memory.texts[d.what]}")))
+    done_to = {d.what for d in scene.deeds}
+    found += [(0.4 if i in done_to else 0.3, shares(memory, "felt", memory.texts[i])) for i in dict.fromkeys((*scene.things, *scene.missing))]
+    found = [(share, told, sum(told.values())) for share, told in found if told]
+    if not found:
+        return {}
+    sure = {name: 0.6 * math.log(p) + sum(share * math.log((told.get(name, 0.0) + FEW_TOLD * p) / ((every + FEW_TOLD) * p)) for share, told, every in found) for name, p in usual.items()}
+    top = max(sure.values())
+    return {name: math.exp(w - top) for name, w in sure.items() if w > top + math.log(LEAST)}
 
 
 def word(memory: Memory, text: str, rng: random.Random) -> list[Made]:
@@ -90,7 +121,7 @@ def sentence(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         x = memory.ids.get(NOUN_OF[name], memory.ids[name])
         fills = [Fill(one(memory, i), (i,), {"image": w}) for w, i in images(memory, x)[:FEW]]
         pools = {"feeling": [Fill(NOUN_OF[name], (x,), {"sure": min(1.0, got[name])})], "felt": [Fill(name, (x,), {"sure": min(1.0, got[name])})], "image": fills, "body": listed(memory, "feel_body"), "who": listed(memory, "feel_who")}
-        filled(SENTENCES, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 3)
+        filled([f for f in SENTENCES if f[0] in GENTLE] if grave(text) else SENTENCES, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 3)
     return out
 
 

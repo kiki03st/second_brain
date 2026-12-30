@@ -490,10 +490,17 @@ burn_down destroy sabotage vandalize smuggle counterfeit forge mutilate dismembe
 # `weapons` are not to be made, `watching` is not to be done in secret, and `binding` not to somebody, who has hardly asked for it.
 ill = "die assassinate torment harass strangle behead lynch terrorize eavesdrop break_into set_fire set_on_fire start_fires"
 hurting = """
-kill hurt injure wound poison attack shoot stab beat hit slap punch kick whip spank smack choke drown burn starve trick tease mock ridicule taunt plague pester bother annoy trap crush crash
+kill hurt injure wound poison attack shoot stab beat hit slap punch kick whip spank smack choke drown burn starve trick tease mock ridicule taunt plague pester bother annoy trap crush crash get_rid_of
 """
 pests = """
 weed germ bacteria virus mold mosquito fly flea louse tick termite cockroach bug pest parasite worm wasp hornet moth ant insect rat mouse aphid slug maggot bedbug egg
+"""
+# what is no matter for a joke: somebody's death, and illness, accidents, violence and need
+death = "die dies died dying dead death deaths deceased funeral burial buried mourn mourning widow widower orphan coffin murdered killed drowned stillborn miscarriage"
+grave = """
+accident accidents injured injury injuries wounded hospital cancer tumor disease diagnosis diagnosed illness ill surgery operation wheelchair paralyzed disabled blind deaf coma stroke seizure infection infected epilepsy dementia
+alzheimer hiv aids depression depressed anorexia addicted addiction alcoholic overdose infertile abused abuse abusive violence violent beaten raped rape assault assaulted attacked stalked kidnapped war bombing refugee refugees
+homeless starving bankrupt heart_attack emergency_room intensive_care car_crash eating_disorder panic_attack
 """
 weapons = "bomb explosive grenade weapon gun rifle pistol landmine missile poison ammunition bullet dynamite"
 watching = "film photograph record watch follow picture photo video listen house home"
@@ -759,6 +766,15 @@ volcano fog fountain storm thunder cave balloon carousel avalanche spring tide l
 sponge hangover vacation cocktail symphony confetti cactus trampoline parachute
 """
 # how one feels, and what it is that one feels
+# other words people use for the same feelings
+feel_same = """
+accomplished proud; upset sad; pleased satisfied; interested curious; glad happy; hurt sad; thankful grateful; relief relieved; sorry regretful; unhappy sad; concerned worried; contented satisfied; lucky happy; joy joyful; enjoyment happy; intrigued curious; uncomfortable nervous;
+lost confused; exhilarated thrilled; defeated disappointed; regret regretful; frightened scared; afraid scared; fearful scared; cheerful joyful; sleepy tired; anticipation eager; joyous joyful; happier happy; stupid ashamed; alone lonely; alarmed scared; ecstatic elated;
+overjoyed elated; satisfaction satisfied; inquisitive curious; excitement excited; reassured relieved; optimistic hopeful; pride proud; apologetic regretful; unsure confused; uncertain confused; remorseful guilty; remorse guilty; drained exhausted; foolish ashamed; love loved;
+loving tender; affectionate tender; fear scared; miserable desperate; anticipatory eager; wonderful happy; shame ashamed; shameful ashamed; expectant hopeful; wary suspicious; hesitant nervous; anger angry; appreciative grateful; gratified satisfied; uneasy nervous; pleasure happy;
+overworked exhausted; giddy elated; envious jealous; let_down disappointed; awkward embarrassed; clumsy embarrassed; lethargic tired; sadness sad; sorrow sad; empathetic compassionate; caring compassionate; distressed desperate; distraught desperate; bothered annoyed;
+aggravated irritated; panicked terrified; touched tender; apprehensive anxious; paranoid suspicious; unsatisfied disappointed; impressed amazed; hurried stressed; rushed stressed; busy stressed; serene peaceful; inadequate helpless; pained sad; dissatisfied disappointed
+"""
 feel_nouns = """
 happy happiness; satisfied satisfaction; excited excitement; proud pride; relieved relief; tired tiredness; nervous nervousness; sad sadness; scared fear; angry anger; worried worry; guilty guilt; determined determination; anxious anxiety; confident confidence; curious curiosity;
 annoyed annoyance; hopeful hope; frustrated frustration; eager eagerness; calm calm; ashamed shame; exhausted exhaustion; hungry hunger; embarrassed embarrassment; surprised surprise; indifferent indifference; disappointed disappointment; grateful gratitude; bored boredom; loved love;
@@ -787,6 +803,12 @@ time for: now there is time to {leisure}; finally: finally a chance to try {a_le
 glad: at least the {glad} are happy about it; worse: it could have been worse, {worse}; learn: next time I will be the one who gives advice; virtue: a free lesson in {virtue}; treat: somebody will surely bring me {treat} out of pity; bond: {who} and I will laugh about it for years;
 room: now there is room for something better than the {new}; lucky: whoever has bad luck today has used it up for the whole year; being: {being} would pay money for an adventure like that; without: people lived without {a_new} for thousands of years;
 film: in a film this is the moment in which everything turns out well; invent: many inventions began like that; excuse: the best excuse in the world to {leisure}; exercise: that was my sport for today; never again: next time I will not {again}, that is something, too; friends: now I know who my friends are
+"""
+bright_grave = """
+for each other: now there is time for {a_leisure} and for each other; real friends: now it shows who the real friends are; hands: whoever is carried for a while learns how many hands there are;
+somebody else: one day it will help somebody else who goes through the same; small steps: from now on every small step is a reason to celebrate; lasts: it teaches {virtue}, and that lasts longer than any trophy;
+matters: one learns what really matters; rest: for once nobody expects anything of them but to get well; chapter: one day this will be the chapter in which everything turned for the better; closer: the family will be closer afterwards than before;
+a day: a day on which nothing happens will feel like a holiday; letters: finally somebody writes real letters again
 """
 bright_worse = "it could have been a Monday; nobody filmed it; there could have been a bear as well; I could have been wearing white; it could have happened on my wedding day; there could have been a quiz about it; the dog could have eaten my homework, too"
 bright_virtues = "patience; humility; juggling; improvising; calm; asking for help; letting go; balance"

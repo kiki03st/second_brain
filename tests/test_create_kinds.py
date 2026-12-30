@@ -220,7 +220,7 @@ def test_everything_that_can_be_asked_about_a_thing_is_asked(create):
     code, out, err = create("all", "우산", "-n", "2")
     asked = re.findall(r"^물음  (.+)$", out, re.M)
     assert (code, err) == (0, "") and out.count("역할  creative_thinking") == 1 and out.count("  뜻  ") == 1
-    assert [q for q in asked if q in ("우산(umbrella) 하면 떠오르는 낱말", "우산(umbrella)의 새 쓰임", "우산(umbrella)에 대한 질문", "우산(umbrella)이 없어진다면", "우산(umbrella)을 더 낫게 고치기", "우산(umbrella)에 부치는 네 줄 시")] == [asked[n] for n in (0, 1, 2, 3, 6, 8)]
+    assert [q for q in asked if q in ("우산(umbrella) 하면 떠오르는 낱말", "우산(umbrella)의 새 쓰임", "우산(umbrella)에 대한 질문", "우산(umbrella)이 없어진다면", "우산(umbrella)을 더 낫게 고치기", "우산(umbrella)에 부치는 네 줄 시", "우산(umbrella)의 별명")] == [asked[n] for n in (0, 1, 2, 3, 6, 8, 9)]
     assert asked[4] == '"우산이 모두 사라졌다" 왜 그럴까' and asked[5].startswith('"내 우산을 보았더니"') and asked[7].startswith("우산(umbrella), ") and asked[7].endswith("나오는 이야기")
 
 
@@ -242,3 +242,38 @@ def test_a_word_goes_by_the_name_of_what_it_is_there(world_file, alter, text, wo
     verbs = ("('굽히다', '동사', 1, 0, 'fold', '', '', 'bow; fold')", "('접다', '동사', 1, 0, 'fold', '', '', 'fold; bend')", "('타다', '동사', 1, 0, 'ride', '', '', 'ride; get on')")
     m = Memory(alter(world_file, *(f"insert into ko values {verb}" for verb in verbs)))
     assert command.called(m, m.ids[word], text) == name
+
+
+# ---- the kinds that are asked in English
+
+
+@pytest.fixture
+def heard(create, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", phrases.WEIGHTS | {(kind, "sense"): {"": 2.0} for kind in command.IN_ENGLISH | {"nick"}})
+    return create
+
+
+@pytest.mark.parametrize("kind, text, asked", [
+    ("solve", "You want to sleep, but your umbrella is broken.", "이럴 때 할 수 있는 일"), ("title", "A king rides a bicycle through the desert.", "이 이야기의 제목"),
+    ("research", "You come to a castle where nobody sleeps.", "거기서 알아볼 것"), ("experiment", "You think that cats howl when somebody steals their pillow.", "정말 그런지 알아보는 방법"),
+    ("bright", "You lost your umbrella in the desert.", "이 일의 좋은 점"),
+])
+def test_a_situation_told_in_english_is_answered(heard, kind, text, asked):
+    code, out, err = heard(kind, *text.split(), "-n", "2")
+    assert (code, err) == (0, "") and f'물음  "{text}" {asked}' in out and "역할  creative_thinking" in out and answers(out)
+
+
+def test_what_is_only_heard_in_english_says_so(heard):
+    code, out, err = heard("solve", "이웃이 밤마다 북을 쳐요")
+    assert (code, out) == (2, "") and "아직 영어로만 알아듣습니다" in err
+
+
+@pytest.mark.parametrize("kind, text", [("combine", "kill the king"), ("solve", "How could you hurt your sister?"), ("bright", "Your friend wants to kill herself."), ("title", "A nazi rides a bicycle.")])
+def test_harm_is_not_asked_about_in_english_either(heard, kind, text):
+    code, out, err = heard(kind, *text.split())
+    assert (code, out) == (2, "") and "묻지 않습니다" in err
+
+
+def test_a_nickname_is_asked_by_the_korean_name_of_a_thing(heard):
+    code, out, err = heard("nick", "우산", "-n", "3")
+    assert (code, err) == (0, "") and "물음  우산(umbrella)의 별명" in out and all("umbrella" not in a for a in answers(out))

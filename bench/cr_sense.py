@@ -31,6 +31,17 @@ TASKS = {  # the task in plain words, without asking for anything new: how new a
     "things made better": "Say how this thing could be changed so that it becomes better or more fun: {}",
     "poems": "Write a short poem about this: {}",
     "stories": "Write a very short story that contains these three words: {}",
+    "what to do": "{} What could be done?",
+    "two things for a goal": "Name two things that could be put or used together to do this: {}",
+    "titles of a plot": "Give this story a title: {}",
+    "what to find out": "{} Name a question about it that one could look into.",
+    "how to test it": "{} Say how one could find out whether that is so.",
+    "another view": "{} Say what may be good about it.",
+    "words for a feeling": "Make up a word out of two that says what this feeling is like: {}",
+    "trials": "Name three feelings that go with this: {}",
+    "feelings": "{} Say in one sentence how that feels.",
+    "moving people": "You make a television show. Say what you would show so that this is what people feel: {}",
+    "nicknames": "Give this thing a nickname: {}",
 }
 SENSE = ("People take a test of imagination. You see a task and what somebody answered. Say Yes if the answer makes sense as an answer to this task: one can tell what is "
          "meant, and it has to do with what was asked. It may be made up, funny, magical or impossible, and it need not be well written. Say No if one cannot tell what is meant "

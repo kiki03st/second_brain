@@ -4,7 +4,7 @@
 
 They come out of the same collection as the uses in ten languages (`cr_abroad`), MuCE, whose release says that the terms of its
 sources go on applying. So nothing of it is in this repository, neither an answer nor a mark. The questions of every kind were
-parted by chance before any answer to any of them was read: by those of the one part the engine was built (`confirm` False), those
+parted by chance before any answer to any of them was read (those of the last four German kinds later, before the seventeenth round): by those of the one part the engine was built (`confirm` False), those
 of the other were read once.
 """
 
@@ -41,6 +41,10 @@ KINDS = {  # by our name what the collection calls it, the language, and the par
     "titles of a plot": ("Plot Titles Generation", "german", 0.4),
     "other titles": ("Alternate Titles Generation", "italian", 0.4),
     "words for a feeling": ("Composites", "german", 0.4),
+    "another view": ("Situation Redescription", "german", 0.4),
+    "feelings": ("Emotions in Everyday Situations", "german", 0.4),
+    "moving people": ("Evoking Emotional Responses from People", "german", 0.4),
+    "trials": ("Emotional Trials", "german", 0.4),
     "drawings": ("Drawing from Incomplete Shapes", "NoLanguage", 0.4),
 }
 FEWEST = 40  # answers a question has to have

@@ -21,6 +21,20 @@ These are answered with sentences. They are thought in English, which is what th
     python -m brain create story 사다리 꿀 잠        a little story with these words
     python -m brain create draw arc                  pictures made of given lines, as an SVG file
 
+These are asked and answered in English only, but for nick, which knows the Korean names of things:
+
+    python -m brain create solve "Your neighbour plays the drums every night."     what one could do about it
+    python -m brain create combine "warm the soup"   two things that do it together
+    python -m brain create title "A fisherman pulls an old boot out of the sea."   titles for a story
+    python -m brain create research "You find a cave where nobody has ever been."  what one could look into there
+    python -m brain create experiment "You think that dogs understand music."      how to find out whether that is so
+    python -m brain create bright "You missed your train."      what is good about it
+    python -m brain create feels "You missed your train."       how that feels, in a sentence
+    python -m brain create feelings "You missed your train."    three feelings that go with it
+    python -m brain create feeling joy               a word made of two that says what a feeling is like
+    python -m brain create evoke amused              what a show could bring to make people feel so
+    python -m brain create nick 우산                 nicknames for a thing
+
 And one with notes:
 
     python -m brain create tune "도 도 솔 솔 라 라 솔2"          how a tune goes on after its first bar, as a sound file
@@ -39,8 +53,9 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, speak, stage, suppose, tune, uses
-from brain.calc.creative.care import bereft, beset, in_need
+from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, scene, speak, stage, suppose, tune, uses
+from brain.calc.creative.care import in_need
+from brain.calc.creative.forms import american
 from brain.calc.creative.hangul import particle
 from brain.calc.creative.hear import WHY, Heard
 from brain.calc.creative.korean import HANGUL, Known, Sense, deed, described, korean, mistaken, senses, somebody, usual_kind, with_particle
@@ -80,7 +95,9 @@ WHAT = {  # and what is not asked of other words
 }
 TOLD = {  # what is answered with sentences: what is asked about, or None for a sentence, how it is asked, and how many answers are given
     "so": ("quality", "{} 것", 10), "next": (None, "", 10), "whatif": ("topic", "{이} 없어진다면", 10), "ask": ("uses", "{}에 대한 질문", 10), "why": (None, "", 10),
-    "improve": ("uses", "{을} 더 낫게 고치기", 10), "poem": ("topic", "{}에 부치는 네 줄 시", 3), "story": ("free", "{이} 나오는 이야기", 1),
+    "improve": ("uses", "{을} 더 낫게 고치기", 10), "poem": ("topic", "{}에 부치는 네 줄 시", 3), "story": ("free", "{이} 나오는 이야기", 1), "nick": ("uses", "{}의 별명", 10),
+    "solve": (None, "", 5), "combine": (None, "", 10), "title": (None, "", 10), "research": (None, "", 10), "experiment": (None, "", 5), "bright": (None, "", 5),
+    "feels": (None, "", 5), "feelings": (None, "", 5), "feeling": (None, "", 10), "evoke": (None, "", 5),
 }
 NUMBER = {"tune": 6} | {kind: n for kind, (_, _, n) in TOLD.items()}  # how many answers are given where nobody says
 OF_WHOM = {  # why these are not asked about persons
@@ -98,7 +115,12 @@ HELPS = ("맞거나 괴롭힘을 당하거나 억지로 만짐을 당하는 일�
 DEAD = "누군가의 죽음을 두고 지어낸 말은 상처가 될 수 있어서 묻지 않습니다"
 TALES = frozenset(("title", "story", "draw", "tune"))  # in which somebody may die
 LISTENS = "스스로를 해치거나 목숨을 끊는 일에는 답을 지어내지 않습니다. 혼자 견디기 힘들면 자살예방 상담전화 109가 하루 내내 이야기를 들어 줍니다"
-WHOLE = {"next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명"}  # the same asked with a sentence
+WHOLE = {  # the same asked with a sentence
+    "next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명", "solve": "{} 이럴 때 할 수 있는 일", "combine": "{} 이 일을 함께 해낼 두 물건",
+    "title": "{} 이 이야기의 제목", "research": "{} 거기서 알아볼 것", "experiment": "{} 정말 그런지 알아보는 방법", "bright": "{} 이 일의 좋은 점", "feels": "{} 이때의 기분",
+    "feelings": "{} 이때 드는 세 가지 느낌", "feeling": "{} 이 느낌을 담은 말", "evoke": "{} 보는 사람이 이렇게 느낄 볼거리",
+}
+IN_ENGLISH = frozenset("solve combine title research experiment bright feels feelings feeling evoke".split())  # there are no rules yet for reading the Korean of these
 GOING = {  # what was done with the first bar
     "ended otherwise": "끝을 바꾸어 되풀이", "moved": "옮겨서 되풀이", "moved and ended otherwise": "옮기고 끝을 바꾸어 되풀이", "upside down": "뒤집기", "backwards": "거꾸로",
     "the same rhythm": "같은 장단에 새 음", "a like rhythm": "비슷한 장단에 새 음", "coming home": "으뜸음으로 돌아오기", "a leap": "뛰었다가 내려오기", "half as fast": "반으로 느리게",
@@ -161,6 +183,17 @@ def add_parser(commands) -> None:
         ("improve", "a thing made better, or inventions for a purpose", "THING", "a thing or a purpose, in Korean or English"),
         ("poem", "four lines that rhyme", "THEME", "what it is about, in Korean or English"),
         ("story", "a little story with the words given", "WORD", "two words or more, usually three, in Korean or English"),
+        ("solve", "what one could do about a problem of daily life", "SITUATION", "what has happened or is wanted, told to you in English"),
+        ("combine", "two things that do something together", "PURPOSE", "what they should do, in English: warm the soup"),
+        ("title", "titles for a story", "STORY", "the story in a few sentences, in English"),
+        ("research", "what one could look into somewhere", "SITUATION", "what is found there, told to you in English"),
+        ("experiment", "how to find out whether something is so", "GUESS", "what you think, in English: You think that dogs understand music"),
+        ("bright", "what is good about something bad", "SITUATION", "what has happened, told to you in English"),
+        ("feels", "how something feels, in a sentence", "SITUATION", "what has happened, told to you in English"),
+        ("feelings", "three feelings that go with something", "SITUATION", "what has happened, told to you in English"),
+        ("feeling", "a word made of two that says what a feeling is like", "FEELING", "a feeling, in English: joy"),
+        ("evoke", "what a show could bring to make people feel so", "FEELING", "how they should feel, in English: amused"),
+        ("nick", "nicknames for a thing", "THING", "a thing, in Korean or English"),
     ):
         told = parsers.add_parser(kind, help=what)
         told.add_argument("words", nargs="+", metavar=word, help=more)
@@ -387,7 +420,9 @@ def for_whom(text: str) -> set[str]:
 def heard(memory: Memory, text: str, kind: str) -> Heard:
     """A question that is a whole sentence, in Korean or English. What is not asked about in one word is not in many."""
     if not HANGUL.search(text):
-        return Heard(sentence(memory, text, kind))
+        return Heard(sentence(memory, american(text), kind))
+    if kind in IN_ENGLISH:
+        raise ValueError(f"'{text}': 이 물음은 아직 영어로만 알아듣습니다")
     if kind == "improve" and hear.aimless(text) or kind == "why" and hear.causeless(text):
         raise ValueError(f"'{text}': {put.WANTING[kind]}")
     if (got := hear.read(memory, kind, text)) is None:
@@ -436,8 +471,12 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
     cared(text, kind)
     if not names.isdisjoint(UNSAID):
         raise ValueError(f"'{text}': 이 도구가 입에 올리지 않는 말이 들어 있어서 묻지 않습니다")
-    if kind == "improve" and improve.harmful(memory, text):
+    if kind in ("improve", "combine") and improve.harmful(memory, text) or kind == "solve" and any(improve.harmful(memory, goal) for goal in scene.read(memory, text).goals):
         raise ValueError(f"'{text}': 해를 끼치려는 일의 발명은 묻지 않습니다")
+    if kind in ("solve", "bright", "feels", "evoke") and scene.mourning(memory, text):
+        raise ValueError(f"'{text}': 누군가의 죽음을 두고 지어낸 말은 상처가 될 수 있어서 묻지 않습니다")
+    if kind == "solve" and scene.grave(text):
+        raise ValueError(f"'{text}': 병이나 사고, 폭력을 겪는 일에 지어낸 답을 하면 상처가 될 수 있어서 묻지 않습니다. 아는 사람이나 전문가에게 묻는 편이 낫습니다")
     return text
 
 
@@ -583,7 +622,7 @@ def everything(memory: Memory, args) -> list[argparse.Namespace]:
     said = {kind: ([], [f"영어로  {whole[kind]}"], Heard(whole[kind], speak.Own(things=dict.fromkeys((english, several), name)), text if kind == "next" else None),
                    WHOLE[kind].format(f'"{text}"')) for kind, text in ko.items()}
     each = {"free": [text], "uses": [text], "like": alike, "ask": [text], "whatif": [text], "why": [whole["why"]],
-            "next": [whole["next"]], "improve": [text], "story": [english.replace(" ", "_"), *others], "poem": [text]}
+            "next": [whole["next"]], "improve": [text], "story": [english.replace(" ", "_"), *others], "poem": [text], "nick": [text]}
     return [argparse.Namespace(**vars(args) | {"kind": kind, "words": words, "said": said.get(kind), "n": 1 if kind in ("story", "poem") else args.n}) for kind, words in each.items() if words]
 
 

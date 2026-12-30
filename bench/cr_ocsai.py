@@ -45,6 +45,10 @@ KINDS = {  # what the judge is told of the kinds of questions of cr_kinds; it wa
     "titles of a plot": "TASK: titles\nPROMPT: {}\nTASK QUESTION: What is a creative title for this plot: {}?\nLANGUAGE: ger",
     "other titles": "TASK: titles\nPROMPT: {}\nTASK QUESTION: What is a creative alternative title for {}?\nLANGUAGE: ita",
     "words for a feeling": "TASK: composites\nPROMPT: {}\nTASK QUESTION: What is a creative compound word with {}?\nLANGUAGE: ger",
+    "another view": "TASK: situation redescription\nPROMPT: {}\nTASK QUESTION: What is a creative way to see this in a positive light: {}\nLANGUAGE: ger",
+    "feelings": "TASK: emotions in everyday situations\nPROMPT: {}\nTASK QUESTION: What is a creative sentence about the emotions this brings: {}\nLANGUAGE: ger",
+    "moving people": "TASK: evoking emotional responses\nPROMPT: {}\nTASK QUESTION: What could a television show do to bring people to this: {}\nLANGUAGE: ger",
+    "trials": "TASK: emotional trials\nPROMPT: {}\nTASK QUESTION: Which three feelings go with this in a creative way: {}\nLANGUAGE: ger",
 }
 ROOM = 1000  # tokens it reads at a time
 Asked = tuple[str, str, str]  # the kind of question, the question, the answer

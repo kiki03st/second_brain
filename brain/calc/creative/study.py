@@ -14,7 +14,7 @@ from functools import lru_cache
 from brain.calc.creative.forms import an, doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import NOT, Scene, deeds, done_to, read, spoken
+from brain.calc.creative.scene import NOT, Scene, deeds, done_to, read, spoken, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.stage import (ANIMAL, ARTIFACT, FOOD, NATURE, PLACE, PLANT, animals, around, big, clean, countable, far, heads, known, more, named, noun, one, plain, root, some, tales,
                                        tied, workers)
@@ -96,8 +96,10 @@ def pools_of(memory: Memory, text: str, rng: random.Random) -> tuple[dict[str, l
 
 def researched(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     """What one could want to find out there."""
-    pools, about = pools_of(memory, text, rng)
     out: list[Made] = []
+    if unknown(memory, text):
+        return out
+    pools, about = pools_of(memory, text, rng)
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(clean(said) + "?", way, tuple(parts), max(1e-6, strong), clues))
