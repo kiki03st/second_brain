@@ -25,6 +25,8 @@ HEARD = TOLD.with_name("ko_heard.toml")
 CASES = ("에게서", "에게", "에서", "에도", "에", "으로", "의", "과", "을", "처럼", "보다", "까지")  # particles that may stand before a verb in the tables
 PLACES = ("앞에", "옆에", "밑에", "밑에서", "밑을", "위로", "위에서", "위에", "위를", "뒤에", "안에", "속에", "둘레에", "밑으로", "근처에")  # and words that say where
 BEFORE = re.compile(r"^(?:the last|all the|the|a|an|my|our|your|their|his|her|its|some) ")
+GIVEN = re.compile(r"^((?:giv(?:e|es|ing)|gave|show(?:s|ed|ing)?|send(?:s|ing)?|sent|bring(?:s|ing)?|brought|lend(?:s|ing)?|lent|offer(?:s|ed|ing)?)) (?:you|me|us) (?!to )")  # to whom something is given goes without saying
+TO_DO = (("learn (?:how )?to", "는", " 법을 배우다"), ("forget to", "는", " 것을 잊다"), ("try to", "으려고", " 애쓰다"), ("(?:begin|start) to", "기", " 시작하다"), ("refuse to", "지 않으려", " 하다"), ("promise to", "기로", " 약속하다"))  # verbs with another verb behind them
 EVERY = re.compile(r"(every|each|one of) (?:the |my |our |your |their |his |her )?(.+)")
 THIS = {"this": "이", "these": "이", "that": "그", "those": "그"}
 MANNERS = {  # how something is done
@@ -88,6 +90,7 @@ COUNTED = {"a": "한", "one": "한", "two": "두", "three": "세", "four": "네"
 UNITS = {"hour": "시간", "minute": "분", "second": "초", "day": "일", "week": "주", "month": "달", "year": "년", "time": "번"}
 EACH = {" a day": "하루에 ", " a week": "일주일에 ", " a month": "한 달에 ", " a year": "일 년에 "}
 DIGITS = "0123456789"
+ALSO = {"solve": ("improve",)}  # what one could do about a thing may be to invent something
 HUED = {"blue": "파랗다", "red": "빨갛다", "yellow": "노랗다", "white": "하얗다", "black": "까맣다"}  # the colours of which one can say how something is
 LIFELESS = frozenset("egg feather fin fur claw antler horn hide hoof hook tail wing wool whisker beak shell tusk trunk mane snout udder scale bacon ham beef veal pork poultry seafood seaweed kelp coral sponge carcass bait game".split())  # filed under animals, and none
 COUNTS = (  # what one counts things by: 나무 다섯 그루, 책 두 권
@@ -243,7 +246,7 @@ def place(memory: Memory, slot: str, phrase: str, own: Own) -> Word | None:
     if kind == "h" and phrase.split(" ")[0] not in WHERE:  # somewhere: "at the opera", but not "the moon", which may be eaten
         return None
     if kind in "xh":
-        return next((Word(ko) for key in ("fixed", "added") for en, ko in fixed(key).items() if re.fullmatch(f"(?:an? )?{en}", phrase)), None)
+        return next((Word(ko) for key in ("fixed", "added", "phrases") for en, ko in fixed(key).items() if re.fullmatch(f"(?:an? )?{en}", phrase)), None)
     if kind in ("to", "about"):
         ko = told()["toward" if kind == "to" else "about"].get(phrase)
         return Word(ko, verb=True) if ko else None
@@ -441,6 +444,7 @@ def act(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
     phrase = lowered(phrase)
     if phrase in own.acts or phrase in whole():
         return Word(own.acts.get(phrase) or whole()[phrase], verb=True)
+    phrase = GIVEN.sub(r"\1 ", phrase)
     if (m := re.fullmatch(r"(?:be|being|is|are|was|were) (?:as (.+) as|(\S+er|more \S+) than) (.+)", phrase)) and (of := name(memory, m[3], own)):
         so = next((ko for w in ((m[1],) if m[1] else positives(m[2].removeprefix("more ")) if not m[2].startswith("more ") else (m[2][5:],)) if (ko := told()["so_is"].get(w) or qualified(memory, w))), None)
         return Word(f"{of.text}{'만큼' if m[1] else '보다 더'} {inflect(so, '아')}지다", verb=True) if so else None
@@ -451,6 +455,10 @@ def act(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
             return Word(f"{particle(what.text, '이')} 되다", verb=True)
     first, _, rest = phrase.partition(" ")
     forms = tuple(dict.fromkeys((*(v for table in (OVER, DID) for v in table if table[v] == first), *verbs(first))))
+    for verb in forms if rest.startswith(("to ", "how to ")) else ():
+        for way, form, ko in TO_DO:
+            if (m := re.fullmatch(rf"{way} (.+)", f"{verb} {rest}")) and (does_it := act(memory, m[1], own)) is not None:
+                return Word(inflect(does_it.text, form) + ko, verb=True)
     for verb in forms:  # "make toilets cleaner" makes no cleaner, and who helps people sleep better does not help better
         if (ko := meant(memory, f"{verb} {rest}", own)) is not None:
             return Word(ko, verb=True)
@@ -601,7 +609,7 @@ def say(memory: Memory, kind: str, text: str, own: Own = NONE) -> str | None:
         text = text.removeprefix("that ")
     if kind == "poem":  # an island that lies tells no lies
         text = re.sub(r"\bthat lie(s?)\b", r"that lie\1 down", text)
-    for got, ko in ((got, ko) for pieces, ko in frames(kind) for got, _ in fits(memory, pieces, text, own)):
+    for got, ko in ((got, ko) for of in (kind, *ALSO.get(kind, ())) for pieces, ko in frames(of) for got, _ in fits(memory, pieces, text, own)):
         if not theirs or any(word.verb and word.text in theirs for word in got.values()):
             return filled(got, ko)
         first = first or filled(got, ko)

@@ -331,6 +331,13 @@ def test_what_people_told_is_put_plainly(world):
     assert ("aims", "ride") not in got and ("then", "howl") not in got  # done to somebody, or said in broken words
 
 
+@pytest.mark.parametrize("act, lost", [
+    ("laugh at", True), ("make fun of at school", True), ("agree upon by the kings", True), ("find friends to sleep with", False), ("move on with their life", False), ("look at the moon", False), ("sleep in", False), ("check in at the castle", False),
+])
+def test_a_deed_that_lost_what_it_is_done_to_is_no_deed(act, lost):
+    assert (count_needs.LOOSE.search(act) is not None) is lost
+
+
 def test_what_follows_a_deed_is_kept_for_things_of_the_same_sort(world):
     plain = count_needs.Plain(world)
     assert plain.keys("steal a bicycle") == ("steal bicycle", "steal #6", "steal") and plain.keys("howl") == ("howl",)

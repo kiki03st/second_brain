@@ -82,6 +82,8 @@ def readings(text: str) -> Iterator[tuple[str, list[str]]]:
                 yield kind, [w for part in re.split(r"[,·/]\s*(?:그리고 )?|\s그리고\s|(?<=[가-힣])(?:와|과|랑|하고) ", got["heads"]) if (w := part.strip(AROUND).split(" ")[-1])]
             elif got.get("as"):
                 yield kind, [got["x"].strip(AROUND), re.sub(r"^.*(?:대신(?:에)?|아니라|아닌|말고|빼고|외에),? ", "", got["as"].strip(AROUND))]
+            elif got.get("scene"):  # what is told before the question
+                yield kind, [got["scene"].strip(AROUND + ",")]
             elif got.get("of"):
                 yield from ((kind, [x]) for x in topics(got["of"], text))
             else:

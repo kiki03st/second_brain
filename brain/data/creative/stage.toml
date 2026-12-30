@@ -1029,7 +1029,7 @@ experiment = """
 two groups: take two groups of {group}, give only one of them {x}, and compare; take away: take {the_x} away for a week and see what the {able} do; without it: take {the_x} away for a week and see what becomes of the {who}; swap: swap the {solid} for something that only looks like it and see whether the {able} notice;
 choose: let the {able} choose between {x} and {new}; film: hide a camera and film the {able} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
 strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {able} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
-double: give the {group} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody test the {group} who does not know which of them got {x};
+double: give the {group} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody who does not know which of the {group} got {x} do the test;
 old and young: compare old {able} with young ones; interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {able} and see how long it takes until they notice; race: hold a race between {able} with {x} and {able} without;
 bet: let people bet on what the {able} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}, and see who is right about them; whom: let only half of the {able} see {whom}, and compare; living: compare the {able} with {living};
 half: see to it that {cond} for half of the {group} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {able} complain;
@@ -1169,6 +1169,18 @@ solve_gifts = "teapot cake umbrella hat book bicycle guitar pillow lamp blanket 
 solve_treats = "a piece of cake; pancakes; ice cream; homemade cookies; pizza; a cup of tea; hot chocolate; a massage"
 solve_chores = "wash the dishes; walk the dog; clean the windows; sing a song in public; cook dinner; dance on the table; pay for the pizza; wear a funny hat"
 solve_games = "a treasure hunt; a game of bingo; a quiz show; a race; a detective story"
+
+# who is called yours where somebody tells of a day and says no more of them, and what one has about oneself (source: design)
+your_people = """
+friend roommate neighbor boss coworker colleague teacher brother sister mother father mom dad parent son daughter cousin uncle aunt grandmother grandfather husband wife partner boyfriend girlfriend nephew niece family team class
+landlord classmate best_friend upstairs_neighbor
+"""
+your_things = """
+wallet phone cell_phone smartphone mobile_phone key keys bag car bicycle bike glasses umbrella watch ring purse passport laptop computer shoe shoes sock socks shirt dress sweater coat jacket hat pants suitcase backpack homework voice
+arm leg hand foot finger thumb tooth teeth head back knee eye eyes nose ear hair ankle wrist neck shoulder stomach birthday house apartment room bed desk job lunch breakfast dinner dog cat puppy kitten ticket tent garden
+headphones earphones notebook textbook gloves scarf office alarm alarm_clock fridge refrigerator toothbrush
+"""
+
 
 [deeds]
 sleep = "sleep dream nap snore"

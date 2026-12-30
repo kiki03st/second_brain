@@ -79,6 +79,11 @@ NOBODY = frozenset("somebody somebody's anything something nothing everything on
 WHEN = re.compile(r"(?: (?:every|each|one|the next|last|this|that|all|the other|the same) (?:day|night|morning|evening|week|weekend|time|summer|winter|afternoon|year|month)| today| tonight| tomorrow| yesterday| for the first time| in the morning| at night| again| anymore| together| alone| outside| instead)+$")
 
 
+LOOSE = re.compile(  # who is laughed at does not laugh at: a deed of which what it is done to has been lost
+    r"\b(?:of|for|from|at|with|about|upon|onto|into|to) (?:at|for|by|to|of|from|on|in|after|before|while|when|because)\b|\bby self\b"
+    r"|^(?!.*\b(?:somebody|people|friends?|partners?|things?|something) (?:else |new )?to \w+ ).* (?:of|for|from|at|about|with|upon|onto|into|to)$")
+
+
 def told(phrase: str) -> str:
     """The phrase with "they" for whoever does it and "somebody" for everybody else."""
     t = " ".join(re.sub(r"[^a-z' _-]", " ", phrase.lower().replace("’", "'")).split())
@@ -158,7 +163,7 @@ class Plain:
         i = self.memory.ids.get(verb)
         if len(words) > 1 and (words[1] in FINITE or i is not None and self.memory.noun[i] > 0.75 and words[1] not in AFTER_VERB):  # "face is wet", "nose runs"
             return None
-        return " ".join(words)
+        return None if LOOSE.search(" ".join(words)) else " ".join(words)
 
     def purpose(self, act: str) -> str | None:
         """The deed as something people in general want to do, without when somebody did it: None for what is done to somebody or says nothing."""

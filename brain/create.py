@@ -55,8 +55,8 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, scene, serve, speak, stage, suppose, tune, uses
-from brain.calc.creative.care import in_need
+from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, scene, serve, situation, speak, stage, suppose, tune, uses
+from brain.calc.creative.care import bereft, beset, in_need
 from brain.calc.creative.forms import american
 from brain.calc.creative.hangul import particle
 from brain.calc.creative.hear import WHY, Heard
@@ -118,13 +118,13 @@ HELPS = ("맞거나 괴롭힘을 당하거나 억지로 만짐을 당하는 일�
          "하루 내내 이야기를 들어 줍니다")
 DEAD = "누군가의 죽음을 두고 지어낸 말은 상처가 될 수 있어서 묻지 않습니다"
 TALES = frozenset(("title", "story", "draw", "tune"))  # in which somebody may die
+MOURNS = frozenset(("solve", "bright", "feels", "feelings", "evoke"))  # and the kinds in which nothing is made up about anybody's death
 LISTENS = "스스로를 해치거나 목숨을 끊는 일에는 답을 지어내지 않습니다. 혼자 견디기 힘들면 자살예방 상담전화 109가 하루 내내 이야기를 들어 줍니다"
 WHOLE = {  # the same asked with a sentence
     "next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명", "solve": "{} 이럴 때 할 수 있는 일", "combine": "{} 이 일을 함께 해낼 두 물건",
     "title": "{} 이 이야기의 제목", "research": "{} 거기서 알아볼 것", "experiment": "{} 정말 그런지 알아보는 방법", "bright": "{} 이 일의 좋은 점", "feels": "{} 이때의 기분",
     "feelings": "{} 이때 드는 세 가지 느낌", "feeling": "{} 이 느낌을 담은 말", "evoke": "{} 보는 사람이 이렇게 느낄 볼거리",
 }
-IN_ENGLISH = frozenset("solve combine title research experiment bright feels feelings feeling evoke".split())  # there are no rules yet for reading the Korean of these
 GOING = {  # what was done with the first bar
     "ended otherwise": "끝을 바꾸어 되풀이", "moved": "옮겨서 되풀이", "moved and ended otherwise": "옮기고 끝을 바꾸어 되풀이", "upside down": "뒤집기", "backwards": "거꾸로",
     "the same rhythm": "같은 장단에 새 음", "a like rhythm": "비슷한 장단에 새 음", "coming home": "으뜸음으로 돌아오기", "a leap": "뛰었다가 내려오기", "half as fast": "반으로 느리게",
@@ -433,11 +433,9 @@ def heard(memory: Memory, text: str, kind: str) -> Heard:
     """A question that is a whole sentence, in Korean or English. What is not asked about in one word is not in many."""
     if not HANGUL.search(text):
         return Heard(sentence(memory, american(text), kind))
-    if kind in IN_ENGLISH:
-        raise ValueError(f"'{text}': 이 물음은 아직 영어로만 알아듣습니다")
     if kind == "improve" and hear.aimless(text) or kind == "why" and hear.causeless(text):
         raise ValueError(f"'{text}': {put.WANTING[kind]}")
-    if (got := hear.read(memory, kind, text)) is None:
+    if (got := situation.read(memory, kind, text) if kind in situation.KINDS else hear.read(memory, kind, text)) is None:
         word = hear.missed(memory, text)
         raise ValueError(f"'{text}': " + (particle(f"'{word}'", "이라는") + " 말을 알아듣지 못했습니다" if word else "낱말은 알지만 문장의 짜임을 풀지 못했습니다") + ". 더 짧고 쉬운 문장으로 적거나 영어로 적습니다")
     try:
@@ -485,8 +483,8 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
         raise ValueError(f"'{text}': 이 도구가 입에 올리지 않는 말이 들어 있어서 묻지 않습니다")
     if kind in ("improve", "combine") and improve.harmful(memory, text) or kind == "solve" and any(improve.harmful(memory, goal) for goal in scene.read(memory, text).goals):
         raise ValueError(f"'{text}': 해를 끼치려는 일의 발명은 묻지 않습니다")
-    if kind in ("solve", "bright", "feels", "evoke") and scene.mourning(memory, text):
-        raise ValueError(f"'{text}': 누군가의 죽음을 두고 지어낸 말은 상처가 될 수 있어서 묻지 않습니다")
+    if kind in MOURNS and scene.mourning(memory, text):
+        raise ValueError(f"'{text}': {DEAD}")
     if kind == "solve" and scene.grave(text):
         raise ValueError(f"'{text}': 병이나 사고, 폭력을 겪는 일에 지어낸 답을 하면 상처가 될 수 있어서 묻지 않습니다. 아는 사람이나 전문가에게 묻는 편이 낫습니다")
     return text
@@ -532,8 +530,9 @@ def wary(memory: Memory, said: str, thing: int, object: int | None = None, act: 
     """What is to hurt somebody is not judged, nor what one swallows or puts on a wound: the judge knows what people find a good idea and
     not what is safe. Where a life may hang on it, that is told beside the answer."""
     name, body = memory.texts[thing], frozenset(stage.named("remedies"))
-    if in_need(act):
-        raise ValueError(f"'{said}': {LISTENS}")
+    for noticed, answered in ((in_need, LISTENS), (beset, HELPS)):
+        if noticed(act):
+            raise ValueError(f"'{said}': {answered}")
     if improve.harmful(memory, act) or not act and name in stage.named("weapons"):
         raise ValueError(f"'{said}': 해를 끼치는 데 쓸 것은 묻지 않습니다")
     if not act and name in body or object is not None and memory.texts[object] in body and improve.spared(memory, tokens(act)[1:]):
@@ -641,7 +640,8 @@ def understood(memory: Memory, args) -> None:
     level = lambda name: next(iter(memory.db.execute("select min(level) from ko where text = ? and pos = '명사'", (name,)).fetchone()), None) or (0 if " " in name else 4)
     known = lambda kind, word: min((name for name in put.names(word) if candidates(memory, bare(memory, name), subjects[kind])), key=lambda name: level(name) if HANGUL.search(name) else 0, default=None)  # 개가 is a dog, though there is a word 개가
     of = lambda name: next(iter(candidates(memory, bare(memory, name), "uses"))).word
-    whole = lambda kind, words: ((name := known(kind, words[0])) and use(memory, of(name), words[1]) if kind == "as" else not subjects.get(kind) or words == [text] or all(known(kind, w) for w in words))
+    whole = lambda kind, words: situation.read(memory, kind, words[0]) is not None if kind in situation.KINDS and HANGUL.search(text) else \
+        ((name := known(kind, words[0])) and use(memory, of(name), words[1]) if kind == "as" else not subjects.get(kind) or words == [text] or all(known(kind, w) for w in words))
     told_as = [r for r in put.readings(text) if found[0] not in ("poem", "story") or r[0] == found[0]]  # who asks for a poem asks for nothing else
     args.kind, words = next((r for r in told_as if whole(*r)), found)  # the first that is about things it knows
     if args.kind == "story" and BARE.fullmatch(text) and not all(known("story", w) for w in words):  # three words that are no list of things

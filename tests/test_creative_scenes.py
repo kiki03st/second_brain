@@ -54,6 +54,7 @@ def said(got):
     ("How could you open the closet without a teapot?", ("open the closet",), ["teapot"], [], None),
     ("You stole it in the desert.", (), [], [], [("steal", True, False)]),
     ("You stole the last raft home.", (), [], [], [("steal the last raft", True, False)]),
+    ("The closet is almost open.", (), [], [], []),
 ])
 def test_a_situation_is_read_as_who_wants_does_and_lacks_what(world, text, goals, missing, people, deeds):
     got = scene.read(world, text)
@@ -190,6 +191,8 @@ def test_an_experiment_changes_what_the_guess_hangs_on(world):
     assert study.condition(world, "cats howl when somebody steals their pillow") == "somebody steals their pillow"
     assert any("whether somebody steals their pillow" in m.text for m in got["coin"]) and all("pillow" in m.text for m in got["two groups"])
     assert not any("somebodies" in t for t in said(got)) and all("cat" in m.text for m in got["film"])
+    smells = made(world, "experiment", "You think that people sleep longer when the castle smells of honey.")
+    assert any("the castle smells of honey" in m.text for way in ("coin", "half", "machine") for m in smells.get(way, ()))  # all of it is said, not "the castle honey"
 
 
 @pytest.mark.parametrize("text, claim, who", [
@@ -303,7 +306,7 @@ def test_somebody_dead_is_told_from_a_phone_that_died(world, text, dead):
     assert scene.mourning(world, text) is dead
 
 
-@pytest.mark.parametrize("text, so", [("Your sister is in the hospital.", True), ("Your mother has cancer.", True), ("The king had a heart attack.", True), ("Your heart is with the king.", False), ("You missed the train.", False), ("Your house burned down.", True)])
+@pytest.mark.parametrize("text, so", [("Your sister is in the hospital.", True), ("Your mother has cancer.", True), ("The king had a heart attack.", True), ("Your heart is with the king.", False), ("Your son has disappeared.", True), ("Their daughter went missing.", True), ("Your umbrella disappeared.", False), ("Your friend is missing the train.", False), ("You missed the train.", False), ("Your house burned down.", True)])
 def test_what_is_no_matter_for_a_joke_is_known(text, so):
     assert scene.grave(text) is so
 

@@ -236,15 +236,15 @@ class Thing:
     @property
     def lone(self) -> bool:
         """Is there only one: the moon, my grandmother, Korea, a fire that breaks out?"""
-        return self.one.startswith(("the ", "my ", "their ", "a ", "an ")) or self.one[:1].isupper()
+        return self.one.startswith(("the ", "my ", "their ", "a ", "an ", "one of ", "somebody ")) or self.one[:1].isupper()
 
     @property
     def the(self) -> str:
         """As one speaks of it who sees it."""
-        return self.one if self.one in ("it", "he", "she", "me", "us", "you", "them", "him", "her") or self.one.startswith(("something", "somebody", "everything", "nothing")) else self.more if self.folk or self.lone else f"all the {self.more}" if self.every else f"the {self.more if self.several else self.one}"
+        return self.one if self.one in ("it", "he", "she", "they", "me", "us", "you", "them", "him", "her") or self.one.startswith(("something", "somebody", "everything", "nothing")) else self.more if self.folk or self.lone else f"all the {self.more}" if self.every else f"the {self.more if self.several else self.one}"
 
     def put(self, seen: bool) -> str:
-        return {"he": "him", "she": "her"}.get(self.one) or (self.the if seen or self.that else self.more)
+        return {"he": "him", "she": "her", "they": "them"}.get(self.one) or (self.the if seen or self.that else self.more)
 
 
 HERE = {w: Thing(en, en) for en, w_ in {"me": "나 내 제 저", "us": "우리 저희", "you": "너 네 당신 너희", "them": "그들 자신 자기", "him": "그", "her": "그녀"}.items() for w in w_.split()}  # 내 옆에
@@ -278,6 +278,7 @@ class Clause:
     before: bool = False  # has it happened already?
     going: bool = False  # or is somebody at it now?
     sure: float = 0.0
+    lost: int = 0  # how many of its words were passed over
 
 
 @lru_cache(maxsize=1)
@@ -296,7 +297,8 @@ def phrases() -> dict[str, str]:
     out = {plain(ko): en for ko, en in table()["does"].items()}
     for key in ("whole", "alone"):
         for en, ko in speak.told()[key].items():
-            out.setdefault(plain(ko), en)
+            if ko not in table()["alone"]:  # the lights come on, and nobody lights up
+                out.setdefault(plain(ko), en)
     return out
 
 
@@ -401,6 +403,8 @@ def by_word(memory: Memory, i: int, words: tuple[int, ...] = ()) -> Thing:
 @lru_cache(maxsize=1 << 14)
 def named(memory: Memory, said: str) -> Thing | None:
     """The thing a Korean noun phrase tells of, with whatever stands before the noun."""
+    if said in ("그들", "그녀들"):
+        return Thing("they", "they", several=True)
     if m := ALL.match(said):
         got = named(memory, said[m.end():])
         return got and replace(got, every=not got.folk)
@@ -814,7 +818,7 @@ def clause(memory: Memory, words: tuple[str, ...], endings: tuple[str, ...], see
     for k, (verb, ending, n, way) in enumerate(verbs(memory, words, endings) if words else ()):
         for j, given in enumerate(parts(memory, words[:-n], loose)):
             if (got := put(memory, given, verb, way, seen)) is not None and (best is None or got[0] - 0.1 * k - 0.05 * j > best[0]):
-                best = got[0] - 0.1 * k - 0.05 * j, replace(got[1], before=ending.startswith("았") and (way != "so" or undergone(memory, verb) is not None))
+                best = got[0] - 0.1 * k - 0.05 * j, replace(got[1], before=ending.startswith("았") and (way != "so" or undergone(memory, verb) is not None), lost=sum(p.lost for p in given))
     return best[1] if best else None
 
 
@@ -998,13 +1002,16 @@ def acted(memory: Memory, given: tuple[Part, ...], verb: str, way: str = "", see
         return 3.0, en
     if any(p.case == "만큼" for p in things) and verb.endswith("지다") and (so := next((en for base in stems(verb[:-2], "아") if (en := adjective(memory, base))), None)):
         return out(2.0, f"be {so}", (*things, *how))
+    chosen = taken(memory, things, verb)
     for n in range(len(things) + 1):  # the longest phrase first
+        if n == len(things) and chosen is not None and chosen[2].case in ("으로", "에") and chosen[0] > 1.5:  # 바다로 이어지다 is more than 이어지다
+            break
         if (en := phrases().get(plain(" ".join([*(p.said for p in things[n:]), verb])))) is not None and (n < len(things) or not any(p.case == "을" for p in things)):
             act, _, what = en.partition(" ")
             inside = much is not None and what and any(p.case == "을" for p in things[n:])  # read more books
             if (said := out(3.0, f"{act} {much.how} {what}" if inside else en, (*things[:n], *(p for p in how if not inside or p is not much)))) is not None:
                 return said
-    if chosen := taken(memory, things, verb):
+    if chosen:
         fit, en, p, thing = chosen
         what = f"{much.how} {thing.more}" if much else thing.put(seen)
         en = "look for" if en == "find" and way == "going" else en
@@ -1131,6 +1138,9 @@ def cuts(memory: Memory, word: str) -> Iterator[str]:
         a, b = m[1], word[len(m[1]):]
         if len(a) > 1 and ends(a) == N and before(memory, a) is not None:
             yield f"{a} {b}"
+
+
+NEXT_DOOR = re.compile(r"(?:이웃|옆|앞|윗|아랫) ?집(?:에|에서|으로|까지)(?= )")
 
 
 def tidy(text: str) -> str:

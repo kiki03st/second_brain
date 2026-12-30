@@ -58,6 +58,8 @@ def ends(text: str) -> int | None:
 def particle(word: str, which: str) -> str:
     """The word with its particle, named by the form it has after a consonant: 우산은, 의자는, 연필로. Forms of 이다 lose their first sound
     after a vowel: 우산이라서, 의자라서. I, you and my humble self have forms of their own: 내가, not 나가."""
+    if " " in which:  # "을 위해"
+        return f"{particle(word, which.partition(' ')[0])} {which.partition(' ')[2]}"
     before, _, last = word.rpartition(" ")
     if which in ("이", "의") and last in SELF:
         return f"{before} {SELF[last][which == '의']}".strip()

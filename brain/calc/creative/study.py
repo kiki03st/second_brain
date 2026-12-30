@@ -336,7 +336,8 @@ def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     if out := able_to(memory, text, rng) or is_one(memory, text, rng) or by_a_kind(memory, guess(memory, text)[0], rng):
         return out
     alone = ONLY.search(text) is not None
-    text = OF_WHAT.sub("", guess(memory, text)[0])
+    whole = guess(memory, text)[0]
+    text = OF_WHAT.sub("", whole)
     pools, about = pools_of(memory, text, rng)
     told = [f for f in pools["living"] if f.clues.get("told")]
     before = set(meant(memory, HANGS.split(text, maxsplit=1)[0]))  # "a flower grows with water" is about flowers
@@ -352,7 +353,7 @@ def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     amount = lambda i: memory.texts[i] if countable(memory, i) == "mass" or memory.texts[i] in SENSED else more(memory, i)
     x = lambda of, said=lambda i: as_said(memory, text, i): [Fill(said(i), (i,), {"told": 1.0}) for i in of]
     sound = memory.ids.get("sound")
-    if happens := condition(memory, text):
+    if happens := condition(memory, whole):
         pools["cond"] = [Fill(happens, meant(memory, happens), {"told": 1.0})]
     pools |= {"who": subject, "group": group, "able": [f for f in subject if all(memory.cat[i] in (ANIMAL, PERSON) or memory.texts[i] in ("robot", "alien", "ghost", "people", "animal", "creature", "pet") for i in f.parts)], "x": x([i for i in on if memory.cat[i] != PERSON]), "whom": x([i for i in on if memory.cat[i] == PERSON]), "more_x": x([i for i in on if as_said(memory, text, i).split()[0] not in THE_ONE], lambda i: ("much " if amount(i) == memory.texts[i] else "many ") + amount(i)),
               "the_x": x(on, lambda i: said if (said := as_said(memory, text, i)).split()[0] in THE_ONE - {"a", "an"} else f"the {said.removeprefix('a ').removeprefix('an ')}"),

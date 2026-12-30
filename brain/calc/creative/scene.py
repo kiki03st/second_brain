@@ -10,6 +10,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from brain.calc.creative.care import bereft
 from brain.calc.creative.forms import VERB, doing
 from brain.calc.creative.forms import many as many_of
 from brain.calc.creative.memory import PERSON, Memory
@@ -58,6 +59,7 @@ NAMES = frozenset(named("first_names"))  # that are words as well: Rose, Mark, J
 EVERY = frozenset("every all each for this last next one two three four five six ten twenty thirty forty fifty hundred".split())  # what comes before how long or how often
 ADVERBS = frozenset("home today tonight tomorrow yesterday".split())  # "the last train home"
 NEAR = 5  # so many words at most stand between a verb and what it is done to
+SO_FAR = frozenset("almost nearly completely totally entirely very so quite already still always now too just really finally half all".split())  # may stand between "is" and what something is
 FOLK = frozenset("friend roommate neighbor boss colleague coworker teacher classmate brother sister mother father parent son daughter child kid baby cousin uncle aunt grandmother grandfather grandparent partner husband wife boyfriend girlfriend "
                  "guest customer stranger landlord tenant manager visitor passenger driver waiter cook student pupil patient doctor nurse".split())
 
@@ -75,7 +77,9 @@ FEELS = re.compile(r"\b(?:i|you|we|he|she)(?:[’'](?:m|re|s)| am| are| is| was|
 DULL = frozenset("interesting boring exciting confusing annoying tiring worrying frustrating depressing missing amazing surprising".split())  # what a thing is like, and not what it does
 STATES, OPPOSITES = (dict(pair.split(":") for pair in named(k)) for k in ("states", "opposites"))  # what one wants who is tired, and how a bag should be that is too heavy
 DEATH, GRAVE, DISASTER = (frozenset(named(k)) for k in ("death", "grave", "disaster"))
-PASSED = re.compile(r"\bpass(?:ed|es|ing)? away\b", re.I)
+GONE = re.compile(  # and somebody whom nobody can find
+    r"\b(?:child|children|kids?|son|daughter|baby|boy|girl|brother|sister|mother|mom|father|dad|wife|husband|family|girlfriend|boyfriend|friend|grand(?:mother|father|ma|pa|son|daughter|child))\b(?: (?:has|have|had|was|is|suddenly|just|still))*"
+    r" (?:disappeared|vanished|(?:went|gone|goes) missing|missing(?! \w)|kidnapped|abducted)\b", re.I)
 
 
 @dataclass(frozen=True)
@@ -241,7 +245,7 @@ def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset(), people
         for k, w in enumerate(words):
             verb = root(memory, w) if w not in GRAMMAR else None
             before = words[k - 1] if k else ""
-            if before in STATE and not w.endswith("ing"):  # "they are dry", "it was stolen"
+            if next((b for b in words[:k][::-1] if b not in SO_FAR), "") in STATE and not w.endswith("ing"):  # "they are dry", "it was stolen", "it is almost empty"
                 continue
             if verb is None or (name := memory.texts[verb]) in SAID or before in ("a", "an", "the", "its", "of", *OWN.values()) or before in EVERY and before not in ("all", "each", "for"):  # "the last train home"
                 continue
@@ -333,10 +337,10 @@ def mourning(memory: Memory, text: str) -> bool:
     """Is somebody dead in it, or an animal? A phone that died is none of them."""
     words = [w.lower() for w in WORD.findall(text)]
     somebody = lambda w: w in FOLK or w in ("he", "she", "they", "someone", "somebody", "everyone", "everybody", "you", "i") or (i := noun(memory, w)) is not None and memory.cat[i] in (PERSON, ANIMAL) and memory.noun[i] > 0.5
-    return PASSED.search(text) is not None or not DEATH.isdisjoint(words) and any(somebody(w.removesuffix("'s")) for w in words)
+    return bereft(text) or not DEATH.isdisjoint(words) and any(somebody(w.removesuffix("'s")) for w in words)
 
 
 def grave(text: str, of: frozenset[str] = GRAVE | DISASTER) -> bool:
     """Is it about an illness, an accident, violence, need or a disaster, where a joke would hurt?"""
     words = [w.lower() for w in WORD.findall(text)]
-    return not of.isdisjoint((*words, *map(" ".join, zip(words, words[1:]))))
+    return GONE.search(text) is not None or not of.isdisjoint((*words, *map(" ".join, zip(words, words[1:]))))

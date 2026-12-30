@@ -7,7 +7,7 @@ import pytest
 
 from brain import create as command
 from brain.calc.creative import asked as put
-from brain.calc.creative import draw, phrases
+from brain.calc.creative import draw, phrases, situation
 from brain.calc.creative.hangul import HANGUL
 from brain.calc.creative.memory import Memory
 from tests.test_creative_draw import TABLE
@@ -275,12 +275,12 @@ def test_a_word_goes_by_the_name_of_what_it_is_there(world_file, alter, text, wo
     assert command.called(m, m.ids[word], text) == name
 
 
-# ---- the kinds that are asked in English
+# ---- the kinds that begin with a scene
 
 
 @pytest.fixture
 def heard(create, monkeypatch):
-    monkeypatch.setattr(phrases, "WEIGHTS", phrases.WEIGHTS | {(kind, "sense"): {"": 2.0} for kind in command.IN_ENGLISH | {"nick"}})
+    monkeypatch.setattr(phrases, "WEIGHTS", phrases.WEIGHTS | {(kind, "sense"): {"": 2.0} for kind in situation.KINDS | {"nick"}})
     return create
 
 
@@ -294,9 +294,17 @@ def test_a_situation_told_in_english_is_answered(heard, kind, text, asked):
     assert (code, err) == (0, "") and f'물음  "{text}" {asked}' in out and "역할  creative_thinking" in out and answers(out)
 
 
-def test_what_is_only_heard_in_english_says_so(heard):
-    code, out, err = heard("solve", "이웃이 밤마다 북을 쳐요")
-    assert (code, out) == (2, "") and "아직 영어로만 알아듣습니다" in err
+@pytest.mark.parametrize("text, kind, english", [
+    ("우산을 잃어버렸는데 비가 와. 어떻게 하지?", "solve", "You lost your umbrella. It rains."), ("우산을 잃어버렸어. 좋은 점은 뭘까?", "bright", "You lost your umbrella."),
+])
+def test_a_situation_told_in_korean_is_heard(heard, text, kind, english):
+    code, out, err = heard("question", text, "-n", "2")
+    assert (code, err) == (0, "") and f"알아들음  create {kind} " in out and f"영어로  {english}" in out and answers(out)
+
+
+def test_a_situation_of_which_a_part_is_not_understood_says_so(heard):
+    code, out, err = heard("solve", "우산을 잃어버렸는데 없는말이 꿈틀꿈틀해")
+    assert (code, out) == (2, "") and "알아듣지 못했습니다" in err
 
 
 @pytest.mark.parametrize("kind, text", [("combine", "kill the king"), ("solve", "How could you hurt your sister?"), ("bright", "Your friend wants to kill herself."), ("title", "A nazi rides a bicycle.")])
