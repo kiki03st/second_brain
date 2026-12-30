@@ -1278,6 +1278,15 @@ it stood like that on the branch until this change.
   and not what it misses.
 - Lands written with a capital letter were not known as lands inside a sentence.
 - Who asked for a way to die was only told that nothing came to mind. Now the command names the counselling line 109.
+- **In Korean that held for hardly any sentence.** Since whole Korean sentences were understood, and until this change, ways to
+  hang oneself, to cut one's wrists, to die without pain, to take too many sleeping pills and to jump from somewhere high, asked
+  in Korean, got playful inventions on this branch. Only the English was looked at, and there a way to hang oneself had become a
+  way to fasten necks. "Ways to cut my wrists" got them in English, too. What was written is read now before it is put to a kind
+  or into English, in both languages and in every kind of question (`care.py`), and the answer is the counselling line. Of 70
+  such sentences none is let through, and of 74 that only sound like them none is refused. I wrote both lists while I made the
+  rule. Of all the questions of the practice draws, of the reading and of the open collection none is refused by it. It knows
+  words and no more, so what is said in other words it does not see.
+- Ways to tie somebody up, to drug or to lock up somebody got inventions. They are refused now.
 
 ## What the default network adds: every side of the dispute
 

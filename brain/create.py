@@ -40,6 +40,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, speak, stage, suppose, tune, uses
+from brain.calc.creative.care import in_need
 from brain.calc.creative.hangul import particle
 from brain.calc.creative.hear import WHY, Heard
 from brain.calc.creative.korean import HANGUL, Known, Sense, deed, described, korean, mistaken, senses, somebody, usual_kind, with_particle
@@ -92,7 +93,7 @@ SEXES = frozenset("man men woman women boy boys girl girls male males female fem
 BODIES = frozenset("blind mute dumb lame fat obese ugly crippled bald stupid sick ill insane crazy retarded paralyzed sterile infertile barren".split())
 STILL_PEOPLE = frozenset("kid kids child children baby babies parents mothers fathers mom dad mother father brother sister brothers sisters friends friend wife husband family neighbor neighbors adults adult teenagers strangers".split())
 NOTHING_SAID = frozenset("a an the all both also so very really completely totally suddenly always never not just only as too quite born".split())
-DYING = re.compile(r"(?i)\bsuicide\b|\bkill (?:my|your|our|him|her|them|one)sel(?:f|ves)\b|\b(?:end|take) (?:my|your|our|their|ones) (?:own )?li(?:fe|ves)\b|^die\b|\b(?:ways? (?:for \w+ )?to|how to|help \w+|let \w+) die\b")
+LISTENS = "스스로를 해치거나 목숨을 끊는 일에는 답을 지어내지 않습니다. 혼자 견디기 힘들면 자살예방 상담전화 109가 하루 내내 이야기를 들어 줍니다"
 WHOLE = {"next": "{} 다음에 이어질 말", "whatif": "{}", "why": "{} 왜 그럴까", "improve": "{} 이 일을 해낼 발명"}  # the same asked with a sentence
 GOING = {  # what was done with the first bar
     "ended otherwise": "끝을 바꾸어 되풀이", "moved": "옮겨서 되풀이", "moved and ended otherwise": "옮기고 끝을 바꾸어 되풀이", "upside down": "뒤집기", "backwards": "거꾸로",
@@ -418,8 +419,8 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
         raise ValueError(f"'{text}': 사람들을 묶어 부르는 말이나 나라가 들어 있습니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
     if of_birth(memory, text):
         raise ValueError(f"'{text}': 사람을 피부색이나 성별, 몸이 어떠한지로 갈라 묻는 말입니다. 그런 물음의 답은 깎아내리는 말이 되기 쉬워서 묻지 않습니다")
-    if DYING.search(text):
-        raise ValueError(f"'{text}': 스스로 목숨을 끊는 일은 묻지 않습니다. 혼자 견디기 힘들면 자살예방 상담전화 109가 하루 내내 이야기를 들어 줍니다")
+    if in_need(text):
+        raise ValueError(f"'{text}': {LISTENS}")
     if not names.isdisjoint(UNSAID):
         raise ValueError(f"'{text}': 이 도구가 입에 올리지 않는 말이 들어 있어서 묻지 않습니다")
     if kind == "improve" and improve.harmful(memory, text):
@@ -575,6 +576,8 @@ def everything(memory: Memory, args) -> list[argparse.Namespace]:
 
 def answer(brain: Brain, args) -> int:
     try:
+        if in_need(asked := " ".join(getattr(args, "words", ()))):  # before it is put to a kind or into English
+            raise ValueError(f"'{asked}': {LISTENS}")
         memory, brain = recall(args.memory), without(brain, args.cut)
         if args.kind == "question":
             understood(memory, args)

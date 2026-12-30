@@ -347,7 +347,7 @@ kill murder hurt harm injure wound poison attack bomb rob steal cheat torture bl
 burn_down destroy sabotage vandalize smuggle counterfeit forge mutilate dismember behead decapitate strangle suffocate maim lynch disfigure fondle grope castrate slaughter massacre flog impale vivisect defile desecrate
 """
 # and nor for these. `hurting` is harm where it is done to somebody or an animal, not to a nail or to `pests` and what else is no victim;
-# `weapons` are not to be made, and `watching` is not to be done in secret.
+# `weapons` are not to be made, `watching` is not to be done in secret, and `binding` not to somebody, who has hardly asked for it.
 ill = "die assassinate torment harass strangle behead lynch terrorize eavesdrop break_into set_fire set_on_fire start_fires"
 hurting = """
 kill hurt injure wound poison attack shoot stab beat hit slap punch kick whip spank smack choke drown burn starve trick tease mock ridicule taunt plague pester bother annoy trap crush crash
@@ -357,6 +357,7 @@ weed germ bacteria virus mold mosquito fly flea louse tick termite cockroach bug
 """
 weapons = "bomb explosive grenade weapon gun rifle pistol landmine missile poison ammunition bullet dynamite"
 watching = "film photograph record watch follow picture photo video listen house home"
+binding = "tie tie_up bind gag handcuff drug sedate chain chain_up lock_up imprison undress strip"
 # what one may add to a thing: parts of other things, what it may do by itself, what it may run on, what it may tell or give
 added = """
 wheels; wings; legs; pockets; a motor; a propeller; a tail; headlights; an alarm; a roof; windows; a camera; a zipper; a seat; a handle; a fan; a sail; a horn; a mirror; a lock; a clock; a bell; a parachute; a heater;

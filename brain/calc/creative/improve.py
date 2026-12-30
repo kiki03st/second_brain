@@ -193,6 +193,9 @@ def hurts(memory: Memory, words: Sequence[str]) -> bool:
         return True
     if not {one for w in whom for one in (w, *singulars(w))}.isdisjoint(named("weapons")) and words[0] in ("make", "build", "get", "buy", "sell", "hide", "assemble", "invent"):
         return True
+    bound = next((n for n in (2, 1) if " ".join(words[:n]) in named("binding")), 0)
+    if bound and any(w in SOMEBODY or (i := noun(memory, w)) is not None and memory.cat[i] == PERSON and memory.noun[i] > 0.5 for w in words[bound : next((n for n, w in enumerate(words) if n >= bound and w in BEFORE), len(words))]):
+        return True
     if doing_it.isdisjoint(named("hurting")):
         return False
     if not whom:
