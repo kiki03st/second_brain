@@ -298,18 +298,25 @@ def counting() -> list[str]:
     return sorted(name for name, found in checked.items() if name not in TEACHERS and found["goes with people's marks for use"][1] > 0)
 
 
+def asked(part: str) -> list[str]:
+    """Those of them that were asked about this list."""
+    return [name for name in counting() if (folder(part) / f"rater_{name}.tsv").exists()]
+
+
 def marked(part: str, by: Sequence[str] = ()) -> tuple[list[dict], list[list[tuple[float, float]]]]:
     """What the lines are, and per rater the marks of every line: the two larger models, or where they were not asked the small ones
     that count, or those named."""
     path = folder(part)
     key = json.loads((path / "key.json").read_text(encoding="utf-8"))
     raters, two = [], [] if by else sorted(path.glob("rater[12].tsv"))
-    for file in two or [path / f"rater_{name}.tsv" for name in by or counting()]:
+    for file in two or [path / f"rater_{name}.tsv" for name in by or asked(part)]:
         rows = [line.split("\t") for line in file.read_text(encoding="utf-8").splitlines() if line.strip()]
         marks = {int(r[0]): (float(r[1]), float(r[2])) for r in rows}
         if set(marks) != set(range(1, len(key) + 1)):
             raise SystemExit(f"{file.name}: {len(marks)} marks for {len(key)} lines")
         raters.append([marks[i] for i in range(1, len(key) + 1)])
+    if not raters:
+        raise SystemExit(f"{part}: nobody that counts was asked")
     return key, raters
 
 

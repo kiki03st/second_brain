@@ -4,6 +4,7 @@
     python bench/cr_sense.py MODEL.gguf LISTS/sense.json LISTS/sense.MODEL.json                          does it make sense, once for each rater
     python bench/cr_sense.py MODEL.gguf LISTS/original.json LISTS/original.MODEL.json --original         and how original is it
     python bench/cr_ocsai.py BASE.gguf ADD_ON.gguf LISTS/original.json LISTS/original.published.json     the published judge of originality
+    python bench/cr_sense.py MODEL.gguf LISTS/belongs.json LISTS/belongs.MODEL.json --belongs            and which of two answers belongs to a question
     python bench/creative_kinds.py read built|once      what comes out: runs/creative/kinds_*.json
 
 "built" are the questions the engine was built by, "once" those whose answers were read when everything was fixed (`cr_kinds`), both of the sixteenth
@@ -17,6 +18,9 @@ For originality it counts only where its marks go with those that people gave th
 original than people's mean answer to the question. Where the thinker has no answer to a question it counts as if none were good. The published judge learned from marks of people and taught the engine, the raters did neither,
 so what is good is read twice, by the one and by the others, and a criterion is met only when both say so. Beside the thinker stands what comes to
 mind first: the same phrases without its judge and without its value.
+
+An answer that fits any question is no answer to this one. So since the seventeenth round a rater also gets answers in pairs, one given to the
+question and one that the same people, or the thinker, gave to another question of the kind, and says which is which.
 """
 
 import argparse
@@ -57,6 +61,7 @@ PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence o
 FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
 JUDGE = "published"
 GOOD = "good by the published judge", "good by the raters"
+PAIRS = 6  # of the answers to a question so many are held against one to another question
 MARGIN = 0.10  # as often as people is less often by no more than this
 ALIKE, LIKE = "likeness of two answers", 0.05  # and as varied as people's is nearer to each other by no more than this
 DRAWS = 2000
@@ -126,9 +131,24 @@ def laid(kind: str, text: str) -> str:
     return re.sub(r",? / ", ", ", text) if kind == "poems" else text
 
 
+def paired(lines: list[dict]) -> list[dict]:
+    """Some answers of people and of the thinker, each beside one that the same gave to another question of the kind."""
+    rng, out = random.Random("belongs"), []
+    for name in dict.fromkeys(x["kind"] for x in lines):
+        for whose in ("people", "thinker"):
+            some = [x for x in lines if x["kind"] == name and x["whose"] == whose]
+            for q in dict.fromkeys(x["question"] for x in some):
+                own, others = ([x["answer"] for x in some if (x["question"] == q) == here] for here in (True, False))
+                out += [{"whose": whose, "asked": [name, q, a, rng.choice(others)]} for a in rng.sample(own, min(PAIRS, len(own)))] if others else []
+    return out
+
+
 def save(part: str) -> None:
     lines, to = drawn(part), folder(part)
     (to / "key.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0), encoding="utf-8")
+    pairs = paired(lines)
+    (to / "pairs.json").write_text(json.dumps(pairs, ensure_ascii=False, indent=0), encoding="utf-8")
+    (to / "belongs.json").write_text(json.dumps(sorted({tuple(x["asked"]) for x in pairs}), ensure_ascii=False), encoding="utf-8")
     for name, whose in (("sense", ("people", "spoilt", "thinker", "first")), ("original", ("people", "thinker", "first"))):
         asked = sorted({(x["kind"], x["question"], x["answer"]) for x in lines if x["whose"] in whose})  # in the order of the alphabet, whoever said it
         (to / f"{name}.json").write_text(json.dumps(asked, ensure_ascii=False), encoding="utf-8")
@@ -214,6 +234,25 @@ def varied(kind: Kind) -> dict:
     return out
 
 
+def belonging(name: str, questions: Sequence[str], pairs: Sequence[dict], said: dict[str, dict[Asked, float]]) -> dict | None:
+    """How often one can tell which question an answer was given to. A rater counts that tells it of people's answers more often than by chance.
+    Where the thinker has no answer nothing can be told."""
+    pairs = [x for x in pairs if x["asked"][0] == name]
+
+    def of(whose: str, value: Callable[[Asked], float]) -> list[list[float]]:
+        return [[value(tuple(x["asked"])) for x in pairs if x["whose"] == whose and x["asked"][1] == q] or [0.0] for q in questions]
+
+    told = lambda rows: spread(lambda pick: statistics.fmean(statistics.fmean(pick(v)) for v in rows))
+    yes = {rater: (lambda a, marks=marks: float(marks[a] > 0)) for rater, marks in said.items()}
+    people = {rater: told(of("people", f)) for rater, f in yes.items()} if pairs else {}
+    if not (count := [rater for rater, share in people.items() if share[1] > 0.5]):
+        return None
+    right = lambda a: statistics.fmean(yes[rater](a) for rater in count)
+    theirs, own = of("people", right), of("thinker", right)
+    return {"raters that count": count, "by rater, people and thinker": {rater: [people[rater][0], told(of("thinker", yes[rater]))[0]] for rater in yes}, "people": told(theirs), "thinker": told(own),
+            "by question": [round(statistics.fmean(a) - statistics.fmean(b), 3) for a, b in zip(own, theirs)]}
+
+
 def over_all(kinds: Sequence[Sequence[float]]) -> list[float] | None:
     """The mean over the kinds of the mean over their questions, and its interval, the questions of every kind drawn anew."""
     return spread(lambda pick: statistics.fmean(statistics.fmean(pick(row)) for row in kinds)) if kinds else None
@@ -223,7 +262,8 @@ def together_with(found: dict) -> dict:
     """All kinds at once: by how much more often the thinker's answers are good than people's, and than what comes to mind first, and how much more two of them are alike."""
     reads = {name: [x[name] for x in found.values() if x[name]] for name in GOOD}
     return {name: {"than people's": over_all([x["by question"] for x in some]), "than what comes to mind first": over_all([x["first to mind"]["by question"] for x in some if "first to mind" in x])}
-            for name, some in reads.items()} | {"more alike than people's": {name: over_all([a["by question"] for x in found.values() if (a := x[ALIKE][name])]) for name in ("in meaning", "in words")}}
+            for name, some in reads.items()} | {"more alike than people's": {name: over_all([a["by question"] for x in found.values() if (a := x[ALIKE][name])]) for name in ("in meaning", "in words")}} \
+        | {"told to belong to the question, more often than people's": over_all([a["by question"] for x in found.values() if (a := x.get("belongs"))])}
 
 
 def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
@@ -239,13 +279,16 @@ def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
         out[f"all kinds: good more often {beside}"] = both([(whole[g][beside], 1) for g in GOOD], 0.0)
     near = whole["more alike than people's"]["in meaning"]
     out["all kinds: two answers differ in meaning as much as people's"] = near[2] < LIKE if near else None
+    if belong := whole.get("told to belong to the question, more often than people's"):
+        out["all kinds: one can tell as often as with people's which question an answer belongs to"] = belong[1] > -MARGIN
     return out
 
 
 def measure(part: str) -> dict:
     to = folder(part)
     lines = json.loads((to / "key.json").read_text(encoding="utf-8"))
-    sense, original = ({p.name.split(".", 1)[1].removesuffix(".json"): marks(p) for p in sorted(to.glob(f"{what}.*.json"))} for what in ("sense", "original"))
+    sense, original, belong = ({p.name.split(".", 1)[1].removesuffix(".json"): marks(p) for p in sorted(to.glob(f"{what}.*.json"))} for what in ("sense", "original", "belongs"))
+    pairs = json.loads((to / "pairs.json").read_text(encoding="utf-8")) if belong else []
     out: dict = {}
     for name in dict.fromkeys(cr_kinds.OF[kind] for kind in PARTS[part][0]):
         kind = Kind([x for x in lines if x["kind"] == name])
@@ -266,7 +309,7 @@ def measure(part: str) -> dict:
             "judges of originality": found, "raters of originality that count": fit,
             "good by the published judge": found[JUDGE]["good"] if JUDGE in found else None,
             "good by the raters": together(kind, [original[judge] for judge in fit], works) if fit and works else None,
-            ALIKE: varied(kind),
+            ALIKE: varied(kind), "belongs": belonging(name, kind.questions, pairs, belong),
             "by question": {q[:80]: {w: round(statistics.fmean(v), 2) if (v := [works(x) for x in kind.lines if x["whose"] == w and x["question"] == q]) else None for w in ("people", "thinker")}
                             for q in kind.questions} if works else None,
             "frames": dict(sorted(((w, sum(x.get("way") == w for x in own)) for w in {x["way"] for x in own if "way" in x}), key=lambda kv: (-kv[1], kv[0]))),

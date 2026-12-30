@@ -193,7 +193,7 @@ def read(by: Sequence[str] = ()) -> dict:
     rows = by_source(key, raters, new)
     with ProcessPoolExecutor(4) as pool:
         picks = measure_named(pool, key, raters)
-    names = by or blind_rating.counting()
+    names = by or blind_rating.asked(PART)
     return {
         "lines, objects, untaught": [len(key), len(OBJECTS), len(CLEAN)], "raters": list(names), "between raters": blind_rating.between(raters),
         "the judge of originality goes with people": interval({o: r for o, r in checked.items() if r is not None}, mean),

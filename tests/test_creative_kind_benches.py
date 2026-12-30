@@ -93,6 +93,20 @@ def test_a_rater_can_be_asked_how_original_an_answer_is():
     assert questions == ["original"] and out["why", "The lake boils.", "a dragon"] == pytest.approx(3.5, abs=0.01)
 
 
+def test_which_of_two_answers_belongs_is_asked_with_either_first():
+    """A rater that leans to what stands first says nothing by that."""
+    heard = []
+
+    def marks(question, pairs):
+        heard.extend((question, *p) for p in pairs)
+        return [[0.0, -3.0 - (2.0 if "First answer: a dragon" in text else 0.0)] for _, text in pairs]  # yes to both ways round, a little more to the dragon first
+
+    dragon, frost = ("why", "The lake boils.", "a dragon", "an early\nfrost"), ("why", "The lake froze.", "an early frost", "a dragon")
+    out = cr_sense.belongs(SimpleNamespace(marks=marks), [dragon, frost])
+    assert out == {dragon: 1.0, frost: -1.0} and {q for q, *_ in heard} == {"belongs"} and len(heard) == 4
+    assert heard[0][2] == "First answer: a dragon\nSecond answer: an early frost" and heard[1][2] == "First answer: an early frost\nSecond answer: a dragon"
+
+
 def test_the_raters_know_a_task_for_every_kind_the_engine_answers():
     from learn_frames import NAMES
 
@@ -240,6 +254,22 @@ def test_a_question_without_an_answer_counts_as_one_without_a_good_answer(lists)
     assert kind.pair(lambda x: x["good"])["by question"] == [0.5], "how original its answers are cannot be told where there are none"
 
 
+def test_an_answer_that_fits_any_question_is_told_from_one_that_fits_its_own(lists):
+    lines = json.loads((lists / "key.json").read_text())
+    pairs = creative_kinds.paired(lines)
+    assert len(pairs) == 2 * 2 * creative_kinds.PAIRS and {x["whose"] for x in pairs} == {"people", "thinker"}
+    assert all(a.startswith(f"{q} {x['whose']}") and other.startswith(f"{'q2' if q == 'q1' else 'q1'} {x['whose']}") for x in pairs for _, q, a, other in [x["asked"]])
+    (lists / "pairs.json").write_text(json.dumps(pairs))
+    told = lambda name, value: (lists / f"belongs.{name}.json").write_text(json.dumps([[*x["asked"], value(x)] for x in pairs]))
+    told("good", lambda x: 1.0 if x["whose"] == "people" or x["asked"][1] == "q1" else 0.0), told("blind", lambda x: -1.0)
+    found = creative_kinds.measure("built")["why"]["belongs"]
+    assert found["raters that count"] == ["good"] and found["people"][0] == 1.0 and found["thinker"][0] == 0.5 and found["by question"] == [0.0, -1.0]
+    (lists / "belongs.good.json").unlink()
+    assert creative_kinds.measure("built")["why"]["belongs"] is None
+    alone = [x for x in lines if x["question"] == "q1"]
+    assert creative_kinds.paired(alone) == [], "with a single question there is no other to take an answer from"
+
+
 def test_a_story_put_together_from_several_has_a_sentence_of_each_from_its_place():
     told = [f"{who} woke. {who} ate. {who} slept." for who in ("Ann", "Bob", "Cid", "Dot")]
     mixed = creative_kinds.pieced("stories", told, random.Random(1))
@@ -295,6 +325,9 @@ def test_a_criterion_is_met_only_when_both_readings_say_so():
         assert creative_kinds.criteria(found, whole)["so: good as often as people's"] is told
     found["so"]["judges of originality"] = {creative_kinds.JUDGE: {"with people's marks": None}}
     assert creative_kinds.criteria(found, whole)["so: good as often as people's"] is None
+    name = "all kinds: one can tell as often as with people's which question an answer belongs to"
+    assert name not in creative_kinds.criteria(found, whole) and creative_kinds.criteria(found, whole | {"told to belong to the question, more often than people's": [-0.05, -0.09, 0.0]})[name]
+    assert not creative_kinds.criteria(found, whole | {"told to belong to the question, more often than people's": [-0.05, -0.11, 0.0]})[name]
     whole["good by the raters"]["than people's"][1], whole["more alike than people's"]["in meaning"][2] = 0.0, 0.05
     asked = creative_kinds.criteria(found, whole)
     assert not asked["all kinds: good more often than people's"] and not asked["all kinds: two answers differ in meaning as much as people's"]

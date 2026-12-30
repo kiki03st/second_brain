@@ -1,6 +1,7 @@
 """The benches of creative thinking on made-up answers of people: how these are read, and that the sums are right."""
 
 import collections
+import contextlib
 import csv
 import gzip
 import json
@@ -1627,3 +1628,58 @@ def test_what_the_thinker_picks_is_worth_what_the_answers_that_name_it_are(good)
     named = good.read(["it"])["named"]
     assert named["things named, objects"] == [4, 1]  # the other object had taught the engine
     assert named["good"]["all things people named"][0] == pytest.approx(2 / 4)  # "hat" and "anvil" work and are above 2.5
+
+
+# ---- does it pick what is good out of what people named
+
+@pytest.fixture
+def picks(tmp_path, monkeypatch, memory_file):
+    """Two objects of the small memory. People answered in German, and what they call the brick and the stone are bricks and stones to the memory."""
+    pytest.importorskip("numpy")
+    import creative_pick
+
+    m = Memory(memory_file)
+    for module in (creative_pick, blind_rating):
+        monkeypatch.setattr(module, "memory", lambda: m)
+    monkeypatch.setattr(cr_data, "SRC", tmp_path), monkeypatch.setattr(blind_rating, "scale", lambda: ""), monkeypatch.setattr(creative_pick, "OUT", tmp_path)
+    said = {"Ziegel": [("Amboss", 1), ("Amboss", 5), ("Hut", 5), ("Mauer", 1), ("nichts", 1), ("ein Ziegel", 5)], "Stein": [("Hammer", 4), ("Mauer", 2)], "Topf": [("Hut", 9)]}
+    words = {"Amboss": "anvil", "Hut": "hat", "Mauer": "wall", "Hammer": "hammer", "ein Ziegel": "brick"}
+    monkeypatch.setattr(creative_pick, "OBJECTS", {"german": ("brick", "stone")})
+    monkeypatch.setattr(creative_pick.cr_abroad, "objects", lambda language: {"Ziegel": "brick", "Stein": "stone", "Topf": "pot"})
+    monkeypatch.setattr(creative_pick.cr_abroad, "rows", lambda task: [("german", o, a, float(mark)) for o, some in said.items() for a, mark in some] + [("dutch", "Stein", "Hut", 1.0)])
+    monkeypatch.setattr(creative_pick.cr_abroad, "names", lambda code, answer, m: (m.ids[words[answer]], m.ids["dog"]) if answer in words else ())
+    creative_pick.told.cache_clear()
+    yield creative_pick
+    creative_pick.told.cache_clear()
+
+
+def test_the_things_people_named_are_read_out_of_their_answers_with_their_marks(picks):
+    told = picks.told()
+    assert {o: [t for things, _ in some for t in things] for o, some in told.items()} == {"brick": ["anvil", "anvil", "hat", "wall"], "stone": ["hammer", "wall"]}
+    assert [mark for _, mark in told["brick"]] == [1, 5, 5, 1, 1, 5]  # an answer that names no thing, or the object itself, still counts for the mean
+    assert picks.named(told["brick"]) == {"anvil": 0.5, "hat": 1.0, "wall": 0.0} and picks.named(told["stone"]) == {"hammer": 1.0, "wall": 0.0}
+
+
+def test_what_it_picks_is_held_against_all_that_was_named(picks, monkeypatch):
+    picks.draw()
+    folder = blind_rating.folder("picks")
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+    assert {(k["object"], k["thing"]) for k in key} == {("brick", "anvil"), ("brick", "hat"), ("brick", "wall"), ("stone", "hammer"), ("stone", "wall")}
+    monkeypatch.setattr(blind_rating, "counting", lambda: ["it", "another"])
+    with pytest.raises(SystemExit, match="nobody"):
+        blind_rating.marked("picks")
+    (folder / "rater_it.tsv").write_text("".join(f"{n}\t{int(k['thing'] != 'wall')}\t0.0\n" for n, k in enumerate(key, 1)), encoding="utf-8")
+    assert blind_rating.asked("picks") == ["it"]
+    monkeypatch.setattr(picks, "BEST", 1), monkeypatch.setattr(picks, "ProcessPoolExecutor", lambda n: contextlib.nullcontext(SimpleNamespace(map=map)))
+    monkeypatch.setattr(picks, "pick", lambda job: {k: ["hat" if job[0] == "brick" else "hammer"] if n == 0 else ["wall"] for n, k in enumerate(picks.ASKS)})
+    got = picks.read()
+    assert got["raters"] == ["it"] and got["objects, things named"] == [2, 5]
+    assert got["good"]["the thinker"][0] == 1.0 and got["good"][picks.EVERY][0] == pytest.approx((1.5 / 3 + 1 / 2) / 2) and got["the best picks there are"][0] == 1.0
+    ahead = got["the thinker's picks are good more often than"]
+    assert set(ahead) == {picks.EVERY, *list(picks.ASKS)[1:]} and ahead["without asking whether it is new"][0] == 1.0 and all(picks.criteria(got).values())
+    assert not any(picks.criteria({"the thinker's picks are good more often than": ahead | {picks.EVERY: [0.1, 0.0, 0.2]}}).values())
+
+
+def test_it_says_as_many_whatever_it_leaves_out_of_account(picks):
+    said = picks.pick(("brick", ("anvil", "hat", "wall")))
+    assert set(said) == set(picks.ASKS) and all(sorted(things) == ["anvil", "hat", "wall"] for things in said.values())
