@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
-from brain.calc.creative import korean
+from brain.calc.creative import korean, spin
 from brain.calc.creative.forms import DID, ONE, OVER, did, does, doing
 from brain.calc.creative.hangul import inflect, particle
 from brain.calc.creative.memory import MADE, PERSON, Memory
@@ -22,7 +22,7 @@ from brain.calc.creative.words import UNSAID_KO, singulars
 
 TOLD = Path(__file__).resolve().parents[2] / "data" / "creative" / "ko_told.toml"
 HEARD = TOLD.with_name("ko_heard.toml")
-CASES = ("에게서", "에게", "에서", "에도", "에", "으로", "의", "과", "을", "처럼", "보다", "까지")  # particles that may stand before a verb in the tables
+CASES = ("에게서", "에게", "에서", "에도", "에", "으로", "의", "과", "을", "이", "처럼", "보다", "까지")  # particles that may stand before a verb in the tables
 PLACES = ("앞에", "옆에", "밑에", "밑에서", "밑을", "위로", "위에서", "위에", "위를", "뒤에", "안에", "속에", "둘레에", "밑으로", "근처에")  # and words that say where
 BEFORE = re.compile(r"^(?:the last|all the|the|a|an|my|our|your|their|his|her|its|some) ")
 GIVEN = re.compile(r"^((?:giv(?:e|es|ing)|gave|show(?:s|ed|ing)?|send(?:s|ing)?|sent|bring(?:s|ing)?|brought|lend(?:s|ing)?|lent|offer(?:s|ed|ing)?)) (?:you|me|us) (?!to )")  # to whom something is given goes without saying
@@ -33,7 +33,9 @@ MANNERS = {  # how something is done
     "to each other": "서로", "more": "더 많이", "less": "덜", "upside down": "거꾸로", "backwards": "거꾸로", "backward": "거꾸로", "sideways": "옆으로", "on one leg": "한 발로", "on all fours": "네 발로", "in circles": "빙빙 돌며",
     "in rhymes": "운을 맞춰", "in slow motion": "느릿느릿", "in secret": "몰래", "with their eyes closed": "눈을 감고", "on their hands": "물구나무서서", "in public": "남들 앞에서",
 }
-MUCH = {"more ": "더 많이 ", "less ": "덜 ", "fewer ": "덜 "}  # who reads more books reads books more: 책을 더 많이 읽다
+MUCH = {  # who reads more books reads books more: 책을 더 많이 읽다
+    "more ": "더 많이 ", "less ": "덜 ", "fewer ": "덜 ", "a lot of ": "많이 ", "lots of ": "많이 ", "plenty of ": "실컷 ", "too much ": "너무 많이 ", "too many ": "너무 많이 ",
+}
 PRONOUN = frozenset(("it", "them"))
 PAIRED = frozenset("glasses woods jeans tights fireworks comics greens overalls tongs droppings checkers loafers teeth scales spectacles shears briefs jacks aids".split())  # things of their own, though said as more than one
 SMALL = {  # words in "<..>" of a frame: whatever form they take
@@ -87,6 +89,8 @@ CLOSELY = frozenset((  # how something is done
     *(f"더 {how}" for how in "빨리 오래 자주 많이 안전하게 쉽게 천천히 잘".split(" ")),
 ))
 COUNTED = {"a": "한", "one": "한", "two": "두", "three": "세", "four": "네", "five": "다섯", "six": "여섯", "seven": "일곱", "eight": "여덟", "nine": "아홉", "ten": "열", "a hundred": "백"}
+NTH = {"first": "첫", "second": "두 번째", "third": "세 번째", "last": "마지막", "next": "다음", "several": "여러"}
+NO_NAME = frozenset(("as", "so", "than", "such", "very", "too"))
 UNITS = {"hour": "시간", "minute": "분", "second": "초", "day": "일", "week": "주", "month": "달", "year": "년", "time": "번"}
 EACH = {" a day": "하루에 ", " a week": "일주일에 ", " a month": "한 달에 ", " a year": "일 년에 "}
 DIGITS = "0123456789"
@@ -96,7 +100,7 @@ LIFELESS = frozenset("egg feather fin fur claw antler horn hide hoof hook tail w
 COUNTS = (  # what one counts things by: 나무 다섯 그루, 책 두 권
     ("그루", "나무"), ("송이", "꽃 장미 튤립 백합 해바라기 데이지 국화 포도"), ("권", "책 공책 사전 소설 잡지 일기장 교과서"), ("대", "자동차 차 버스 택시 트럭 기차 비행기 자전거 오토바이 컴퓨터 노트북 카메라 텔레비전 피아노 냉장고 세탁기 헬리콥터 트랙터 스쿠터 전화기 선풍기 로봇"),
     ("채", "집 건물 성 궁전 오두막 별장 아파트"), ("척", "배 돛단배 잠수함 요트 유람선"), ("켤레", "신발 양말 장갑 구두 운동화 장화 슬리퍼 부츠 샌들"), ("벌", "옷 바지 셔츠 치마 드레스 외투 코트 재킷 스웨터 양복 정장 잠옷 청바지"), ("자루", "연필 펜 볼펜 칼 삽 빗자루 총 붓"),
-    ("장", "종이 사진 담요 이불 수건 카드 우표 엽서 접시 지폐 손수건 커튼"), ("명", "사람 아이 어른"), ("군데", "학교 병원 도서관 공항 도시 마을 나라 공원 시장 가게 식당 테니스장"),
+    ("판", "게임 경기 내기 시합"), ("장", "표 종이 사진 담요 이불 수건 카드 우표 엽서 접시 지폐 손수건 커튼"), ("명", "사람 아이 어른"), ("군데", "학교 병원 도서관 공항 도시 마을 나라 공원 시장 가게 식당 테니스장"),
 )
 OPEN = re.compile(r"\{(\w+?)\}|<(\w+)>")
 FILL = re.compile(r"\{(\w+)(?::([^{}]+))?\}")
@@ -113,11 +117,15 @@ class Word:
     beast: bool = False  # an animal
 
     @property
+    def unit(self) -> str:
+        """What one counts it by: 마리 for dogs, 그루 for trees."""
+        last = self.text.split(" ")[-1]
+        return next((unit for unit, names in COUNTS if last in names.split(" ") or unit == "그루" and last.endswith("나무")), "마리" if self.beast else "명" if self.alive else "개")
+
+    @property
     def counted(self) -> str:
         """How one asks how many there are: 몇 마리나, 몇 그루나."""
-        last = self.text.split(" ")[-1]
-        unit = next((unit for unit, names in COUNTS if last in names.split(" ") or unit == "그루" and last.endswith("나무")), "마리" if self.beast else "명" if self.alive else "개")
-        return "몇 " + particle(unit, "이나")
+        return "몇 " + particle(self.unit, "이나")
 
     def put(self, form: str | None) -> str:
         if form == "몇":
@@ -298,7 +306,7 @@ def name(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
     """What a thing, a being or a stuff is called: "an old umbrella" is 낡은 우산."""
     names = told()["nouns"]
     phrase = lowered(phrase)
-    if BEFORE.fullmatch(f"{phrase} "):  # "the", of nothing
+    if BEFORE.fullmatch(f"{phrase} ") or phrase in NO_NAME:  # "the", of nothing
         return None
     if phrase in names and phrase not in own.things:
         return Word(names[phrase], alive=living(memory, phrase), beast=beastly(memory, phrase))
@@ -327,6 +335,12 @@ def name(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
         what, whose = name(memory, of[1], own), name(memory, of[2], own)
         return replace(what, text=f"{whose.text}의 {what.text}") if what and whose else None
     first, _, rest = bare.partition(" ")
+    if rest and first in NTH and (of_it := name(memory, rest, own)):  # "the first game", "several hours"
+        return replace(of_it, text=f"{NTH[first]} {of_it.text}")
+    if first in COUNTED and (long := UNITS.get(rest.removesuffix("s"))):  # "two hours"
+        return Word(f"{COUNTED[first]} {long}")
+    if rest and first in COUNTED and (of_it := name(memory, rest, own)):  # "three tickets"
+        return replace(of_it, text=f"{of_it.text} {COUNTED[first]} {of_it.unit}")
     if (verb := next((v for v in ITSELF if doing(v) == first), None)) and (of_it := name(memory, rest, own)):  # "a sleeping dog"
         return replace(of_it, text=f"{inflect(told()['alone'][verb], '는')} {of_it.text}")
     if rest and (so := quality(memory, first)) and (of_it := name(memory, rest, own)):
@@ -403,13 +417,15 @@ def quality(memory: Memory, word: str) -> str | None:
     return inflect(ko, "는" if ko.endswith(("있다", "없다", *SHOWING)) else "은") if ko else None
 
 
-def frame_of(value: str, thing: str | None) -> tuple[str, str]:
-    """The particle and the verb for this thing: "hat cap: 쓰다; 입다" is 을, 쓰다 for a cap."""
+def frame_of(value: str, thing: str | None, of: Word | None = None) -> tuple[str, str]:
+    """The particle and the verb for this thing: "hat cap: 쓰다; 입다" is 을, 쓰다 for a cap. "living" stands for whatever lives, "person" for those that are no animals."""
+    sorts = set() if of is None or not of.alive else {"living"} if of.beast else {"living", "person"}
     for part in value.split("; "):
         things, colon, verb = part.partition(": ")
         if not colon:
             things, verb = "", part
-        if not colon or thing is not None and thing in things.replace("_", " ").split(" "):
+        names = things.replace("_", " ").split(" ")
+        if not colon or thing is not None and thing in names or not sorts.isdisjoint(names):
             break
     first, _, rest = verb.partition(" ")
     if rest and (first in CASES or first in PLACES):
@@ -468,7 +484,7 @@ def act(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
             return Word(ko, verb=True)
     for n in range(1, len(words)):
         tail = " ".join(words[n:])
-        if tail in ADRIFT and MOVING.isdisjoint(forms):
+        if tail in ADRIFT and MOVING.isdisjoint(forms) or n == 1 and "take" in forms:  # what takes two hours is not done for two hours
             continue
         if (ko := tails().get(tail) or lasting(tail)) and (does_it := act(memory, " ".join(words[:n]), own)) is not None:
             return Word(put_in(ko, does_it.text), verb=True)
@@ -509,7 +525,7 @@ def meant(memory: Memory, said: str, own: Own = NONE) -> str | None:
             if m["n"] in PRONOUN:
                 return ko
             if noun(memory, m["n"].split(" ")[-1]) is not None and (whom := name(memory, m["n"], own)) is not None:
-                return f"{particle(whom.text, '을')} {ko}"
+                return f"{particle(whom.text, '을')} {ko.replace('가져', '데려') if whom.alive else ko}"  # a dog is not carried home
     for pattern, ko in CAUSED:
         for m in every(pattern, said):
             got = m.groupdict()
@@ -577,7 +593,7 @@ def simple(memory: Memory, said: str, own: Own = NONE) -> str | None:
         if (of := name(memory, to.removeprefix(much), own)) is None:
             continue
         head = noun(memory, BEFORE.sub("", to).split(" ")[-1])
-        case, verb = frame_of(acts[key], memory.texts[head] if head is not None else None)
+        case, verb = frame_of(acts[key], memory.texts[head] if head is not None else None, of)
         return f"{of.text} {case} {MUCH.get(much, '')}{verb}" if case in PLACES else f"{particle(of.text, case)} {MUCH.get(much, '')}{verb}"
     return None
 
@@ -601,10 +617,32 @@ def around(memory: Memory, said: str, own: Own = NONE) -> str | None:
     return None
 
 
+@lru_cache(maxsize=16)
+def endings(kind: str) -> tuple[tuple[re.Pattern[str], str], ...]:
+    """What a thought of this kind may be spun out by (`spin.py`), as a pattern of the English, with the Korean. What says most by itself goes first."""
+    of = [frame for sort in (kind, *(("design",) if kind == "solve" else ())) for _, frame in spin.TAILS.get(sort, ())]
+    pattern = lambda frame: "".join(f"(?P<{m[1]}>.+)" if m else re.escape(part) for part, m in split(frame.lower()))
+    return tuple((re.compile(pattern(frame)), told()["spun"][frame]) for frame in sorted(of, key=lambda frame: -len(OPEN.sub("", frame))))
+
+
+def spun_out(memory: Memory, kind: str, text: str, own: Own) -> str | None:
+    """A thought that goes on: it and another one in it told each by itself, and joined."""
+    for pattern, ko in endings(kind):
+        if (m := pattern.fullmatch(text)) is None:
+            continue
+        thoughts = {key: say(memory, kind, said, own) for key, said in m.groupdict().items() if key in ("a", "other")}
+        others = {key: place(memory, "n", said, own) for key, said in m.groupdict().items() if key not in thoughts}
+        if None not in (*thoughts.values(), *others.values()):
+            return FILL.sub(lambda x: thoughts[x[1]] if x[1] in thoughts else others[x[1]].put(x[2]), ko)
+    return None
+
+
 def say(memory: Memory, kind: str, text: str, own: Own = NONE) -> str | None:
     """The sentence in Korean, or None where some part of it cannot be said. A reading that has what the question told of as a whole goes
     before others: "no understanding animals" is no sign for animals that understand."""
     text, first, theirs = lowered(text), None, frozenset(own.acts.values())
+    if kind in spin.TAILS and (ko := spun_out(memory, kind, text, own)):
+        return ko
     if kind == "next":  # "Let me tell you | that they found an egg"
         text = text.removeprefix("that ")
     if kind == "poem":  # an island that lies tells no lies

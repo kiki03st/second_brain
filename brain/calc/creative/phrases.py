@@ -26,6 +26,7 @@ from brain.calc.creative.words import GRAMMAR, LISTS, singulars, tokens
 AGAIN = 0.8  # what has so many of its words from another is the same idea said again
 FORM = 0.7  # what is said in the same form is alike by at least so much, whatever it is about
 SURER = 0.25  # and has to make the more sense for it, as if it were by this much the same idea again
+TAIL = "+"  # how the clue begins that names a tail
 PLAIN = 0.5  # what an answer is worth that makes sense and is no more original than people's; who is more original is worth all
 
 
@@ -36,6 +37,11 @@ class Made:
     parts: tuple[int, ...]  # the words that fill it
     strong: float  # how easily it comes to mind, more than 0
     clues: Mapping[str, float] = field(default_factory=dict)  # what tells whether it makes sense and how original it is, each 0 to 1
+
+    @property
+    def tail(self) -> str:
+        """The clue that names what it goes on with, where it is spun out (`spin.py`)."""
+        return next((clue for clue in self.clues if clue.startswith(TAIL)), "")
 
 
 @dataclass(frozen=True)
@@ -123,12 +129,17 @@ def shared(a: str, b: str, asked: frozenset[str] = frozenset()) -> float:
     return (x & y).total() / max(1, min(x.total(), y.total()))
 
 
+def same_form(a: Made, b: Made) -> bool:
+    """Do they begin or end in the same frame?"""
+    return a.way == b.way or a.tail == b.tail != ""
+
+
 def alike(memory: Memory, a: Made, b: Made, asked: frozenset[str] = frozenset()) -> float:
     """How much two answers to a question with these words are one idea, 0 to 1."""
     if a.text == b.text:
         return 1.0
     near = max((max(0.0, (memory.near(x, y) - 0.4) / 0.6) if x != y else 1.0 for x in a.parts for y in b.parts), default=0.0)
-    return max(near, shared(a.text, b.text, asked), FORM * (a.way == b.way))
+    return max(near, shared(a.text, b.text, asked), FORM * same_form(a, b))
 
 
 def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
@@ -143,7 +154,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
         mind = replace(mind, own=own)
     ways = dict((rng or random.Random(question)).sample(list(ways.items()), len(ways)))
     asked = words_of(question)
-    again = lambda a, b: 1.0 if shared(every[a].text, every[b].text, asked) >= AGAIN else SURER * (every[a].way == every[b].way)
+    again = lambda a, b: 1.0 if shared(every[a].text, every[b].text, asked) >= AGAIN else SURER * same_form(every[a], every[b])
     sure, original = (lru_cache(maxsize=None)(lambda n, what=what: weighed(memory, kind, what, every[n], asked)) for what in ("sense", "worth"))
     value = lambda n, fits_any=0.0: sure(n) * (PLAIN + (1.0 - PLAIN) * original(n) * (1.0 - fits_any))
     task = Task(ways, lambda n: value(n, COMMON.get((kind, every[n].way), 0.0)), again, works=value, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked))

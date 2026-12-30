@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from brain.calc.creative import bright, combine, feel, kinds, needed, nick, phrases, scene, slots, stage, study, title
+from brain.calc.creative import bright, combine, feel, kinds, needed, nick, phrases, scene, slots, solve, spin, stage, study, title
 from brain.calc.creative.forms import american
 from brain.calc.creative.memory import Memory, blob, unit
 from brain.calc.creative.words import UNSAID
@@ -41,6 +41,11 @@ def made(world, kind, cue=None, seeds=range(4)):
 
 def said(got):
     return [m.text for some in got.values() for m in some]
+
+
+def alone(some):
+    """What is thought in one way, without what it goes on with."""
+    return {m.text for m in some if not m.tail}
 
 
 @pytest.mark.parametrize("text, goals, missing, people, deeds", [
@@ -145,7 +150,7 @@ def test_every_place_of_a_frame_is_filled_by_its_maker():
         "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
         "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again", "a_use", "broken", "folk", "folks", "gone", "thing"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
         "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"}, "solve_crowd": {"who", "do", "does", "doing", "chore", "treat", "beasts", "being"},
-        "bright_grave": {"gentle", "strength", "ill"},
+        "bright_grave": {"gentle", "strength", "ill"}, **{f"spin_{sort}": {"a", "other", "treat", "beasts", "being"} for sort in spin.TAILS},
     }
     for key, known in places.items():
         table = slots.frames(key)
@@ -240,18 +245,18 @@ def test_what_somebody_has_noticed_is_asked_about(world):
 
 def test_what_a_whole_kind_can_do_better_is_tried_against_the_other(world):
     got = made(world, "experiment", "You think that cats can open closets better than a king.")
-    assert {m.text for m in got["side by side"]} == {"let cats and a king open closets side by side, and see who gives up first"} and not any("{" in t or "better" in t for t in said(got))
+    assert alone(got["side by side"]) == {"let cats and a king open closets side by side, and see who gives up first"} and not any("{" in t or "better" in t for t in said(got))
 
 
 def test_what_becomes_of_those_who_do_something_is_tried_with_and_without_it(world):
     got = made(world, "experiment", "People who sleep in tents are happier.")
-    assert {m.text for m in got["twins"]} == {"find twins of whom only one sleeps in tents, and compare the two"} and any("whether they are happier" in m.text for m in got["half a village"])
+    assert alone(got["twins"]) == {"find twins of whom only one sleeps in tents, and compare the two"} and any("whether they are happier" in m.text for m in got["half a village"])
     assert study.by_a_kind(world, "The umbrella is green.", random.Random(0)) == []
 
 
 def test_the_good_side_speaks_of_what_was_lost_and_of_who_was_there(world):
     lost, thief = made(world, "bright", "You lost your umbrella in the desert."), made(world, "bright", "The nurse stole your bicycle.")
-    assert {m.text for m in lost["one less"]} == {"one umbrella less to dust"} and {m.text for m in thief["favor"]} == {"from now on the nurse owes me a favor"}
+    assert alone(lost["one less"]) == {"one umbrella less to dust"} and alone(thief["favor"]) == {"from now on the nurse owes me a favor"}
     assert "favor" not in lost and "good for" in made(world, "bright", "Your teapot is broken.")
 
 
@@ -326,6 +331,48 @@ def test_the_good_side_of_something_grave_is_told_gently(world):
     assert not set(made(world, "bright", "The nurse stole your bicycle in the desert.")) & ways
     burned = made(world, "bright", "The castle burned down in the desert.")
     assert burned and set(burned) <= ways and {"for each other", "rest"} <= set(got) and not {"for each other", "rest"} & set(burned)  # nobody has to get well
+
+
+@pytest.mark.parametrize("kind", [kind for kind in KINDS if kind in spin.TAILS])
+def test_a_thought_that_goes_on_begins_with_a_thought_and_tells_how_it_goes_on(world, kind):
+    got = [m for some in made(world, kind).values() for m in some]
+    plain, spun = {m.text: m for m in got if not m.tail}, [m for m in got if m.tail]
+    assert spun and {m.tail.removeprefix(phrases.TAIL) for m in spun} <= {way for sort in (kind, "design") if sort in spin.TAILS for way, _ in spin.TAILS[sort]}
+    for m in spun:
+        begins = max((text for text in plain if m.text.removeprefix("first ").startswith(text)), key=len, default=None)
+        assert begins is not None and m.clues["spun"] == 1.0, m.text
+        assert phrases.alike(world, m, plain[begins]) == 1.0 and m.way in {x.way for x in plain.values() if x.text == begins}  # only one of the two is ever said
+
+
+def test_what_goes_on_with_another_thought_goes_on_with_a_likely_one_of_another_form(world, monkeypatch):
+    makes = lambda text, way, sense: phrases.Made(text, way, (), 0.5, {"sense": sense})
+    thoughts = [makes("fold the shirt", "coin", 0.1), makes("ask the king", "ask who can", 0.9), makes("open the closet", "order", 0.0), makes("steal a kite, or two", "rent", 1.0)]
+    monkeypatch.setattr(spin, "weighed", lambda memory, kind, what, m, asked: m.clues["sense"])
+    monkeypatch.setattr(spin, "BEST", 1)
+    monkeypatch.setitem(spin.TAILS, "solve", (("if not", "{a}, and if that does not help, {other}"),))
+    assert set(spin.ACTS) >= {m.way for m in thoughts}
+    out = {m.text for seed in range(9) for m in spin.spun(world, "solve", "You lost it.", thoughts, random.Random(seed))}
+    assert "fold the shirt, and if that does not help, ask the king" in out and not any("kite" in text for text in out)
+    monkeypatch.setattr(spin, "BEST", 4)  # with four thoughts that is the first of them alone, but never fewer than there are
+    assert not any(text.startswith("ask the king, and if that does not help, ask") for text in out)
+
+
+def test_what_one_does_goes_on_otherwise_than_what_one_has_made():
+    sort = lambda text, way: spin.sort_of("solve", phrases.Made(text, way, (), 0.5))
+    assert (sort("toss a coin", "coin"), sort("a robot elephant that carries it", "goal robot"), sort("signs that say no", "signs")) == ("solve", "design", None)
+    assert spin.ACTS >= {way for key in ("missing", "goal", "people", "mishap", "any") for way, _ in solve.FRAMES[key]}
+
+
+def test_where_a_joke_would_hurt_a_thought_goes_on_with_a_gentle_one_only(world):
+    ways = {way for way, _ in bright.GENTLE}
+    got = [m for some in made(world, "bright", "The nurse had an accident with your bicycle in the desert.").values() for m in some if m.tail]
+    assert got and {m.tail for m in got} == {"+besides"} and {m.way for m in got} <= ways
+
+
+def test_two_thoughts_that_go_on_alike_are_of_one_form(world):
+    makes = lambda text, way, tail: phrases.Made(text, way, (), 0.5, {tail: 1.0} if tail else {})
+    a, b, c = makes("fold it, and film it", "coin", "+film"), makes("ask them, and film it", "rent", "+film"), makes("open the closet", "order", "")
+    assert phrases.same_form(a, b) and not phrases.same_form(a, c) and not phrases.same_form(c, makes("steal a kite", "rent", ""))
 
 
 def test_a_sentence_about_something_grave_makes_no_joke(world):

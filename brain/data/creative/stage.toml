@@ -21,7 +21,7 @@ coral cow_pie creature critter cub cur egg feather feline fin fish_stick flock f
 horn horseback insect kelp kitten lamb larva livestock maggot mammal mane mare microbe mollusk mount mutt native nit nude pack parasite pet
 piggy plankton pork salmon tuna trout poultry predator prey primate pup puppy pussy quarry reptile ringworm rodent roundworm rump runt scale seafood seaweed shell
 shellfish snout spawn sponge steed stock stray swarm swine tail tapeworm thoroughbred trunk tusk udder veal vermin virus whisker wing wool worm
-doe bronco colt marlin mustang hound beagle poodle
+doe bongo bronco colt marlin mustang hound beagle poodle
 """
 # said without "a": stuffs, and what one does not count
 stuffs = """
@@ -1183,6 +1183,21 @@ arm leg hand foot finger thumb tooth teeth head back knee eye eyes nose ear hair
 headphones earphones notebook textbook gloves scarf office alarm alarm_clock fridge refrigerator toothbrush
 """
 
+
+# ---- a thought spun out, `spin.py`: {a} is the thought, {other} another one on the same question
+spin_solve = """if not: {a}, and if that does not help, {other}; first: first {a}, then {other}; meanwhile: {a}, and in the meantime {other}; thank: {a}, and give {treat} to everybody who helps;
+film: {a}, and film it for everybody who has the same problem; learn: {a}, and write down what you learn by it for the next time"""
+spin_design = "sings: {a} and sings while it works; whistle: {a} and comes when one whistles; asks: {a} and asks for nothing but {treat} in return"
+spin_bright = """besides: {a}, and besides, {other}; glad: {a}, and one day I will be glad that it happened; who knows: {a}, and who knows what else will come of it;
+year: {a}, and in a year that is all I will remember of it"""
+spin_no_sentence = "finally; buy; no more; virtue; excuse; one less; talk; somebody; glad"
+spin_feels = """and: {a}, and {other}; knees: {a}, and my knees knew it before I did; hands: {a}, and I do not know where to put my hands; everybody: {a}, and I am sure that everybody can see it;
+nobody: {a}, and nobody else seems to notice; somebody: {a}, and I have to tell somebody about it right away"""
+spin_evoke = """next scene: {a}, and in the next scene {other}; slow: {a}, all of it in slow motion; decides: {a}, and the audience decides how it ends; music: {a}, to the music of an orchestra of {beasts};
+dream: {a}, until it turns out that all of it was a dream of {being}; true: {a}, and at the end one learns that all of it really happened; again: {a}, again and again until the whole audience joins in"""
+spin_experiment = """again: {a}, then do it all over again to be sure that it was no chance; others: {a}, then do the same somewhere else to see whether it holds there, too;
+who does not know: {a}, then let somebody judge it who does not know what it is about; write down: {a}, and write down everything that happens; guess: {a}, but first let everybody guess what will come out; then: first {a}, then {other}"""
+spin_title = "or: {a}, or {other}; part two: {a}, Part Two; true: {a}, a True Story"
 
 [deeds]
 sleep = "sleep dream nap snore"

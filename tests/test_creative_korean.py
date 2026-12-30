@@ -6,7 +6,7 @@ import string
 import pytest
 
 from brain import create as command
-from brain.calc.creative import asked, hangul, hear, speak, stage
+from brain.calc.creative import asked, hangul, hear, speak, spin, stage
 from brain.calc.creative.asked import readings
 from brain.calc.creative.hangul import inflect, particle, stems
 from brain.calc.creative.memory import Memory
@@ -140,6 +140,40 @@ def test_how_something_is_done_stands_right_before_the_verb(memory, english, kor
 def test_an_invention_does_things_for_somebody():
     does = lambda verb: speak.Word(verb, verb=True).put("는*")
     assert (does("우산이 새지 않게 하다"), does("물을 저장하다"), does("잠을 자게 돕다")) == ("우산이 새지 않게 해 주는", "물을 저장하는", "잠을 자게 돕는")
+
+
+@pytest.mark.parametrize("english, korean", [
+    ("take swimming lessons", "수영을 배우다"), ("running a marathon", "마라톤을 뛰다"), ("take the cat home", "고양이를 집에 데려가다"), ("take the umbrella home", "우산을 집에 가져가다"),
+    ("take the king", "왕을 데려가다"), ("take the umbrella", "우산을 가져가다"), ("bring a cat", "고양이를 데려오다"), ("call the king", "왕에게 전화하다"), ("call the cat", "고양이를 부르다"),
+    ("lose a lot of umbrellas", "우산을 많이 잃어버리다"), ("steal too many pillows", "베개를 너무 많이 훔치다"), ("won first prize", "일 등 상을 타다"), ("make cookies", "쿠키를 굽다"),
+])
+def test_what_one_does_is_said_as_people_say_it(memory, english, korean):
+    assert speak.act(memory, english).text == korean
+
+
+@pytest.mark.parametrize("english, korean", [
+    ("two umbrellas", "우산 두 개"), ("three cats", "고양이 세 마리"), ("the first umbrella", "첫 우산"), ("several beds", "여러 침대"), ("two hours", "두 시간"), ("as", None),
+])
+def test_how_many_there_are_is_counted_as_one_counts_such_things(memory, english, korean):
+    said = speak.name(memory, english)
+    assert (said.text if said else None) == korean
+
+
+@pytest.mark.parametrize("kind, english, korean", [
+    ("solve", "borrow an umbrella from the neighbors, and if that does not help, turn it into a treasure hunt", "이웃집에서 우산을 빌리기, 그래도 안 되면 보물찾기로 만들어 버리기"),
+    ("bright", "that was my sport for today, and who knows what else will come of it", "오늘 운동은 이걸로 됐다. 거기서 또 무엇이 생길지 누가 알겠는가"),
+    ("feels", "I feel like a fish in a bicycle shop, and I do not know where to put my hands", "자전거 가게에 들어간 물고기가 된 기분이다. 두 손을 어디에 두어야 할지 모르겠다"),
+    ("title", "Dear Umbrella, Part Two", "우산에게, 2부"), ("title", "Just an Umbrella, or Dear Whale", "그냥 우산, 또는 고래에게"),
+    ("evoke", "a show in which cats ride bicycles, to the music of an orchestra of crows", "고양이들이 자전거를 타는 무대, 음악은 까마귀들로 이루어진 악단이 맡는다"),
+    ("solve", "borrow a gizmo from the neighbors, and film it for everybody who has the same problem", None),
+])
+def test_a_thought_that_goes_on_is_told_with_what_it_goes_on_with(memory, kind, english, korean):
+    assert speak.say(memory, kind, english) == korean
+
+
+@pytest.mark.parametrize("kind", ["solve", "bright", "feels", "evoke", "experiment", "title"])
+def test_every_way_of_going_on_can_be_told(kind):
+    assert len(speak.endings(kind)) == sum(len(spin.TAILS[sort]) for sort in (kind, *(("design",) if kind == "solve" else ())))
 
 
 def test_who_flies_is_not_taken_for_me():

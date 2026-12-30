@@ -1002,10 +1002,9 @@ def acted(memory: Memory, given: tuple[Part, ...], verb: str, way: str = "", see
         return 3.0, en
     if any(p.case == "만큼" for p in things) and verb.endswith("지다") and (so := next((en for base in stems(verb[:-2], "아") if (en := adjective(memory, base))), None)):
         return out(2.0, f"be {so}", (*things, *how))
-    chosen = taken(memory, things, verb)
-    for n in range(len(things) + 1):  # the longest phrase first
-        if n == len(things) and chosen is not None and chosen[2].case in ("으로", "에") and chosen[0] > 1.5:  # 바다로 이어지다 is more than 이어지다
-            break
+    chosen, alone = taken(memory, things, verb), added(phrases().get(plain(verb), ""), things, seen) or ""
+    whither = chosen is not None and chosen[2].case in ("으로", "에") and chosen[0] > 1.5 and not alone.startswith(f"{chosen[1]} ")  # 바다로 이어지다 is more than 이어지다, 침대에 눕다 is no more than 눕다
+    for n in range(len(things) + (not whither)):  # the longest phrase first
         if (en := phrases().get(plain(" ".join([*(p.said for p in things[n:]), verb])))) is not None and (n < len(things) or not any(p.case == "을" for p in things)):
             act, _, what = en.partition(" ")
             inside = much is not None and what and any(p.case == "을" for p in things[n:])  # read more books
