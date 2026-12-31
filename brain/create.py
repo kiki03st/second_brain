@@ -658,7 +658,7 @@ def understood(memory: Memory, args) -> None:
         ((name := known(kind, words[0])) and use(memory, of(name), words[1]) if kind == "as" else not subjects.get(kind) or words == [text] or all(known(kind, w) for w in words))
     told_as = [r for r in put.readings(text) if found[0] not in ("poem", "story") or r[0] == found[0]]  # who asks for a poem asks for nothing else
     if HANGUL.search(text) and told_as and told_as[0][0] in situation.KINDS:  # who asks how to find out whether it is so asks for no what if
-        told_as = [r for r in told_as if r[0] in situation.KINDS or r[0] == "improve"]
+        told_as = [r for r in told_as if r[0] in situation.KINDS and (told_as[0][0] != "experiment" or r[0] == "experiment") or r[0] == "improve" and told_as[0][0] != "experiment"]
     args.kind, words = next((r for r in told_as if whole(*r)), found)  # the first that is about things it knows
     if args.kind == "story" and BARE.fullmatch(text) and not all(known("story", w) for w in words):  # three words that are no list of things
         raise ValueError(f"'{text}': 무엇을 묻는지 알아듣지 못했습니다. python -m brain create --help에 물을 수 있는 것이 있습니다")

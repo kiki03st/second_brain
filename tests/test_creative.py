@@ -70,6 +70,12 @@ def test_what_wears_out_is_worth_less_every_time_and_works_as_well_as_before():
     assert said(think(Task(fields, {**worth, 4: 0.3}.get, alike, works=lambda w: 1.0), Mind(hold=0.8, strict=0.5))) == [1, 2, 3, 4]
 
 
+def test_what_is_a_little_like_many_things_said_is_the_staler_the_more_there_are_where_that_adds_up():
+    field, alike, mind = {"a": {n: 1.0 / n for n in range(1, 6)}}, lambda a, b: 0.5 * (5 not in (a, b)), Mind(hold=0.5, strict=0.5)  # four of a kind
+    works = lambda adds: said(think(Task(field, lambda w: 0.9, alike, works=lambda w: 0.85, adds=adds), mind))
+    assert works(False) == [1, 5, 2, 3, 4]  # each is half like the others: .85 × .75
+    assert works(True) == [1, 5, 2, 3]  # the third is .85 × (1 - .5 × .75) = .53, the fourth .85 × (1 - .5 × .875) = .48, too little
+
 def test_without_the_value_the_first_that_works_is_said():
     worth, works = {1: 0.3, 2: 0.6, 3: 0.9}, {1: 0.7, 2: 0.7, 3: 0.7}
     both = Task({"a": {1: 3, 2: 2, 3: 1}}, worth.get, lambda a, b: 0.0, works=works.get)

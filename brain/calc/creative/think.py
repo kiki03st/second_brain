@@ -91,6 +91,7 @@ class Task:
     often: Mapping[str, float] | None = None  # how often people take each way; where nobody counted, the ways take turns
     dry: bool = False  # what was said or thrown out keeps coming to mind, so that a way runs dry
     worn: Callable[[int, int], float] | None = None  # how much one is used up by the other, each time anew, where that lessens its worth and not how well it works
+    adds: bool = False  # what is a little like many things said is as stale as what is very like one; else only the likest counts
 
 
 @dataclass(frozen=True)
@@ -173,7 +174,7 @@ def think(
             if w not in weighed:
                 own = rng.gauss(0.0, task.taste) if rng is not None and task.taste else 0.0
                 weighed[w] = (1.0, 1.0) if "judge" in cut else (moved(works(w), own), moved(task.worth(w), own))
-                close[w] = max((task.like(w, s) for s in said), default=0.0)
+                close[w] = 1.0 - math.prod(1.0 - task.like(w, s) for s in said) if task.adds else max((task.like(w, s) for s in said), default=0.0)
         fresh = {w: 1.0 - hold * close[w] for w in batch}
         value = {w: weighed[w][1] * (math.prod(1.0 - hold * task.worn(w, s) for s in said) if task.worn else fresh[w]) for w in batch}
         good = [w for w in batch if weighed[w][0] * fresh[w] >= mind.strict and weighed[w][1] * fresh[w] >= mind.choice]
@@ -191,7 +192,8 @@ def think(
         if last in good:
             said.append(last)
             for w in close:
-                close[w] = max(close[w], task.like(w, last))
+                near = task.like(w, last)
+                close[w] = 1.0 - (1.0 - close[w]) * (1.0 - near) if task.adds else max(close[w], near)
         got = value[last] if last in good else 0.0
         paid += got
         if "switch" not in cut and got <= paid / now:

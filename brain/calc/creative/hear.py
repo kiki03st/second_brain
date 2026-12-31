@@ -21,7 +21,7 @@ from brain.calc.creative.forms import DID, OVER, an, did, does, doing, done, man
 from brain.calc.creative.hangul import HANGUL, L, N, SS, ends, inflect, parts as split, particle, put as join, stems
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.asked import written
-from brain.calc.creative.stage import ACT, ANIMAL, BODY, BUILT, CALLED, FOOD, HAPPENING, PLACE, PLANT, countable, named as listed, noun
+from brain.calc.creative.stage import ACT, ANIMAL, BODY, BUILT, CALLED, FOOD, HAPPENING, PLACE, PLANT, TIME, countable, named as listed, noun
 
 HEARD = Path(__file__).resolve().parents[2] / "data" / "creative" / "ko_heard.toml"
 QUALITIES = frozenset("작은 높은 젊은 넓은 많은 같은 좋은 늙은 붉은 밝은 맑은 굵은 얕은 깊은 낮은 짧은 얇은 검은 낡은 싫은 곧은 옅은 짙은 좁은 묽은 잦은 궂은".split())  # 작 is a work, too, but nobody means it here
@@ -172,6 +172,8 @@ SEEMED = re.compile(r"(?:것|거) 같(?:은 (?:느낌|기분|생각|예감)(?:�
 IN_THE_MIDDLE = re.compile(r"([가-힣]{2,}) 중(?:에|에는|에도|엔)?")  # 충전 중에
 ABLE = re.compile(r"(\S+는) (?:능력|힘|재주|초능력)(?:을|를|이|가)? (?:갑자기 )?(?:갖게 된|가지게 된|갖는|가진|얻는|얻게 된|생긴|생겼|있|갖고 있|가지고 있)다면")
 WORLD = re.compile(r"(\S+ (?:\S+ )*?)??(\S+[가-힣]) 세상(?:이라면|에 산다면|이 온다면|이 된다면|에서는|에서|이 있다면)?(?:,|(?= )|$).*")
+LIVES_THERE = re.compile(r"(?:(?:우리|사람들|내|네|인류|모두)[이가]?(?: 모두)? )?((?:\S+ )*?\S+[이가] (?:\S+ )*?)??(\S+[가-힣]) (?:세상|세계|나라|행성|곳)에(?:서)? (?:살고 있다|산다|살게 된다|태어난다|살았다|살)면")
+SAYS_WHICH = frozenset("방향 속도 순서 이유 까닭 방법 색 색깔 크기 모양 세상 세계 나라 행성 곳 장소 시간 때 순간".split())  # what is nothing without what is said of it
 CALLS = re.compile(r"^(?:[가-힣A-Za-z]{1,8}[아야]|형|누나|언니|오빠|선생님|챗봇|여러분|친구들?), (?=.{8,})")  # whom one asks
 AS_IF = re.compile(r"(?:\S+에서 )?(?:[^\s,]+[가이을를] )?\S+(?:는|은|[가-힣]) 것(?:처럼|같이) (?=\S+ ?\S*)")  # 하늘을 나는 것처럼 뛰어다녔어
 SO_MANY_EACH = re.compile(r"(?:\d+|한|두|세|네|다섯|열|몇|여러) ?(?:개|명|마리|장|번|분|시간|병|잔|권)씩")
@@ -211,7 +213,7 @@ LET_US_MAKE = written(r"((?:\S*[ㄹ] 수 있는|\S+는) (?:\S+[ㄴ] )?\S+?)(?:�
 BECAUSE = re.compile(r"(?:\S+ ){0,3}?\S+[이가] (?:너무|자꾸|자주|잘 안|안|계속|매번) (?:\S+ )?\S+서,? (?=(?:\S+ ){2,}\S+)")
 TOGETHER_NOW = re.compile(r"(?:(?:우리|같이|함께) .*자|자!|[가-힣]*[아어여해려쳐켜워와혀겨셔] (?:봐|보자|보세요|보렴)요?)[!.]*$")  # 같이 하늘 높이 날려 보자!
 A_WORK = re.compile(r"((?:\S+ )?\S+) ([가-힣]{2,}), (?:어떻게 )?(?:하면 )?((?:(?:더|좀|훨씬) )*\S+[게히]) (?:할|하는|할 수 있는) (?:방법|방안|아이디어|묘안)\S*(?: \S+)*[?.!]*$")
-WORN_OUT = re.compile(r"((?:\S+ )?\S+)[이가] (?:(?:너무|자꾸|금방|정말|빨리) )*(?:닳|방전|꺼[지져진]|떨어[지져진]|해[지져진]|망가[지져진]|상[하해한]|고장)\S*[.,] (?:어떻게 )?(?:하면 )?(?:더 |좀 )*오래 (?:쓸|사용할|쓰|사용하)")
+WORN_OUT = re.compile(r"((?:\S+ )?\S+)[이가] (?:(?:너무|자꾸|금방|정말|빨리) )*(?:닳|방전|꺼[지져진]|떨어[지져진]|해[지져진]|망가[지져진]|상[하해한]|고장)\S*(?:[.,]|데| (?:걸|것을|게|것이),?) (?:어떻게 )?(?:하면 )?(?:더 |좀 )*오래 (?:쓸|사용할|쓰|사용하)")
 TAKES_LONG = re.compile(r"((?:\S+ ){0,4}?)(\S+) (?:때(?:마다|는|에)?|데|데에|게|것이|일이),? (?:\S+ )?시간이 (?:(?:너무|정말|자꾸) )*(?:오래|많이|너무) 걸[리려린]")
 EASY_TO_USE = re.compile(r"((?:\S+ )?[^\s,]+?)(?:[을를이가은는]|,) (?:어떻게 )?(?:하면 )?(?:더|좀|좀 더) (편하게|편리하게|쉽게|간편하게|손쉽게) (?:쓸|사용할|이용할) (?:수|방법)")
 SO_THAT = re.compile(r"(.+(?:게|도록)), .*(?:방법|아이디어|방안|수 있을까|없을까|있을까).*")
@@ -539,7 +541,7 @@ def described(memory: Memory, said: str) -> Thing | None:
     if said.startswith("우리 집 ") and (what := named(memory, said[5:])):
         return Thing(f"my {what.one}", f"my {what.one}", what.words)
     of = next((n for n, w in enumerate(words[:-1], 1) if w.endswith("의")), 0)  # 동네 가게의 사탕
-    if of and (whose := named(memory, " ".join(words[:of])[:-1])) and (what := named(memory, " ".join(words[of:]))):
+    if of and (of == 1 or words[of - 1] not in table()["of"]) and (whose := named(memory, " ".join(words[:of])[:-1])) and (what := named(memory, " ".join(words[of:]))):
         head = whose.one.removeprefix("the ").split(" ")[-1]
         tail = f"{'in' if head in PLACES or head in BUILT else 'of'} {whose.more if whose.several or whose.folk else whose.one if whose.lone else 'the ' + whose.one}"
         return replace(what, one=f"{what.one} {tail}", more=f"{what.more} {tail}")
@@ -552,7 +554,7 @@ def described(memory: Memory, said: str) -> Thing | None:
         return Thing(f"{so} thing", f"{so} things")
     starts = lambda n: n == len(words) - 1 or words[n] in nouns(memory) or cased(memory, (words[n],)) is None  # may the name of the thing begin there: 파란 모자를 쓴 고양이, the hat is blue
     if starts(1) and (got := named(memory, rest)) is not None:
-        if (so := before(memory, first)) is not None:
+        if (so := before(memory, first)) is not None and not (re.search(r" (?:that|who|tired) ", got.one) and any(cased(memory, (w,)) is not None for w in words[1:-1])):  # 한적한 시골 마을에서 길을 잃은 여행자: the village is quiet
             if got.one == "something":  # 반짝이는 무언가
                 return Thing(f"something {so}", f"something {so}")
             the, only = ("the ", got.one[4:]) if got.one.startswith("the ") else ("", "")  # 어두운 숲: the dark forest
@@ -566,7 +568,7 @@ def described(memory: Memory, said: str) -> Thing | None:
     head = named(memory, " ".join(words[n:])) if n else None  # 물을 아끼는 욕실 용품
     does_it = clause(memory, tuple(words[:n]), OF) if head is not None else None
     if does_it is not None and does_it.who is not None and not does_it.mood and any(w.endswith(("이", "가")) for w in words[: n - 1]) and (does_it.who.folk or does_it.verb in taking() or does_it.who.words and memory.cat[does_it.who.words[0]] == PERSON or lying(memory, does_it.who, words[n - 1])):  # 내가 그린 그림: any picture
-        return replace(head, several=head.several or does_it.who.folk)
+        return replace(head, several=head.several or does_it.who.folk) if " ".join(words[n:]) not in SAYS_WHICH else None  # 지구가 도는 방향: not any
     if does_it is not None and does_it.who is None and (does_it.sure >= 1 or does_it.sure >= 0 and does_it.verb in taking() and any(p.case == "을" for p in does_it.parts)):  # 말을 더듬는 사람
         lives = head.folk or bool(head.words) and speak.living(memory, memory.texts[head.words[0]])
         does_so, done_so = (memory.deeds(kind, does_it.act.split(" ")[0]).get(memory.texts[head.words[0]] if head.words else "", 0.0) for kind in ("doer", "taker"))
@@ -883,6 +885,8 @@ def put(memory: Memory, given: tuple[Part, ...], verb: str, way: str, seen: bool
         return None
     if verb == "있다" and any(p.where == "at" for p in given):  # 나를 보고 있다: looks at me
         return None
+    if verb == "듣다" and any(p.case == "이" and p.thing is not None and not p.thing.folk and not (p.thing.words and speak.living(memory, memory.texts[p.thing.words[0]])) for p in given) and not any(p.case == "을" for p in given):  # 멍이 들었다: that is 들다
+        return None
     mood = "never" if any(p.said == "안" for p in given) else "cannot" if any(p.said == "못" for p in given) else ""
     nobody, every = any(p.said in NOBODY and p.said != "아무것도" for p in given), any(p.said in ("모두", "전부", "다", "모조리") for p in given)
     left_out = sum(p.lost for p in given)
@@ -891,7 +895,7 @@ def put(memory: Memory, given: tuple[Part, ...], verb: str, way: str, seen: bool
     if does_it is None and about is not None and about.said.endswith("만") and about.thing and verb in {*taking(), "하다"} and not about.thing.folk \
             and not (about.thing.words and speak.living(memory, memory.texts[about.thing.words[0]])):  # 라면만 먹다: noodles eat nothing
         given, about = tuple(replace(p, case="을") if p is about else p for p in given), None
-    if does_it is not None and verb in FALLS and (what := fallen(memory, does_it, given)) is not None:  # 파인애플 비가 내리다
+    if does_it is not None and verb in FALLS and (what := fallen(memory, does_it, given, verb)) is not None:  # 파인애플 비가 내리다
         return 3.0 - left_out, Clause(Thing("it", "it"), f"rain {what.more}", " ".join([*(p.said for p in given), verb]), verb, given, mood, nobody, sure=3.0 - left_out)
     if does_it is not None and (mishap := table()["befalls"].get(f"{does_it.said} {verb}")) and (at := next((p for p in given if p is not does_it and p.thing and (p.case in ("에", "에서", "에게", "은") or p.where == "on")), None)):  # 창문에 김이 서리다
         others = tuple(p for p in given if p is not does_it and p is not at)
@@ -928,7 +932,8 @@ def put(memory: Memory, given: tuple[Part, ...], verb: str, way: str, seen: bool
     if verb == "열리다" and act.startswith("open") and does_it is not None and does_it.thing and does_it.thing.words and memory.cat[does_it.thing.words[0]] in (FOOD, PLANT):  # 앵두가 열리다: that is on a tree
         act = "grow" + act[4:]
     act = re.sub(r"^(rain|snow) (?:in|from) the sky\b", r"\1", act)
-    act = re.sub(r"^(fall|drop|come down|pour)( down)? in the sky\b", r"\1\2 from the sky", act)
+    act = re.sub(r"^(blossom|bloom|smile|laugh)\b(.*) wide$", r"\1\2", act)  # 활짝 피다
+    act = re.sub(r"^((?:fall|drop|come down|pour)(?: down)?\b.*) in the sky\b", r"\1 from the sky", re.sub(r"^(fall|drop|come down|pour)( down)? in the sky\b", r"\1\2 from the sky", act))
     thing = Thing("it", "it") if act.split(" ")[0] in ("rain", "snow") else fitting(memory, who.thing, act) if who else None
     if thing is not None and every and not thing.folk:
         thing = replace(thing, several=True, every=True)
@@ -945,9 +950,9 @@ def coloured(memory: Memory, said: str) -> tuple[str, str] | None:
     return None
 
 
-def fallen(memory: Memory, falls: Part, given: tuple[Part, ...]) -> Thing | None:
+def fallen(memory: Memory, falls: Part, given: tuple[Part, ...], verb: str) -> Thing | None:
     """What it rains there that is no rain: 초콜릿 비가 내리다, 꽃이 비처럼 내리다. A pink rain is a rain."""
-    if any(p.case == "처럼" and p.called in ("비", "눈") for p in given):
+    if any(p.case == "처럼" and p.called in ("비", "눈") for p in given) or falls.called not in ("비", "눈", "소나기", "폭우", "장대비", "햇빛", "햇살", "우박", "달빛", "별빛") and verb == "쏟아지다" and any(re.match(r"하늘(?:에서|에서는|로부터)?$", p.said) for p in given):  # 하늘에서 별똥별이 쏟아지다
         return falls.thing
     m = re.fullmatch(r"(\S+) 비", falls.called)
     return named(memory, m[1]) if m and m[1] not in table()["is"] and before(memory, m[1]) is None and m[1] not in table()["when"] else None
@@ -1153,6 +1158,7 @@ def spaced(memory: Memory, text: str) -> str:
     text = re.sub(r"(?<=[가-힣])의 ?관(?=(?:한|해서?|하여) )", "에 관", text)  # 봄의 관한 시
     text = re.sub(r"(?<=[가-힣]{2})(?=방법(?:$|[은이을를도 ?.!]))", " ", text)
     text = re.sub(r"([가-힣]+다) ?보면(?= )", lambda m: f"{inflect(m[1], '을')} 때" if verb_known(memory, m[1]) else m[0], text)  # 공부하다 보면
+    text = re.sub(r"^((?:\S+ ){0,2}?\S*(?:소음|냄새|먼지|벌레|모기|습기|곰팡이|얼룩|잡초))(?:을|를)?(?: 문제)?(?:을|를)?,? 어떻게 (?:하면 )?(?:해결|없애|없앨|줄이|줄일|제거)\S*(?: (?:좋|될|수)\S*(?: 있\S*)?)?$", lambda m: f"{particle(m[1], '을')} 없애는 방법", text)  # 이웃집 소음 어떻게 해결할까: a purpose
     out = []
     for word in text.split():
         said = re.sub(r"^[^가-힣]+|[^가-힣]+$", "", word)
@@ -1192,6 +1198,12 @@ def tidy(text: str) -> str:
     """Without what one says before one asks, and with the whole forms that people leave out: 이걸, 아침엔."""
     text = SPEAKS_UP.sub("", CALLS.sub("", " ".join(re.sub(r"[\"'“”‘’`]", "", text).split())))
     text = AS_IF.sub("", text)
+    text = re.sub(r"(?<!\S)(?:내가|제가|우리가|나는|저는) (?=(?:[^\s,.?!]+ ){1,3}길에,? (?:\S+ )*?\S+[이가] )", "", text)  # 내가 집에 가는 길에 별이 떨어졌다: that is not me
+    text = re.sub(r"(\S+)[이가] (비|눈)[가이] 되어 (?=내|쏟아|떨어)", lambda m: f"{m[1]} {particle(m[2], '이')} ", text)  # 물고기가 비가 되어 내렸다
+    text = re.sub(r"(?<!\S)혹시 (?=왜 )", "", text)
+    text = re.sub(r"(?<=[가-힣][는던] )길, (?=\S)", "길에 ", text)  # 학교에서 돌아오는 길, 상자를 발견했다
+    text = re.sub(r"(?<!\S)무엇을 (?=\S+고 있(?:었|다|어)[^?]*$)", "무언가를 ", text)
+    text = re.sub(r"(?<!\S)왜 (?:그런|이런|그렇게) (?:(?:이상한|신기한|엉뚱한|희한한|특이한|묘한) )?(?:행동|짓|일|말|장난)[을를]? (?:한|했을|하는|할|한 걸|했던)[^?]*\??$", "왜 그랬을까?", text)
     text = re.sub(r"(?<=[가-힣])(엔|에선)(?=[ ,])", lambda m: {"엔": "에는", "에선": "에서는"}[m[1]], text)  # 아침엔
     text = re.sub(r"(?:무언가|뭔가|무엇인가) (?=\S+한 (?!것|거|게|걸))", "", text)  # 뭔가 이상한 소리
     text = re.sub(r"(누군가|무언가|뭔가)(?= (?:(?:[^\s,.]+ ){0,2}[^\s,.]*(?:다|[어아]|요|지|네)(?:[.!]|$)|\S+[을를에] (?:\S+ ){0,2}?(?:것|거) 같))", lambda m: particle(m[1], "이"), text)  # 누군가 들어왔지
@@ -1221,7 +1233,7 @@ def read(memory: Memory, kind: str, text: str) -> Heard | None:
         en, said = (supposed(memory, text) if kind == "whatif" else odd(memory, text) if kind == "why" else None) or (None, None)
     if en is None:
         return None
-    en = next_door(text, en)
+    en = re.sub(r"\bon (the|a|my|your) (?=(?:\w+ )?(?:bus stop|station|crossing|entrance|gate)\b)", r"at \1 ", next_door(text, en))
     if said:
         so = said.act.startswith("be ") and not AT.match(said.act) and adjective(memory, said.verb)
         ko = SUDDENLY.sub("", f"{said.ko.removesuffix(said.verb)}{inflect(said.verb, '아')}지다" if so else said.ko)  # what one does who is small is to become so
@@ -1318,6 +1330,13 @@ def supposed(memory: Memory, text: str) -> tuple[str, Clause | None] | None:
     text = re.sub(r"^(?:.* )??(공짜|무료)로 (\S+?)(?:을|를)? (?:준|나눠 ?준|받는|받을 수 있|먹을 수 있|쓸 수 있|빌려 ?준)다면", lambda m: f"{particle(m[2], '이')} {m[1]}라면", text)
     text = re.sub(r"(공짜|무료)(?:가|로) (?:된|바뀐|변한|제공된)다면", r"\1라면", text)
     text = re.sub(r"([이가]) 없는 세상(?:이라면|에 산다면|이 온다면|이 된다면)", r"\1 없다면", text)
+    if m := LIVES_THERE.match(text):  # 우리가 시간이 거꾸로 흐르는 세상에 살고 있다면
+        text = next((f"{m[1]} {inflect(verb, end)}" for form, end in (("는", "ㄴ다면"), ("은", "다면")) for verb in stems(m[2], form) if verb_known(memory, verb) and bool(rows(memory, verb, "형용사")) == (form == "은")), text)
+    if re.match(r"(?:오늘|지금|내일|올해|이번 해)[이은가]? .*(?:후|뒤|전|년대|세기)(?:이)?라면", text):  # 오늘이 100년 후라면: no time that the thinker can say
+        return None
+    if re.search(r"(?<!\S)눈 대신(?:에)? .*(?:쌓|내리|내린|녹|떨어)", text):  # 눈 대신 모래가 쌓인다면
+        got = supposed(memory, re.sub(r"(?<!\S)눈 대신(?:에)? ", "", text))
+        return None if got is None else (f"{got[0].rstrip('?')} instead of snow?", got[1])
     text = ABLE.sub(lambda m: next((f"{inflect(verb, '을')} 수 있다면" for verb in stems(m[1], "는") if verb_known(memory, verb)), m[0]), text)  # 하늘을 나는 능력을 갖게 된다면
     if m := WORLD.match(text):  # 모래가 내리는 세상
         text = next((f"{m[1]} {inflect(verb, end)}" for form, end in (("는", "ㄴ다면"), ("은", "다면")) for verb in stems(m[2], form) if verb in ("있다", "없다") or verb_known(memory, verb) and bool(rows(memory, verb, "형용사")) is (form == "은")), text)
@@ -1393,6 +1412,8 @@ def whether(memory: Memory, words: tuple[str, ...]) -> tuple[str, Clause | None]
         last = None
     if last and (many_ := counted(memory, words, last[1])):
         return f"there were {many_}", None
+    if last and len(words) > 2 and (both := f"{words[-2]} {last[1]}") in table()["who"] and (given := tuple(p for p in first(memory, words[:-2]) if p.thing)):  # 내가 투명 인간이라면
+        return somebody_else(given[0].thing, thing := named(memory, both)) or f"{general(given[0].thing)} were {thing.more}", None
     if last and (given := tuple(p for p in first(memory, words[:-1]) if p.thing)):
         so_called = last[1] + "이" if words[-1].startswith(last[1] + "이") and last[1] + "이" in nouns(memory) else last[1]  # 고양이라면: a cat, and not 고양
         thing = named(memory, so_called) if so_called not in table()["is"] else None
@@ -1486,7 +1507,7 @@ def there(memory: Memory, words: tuple[str, ...], verb: str) -> str | None:
     if verb in FALLS and after is not None:
         given = first(memory, words[after:])
         falls = next((p for p in given if p.case == "이"), None)
-        what = (falls and fallen(memory, falls, given)) or (given[-1].thing if given else None)
+        what = (falls and fallen(memory, falls, given, verb)) or (given[-1].thing if given else None)
         return f"it rained {what.more}" if what else None
     if (its := changes(words, verb)) and (whose := next((p.thing for p in first(memory, words[:-1]) if p.thing and p.case in ("이", "은")), None)):
         return f"{general(whose)} changed {its}"
@@ -1701,6 +1722,7 @@ def aimed(memory: Memory, text: str) -> tuple[str, str, Clause | None] | None:
     """The purpose in English and in the Korean words it was asked in: "공원의 쓰레기를 줄이는 방법" is "reduce the litter in the park". Where
     somebody is to do something, that, too. What is told before the question only says why it is asked, and counts where the question
     alone says too little."""
+    text = re.sub(r"([가-힣]+는|[가-힣]+) 시간이 (?=(?:(?:너무|정말|자꾸) )*(?:오래|많이|너무) 걸)", lambda m: f"{m[1]} 데 시간이 " if m[1].endswith("는") else f"{m[1]}하는 데 시간이 " if verb_known(memory, m[1] + "하다") else m[0], text)  # 충전 시간이 오래 걸려요
     if (m := TAKES_LONG.search(text)) and (verb := next((v for form in ("을", "는") for v in stems(m[2], form) if verb_known(memory, v)), None)) \
             and (got := purpose(memory, tuple(f"{m[1]}더 빨리 {inflect(verb, '는')}".split()), ("는",))):  # 서류를 번역할 때 시간이 너무 오래 걸려요
         return got
@@ -1995,6 +2017,8 @@ def purpose(memory: Memory, words: tuple[str, ...], endings: tuple[str, ...]) ->
     if said_.mood in ("never", "cannot"):
         return f"stop {who} from {doing(said_.act)}", as_("지") + " 않게 하다", said_
     alive = said_.who is None or said_.who.folk or bool(said_.who.words) and speak.living(memory, memory.texts[said_.who.words[0]])
+    if not alive and said_.verb in taking() and " " in said_.act and said_.who.words and memory.cat[said_.who.words[0]] in (TIME, ACT):  # 충전 시간이 오래 걸려요. 더 빠르게 충전할 방법: the time charges nothing
+        return said_.act, f"{' '.join(words[words.index(said_.parts[0].said.split(' ')[0]) if said_.parts and said_.parts[0].said.split(' ')[0] in words else 0: -n])} {inflect(said_.verb, '다')}".strip(), None
     return f"help {who} {said_.act}", as_("게") + (" 돕다" if alive else " 하다"), said_
 
 
@@ -2079,8 +2103,9 @@ def set_in(memory: Memory, sentence: str) -> str | None:
 SEASONS = {"봄": "spring", "늦봄": "late spring", "초여름": "early summer", "여름": "summer", "한여름": "midsummer", "늦여름": "late summer", "초가을": "early autumn", "가을": "autumn", "늦가을": "late autumn", "초겨울": "early winter",
            "겨울": "winter", "한겨울": "midwinter", "주말": "weekend", "크리스마스": "Christmas", "월요일": "Monday", "화요일": "Tuesday", "수요일": "Wednesday", "목요일": "Thursday", "금요일": "Friday", "토요일": "Saturday", "일요일": "Sunday"}
 HOURS = {"이른 아침": "early morning", "늦은 밤": "late night", "깊은 밤": "late night", "한밤중": "midnight", "아침": "morning", "점심": "noon", "오후": "afternoon", "저녁": "evening", "밤": "night", "새벽": "early morning", "날": "day"}
-WEATHER = {"비": "rainy", "눈": "snowy", "바람": "windy", "안개": "foggy"}
-WHEN_IT_WAS = re.compile(rf"^(?:어느 |그 |오늘은 |한 )?(?:(?P<sky>비|눈|바람|안개)(?:가|이)? (?:\S+ )?(?:오는|오던|내리는|내리던|쏟아지는|쏟아지던|퍼붓는|몰아치는|휘몰아치는|부는|불던|낀|자욱한) |(?P<how>\S+[은는한운]) )?(?P<year>{'|'.join(sorted(SEASONS, key=len, reverse=True))})?"
+WEATHER = {"비": "rainy", "눈": "snowy", "바람": "windy", "안개": "foggy", "햇살": "sunny", "햇볕": "sunny", "햇빛": "sunny"}
+WEATHER |= {f"{when}{what}": how for what, how in tuple(WEATHER.items())[:3] for when in ("봄", "여름", "가을", "겨울", "찬", "이슬", "장대", "보슬", "부슬", "함박", "첫")} | {"소나기": "rainy", "폭우": "rainy", "폭설": "snowy"}
+WHEN_IT_WAS = re.compile(rf"^(?:어느 |그 |오늘은 |한 )?(?:(?P<sky>{'|'.join(sorted(WEATHER, key=len, reverse=True))})(?:가|이)? (?:\S+ )?(?:따사로운|따스한|따뜻한|눈부신|쨍쨍한|반짝이는|비치는|오는|오던|내리는|내리던|쏟아지는|쏟아지던|퍼붓는|몰아치는|휘몰아치는|부는|불던|낀|자욱한) |(?P<how>\S+[은는한운]) )?(?:어느 |어떤 |한 )?(?P<year>{'|'.join(sorted(SEASONS, key=len, reverse=True))})?"
                          rf" ?(?:날 )?(?P<hour>{'|'.join(sorted(HOURS, key=len, reverse=True))})?(?:에|에는)?(?:, ?| (?=\S+ \S+ \S+))")
 
 

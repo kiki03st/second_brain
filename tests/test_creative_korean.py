@@ -294,6 +294,10 @@ def test_a_question_keeps_the_words_it_was_asked_in(memory):
     ("next", "내 옆에 있던 고양이가 일어났다.", "A cat next to me woke up. Suddenly"), ("why", "아무도 성 근처에 가지 않아요. 왜일까요?", "Nobody goes near castles."),
     ("why", "우산은 왜 밤에 색이 변하나요?", "The umbrella changed color."), ("whatif", "고양이들이 색깔이 바뀐다면?", "What if cats changed color?"), 
     ("why", "까마귀가 왕을 따라 걸었어. 왜 그럴까?", "The crow walked behind the king."), ("whatif", "강을 따라 걷는다면?", "What if people walked along rivers?"),
+    ("whatif", "시간이 거꾸로 흐르는 세상에 살고 있다면?", "What if time ran backwards?"), ("whatif", "내가 투명 인간이라면?", "What if I were an invisible man?"), ("why", "혹시 왜 고양이가 울었을까?", "The cat cried."),
+    ("whatif", "하늘에서 눈 대신 초콜릿이 내린다면?", "What if it rained chocolate instead of snow?"), ("next", "왕이 버스 정류장에 서 있었다.", "A king was standing at the bus stop. Suddenly"),
+    ("next", "왕은 성에서 돌아오는 길, 우산을 발견했다.", "The king found the umbrella on the way back from the castle. Suddenly"), ("improve", "텐트를 접는 시간이 너무 오래 걸려요. 더 빨리 접는 방법", "fold tents faster"),
+    ("next", "고양이가 성에 앉아 무엇을 찾고 있었어.", "A cat sat on the castle. The cat was looking for something. Suddenly"),
 ])
 def test_a_question_may_be_asked_in_many_ways(memory, kind, asked, english):
     assert (heard := hear.read(memory, kind, asked)) and heard.text == english
@@ -552,6 +556,7 @@ def test_it_is_told_that_no_life_should_hang_on_an_idea(create):
 @pytest.mark.parametrize("text, spaced", [
     ("비가 올때 우산을 펴는방법", "비가 올 때 우산을 펴는 방법"), ("고양이가 안웃는데 왜일까?", "고양이가 안 웃는데 왜일까?"), ("고양이가 날수 있다면?", "고양이가 날 수 있다면?"),
     ("어떤게 좋을까", "어떤 게 좋을까"), ("숨쉴때 웃는다", "숨 쉴 때 웃는다"), ("더 좋은걸까?", "더 좋은 걸까?"), ("봄의 관한 시를 써 줘", "봄에 관한 시를 써 줘"),
+    ("이웃집 소음 어떻게 해결할까?", "이웃집 소음을 없애는 방법"), ("방 안의 습기를 어떻게 하면 줄일 수 있을까?", "방 안의 습기를 없애는 방법"),
     ("우산이 안개 속에 있다", "우산이 안개 속에 있다"), ("고양이가 날지 못한다면", "고양이가 날지 못한다면"), ("안경을 잘 닦는 방법", "안경을 잘 닦는 방법"), ("못난이 인형이 웃었다", "못난이 인형이 웃었다"),
 ])
 def test_blanks_that_people_leave_out_are_put_back(memory, text, spaced):
@@ -710,3 +715,10 @@ def test_a_thing_is_like_another_or_somebody_s(memory, said, english):
 def test_things_are_noticed_by_the_window(memory):
     at = hear.cased(memory, ("창가에",))  # the small world knows no window
     assert at is None or at.where == "by"
+
+
+@pytest.mark.parametrize("asked, day", [
+    ("햇살이 따사로운 어느 날, 왕이 웃었다", "It was a sunny day."), ("가을바람이 솔솔 부는 어느 날, 왕이 웃었다", "It was a windy day."), ("봄비가 내리는 아침, 왕이 웃었다", "It was a rainy morning."),
+])
+def test_what_day_it_was_is_told_of_the_weather(memory, asked, day):
+    assert hear.when_it_was(memory, asked) == (day, "왕이 웃었다")

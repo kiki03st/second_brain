@@ -1336,6 +1336,12 @@ def test_a_second_answer_in_the_same_form_has_to_make_more_sense(world, monkeypa
     assert set(said(2.0, 1.9, 1.7)) == {"a hill", "my teapot"} and set(said(2.0, 1.9, 0.6)) == {"a hill", "the king"}  # who is no worse in another form comes first
 
 
+def test_every_further_answer_in_the_same_form_has_to_make_yet_more_sense(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("nick", "sense"): {"": 0.7}, ("nick", "worth"): {"": 60.0}})  # .67 for all
+    asked = lambda *ways: len(phrases.imagine(world, "nick", [Made(f"Sir {name}", way, (), 1.0) for name, way in zip(("Howls", "Whispers", "Folds", "Opens", "Glows", "Flows"), ways)], think.IDEAL["nick"], enough=6))
+    assert asked("a", "b", "c", "d", "e", "f") == 6 and asked(*"aaaaaa") == 3 and asked(*"aaaabb") == 5
+
+
 def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {})
     made_ = [Made("nobody would open umbrellas any more", "f", (), 1.0), Made("nobody would ride bicycles any more", "f", (), 1.0), Made("the moon would howl", "g", (), 1.0)]

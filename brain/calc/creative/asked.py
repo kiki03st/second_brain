@@ -47,6 +47,10 @@ def settled(text: str) -> str:
     """A Korean question about what a thing would do for, as the ways of `asked.toml` put it. What is named first and then pointed at is
     said once (주전자: 이 주전자로, 선풍기, 이걸로), and "how" is left out where somebody asks whether it can be used so."""
     case = {"을": "을", "를": "을", "으로": "으로", "로": "으로", "은": "은", "는": "은"}
+    text = re.sub(r"(?<!\S)그 ?때(?:에|는)?,? (?=\S)", "그때 ", text)
+    text = re.sub(r"(?<!\S)나무 가지(?=[^가-힣]|[가를로의는에])", "나뭇가지", text)
+    text = re.sub(r"(?<=[, ])혹시 (?=.*(?:쓸|쓰|써|사용|활용|이용))", "", text)
+    text = re.sub(r"^(?:[^,.?!]+ )?(\S+), (?:이건|이것은|이거는|그건) (?=.*(?:쓸|쓰|써|사용|활용|이용))", lambda m: f"{particle(m[1], '을')} ", text)  # 주전자, 이건 장난감처럼 쓸 수 있을까
     text = re.sub(r"^[^?]+[.!] (?:이|그) (\S+?(?:을|를|으로|로) .*" + SERVES + " 수)", r"\1", text)  # 정문은 출입구입니다. 이 정문을 어떻게 쓸
     text = re.sub(r"^(\S+(?: \S+)?)[,:] (?:혹시 )?(?:(?:이|그|저|이런) )?(\S+?)(을|를|으로|로|은|는) (?=\S)", lambda m: f"{particle(m[1], case[m[3]])} " if m[1].endswith(m[2]) else m[0], text)
     text = re.sub(r"^([^\s,:]+(?: [^\s,:]+)?)[,:] (?:혹시 )?(?:이걸|그걸|이것|그것|이거|그거)(으로|로|을|를)? (?=\S)", lambda m: f"{particle(m[1], case[m[2] or '을'])} ", text)

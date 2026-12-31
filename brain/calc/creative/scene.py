@@ -36,15 +36,16 @@ NOT_SO = re.compile(r"\b(?:does not|doesn't|do not|don't|did not|didn't|never|wi
 WHEN_SO = re.compile(r"(?: (?:today|tonight|tomorrow|now|soon|again)| (?:this|next|every|on|by) (?:day|week|weekend|month|year|morning|evening|afternoon|night|summer|winter|spring|fall|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)"
                      r"| in the (?:morning|evening|afternoon))+$", re.I)  # "give a speech tomorrow"
 OF_IT = r"(?:the |a |an |any |your |my |our |his |her |their |some |enough |own |right |proper |only |last |old |new |little |more )*"
+OF_THAT = rf"(?:(?P<first>[a-z]+(?: [a-z]+)?) (?:in|on|of|at|from|under|behind|near|outside|inside) {OF_IT})?"  # "the elevator in your building is broken": it is the elevator
 MISSING = [re.compile(way, re.I) for way in (
     rf"\bwithout (?:using |having )?{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)", rf"\b(?:forgot|forget|forgotten|lost|misplaced|lack|lacks|miss|left) {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
     rf"\b(?:have|has|had|got|there (?:is|are|was|were)|is|are) no (?:more )?{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)", rf"\b(?:do not|don't|does not|doesn't|did not|didn't|cannot|can't|could not|couldn't) (?:have|find|get|own|afford|bring|see) {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
     rf"\b(?:run|ran|is|are|be) out of {OF_IT}(?P<what>[a-z]+(?: [a-z]+)?)",
-    rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:is|are|was|were|has|have|got|gets|suddenly|just|has just|have just)(?: \w+)? ?(?:broken|broke|missing|gone|lost|stolen|empty|torn|dead|flat|out of order|disappeared|vanished|died|failed|closed|stopped working)\b",
-    rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:broke|breaks|doesn't work|does not work|won't start|isn't working|is not working|stopped working|died|ran out|tore|went out)\b",
+    rf"\b{OF_IT}{OF_THAT}(?P<what>[a-z]+(?: [a-z]+)?) (?:is|are|was|were|has|have|got|gets|suddenly|just|has just|have just)(?: \w+)? ?(?:broken|broke|missing|gone|lost|stolen|empty|torn|dead|flat|out of order|disappeared|vanished|died|failed|closed|stopped working)\b",
+    rf"\b{OF_IT}{OF_THAT}(?P<what>[a-z]+(?: [a-z]+)?) (?:broke|breaks|doesn't work|does not work|won't start|isn't working|is not working|stopped working|died|ran out|tore|went out)\b",
     r"\b(?:need|needs|needed|craves?|would like) (?!to\b)(?:some |a |an |my |his |her |their |your |the |more |a new |hot |cold |fresh |clean )*(?P<what>[a-z]+(?: [a-z]+)?)",
 )]
-IDLE = re.compile(rf"\b{OF_IT}(?P<what>[a-z]+(?: [a-z]+)?) (?:won't|doesn't|does not|will not|isn't|is not|aren't|are not|can't|cannot|refuses to)(?: \w+ly)? (?:start|turn on|work|open|print|charge|heat|boil|cool|run|[a-z]+ing)\b", re.I)  # a machine that does not do what it is for
+IDLE = re.compile(rf"\b{OF_IT}{OF_THAT}(?P<what>[a-z]+(?: [a-z]+)?) (?:won't|doesn't|does not|will not|isn't|is not|aren't|are not|can't|cannot|refuses to)(?: \w+ly)? (?:start|turn on|work|open|print|charge|heat|boil|cool|run|[a-z]+ing)\b", re.I)  # a machine that does not do what it is for
 NOT = frozenset("not no never without cannot nobody nothing hardly neither nor".split())
 ALWAYS = frozenset("always never often keeps constantly every sometimes frequently usually".split())
 PAUSES = tuple(f"{w} breaks" for w in "lunch coffee tea smoke spring summer winter school bathroom commercial".split())  # nothing is broken
@@ -153,13 +154,15 @@ def absent(memory: Memory, text: str) -> tuple[int, ...]:
     out = []
     for way in (*MISSING, IDLE):
         for m in way.finditer(text):
-            words = m["what"].lower().split()
-            if words[-1] in ("it", "he", "she", "they", "you", "i", "we", "there") or m[0].lower().endswith(PAUSES):  # "in the morning it is gone"
+            if m["what"].lower().split()[-1] in ("it", "he", "she", "they", "you", "i", "we", "there") or m[0].lower().endswith(PAUSES):  # "in the morning it is gone"
                 continue
-            pair = memory.find(" ".join(words)) if len(words) > 1 else None
-            i = pair if pair is not None and memory.noun[pair] > 0.5 else next((i for w in (words if len(words) == 1 or words[1] in GRAMMAR else words[::-1]) if w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5), None)
-            if i is not None and memory.conc[i] > 2.5 and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID and (way is not IDLE or memory.cat[i] == ARTIFACT):
-                out.append(i)
+            for what in filter(None, (m.groupdict().get("first"), m["what"])):
+                words = what.lower().split()
+                pair = memory.find(" ".join(words)) if len(words) > 1 else None
+                i = pair if pair is not None and memory.noun[pair] > 0.5 else next((i for w in (words if len(words) == 1 or words[1] in GRAMMAR else words[::-1]) if w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.5), None)
+                if i is not None and memory.conc[i] > 2.5 and memory.cat[i] not in (PERSON, TIME) and memory.texts[i] not in UNSAID and (way is not IDLE or memory.cat[i] == ARTIFACT):
+                    out.append(i)
+                    break
     return tuple(dict.fromkeys(out))
 
 
