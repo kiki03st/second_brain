@@ -70,7 +70,10 @@ def readings(text: str) -> Iterator[tuple[str, list[str]]]:
     text = THESE.sub("", FIRST_WORDS.sub("", text))
     text = settled(text) if re.search("[가-힣]", text) else text
     plain = text.rstrip("?!.: " + AROUND) if not re.search(r"(?:\.\.\.|…)$", text) else text
+    asks = re.search(r"\?[" + re.escape(AROUND) + r"\s]*$", text) is not None
     for kind, way in WAYS:
+        if asks and r"|\?" in way.pattern:  # for what is no question: 연필을 촛불 대신 켜 본 적 있어? begins no tale
+            continue
         if m := way.search(plain):
             got = m.groupdict()
             if got.get("list"):

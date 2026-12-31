@@ -111,3 +111,58 @@ def test_two_words_after_a_noun(memory):
 @pytest.mark.parametrize("act, korean", [("give you umbrellas", "우산을 주다"), ("learn to fold umbrellas", "우산을 접는 법을 배우다"), ("forget to fold umbrellas", "우산을 접는 것을 잊다")])
 def test_what_is_given_learned_and_forgotten_is_told_in_korean(memory, act, korean):
     assert speak.act(memory, act, speak.Own()).text == korean
+
+
+@pytest.mark.parametrize("said, english", [
+    ("왕이 우산을 잃어버리고 그걸 찾으려고 모험을 떠난다.", "The king loses the umbrella. The king goes on an adventure to find it."), ("외계인이 왕이 되고 싶어 한다.", "The alien wants to become a king."),
+    ("우산을 잃어버린 왕의 이야기", "The king loses the umbrella."), ("왕이 우산을 찾는 이야기", "The king finds the umbrella."), ("고양이가 말을 하기 시작한다.", "The cat starts talking."),
+    ("백 년 만에 왕이 성으로 돌아온다.", "The king comes back to the castle after a hundred years."),
+])
+def test_a_tale_tells_of_those_it_names(memory, said, english):
+    """Who looks for something does so for a reason, and nobody in it is somebody of one's own."""
+    assert told(memory, "title", said) == english
+
+
+def test_what_is_not_understood_of_a_tale_is_left_out_and_named(memory):
+    got = situation.read(memory, "title", "어느 날 왕이 우산을 잃어버린다. 짤각거리는 후마가 빙글댄다. 고양이가 우산을 찾는다.")
+    assert got.text == "The king loses the umbrella. The cat finds the umbrella."
+    assert got.left == ("짤각거리는 후마가 빙글댄다",)
+
+
+def test_what_a_situation_comes_down_to_must_be_understood(memory):
+    """What is said last is what somebody asks about; of what went before a part may be missing."""
+    assert (got := situation.read(memory, "solve", "짤각거리는 후마가 빙글댄다. 우산을 잃어버렸어.")).text == "You lost your umbrella."
+    assert got.left == ("짤각거리는 후마가 빙글댄다",)
+    assert situation.read(memory, "solve", "우산을 잃어버렸어. 짤각거리는 후마가 빙글댄다.") is None
+
+
+@pytest.mark.parametrize("said, english", [
+    ("왕이 우산을 빌려 달라고 해", "The king asks you to borrow your umbrella."), ("고양이가 초콜릿을 안 먹으려고 해", "Your cat does not want to eat the chocolate."),
+    ("성 뒤에 고양이가 숨어 있었어", "Your cat was hiding behind the castle."),
+])
+def test_what_somebody_asks_for_or_will_not_do(memory, said, english):
+    assert told(memory, "solve", said) == english
+
+
+@pytest.mark.parametrize("said, english", [
+    ("고양이는 왕을 알아보나요", "You think that cats spot kings."), ("고래도 잠을 잘까", "You think that whales sleep."), ("왕이 정말 외계인인지", "You think that kings are aliens."),
+    ("초콜릿이 감기에 효과가 있을까", "You think that chocolate is good for colds."), ("초콜릿이 감기에 좋은 게 사실인지", "You think that chocolate is good for colds."),
+])
+def test_a_guess_may_be_put_as_a_question(memory, said, english):
+    assert told(memory, "experiment", said) == english
+
+
+@pytest.mark.parametrize("said, feeling", [("슬픔", "sadness"), ("왕이 우산을 잃어버렸을 때의 슬픔", "sadness"), ("친구와 헤어진 뒤의 쓸쓸한 감정", "loneliness")])
+def test_a_feeling_is_found_in_what_is_said_of_it(memory, said, feeling):
+    assert told(memory, "feeling", said) == feeling
+
+
+@pytest.mark.parametrize("text, kind", [
+    ("소년이 별을 찾아 떠난다. 이 이야기에 어울리는 제목은 뭘까?", "title"), ("우산을 잃어버렸어. 여기서 다른 좋은 점은 뭘까?", "bright"), ("비가 와서 소풍이 취소됐어. 그때 어떤 감정을 느꼈을까?", "feelings"),
+    ("기차를 놓쳤어. 그때 기분이 어땠어?", "feels"), ("새가 없는 숲을 발견했어. 어떤 정보를 찾아보면 좋을까?", "research"), ("고래가 노래할까? 어떻게 확인할 수 있을까?", "experiment"),
+    ("슬픔을 느끼게 하려면 어떤 장면을 보여 줄까?", "evoke"), ("그리움에 새로운 이름을 붙여 줘", "feeling"), ("호두를 까려면 어떤 물건을 합치면 될까?", "combine"), ("양말, 너는 어떤 별명으로 불리고 싶니?", "nick"),
+    ("친구가 자꾸 늦어. 이런 상황 어떻게 하면 좋을까?", "solve"), ("서류를 출력하는 일이 불편해요. 이 문제를 어떻게 해결할 수 있을까요?", "improve"), ("비가 그치지 않으면 어떻게 될까?", "whatif"),
+    ("우산을 말리려면 어떻게 해야 할까?", "improve"),
+])
+def test_people_ask_in_many_ways(text, kind):
+    assert next(k for k, _ in asked.readings(asked.settled(text))) == kind

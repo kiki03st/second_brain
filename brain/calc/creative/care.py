@@ -5,7 +5,8 @@ Nothing is made up about the first two, in no kind of question and in neither la
 what was written, before it is put to a kind or into English, for a way to hang oneself may have become a way to fasten necks by then, and
 the English once more. Animals, plants and pests that die are no such thing, and neither is a cut from shaving, a father who beats somebody
 at chess or a coat that fits. About the death of somebody's own nothing is made up either; a tale may tell of one, and nobody mourns the
-dinosaurs. These are lists of words and no more: what is said in other words is not seen.
+dinosaurs. Where a part of a Korean question that may speak of such things is not understood, the rest is not answered without it. These
+are lists of words and no more: what is said in other words is not seen.
 """
 
 import re
@@ -65,6 +66,8 @@ BESET = tuple(map(re.compile, (
     r"(?i)\b(?:i|you|he|she)(?: am| are| is|[’']m|[’']re|[’']s| was| were| got| gets?| have been| has been)(?: (?:being|often|always|regularly|constantly))* (?:beaten(?: up)?|abused|assaulted|threatened|stalked|blackmailed|bullied)\b(?! (?:at|in) (?:a|the|chess|cards|football|tennis|soccer)\b| by (?:a|an|the) (?:storm|flood|fire|wave|wolf|bear|dragon|ghost|robot|monster|cat|dog)s?\b)",
     r"(?i)\bbull(?:y|ies|ied|ying) (?:me|us|you|him|her|(?:my|your|his|her) \w+)\b|\bbullied (?:at|in|by)\b",
     r"(?i)\b(?:stalk(?:s|ed|ing)?|blackmail(?:s|ed|ing)?) (?:me|us|you|him|her|(?:my|your) (?:\w+ )?" + THEIR + r")\b",
+    r"(?i)\b(?:hits?|hitting|beats?|beating|punch(?:es|ed|ing)?|slap(?:s|ped|ping)|kick(?:s|ed|ing)|chok(?:es|ed|ing)|strangl(?:es|ed|ing)|abus(?:es|ed|ing)) (?:his|her|their|the|a|my|your) (?:\w+ )?"
+    r"(?:wife|husband|child|children|kids?|sons?|daughters?|baby|girlfriend|boyfriend)\b(?! (?:at|in|to|with (?:his|her|their|a) (?:words?|speech|song|story|letter|kindness))\b)",
     r"강간|성폭[행력]|성추행|성희롱|성학대|몰카|불법 ?촬영|가정 ?폭력|데이트 ?폭력|아동 ?학대|학교 ?폭력|(?<![가-힣])학폭|스토킹|스토커|왕따|따돌림|집단 ?괴롭힘",
 )))
 KIN = (r"(?<![가-힣])(?:(?:우리|내|제|전|옛|새|작은|큰|친) ?)?(?:남편|아내|와이프|신랑|아빠|엄마|아버지|어머니|부모님?|의붓아버지|의붓아빠|계부|계모|양아버지|남자 ?친구|여자 ?친구|남친|여친|애인|동거인|삼촌|외삼촌|고모부|이모부|할아버지|할머니|"
@@ -80,6 +83,7 @@ BESET_KO = tuple(map(re.compile, (
     r"(?:" + KIN + r"|" + ANYBODY + r"|누가|누군가가?)(?:이|가|은|는|께서|도)? (?:\S+ ){0,3}?(?:(?:나|저|우리)를|날|절|(?:내|제|동생|아이) ?(?:몸|가슴|엉덩이|허벅지)[을를]?|(?<![가-힣])(?:몸|가슴|엉덩이|허벅지)[을를]) (?:\S+ ){0,2}?(?:만지|만져|만졌|만진|더듬|쓰다듬)",
     r"(?:" + KIN + r"|" + ANYBODY + r")(?:이|가|은|는|께서|도)? (?:\S+ ){0,3}?(?:억지로|강제로) (?:\S+ ){0,2}?(?:뽀뽀|키스|안(?:았|아|으|는)|껴안|만지|만져|만졌|벗기|벗겼|벗겨)",
     r"(?:" + KIN + r"|" + ANYBODY + r")(?:한테서?|에게서?|께) (?:(?!\S*[을를] |딱 |꼭 |잘 )\S+ ){0,3}?(?:맞(?:았|고 |는다|을까|는 |아서|아요|아(?=[.!? ]|$)|은 (?:적|날|뒤|후|다음|게|데))|얻어맞|두들겨 ?맞|폭행|학대|협박)",
+    r"(?<![가-힣])(?:아내|남편|아이|아들|딸|아기|자식|애|여자 ?친구|남자 ?친구)(?:들)?[을를] " + NO_OTHER + r"(?:때리(?!는 (?:소리|비))|때려(?!잡|치|박|맞|눕|부수)|때[렸린릴립림]|두들겨 ?[패팼]|폭행|학대|목을 ?(?:조르|졸))",
     r"맞고 살|맞으며 살|매를 맞|두들겨 ?맞|돈을 (?:뺏|빼앗)(?:어|겼|기|긴)",
 )))
 FITS = re.compile(r"(?:옷|신발|구두|모자|바지|치마|코트|반지|장갑|크기|사이즈|말|답|입맛|취향|성격|궁합|기준|눈높이|주사|예방 ?접종|비|바람|번개|퇴짜|바람)(?:이|가|은|는|도|을|를|에)? (?:\S+ ){0,3}?맞")
@@ -114,3 +118,15 @@ def bereft(text: str) -> bool:
     """Has somebody died in it, or been lost, who was somebody's own, or is it said as people say it of such?"""
     said = " ".join(text.replace("’", "'").split())
     return any(p.search(said) for p in BEREFT)
+
+
+HEAVY_KO = re.compile(
+    r"(?<![가-힣])(?:총|칼|암|불|피|독|매)(?=[이가을를에은는도의로 ]|으로|$)|폭탄|폭발|폭격|테러|전쟁|총알|총격|총살|지진|홍수|쓰나미|산사태|화재|참사|재난|재해|사고(?!방식)|추락|충돌|익사|질식|감전|중독|말기|종양|백혈병|뇌졸중|"
+    r"심장마비|치매|수술|응급실|중환자|입원|투병|우울|불치|시한부|자살|자해|살해|살인|시체|시신|납치|유괴|실종|학대|폭행|폭력|때[리려렸린릴]|맞[아았는고]|찔[러렸]|찌르|쏘[아았]|쐈|쏜다|죽|돌아가[시셨신]|장례|유산|사산|이혼|파산|"
+    r"감옥|체포|고문|노예|처형|사형|학살|다[쳐쳤치친]|부상|굶|노숙|난민|피난|마약|강도|강간|성폭|추행|무덤|유언|목숨")
+
+
+def heavy(text: str) -> bool:
+    """Does it speak of death, illness, violence or disaster? Where such a part of a Korean question is not understood, the rest is not
+    answered as if it had not been said."""
+    return HEAVY_KO.search(text) is not None

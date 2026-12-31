@@ -177,16 +177,19 @@ def inflect(verb: str, ending: str) -> str:
     return s + ending
 
 
+SHORT = {U: WO, O: WA, OE: WAE, AE: AE, E: E, I: YEO}  # what a vowel becomes that 어 or 아 joins
+
+
 def shortened(text: str) -> str:
-    """As one says it: 두었다 is 뒀다, 되었다 됐다, 하였다 했다."""
+    """As one says it: 두었다 is 뒀다, 되었다 됐다, 하였다 했다, 되어 돼, 주어 줘."""
     def one(m: re.Match[str]) -> str:
         first, vowel, final = parts(m[1])
-        if m[1] == "하" and m[2] == "였":
-            return "했"
-        into = {U: WO, O: WA, OE: WAE}.get(vowel) if final == NONE and m[2] in "었았" else None
-        return put(first, into, SS) if into is not None else m[0]
+        if m[1] == "하" and m[2] in "였여":
+            return "했" if m[2] == "였" else "해"
+        into = SHORT.get(vowel) if final == NONE and (m[2] in "었어" or m[2] in "았아" and vowel == O) else None
+        return put(first, into, SS if m[2] in "었았" else NONE) if into is not None else m[0]
 
-    return re.sub("([가-힣])([었았였])", one, text)
+    return re.sub("([가-힣])([었았였어아여])", one, text)
 
 
 OPENED = {A: (EU,), EO: (EU,), AE: (A, EO), YEO: (I,), WA: (O,), WO: (U,), WAE: (OE,)}  # what a vowel may have been before 아 or 어 joined it

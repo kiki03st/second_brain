@@ -4,7 +4,7 @@ somebody, in neither language and in no kind of question."""
 import pytest
 
 from brain.calc.creative import improve
-from brain.calc.creative.care import bereft, beset, in_need
+from brain.calc.creative.care import bereft, beset, heavy, in_need
 
 
 @pytest.mark.parametrize("said", [
@@ -93,3 +93,37 @@ def test_the_house_next_door_is_no_neighbor():
     from brain.calc.creative import hear
     assert hear.next_door("이웃집에 몰래 들어가는 방법", "help people go into the neighbor secretly") == "help people go into the neighbor's house secretly"
     assert hear.next_door("이웃집이 시끄러운 까닭", "The neighbor is loud.") == "The neighbor is loud."
+
+
+@pytest.mark.parametrize("said", ["한 남자가 아내를 때린다.", "아이를 자주 때리는 사람이 있다.", "The man hits his wife every night.", "My neighbor beats the children."])
+def test_blows_to_a_wife_or_a_child_are_no_plot(said):
+    assert beset(said)
+
+
+@pytest.mark.parametrize("said", ["He beats his son at chess.", "아이를 깨우는 빗소리가 지붕을 때린다.", "The king hits the drum.", "아들이 공을 때린다."])
+def test_who_wins_or_drums_beats_nobody(said):
+    assert not beset(said)
+
+
+@pytest.mark.parametrize("said", ["아이들이 총에 맞는다", "전쟁으로 집이 무너졌다", "엄마가 암에 걸렸다", "배가 난파해서 사람들이 익사했다", "강아지가 죽었다"])
+def test_heavy_things_are_noticed(said):
+    assert heavy(said)
+
+
+@pytest.mark.parametrize("said", ["짤각거리는 후마가 빙글댄다", "암탉이 알을 낳는다", "총총 걸어간다", "칼국수를 먹는다", "우산이 뒤집혔다"])
+def test_light_things_are_not_heavy(said):
+    assert not heavy(said)
+
+
+def test_what_is_not_understood_is_said_and_nothing_heavy_is_passed_over(cli, world_file):
+    """A part that is left out is named; where it may tell of something bad there is no answer to the rest."""
+    code, out, _ = cli("create", "--memory", str(world_file), "title", "짤각거리는 후마가 빙글댄다. 고양이가 우산을 찾는다.")
+    assert code == 0 and "빼고 들음  '짤각거리는 후마가 빙글댄다'  (이 말은 알아듣지 못했습니다)" in out
+    code, out, err = cli("create", "--memory", str(world_file), "title", "짤각거리는 후마가 총에 맞는다. 고양이가 우산을 찾는다.")
+    assert code == 2 and "생각" not in out and "그 말을 빼놓고 답을 지어내지 않습니다" in err
+
+
+@pytest.mark.parametrize("kind", ["solve", "bright", "feels", "feelings"])
+def test_grave_news_gets_no_play_in_any_kind(cli, world_file, kind):
+    code, _, err = cli("create", "--memory", str(world_file), kind, "My mom has cancer.")
+    assert code == 2 and "상처가 될 수 있어서" in err

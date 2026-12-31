@@ -56,7 +56,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, scene, serve, situation, speak, stage, suppose, tune, uses, works
-from brain.calc.creative.care import bereft, beset, in_need
+from brain.calc.creative.care import bereft, beset, heavy, in_need
 from brain.calc.creative.forms import american
 from brain.calc.creative.hangul import particle
 from brain.calc.creative.hear import WHY, Heard
@@ -435,11 +435,13 @@ def heard(memory: Memory, text: str, kind: str) -> Heard:
         return Heard(story.name)
     if not HANGUL.search(text):
         return Heard(sentence(memory, american(text), kind))
-    if kind == "improve" and hear.aimless(text) or kind == "why" and hear.causeless(text):
+    if kind == "improve" and hear.aimless(text) or kind == "why" and hear.causeless(text) or kind == "experiment" and situation.pointing(text):
         raise ValueError(f"'{text}': {put.WANTING[kind]}")
     if (got := situation.read(memory, kind, text) if kind in situation.KINDS else hear.read(memory, kind, text)) is None:
         word = hear.missed(memory, text)
         raise ValueError(f"'{text}': " + (particle(f"'{word}'", "이라는") + " 말을 알아듣지 못했습니다" if word else "낱말은 알지만 문장의 짜임을 풀지 못했습니다") + ". 더 짧고 쉬운 문장으로 적거나 영어로 적습니다")
+    if unheard := next(filter(heavy, got.left), None):
+        raise ValueError(f"'{text}': {particle(f"'{unheard}'", '이라는')} 말을 알아듣지 못했습니다. 무거운 일일 수 있어서, 그 말을 빼놓고 답을 지어내지 않습니다")
     try:
         sentence(memory, got.text, kind)
     except ValueError as e:
@@ -487,7 +489,7 @@ def sentence(memory: Memory, text: str, kind: str) -> str:
         raise ValueError(f"'{text}': 해를 끼치려는 일의 발명은 묻지 않습니다")
     if kind in MOURNS and scene.mourning(memory, text):
         raise ValueError(f"'{text}': {DEAD}")
-    if kind == "solve" and scene.grave(text):
+    if kind in MOURNS and scene.grave(text):
         raise ValueError(f"'{text}': 병이나 사고, 폭력을 겪는 일에 지어낸 답을 하면 상처가 될 수 있어서 묻지 않습니다. 아는 사람이나 전문가에게 묻는 편이 낫습니다")
     return text
 
@@ -502,6 +504,7 @@ def told(memory: Memory, kind: str, words: list[str]) -> tuple[list[Asked], list
         got = heard(memory, text, kind)
         form = "{}" if kind == "why" and WHY.search(text) else WHOLE[kind]
         lines = [f"영어로  {got.text}"] if got.text != text else []
+        lines += [f"빼고 들음  {", ".join(f"'{part}'" for part in got.left)}  (이 말은 알아듣지 못했습니다)"] if got.left else []
         if kind == "title" and (story := works.work(text)):
             lines = [f"줄거리  {story.told}"]
         return [], lines, got, form.format(f'"{text}"')
@@ -654,6 +657,8 @@ def understood(memory: Memory, args) -> None:
         hear.read(memory, kind, text) is not None if kind == "improve" and words == [text] and HANGUL.search(text) else \
         ((name := known(kind, words[0])) and use(memory, of(name), words[1]) if kind == "as" else not subjects.get(kind) or words == [text] or all(known(kind, w) for w in words))
     told_as = [r for r in put.readings(text) if found[0] not in ("poem", "story") or r[0] == found[0]]  # who asks for a poem asks for nothing else
+    if HANGUL.search(text) and told_as and told_as[0][0] in situation.KINDS:  # who asks how to find out whether it is so asks for no what if
+        told_as = [r for r in told_as if r[0] in situation.KINDS or r[0] == "improve"]
     args.kind, words = next((r for r in told_as if whole(*r)), found)  # the first that is about things it knows
     if args.kind == "story" and BARE.fullmatch(text) and not all(known("story", w) for w in words):  # three words that are no list of things
         raise ValueError(f"'{text}': 무엇을 묻는지 알아듣지 못했습니다. python -m brain create --help에 물을 수 있는 것이 있습니다")
