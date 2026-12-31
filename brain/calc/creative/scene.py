@@ -49,6 +49,7 @@ NOT = frozenset("not no never without cannot nobody nothing hardly neither nor".
 ALWAYS = frozenset("always never often keeps constantly every sometimes frequently usually".split())
 PAUSES = tuple(f"{w} breaks" for w in "lunch coffee tea smoke spring summer winter school bathroom commercial".split())  # nothing is broken
 STATE = frozenset("is are was were be been being am".split())
+ONES = frozenset("same only own first last next other wrong right".split())  # of such ones: "the same name", "the wrong turn"
 BEFORE_VERB = frozenset("i you he she they we to can could will would must should may might did does do".split())
 IN = frozenset("in on at under behind near inside above below between".split())  # "in its place lies a coin" tells of no deed
 YOU, THEY = frozenset(("you", "i", "we")), frozenset(("he", "she", "they"))
@@ -248,6 +249,10 @@ def deeds(memory: Memory, text: str, names: frozenset[str] = frozenset(), people
             if next((b for b in words[:k][::-1] if b not in SO_FAR), "") in STATE and not w.endswith("ing"):  # "they are dry", "it was stolen", "it is almost empty"
                 continue
             if verb is None or (name := memory.texts[verb]) in SAID or before in ("a", "an", "the", "its", "of", *OWN.values()) or before in EVERY and before not in ("all", "each", "for"):  # "the last train home"
+                continue
+            if w in ("except", "last") or k > 1 and words[k - 2] in ("a", "an") and w == name and w not in VERB and noun(memory, before) is not None:  # a traffic jam; a dog barks
+                continue
+            if k > 1 and words[k - 2] in ("a", "an", "the", *OWN.values()) and (before in ONES or (how := memory.find(before)) is not None and memory.noun[how] < 0.1 and memory.out("as", how) and not memory.deeds("doer", before)):  # "the same name"
                 continue
             is_verb = memory.noun[verb] < 0.6 or w in VERB or w != name and (w.endswith("ed") or w.endswith("ing")) or before in BEFORE_VERB
             if not is_verb or not (memory.deeds("feels", name) or memory.deeds("then", name) or memory.deeds("doer", name)) or any(b in NOT or b.endswith("n't") for b in words[:k]):

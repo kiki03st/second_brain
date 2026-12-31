@@ -141,10 +141,11 @@ def test_the_same_luck_makes_the_same_and_another_makes_other_things(world, kind
 def test_every_place_of_a_frame_is_filled_by_its_maker():
     places = {
         "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good"}, "solve_mishap": {"it", "small", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
-        "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "combine": {"a", "b"},
+        "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "solve_comfort": {"who", "do", "did", "mine", "doing", "treat", "being", "gift", "thing", "things"}, "solve_lost": {"who", "treat", "being", "gift", "thing", "things", "another"}, "combine": {"a", "b"},
         "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
         "experiment_one": {"one", "do", "doing", "trade", "being", "where", "treat"}, "experiment_is": {"one", "role", "a_role", "tool"},
-        "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being", "group"},
+        "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being", "group", "given"},
+        "experiment_look": {"who", "group", "given", "poured", "look", "again", "hang", "cond", "treat"},
         "experiment_can": {"who", "do", "doing", "many", "rival", "trade", "treat"}, "experiment_those": {"who", "do", "does", "are"},
         "research_fact": {"who", "do", "doing", "other", "trade"}, "research_thing": {"thing", "things", "a_thing", "trade"},
         "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
@@ -166,13 +167,29 @@ def test_what_is_missing_is_stood_in_for_and_who_makes_trouble_is_met(world):
     assert any("the nurse" in t and "honey" in t for t in said(got))
 
 
+def test_who_has_lost_something_is_comforted_and_not_talked_out_of_it(world, monkeypatch):
+    comfort, lost, people = ({way for way, _ in slots.frames(f"solve_{key}")} for key in ("comfort", "lost", "people"))
+    once = "The nurse folded your umbrella."
+    assert not (lost - comfort) & set(made(world, "solve", once)) and (people - comfort) & set(made(world, "solve", once))
+    monkeypatch.setattr(solve, "MISHAPS", frozenset(("fold",)))
+    assert (comfort - people) & set(got := made(world, "solve", once)) and not (people - comfort) & set(got) and not (lost - comfort) & set(got)
+    assert any("when you folded your umbrella yourself" in t for t in said(got))
+    monkeypatch.setattr(solve, "GONE", frozenset(("fold",)))
+    assert (lost - comfort) & set(made(world, "solve", once)) and (people - comfort) & set(made(world, "solve", "The nurse always folds your umbrella."))
+
+
 def test_two_things_serve_what_is_wanted_and_nothing_big_is_hung_or_tied(world):
     got = made(world, "combine")
     texts = said(got)
     assert any(t.startswith("a teapot") for t in texts) and not any("honey" in t for t in texts)
     assert combine.made(world, "keep the honey warm", random.Random(1)) and {m.parts[0] for m in combine.made(world, "keep the honey warm", random.Random(1))} == {m.parts[0] for m in combine.made(world, "warm the honey", random.Random(1))}
-    big = [m for way, some in got.items() if way not in (combine.LOOSE, combine.SAME) for m in some if stage.big(world, m.parts[0])]
+    big = [m for way, some in got.items() if way not in (*combine.LARGE, combine.SAME) for m in some if stage.big(world, m.parts[0]) or world.texts[m.parts[0]] in combine.BULKY]
     assert not big, big
+
+
+def test_what_cannot_be_moved_is_not_put_together_with_anything(world):
+    assert combine.handy(world, world.ids["candle"]) and not combine.handy(world, world.ids["castle"])
+    assert not any("castle" in t for cue in ("open a tent", "warm the honey", "steal an umbrella") for t in said(made(world, "combine", cue)))
 
 
 def test_a_title_is_written_as_titles_are(world):
@@ -198,6 +215,22 @@ def test_an_experiment_changes_what_the_guess_hangs_on(world):
     assert not any("somebodies" in t for t in said(got)) and all("cat" in m.text for m in got["film"])
     smells = made(world, "experiment", "You think that people sleep longer when the castle smells of honey.")
     assert any("the castle smells of honey" in m.text for way in ("coin", "half", "machine") for m in smells.get(way, ()))  # all of it is said, not "the castle honey"
+
+
+@pytest.mark.parametrize("claim, look, again, hang", [
+    ("cats howl more when they are happy", "how much cats howl", "how much they howl", "when they are happy"), ("kings sleep longer in a tent", "how long kings sleep", "how long they sleep", "in a tent"),
+    ("crows steal more umbrellas at night", "how many umbrellas crows steal", "how many umbrellas they steal", "at night"), ("elephants steal more honey when a king sleeps", "how much honey elephants steal", "how much honey they steal", "when a king sleeps"),
+    ("happy cats howl in the desert", "whether happy cats howl", "whether they howl", "in the desert"),
+])
+def test_what_shows_whether_a_guess_is_true_is_counted_or_measured(world, claim, look, again, hang):
+    assert study.outcome(world, claim) == (look, again, hang)
+    got = made(world, "experiment", f"You think that {claim}.")
+    assert got["a month"][0].text == f"write down for a month {look} {hang}, and {again} the rest of the time, and compare" and again in got["robot"][0].text
+
+
+def test_what_a_whole_kind_does_is_tried_like_what_it_can_do(world):
+    assert study.outcome(world, "cats open umbrellas") is None and study.as_able(world, "cats open umbrellas") == "cats can open umbrellas" and not study.as_able(world, "cats howl more when they are happy")
+    assert set(made(world, "experiment", "You think that cats open umbrellas.")) & {way for way, _ in study.CAN}
 
 
 @pytest.mark.parametrize("text, claim, who", [

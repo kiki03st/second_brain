@@ -17,7 +17,7 @@ from brain.calc.creative import korean, spin
 from brain.calc.creative.forms import DID, ONE, OVER, did, does, doing
 from brain.calc.creative.hangul import inflect, particle
 from brain.calc.creative.memory import MADE, PERSON, Memory
-from brain.calc.creative.stage import ANIMAL, NATURE, PLACE, animals, big, cast, known, named, noun, verbs
+from brain.calc.creative.stage import ANIMAL, NATURE, PLACE, animals, big, cast, known, named, noun, root, verbs
 from brain.calc.creative.words import UNSAID_KO, singulars
 
 TOLD = Path(__file__).resolve().parents[2] / "data" / "creative" / "ko_told.toml"
@@ -246,6 +246,42 @@ def stops(text: str, at: int, open_end: bool) -> Iterator[int]:
             return
 
 
+LOOK = re.compile(r"(?:how (?:(?P<much>much|many) (?P<of>(?!they|it)[a-z][a-z ]*?)|(?P<often>often)|(?P<how>[a-z]+))|whether) (?:they|it) (?:(?P<be>is|are)(?: at (?P<at>[a-z].*))?|(?:is|are) (?P<so>[a-z]+)|(?P<act>[a-z].*))")
+SEEMS = {"look": ("아", " 보이는지"), "seem": ("아", " 보이는지"), "feel": ("게", " 느껴지는지"), "taste": ("은", " 맛이 나는지"), "smell": ("은", " 냄새가 나는지"), "sound": ("은", " 소리가 나는지")}  # how sweet it tastes
+
+
+def looked_at(memory: Memory, phrase: str, own: Own) -> str | None:
+    """What one looks at to see whether a guess is true: "how many eggs they lay" is 알을 얼마나 많이 낳는지."""
+    if (m := LOOK.fullmatch(phrase)) is None or m["be"] and not m["how"]:
+        return None
+    if m["at"]:  # how good they are at drawing
+        if m["how"] != "good":
+            return None
+        first, _, rest = m["at"].partition(" ")
+        if first.endswith("ing") and (i := root(memory, first)) is not None:
+            return measured(does_it.text, "잘") if (does_it := act(memory, f"{memory.texts[i]} {rest}".strip(), own)) else None
+        return f"{of.put('을')} 얼마나 잘하는지" if (of := name(memory, m["at"], own)) else None
+    if m["be"] or m["so"]:
+        ko = being(memory, m["how"] if m["be"] else m["so"], own)
+        return f"얼마나 {'자주 ' if m['so'] else ''}{inflect(ko, '는지' if ko.endswith(('있다', '없다')) else '은지')}" if ko else None
+    first, _, rest = m["act"].partition(" ")
+    verb = memory.texts[i] if (i := root(memory, first)) is not None else first
+    if m["how"] and not rest and (of := told()["looks"].get(f"{m['how']} {verb}")):  # soup tastes good
+        return of
+    if m["how"] and not rest and verb in SEEMS:
+        ending, after = SEEMS[verb]
+        return f"얼마나 {inflect(ko, ending)}{after}" if (ko := being(memory, m["how"], own)) else None
+    how = "많이" if m["much"] else "자주" if m["often"] else told()["adverbs"].get(m["how"]) if m["how"] else ""
+    does_it = act(memory, " ".join(x for x in (first, rest, m["of"]) if x), own)
+    return measured(does_it.text, how) if how is not None and does_it is not None else None
+
+
+def measured(does_it: str, how: str) -> str:
+    """알을 낳다 is 알을 얼마나 많이 낳는지, and 알을 낳는지 where only that is asked."""
+    *before, verb = does_it.split(" ")
+    return " ".join([*before, *(["얼마나", how] if how else []), inflect(verb, "는지")])
+
+
 def place(memory: Memory, slot: str, phrase: str, own: Own) -> Word | None:
     """What stands in an open place."""
     kind = slot.rstrip(DIGITS)
@@ -260,6 +296,9 @@ def place(memory: Memory, slot: str, phrase: str, own: Own) -> Word | None:
         return Word(ko, verb=True) if ko else None
     if kind in ("ask", "whatif"):
         ko = say(memory, kind, phrase, own)
+        return Word(ko) if ko else None
+    if kind == "l":  # what is counted or measured: "how many eggs they lay"
+        ko = looked_at(memory, phrase, own)
         return Word(ko) if ko else None
     if kind == "hue":  # what one paints with
         return Word(told()["hues"][phrase]) if phrase in told()["hues"] else None

@@ -11,6 +11,7 @@ told of it (`needs.tsv`, the lists `feels`, `felt` and `moves`). Images by hand 
 
 import math
 import random
+import re
 from functools import lru_cache
 from itertools import combinations
 
@@ -217,10 +218,13 @@ def moving(memory: Memory, feeling: str) -> dict[str, float]:
     return told
 
 
+OF_NOTHING = re.compile(r"^(?:send|put|take|throw|give|bring|place|hand|drop|lay|set|push|pull|show|tell|carry|lead) (?:to|into|on|onto|in|from|forth|with|at)\b")  # it is not told what
+
+
 def to_be_seen(memory: Memory, act: str) -> bool:
     """A deed a camera could show: to knit a blanket, and not to improve the situation or to meet their needs."""
     words = act.split()
-    return 1 < len(words) < 6 and "their" not in words and "somebody" not in act and NOT_SHOWN.isdisjoint(words) and any(w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.6 and memory.conc[i] > SEEN for w in words[1:])
+    return 1 < len(words) < 6 and not OF_NOTHING.match(act) and "their" not in words and "somebody" not in act and NOT_SHOWN.isdisjoint(words) and any(w not in GRAMMAR and (i := noun(memory, w)) is not None and memory.noun[i] > 0.6 and memory.conc[i] > SEEN for w in words[1:])
 
 
 def evoke(memory: Memory, text: str, rng: random.Random) -> list[Made]:

@@ -18,11 +18,12 @@ from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import Deed, Scene, read, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
-from brain.calc.creative.stage import ARTIFACT, BUILT, PLACE, animals, big, clean, far, known, more, named, one, plain, some, tied, workers
+from brain.calc.creative.stage import ARTIFACT, BODY, BUILT, PLACE, animals, big, clean, countable, far, known, more, named, one, plain, some, tied, workers
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import PERSONS, UNSAID, tokens
 
-FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "crowd", "mishap", "any")}
+FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "comfort", "lost", "crowd", "mishap", "any")}
+GONE = frozenset(("lose", "forget", "miss"))  # it is somewhere else now
 MISHAPS, DESIGNS = frozenset(named("mishaps")), frozenset(named("solve_designs"))
 OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself": "themselves", "herself": "themselves", "itself": "themselves"}  # nobody is told whether somebody is a he or a she
 BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting"))
@@ -126,13 +127,18 @@ def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
     said = theirs(d.said)
     rest = said.partition(" ")[2]
     about = tuple(i for i in (memory.ids.get(d.verb), d.what) if i is not None)
-    pools = {"who": [Fill(who)], "do": [Fill(" ".join({"their": "your", "themselves": "yourself", "you": "them"}.get(w, w) for w in said.split()), about)], "they_do": [Fill(said, about)], "does": [Fill(does(said), about)], "did": [Fill(did(said), about)],
+    pools = {"who": [Fill(who)], "mine": [Fill(did(" ".join("your" if w == "their" else w for w in said.split())), about)],
+             "do": [Fill(" ".join({"their": "your", "themselves": "yourself", "you": "them"}.get(w, w) for w in said.split()), about)], "they_do": [Fill(said, about)], "does": [Fill(does(said), about)], "did": [Fill(did(said), about)],
              "doing": [Fill(f"{doing(d.verb)} {rest}".strip(), about)], "treat": listed(memory, "solve_treats"), "chore": listed(memory, "solve_chores"),
              "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in known(memory, named("beings"))],
              "gift": [Fill(one(memory, i), (i,), {"near": max((memory.near(i, a) for a in about), default=0.0)}) for i in known(memory, named("solve_gifts"))]}
-    if d.what is not None:
-        pools |= {"thing": [Fill(memory.texts[d.what], (d.what,))], "things": [Fill(more(memory, d.what), (d.what,))]}
-    filled(FRAMES["people"], rng, pools, put)
+    if d.what is not None and (d.verb not in MISHAPS or memory.cat[d.what] != BODY and countable(memory, d.what) == "one"):  # nobody makes a new arm or a new coffee
+        pools |= {"thing": [Fill(memory.texts[d.what], (d.what,))], "things": [Fill(more(memory, d.what), (d.what,))],
+                  "another": [Fill(one(memory, i), (i,), {"sure": sure, "near": max(0.0, memory.near(i, d.what))}) for sure, i in needed.stand_ins(memory, d.what)[:4]]}
+    if d.verb in MISHAPS and not d.often:  # who has lost something has done nothing to stop them from
+        filled((*FRAMES["comfort"], *(FRAMES["lost"] if d.verb in GONE else ())), rng, pools, put)
+    else:
+        filled(FRAMES["people"], rng, pools, put)
 
 
 def by_crowd(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:

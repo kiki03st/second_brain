@@ -176,7 +176,8 @@ def piece(memory: Memory, words: tuple[str, ...], endings: tuple[str, ...], tale
     if len(plain) > 2 and (got := where(memory, plain, endings, tale, about, was, others)) is not None:
         return got
     there_is = any(verb in ("있다", "없다", "생기다", "나다", "되다", "변하다", "바뀌다", "보이다") for ending in endings for verb in stems(plain[-1], ending))
-    for told_ in (state, act) if there_is else (act, state):
+    deed = good and said.who is not None and lively(memory, said.who) and any(f"{plain[-2]} {verb}" in hear.table()["does"] for ending in endings for verb in stems(plain[-1], ending))  # who is angry (화가 나다) holds no anger
+    for told_ in (state, act) if there_is and not deed else (act, state):
         if (got := told_(memory, plain, words, said if good else None, endings, tale, about, was)) is not None:
             return got
     return being(memory, plain, tale)
@@ -274,7 +275,7 @@ def told_of(memory: Memory, said: str, endings: tuple[str, ...], tale: bool, abo
                 whose = hear.whose((m[1] + "이",)) or ((by := hear.named(memory, m[1])) and by.the) if m[1] else None
                 if m[1] and whose is None:
                     continue
-                whose = "your" if whose in (None, "I", "we") else whose.replace("my ", "your ") + "'s"
+                whose = whose.replace("my ", "your ") + "'s" if whose not in (None, "I", "we") else "their" if got.who is not None and got.who.one not in ("you", "me", "I", "we", "us") and lively(memory, got.who) else "your"
                 put_ = lambda name: f"{whose} favorite {name}"
             elif way is UNLIKED:
                 put_ = lambda name: f"{'' if thing.several or thing.one == thing.more else 'a '}{name} that {'nobody likes' if tale else 'you do not like'}"

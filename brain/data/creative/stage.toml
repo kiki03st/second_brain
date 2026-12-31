@@ -1030,12 +1030,26 @@ study_things = "umbrella mirror violin bicycle clock balloon book chair candle p
 experiment = """
 two groups: take two groups of {group}, give only one of them {x}, and compare; take away: take {the_x} away for a week and see what the {able} do; without it: take {the_x} away for a week and see what becomes of the {who}; swap: swap the {solid} for something that only looks like it and see whether the {able} notice;
 choose: let the {able} choose between {x} and {new}; film: hide a camera and film the {able} at night; costume: dress up as {costume} and live among the {who} for a month; diary: keep a diary of the {who} for a year and give it to somebody who does not believe it;
-strangers: ask a hundred strangers who have never seen the {who} what they expect; count it: count how often the {able} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare; model: build a small model of it out of {stuff} and watch what happens;
-double: give the {group} twice as {more_x} and see whether it doubles; other place: do the same with the {who} in another country; reward: teach the {able} to {do} for a cookie; blind: let somebody who does not know which of the {group} got {x} do the test;
-old and young: compare old {able} with young ones; interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {able} and see how long it takes until they notice; race: hold a race between {able} with {x} and {able} without;
-bet: let people bet on what the {able} will do and see who wins; newspaper: put a wrong story about the {who} into the newspaper and see who writes to correct it; twins: take twins, and let only one of them near the {who}, and see who is right about them; whom: let only half of the {able} see {whom}, and compare; living: compare the {able} with {living};
+count it: count how often the {able} {do} with and without {x}; recording: play the {who} a recording of {heard} and one of {noise} and compare;
+double: give the {group} twice as {more_x} and see whether it doubles; reward: teach the {able} to {do} for a cookie; blind: let somebody who does not know which of the {group} got {given} do the test;
+interview: ask the {able} themselves, with drawings instead of words; fake: put {thing} among the {able} and see how long it takes until they notice; race: hold a race between {able} with {x} and {able} without;
+bet: let people bet on what the {able} will do and see who wins; whom: let only half of the {able} see {whom}, and compare; living: compare the {able} with {living};
 half: see to it that {cond} for half of the {group} only, and compare; coin: throw a coin every morning to decide whether {cond}, and count what the {who} do; the opposite: do the opposite for a month and see whether the {able} complain;
-in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {able} do; trade: hire {trade} to watch the {who} and say what is odd; weather: do it once in the sun and once in the rain; joke: tell the {able} the same joke every day and count how often they react; something else: give half of the {group} {else} as well and compare; trace: send a hundred rubber ducks down {stream} and see where they come out
+in secret: pay somebody to see to it that {cond}, and do not tell those who count; machine: build a machine that sees to it that {cond}, and go on holiday; mirror: put up a mirror and see what the {able} do; trade: hire {trade} to watch the {who} and say what is odd; joke: tell the {able} the same joke every day and count how often they react; something else: give half of the {group} {else} as well and compare; trace: send a hundred rubber ducks down {stream} and see where they come out
+"""
+
+# where it can be seen from something that is counted or measured: {look} how many eggs chickens lay, {again} how many eggs they lay, {hang} when they
+# are happy, {cond} they are happy, {x} what it is said to hang on where that is a thing
+experiment_look = """
+a month: write down for a month {look} {hang}, and {again} the rest of the time, and compare; robot: let a robot write down day and night {again}, and look at its notes after a year;
+school class: let a school class find out {look}, once {hang} and once not; ten countries: find out in ten countries {again}, and draw a map of it;
+half count: see to it that {cond} for half of the {group} only, and compare {again}; coin count: throw a coin every morning to decide whether {cond}, and write down every evening {again};
+wait first: do nothing at all for a week but write down {again}, and only then see to it that {cond}; in turns: see to it that {cond} on one day and not on the next, and write down {again};
+looks like it: give half of the {group} something that only looks like {given}, and compare {again}; little by little: give the {group} a little more {poured} every day, and write down {again};
+three judges: let three judges hold up numbers for {again}, once {hang} and once not; championship: hold a championship in which nothing counts but {again}, once {hang} and once not;
+bet on it: bet {treat} with a neighbor on {again} {hang}, and find out together; old people: ask a hundred old people {look} {hang}, for nobody has seen more of it;
+who does not know: let somebody write down {again} who does not know what it is about; a ship: take the {who} along on a ship for a month and write down {again} far away from everything else;
+diary of it: keep a diary for a year of nothing but {again}, and read it aloud on New Year's Eve; the whole street: ask the whole street to write down {again}, and hang the lists side by side on a wall
 """
 
 # one who is said to be able to do something: {one} your uncle, {do} hear the rain coming, {where} at a wedding, {treat} a piece of cake
@@ -1093,14 +1107,20 @@ great: great {things}; life of: the secret life of {things}; importance: the imp
 combine = """
 with: {a} and {b}; tied: {a} tied to {b}; taped: {a} taped to {b}; on: {a} on {b}; hung: {a} that hangs from {b}; stuck: {a} stuck onto {b}; wrapped: {a} wrapped in {b}; inside: {a} in {b}
 """
+fixed = """house wall dining_room entrance front_yard castle tower bridge doorway door porch residence window floor hallway hall lobby dorm auditorium cockpit courtyard parlor infirmary courtroom ballroom washroom bathroom kitchen cubicle balcony corral ballpark
+restroom farmhouse doorstep stairwell stairway pool theater storeroom nightclub bedroom room shack patio cellar loft escalator elevator fountain fire_escape roof ceiling chimney attic basement garage barn shed gate hull
+deck dock pier pine oak maple birch willow spruce cedar palm elm fir residence building skyscraper structure facility establishment site lot yard backyard driveway sidewalk pavement road lane highway"""
+bulky = """couch sofa bunk bed gurney bench tub bathtub car sedan bus truck van minivan jeep limousine boat ship vessel sailboat freighter barge raft airplane aircraft helicopter jet spacecraft spaceship tractor trolley
+wagon cart carriage streetcar radiator stove oven refrigerator fridge icebox freezer furnace fireplace wardrobe closet cupboard dresser piano organ desk table bookcase mattress hammock cot crib heat_pump
+washing_machine dishwasher dryer air_conditioner machine vehicle engine motorcycle windmill carousel canoe kayak sleigh coffin tent"""
 joints_with = "rope string wire tape glue flashlight remote_control sponge ladder mirror magnet battery whistle bell"
 joints_tied = "stick broomstick pole ladder balloon bicycle umbrella chair hat shoe skateboard fishing_rod drone kite dog"
 joints_taped = "stick broomstick pole ladder bicycle umbrella chair hat shoe skateboard fan spoon ruler drone wall mirror"
 joints_on = "stick pole skateboard bicycle spring fan chair hat ladder drone wheelbarrow turntable sled"
 joints_hung = "string rope wire balloon pole ladder hook coat_hanger fishing_rod umbrella spring lamp drone kite"
 joints_stuck = "stick broomstick pole spoon ruler shoe hat fan magnet umbrella bicycle fork"
-joints_wrapped = "blanket towel foil newspaper scarf sock plastic_bag curtain"
-joints_inside = "bucket basket sock box bag balloon jar backpack bowl"
+joints_wrapped = "blanket towel foil newspaper scarf plastic_bag curtain"
+joints_inside = "bucket basket suitcase box bag balloon jar backpack bowl"
 # what a purpose may call for besides, told by a word in it, and what gives it: something long where it is high or deep, something that floats on the water
 calls_reach = "high deep roof ceiling top chimney well tower shelf attic above far climb reach"
 gives_reach = "pole stick broomstick ladder rope fishing_rod drone kite balloon"
@@ -1112,7 +1132,23 @@ calls_hold = "hang fix attach close tie catch hold stick mend"
 gives_hold = "rope tape glue wire string magnet hook nail net clothespin"
 calls_see = "dark night light mark show signal cave find search look lost"
 gives_see = "mirror flashlight candle paint chalk ribbon magnifying_glass"
-calls_cover = "rain snow sun wind cold warm protect dry hide wet"
+calls_cover = "rain snow sun wind cold warm protect hide"
+calls_dry = "dry wet soaked damp"
+gives_dry = "towel hair_dryer fan newspaper sponge string"
+calls_please = "entertain amuse cheer please play party baby child children birthday calm comfort"
+gives_please = "balloon puppet mirror bell feather ribbon lamp hat"
+calls_heat = "warm heat hot melt boil cook toast"
+gives_heat = "candle blanket foil lamp hair_dryer box"
+calls_cool = "cool chill freeze ice"
+gives_cool = "ice fan towel bucket ice_pack snow"
+calls_clean = "clean wash wipe sweep dust scrub polish"
+gives_clean = "sponge brush broom rag stick bucket"
+calls_crack = "crack open crush smash squash"
+gives_crack = "hammer stone brick shoe knife spoon"
+calls_pour = "water sprinkle pour collect drip plant"
+gives_pour = "bottle string bucket funnel hose sponge"
+calls_tell = "message letter news secret tell greet invite"
+gives_tell = "balloon bottle drone mirror flashlight pigeon"
 gives_cover = "umbrella blanket plastic_bag curtain foil towel tarp"
 calls_noise = "scare wake call warn dog bird bear"
 gives_noise = "whistle bell radio drum pot spoon"
@@ -1120,6 +1156,18 @@ gives_noise = "whistle bell radio drum pot spoon"
 kept = "warm warm; hot heat; cool cool; cold cool; dry dry; clean clean; quiet calm; safe protect; awake wake; fresh cool; away scare; still hold; steady hold; closed close; shut close; together tie"
 
 # ---- problems of daily life, `solve.py`: what one could do
+
+# where somebody has lost or broken something: {who} your daughter, {did} lost her favorite doll, {thing} the doll
+solve_comfort = """
+own mishap: tell {who} about the day when you {mine} yourself, and make it sound worse than it was; new one: make a new {thing} together with {who}, and let it be a little crooked; comfort: give {who} {treat} and listen;
+blame it: say that {being} did it, and write a letter of complaint together; medal of honor: hold a small ceremony for the {thing} with a speech and {treat}; let choose: let {who} choose what the next {thing} should be able to do;
+gift: give {who} {gift} and hope that it helps; ask over: ask {who} over for {treat} and talk about it
+"""
+solve_lost = """
+treasure hunt: make a treasure hunt with a map out of the search for the {thing}; postcards: write {who} postcards from the {thing}, which is on a journey around the world; notice: put up a notice that says "{thing} on the run, last seen in good spirits";
+search party: call the neighbors together for a search party with flashlights and {treat}; ask around: ask everybody who was there whether they have seen the {thing}; place at the table: keep a place at the table for the {thing} until it comes back;
+adventures: tell {who} every evening what the {thing} is doing out there; lend: lend {who} {another} until the {thing} is back
+"""
 
 # what is missing is {it} a ladder, {its} name ladder
 solve_missing = """

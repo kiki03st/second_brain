@@ -62,7 +62,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         "new": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in owned], "a_new": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in owned if not big(memory, i)],
         "more_new": [Fill(more(memory, i), (i,), {"told": 1.0}) for i in owned],
         "trade": [Fill(one(memory, w), (w,), {"able": s}) for s, w in able(memory, about)[:6]],
-        "chore": [Fill(with_it(act, more(memory, i)), (i,), {"sure": w}) for i in about for w, act in acts(memory, i) if act in CHORES],
+        "chore": [Fill(with_it(act, more(memory, i)), (i,), {"sure": w}) for i in about for w, act in acts(memory, i) if act in CHORES and memory.find(f"{act} {memory.texts[i]}") is None],
         "glad": [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:10] if ties[b] > TIED],
         "treat": listed(memory, "solve_treats"), "worse": listed(memory, "bright_worse"), "virtue": listed(memory, "bright_virtues"), "who": listed(memory, "bright_who"),
         "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in some(rng, known(memory, named("beings")), 8)],

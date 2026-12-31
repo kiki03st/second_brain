@@ -7,6 +7,7 @@ farewell, and plays on titles everybody knows. An image comes from what texts li
 """
 
 import random
+import re
 from itertools import pairwise
 
 from brain.calc.creative import liken
@@ -78,6 +79,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     about = [i for i in dict.fromkeys((*(i for i in (*scene.things, *scene.missing, *heads(memory, text)) if pictured(memory, i)), *moods)) if i not in who][:8]
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
+        for i in parts:
+            if countable(memory, i) == "mass":  # the secret of love, but of the river
+                said = re.sub(rf"\b(of|and|for|without|like) the (?={re.escape(memory.texts[i])}\b)", r"\1 ", said)
         out.append(Made(titled(clean(said)), way, tuple(parts), max(1e-6, strong), clues))
 
     first = {i: 1.0 / (k + 1) for k, i in enumerate(about)}

@@ -21,7 +21,7 @@ from brain.calc.creative.slots import Fill, frames, listed, slots
 from brain.calc.creative.stage import animals, known, more, named, one, some
 
 TAILS = {sort: frames(f"spin_{sort}") for sort in ("solve", "design", "bright", "feels", "evoke", "experiment", "title")}
-ACTS = frozenset(way for key in ("missing", "goal", "people", "mishap", "any") for way, _ in frames(f"solve_{key}")) | {"people do", "instead", "serves", "do first", "use it as"}
+ACTS = frozenset(way for key in ("missing", "goal", "people", "comfort", "lost", "mishap", "any") for way, _ in frames(f"solve_{key}")) | {"people do", "instead", "serves", "do first", "use it as"}
 NO_SENTENCE = frozenset(named("spin_no_sentence"))  # of the good side: "a free lesson in patience" and "at least …" do not stand after an "and besides"
 LONG = 16  # who has said so many words already lets it be
 APART = 0.34  # another thought has less of its words from the first
@@ -53,7 +53,7 @@ def spun(memory: Memory, kind: str, text: str, thoughts: list[Made], rng: random
         sort = sort_of(kind, m)
         if sort is None or len(m.text.split()) > LONG:
             continue
-        both, alone = ([x for x in TAILS[sort] if ("{other}" in x[1]) is with_other] for with_other in (True, False))
+        both, alone = ([x for x in TAILS[sort] if ("{other}" in x[1]) is with_other and x[0] != m.way] for with_other in (True, False))
         way, frame = rng.choice(both if both and (sad or not alone or rng.random() < 0.5) else alone)
         places = [p for p in slots(frame) if p != "a"]
         if sad and "other" not in places or "," in m.text and (sort != "experiment" or "other" in places) or "?" in m.text or any(p != "other" and not pools[p] for p in places):

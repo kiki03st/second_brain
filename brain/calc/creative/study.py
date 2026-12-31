@@ -10,18 +10,26 @@ away, swap it, let choose, watch at night, ask somebody who knows nothing of it.
 import random
 import re
 from functools import lru_cache
+from typing import NamedTuple
 
 from brain.calc.creative.forms import an, does, doing
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import NOT, OFTEN, Scene, deeds, done_to, named_so, read, spoken, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
-from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FOOD, NATURE, OWN, PLACE, PLANT, animals, around, big, clean, countable, far, heads, known, more, named, noun, one, plain, root, some, tales,
+from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FOOD, NATURE, OWN, PLACE, PLANT, STUFF, animals, around, big, clean, countable, far, heads, known, more, named, noun, one, plain, root, some, tales,
                                        tied, workers)
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 RESEARCH, NEVER, ALSO, FACT, THING, EXPERIMENT, ABILITY, ROLE = (frames(key) for key in ("research", "research_never", "research_also", "research_fact", "research_thing", "experiment", "experiment_one", "experiment_is"))
-CAN, THOSE = frames("experiment_can"), frames("experiment_those")
+CAN, THOSE, LOOK = frames("experiment_can"), frames("experiment_those"), frames("experiment_look")
+HOW = {"better": "well", "worse": "well", "faster": "fast", "slower": "fast", "longer": "long", "shorter": "long", "harder": "hard", "earlier": "early", "later": "late", "farther": "far", "further": "far",
+       "higher": "high", "lower": "high", "deeper": "deeply", "louder": "loudly", "sooner": "soon", "more": "much", "less": "much"}  # how to ask after what is done so
+HANGS_ON = re.compile(r"\b(?:next to|close to|far from|when|whenever|if|because|as soon as|once|while|after|before|by|with|without|from|near|during|on|in|at|out of|under|over|for|to|through|than)\b", re.I)
+KNOWS = frozenset("know tell guess remember notice feel see sense forget say predict understand find ask wonder decide".split())  # "dogs know when somebody comes" hangs on nothing
+ASKS = re.compile(r"(?:when|where|if|whether|how|what|why|who)\b", re.I)
+SEEMS = frozenset("taste smell look feel sound seem".split())  # soup tastes good, not well
+SELDOM = frozenset("rarely often never always seldom usually sometimes".split())
 CAN_DO = re.compile(r"^(?P<who>[A-Za-z' ]+?) can (?:also |even |really |actually )?(?P<do>[a-z]+\b[^,;]*?)(?: than (?P<rival>[^,;]+))?$", re.I)
 WHO_DO = re.compile(r"^(?P<who>[A-Za-z]+) (?:who|that) (?P<rest>.+)$", re.I)
 BY_DOING = re.compile(r"^(?P<do>[A-Za-z]+ing\b[^,;]*?) (?:(?:can|could|may|might|will|would) )?(?:(?P<more>increases?|improves?|boosts?|strengthens?|encourages?|raises?|supports?)|(?P<less>(?:helps? (?:to )?)?(?:reduces?|lowers?|prevents?|decreases?))|(?P<has>leads? to|brings?|causes?|creates?|gives?)|(?:makes? (?:you|people|one|them|us)) (?P<makes>[a-z]+)$) ?(?P<what>.*)$", re.I)
@@ -235,7 +243,7 @@ def guess(memory: Memory, text: str) -> tuple[str, str]:
     claim = re.sub(r"^(?:only|just) ", "", claim.strip(), flags=re.I)
     if (m := CAUSES.match(claim)) and heads(memory, m["y"]):
         return f"{m['y']} with {m['x']}", who
-    if (m := MAKES.match(claim)) and noun(memory, m["of"].lower()) is not None and m["how"].lower() not in GRAMMAR and (m["how"].endswith("er") or root(memory, m["how"].lower()) is not None or (i := memory.find(m["how"].lower())) is not None and memory.noun[i] < 0.4):
+    if (m := MAKES.match(claim)) and m["of"].lower() not in MEASURED and noun(memory, m["of"].lower()) is not None and m["how"].lower() not in GRAMMAR and (m["how"].endswith("er") or root(memory, m["how"].lower()) is not None or (i := memory.find(m["how"].lower())) is not None and memory.noun[i] < 0.4):
         return f"{m['y']} with {m['x']}", who
     return claim, who
 
@@ -331,12 +339,90 @@ def by_a_kind(memory: Memory, claim: str, rng: random.Random) -> list[Made]:
     return out
 
 
+class Outcome(NamedTuple):
+    """What one has to look at to see whether a guess is true, and what it is said to hang on."""
+
+    look: str  # "how many eggs chickens lay"
+    again: str  # "how many eggs they lay"
+    hang: str  # "when they are happy"
+
+
+def plain_form(memory: Memory, word: str) -> str:
+    """The quality of which this is more: slow of "slower", happy of "happier", big of "bigger"."""
+    for one_ in (word[:-3] + "y" if word.endswith("ier") else "", word[:-3] if len(word) > 5 and word[-3] == word[-4] else "", word[:-2], word[:-1]):
+        if one_ and is_quality(memory, one_):
+            return one_
+    return ""
+
+
+def is_quality(memory: Memory, word: str) -> bool:
+    i = memory.find(word)
+    return i is not None and memory.noun[i] < 0.3 and bool(memory.out("as", i)) and not memory.deeds("doer", word)
+
+
+def outcome(memory: Memory, claim: str) -> Outcome | None:
+    """What of a guess can be counted or measured: "chickens lay more eggs when they are happy" is seen from how many eggs they lay."""
+    cut = next((m.start() for m in HANGS_ON.finditer(claim) if m.start()), len(claim))
+    words, hang = spoken(claim[:cut]), re.split(r"\bthan\b", claim[cut:].strip())[0].strip()
+    if not words or WHERE.search(claim[:cut]) or "can" in words:
+        return None
+    for k in range(1, len(words)):
+        verb, before, rest = words[k], noun(memory, words[k - 1]), words[k + 1:]
+        if before is None and words[k - 1] not in FOLK:
+            continue
+        who, many = " ".join(words[:k]), words[k - 1] in FOLK or memory.texts[before] != words[k - 1] or words[0] in OWN.values() and memory.cat[before] == PERSON
+        they = "they" if many else "it"
+        if verb in ("is", "are"):
+            be, quality = "are" if many else "is", rest[-1] if rest else ""
+            if quality in ("better", "worse", "good", "bad") and hang.startswith("at "):  # better at drawing
+                return Outcome(f"how good {who} {be} {hang}", f"how good {they} {be} {hang}", "")
+            if len(rest) == 2 and rest[0] in SELDOM:
+                how = "often"
+                return Outcome(f"how often {who} {be} {quality}", f"how often {they} {be} {quality}", hang)
+            how = quality if quality and (len(rest) == 1 or rest[-2] in ("more", "less")) and is_quality(memory, quality) else plain_form(memory, quality)
+            return Outcome(f"how {how} {who} {be}", f"how {how} {they} {be}", hang) if how else None
+        if not rest and is_quality(memory, verb):  # "yellow classrooms make children awake"
+            be = "are" if many else "is"
+            return Outcome(f"how {verb} {who} {be}", f"how {verb} {they} {be}", hang)
+        i = root(memory, verb)
+        if i is None or verb in GRAMMAR or verb not in (memory.texts[i], does(memory.texts[i])) or memory.noun[i] >= 0.6 and (before is None or memory.texts[before] not in memory.deeds("doer", memory.texts[i])) or not (memory.deeds("doer", memory.texts[i]) or memory.deeds("feels", memory.texts[i])):
+            continue
+        name, last = memory.texts[i], rest[-1] if rest else ""
+        if name in KNOWS and not rest and ASKS.match(hang):
+            return None
+        if len(rest) >= 2 and rest[0] in ("more", "less", "fewer") and not last.endswith("ly") and (what := noun(memory, last)) is not None:
+            how, rest = f"{'much' if countable(memory, what) == 'mass' and memory.texts[what] == last else 'many'} {' '.join(rest[1:])}", []
+        elif len(rest) >= 2 and rest[-2] in ("more", "less") and (last.endswith("ly") or last == "often"):
+            how, rest = last, rest[:-2]
+        elif last in HOW:
+            how, rest = "good" if name in SEEMS and last in ("better", "worse") else HOW[last], rest[:-1]
+        elif name in SEEMS and plain_form(memory, last):
+            how, rest = plain_form(memory, last), rest[:-1]
+        elif hang and not any(w in ("more", "less") for w in rest):
+            how = ""
+        else:
+            return None
+        does_ = " ".join([verb, *rest])
+        return Outcome(*(f"how {how} {of} {does_}" if how else f"whether {of} {does_}" for of in (who, they)), hang)
+    return None
+
+
+def as_able(memory: Memory, claim: str) -> str:
+    """What a whole kind is said to do is said to be possible: "goldfish recognize faces" is that goldfish can recognize faces."""
+    words = claim.split()
+    k = next((k for k, w in enumerate(words) if 0 < k < 4 and w not in GRAMMAR and (i := root(memory, w)) is not None and memory.texts[i] == w and memory.noun[i] < 0.5 and not is_quality(memory, w)
+              and (memory.deeds("doer", w) or memory.deeds("feels", w)) and noun(memory, words[k - 1]) is not None), None)
+    if k is None or k == len(words) - 1 or WHERE.search(" ".join(words[:k + 1])) or "can" in words or (hangs := HANGS_ON.search(claim)) and not (words[k] in KNOWS and hangs.start() == len(" ".join(words[:k + 1])) + 1) or not {"more", "less", "fewer", *HOW}.isdisjoint(words) or any(plain_form(memory, w) for w in words if w.endswith("er")):
+        return ""
+    return " ".join([*words[:k], "can", *words[k:]])
+
+
 def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     """How one could find out whether it is so."""
-    if out := able_to(memory, text, rng) or is_one(memory, text, rng) or by_a_kind(memory, guess(memory, text)[0], rng):
+    whole = guess(memory, text)[0]
+    if out := able_to(memory, text, rng) or is_one(memory, text, rng) or by_a_kind(memory, whole, rng) or (by_a_kind(memory, able, rng) if (able := as_able(memory, whole)) else []):
         return out
     alone = ONLY.search(text) is not None
-    whole = guess(memory, text)[0]
     text = OF_WHAT.sub("", whole)
     pools, about = pools_of(memory, text, rng)
     told = [f for f in pools["living"] if f.clues.get("told")]
@@ -349,17 +435,20 @@ def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     group = [f for f in subject if all(countable(memory, i) != "mass" and memory.texts[i] not in LONE for i in f.parts)]  # nobody has two skies
     who = {i for f in subject for i in f.parts}
     on = factor(memory, text, who)
-    done = [Fill(" ".join(w for w in d.said.split() if w not in MEASURED), tuple(i for i in (memory.ids.get(d.verb), d.what) if i is not None)) for d in deeds(memory, HANGS.split(text, maxsplit=1)[0]) if d.what not in who and d.what not in on]
+    done = [] if (seen := outcome(memory, whole)) and is_quality(memory, seen.look.split()[1]) else [Fill(" ".join(w for w in d.said.split() if w not in MEASURED), tuple(i for i in (memory.ids.get(d.verb), d.what) if i is not None)) for d in deeds(memory, HANGS.split(text, maxsplit=1)[0]) if d.what not in who and d.what not in on]
     amount = lambda i: memory.texts[i] if countable(memory, i) == "mass" or memory.texts[i] in SENSED else more(memory, i)
     x = lambda of, said=lambda i: as_said(memory, text, i): [Fill(said(i), (i,), {"told": 1.0}) for i in of]
     sound = memory.ids.get("sound")
     if happens := condition(memory, whole):
         pools["cond"] = [Fill(happens, meant(memory, happens), {"told": 1.0})]
+    if seen:
+        pools |= {name: [Fill(said, meant(memory, said), {"told": 1.0})] for name, said in zip(("look", "again", "hang"), seen) if said} | {"treat": listed(memory, "solve_treats")}
     pools |= {"who": subject, "group": group, "able": [f for f in subject if all(memory.cat[i] in (ANIMAL, PERSON) or memory.texts[i] in ("robot", "alien", "ghost", "people", "animal", "creature", "pet") for i in f.parts)], "x": x([i for i in on if memory.cat[i] != PERSON]), "whom": x([i for i in on if memory.cat[i] == PERSON]), "more_x": x([i for i in on if as_said(memory, text, i).split()[0] not in THE_ONE], lambda i: ("much " if amount(i) == memory.texts[i] else "many ") + amount(i)),
               "the_x": x(on, lambda i: said if (said := as_said(memory, text, i)).split()[0] in THE_ONE - {"a", "an"} else f"the {said.removeprefix('a ').removeprefix('an ')}"),
               "heard": x([i for i in on if sound is not None and memory.near(i, sound) > HEARD]), "noise": listed(memory, "study_noises"), "solid": x([i for i in on if plain(memory, i) and memory.texts[i] not in SENSED], lambda i: as_said(memory, text, i).removeprefix("the ").removeprefix("a ").removeprefix("an ")), "do": done, "doing": [Fill(f"{doing(f.said.split()[0])} {f.said.partition(' ')[2]}".strip(), f.parts) for f in done], "stuff": listed(memory, "made_of"),
               "costume": [Fill(an(memory.texts[i]), (i,)) for i in who if memory.cat[i] in (ANIMAL, PERSON, PLANT)],
+              "given": x([i for i in on if memory.cat[i] in (FOOD, ARTIFACT) and countable(memory, i) != "one" and not big(memory, i)]), "poured": x([i for i in on if countable(memory, i) == "mass" and memory.cat[i] in (FOOD, ARTIFACT, STUFF)], lambda i: memory.texts[i]),
               "else": listed(memory, "study_else") if alone else [], "stream": x([i for i in on if memory.texts[i] in named("study_streams")], lambda i: f"the {memory.texts[i]}")}
     out: list[Made] = []
-    filled(EXPERIMENT, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues)), 4)
+    filled((*EXPERIMENT, *LOOK), rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues)), 4)
     return out

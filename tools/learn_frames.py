@@ -229,12 +229,13 @@ def built(kind: str) -> list[str]:
 
 
 def sampled(memory: Memory, kind: str, many: int, only: Collection[str] = (), about: str = "", asked: Collection[str] | None = None) -> list[tuple[str, Made]]:
-    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones, to all cues or to those `about` something, or to those `asked`."""
+    """Phrases of all frames alike, or of `only` some, the easy ones and the far ones, to all cues or to those `about` something, or to those `asked`. A thought
+    that goes on is taken for one of its tail, "+film"; "+" alone stands for all of them."""
     rng, each = random.Random(f"frames {kind}{about}"), {}
     for cue in [c for c in (cues(kind) if asked is None else asked) if re.search(about, c)]:
         for m in {m.text: m for m in MAKERS[kind](memory, cue, rng)}.values():
-            if not only or m.way in only:
-                each.setdefault(m.way, {}).setdefault(cue, []).append(m)
+            if not only or m.tail and ("+" in only or m.tail in only) or not m.tail and m.way in only:
+                each.setdefault(m.tail or m.way, {}).setdefault(cue, []).append(m)
     out = []
     for way, by_cue in sorted(each.items()):
         lists = []
@@ -445,7 +446,7 @@ def main() -> int:
     parser.add_argument("what", choices=("ask", "learn", "anywhere"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("many", type=int, nargs="?", default=1000)
-    parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME")
+    parser.add_argument("--only", nargs="+", default=[], metavar="KIND=FRAME,FRAME", help="these frames, those of thoughts that go on written with a plus, and + for all of these")
     parser.add_argument("--about", default="", metavar="REGEX", help="only the cues in which this is found")
     parser.add_argument("--said", action="store_true", help="what the engine says itself to other cues")
     parser.add_argument("--built", action="store_true", help="about the questions of the building part of the test")
