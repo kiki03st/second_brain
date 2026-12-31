@@ -266,7 +266,7 @@ def test_who_can_do_something_new_does_it_for_something(world):
 
 
 def test_reasons_of_any_day_come_beside_the_strange_ones(world):
-    got, never = made(world, "why", "The cats are howling. Why?"), made(world, "why", "The cats never ride to the castle. Why?")
+    got, never = made(world, "why", "The cats are howling. Why?", range(4)), made(world, "why", "The cats never ride to the castle. Why?")
     assert "they have opened the closet" in got["led"] and "they want to steal honey" in got["aims"] and "spell" in got
     assert "they have run out of bicycles" in never["run out"] and "led" not in never
 

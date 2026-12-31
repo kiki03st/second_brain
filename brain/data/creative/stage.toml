@@ -449,6 +449,86 @@ quiet: it is the only quiet place around; no questions: nobody asks questions th
 why_told = """
 never interrupts: {them} never interrupt{does} anybody; keeps secrets: {them} keep{does} every secret; nobody else: nobody else listens; answered once: {them} {have} answered once; lonely: somebody has to cheer {obj} up; practices: {it} {is} practicing for a big speech; polite: {its} grandmother has taught {its} family to be polite to everything
 """
+# why somebody has made a thing with an odd piece: {the_x} is the thing, {part} the piece, {act} what the piece is for, {act_x} what the thing is for
+why_made = """
+two orders: the factory has mixed up two orders; half asleep: whoever drew the plan was half asleep; a child's idea: a child had the idea, and nobody dared to laugh; left over: {too_many} left over; kept losing: the inventor was always losing {parts};
+silliest: it was made for a contest for the silliest invention; bad idea: nobody dared to tell the inventor that it is a bad idea; twice the price: that way it costs twice as much; began as a joke: it began as a joke, and then everybody wanted one;
+too many ideas: ten people had ten ideas, and nobody wanted to give up theirs; advertised: somebody who sells {parts} has paid for it; could not decide: the inventor could not decide between {a_x} and {a_part}; fond of it: the inventor loves {parts} more than anything else;
+has everything: it was meant as a present for somebody who has everything; first made for: it was first made for {beings}; all taken: all sensible ideas were already taken; not ordinary: {the_x} did not want to be {ordinary}; to talk about: it gives people something to talk about;
+in a dream: the inventor saw it in a dream; both at once: whoever has it can {act_x} and {act} at the same time; had none: the inventor once wanted to {act} and had no {part}; grandmother's wish: the inventor's grandmother always wanted one like that
+"""
+# why it is so at a place that somebody runs, {keeper}, or why they have such a rule
+why_held = """
+old law: an old law says so, and nobody has remembered to change it; mistake in the rules: there was a mistake in the rules, and nobody dared to correct it; record: {the_x} {wants} to be in the book of records; far and wide: people come from far away to see it;
+keeper's bet: the {keeper} has lost a bet; saves money: the {keeper} believes that it saves money; april: it was an April joke, and nobody has noticed; magazine: the {keeper} read about it in a magazine; last wish: it was the last wish of the founder;
+computer says so: a computer has decided so, and nobody dares to ask why; somebody else: everybody thinks that somebody else has ordered it; retired: the only one who knew the reason has retired; next town: they do so in the next town, and nobody wants to be second;
+one guest: it was once done for a very important guest, and nobody has stopped it; keeper's cat: the {keeper}'s cat likes it that way; secretly: the {keeper} is secretly {a_being}; best customers: the best customers are {beings}; patience: somebody is studying how much people put up with;
+photographs: it looks good on photographs; for a film: it was done for a film, and nobody has changed it back; circus before: the new {keeper} used to work in a circus; child promised: the {keeper} promised it to a child; paid for it: somebody who sells {parts} has paid for it;
+leftovers: {too_many} left over
+"""
+# why many people do it
+why_habit = """
+grandmothers: their grandmothers did so, too; somebody famous: somebody famous once did so by mistake; joke for all: it began as a joke, and now nobody can stop; expected: everybody believes that everybody else expects it; no other way: nobody has ever told them that there is another way;
+whether noticed: they want to know whether anybody notices; other way worse: they tried it the other way once, and it was worse; adventure: it feels like a small adventure; luck: they have heard that it brings luck; moment of peace: it is their only moment of peace all day;
+before forbidden: they want to do it as often as possible before it is forbidden; in a newspaper: a doctor in a newspaper advised it; look busy: it makes them look busy; mothers forbade: their mothers always told them not to; asked for it: the {parts} asked for it;
+prove it: they want to prove to themselves that they can; secret contest: there is a secret contest, and nobody admits to taking part; saw the neighbors: they once saw the neighbors do so; day too short: that way the day gets a little longer
+"""
+# why somebody does it again and again
+why_one = """
+old bet: it is the last part of an old bet; promised grandmother: {it} {has} promised {its} grandmother to do so; told in a dream: somebody told {them} so in a dream; waits to be asked: {it} {is} waiting for somebody to ask why; fortune teller: a fortune teller advised it;
+secret play: {it} {is} secretly practicing for a play; twin: {it} {has} a twin who does just the opposite; new year: it was a New Year's resolution; best day: {it} did so once by chance, and it was the best day of {its} life; too polite: {it} {is} too polite to stop;
+talk of the town: {it} {wants} people to have something to talk about; misunderstood: {it} misunderstood a piece of advice; worked in a circus: {it} used to work in a circus; sign across the street: it is a sign to somebody across the street;
+forgot why: {it} {has} forgotten why and {does} not dare to stop; rich aunt: a rich aunt has left {them} money on this condition; as a child: {it} {was} never allowed to do so as a child; book of records: {it} {wants} to be in the book of records; needs it for: {it} {wants} to {act}
+"""
+# why one sees anything odd
+why_seen = """
+film nearby: a film is being shot nearby; calls it art: somebody calls it art; for a photograph: somebody wanted to have it on a photograph; on the neighbors: somebody is playing a trick on the neighbors; first of April: it is the first of April;
+hidden camera: a hidden camera is filming how people react; advertisement: it is an advertisement for {parts}
+"""
+# why a thing is where it does not belong
+why_found = """
+wrong address: {it} {was} delivered to the wrong address; fell off a truck: {it} fell off a truck; storm: a storm has carried {them} there; way back: somebody left {them} there to find the way back; moving: somebody lost {them} while moving to a new house;
+too heavy: {it} {was} too heavy to be carried any farther; out of a balloon: somebody threw {them} out of a balloon; left by a lover: somebody in love has left {them} there; picked up: {it} {is} waiting for somebody to come back for {them}
+"""
+# why a beast or a thing does what it never does
+why_acts = """
+circus left: a circus has moved on without {them}; little girl: a little girl has talked {them} into it; pays better: it pays better than being {ordinary}; tired of it: {it} {is} tired of being {ordinary}; evening class: {it} {has} taken an evening class; seen do it: {it} {has} seen {a_being} do it;
+dared: {a_being} dared {them} to do it; not impossible: nobody has told {them} that it is impossible; first day: it is {its} first day as {a_being}; read about it: {it} {has} read about it in a newspaper; always done: {it} {has} always done so, but nobody ever looked; wants it too: {it} {wants} to {act}
+"""
+# why somebody wears something
+why_wears = """
+to a wedding: {it} {is} on {its} way to a wedding; costume party: {it} {is} on {its} way to a costume party; latest fashion: it is the latest fashion in Paris; ungrateful: it was a present, and {it} {does} not want to seem ungrateful; washing day: everything else is in the wash
+"""
+# why somebody or a beast has such a thing at all
+why_has = """
+lottery: {it} won the {part} in a lottery; really belongs: the {part} really belongs to {a_being}; found it: {it} found the {part} on the way and {is} looking for the owner; swapped: {it} got the {part} from {a_being} in exchange for a secret
+"""
+# why some can do what others cannot
+why_can = """
+practiced in secret: {it} practiced in secret; in the family: it runs in the family; been before: {it} {was_beings} in an earlier life; secret school: there is a secret school for it; had for a teacher: {it} once had {a_being} for a teacher;
+nothing else to do: there was nothing else to do where {it} grew up; met in a circus: {its} parents met in a circus; began with a bet: it began with a bet
+"""
+# why it happens to them, whether they like it or not
+why_body = """
+in the family: it runs in the family; been before: {it} {was_beings} in an earlier life; two orders at once: the body has mixed up two orders; catching: it is catching; some attention: the body wants some attention; revenge of the thing: it is the revenge of the {parts};
+old alarm: it is an old alarm that nobody needs any more
+"""
+# why somebody never does it
+why_never = """
+waits to be asked why: {it} {is} waiting for somebody to ask why; old bet not to: it is part of an old bet; warned: {its} grandmother has warned {them}; bad manners: it would be bad manners; not stopped since: the last one who did so has not stopped since; unread law: an old law forbids it, and nobody has ever read it;
+special day: {it} {is} saving it for a special day; clean up: nobody knows who would have to clean up afterwards; three forms: one would have to fill in three forms first; happy without: the {part} looks so happy without it; too late now: nobody did so in the beginning, and now it is too late; told not to in a dream: somebody told {them} in a dream not to
+"""
+# why beasts, the sky or the weather have always done so
+why_always = """
+never told to stop: nobody has ever told {them} to stop; insulted once: the {part} once insulted {them}; hello: it is {its} way of saying hello; be noticed: {it} {wants} to be noticed; million years: {it} {has} had a million years to practice; at school: it is the only thing {it} learned at school;
+bored once: {it} {was} bored one day, and it became a habit; revenge: it is {its} revenge on {beings}; first bet: {it} lost a bet at the beginning of the world; not telling: {it} {knows} something that nobody else knows; nothing better: {it} {has} nothing better to do
+"""
+# who runs a place
+run_by = """
+library:librarian town:mayor city:mayor village:mayor neighborhood:mayor street:mayor square:mayor road:mayor bridge:mayor park:mayor community:mayor company:boss office:boss factory:boss agency:boss bank:boss school:principal kindergarten:principal class:teacher classroom:teacher
+hotel:manager motel:manager supermarket:manager restaurant:chef cafeteria:chef cafe:owner diner:owner bakery:baker museum:curator theater:manager zoo:zookeeper circus:ringmaster hospital:doctor station:stationmaster airport:manager route:driver bus:driver pool:lifeguard shop:owner store:owner market:owner
+bookstore:owner bar:owner pub:owner gym:owner casino:owner club:owner church:priest farm:farmer ship:captain apartment:landlord building:landlord house:landlord palace:king castle:king kingdom:king garden:gardener university:professor mall:manager cinema:owner
+"""
 # what one does it with, first of all
 done_with = "paint:paint glue:glue salt:salt butter:butter water:water wax:wax brush:brush comb:comb hammer:hammer iron:iron saw:saw vacuum:vacuum_cleaner mop:mop sweep:broom sew:needle write:pen cut:knife dig:shovel drink:glass cook:pan fry:pan wash:soap dry:towel shave:razor lock:key light:match measure:ruler knit:wool wipe:cloth stir:spoon row:oar draw:pencil eat:spoon open:key sleep:bed sit:chair cover:blanket carry:bag plant:seed bake:oven clean:cloth"
 holds = "closet drawer cupboard shelf box basket bag chest cabinet wardrobe pantry refrigerator fridge garage shed trunk jar rack"

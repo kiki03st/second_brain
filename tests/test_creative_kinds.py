@@ -1330,6 +1330,15 @@ def test_words_of_the_question_are_no_sign_that_two_answers_are_alike(world, mon
     assert len(phrases.imagine(world, "so", two, mind)) == 1 and len(phrases.imagine(world, "so", two, mind, question="Reduce the litter in parks.")) == 2
 
 
+def test_who_has_said_one_thing_says_another_sooner_than_what_means_much_the_same(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("so", "sense"): {"": 2.0}, ("so", "worth"): {"sure": 1.0}})  # all make sense, and are as original as their clue says
+    three = [Made(text, way, (), 1.0, {"sure": x}) for text, way, x in (("the bed", "first", 2.0), ("a pillow", "then", 1.9), ("my kite", "then", 1.2))]
+    said = lambda: [a.text for a in phrases.imagine(world, "so", three, think.IDEAL["so"], enough=3)]
+    assert said() == ["the bed", "my kite", "a pillow"]
+    monkeypatch.setattr(phrases, "APART", 0.999)
+    assert said() == ["the bed", "a pillow", "my kite"]  # but for the meaning of the whole nothing would tell that these are alike
+
+
 def test_a_second_answer_in_the_same_form_has_to_make_more_sense(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {("so", "sense"): {"sure": 1.0}, ("so", "worth"): {"": 60.0}})  # all are original, and as sure as their clue says
     said = lambda *sure: [a.text for a in phrases.imagine(world, "so", [Made(text, way, (), 1.0, {"sure": x}) for (text, way), x in zip((("a hill", "f"), ("the king", "f"), ("my teapot", "g")), sure)], think.IDEAL["so"], enough=2)]

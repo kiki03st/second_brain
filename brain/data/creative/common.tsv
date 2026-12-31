@@ -668,80 +668,190 @@ whatif	wished for	0.436
 whatif	witnesses	0.026
 whatif	world fair	0.026
 whatif	zoo	0.051
-why	answered once	0.026
-why	bet	0.769
+why	adventure	0.077
+why	advertised	0.103
+why	advertisement	0.128
+why	aims	0.009
+why	always done	0.154
+why	april	0.077
+why	as a child	0.154
+why	asked for it	0.051
+why	at school	0.026
+why	bad manners	0.026
+why	be noticed	0.026
+why	been before	0.009
+why	before forbidden	0.038
+why	best day	0.110
+why	bet	0.718
+why	book of records	0.132
+why	bored once	0.026
 why	borrowed	0.017
-why	brings bad luck	0.051
+why	brings bad luck	0.026
 why	broken	0.017
-why	contest	0.359
-why	costs money	0.051
-why	dust	0.837
-why	eaten	0.026
-why	experiment	0.690
+why	calls it art	0.410
+why	child promised	0.038
+why	circus before	0.038
+why	circus left	0.154
+why	clean up	0.026
+why	computer says so	0.077
+why	contest	0.385
+why	costs money	0.026
+why	costume party	0.051
+why	dared	0.013
+why	day too short	0.038
+why	dust	0.873
+why	eaten	0.038
+why	evening class	0.154
+why	expected	0.038
+why	experiment	0.673
+why	far and wide	0.077
 why	fear	0.077
-why	feels	0.045
-why	filled	0.002
-why	forgotten	0.051
-why	free	0.077
-why	gone wrong	0.694
-why	got stuck	0.017
-why	grandmother	0.077
+why	feels	0.048
+why	filled	0.001
+why	film nearby	0.410
+why	first bet	0.026
+why	first day	0.154
+why	first of April	0.410
+why	for a film	0.077
+why	for a photograph	0.410
+why	for art	0.026
+why	for entrance	0.019
+why	for exam	0.017
+why	for map	0.026
+why	for meeting	0.019
+why	for monument	0.007
+why	for music	0.021
+why	for race	0.026
+why	for trap	0.005
+why	for welcome	0.007
+why	forgot why	0.154
+why	forgotten	0.026
+why	fortune teller	0.154
+why	found it	0.017
+why	free	0.103
+why	gone wrong	0.607
+why	got stuck	0.026
+why	grandmother	0.103
+why	grandmothers	0.077
+why	hello	0.026
+why	hidden camera	0.410
 why	hiding	0.077
-why	hypnotized	0.436
-why	impress	0.372
-why	in love	0.015
-why	led	0.010
-why	liked bedtime	0.026
-why	liked disguise	0.333
-why	liked saved	0.023
-why	liked sings	0.026
-why	lonely	0.026
-why	lure	0.005
-why	mixed up	0.848
-why	needs	0.016
-why	never tried	0.051
-why	no questions	0.077
-why	nobody else	0.026
-why	nobody told	0.006
-why	of its own	0.004
-why	on any day	0.008
-why	only like it	0.006
-why	order	0.446
-why	paid	0.090
-why	party	0.179
-why	plan	0.790
-why	polite	0.026
-why	potion	0.436
-why	practice	0.822
-why	practices	0.026
-why	promised	0.018
-why	quiet	0.077
-why	raised	0.007
-why	really	0.128
-why	really somebody	0.003
-why	reward	0.436
-why	sign	0.067
-why	signal	0.716
-why	smells	0.051
-why	somebody	0.010
-why	spell	0.923
-why	swallowed	0.008
-why	taken	0.051
-why	takes it for	0.006
-why	taught	0.058
+why	hypnotized	0.462
+why	impress	0.340
+why	in a newspaper	0.077
+why	in love	0.008
+why	joke for all	0.077
+why	keeper's bet	0.538
+why	keeper's cat	0.038
+why	last wish	0.077
+why	latest fashion	0.051
+why	led	0.012
+why	leftovers	0.077
+why	liked disguise	0.410
+why	liked earlier life	0.026
+why	little girl	0.154
+why	look busy	0.038
+why	lottery	0.051
+why	luck	0.077
+why	lure	0.013
+why	magazine	0.038
+why	million years	0.026
+why	mistake in the rules	0.077
+why	misunderstood	0.154
+why	mixed up	0.885
+why	moment of peace	0.038
+why	mothers forbade	0.077
+why	needs	0.013
+why	never told to stop	0.026
+why	never tried	0.026
+why	new year	0.110
+why	next town	0.077
+why	no other way	0.077
+why	no questions	0.103
+why	nobody told	0.014
+why	not impossible	0.154
+why	not telling	0.026
+why	nothing better	0.026
+why	of its own	0.007
+why	old bet	0.154
+why	old bet not to	0.026
+why	old law	0.077
+why	on any day	0.015
+why	on the neighbors	0.410
+why	one guest	0.077
+why	only like it	0.004
+why	order	0.505
+why	other way worse	0.077
+why	paid	0.099
+why	paid for it	0.103
+why	party	0.231
+why	patience	0.077
+why	pays better	0.154
+why	photographs	0.077
+why	plan	0.820
+why	potion	0.462
+why	practice	0.837
+why	promised	0.009
+why	promised grandmother	0.154
+why	prove it	0.077
+why	quiet	0.103
+why	raised	0.050
+why	read about it	0.154
+why	really	0.208
+why	really belongs	0.051
+why	really somebody	0.011
+why	record	0.115
+why	retired	0.013
+why	reward	0.462
+why	rich aunt	0.154
+why	saves money	0.038
+why	saw the neighbors	0.077
+why	secret contest	0.077
+why	secret play	0.154
+why	secretly	0.001
+why	seen do it	0.013
+why	sign	0.064
+why	sign across the street	0.154
+why	signal	0.715
+why	smells	0.026
+why	somebody	0.021
+why	somebody else	0.038
+why	somebody famous	0.077
+why	special day	0.026
+why	spell	0.873
+why	swallowed	0.010
+why	swapped	0.051
+why	taken	0.026
+why	talk of the town	0.073
+why	taught	0.068
 why	tax	0.077
-why	test	0.846
+why	test	0.873
+why	tired of it	0.154
+why	to a wedding	0.051
+why	told in a dream	0.205
+why	told not to in a dream	0.205
+why	too late now	0.026
+why	too polite	0.154
 why	traveler	0.846
-why	trick	0.846
-why	wager	0.038
-why	wake	0.026
-why	wand	0.745
-why	wants to look like	0.057
-why	warm	0.077
-why	wasps	0.051
-why	watched	0.051
-why	way out	0.077
-why	wet paint	0.077
+why	trick	0.923
+why	twin	0.154
+why	ungrateful	0.051
+why	unread law	0.026
+why	wager	0.077
+why	waits to be asked	0.154
+why	waits to be asked why	0.179
+why	wake	0.051
+why	wand	0.782
+why	wants to look like	0.085
+why	warm	0.103
+why	warned	0.026
+why	washing day	0.051
+why	wasps	0.026
+why	watched	0.026
+why	way out	0.103
+why	wet paint	0.051
+why	whether noticed	0.077
 why	whoever	0.077
-why	wish	0.795
-why	wobbles	0.051
+why	wish	0.846
+why	wobbles	0.026
+why	worked in a circus	0.154

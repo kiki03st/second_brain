@@ -15,7 +15,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
-from brain.calc.creative import misfit, needed, uses
+from brain.calc.creative import custom, misfit, needed, uses
 from brain.calc.creative.forms import did, does, doing, done
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
@@ -27,25 +27,38 @@ from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 NEVER = frozenset("never no not without nobody nothing cannot cant dont doesnt didnt wont isnt arent refuse refuses refused".split())
 ENDED = frozenset("stop stops stopped".split())
-SEEN = re.compile(r"^.*\byou (?:[a-z]+ ){0,12}(?:see|notice|find|hear|spot|discover|observe|realize|learn|smell)\b(?: out)?(?: that)? ")
+SEEN = re.compile(r"^.*\b(?:you|we|one) (?:[a-z]+ ){0,12}(?:see|notice|find|hear|spot|discover|observe|realize|learn|smell)\b(?: out)?(?: that)? ")
 PASSED = re.compile(r"^.*?\byou (?:[a-z]+ ){0,8}?(?:meet|visit|(?:drive|walk|come|fly|run|sail|pass) (?:past|across|by|through|into)|pass) ")
 ASKED = re.compile(r"^(?:what|why|how|which|who|can|could|do|give|list|think|come up)\b")
 UNDONE = re.compile(r"\b(?:never|cannot|cant|(?:do|does|did|will|can|could) not|dont|doesnt|didnt|wont|no longer|refuses? to|refused to|stopped|stops?|nobody(?: ever)?)\b(.*)")
 NOT_ONE = re.compile(r"\bno [a-z]+(?: (?:is|are|was|were|ever|has|have))? (.*)")
-AUX = frozenset("be is are was were do does did have has had will would can could may to ever always all just really even also often seem seems keep keeps start starts started begin begins".split())
+AUX = frozenset("be is are was were do does did have has had will would can could may to ever always all just really even also often seem seems keep keeps start starts started begin begins "
+                "sometimes usually regularly frequently rarely mostly constantly".split())
+MADE_SO = re.compile(r"\b((?:has|have|had) an? (?:[a-z-]+ ){1,3}?)([a-z]+ed) ")  # "the town has a museum dedicated to socks": nobody dedicates anything now
 THEN = re.compile(r"\b(?:but|because|while|although|and|so|which|who|when|whenever)\b|[,;.!?]")  # and something else begins
 OF_IT = THE | {"their", "his", "her", "its"}  # and a thing is named next
-LONG = 7  # so many words of what is done are told at most
+LONG, WHOLE = 7, 14  # what is done is told in so many words at most, else one says "do so", and so many words are looked at
+ODDLY = re.compile(r"^(?:it(?:s| is| was)|theres|there is) (?:[a-z]+ )?(?:odd|strange|weird|peculiar|common|unusual|curious|funny|interesting|surprising|remarkable|amazing|bizarre|rare|normal|puzzling|mysterious)"
+                   r" (?:that|how|when|to (?:see|find|notice|observe|meet|hear|spot|watch|discover)) ")  # and what is odd comes after it
+ODD_FOR = re.compile(r"^(?:it(?:s| is| was)) (?:[a-z]+ )?[a-z]+ for ((?:[a-z]+ ){1,3}?)to ")  # "it is common for people to feel cold"
+CAUGHT = re.compile(r"\b(is|are|was|were|has been|have been|been) (?:often |sometimes )?(?:seen|found|observed|spotted|caught|noticed|discovered|reported|heard) (?=[a-z]+ing\b)")  # "was seen riding"
+MADE_TO = re.compile(r"\b(?:is|are|was|were) (?:instructed|expected|required|asked|told|forced|supposed) to ")  # and so they do
+AT_ONE = re.compile(r" at \d[\d:.]*(?: ?[ap]m\b)?")  # the hour, which is no thing
+NONE_OF = re.compile(r"\b(allows?|sells?|serves?|fits?|accepts?|takes?) no (?=[a-z])")  # a rule of that place: the thing is not what keeps away
+LOT_OF = re.compile(r"\b(a|an|the|one|every|each) (?:pair|set|bunch|group|couple|bag|bottle|packet) of (?=[a-z])")  # a pair of socks is about socks
+CALLED = {"coworker": "colleague", "coworkers": "colleagues", "smartphone": "phone", "smartphones": "phones", "folks": "people", "individuals": "people", "someone": "somebody",
+          "nonstop": "all day", "non-stop": "all day"}  # what the memory knows by another name
 WHERE = re.compile(r"\b(?:where|(?:in|on|at|of|from|for|with) which|that has|with)\b (?=(?:all|every|each|no|nobody|everybody|everyone|the|one|some|many)\b)(.*)")  # what is odd there comes after it
-WHOSE = re.compile(r"\b(?:(?:the|a|an|your|my|our|their|his|her|one) )?(?!it|he|she|that|there|what|who|let)[a-z]+['’]s (?=[a-z])")
+WHOSE = re.compile(r"\b(?:(?:the|a|an|your|my|our|their|his|her|one) (?:[a-z]+ )?)?(?!it|he|she|that|there|what|who|let)[a-z]+['’]s (?=[a-z])")
 NAMED = re.compile(r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\b(?:january|february|april|june|july|august|september|october|november|december|christmas|easter|halloween)\b")
+PEOPLE_ = frozenset(("somebody", "someone"))  # one says "they" of them
 ALL = frozenset("nobody everybody everyone anybody people villagers".split())  # those who live there, whoever they are
 DULL = frozenset("run go come get take make do turn keep look stand give put leave have become stay".split())  # that somebody does it says next to nothing
 PEOPLED = frozenset(("town", "village", "class"))  # these do what the people in them do
 OF_DEEDS = frozenset(("loud", "moved", "stopped"))  # changes that are deeds
 SOAKED = frozenset(("coloured", "smelly", "hot", "cold", "bright", "loud", "wet"))  # changes that what is inside brings about
 EMPTY = frozenset("one two see seem outside night day evening morning time look way every each all some many never always".split())
-LIKING = re.compile(r"\b(like|love|adore|prefer|admire|trust)(?:s|d|ed)? (?!to\b|it\b)(.*)")
+LIKING = re.compile(r"\b(like|love|adore|prefer|admire|trust)(?:s|d|ed)? (?!to\b|it\b|[a-z]+ing\b)(.*)")
 LIKED, LIKED_THING, MEANT_FOR = (tuple(tuple(f.split(": ", 1)) for f in named(key)) for key in ("liked", "liked_thing", "meant_for"))  # the name of the frame, what is said
 PURPOSE = re.compile(r"\bpurpose\b|\bwhat\b[^.!?]*\bfor\b[ ?]*$")  # one asks what it is for
 SERVING = frozenset(("needs", "somebody", "really somebody", "plan", "signal", "practice", "test", "trick"))  # of what lies behind anything odd this tells what it is for
@@ -74,6 +87,7 @@ class Odd:
     liked: str = ""  # whom or what the living like: "the gardener"
     alive: bool = True  # and whether that lives
     many_liked: bool = False  # several things: "the old boxes"
+    unable: bool = False  # they cannot do it, which is not to say that they stay away from it
 
     @property
     def not_done(self) -> bool:
@@ -82,6 +96,11 @@ class Odd:
     @property
     def about(self) -> tuple[int, ...]:
         return self.things + self.living + self.happens
+
+    @property
+    def so(self) -> str:
+        """What is done, where it is not too long to be said again."""
+        return self.deed if len(self.deed.split()) <= LONG else "do so"
 
     def they(self, memory: Memory) -> dict[str, str]:
         """How those are spoken of who live there, be it one or many."""
@@ -103,8 +122,11 @@ class Odd:
 def matter(text: str) -> str:
     """What is odd, without who sees it and what is asked about it: "You notice that dogs sing. Why?" is about dogs that sing."""
     text = WHOSE.sub("the ", text.lower().strip()).replace("'", "").replace("’", "")
+    text = re.sub(r"[a-z]+(?:-stop)?", lambda m: CALLED.get(m[0], m[0]), text)
     kept = [s for s in re.split(r"(?<=[.!?]) +", text) if not ASKED.match(s)] or [text]
-    return " ".join(SEEN.sub("", s) if SEEN.match(s) else PASSED.sub("", s) for s in kept)
+    kept = [SEEN.sub("", s) if SEEN.match(s) else PASSED.sub("", s) for s in (ODD_FOR.sub(r"\1", ODDLY.sub("", s)) for s in kept)]
+    kept = [re.sub(r"^(?:many|some) (?=[a-z]+ing\b)", "people ", s) for s in kept]
+    return LOT_OF.sub(lambda m: "the ", NONE_OF.sub(r"\1 ", MADE_TO.sub("", CAUGHT.sub(r"\1 ", AT_ONE.sub("", " ".join(kept))))))
 
 
 def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str] | None:
@@ -114,8 +136,10 @@ def told_deed(memory: Memory, text: str, x: int, living: bool) -> tuple[int, str
         verb = None if rest[0] in GRAMMAR else root(memory, rest[0])
         if verb is None or memory.noun[verb] >= 0.7 and memory.texts[verb] not in memory.deeds("alone", "") and not does_so(memory, rest[0], (rest + [""])[1]):
             return None
-        said = [memory.texts[verb], *rest[1:LONG]]
-        while len(said) > 1 and said[-1] in ("every", "each", "a", "an", "the", "at", "all") + (("in", "on", "near", "behind", "under", "of", "with") if len(rest) > LONG else ()):  # what was cut off
+        said = [memory.texts[verb], *rest[1:WHOLE]]
+        for w in ("where", "between"):  # what comes then is another matter, or half of a pair
+            said = said[:said.index(w, 2)] if w in said[2:] else said
+        while len(said) > 1 and said[-1] in ("every", "each", "a", "an", "the", "at", "all") + (("in", "on", "near", "behind", "under", "of", "with") if len(rest) > WHOLE else ()):  # what was cut off
             said.pop()
         return verb, NAMED.sub(lambda m: m[0].capitalize(), " ".join(said))
 
@@ -187,7 +211,7 @@ def changes(text: str) -> tuple[str, ...]:
 
 
 def odd(memory: Memory, text: str) -> Odd | None:
-    text = matter(text)
+    text = MADE_SO.sub(lambda m: m[1] if (v := root(memory, m[2])) is not None and memory.texts[v] != m[2] else m[0], matter(text))
     things, living, happens = split(memory, text)
     kinds, said = changes(text), tokens(text)
     holes = set(NAMES["changes"]["hole"]["signs"].split())
@@ -203,8 +227,10 @@ def odd(memory: Memory, text: str) -> Odd | None:
     signs = known(memory, [w for w in said if w in {s for k in kinds for s in NAMES["changes"][k]["signs"].split()}])
     name = memory.texts[x]
     flock = name in named("flocks") and not re.search(rf"\b(?:a|an|one|every|each|this|that) (?:[a-z]+ )?{name}\b", text)  # the sheep are many
-    several = flock or x == memory.ids.get("person") or any(w != name and w == more(memory, x) for w in said) or countable(memory, x) == "many"
-    never, ended = not NEVER.isdisjoint(said) or "no longer" in text, not ENDED.isdisjoint(said)
+    several = flock or x == memory.ids.get("person") or name in PEOPLE_ or any(w != name and w == more(memory, x) for w in said) or countable(memory, x) == "many"
+    verbs_ = [i for i in happens if memory.noun[i] < 0.5]  # who runs without shoes runs, but a forest without birds has none
+    denied = tokens(re.sub(r"\b(?:with(?:out| no)(?: any)?|but not)\b", "", text)) if verbs_ else said
+    never, ended = not NEVER.isdisjoint(denied) or "no longer" in text, not ENDED.isdisjoint(denied) and not re.search(r"\bno stops?\b", text)
     person = memory.cat[x] == PERSON or name in PERSONS
     verb, deed = told_deed(memory, text, x, bool(living)) or (None, "")
     if verb is not None:
@@ -212,7 +238,7 @@ def odd(memory: Memory, text: str) -> Odd | None:
         things = tuple(i for i in things if i == x or not any(noun(memory, w) == i and root(memory, w) == verb for w in said))
         kinds = tuple(k for k in kinds if k in OF_DEEDS)  # who paints the house red has not turned red
     whom, alive, many_liked = liked(memory, text) if living and not never and not ended else ("", True, False)
-    return Odd(x, things, living, happens, kinds, signs, ended, never, deed, several, person, whom, alive, many_liked)
+    return Odd(x, things, living, happens, kinds, signs, ended, never, deed, several, person, whom, alive, many_liked, re.search(r"\b(?:can ?not|cant|could not|couldnt|unable)\b", text) is not None)
 
 
 def liked(memory: Memory, text: str) -> tuple[str, bool, bool]:
@@ -330,7 +356,7 @@ def by_itself(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Made]:
         for k, i in enumerate([i for i in lookalikes(memory, x) if memory.cat[i] != ANIMAL][:10]):
             yield Made(f"{name} {are} really {kind_of(i)} in disguise", "only like it", (x, i), 0.7 - 0.05 * k, {"look": memory.looks(x, i) or 0.0, "far": far(memory, i, (x,))})
         for w in guests(memory, x, 6, rng) if what.never and what.deed else ():
-            yield Made(f"{they} {has} promised {one(memory, w)} never to {what.deed}", "promised", (w,), 0.3, {"tie": tied(memory, w, x), "far": far(memory, w, about), "long": float(" " in what.deed)})
+            yield Made(f"{they} {has} promised {one(memory, w)} never to {what.so}", "promised", (w,), 0.3, {"tie": tied(memory, w, x), "far": far(memory, w, about), "long": float(" " in what.deed)})
     there = [i for i in around(memory, x) if countable(memory, i) == "one"][:10]
     for i in there if x in what.things else ():
         yield Made(f"{name} {has} fallen in love with {one(memory, i)}", "in love", (x, i), 0.4, {"near": max(0.0, memory.near(x, i))})
@@ -453,7 +479,7 @@ def by_everyday(memory: Memory, what: Odd, text: str, rng: random.Random) -> Ite
 def by_what_is_usual(memory: Memory, what: Odd) -> Iterator[Made]:
     """What would be usual instead of the one odd piece, and what changes a thing on any day."""
     if what.deed and what.not_done:
-        yield from misfit.avoided(memory, what.deed)
+        yield from misfit.avoided(memory, what.deed) if not what.unable else ()
     elif what.deed and what.living:
         forms = what.forms(memory)
         yield from misfit.reasons(memory, what.deed, forms if what.several else forms | {"it": f"the {memory.texts[what.x]}"})
@@ -482,7 +508,7 @@ def by_the_living(memory: Memory, what: Odd, rng: random.Random) -> Iterator[Mad
             yield Made(f"{one(memory, w)} has promised {they['them']} a wish for it", "reward", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
         yield Made(f"{one(memory, w)} has hypnotized {they['them']}", "hypnotized", (w,), 0.3, {"tie": tie(w), "far": far(memory, w, about), "beasts": beasts})
     yield Made(f"{it} {they['has']} drunk a magic potion", "potion", (), 0.3, {"beasts": beasts})
-    deeds = [(what.happens[0], what.deed)] if what.deed else [(e, memory.texts[e]) for e in what.happens if memory.texts[e] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[e])]
+    deeds = [(what.happens[0], what.so)] if what.deed else [(e, memory.texts[e]) for e in what.happens if memory.texts[e] in memory.deeds("alone", "") or memory.deeds("doer", memory.texts[e])]
     for event, act in deeds:
         long, there = float(" " in act), "" if " " in act else " there"
         if what.not_done:
@@ -516,6 +542,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     if PURPOSE.search(text.lower()):
         return [*by_purpose(memory, what, rng), *(a for a in (*by_somebody(memory, what, rng), *by_anything(memory, what, rng)) if a.way in SERVING)]
     ways = [*by_somebody(memory, what, rng), *by_itself(memory, what, rng), *by_magic(memory, what), *by_anything(memory, what, rng), *by_everyday(memory, what, text, rng), *by_what_is_usual(memory, what),
-            *(by_the_living(memory, what, rng) if what.living else ())]
+            *(by_the_living(memory, what, rng) if what.living else ()),
+            *custom.made(memory, what, matter(text), [w for w in guests(memory, what.x, 5, rng) if w not in what.about], rng)]
     come = frozenset(some(rng, WHATEVER, ANY))
     return [a for a in ways if a.way in come or a.way not in WHATEVER]

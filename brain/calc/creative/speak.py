@@ -65,6 +65,7 @@ CAUSED = (  # acts that make something be somehow, or somebody do something
 DONE_WITH_IT = (  # what is done to somebody or something in two words, one before and one behind it
     ("put <n> to (?:sleep|bed)", "재우다"), ("leave <n> behind", "두고 가다"), ("leave <n> alone", "내버려 두다"), ("take <n> home", "집에 가져가다"), ("bring <n> home", "집에 가져오다"), ("set <n> free", "풀어 주다"),
     ("set <n> on fire", "불태우다"), ("take <n> apart", "분해하다"), ("take <n> for a walk", "산책시키다"), ("give <n> away", "나눠 주다"), ("blow <n> out", "불어 끄다"),
+    ("keep track of <n>", "놓치지 않고 지켜보다"),
 )
 PUTTING = {  # where something is put: the verb for a thing that comes into another one, and for one that comes to be somewhere
     "put": ("넣다", "놓다"), "keep": ("넣어 두다", "두다"), "leave": ("놓아두다", "놓아두다"), "hide": ("숨기다", "숨기다"), "store": ("보관하다", "보관하다"), "hang": ("걸다", "걸다"), "place": ("넣다", "놓다"), "lay": ("눕히다", "눕히다"),

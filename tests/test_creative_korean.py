@@ -385,7 +385,8 @@ def told(out):
     return [re.sub(r"\s*말이 될 확률.*", "", block).rstrip().split("\n     ") for block in re.split(r"^  \d+  ", out.partition("생각  ")[2], flags=re.M)[1:]]
 
 
-WHY = {"somebody has borrowed them": "누가 빌려 갔기 때문이다", "a spell of an alien has gone wrong": "외계인의 주문이 잘못되었기 때문이다", "they have lost a bet with a nurse": "간호사와 내기를 했다가 졌기 때문이다",
+WHY = {"somebody has borrowed them": "누가 빌려 갔기 때문이다", "an alien has put a spell on them": "외계인이 마법을 걸었기 때문이다", "somebody calls it art": "누가 그걸 예술이라고 부르기 때문이다",
+       "a film is being shot nearby": "근처에서 영화를 찍고 있기 때문이다", "a spell of an alien has gone wrong": "외계인의 주문이 잘못되었기 때문이다", "they have lost a bet with a nurse": "간호사와 내기를 했다가 졌기 때문이다",
        "an alien has sprinkled magic dust on them": "외계인이 마법 가루를 뿌렸기 때문이다", "it is part of a secret plan of the moths": "나방들이 꾸민 비밀 계획의 일부이기 때문이다"}
 NEXT = {"everything there turned into chocolate": "내가 성에 갔을 때 거기 있던 모든 것이 초콜릿으로 변했다", "an alien as big as an elephant was waiting there": "내가 성에 갔을 때 코끼리만큼 큰 외계인이 기다리고 있었다"}
 IMPROVE = {"a contest in which children invent machines that stop cats from going into closets": "고양이가 옷장에 들어가지 못하게 해 주는 기계를 만드는 어린이 발명 대회",
@@ -401,7 +402,7 @@ IMPROVE = {"a contest in which children invent machines that stop cats from goin
 ])
 def test_a_korean_question_gets_korean_answers(create, args, asked, english, right):
     """Which answers come first hangs on what is learned, how they are told does not."""
-    code, out, err = create(*args, "-n", "6")
+    code, out, err = create(*args, "-n", "12")
     assert (code, err) == (0, "") and out.startswith(f"물음  {asked}\n영어로  {english}\n")
     answers = told(out)
     assert all(len(lines) == 2 and hangul.HANGUL.search(lines[0]) and not hangul.HANGUL.search(lines[1]) for lines in answers if len(lines) > 1)

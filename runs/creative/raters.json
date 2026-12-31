@@ -54,5 +54,19 @@
    0.1413,
    0.2746
   ]
+ },
+ "Apertus-8B-Instruct-2509-Q4_K_M": {
+  "things": 1005,
+  "says yes to": 0.6776,
+  "goes with people's marks for use": [
+   0.2477,
+   0.1847,
+   0.3188
+  ],
+  "the engine does": [
+   0.2129,
+   0.1413,
+   0.2746
+  ]
  }
 }
