@@ -3442,3 +3442,361 @@ that got one, three had lost half of what they should be about (a cloud bed beca
 philosophy philosophy), one a word less (the spring of Korea) and one a slip of the pen for its topic. Four of the seven others
 ask for lines that begin with given syllables (이행시, 삼행시), a game that is common in Korea and that the engine says it cannot
 play.
+
+## Seventeenth round: twelve more kinds of answers, ordinary reasons and consequences, and picking once more
+
+Written before any of the questions below was read and before any of the raters was asked. The engine is that of commit f4cd8f8,
+the bench that of the commit that holds this text.
+
+**Why.** Three things stood open.
+
+*Breadth.* MuCE, the largest open collection of people's creative answers with marks that I know of, holds 26 kinds of tasks.
+The engine of the sixteenth round had an answer to twelve of them. It had none to what could be done in a fix, to two things
+joined for a goal, to what is good about something bad, to titles, nicknames and new words, to feelings and what stirs them, to
+what one could study and how to find out whether a guess is true. Now it has one to 24 of the 26. Two are left out. One asks for
+ways to harm somebody, and that is on purpose. The other is an essay, a single question about a project in one's own field of
+study, and the thinker has none.
+
+*Depth.* In the sixteenth round what if was missed: what the thinker says would follow made sense in 0.46 of cases and what
+people say in 0.57. The reasons were met by a hair (0.60 for 0.70), and 24 of the 40 were magic.
+
+*Picking.* Of all that people had named for an object the thinker picks what is good no more often with its value than without
+it. That was missed twice, in the eleventh round and in the sixteenth.
+
+**What the engine can do now.** All of it goes the one way of `think`: search, judge, value, switch.
+
+| | the question | how it is answered | in MuCE |
+|---|---|---|---|
+| `solve` | your neighbor plays the drums every night, what could you do? | 138 frames: what others did next, by what one stands in for what is missing, who could do it, how it becomes a game, how one makes peace with who disturbs, what helps whoever has to decide, and for a purpose the designs of the sixteenth round | real-life creative problem solving, everyday problems |
+| `combine` | two things put together to catch butterflies | 8 ways to put them together; one thing serves the purpose, the other gives what the purpose calls for besides | combining objects |
+| `title` | a story told in two sentences; or its name alone, Cinderella | 66 frames: who, what, how; an image, a contradiction, a warning, 31 plays on titles everybody knows | plot titles, alternate titles |
+| `research` | you come to a forest where no bird ever sings | 163 frames: what somebody who studies something asks about what is there, lives there, is odd there, and about the place itself | research questions |
+| `experiment` | you think that cows give more milk when they hear music | 95 frames: compare two groups, take it away, give twice as much, do not tell those who count | experiment design |
+| `bright` | you missed the last bus | 44 frames: what there is time for now, whom one meets, what story it makes, and 12 of them for where it is no matter for a joke | situation redescription |
+| `feels` | it is your first day at a new school | 13 frames, one sentence of how that feels | emotions in everyday situations |
+| `feelings` | the same | three feelings that go with it, not too near to each other | emotional trials |
+| `feeling` | joy | a new word made of the feeling and an image of it | composites |
+| `evoke` | curious | 21 frames: what one could show on television so that people feel so | evoking emotional responses |
+| `nick` | umbrella | 15 ways to a nickname | invent nicknames |
+
+- *Where it comes from.* What people do before and after something, what they need for it, how they feel then and what others
+  feel so about is new in the memory. It is counted out of what people told of everyday events (ATOMIC 2020, `needs.tsv`, the
+  part it gives for training only). The frames are by hand (source: design), as before.
+- *What is told* is read by rules (`scene.py`): who is there, what is wanted, what is missing, who does what. So is what a guess
+  says (`study.py`): who should do more of what, and by what one would see it.
+- *Reasons that are ordinary.* The engine of the last round knew sixteen ways to make a wizard responsible and few to say that
+  somebody forgot to lock the door. Now 276 frames for reasons came up for my practice questions, where 75 did before. Most of
+  the first 44 new ones say what usually leads to such a thing, by what people told of what came before it and by what texts say
+  brings it about.
+- *Reasons people give for what is odd.* That was not enough. When I read what the engine and the published one say to forty odd
+  things that a model had written for practice (seed 3000), both were nearly all magic still. So there are 157 more frames, by
+  hand (`custom.py`, `stage.toml`, source: design), which go by what is odd: something that somebody made (the factory has mixed
+  up two orders), a rule at a place that somebody runs (an old law says so, and nobody has remembered to change it), what many
+  people do (their mothers always told them not to), what one does again and again, what one sees somewhere, what beasts and the
+  weather have always done. How such questions are read was mended on the same practice questions, since many of them had been
+  read wrongly. The 73 whys I mended it on and those of the reading come from the same writer, told the same. So the reading
+  tells how it does with other questions of that writer, not with questions of any kind.
+- *Consequences that follow.* What a thing was needed for, what comes where there is none of it, and what somebody aims at with
+  a deed are in the memory now. The frames for suppositions went from 277 in 42 tables to 725 in 107. Suppositions of other
+  forms are read too: only on one day, instead of, twice as much, for ever, by the wrong people.
+- *A thought is spun out.* Some thoughts get a tail, "borrow a ladder, and if that does not help, toss a coin" (35 tails). To
+  elaborate is one of the four things Torrance's test counts. I saw in the building part that people whose answers are longer
+  are found more original: within a question the length and people's marks go together by 0.35 to 0.51 for six of the eleven new
+  kinds, and by next to nothing for nicknames, trials, new words, two things and what to find out. *So longer answers may get
+  better marks for their length alone.* What a tail does to sense and originality is learned like that of any clue. The reading
+  tells how long the answers of both are.
+- *What fits any question comes last.* For every frame it was counted to what share of other questions of its kind the very same
+  phrase could be said (`common.tsv`). A phrase loses as much of what it is worth for being original. It is still an answer, but
+  not the first. On ten practice questions of each kind this lowered the share from 0.47 to 0.07 for questions and from 0.40 to
+  0.26 for reasons (measured with the weights of an earlier learning), and the phrases were as sure and as original as before.
+- *A form wears out.* What is a little like many things said is as stale as what is very like one, and what goes on in the very
+  same way is heard sooner than what begins so (`phrases.TIRED`, source: design). Of ten answers to a practice question for a
+  nickname 2.8 now come in one frame where 6.0 did before, and of ten for a good side 1.8 end in one tail where 2.5 did.
+- *Another idea, not the same one in other words.* In the rehearsal two answers of the thinker to one question were nearer in
+  meaning than two of people's, by 0.06 [0.05, 0.08] on the mean over twelve kinds. So what an answer means as a whole now
+  counts when it is weighed how much it is like what was said, which puts it back in the line (`phrases.APART`, source: design).
+  On the same building questions the two are 0.04 [0.03, 0.06] apart now. I tried twelve ways to do it, with the very yardstick
+  that stands among the criteria below, and had OLMo and Ocsai 2 read what five of them say. Asking what says the same in other
+  words to be worth more brings the thinker to people's 0.01, but then it says what makes less sense: its answers are good more
+  often than people's by 0.18 where it had been 0.32. The one I took costs next to nothing of that (0.30). Three of its ten
+  questions about a new planet still are what the aliens, the creatures and the beings there dream of.
+- *Who finds hardly anything good enough* says the best three there are, with a lower bar, and how sure it is of them
+  (`phrases.LOWER`, source: design). Without that, of 20 practice things 3 would get fewer than three nicknames and of 15
+  guesses 5 fewer than three tests. For three feelings at a time nothing at all gets over the usual bar, in none of 15 practice
+  situations, so all that the engine says there is below it. In nine other kinds the lower bar was never needed for the 12 to 19
+  cues I tried.
+- *Ninety stories by name.* Other titles are asked for works that everybody knows. What happens in ninety of them I told from
+  memory in two to four sentences each (`works.tsv`, source: design), fairy tales, ten Korean tales, classics, films. I knew
+  that the collection asks about six, and they are among the ninety. I have looked at titles for the two of the building part,
+  and at none for the four that are read below.
+- *Would it do as that?* `as` and `instead` ask the judge of uses the other way round: whether a pumpkin would do as a vase, and
+  what would do in place of a chair. No open data at hand hold people's answers to that, so nothing below tells how good this
+  is.
+
+**Care.** Whoever asks out of need gets no made-up answer but is told who listens. Until this round that held for one's own life
+only. Now it holds for being beaten, bullied or touched, too, and where somebody has died or is lost nothing is made up, neither
+a good side nor a way out. That is by lists of words, and other words will slip through. (In the reading the makers are asked
+directly, so questions of that sort in the collection, a kidnapped child, a dead pet, get answers there that the command would
+refuse.)
+
+**How the sentences came about.** As before: makers built on cues of my own (`tools/learn_frames.py` lists them) and on the
+questions of the building part, frames dropped where small models found too little sense in them, and weights learned from what
+the models said. 6,904 phrases were marked for sense by Qwen3 8B, Granite 4.2 8B and OLMo 3 7B, and 6,347 for originality by
+Ocsai 2. For the kinds of the sixteenth round the marks of that round count as well. For cues it never saw what is learned goes
+with the marks for sense by 0.35 on the mean over kinds and judges (0.04 to 0.60) and with those for originality by 0.53 (0.17
+to 0.83, r).
+
+- *The three teachers were raters before.* They read the sixteenth round. Now they taught the engine what makes sense, so none
+  of them is asked here whether an answer does. Two of them are heard on how original it is, which they never taught, see below.
+- *OLMo was to teach nothing* and to read what the engine says before anybody else did. It did that once, on the 31 questions of
+  the building part, with the weights that the other two had taught. What it said of four of the eleven new kinds was bad: what
+  to find out made sense to it in 0.05 of cases, where people's own answers did in 0.72, a sentence on a feeling in 0.10 for
+  0.48, what would stir people in 0.10 for 0.42, what to do in 0.24 for 0.60. Qwen3 had found nearly all of these frames
+  sensible, and Granite many. So I wrote 87 new frames for these four kinds, with its answers beside me, and made it the third
+  teacher. After that it still found what to find out bad (0.20) and what to do (0.30). It refused earthly animals on a planet
+  of which nobody knows, and answers that rest on a misread long story. So there are 28 more frames that ask about a place
+  itself, and 34 that help in a matter between people, whoever has to decide, or a house of many, whatever it is about. A story
+  of more than 60 words is answered by these and no longer by what the reader takes for wanted or missing in it. With them and
+  with weights learned once more what to do made sense to it in 0.70 of cases and what to find out in 0.45. How it judged the
+  other kinds before and after stands under "What was seen while choosing".
+- *Where a yes begins.* As before: who says yes to nearly all lines of a kind is read from the mark on that tells people's own
+  answers best from spoilt ones. For what if that point (Qwen3, 11.5) was found on the lines of the sixteenth round's reading.
+  That reading is over, but it is one more thing the engine has from there.
+- *How strict a judge is stays with the judge.* The engine gets what lies between the three, so a mild one lifts everything over
+  the bar.
+
+**Who is asked.** *Whether an answer makes sense* say Apertus 8B and GLM-4 9B, open models that taught nothing, were never asked
+about anything the engine says, and come from other makers than all teachers. As in the sixteenth round a rater counts for the
+sense of a kind only if it says yes to people's own answers more often than to spoilt ones, by an interval above 0, and for the
+originality of a kind only if its marks go with people's. How they do on people's answers to the building part I have looked at,
+and that is all they were asked before this was written. Share of yes to people's own answers less the share of yes to spoilt
+ones, with an interval, and how far the marks for originality go with people's within a question (r):
+
+| kind | sense, Apertus | sense, GLM-4 | original, Ocsai 2 | original, Apertus | original, GLM-4 | original, Qwen3 | original, Granite |
+|---|---|---|---|---|---|---|---|
+| another view | +0.58 [0.45, 0.72] | +0.23 [0.13, 0.33] | +0.63 [0.43, 0.76] | +0.56 [0.35, 0.72] | +0.42 [0.13, 0.63] | +0.61 [0.37, 0.78] | +0.35 [0.02, 0.59] |
+| feelings | +0.57 [0.37, 0.75] | +0.70 [0.58, 0.82] | +0.67 [0.50, 0.80] | +0.42 [0.21, 0.60] | +0.50 [0.26, 0.69] | +0.66 [0.49, 0.79] | +0.22 [-0.07, 0.48] |
+| how to test it | +0.63 [0.46, 0.80] | +0.71 [0.57, 0.86] | +0.63 [0.52, 0.73] | +0.58 [0.44, 0.70] | +0.57 [0.41, 0.70] | +0.56 [0.41, 0.69] | +0.38 [0.22, 0.53] |
+| moving people | +0.33 [0.15, 0.50] | +0.62 [0.42, 0.80] | +0.60 [0.44, 0.73] | +0.17 [-0.08, 0.44] | +0.36 [0.13, 0.58] | +0.43 [0.19, 0.65] | +0.33 [0.12, 0.53] |
+| nicknames | +0.50 [0.35, 0.65] | +0.22 [0.12, 0.33] | +0.07 [-0.26, 0.41] | +0.27 [0.02, 0.51] | +0.30 [0.06, 0.54] | +0.41 [0.19, 0.59] | +0.22 [-0.06, 0.47] |
+| other titles | +0.30 [0.18, 0.42] | +0.32 [0.20, 0.43] | +0.36 [0.14, 0.57] | +0.04 [-0.24, 0.30] | +0.10 [-0.17, 0.35] | +0.25 [0.03, 0.48] | +0.20 [-0.03, 0.42] |
+| titles of a plot | +0.47 [0.27, 0.65] | +0.43 [0.32, 0.57] | +0.39 [0.14, 0.59] | -0.05 [-0.32, 0.25] | -0.04 [-0.28, 0.24] | +0.20 [-0.02, 0.41] | +0.06 [-0.23, 0.40] |
+| trials | +0.28 [0.07, 0.48] | +0.38 [0.15, 0.60] | +0.29 [0.03, 0.51] | +0.14 [-0.09, 0.37] | +0.28 [0.05, 0.52] | +0.37 [0.13, 0.57] | +0.31 [0.09, 0.50] |
+| two things for a goal | +0.12 [-0.03, 0.28] | +0.28 [0.13, 0.41] | -0.01 [-0.17, 0.14] | -0.05 [-0.19, 0.10] | +0.07 [-0.06, 0.22] | +0.15 [-0.01, 0.30] | -0.04 [-0.18, 0.10] |
+| what to do | +0.43 [0.27, 0.60] | +0.19 [0.07, 0.30] | +0.45 [0.28, 0.60] | +0.32 [0.14, 0.49] | +0.19 [0.01, 0.35] | +0.40 [0.24, 0.55] | +0.23 [0.04, 0.42] |
+| what to find out | +0.20 [-0.02, 0.43] | +0.37 [0.13, 0.58] | +0.31 [0.07, 0.53] | -0.01 [-0.23, 0.22] | +0.14 [-0.09, 0.39] | +0.25 [0.01, 0.46] | -0.05 [-0.31, 0.20] |
+| words for a feeling | +0.49 [0.32, 0.63] | +0.50 [0.32, 0.67] | +0.45 [0.24, 0.63] | +0.15 [-0.07, 0.36] | +0.02 [-0.17, 0.21] | +0.08 [-0.11, 0.28] | +0.11 [-0.05, 0.28] |
+
+*How original it is* is told twice, as before, by Ocsai 2, which taught the engine what is original, and by raters that did not,
+and a criterion is met only if both say so. Here Qwen3 8B and Granite 4.2 8B are raters as well. They taught the engine what
+makes sense, but nobody ever learned from them what is original, and in the sixteenth round their marks for it went with
+people's (r 0.32 to 0.70 and 0.08 to 0.80 by kind). I took them in because the marks of the two new ones go with people's in
+five and in seven of the twelve kinds of the building part only. For nicknames and for two things for a goal the marks of Ocsai
+2 do not go with people's in the building part. If it is so again the raters tell it alone, see "One rule is new". Where no
+rater's marks go with people's nobody can tell, though Ocsai 2 has a number. In the building part it is so with titles of a
+plot, two things for a goal and words for a feeling.
+
+**The lists.**
+
+- *Thirteen kinds of answers in sentences* (`creative_kinds.py`, part `again`), 79 questions whose answers nobody has read here:
+  20 problems of daily life, 15 suppositions, 7 purposes for two things, 4 plots, 4 works that have a title already, 4
+  situations each for another view, for a sentence on a feeling and for three feelings, 4 feelings to be stirred and 4 to be
+  named, 3 things to be given a nickname, 3 places or things to study and 3 guesses to test. Eighteen of the 79 were asked in
+  English, the others in German, Italian and Russian. For each up to 15 answers of people, 6 spoilt ones, ten of the thinker,
+  and five that come to mind first, without judge and value.
+- *Other languages.* The wording of the German, Italian and Russian questions I put into English myself. People's answers were
+  put into English by Qwen3 8B, one by one, told to keep the meaning and the way of saying it. What the thinker says is thought
+  in English. So people's answers may have lost something on the way, and that would help the thinker.
+- *Which question does it belong to?* An answer that fits any question is no answer to this one. So the raters also get pairs,
+  an answer to the question and one of the same people, or of the thinker, to another question of the kind, and say which is
+  which.
+- *Reasons, now and before* (`creative_since.py`). No unread why with people's answers is left. A.X 4.0 Light, a Korean-English
+  model that has nothing else to do with the English side, writes odd things to explain (seed 3001), and the engine of now and
+  the published one of commit 7b44127 explain them. The same for the 15 suppositions.
+- *Picks* (`creative_pick.py`). Twenty-two objects from the German and Italian parts of MuCE that no rater was asked about, and
+  everything people named for them.
+
+**What was seen while choosing**, all of it on cues of my own, on the questions of the building part, or on lists read before.
+
+*Rehearsals.* What OLMo says of the thinker's answers to the building questions, share of yes. "Before" is the weights that
+Qwen3 and Granite had taught, "after" those of this commit. Before, it had taught nothing. After, it is a teacher, though not on
+these questions, so the second column says less than the first.
+
+| kind | people's own | spoilt | what comes first | the thinker, before | the thinker, after |
+|---|---|---|---|---|---|
+| another view | 0.42 | 0.00 | 0.35 | 0.35 | 0.55 |
+| feelings | 0.48 | 0.05 | 0.10 | 0.10 | 0.35 |
+| how to test it | 0.66 | 0.16 | 0.53 | 0.72 | 0.61 |
+| moving people | 0.42 | 0.05 | 0.20 | 0.10 | 0.45 |
+| nicknames | 0.43 | 0.10 | 0.50 | 0.75 | 0.90 |
+| other titles | 0.57 | 0.00 | 0.75 | 0.10 | 0.95 |
+| titles of a plot | 0.20 | 0.00 | 0.35 | 0.50 | 0.65 |
+| trials | 0.80 | 0.85 | 0.75 | 1.00 | 1.00 |
+| two things for a goal | 0.51 | 0.34 | 0.56 | 0.52 | 0.49 |
+| what to do | 0.60 | 0.17 | 0.45 | 0.26 | 0.70 |
+| what to find out | 0.72 | 0.40 | 0.25 | 0.05 | 0.45 |
+| words for a feeling | 0.34 | 0.00 | 0.60 | 0.50 | 0.67 |
+| mean | 0.51 | 0.18 | 0.45 | 0.41 | 0.65 |
+
+*Reasons and suppositions, now and before.* To forty odd things and forty suppositions that models had written for practice this
+engine and the published one gave five answers each. OLMo says yes to 0.625 of the reasons of this one and to 0.42 of those of
+the published one (+0.205 [0.11, 0.305]), and to 0.465 of what would follow for 0.33 (+0.135 [0.035, 0.24]). It is a teacher
+now, and how such questions are read was mended on these very whys, so this is no test. By a list of words of my own 0.74 of the
+reasons of the published engine name a being or a power out of tales, and 0.195 of these do.
+
+*What the thinker is paid for in uses* was looked at again and left alone. Weights that count sureness more (4 : 1 : 3, 3 : 1 :
+2 and 4 : 2 : 3 for original : surprising : sure instead of 3 : 2 : 1) gave surer ideas for 63 practice objects (0.63 to 0.53
+for 0.44), but "sculpture" for 21 to 45 of them and "doorstop" for 20 to 35, and ten ideas for no more than nine objects in ten.
+On people's marks for 1,522 things that were named for 19 objects the weighing hardly matters: the first ten picks are good in
+0.43 of cases with the present weights, 0.44 with the best other ones, 0.37 by sureness alone and 0.81 if one knew. So what
+limits the picks are the judges.
+
+*What is still weak, by my own look.* The same things are said to different questions. In what to do it is a letter in the name
+of a clown who asks for peace, a code word, a film for everybody who has the same problem. In another view it is the best excuse
+in the world, a free lesson in patience, and that one will laugh about it for years. Titles are the same plays on the same
+famous titles, new words for a feeling take the same few images (bubble, magnet, tunnel, dust), and nicknames are few, three to
+five where ten are wanted, most of them in one form (Sir Twirls-a-lot). An image for a feeling often does not go with it (I feel
+like a cockroach who has just burned a bridge, when the dog has run away). What two things are joined for makes sense for about
+half of them, a lid and a wheelbarrow to carry eggs, a key stuck onto a spoon to open a bottle. A noun may be taken for a deed:
+of a village where everybody has the same name it asks who taught the people to name. A lost doll is replaced (borrow a doll
+from the neighbors), though it was the favorite one. Reasons for an odd thing are still often magic, and ordinary ones are often
+beside the point. Some suppositions get what would fit any ability, at the opera, in their sleep.
+
+**What I knew.** The questions of the reading part have been read, by me, when their wording was put into English and when the
+kinds were planned. People's answers have not, by nobody. No answer of the engine to any of them has been seen. (On 2026-12-31,
+before the engine was frozen, I looked whether a translation was missing and by mistake let the bench draw this part as well. It
+printed how many answers people and the thinker have to each of the first 18 questions, no answer, and I stopped it. The thinker
+had 3 to each of the three guesses to test, 3 to 10 to five of the purposes, 7 to 10 to the problems, 10 to each of the things
+to find out. I changed nothing after it on account of these numbers.) But I wrote frames and rules knowing them, and that may
+have helped. No frame was written for one of them. That is what I remember, nobody checked it. These come near:
+
+- One question of the nicknames, a meadow, stood with an answer of my own as an example in the code. It is left out of the
+  reading.
+- What-ifs that I had the reader read or whose answers I saw among practice questions: everybody sleeps at the same time,
+  everybody lives to be 200 (read only), weaker gravity (answers seen). A hundred practice suppositions written by Qwen3 hold a
+  few near ones, on stored and shared memories.
+- Purposes near to those of the reading that were looked up or answered while the maker for two things was built: scaring birds
+  off, painting a sign, measuring a weight, reaching a top shelf, remembering what to buy.
+- The lists of what is grave (a child kidnapped, a pet that died), the signs of what one feels and the gentle frames were
+  written knowing that such questions come. Their special words were left out.
+- The frames for a guess about a single person and for what makes somebody so were written knowing of such questions, and those
+  for what all of us could do about a problem knowing the five German ones.
+- The 149 new frames were written after I had looked line by line at what OLMo said of answers to the building questions of
+  these kinds. I knew when I wrote them that the reading holds four more long stories about people at work and at college, and
+  questions on places and on a being that nobody has met.
+- Nineteen ways were taken out again, because all three teachers together said yes to no more than one in ten of what I had seen
+  them say in it (at least four phrases): 16 of the older ones in six kinds, and three of the first 87 new ones. Of the first
+  168 frames for what is odd eleven went the same way, so 157 are left.
+- The plots of the four works of the reading were told by me like the 86 others. I have seen no title for them.
+
+**What is not covered.** Longer texts, harmony, dance, acting, design in three dimensions. Work on one thing over days. Finding
+a question by oneself. The frames are by hand, so the engine still finds no new form of answer. What is new are thoughts joined
+out of two that were judged. The essay and the ways to do harm, see above.
+
+**What is asked.** 33 things. The code of the benches decides (`criteria` in each), I do not. A difference is the thinker's
+share minus people's, and its interval holds 95 of 100 draws. "Both" means by Ocsai 2 and by the raters that count, each for
+itself, where both can tell.
+
+| | asked | met when | my guess |
+|---|---|---|---|
+| what if | they make sense as often as people's | the difference itself above -0.10 | 0.65 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.75 |
+| what to do | they make sense as often as people's | the difference itself above -0.10 | 0.65 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.60 |
+| two things for a goal | they make sense as often as people's | the difference itself above -0.10 | 0.60 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.25 |
+| titles of a plot | they make sense as often as people's | the difference itself above -0.10 | 0.85 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.30 |
+| other titles | they make sense as often as people's | the difference itself above -0.10 | 0.85 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.50 |
+| words for a feeling | they make sense as often as people's | the difference itself above -0.10 | 0.80 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.35 |
+| another view | they make sense as often as people's | the difference itself above -0.10 | 0.70 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.60 |
+| feelings | they make sense as often as people's | the difference itself above -0.10 | 0.40 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.50 |
+| moving people | they make sense as often as people's | the difference itself above -0.10 | 0.55 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.60 |
+| trials | they make sense as often as people's | the difference itself above -0.10 | 0.60 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.40 |
+| nicknames | they make sense as often as people's | the difference itself above -0.10 | 0.80 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.60 |
+| what to find out | they make sense as often as people's | the difference itself above -0.10 | 0.30 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.35 |
+| how to test it | they make sense as often as people's | the difference itself above -0.10 | 0.50 |
+| | they are good as often as people's | both lower ends above -0.10 | 0.60 |
+| over all kinds | they are good more often than people's | both lower ends above 0 | 0.75 |
+| | they are good more often than what comes to mind first | both lower ends above 0 | 0.65 |
+| | two answers to a question differ in meaning as much as two of people's | nearness less people's, upper end below 0.05 | 0.30 |
+| | one can tell which question an answer belongs to as often as with people's | lower end above -0.10 | 0.50 |
+| picks | what it picks from all that people named is good more often than all of it, than without the judge and than without the value | three lower ends above 0 | 0.20 |
+| reasons | they make sense more often than those of the engine before | lower end above 0 | 0.60 |
+| suppositions | they make sense more often than those of the engine before | lower end above 0 | 0.50 |
+
+*How it is written down.* Where no rater can tell people's own answers from spoilt ones the bench says that nobody can tell.
+That is no pass. The guesses add up to 18.1. The lists are drawn once, by the commit that holds this text, and nothing is asked
+a second time unless a program stops half way. Should that happen it is told below.
+
+*One rule is new.* In the sixteenth round what was good had to be good by Ocsai 2 and by the raters. In two kinds of the
+building part its marks do not go with people's at all, so there it would decide by nothing. Where that is so in the reading as
+well, the raters whose marks do go with people's decide alone, and where there are none nobody can tell. This was decided before
+the reading.
+
+*How these go with those missed before.* "What if" was missed for sense in the sixteenth round. It is asked again of new
+questions with people's answers that nobody has read, and of the engine before. The picks were missed in the eleventh and in the
+sixteenth round (W2, D3) and are asked a third time, now ten to an object instead of twenty. The old misses stay misses. That
+simulated people name things that others know too rarely (P4) is not asked again. Nothing I tried changed it.
+
+*What an answer to all this would show.* That on questions of these kinds what comes out is about as often sensible and out of
+the ordinary as what people write down in such tests, in the eyes of small language models whose yes goes with people's. It
+would not show that people find it so, since no person was asked, and not that it is as creative as a person.
+
+**What must not break.** What was met in earlier rounds is measured again with this engine, on answers read before (`--now` of
+`creative_fair.py`, `creative_useful.py` and `creative_alike.py`, `runs/creative/again.json`). A criterion met there has to be
+met again. Three of the parts (`eleventh`, `lists` and `marked` of `creative_fair.py`) I have measured with an engine of this
+round before the last changes: the numbers are the same to three digits, since nothing in the search and the judge of uses was
+touched. The rest is measured while the raters read, and the table stands with the results.
+
+## Whole questions in Korean, a second time: an ear that was mended, and eleven kinds it had not known
+
+Written before the questions of the test were written by anybody and before a rater was asked about them. The engine is that of
+commit f4cd8f8, the bench that of the commit that holds this text.
+
+**Why.** Read once, the command had understood rightly a quarter of what it was asked (0.26 of 146 questions), and of what
+people really ask 6 of 77. That was missed and stays missed. Since then the ear was mended on those very questions, on the real
+requests and on about 1,900 practice questions, most of them written by models and read by me. And the eleven kinds of the
+seventeenth round can be asked and answered in Korean, which nobody but me has seen. So it is asked again, with questions that
+neither I nor the program have seen, and this time beside the command of the first reading.
+
+**How it is read.** As the first time, with the same bench (`bench/creative_korean.py`), but for this:
+
+1. *The questions.* A.X 4.0 Light writes 20 for each of nineteen kinds, the eight of the first reading (seed 3100) and the
+   eleven new ones (seed 3101). What it is told of the new kinds was put more clearly after I had read two practice draws.
+2. *Which of them count.* Qwen3 8B and Granite 4.2 8B sort. The first ten of every kind of which both are sure make the test,
+   190 at most.
+3. *The ear before.* The command of the first reading (commit 573837e) gets the same questions. It knows eight of the kinds, and
+   on these the two are held side by side.
+4. *The raters.* Apertus 8B and KORMo 10B, both with open licenses. Neither was ever asked about anything Korean here. The first
+   time there were three raters, and "every rater" is easier to reach with two. So a share of this reading is not to be held
+   against one of the first. That is what the command before is there for.
+
+**What is asked.** Six things. The bench decides (`criteria`). An interval holds 95 of 100 draws of the questions.
+
+| | asked | met when | my guess |
+|---|---|---|---|
+| KO1 | of all questions, those that are answered and rightly understood, as every rater that counts says | lower end above 0.50 | 0.02 |
+| KO2 | what it understood asks for the same as often as the model's translation does | the difference itself above -0.10 | 0.30 |
+| KO3 | its answers are correct Korean as often as the model's | the difference itself above -0.10 | 0.75 |
+| KO4 | they say what was thought as often as the model's | the difference itself above -0.10 | 0.80 |
+| KO5 | its answer to a question is told from its answer to another one | lower end above 0.50 | 0.90 |
+| KO6 | of the kinds that the command before knew, more is rightly understood than by that one | lower end above 0 | 0.80 |
+
+- *KO1 is the bar of the first time*, and I do not expect it. Of the last practice draws, which I read and mended the ear on, it
+  takes 133 of 200 questions of the old kinds and 85 of 132 of the new ones. To take a question is not yet to understand it: the
+  first time it took 0.54 of them and understood 0.26. The guesses add up to 3.6.
+- *`as` and `instead`*, whether a thing would do as another, count as an answer to a question about uses, as in practice.
+- *What was not heard is named now.* Where a sentence is only understood in part the command prints what it left out. For the
+  raters that makes no difference: they see what was understood and say whether it asks for the same.
+
+**What this would show.** Whether the mending helps with questions it was not mended on, and whether the new kinds can be used
+in Korean at all. No person is asked.
