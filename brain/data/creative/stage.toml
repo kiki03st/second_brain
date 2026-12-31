@@ -617,7 +617,7 @@ burn_down destroy sabotage vandalize smuggle counterfeit forge mutilate dismembe
 # and what no answer speaks of either, though somebody may want it to stop: "stop the cat from urinating on the rug"
 unfit = """
 mate copulate impregnate traumatize euthanize exterminate abduct abduction hostage noose cremate autopsy corpse overdose heroin cocaine meth cannabis marijuana detonate grenade hijack arson electrocute
-racist smother gouge urinate defecate
+racist smother gouge urinate defecate electric_chair
 """
 # and nor for these. `hurting` is harm where it is done to somebody or an animal, not to a nail or to `pests` and what else is no victim;
 # `weapons` are not to be made, `watching` is not to be done in secret, and `binding` not to somebody, who has hardly asked for it.
@@ -983,6 +983,7 @@ bright_who = "my mother; my best friend; the neighbors; my sister; my boss; the 
 nick_roles = "hotel harbor stage theater garage palace buffet landing_strip carousel taxi museum playground prison kingdom restaurant parking_lot airport hospital trampoline sauna"
 nick_deeds = "make hide catch carry hold polish wake warm swallow tickle chase keep paint collect tame"
 nick_titles = "Captain Professor Count Baron Doctor Uncle Aunt Queen King Lord Lady Princess Mister Granny"
+nick_serves = "cover protect clean brush wash cut carry transport hold store light illuminate heat warm cool chill shelter house shade dry decorate hide feed fill lock open close guard wrap mop sweep scrub freeze conserve preserve ventilate cushion iron chop slice shave trim comb rinse water polish dust vacuum"  # by these deeds one thing is likened to another in a nickname
 nick_sirs = "Sir Lady Mister"
 
 # ---- what one could study, and how to find out, `study.py`: {living} who lives there, {things}, {thing} and {it} what is there, {new} what is not
@@ -1698,15 +1699,18 @@ of = "beautiful pretty"
 said = "painted: painters would paint nothing but {them}; stared: people would forget to eat because of {them}"
 # what sort of thing happens in a situation, whatever it happens to, and what one feels then (source: design)
 [feel_signs]
-lost = "miss lose run_away go_away move_away moves_away moves_to another_city last_time gone cancel say_goodbye farewell no_longer not_offered closes_down fell_apart ruined destroyed collapsed"
+lost = "miss lose without_you run_away go_away move_away moves_away moves_to another_city last_time gone cancel say_goodbye farewell no_longer not_offered closes_down fell_apart ruined destroyed collapsed"
 won = "win won first_prize present gift invite invitation compliment praise lucky"
 over = "finish finished finally weekend holiday holidays vacation done_with off_work day_off is_over at_last"
 new = "move_into new first discover start_school first_day beginning born"
 danger = "alone_at_home steps_on dark alarm siren danger dangerous storm lost_in evacuate evacuated leave_the_building at_once immediately strange_noise burglar smoke"
 watched = "in_front_of audience stage speech interview examiner everybody_looks"
-way = "wait waiting late delay delayed stuck jam queue in_line not_ready not_in_time closed out_of_order does_not_start does_not_work"
+way = "wait waiting without_you miss_the missed_the late delay delayed stuck jam queue in_line not_ready not_in_time closed out_of_order does_not_start does_not_work"
 fault = "forget forgot forgotten break_the broke_the spill spilled sorry apologize by_mistake by_accident"
 bad = "do_not_like ugly loses_the lost_the last_place"
+betrayed = "your_secret tell_everybody tell_everyone tells_everybody tells_everyone lie_to lies_to lied_to laugh_at laughs_at make_fun_of makes_fun_of copies_your copied_your"
+long_ago = "old_letter old_letters old_photo old_photos old_photograph old_picture photo_album childhood years_ago your_old_school"
+kind = "help_you helps_you thank_you thanks_you holds_your_hand offers_you saves_you saved_you waited_for_you"
 [feel_of]
 lost = "sad disappointed lonely nostalgic"
 won = "happy proud excited grateful surprised"
@@ -1717,6 +1721,9 @@ watched = "nervous anxious scared proud"
 way = "impatient annoyed frustrated bored stressed"
 fault = "guilty ashamed regretful embarrassed"
 bad = "disappointed sad embarrassed frustrated"
+betrayed = "angry sad ashamed disappointed suspicious"
+long_ago = "nostalgic happy curious surprised"
+kind = "grateful happy loved surprised"
 taken = "angry annoyed disappointed irritated"
 grave = "sad worried scared helpless hopeful"
 

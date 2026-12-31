@@ -141,14 +141,19 @@ def at_deed(memory: Memory, d: Deed) -> dict[str, float]:
     return p
 
 
+NO_FEELING = frozenset("hungry generous greedy stubborn exhausted tired".split())  # told of people after a deed, yet these are needs and ways to be
+
+
 def felt(memory: Memory, text: str) -> dict[str, float]:
     """What one may feel there, the likeliest 1. What one does counts most, and what others do as others felt about it, most of all what comes last;
     then what it is done to and what else is named: how much oftener than anywhere else people told of the feeling with each of them, few of
     whom prove little. What sort of thing happens (`signs`) counts as if many had told of it."""
     scene, usual, found, deeds = read(memory, text), common(memory), [], []
     low, last = text.lower(), max(text.rstrip(" .!?").rfind(". "), 0)
+    aside = next((m.span() for m in re.finditer(r"\b(?:while|as|just as) (?:you|we|i|they|he|she) [^,.]*", low)), (0, 0))  # the train leaves while you are buying a coffee: it is not the coffee
     for d in scene.deeds:
-        deeds.append((1.0 if low.rfind(d.word) >= last else 0.5, at_deed(memory, d)))
+        at = low.rfind(d.word)
+        deeds.append(((0.2 if aside[0] < at < aside[1] else 1.0) if at >= last else 0.5, at_deed(memory, d)))
         if not d.you and d.verb in TAKING and "your" in d.said.split():
             found.append((1.0, apiece(memory, "taken")))
     if grave(text):
@@ -164,6 +169,7 @@ def felt(memory: Memory, text: str) -> dict[str, float]:
         return {}
     sure = {name: math.log(p) + sum(share * math.log(at[name] / p) for share, at in deeds)
             + sum(share * math.log((told.get(name, 0.0) + FEW_TOLD * p) / ((every + FEW_TOLD) * p)) for share, told, every in found) for name, p in usual.items()}
+    sure = {name: w for name, w in sure.items() if name not in NO_FEELING}
     top = max(sure.values())
     first = set(sorted(sure, key=lambda n: (-sure[n], n))[:FIRST])
     return {name: math.exp(w - top) for name, w in sure.items() if w > top + math.log(LEAST) or name in first}

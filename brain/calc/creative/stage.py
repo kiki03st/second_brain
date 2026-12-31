@@ -90,7 +90,7 @@ def countable(memory: Memory, thing: int) -> str:
     *before, last = text.split(" ")
     if last in TWINS or several(memory, thing):
         return "many"
-    if last in STUFFS and not (before and last in PIECES) or text in STUFFS:
+    if (last in STUFFS and not (before and last in PIECES) or text in STUFFS) and memory.cat[thing] != ANIMAL:  # chicken is eaten, but a chicken walks about
         return "mass"
     vague = memory.cat[thing] in UNSEEABLE or memory.cat[thing] == ACT and last.endswith("ing")
     return "mass" if vague and memory.conc[thing] <= 4.4 and text not in memory.deeds("several", "") and text not in COUNTED else "one"

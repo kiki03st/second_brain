@@ -3,12 +3,14 @@ test it, the good side, feelings and nicknames, on the small world of `conftest.
 
 import random
 import re
+from itertools import pairwise
 
 import pytest
 
 from brain.calc.creative import bright, combine, feel, kinds, needed, nick, phrases, scene, slots, solve, spin, stage, study, title
 from brain.calc.creative.forms import american
 from brain.calc.creative.memory import Memory, blob, unit
+from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import UNSAID
 
 KNOWN = [  # what people need things for, do after a deed, and how it feels
@@ -419,3 +421,35 @@ def test_a_sentence_about_something_grave_makes_no_joke(world):
 ])
 def test_british_spelling_is_read_as_the_memory_spells(text, so):
     assert american(text) == so
+
+
+def test_a_thing_is_named_after_what_does_the_same_for_something_else(world_file, alter):
+    m = Memory(alter(world_file, "insert into use select id, 'open the closet', 'x' from word where text = 'umbrella'", "insert into use select id, 'open the castle', 'x' from word where text = 'teapot'"))
+    umbrella, closet, teapot = map(m.find, ("umbrella", "closet", "teapot"))
+    (first, second, a, b), = nick.counterparts(m, umbrella)
+    assert (a, b) == (closet, teapot) and 0 < first <= 1 and second == 1 / 3
+    got = [x for seed in range(3) for x in nick.made(m, "umbrella", random.Random(seed)) if x.way == "does the same"]
+    assert {x.text for x in got} == {"closet teapot"}
+    assert not nick.counterparts(m, m.find("raft"))  # nobody told what it is for
+
+
+@pytest.mark.parametrize("sure, wanted, said", [(0.9, 5, 5), (0.6, 5, 3), (0.6, 2, 2), (0.3, 5, 3), (0.2, 5, 0)])
+def test_who_finds_hardly_anything_good_enough_says_the_best_few(world, monkeypatch, sure, wanted, said):
+    """What is worth less than half is not said, unless there would be hardly an answer; and what hardly works is never said."""
+    monkeypatch.setattr(phrases, "weighed", lambda memory, kind, what, made, asked=frozenset(): sure if what == "sense" else 0.4)
+    ways = [phrases.Made(f"{a} {b}", f"{a}", (world.ids[a], world.ids[b]), 0.5) for a, b in pairwise(("umbrella", "castle", "crow", "honey", "river", "sunset", "teapot", "alien"))]
+    got = phrases.imagine(world, "nick", ways, IDEAL["nick"], enough=wanted)
+    assert len(got) == said and all(x.sure == sure for x in got)
+
+
+def test_what_one_does_meanwhile_hardly_tells_how_one_feels(world):
+    with_it, without = (feel.felt(world, text) for text in ("You steal honey while you are riding a bicycle.", "You steal honey."))
+    beside = feel.felt(world, "You are riding a bicycle.")
+    if with_it and without and beside:
+        first = lambda got: max(got, key=got.get)
+        assert first(with_it) == first(without)
+
+
+def test_a_chicken_walks_about_as_one(world_file, alter):
+    m = Memory(alter(world_file, "insert into word select 901, 'chicken', noun, 5, freq, conc, vec from word where text = 'crow'"))
+    assert stage.one(m, 901) == "a chicken"
