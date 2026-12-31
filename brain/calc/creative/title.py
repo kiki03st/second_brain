@@ -24,7 +24,10 @@ from brain.calc.creative.works import work
 
 FRAMES, PLAYS = frames("title"), frames("title_plays")
 SMALL = frozenset("a an the of to in on at by for with and or but nor from into that who which as off over under".split())
-FLAT = frozenset("before after every each then than own other same such many much more most new next very few several any whole only due able real sure certain former recent several one two three four five six seven eight nine ten second third best better good bad great nice".split())  # they make no phrase
+FLAT = frozenset("before after every each then than own other same such many much more most new next very few several any whole only due able real sure certain former recent several one two three four five six seven eight nine ten second third best better good bad great nice "
+                 "about above across against along amid among around behind below beneath beside besides between beyond despite down during except inside into like near off onto out outside over past "
+                 "per since through throughout till toward towards under underneath unlike until up upon versus via within without back away apart together instead ago alike "
+                 "make makes let get gets do go goes come comes take takes give gives have put see say tell".split())  # they make no phrase
 FEW = 5  # so many images of a thing are thought of
 
 

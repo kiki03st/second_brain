@@ -194,6 +194,14 @@ def test_what_cannot_be_moved_is_not_put_together_with_anything(world):
     assert not any("castle" in t for cue in ("open a tent", "warm the honey", "steal an umbrella") for t in said(made(world, "combine", cue)))
 
 
+def test_the_words_of_a_story_that_make_a_title_are_a_quality_and_a_thing(world_file, alter):
+    """"The huge castle", but no "without candles" and no "make rafts"."""
+    small = "insert into word select {}, '{}', 0, cat, 6.0, 2.0, vec from word where text = 'huge'"
+    memory = Memory(alter(world_file, small.format(900, "without"), small.format(901, "make")))
+    said = {f.said for f in title.worded(memory, "An alien lives in a huge castle without candles. They make rafts.")}
+    assert "huge castle" in said and not {s for s in said if s.startswith(("without", "make"))}
+
+
 def test_a_title_is_written_as_titles_are(world):
     assert title.titled("the old man and the sea") == "The Old Man and the Sea" and title.titled("never ride a bicycle") == "Never Ride a Bicycle"
     texts = said(made(world, "title"))
