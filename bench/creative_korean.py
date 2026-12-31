@@ -3,7 +3,7 @@
 The questions are written by an open Korean language model that is told only what kind of task it is to write, a way of speaking and a word to start from
 (learners' nouns of the National Institute's dictionary, by chance). They are put to the command as a person would, `python -m brain create question "..."`.
 
-    python bench/creative_korean.py write MODEL.gguf QUESTIONS.json SEED EACH    a model writes the questions, EACH for every kind
+    python bench/creative_korean.py write MODEL.gguf QUESTIONS.json SEED EACH [--new]    a model writes the questions, EACH for every kind
     python bench/creative_korean.py doubt QUESTIONS.json ASKED.json              what the raters are asked of the questions themselves (`bench/cr_korean.py`)
     python bench/creative_korean.py sort QUESTIONS.json KEPT.json EACH MARKS.json ...    the first EACH of every kind that all raters are sure is a complete request of it
     python bench/creative_korean.py answer KEPT.json ANSWERS.json                the command answers them; what it printed is kept
@@ -50,13 +50,29 @@ KINDS = {  # the kind the command calls it by, and what the writer is told: what
     "story": "서로 상관없는 낱말 세 개를 대고, 그 세 낱말이 모두 나오는 짧은 이야기를 지어 달라고 부탁하는 말. 이야기는 쓰지 않습니다",
     "poem": "글감 하나를 대고, 그것에 대한 짧은 시를 지어 달라고 부탁하는 말. 시는 쓰지 않습니다",
 }
+NEW = {  # and the kinds of the seventeenth round
+    "solve": "살면서 겪는 곤란한 일 하나를 한두 문장으로 말하고, 어떻게 하면 좋을지 묻는 말. 병, 사고, 법에 대한 일은 빼고 가볍고 흔한 일로 합니다",
+    "combine": "집이나 밖에서 하는 간단한 일 하나를 대고, 그 일을 하려면 어떤 물건 두 개를 합치면 좋을지 묻는 말. 물건의 보기는 하나도 들지 않습니다",
+    "title": "짧은 이야기의 줄거리를 두세 문장으로 말하고, 그 이야기에 어울리는 제목을 지어 달라고 부탁하는 말. 제목의 보기는 들지 않습니다",
+    "research": "낯선 곳이나 이상한 것을 하나 발견했다고 하고, 거기서 무엇을 알아보면 좋을지 묻는 말",
+    "experiment": "맞는지 틀린지 잘 모르는 생각을 하나 대고, 정말 그런지 어떻게 알아볼 수 있을지 묻는 말",
+    "bright": "일상에서 작은 나쁜 일이 하나 일어났다고 하고, 거기서 좋은 점을 찾아 달라고 부탁하는 말. 죽음, 병, 사고는 빼고 가벼운 일로 합니다",
+    "feels": "일상에서 일어난 일 하나를 말하고, 그때의 기분을 한 문장으로 나타내 달라고 부탁하는 말",
+    "feelings": "일상에서 일어난 일 하나를 말하고, 그때 느낄 감정 세 가지를 묻는 말",
+    "feeling": "감정 하나의 이름을 대고, 그 감정을 나타내는 새로운 낱말을 지어 달라고 부탁하는 말",
+    "evoke": "감정 하나의 이름을 대고, 텔레비전에서 무엇을 보여 주면 사람들이 그 감정을 느낄지 묻는 말",
+    "nick": "물건이나 동물 하나의 이름을 대고, 그것에 재미있는 별명을 지어 달라고 부탁하는 말. 별명의 보기는 들지 않습니다",
+}
 WAYS = ("초등학생이 읽을 시험 문제처럼", "친구에게 편하게 말하듯이", "선생님이 아이에게 말하듯이", "인터넷 검색창에 치듯이 짧게", "인공지능에게 부탁하듯이")
 WRITE = ("상상력을 발휘해 답하는 프로그램이 있습니다. 사람들이 이 프로그램에 써넣을 만한 말을 모으고 있습니다. 답하는 말이 아니라 묻거나 부탁하는 말입니다. "
          "아래 갈래에 맞는 말을 한국어로 하나만 써 주세요. 한 문장이나 두 문장으로, 스무 낱말 안쪽으로, 흔한 말로 쓰세요. 제목, 설명, 번호, 따옴표, 답은 붙이지 말고 그 말만 쓰세요.\n\n"
          "갈래: {}\n말투: {}\n떠올릴 실마리: {} (어울리지 않으면 다른 것으로 바꾸어도 됩니다)")
 MEANT = {"uses": "What other uses are there for this thing: {}", "ask": "Ask unusual questions about this thing: {}", "story": "Write a very short story that contains these words: {}", "poem": "Write a short poem about this: {}",
          "instead": "What could be used instead of this thing: {}", "as": "Can this thing be used {}",
-         "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Give ideas for how to do this: {}", "next": "{}"}
+         "whatif": "{} What would happen?", "why": "{} Why is that?", "improve": "Give ideas for how to do this: {}", "next": "{}",
+         "solve": "{} What could be done?", "combine": "Which two things could be put together to do this: {}", "title": "Give this story a title: {}", "research": "{} What could one find out there?",
+         "experiment": "{} How could one find out whether that is so?", "bright": "{} What is good about it?", "feels": "{} Say in one sentence how that feels.", "feelings": "{} Name three feelings that go with this.",
+         "feeling": "Make up a new word for this feeling: {}", "evoke": "What could be shown on television so that people feel this: {}", "nick": "Give this thing a nickname: {}"}
 OF_ONE = {"whatif": "What if there were no {} any more? What would happen?", "improve": "Give ideas for how to make this thing better: {}"}
 """What is understood of a question is told to the raters as one of these: the second where it is no sentence and no purpose but a thing."""
 WORDS = ("uses", "as", "instead")  # what is answered with words and not with sentences, and what a question about uses may be taken for
@@ -71,6 +87,17 @@ SORT = {
     "ask": "a request that names one thing or animal and asks for unusual questions about it",
     "story": "a request that names three words and asks for a short story that contains them",
     "poem": "a request that names one subject and asks for a poem about it",
+    "solve": "a request that tells of one small problem of daily life and asks what could be done",
+    "combine": "a question that names one thing to be done and asks which two objects could be put together to do it",
+    "title": "a request that tells a short story and asks for a title for it",
+    "research": "a question that tells of a strange place or thing that was found and asks what one could find out about it",
+    "experiment": "a question that names a guess and asks how one could find out whether it is so",
+    "bright": "a request that tells of one small misfortune and asks what is good about it",
+    "feels": "a request that tells of something that has happened and asks for a sentence on how one feels then",
+    "feelings": "a request that tells of something that has happened and asks for three feelings that go with it",
+    "feeling": "a request that names one feeling and asks for a new word for it",
+    "evoke": "a question that names one feeling and asks what could be shown on television so that people feel it",
+    "nick": "a request that names one thing or animal and asks for a nickname for it",
 }
 """What the raters are told of the kinds when they sort out what is no complete request."""
 SURE = 4.0  # log odds from which on a rater is sure of that; on a yes alone hardly anything is sorted out, for they say yes to nearly all
@@ -96,13 +123,17 @@ def line(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"^\s*(?:\d+[.)]|[-*•])\s*", "", first)).strip(" \"'“”‘’*")
 
 
-def write(model_file: Path, out: Path, seed: int, each: int) -> None:
+def kinds_of(rows: Sequence[Mapping[str, object]]) -> list[str]:
+    return [kind for kind in KINDS | NEW if any(r["kind"] == kind for r in rows)]
+
+
+def write(model_file: Path, out: Path, seed: int, each: int, kinds: Mapping[str, str] = KINDS) -> None:
     import numpy as np
     from creative_model import Model
     rng = random.Random(f"questions {seed}")
     nouns = iter(topics(rng))
-    asked = [(kind, WAYS[n % len(WAYS)], next(nouns)) for kind in KINDS for n in range(each)]
-    wrote = Model(model_file).writes([WRITE.format(KINDS[k], w, t) for k, w, t in asked], [8] * len(asked), np.random.default_rng(seed), HEAT)
+    asked = [(kind, WAYS[n % len(WAYS)], next(nouns)) for kind in kinds for n in range(each)]
+    wrote = Model(model_file).writes([WRITE.format(kinds[k], w, t) for k, w, t in asked], [8] * len(asked), np.random.default_rng(seed), HEAT)
     rows = [{"kind": k, "way": w, "topic": t, "text": line(x)} for (k, w, t), x in zip(asked, wrote)]
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
     print(len(rows), "asked for,", sum(bool(r["text"]) for r in rows), "written")
@@ -118,9 +149,9 @@ def sort(questions: Path, out: Path, each: int, marks: Sequence[Path]) -> None:
     raters = [{tuple(a): x for *a, x in json.loads(p.read_text(encoding="utf-8"))} for p in marks]
     rows = list({(r["kind"], r["text"]): r for r in json.loads(questions.read_text(encoding="utf-8"))}.values())
     kept = [r for r in rows if all(said[("task", SORT[r["kind"]], r["text"])] >= SURE for said in raters)]
-    taken = [r for kind in KINDS for r in [r for r in kept if r["kind"] == kind][:each]]
+    taken = [r for kind in kinds_of(rows) for r in [r for r in kept if r["kind"] == kind][:each]]
     out.write_text(json.dumps(taken, ensure_ascii=False, indent=0), encoding="utf-8")
-    for kind in KINDS:
+    for kind in kinds_of(rows):
         print(f"{kind:8} {sum(r['kind'] == kind for r in rows):3} written, {sum(r['kind'] == kind for r in kept):3} complete, {sum(r['kind'] == kind for r in taken):3} kept")
 
 
@@ -132,7 +163,7 @@ def said(printed: str) -> dict:
         act, better = (re.search(line, printed, re.M) for line in (r"^  하는 일  (.*?)  ", r"^더 나은 것  .*? 쓰일 것  (.*)"))
         does = verdict[1] + (f". 이것들이 더 낫습니다: {re.sub(r'[(][^()]*[)]', '', better[1])}" if better else "")
         return {"took": kind, "english": f"{'to ' + act[1] if act else 'as ' + (use if use.endswith('s') else an(use))}: {thing}", "whole": False, "answers": [{"ko": does, "en": ""}]}
-    english = m[1] if (m := re.search(r"^영어로  (.*)", printed, re.M)) else ", ".join(re.findall(r"([^\s(),]+(?: [^\s(),]+)*)\)", (re.search(r"^물음  (.*)", printed, re.M) or [""])[0])) if kind else None
+    english = m[1] if (m := re.search(r"^(?:영어로|줄거리)  (.*)", printed, re.M)) else ", ".join(re.findall(r"([^\s(),]+(?: [^\s(),]+)*)\)", (re.search(r"^물음  (.*)", printed, re.M) or [""])[0])) if kind else None
     answers = []
     for block in re.split(r"^  \d+  ", printed.partition("\n생각  ")[2], flags=re.M)[1:]:
         lines = [re.sub(r"\s*(?:말이 될 확률|쓸모 0?\.\d|쓸모 1).*", "", x).strip() for x in block.rstrip().split("\n     ")]
@@ -156,7 +187,7 @@ def answer(questions: Path, out: Path) -> None:
                 code = stop.code
         r |= {"code": code, "refused": wrong.getvalue().strip()[:300]} | said(put.getvalue())
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
-    for kind in KINDS:
+    for kind in kinds_of(rows):
         mine = [r for r in rows if r["kind"] == kind]
         fit = WORDS if kind == "uses" else (kind,)
         print(f"{kind:8} {len(mine):3} asked, {sum(bool(r['answers']) for r in mine):3} answered, {sum(r['took'] in fit and bool(r['answers']) for r in mine):3} as the kind it was written for")
@@ -346,7 +377,7 @@ def read(folder: Path, out: Path | None) -> dict:
             right = dict(says(judges["every"], "engine"))
     found["understood"] = spread(share([(n, right.get(n, 0.0)) for n in range(key["asked"])]), range(key["asked"])) if found["who counts"]["asks"] else None
     kinds = {k["question"]: k["kind"] for k in key["lines"] if k["kind"] != "web"}
-    found["by kind"] = {kind: {"answered": sum(q in right for q in mine), "understood": sum(right.get(q, 0.0) for q in mine), "of": len(mine)} for kind in KINDS if (mine := [q for q, x in kinds.items() if x == kind])}
+    found["by kind"] = {kind: {"answered": sum(q in right for q in mine), "understood": sum(right.get(q, 0.0) for q in mine), "of": len(mine)} for kind in KINDS | NEW if (mine := [q for q, x in kinds.items() if x == kind])}
     found["criteria"] = criteria(found)
     if out:
         out.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -385,7 +416,7 @@ def shown(found: dict) -> None:
 def main_() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="what", required=True)
-    w = sub.add_parser("write"); w.add_argument("model", type=Path); w.add_argument("out", type=Path); w.add_argument("seed", type=int); w.add_argument("each", type=int)
+    w = sub.add_parser("write"); w.add_argument("model", type=Path); w.add_argument("out", type=Path); w.add_argument("seed", type=int); w.add_argument("each", type=int); w.add_argument("--new", action="store_true", help="the kinds of the seventeenth round")
     s = sub.add_parser("sort"); s.add_argument("questions", type=Path); s.add_argument("out", type=Path); s.add_argument("each", type=int); s.add_argument("marks", type=Path, nargs="+")
     for name, places in (("doubt", ("questions", "out")), ("answer", ("questions", "out")), ("ask", ("answers", "folder")), ("lists", ("answers", "folder", "web")), ("read", ("folder",))):
         step = sub.add_parser(name)
@@ -394,7 +425,7 @@ def main_() -> int:
     sub.choices["read"].add_argument("out", type=Path, nargs="?")
     args = parser.parse_args()
     if args.what == "write":
-        write(args.model, args.out, args.seed, args.each)
+        write(args.model, args.out, args.seed, args.each, NEW if args.new else KINDS)
     elif args.what == "sort":
         sort(args.questions, args.out, args.each, args.marks)
     elif args.what in ("doubt", "answer"):

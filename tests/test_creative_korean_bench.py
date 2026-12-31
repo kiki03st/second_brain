@@ -16,6 +16,8 @@ sys.path[:0] = [str(REPO / "bench")]
 import cr_korean
 import creative_korean as bench
 
+from brain.calc.creative import kinds
+
 PRINTED = '''알아들음  create whatif "우산이 말을 한다면?"
 물음  "우산이 말을 한다면?"
 영어로  What if umbrellas could talk?
@@ -69,6 +71,25 @@ def test_of_a_use_that_somebody_thought_of_the_verdict_is_the_answer():
     assert bench.told(instead | {"text": ""}) == "What could be used instead of this thing: chair" and instead["answers"] == [{"ko": "그루터기(stump)", "en": ""}]
 
 
+def test_a_story_known_by_name_is_told_to_the_raters_by_what_happens_in_it():
+    said = bench.said('알아들음  create title "신데렐라"\n물음  "신데렐라" 이 이야기의 제목\n줄거리  A girl loses a shoe.\n생각  1개\n  1  마지막 신발\n     The Last Shoe  말이 될 확률 0.7\n')
+    assert (said["took"], said["english"], said["whole"]) == ("title", "A girl loses a shoe.", True) and bench.told(said | {"text": ""}) == "Give this story a title: A girl loses a shoe."
+    assert said["answers"] == [{"ko": "마지막 신발", "en": "The Last Shoe"}]
+
+
+@pytest.mark.parametrize("kinds_", ["KINDS", "NEW"])
+def test_the_writer_is_asked_for_as_many_of_every_kind(tmp_path, monkeypatch, kinds_):
+    kinds_ = getattr(bench, kinds_)
+    fake = type("Fake", (), {"__init__": lambda self, path: None, "writes": lambda self, texts, lines, rng, heat: [f"1. {t.split('갈래: ')[1][:20]}" for t in texts]})
+    monkeypatch.setitem(sys.modules, "creative_model", type(sys)("creative_model"))
+    sys.modules["creative_model"].Model = fake
+    monkeypatch.setattr(bench, "topics", lambda rng: [f"낱말{n}" for n in range(100)])
+    bench.write(tmp_path / "model", tmp_path / "out.json", 1, 3, kinds_)
+    rows = got(tmp_path / "out.json")
+    assert [r["kind"] for r in rows] == [k for k in kinds_ for _ in range(3)] and all(r["text"] == kinds_[r["kind"]][:20].strip() for r in rows)
+    assert bench.kinds_of(rows) == list(kinds_)
+
+
 @pytest.mark.parametrize("wrote, line", [("\n1. \"비가 오면?\"\n설명", "비가 오면?"), ("- 우산으로  무엇을 할까?", "우산으로 무엇을 할까?"), ("**시를 써 줘**", "시를 써 줘"), ("", "")])
 def test_of_what_the_writer_wrote_the_first_line_counts(wrote, line):
     assert bench.line(wrote) == line
@@ -83,13 +104,17 @@ def test_of_what_the_writer_wrote_the_first_line_counts(wrote, line):
     ("poem", "may", False, "오월을 주제로 짧은 시를 지어 줘", "Write a short poem about this: May"),
     ("poem", "monday", False, "월요일에 대한 시", "Write a short poem about this: Monday"),
     ("why", "Cats may sleep in the snow in march.", True, "세월이 흘러도 왜 그럴까?", "Cats may sleep in the snow in march. Why is that?"),
+    ("bright", "Your umbrella broke.", True, "우산이 부러졌어. 좋은 점이 뭘까?", "Your umbrella broke. What is good about it?"),
+    ("nick", "umbrella", False, "우산에 별명을 지어 줘", "Give this thing a nickname: umbrella"),
 ])
 def test_what_was_understood_is_told_as_the_command_takes_it(took, english, whole, text, told):
     assert bench.told({"took": took, "english": english, "whole": whole, "text": text}) == told
 
 
 def test_every_kind_is_told_to_the_writer_and_to_the_raters():
-    assert set(bench.KINDS) == set(bench.SORT) and set(bench.MEANT) == {*bench.KINDS, *bench.WORDS} and set(bench.OF_ONE) < set(bench.MEANT)
+    every = {*bench.KINDS, *bench.NEW}
+    assert every == set(bench.SORT) and set(bench.MEANT) == {*every, *bench.WORDS} and set(bench.OF_ONE) < set(bench.MEANT) and not set(bench.KINDS) & set(bench.NEW)
+    assert every - {"uses"} <= set(kinds.MAKERS)
     assert all(name in cr_korean.ASKED and cr_korean.ASKED[name].count("{}") == 2 for name in (*bench.ASKED, "task"))
     assert all(text.count("{}") == 1 for text in cr_korean.INTO.values())
 
