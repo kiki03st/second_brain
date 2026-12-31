@@ -55,7 +55,7 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, scene, serve, situation, speak, stage, suppose, tune, uses
+from brain.calc.creative import apart, asked as put, draw, free, hear, improve, kinds, liken, link, phrases, scene, serve, situation, speak, stage, suppose, tune, uses, works
 from brain.calc.creative.care import bereft, beset, in_need
 from brain.calc.creative.forms import american
 from brain.calc.creative.hangul import particle
@@ -195,7 +195,7 @@ def add_parser(commands) -> None:
         ("story", "a little story with the words given", "WORD", "two words or more, usually three, in Korean or English"),
         ("solve", "what one could do about a problem of daily life", "SITUATION", "what has happened or is wanted, told to you in English"),
         ("combine", "two things that do something together", "PURPOSE", "what they should do, in English: warm the soup"),
-        ("title", "titles for a story", "STORY", "the story in a few sentences, in English"),
+        ("title", "titles for a story", "STORY", "the story in a few sentences, or the name of one that many know"),
         ("research", "what one could look into somewhere", "SITUATION", "what is found there, told to you in English"),
         ("experiment", "how to find out whether something is so", "GUESS", "what you think, in English: You think that dogs understand music"),
         ("bright", "what is good about something bad", "SITUATION", "what has happened, told to you in English"),
@@ -431,6 +431,8 @@ def for_whom(text: str) -> set[str]:
 
 def heard(memory: Memory, text: str, kind: str) -> Heard:
     """A question that is a whole sentence, in Korean or English. What is not asked about in one word is not in many."""
+    if kind == "title" and (story := works.work(text)):
+        return Heard(story.name)
     if not HANGUL.search(text):
         return Heard(sentence(memory, american(text), kind))
     if kind == "improve" and hear.aimless(text) or kind == "why" and hear.causeless(text):
@@ -499,7 +501,10 @@ def told(memory: Memory, kind: str, words: list[str]) -> tuple[list[Asked], list
     if about is None or kind in WHOLE and len(text.split()) > 1 and not candidates(memory, bare(memory, text), about):
         got = heard(memory, text, kind)
         form = "{}" if kind == "why" and WHY.search(text) else WHOLE[kind]
-        return [], [f"영어로  {got.text}"] if got.text != text else [], got, form.format(f'"{text}"')
+        lines = [f"영어로  {got.text}"] if got.text != text else []
+        if kind == "title" and (story := works.work(text)):
+            lines = [f"줄거리  {story.told}"]
+        return [], lines, got, form.format(f'"{text}"')
     asked, lines = [], []
     parts = text.split() if kind == "story" else [bare(memory, text)]
     usual = [next((s.word for s in candidates(memory, part, about)), None) for part in parts] if len(parts) > 1 else []
@@ -630,6 +635,10 @@ def understood(memory: Memory, args) -> None:
     text = hear.spaced(memory, text) if HANGUL.search(text) else text
     if later := next((answer for way, answer in put.NOT_YET if way.search(text)), None):
         raise ValueError(f"'{text}': {later}")
+    if story := works.asked(text):
+        args.kind, args.words, args.n = "title", [story.korean[0] if HANGUL.search(text) else story.name], args.n or NUMBER["title"]
+        print(f'알아들음  create title "{args.words[0]}"')
+        return
     if plain := put.plainly(text):
         args.kind, args.words, args.n = plain[0], [plain[1]], args.n or NUMBER.get(plain[0], 10)
         print(f'알아들음  create {args.kind} "{plain[1]}"')

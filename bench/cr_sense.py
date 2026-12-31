@@ -35,6 +35,7 @@ TASKS = {  # the task in plain words, without asking for anything new: how new a
     "what to do": "{} What could be done?",
     "two things for a goal": "Name two things that could be put or used together to do this: {}",
     "titles of a plot": "Give this story a title: {}",
+    "other titles": "Give this well-known book or film another title: {}",
     "what to find out": "{} Name a question about it that one could look into.",
     "how to test it": "{} Say how one could find out whether that is so.",
     "another view": "{} Say what may be good about it.",

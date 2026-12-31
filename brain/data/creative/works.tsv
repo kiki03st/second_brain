@@ -1,0 +1,92 @@
+# Stories that many people know, by their names in English and in Korean, and what happens in them. The choice and the telling are mine (source: design).
+# They are there so that another title can be thought of for one of them (`works.py`, `title.py`). name <TAB> Korean names, the usual one first <TAB> what happens
+Cinderella	신데렐라	A girl has to clean the house for her stepmother and her sisters. A fairy turns a pumpkin into a carriage, and the girl dances with the prince. At midnight she loses a glass shoe on the stairs.
+Snow White	백설공주;백설 공주	A queen asks her mirror who is the most beautiful. A girl hides from her in the forest with seven dwarfs. She bites into a red apple and sleeps in a glass coffin.
+Little Red Riding Hood	빨간 모자	A girl carries a basket with cake and wine through the forest to her grandmother. A wolf puts on the nightgown of the grandmother and lies in her bed.
+Hansel and Gretel	헨젤과 그레텔	Two children lose their way in the forest. They find a house made of bread and cake. A witch wants to put them into the oven.
+Sleeping Beauty	잠자는 숲속의 공주;잠자는 숲 속의 공주	A princess touches a spindle and sleeps for a hundred years. Thorns grow over the castle. A prince wakes her with a kiss.
+The Ugly Duckling	미운 오리 새끼	All the ducks laugh at a gray duckling. It hides in the reeds through a cold winter. In spring it looks into the water and sees a swan.
+The Little Mermaid	인어공주;인어 공주	A mermaid saves a prince from the sea. She gives her voice to a witch and gets two legs. The prince marries another girl.
+Pinocchio	피노키오	A carpenter carves a boy out of wood. The nose of the puppet grows whenever it tells a lie. A whale swallows the puppet and the carpenter.
+Rapunzel	라푼젤	A witch locks a girl in a tower without stairs. The girl lets down her long hair from the window, and a prince climbs up.
+Puss in Boots	장화 신은 고양이	A poor boy inherits nothing but a cat. The cat asks for a pair of boots and tricks a giant out of his castle.
+The Three Little Pigs	아기 돼지 삼형제;아기돼지 삼형제	Three pigs build houses of straw, sticks and bricks. A wolf blows two of the houses down. The third house has a pot of hot water under the chimney.
+The Emperor's New Clothes	벌거벗은 임금님;벌거숭이 임금님	Two tailors sew clothes for the emperor that nobody can see. The emperor walks through the town without clothes. Only a child says so.
+Jack and the Beanstalk	잭과 콩나무	A boy sells his cow for five beans. A beanstalk grows into the clouds overnight. Up there a giant keeps a hen that lays golden eggs.
+Beauty and the Beast	미녀와 야수	A merchant picks a rose in the garden of a castle. His daughter has to live there with a beast. She falls in love with the beast.
+Aladdin	알라딘;알라딘과 요술 램프	A boy finds an old lamp in a cave. A genie comes out of the lamp and grants his wishes. A magician wants to have the lamp.
+The Town Musicians of Bremen	브레멘 음악대	A donkey, a dog, a cat and a rooster run away from their farms. They want to make music in the town. At night they scare robbers out of a house in the forest.
+The Tortoise and the Hare	토끼와 거북이	A hare laughs at a slow tortoise. They run a race, and the hare takes a nap under a tree. The tortoise wins the race.
+The Frog Prince	개구리 왕자	A princess drops her golden ball into a well. A frog brings the ball back and wants to eat from her plate. The frog turns into a prince.
+The Pied Piper	피리 부는 사나이;하멜른의 피리 부는 사나이	A town is full of rats. A stranger plays the flute, and the rats follow him into the river. The town does not pay him, and the children follow the flute, too.
+The Princess and the Pea	공주와 완두콩;완두콩 공주	A wet girl knocks at the door of a castle in a storm. The queen puts a pea under twenty mattresses. In the morning the girl says that she has slept badly.
+The Snow Queen	눈의 여왕	A piece of a magic mirror gets into the eye of a boy. A queen takes him to her palace of ice in her sled. A girl walks to the end of the world to find him.
+Heungbu and Nolbu	흥부와 놀부;흥부전;흥부 놀부;흥부놀부	A poor man mends the leg of a swallow. The swallow brings him a seed, and his gourds are full of gold. His greedy brother catches a swallow to get rich, too.
+Simcheong	심청전;효녀 심청;심청이	A girl goes to the bottom of the sea for her blind father. A lotus flower carries her back to the king. Her father opens his eyes at a feast.
+Chunhyang	춘향전;춘향이	A girl waits for the son of the governor. The new governor locks her in a prison because she refuses him. Her lover comes back in rags with a secret seal.
+Kongjwi and Patjwi	콩쥐팥쥐;콩쥐 팥쥐;콩쥐와 팥쥐;콩쥐팥쥐전	A girl has to fill a jar that has a hole. A toad sits in the hole and helps her. She loses a flower shoe at a stream.
+The Rabbit's Liver	토끼전;별주부전;토끼와 자라;토끼의 간	The king of the sea is ill and wants the liver of a rabbit. A turtle brings a rabbit under the sea. The rabbit says that it has left its liver at home.
+The Fairy and the Woodcutter	선녀와 나무꾼	A woodcutter hides the clothes of a fairy who swims in a lake. The fairy has to stay with him. One day she finds the clothes and flies back to the sky.
+The Sun and the Moon	해와 달이 된 오누이;해님 달님;해님달님	A tiger knocks at the door and says that it is the mother. A brother and a sister climb a tree and pray for a rope. One turns into the sun and the other into the moon.
+Hong Gildong	홍길동전;홍길동	The son of a servant may not call his father his father. He learns magic and leads a band of thieves. He takes rice from the rich and gives it to the poor.
+Dangun	단군 신화;단군신화;단군	A bear and a tiger want to turn into people. They have to eat garlic in a dark cave for a hundred days. The tiger runs away, but the bear stays in the cave.
+The Goblin's Club	도깨비 방망이;도깨비방망이	A woodcutter hides in an empty house at night. Goblins come and make gold with a club. He cracks a nut, and the goblins run away without the club.
+Romeo and Juliet	로미오와 줄리엣;로미오와 줄리엣의 이야기	A boy and a girl fall in love at a ball. Their families have been enemies for years. They marry in secret, and both die in a tomb.
+Hamlet	햄릿	A prince sees the ghost of his father at night on the wall of the castle. The ghost says that the uncle has put poison into his ear. The prince thinks too long.
+Macbeth	맥베스	Three witches tell a soldier that he will be king. His wife washes her hands every night in her sleep. One day a forest walks toward the castle.
+A Midsummer Night's Dream	한여름 밤의 꿈	Four lovers lose their way in a forest at night. A fairy puts the juice of a flower on their eyes. The queen of the fairies falls in love with a man who has the head of a donkey.
+King Lear	리어왕;리어 왕	An old king gives his land to the two daughters who flatter him. He sends the honest daughter away. In the end he wanders through a storm with his fool.
+Don Quixote	돈키호테;돈 키호테	An old man has read too many books about knights. He puts on rusty armor and fights against windmills. A farmer on a donkey follows him.
+Robinson Crusoe	로빈슨 크루소	A sailor lives alone on an island after a storm. He builds a hut and tames goats. One day he finds a footprint in the sand.
+Moby Dick	모비 딕;모비딕;백경	A captain has lost his leg to a white whale. He hunts the whale over all the oceans. In the end the whale sinks the ship.
+Frankenstein	프랑켄슈타인	A student makes a creature in his laboratory. Everybody runs away from the creature. It learns to read and asks him for a wife.
+Dracula	드라큘라	A count sleeps in a coffin by day. At night he flies through the windows as a bat. A doctor hunts him with garlic and a mirror.
+Alice in Wonderland	이상한 나라의 앨리스;앨리스	A girl follows a white rabbit with a watch into a hole. She drinks from a bottle and shrinks. A queen plays croquet with flamingos.
+The Odyssey	오디세이아;오디세이;오뒷세이아	A king wants to sail home after a long war. He meets giants, witches and sirens on the way. His wife waits and weaves a cloth that is never finished.
+The Trojan War	트로이 전쟁;일리아스;일리아드	Two armies fight for the most beautiful woman for ten years. The best soldier is angry and stays in his tent. In the end soldiers hide in a wooden horse.
+Les Misérables	레 미제라블;레미제라블;장발장	A man takes a loaf of bread and goes to prison for nineteen years. A bishop gives him two silver candlesticks. A policeman follows him all his life.
+The Count of Monte Cristo	몬테크리스토 백작;몽테크리스토 백작;암굴왕	A sailor is locked in a prison on an island on the day of his wedding. An old man tells him of a treasure. He comes back rich and takes revenge.
+Around the World in Eighty Days	80일간의 세계 일주;80일간의 세계일주	A gentleman bets that he can travel around the world in eighty days. He rides trains, ships and an elephant. A detective takes him for a thief.
+Twenty Thousand Leagues Under the Sea	해저 2만리;해저 2만 리;해저2만리	A captain lives in a submarine and never goes on land. He plays the organ at the bottom of the sea. Three prisoners want to go home.
+The Little Prince	어린 왕자;어린왕자	A pilot crashes in the desert. A boy from a tiny planet asks him to draw a sheep. The boy misses a rose.
+War and Peace	전쟁과 평화	Rich families dance at balls while an emperor marches with his army to a cold city. The winter defeats the army. A clumsy count finds love.
+Crime and Punishment	죄와 벌	A poor student thinks that he may do what is forbidden. He cannot sleep any more because of his guilt. A girl persuades him to go to the police.
+The Metamorphosis	변신	A salesman wakes up one morning and is a beetle. His family locks the door of his room. His sister feeds him with old bread.
+The Divine Comedy	신곡;단테의 신곡	A poet loses his way in a dark forest. A dead poet leads him through hell and up a mountain. The woman he loves shows him the stars of heaven.
+The Betrothed	약혼자들	A weaver and a girl want to marry in a village at a lake. A cruel baron forbids the wedding. War, hunger and illness part them before they find each other again.
+The Old Man and the Sea	노인과 바다	An old fisherman catches nothing for eighty-four days. Then he fights with a huge fish for three days. Sharks eat the fish on the way home.
+Peter Pan	피터 팬;피터팬	A boy who never wants to grow up loses his shadow. He flies with three children to an island. A pirate with a hook is afraid of a crocodile.
+The Wizard of Oz	오즈의 마법사	A storm carries a girl and her dog into a strange land. She follows a yellow road with a scarecrow and a lion. The great wizard is only an old man behind a curtain.
+Treasure Island	보물섬	A boy finds a map in the chest of a dead sailor. He sails to an island with a cook who has a parrot. The cook is a pirate.
+Gulliver's Travels	걸리버 여행기;걸리버여행기	A doctor falls asleep on a beach after a storm. Tiny people tie him to the ground with threads. Later he lives in the pocket of a giant girl.
+Pride and Prejudice	오만과 편견	A mother wants husbands for her five daughters. A proud man insults the second daughter at a ball. Then he falls in love with her and writes her a long letter.
+Anne of Green Gables	빨간 머리 앤;빨강 머리 앤;빨강머리 앤;빨간머리 앤	An old farmer and his sister want a boy who helps on the farm. A girl with red hair and a big imagination comes by train. She breaks a slate over the head of a boy.
+A Christmas Carol	크리스마스 캐럴;크리스마스 캐롤	A stingy old man hates Christmas. Three ghosts visit him at night and show him his life. In the morning he buys the biggest turkey.
+The Jungle Book	정글북;정글 북	Wolves raise a boy in the jungle. A bear teaches him songs. A tiger is afraid of his fire.
+Winnie-the-Pooh	곰돌이 푸;위니 더 푸	A hungry bear loves honey. He gets stuck in the door of a rabbit. A sad donkey loses its tail.
+The Phantom of the Opera	오페라의 유령	A man with a mask lives under the opera. He teaches a singer at night through a mirror. A chandelier falls on the audience.
+Titanic	타이타닉	A poor painter wins a ticket for a huge ship at cards. He falls in love with a rich girl. The ship hits an iceberg, and there are too few boats.
+Jaws	죠스;조스	A shark scares a town at the sea. The mayor does not want to close the beach. Three men hunt the shark in a small boat.
+Star Wars	스타워즈;스타 워즈	A farm boy on a desert planet finds a message in a robot. He learns to fight with a sword of light. The man in the black mask is his father.
+E.T.	이티;ET	A boy finds a creature from space in the garage. He hides it in the closet and feeds it candy. They fly past the moon on a bicycle because it wants to phone home.
+Jurassic Park	쥬라기 공원;쥬라기공원;쥐라기 공원	A rich man opens a park with living dinosaurs on an island. The power goes out in a storm. Two children hide from the dinosaurs in the kitchen.
+Avatar	아바타	A soldier gets a blue body on a strange moon. He is to spy on the people of the forest but falls in love with one of them. A company wants to cut down their giant tree.
+The Lion King	라이온 킹;라이온킹	A young lion runs away after the death of the king. He eats beetles with a warthog in the jungle. He comes back to take the rock from his uncle.
+Frozen	겨울왕국;겨울 왕국	A queen turns everything she touches into ice. She builds a palace of ice on a mountain. Her sister looks for her with a snowman who loves summer.
+Finding Nemo	니모를 찾아서	A diver catches the only son of a fish. The father swims across the whole ocean with a fish that forgets everything. The son sits in the aquarium of a dentist.
+Home Alone	나 홀로 집에;나홀로 집에	A family flies away at Christmas and forgets the youngest son. The boy eats ice cream in front of the television. Two burglars fall into his traps.
+King Kong	킹콩;킹 콩	A film crew finds a giant gorilla on an island. The gorilla loves an actress. In the city it climbs the tallest skyscraper, and airplanes hunt it.
+The Matrix	매트릭스	A programmer learns that the world is only a dream of machines. He has to choose between a red pill and a blue pill. He stops bullets with his hand.
+Life Is Beautiful	인생은 아름다워	A waiter wins the heart of a teacher with jokes. Soldiers bring him and his little son to a camp. He tells the boy that it is all a game and that the first prize is a tank.
+The Da Vinci Code	다빈치 코드;다빈치코드;다 빈치 코드	A professor finds a message beside a dead man in a museum. He follows riddles in old paintings with a policewoman. The church wants to keep a secret about a cup.
+Parasite	기생충	A poor family folds pizza boxes in a basement. One after the other they find work in the house of a rich family. Somebody already lives in the cellar under the kitchen.
+Toy Story	토이 스토리;토이스토리	The toys of a boy are alive when nobody looks. A cowboy is jealous of a new astronaut. Both fall out of the window and have to find the way home.
+Harry Potter	해리 포터;해리포터;해리 포터와 마법사의 돌	A boy sleeps in the cupboard under the stairs. An owl brings him a letter from a school for wizards. He finds a stone behind a dog with three heads.
+The Lord of the Rings	반지의 제왕	A small man with bare feet inherits a magic ring. He has to throw the ring into a volcano. A creature that lives in caves wants the ring back.
+Forrest Gump	포레스트 검프	A man sits on a bench with a box of chocolates and tells his life. He runs across the country and catches shrimp. All the time he thinks of one girl.
+Back to the Future	백 투 더 퓨처;빽 투 더 퓨처	A boy travels thirty years back in a car. His mother falls in love with him. He needs the lightning at the clock tower to get home.
+The Truman Show	트루먼 쇼;트루먼쇼	A man does not know that his whole life is a television show. A lamp falls from the sky. He sails a boat until it hits the painted horizon.
+The Host	괴물	A monster comes out of the river and takes a girl away. Her family sells squid at the river. They hunt the monster with a bow and a fire.
+My Neighbor Totoro	이웃집 토토로;토토로	Two sisters move into an old house in the country. A huge furry animal sleeps in a hollow tree. A bus that is a cat takes them to their mother.
+Spirited Away	센과 치히로의 행방불명;센과 치히로	The parents of a girl eat too much and turn into pigs. The girl has to work in a bathhouse for ghosts. She forgets her name and rides a train over the water.
+Train to Busan	부산행	A father takes his daughter to her mother by train. A sick passenger bites a conductor. Everybody runs from one car of the train to the next.

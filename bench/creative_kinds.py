@@ -54,7 +54,8 @@ NEW = {  # and those of the seventeenth round
     "words for a feeling": "feeling", "another view": "bright", "feelings": "feels", "moving people": "evoke", "trials": "feelings",
 }
 MORE = {f"{kind}, {language}": command for kind, command in (("what if", "whatif"), ("what to do", "solve")) for language in ("English", "German", "Italian", "Russian") if f"{kind}, {language}" in cr_kinds.KINDS}
-PARTS = {"built": (ENGINE, False), "once": (ENGINE, True), "new": (NEW, False), "again": (NEW | MORE, True)}  # which kinds are asked, and which part of their questions
+LAST = {"other titles": "title"}  # made when the answers to the others had been drawn, so it is drawn after them
+PARTS = {"built": (ENGINE, False), "once": (ENGINE, True), "new": (NEW | LAST, False), "again": (NEW | MORE | LAST, True)}  # which kinds are asked, and which part of their questions
 OWN, PEOPLE, SPOILT, FIRST = 10, 30, 10, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
 FEWER = {"again": (20, 8, 5)}  # of people's, of the spoilt ones and of the first to mind where there are many questions
 PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there

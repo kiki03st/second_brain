@@ -1,4 +1,5 @@
-"""A title for a story that is told in a few sentences: "A fisherman pulls an old boot out of the sea" … "The Old Man and the Boot".
+"""A title for a story that is told in a few sentences: "A fisherman pulls an old boot out of the sea" … "The Old Man and the Boot". Of stories
+that many know the name is enough (`works.py`).
 
 What the story is about, who is in it and what they do is read by `scene.py`. The frames are by hand (source: design), in the tables
 `title` and `title_plays` of `stage.toml`: whose the thing is, how somebody did it, the last or the wrong one of them, a warning, a
@@ -19,6 +20,7 @@ from brain.calc.creative.scene import Deed, read, spoken
 from brain.calc.creative.slots import Fill, filled, frames
 from brain.calc.creative.stage import NATURE, NO_PROPS, PLACE, SOLID, clean, countable, heads, more, named, noun, plain, root
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
+from brain.calc.creative.works import work
 
 FRAMES, PLAYS = frames("title"), frames("title_plays")
 SMALL = frozenset("a an the of to in on at by for with and or but nor from into that who which as off over under".split())
@@ -38,7 +40,7 @@ def against(memory: Memory, thing: int) -> tuple[tuple[int, str], ...]:
     for quality in memory.out("prop", thing):
         for other in memory.out("anti", quality):
             word = memory.texts[other]
-            if memory.noun[other] < 0.5 and memory.freq[other] > 3.5 and " " not in word and word not in GRAMMAR | UNSAID and not word.startswith("un"):
+            if memory.noun[other] < 0.5 and memory.freq[other] > 3.5 and " " not in word and word not in GRAMMAR | UNSAID | FLAT and not word.startswith("un"):
                 out[other] = word
     return tuple(sorted(out.items(), key=lambda x: x[1]))
 
@@ -73,6 +75,9 @@ def folk(people: tuple[tuple[str, int | None], ...]) -> list[Fill]:
 
 
 def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
+    known = work(text)
+    if known:  # another title for a story that has one
+        return [m for m in made(memory, known.told, rng) if not known.named(m.text)]
     scene, out = read(memory, text), []
     who = {i for _, i in scene.people}
     moods = sung(memory, text)
