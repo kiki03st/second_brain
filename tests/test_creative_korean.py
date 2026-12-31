@@ -290,8 +290,8 @@ def test_a_question_keeps_the_words_it_was_asked_in(memory):
     ("whatif", "만약 고양이가 말을 할 수 있다면, 세상은 어떻게 변할까?", "What if cats could talk?"), ("whatif", "지금이 밤이라면?", "What if it were night?"), ("whatif", "옷장에 바퀴를 달면 어떻게 될까?", "What if closets had wheels?"),
     ("whatif", "왕이 하늘을 나신다면?", "What if kings flew?"), ("whatif", "왕이 성에 안 오신다면 어떻게 될까?", "What if kings never came to castles?"), ("whatif", "우리가 외국에서 산다면?", "What if people lived abroad?"),
     ("why", "이상한 일이 생겼어요. 우산이 저절로 움직였어요. 왜 그럴까요?", "The umbrella moved by itself."), ("why", "우산이 모두 사라졌어. 이유는 무엇일까?", "All the umbrellas disappeared."),
-    ("next", "고양이가 자고 있었다. 갑자기 옷장이 열렸다.", "The cat was sleeping. The closet opened. Suddenly"), ("next", "왕이 옷장을 열었어. 이제 무슨 일이 벌어질지 궁금한데 이야기해줘.", "The king opened the closet. Suddenly"),
-    ("next", "내 옆에 있던 고양이가 일어났다.", "The cat next to me woke up. Suddenly"), ("why", "아무도 성 근처에 가지 않아요. 왜일까요?", "Nobody goes near castles."),
+    ("next", "고양이가 자고 있었다. 갑자기 옷장이 열렸다.", "A cat was sleeping. The closet opened. Suddenly"), ("next", "왕이 옷장을 열었어. 이제 무슨 일이 벌어질지 궁금한데 이야기해줘.", "A king opened the closet. Suddenly"),
+    ("next", "내 옆에 있던 고양이가 일어났다.", "A cat next to me woke up. Suddenly"), ("why", "아무도 성 근처에 가지 않아요. 왜일까요?", "Nobody goes near castles."),
     ("why", "우산은 왜 밤에 색이 변하나요?", "The umbrella changed color."), ("whatif", "고양이들이 색깔이 바뀐다면?", "What if cats changed color?"), 
     ("why", "까마귀가 왕을 따라 걸었어. 왜 그럴까?", "The crow walked behind the king."), ("whatif", "강을 따라 걷는다면?", "What if people walked along rivers?"),
 ])
@@ -300,11 +300,11 @@ def test_a_question_may_be_asked_in_many_ways(memory, kind, asked, english):
 
 
 @pytest.mark.parametrize("asked, english", [
-    ("숲속에 고양이 한 마리가 살고 있었다. 왕이 옷장을 열었다. 그런데", "The cat was living in the forest. The king opened the closet. Suddenly"),
-    ("방안에서 고양이가 자고 있었다.", "The cat was sleeping in the room. Suddenly"),
-    ("옛날 숲속에 고양이 한 마리가 살았어요.", "The cat lived in the forest. Suddenly"),  # that long ago, and no old forest
-    ("먼 옛날 산속에 왕이 살았다.", "The king lived in the mountains. Suddenly"),
-    ("숲 속에 고양이가 자고 있었다.", "The cat was sleeping in the forest. Suddenly"),
+    ("숲속에 고양이 한 마리가 살고 있었다. 왕이 옷장을 열었다. 그런데", "A cat was living in the forest. A king opened the closet. Suddenly"),
+    ("방안에서 고양이가 자고 있었다.", "A cat was sleeping in the room. Suddenly"),
+    ("옛날 숲속에 고양이 한 마리가 살았어요.", "A cat lived in the forest. Suddenly"),  # that long ago, and no old forest
+    ("먼 옛날 산속에 왕이 살았다.", "A king lived in the mountains. Suddenly"),
+    ("숲 속에 고양이가 자고 있었다.", "A cat was sleeping in the forest. Suddenly"),
     ("이상한 옷장이 열려서 깼어.", "I woke up. Suddenly"),  # and not the closet
 ])
 def test_a_beginning_of_several_sentences_is_told_whole(memory, asked, english):
@@ -467,10 +467,10 @@ def test_who_is_called_by_a_name(said, name):
 @pytest.mark.parametrize("asked, english", [
     ("민수는 옷장을 열었다.", "Minsu opened the closet. Suddenly"), ("성에 사는 철수, 오늘도 옷장을 열었다.", "Cheolsu in the castle opened the closet. Suddenly"),
     ("지훈이는 우산을 접지 않고 성에 갔다", "Jihun went to the castle without closing the umbrella. Suddenly"),
-    ("민수는 고양이가 노래하는 소리를 들었다", "Minsu heard a cat singing. Suddenly"), ("성으로 가는 길에 고양이를 보았다.", "I saw the cat on the way to the castle. Suddenly"),
-    ("고양이가 옷장을 열려고 했다.", "The cat was about to open the closet. Suddenly"), ("왕은 성에서 넘어질 뻔했다.", "The king almost fell from the castle. Suddenly"),
-    ("고양이가 옷장을 열려는 순간", "When the cat was about to open the closet..."), ("왕은 옷장을 열지 않았다.", "The king did not open the closet. Suddenly"),
-    ("민수네 집에 고양이가 왔다.", "The cat came to Minsu's house. Suddenly"), ("왕은 무슨 일이 일어날지 궁금해하며 옷장을 열었다.", "The king opened the closet. Suddenly"),
+    ("민수는 고양이가 노래하는 소리를 들었다", "Minsu heard a cat singing. Suddenly"), ("성으로 가는 길에 고양이를 보았다.", "I saw a cat on the way to the castle. Suddenly"),
+    ("고양이가 옷장을 열려고 했다.", "A cat was about to open the closet. Suddenly"), ("왕은 성에서 넘어질 뻔했다.", "The king almost fell from the castle. Suddenly"),
+    ("고양이가 옷장을 열려는 순간", "When a cat was about to open the closet..."), ("왕은 옷장을 열지 않았다.", "The king did not open the closet. Suddenly"),
+    ("민수네 집에 고양이가 왔다.", "A cat came to Minsu's house. Suddenly"), ("왕은 무슨 일이 일어날지 궁금해하며 옷장을 열었다.", "The king opened the closet. Suddenly"),
 ])
 def test_a_tale_begins_with_somebody(memory, asked, english):
     assert (heard := hear.read(memory, "next", asked)) and heard.text == english
@@ -484,7 +484,7 @@ def test_who_is_told_of_keeps_the_name_in_the_answers(memory):
 def test_what_happens_by_itself_has_a_name_of_its_own(world_file, alter):
     file = alter(world_file, *named(), *(f"insert into ko values ('{ko}', '명사', 1, 0, 'candle', '', '', 'candle')" for ko in ("불", "정전")))
     said = [hear.read(Memory(file), "next", asked).text for asked in ("갑자기 불이 꺼졌다.", "고양이가 오려고 하는데, 갑자기 정전이 되었어요.", "밤에 불이 났다.")]
-    assert said == ["The lights went out. Suddenly", "The power went out. Suddenly", "A fire broke out at night. Suddenly"]
+    assert said == ["The lights went out. Suddenly", "A cat was about to come. The power went out. Suddenly", "A fire broke out at night. Suddenly"]
 
 
 @pytest.mark.parametrize("kind, asked, english", [
@@ -568,7 +568,7 @@ def test_who_is_told_of_and_when(memory, asked, english):
 
 
 @pytest.mark.parametrize("begins, english", [
-    ("문을 열자 고양이가 나를 보고 있는 것 같은 느낌이 들었다", "I noticed a cat looking at me. Suddenly"), ("고양이가 성에 와서", "When the cat came to the castle..."), ("우산이 작게 변했다", "The umbrella turned small. Suddenly"),
+    ("문을 열자 고양이가 나를 보고 있는 것 같은 느낌이 들었다", "I noticed a cat looking at me. Suddenly"), ("고양이가 성에 와서", "When a cat came to the castle..."), ("우산이 작게 변했다", "The umbrella turned small. Suddenly"),
 ])
 def test_what_one_seems_to_notice_and_what_comes_of_it_begin_a_tale(memory, begins, english):
     got = hear.read(memory, "next", begins)
@@ -631,7 +631,7 @@ def test_more_ways_to_ask_are_told_apart(text, kind, of):
     ("whatif", "우산을 들고 성에 가면 어떻게 될까?", "What if people went to castles with umbrellas?"),
     ("next", "왕은 우산을 들고 성으로 갔다.", "The king went to the castle with the umbrella. Suddenly"),
     ("next", "하늘 아래 두 왕이 춤을 췄다.", "The two kings danced under the sky. Suddenly"),
-    ("next", "왕이 성에 갔는데, 침대가 거꾸로 있었다.", "The bed was upside down. Suddenly"),  # the last clause has whom it is about of its own
+    ("next", "왕이 성에 갔는데, 침대가 거꾸로 있었다.", "A king went to the castle. The bed was upside down. Suddenly"),  # the last clause has whom it is about of its own
     ("next", "그녀는 서둘러 성으로 달렸다.", "She ran to the castle in a hurry. Suddenly"),
     ("next", "우리 같이 하늘 높이 날려 보자!", None),  # a call to somebody begins no tale
     ("next", "고양이가 노래를 들어 봤어?", None),
@@ -658,3 +658,55 @@ def test_so_many_of_a_thing_and_what_stands_around_it(memory):
     assert hear.meantime(memory, "침대가 거꾸로 되어 있다면") == "침대가 거꾸로 있다면"
     assert hear.meantime(memory, "내가 카드 한 장이 떠오르는 걸 봤어") == "내가 카드 한 장이 떠오르는 걸 봤어"  # "one" is no verb
     assert hear.adverb(memory, "춤을 출 때") == "while dancing" and hear.adverb(memory, "우산을 들고") == "with the umbrella"
+
+
+@pytest.mark.parametrize("asked, english", [
+    ("고양이가 성에 가다가 왕을 만났다.", "A cat was going to the castle. The cat met a king. Suddenly"),
+    ("왕이 옷장을 열자 고양이가 나왔다.", "A king opened the closet. A cat came out. Suddenly"),
+    ("고양이가 침대에서 자는데 외계인이 왔다. 고양이는 일어났다.", "A cat was sleeping on the bed. An alien came. The cat woke up. Suddenly"),
+    ("고양이가 옷장을 열려다 잠들었다.", "A cat was about to open the closet. The cat fell asleep. Suddenly"),
+])
+def test_what_is_told_before_the_last_thing_is_heard_too(memory, asked, english):
+    assert hear.read(memory, "next", asked).text == english
+
+
+@pytest.mark.parametrize("asked, english", [
+    ("비 오는 날, 고양이가 침대에서 자고 있었다.", "It was a rainy day. A cat was sleeping on the bed. Suddenly"),
+    ("어느 겨울날, 왕이 성을 떠났다.", "It was a winter day. A king left the castle. Suddenly"),
+    ("수요일 아침, 왕이 옷장을 열었다.", "It was Wednesday morning. A king opened the closet. Suddenly"),
+])
+def test_a_tale_begins_on_some_day(memory, asked, english):
+    assert hear.read(memory, "next", asked).text == english
+
+
+def test_who_is_new_in_a_tale_is_a_cat_and_from_then_on_the_cat(memory):
+    said = lambda text: hear.read(memory, "next", text).text
+    assert said("고양이가 왔다. 고양이는 잠들었다.") == "A cat came. The cat fell asleep. Suddenly"
+    assert said("왕은 성을 떠났다.") == "The king left the castle. Suddenly"  # told of as one who is known
+    assert said("달이 떴다.").startswith("The moon")  # there is only one
+
+
+@pytest.mark.parametrize("asked", [
+    "왕이 성을 떠났다. 그 다음은?", "왕이 성을 떠났다. 이어서 써 줘.", "왕이 성을 떠났다. 그래서 어떻게 됐을까?", "왕이 성을 떠났다. 뒷이야기를 지어 줘", "왕이 성을 떠났다. 다음 장면을 상상해 보세요.",
+    "왕이 성을 떠났다. 다음 이야기를 계속해 주세요.", "왕이 성을 떠났다. 그런데", "왕이 성을 떠났다. 그리고",
+])
+def test_one_may_ask_in_many_ways_how_a_tale_goes_on(create, asked):
+    code, out, _ = create("question", asked, "-n", "1")
+    assert code == 0 and "create next" in out and "A king left the castle. Suddenly" in out
+
+
+def test_a_thing_for_something_in_a_tale_is_nothing_to_be_made(create):
+    code, out, _ = create("question", "하늘을 나는 침대가 나타났다. 그런데", "-n", "1")
+    assert code == 0 and "create next" in out
+
+
+@pytest.mark.parametrize("said, english", [
+    ("악몽 같은 성", "nightmare-like castle"), ("민수네 집", "Minsu's house"), ("작은아버지 댁", "my uncle's house"), ("이모 집", "my aunt's house"),
+])
+def test_a_thing_is_like_another_or_somebody_s(memory, said, english):
+    assert hear.named(memory, said).one == english
+
+
+def test_things_are_noticed_by_the_window(memory):
+    at = hear.cased(memory, ("창가에",))  # the small world knows no window
+    assert at is None or at.where == "by"

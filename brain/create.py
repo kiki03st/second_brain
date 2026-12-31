@@ -640,7 +640,9 @@ def understood(memory: Memory, args) -> None:
     level = lambda name: next(iter(memory.db.execute("select min(level) from ko where text = ? and pos = '명사'", (name,)).fetchone()), None) or (0 if " " in name else 4)
     known = lambda kind, word: min((name for name in put.names(word) if candidates(memory, bare(memory, name), subjects[kind])), key=lambda name: level(name) if HANGUL.search(name) else 0, default=None)  # 개가 is a dog, though there is a word 개가
     of = lambda name: next(iter(candidates(memory, bare(memory, name), "uses"))).word
+    # 낙엽을 치우는 로봇이 나타났다: that speaks of a thing for something, yet nothing is to be made there, and a tale begins
     whole = lambda kind, words: situation.read(memory, kind, words[0]) is not None if kind in situation.KINDS and HANGUL.search(text) else \
+        hear.read(memory, kind, text) is not None if kind == "improve" and words == [text] and HANGUL.search(text) else \
         ((name := known(kind, words[0])) and use(memory, of(name), words[1]) if kind == "as" else not subjects.get(kind) or words == [text] or all(known(kind, w) for w in words))
     told_as = [r for r in put.readings(text) if found[0] not in ("poem", "story") or r[0] == found[0]]  # who asks for a poem asks for nothing else
     args.kind, words = next((r for r in told_as if whole(*r)), found)  # the first that is about things it knows
