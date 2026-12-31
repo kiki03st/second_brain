@@ -385,17 +385,28 @@ def told(out):
     return [re.sub(r"\s*말이 될 확률.*", "", block).rstrip().split("\n     ") for block in re.split(r"^  \d+  ", out.partition("생각  ")[2], flags=re.M)[1:]]
 
 
-@pytest.mark.parametrize("args, asked, english, first", [
-    (("why", "우산이 모두 사라졌다. 왜 그럴까?"), '"우산이 모두 사라졌다. 왜 그럴까?"', "All the umbrellas disappeared.", "누가 빌려 갔기 때문이다"),
-    (("why", "우산이 모두 사라졌다."), '"우산이 모두 사라졌다." 왜 그럴까', "All the umbrellas disappeared.", "누가 빌려 갔기 때문이다"),
-    (("next", "내가 성에 갔을 때"), '"내가 성에 갔을 때" 다음에 이어질 말', "When I went to the castle...", "내가 성에 갔을 때 거기 있던 모든 것이 초콜릿으로 변했다"),
-    (("improve", "고양이가 옷장에 들어가지 못하게 하는 장치"), '"고양이가 옷장에 들어가지 못하게 하는 장치" 이 일을 해낼 발명', "stop cats from going into closets", "고양이가 옷장에 들어가지 못하게 해 주는 기계를 만드는 어린이 발명 대회"),
+WHY = {"somebody has borrowed them": "누가 빌려 갔기 때문이다", "a spell of an alien has gone wrong": "외계인의 주문이 잘못되었기 때문이다", "they have lost a bet with a nurse": "간호사와 내기를 했다가 졌기 때문이다",
+       "an alien has sprinkled magic dust on them": "외계인이 마법 가루를 뿌렸기 때문이다", "it is part of a secret plan of the moths": "나방들이 꾸민 비밀 계획의 일부이기 때문이다"}
+NEXT = {"everything there turned into chocolate": "내가 성에 갔을 때 거기 있던 모든 것이 초콜릿으로 변했다", "an alien as big as an elephant was waiting there": "내가 성에 갔을 때 코끼리만큼 큰 외계인이 기다리고 있었다"}
+IMPROVE = {"a contest in which children invent machines that stop cats from going into closets": "고양이가 옷장에 들어가지 못하게 해 주는 기계를 만드는 어린이 발명 대회",
+           "a genie in a shirt who stops cats from going into closets": "고양이가 옷장에 들어가지 못하게 해 주는 셔츠 속 요정", "a yearly day without cats": "일 년에 하루 고양이 없이 지내는 날",
+           "a game in which you earn points whenever you stop cats from going into closets": "고양이가 옷장에 들어가지 못하게 할 때마다 점수를 얻는 놀이"}
+
+
+@pytest.mark.parametrize("args, asked, english, right", [
+    (("why", "우산이 모두 사라졌다. 왜 그럴까?"), '"우산이 모두 사라졌다. 왜 그럴까?"', "All the umbrellas disappeared.", WHY),
+    (("why", "우산이 모두 사라졌다."), '"우산이 모두 사라졌다." 왜 그럴까', "All the umbrellas disappeared.", WHY),
+    (("next", "내가 성에 갔을 때"), '"내가 성에 갔을 때" 다음에 이어질 말', "When I went to the castle...", NEXT),
+    (("improve", "고양이가 옷장에 들어가지 못하게 하는 장치"), '"고양이가 옷장에 들어가지 못하게 하는 장치" 이 일을 해낼 발명', "stop cats from going into closets", IMPROVE),
 ])
-def test_a_korean_question_gets_korean_answers(create, args, asked, english, first):
-    code, out, err = create(*args, "-n", "4")
+def test_a_korean_question_gets_korean_answers(create, args, asked, english, right):
+    """Which answers come first hangs on what is learned, how they are told does not."""
+    code, out, err = create(*args, "-n", "6")
     assert (code, err) == (0, "") and out.startswith(f"물음  {asked}\n영어로  {english}\n")
     answers = told(out)
-    assert any(lines[0] == first for lines in answers) and all(len(lines) == 2 and hangul.HANGUL.search(lines[0]) and not hangul.HANGUL.search(lines[1]) for lines in answers if len(lines) > 1)
+    assert all(len(lines) == 2 and hangul.HANGUL.search(lines[0]) and not hangul.HANGUL.search(lines[1]) for lines in answers if len(lines) > 1)
+    known = [lines for lines in answers if len(lines) == 2 and lines[1] in right]
+    assert known and all(lines[0] == right[lines[1]] for lines in known)
 
 
 @pytest.mark.parametrize("asked, kind", [("고양이가 말을 할 수 있다면 어떻게 될까?", "whatif"), ("고양이는 왜 밤마다 노래를 부를까?", "why"), ("옷장을 열었더니", "next"), ("방을 시원하게 하는 물건", "improve")])
@@ -722,3 +733,7 @@ def test_things_are_noticed_by_the_window(memory):
 ])
 def test_what_day_it_was_is_told_of_the_weather(memory, asked, day):
     assert hear.when_it_was(memory, asked) == (day, "왕이 웃었다")
+
+
+def test_a_son_is_one_though_he_ends_like_many():
+    assert speak.several("개구리들") and not speak.several("아들") and not speak.several("큰아들") and speak.several("아이들")

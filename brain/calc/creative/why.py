@@ -437,7 +437,6 @@ def by_everyday(memory: Memory, what: Odd, text: str, rng: random.Random) -> Ite
         for sure, i in needed.takes(memory, verb, for_) if verb else ():
             name, clues = more(memory, i), {"sure": sure, "far": far(memory, i, (what.happens[0],)), "thing": thing}
             yield Made(f"{it} {has} run out of {name}", "run out", (i,), 0.3 + 0.6 * sure, clues)
-            yield Made(f"{it} {has} lost {its} {name if countable(memory, i) != 'one' or what.several else memory.texts[i]}", "lost it", (i,), 0.3 + 0.6 * sure, clues)
             for w in guests(memory, what.x, 2, rng):
                 yield Made(f"{one(memory, w)} has stolen {its} {name}", "stolen", (w, i), 0.3 + 0.5 * sure, clues | {"tie": tied(memory, w, what.x)})
         return

@@ -233,6 +233,23 @@ def test_a_question_counts_as_understood_when_it_is_answered_and_every_rater_say
     assert found["yardsticks apart"]["asks"]["one"] == [1.0, 1.0, 1.0] and found["who counts"]["asks"] == ["one", "two"]
 
 
+def test_what_an_earlier_command_understood_is_asked_about_beside_what_this_one_did(folder, tmp_path):
+    where, _, marked = folder
+    marked("one")
+    assert "the kinds known before" not in bench.read(where, None)
+    rows = got(tmp_path / "answers.json")
+    before = [rows[0], rows[1] | {"english": "It is another."}, rows[2] | {"answers": []}, rows[3]]
+    bench.lists(tmp_path / "answers.json", where, tmp_path / "web.json.gz", put(tmp_path / "before.json", before))
+    key = got(where / "key.json")
+    assert [(k["question"], k["asked"][2]) for k in key["lines"] if k["whose"] == "before"] == [(0, bench.told(rows[0])), (1, "It is another. Why is that?")]
+    right = {tuple(k["asked"]) for k in key["lines"] if k["whose"] in ("engine", "model", "people")}
+    put(where / "marks_one.json", [[*a, 2.0 if tuple(a) in right else -2.0] for a in got(where / "asked.json")])
+    found = bench.read(where, None)
+    assert [found["the kinds known before"][name][0] for name in ("now", "before", "more often than before")] == [0.75, 0.25, 0.5]
+    assert [x["met"] for name, x in found["criteria"].items() if name.startswith("KO6")] == [False]  # two of four are too few to be sure
+    bench.shown(found)
+
+
 def test_who_cannot_tell_right_from_wrong_has_no_say(folder):
     where, key, marked = folder
     marked("one")

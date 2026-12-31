@@ -62,6 +62,13 @@ def alone(some):
     ("You stole it in the desert.", (), [], [], [("steal", True, False)]),
     ("You stole the last raft home.", (), [], [], [("steal the last raft", True, False)]),
     ("The closet is almost open.", (), [], [], []),
+    ("You are a nurse and the alien steals your honey.", (), [], ["the alien"], [("steal your honey", False, False)]),  # the nurse is nobody else
+    ("There is a nurse who steals your honey.", (), [], ["the nurse"], [("steal your honey", False, False)]),
+    ("Dr. Okoye is a butler. They steal your honey.", (), [], ["Dr. Okoye"], [("steal your honey", False, False)]),
+    ("The wheel of your bicycle is broken.", (), ["wheel"], [], []),
+    ("You open the closet because of other howls.", (), [], [], [("open the closet", True, False)]),
+    ("You sleep because you cannot open the closet.", ("open the closet",), [], [], [("sleep", True, False)]),
+    ("If the nurse sleeps, he cannot open the closet.", (), [], ["the nurse"], [("sleep", False, False)]),  # so far nothing is the matter
 ])
 def test_a_situation_is_read_as_who_wants_does_and_lacks_what(world, text, goals, missing, people, deeds):
     got = scene.read(world, text)
@@ -142,18 +149,18 @@ def test_the_same_luck_makes_the_same_and_another_makes_other_things(world, kind
 
 def test_every_place_of_a_frame_is_filled_by_its_maker():
     places = {
-        "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good"}, "solve_mishap": {"it", "small", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
-        "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things"}, "solve_comfort": {"who", "do", "did", "mine", "doing", "treat", "being", "gift", "thing", "things"}, "solve_lost": {"who", "treat", "being", "gift", "thing", "things", "another"}, "combine": {"a", "b"},
-        "research": {"living", "things", "thing", "it", "human", "lack", "mystery", "new", "trade", "being", "count"}, "research_never": {"do", "doing", "living"}, "research_also": {"do", "doing", "living"},
+        "solve_missing": {"it", "its", "stuff", "good"}, "solve_goal": {"do", "does", "doing", "trade", "trades", "beast", "beasts", "treat", "good", "did"}, "solve_mishap": {"it", "small", "being", "did", "doing"}, "solve_any": {"thing", "things", "game", "treat"},
+        "solve_people": {"who", "do", "they_do", "does", "did", "doing", "treat", "chore", "being", "gift", "thing", "things", "trade"}, "solve_comfort": {"who", "do", "did", "mine", "doing", "treat", "being", "gift", "thing", "things"}, "solve_lost": {"who", "treat", "being", "gift", "thing", "things", "another"}, "combine": {"a", "b"},
+        "research": {"living", "things", "thing", "it", "human", "lack", "new", "trade", "being", "count"}, "research_place": {"place"}, "research_wild": {"place"}, "research_never": {"do", "doing", "living", "does"}, "research_also": {"do", "doing", "living"}, "research_lone": {"one", "do", "doing"},
         "experiment_one": {"one", "do", "doing", "trade", "being", "where", "treat"}, "experiment_is": {"one", "role", "a_role", "tool"},
         "experiment": {"who", "whom", "else", "stream", "able", "x", "the_x", "more_x", "heard", "noise", "solid", "do", "doing", "stuff", "costume", "cond", "living", "things", "thing", "it", "new", "trade", "being", "group", "given"},
         "experiment_look": {"who", "group", "given", "poured", "look", "again", "hang", "cond", "treat"},
         "experiment_can": {"who", "do", "doing", "many", "rival", "trade", "treat"}, "experiment_those": {"who", "do", "does", "are"},
         "research_fact": {"who", "do", "doing", "other", "trade"}, "research_thing": {"thing", "things", "a_thing", "trade"},
         "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
-        "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again", "a_use", "broken", "folk", "folks", "gone", "thing"}, "feel_like": {"feeling", "felt", "image", "body", "who"},
-        "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where"}, "solve_crowd": {"who", "do", "does", "doing", "chore", "treat", "beasts", "being"},
-        "bright_grave": {"gentle", "strength", "ill"}, **{f"spin_{sort}": {"a", "other", "treat", "beasts", "being"} for sort in spin.TAILS},
+        "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again", "a_use", "broken", "folk", "folks", "gone", "thing"}, "feel_like": {"feeling", "felt", "image", "body", "who", "a_who", "done"},
+        "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where", "did"}, "solve_crowd": {"who", "do", "does", "doing", "chore", "treat", "beasts", "being"},
+        "solve_between": {"who"}, "solve_decide": set(), "solve_house": set(), "bright_grave": {"gentle", "strength", "ill"}, **{f"spin_{sort}": {"a", "other", "treat", "beasts", "being"} for sort in spin.TAILS},
     }
     for key, known in places.items():
         table = slots.frames(key)
@@ -178,6 +185,59 @@ def test_who_has_lost_something_is_comforted_and_not_talked_out_of_it(world, mon
     assert any("when you folded your umbrella yourself" in t for t in said(got))
     monkeypatch.setattr(solve, "GONE", frozenset(("fold",)))
     assert (lost - comfort) & set(made(world, "solve", once)) and (people - comfort) & set(made(world, "solve", "The nurse always folds your umbrella."))
+
+
+STORY = ("You share a castle with the nurse and the butler. {0} The butler folds your umbrella every morning and opens the closet at night. The nurse whispers to the moon and rides your bicycle on the river. "
+         "You want to ride a bicycle, but there is no umbrella. You like the nurse, and the nurse likes the castle. The moon is far away, and the river is wide. You do not know what to do.")
+
+
+def test_a_long_story_is_answered_by_what_helps_whatever_it_is_about(world):
+    between, decide, people = ({way for way, _ in slots.frames(f"solve_{key}")} for key in ("between", "decide", "people"))
+    told = STORY.format("The nurse steals honey.")
+    got = made(world, "solve", told)
+    assert scene.read(world, told).story and between <= set(got) and decide <= set(got)
+    assert "ask the nurse for ten minutes alone, and begin with what is good" in said(got)  # the nurse is told of most
+    assert people & set(got) and all("honey" in m.text for m in got["how it is"])  # what nobody likes, and not what else is done there
+    assert not {"instead", "serves", "timer"} & set(got) and all(m.clues["story"] == 1.0 for some in got.values() for m in some)  # who wants what in it is easily mistaken
+    quiet = made(world, "solve", STORY.format("The nurse opens the castle."))
+    assert between <= set(quiet) and not people & set(quiet)  # nothing that is told of the nurse is the matter
+
+
+def test_what_helps_between_two_needs_no_story(world):
+    between, decide, house = ({way for way, _ in slots.frames(f"solve_{key}")} for key in ("between", "decide", "house"))
+    once = made(world, "solve", "The nurse steals your honey.")
+    assert between <= set(once) and not (decide | house) & set(once) and not any("story" in m.clues for m in once["listener"])
+    assert decide <= set(made(world, "solve", "You are not sure whether to ride the bicycle."))
+    team = made(world, "solve", "Nobody in the team opens the umbrella.")
+    assert house <= set(team) and not between & set(team)
+
+
+@pytest.mark.parametrize("text, deed", [("The nurse always comes too late.", "come too late"), ("The nurse is always late.", "come too late"), ("The nurse is late.", "come too late"), ("It is late and you are late.", None), ("The nurse comes into your tent every night.", "come into your tent"), ("The nurse always comes over and sleeps.", "come over"),
+    ("The nurse came into your tent.", None), ("You always come too late.", None), ("The nurse always comes back.", None)])
+def test_who_always_comes_too_late_is_told_of(world, text, deed):
+    got = [d.said for d in scene.read(world, text).deeds if d.verb == "come"]
+    assert got == ([deed] if deed else [])
+
+
+@pytest.mark.parametrize("text, goal", [("The nurse never opens the umbrella.", "get the nurse to open the umbrella"), ("The nurse does not fold your umbrella any more.", "get the nurse to fold your umbrella again"),
+    ("The nurse never sleeps, and you like the moon.", "get the nurse to sleep"), ("The umbrella does not open.", None), ("You never open the umbrella.", None), ("The nurse never wants to sleep.", "get the nurse to sleep")])
+def test_what_somebody_never_does_is_what_one_would_like_them_to_do(world, text, goal):
+    assert [g for g in scene.read(world, text).goals if g.startswith("get ")] == ([goal] if goal else [])
+    if goal:
+        assert "ask the nurse what would make it easier for them" in said(made(world, "solve", text))
+
+
+@pytest.mark.parametrize("text, who", [("Anna wants to sleep. The nurse is not sure what to do.", "nurse"), ("Anna wants to sleep and does not know what to do.", "anna"), ("Anna wants to sleep. The board does not know what to do.", ""), ("Anna asked Paul to sleep. The nurse is not sure what to do.", "paul"),
+    ("You want to sleep, and Anna is not sure what to do.", "")])
+def test_a_story_is_about_who_does_not_know_what_to_do(text, who):
+    assert scene.hero(text, [(name, i) for name, i in (("Anna", None), ("Paul", None), ("the nurse", 7)) if name.split()[-1] in text]) == who
+
+
+def test_a_house_is_nobody_and_a_colleague_is_somebody(world, alter, world_file):
+    names = [name for name, _ in scene.others(world, "Lena works at Bundt. Paul likes Keller Company. The nurse asks Mrs Wendt.")]
+    assert "Lena" in names and "Wendt" in names and not {"Bundt", "Keller"} & set(names)
+    other = Memory(alter(world_file, "insert into word select 900, 'coworker', 0, 0, freq, conc, vec from word where text = 'nurse'"))
+    assert [(d.who, d.said, d.you) for d in scene.read(other, "Your coworker steals your honey.").deeds] == [("your coworker", "steal your honey", False)]
 
 
 def test_two_things_serve_what_is_wanted_and_nothing_big_is_hung_or_tied(world):
@@ -218,6 +278,45 @@ def test_what_is_odd_there_is_asked_about_but_not_where_nobody_has_been(world):
     assert study.odd(world, untouched) is None and not never & set(made(world, "research", untouched)) and not any("the people" in t for t in said(made(world, "research", untouched)))
 
 
+@pytest.mark.parametrize("text, people", [("You come to a castle that contains no human life.", False), ("You come to a castle without people.", False), ("You come to a castle where nobody lives.", False),
+    ("You come to a castle unknown to the people.", False), ("You come to a castle full of people.", True)])
+def test_nobody_is_asked_about_where_there_is_nobody(world, text, people):
+    got = said(made(world, "research", text))
+    assert got and any("people" in t for t in got) is people and not any("no human life" in t or "without people" in t for t in got)
+
+
+def test_the_place_itself_is_asked_about_and_is_not_among_what_is_there(world):
+    castle, moon = (made(world, "research", text) for text in ("You come to a castle where nobody sleeps.", "You land on the moon."))
+    assert "what is in the very middle of the castle?" in said(castle) and not {way for way, _ in study.WILD} & set(castle)  # nobody digs in a castle
+    assert {"how deep does one have to dig there before the ground gets warm?", "what would a map of the moon leave out?"} <= set(said(moon))
+    assert not any("the castles" in t for t in said(castle)) and not any("the moons" in t for t in said(moon))
+    assert "last visitor" in castle and "last visitor" not in made(world, "research", "You come to a castle that nobody has ever opened.")
+
+
+def test_nothing_earthly_lives_on_the_moon_and_people_live_in_a_castle(world):
+    moon = said(made(world, "research", "You land on the moon.", range(6)))
+    assert any("the creatures" in t for t in moon) and any("the rocks" in t for t in moon) and not any(f"the {b}" in t for t in moon for b in ("cats", "crows", "moths", "whales", "elephants"))
+    of = lambda text: any("the people there" in t for t in said(made(world, "research", text, range(6))))
+    assert of("You come to an old castle.") and not of("You come to an abandoned castle.") and not of("You come to an old closet.")
+    assert any("the cats there" in t for t in said(made(world, "research", "You come to a castle full of cats."))) and not of("You come to a castle full of cats.")
+
+
+def test_a_single_one_is_asked_about_as_one(world):
+    cat = said(made(world, "research", "You meet a cat that never howls."))
+    assert {"what keeps the cat from howling?", "does the cat dream of howling?"} & set(cat) and not any(re.search(r"\b(?:do|did|could) the cats (?!there\b).*howl", t) for t in cat)
+    umbrella = said(made(world, "research", "You find an old umbrella.", range(9)))
+    assert {"what is the umbrella made of, and where does it come from?", "how can one tell the age of the umbrella?"} <= set(umbrella) and not any("the umbrellas" in t for t in umbrella)
+    many = said(made(world, "research", "All your umbrellas are old.", range(9)))
+    assert "what are the umbrellas made of, and where does it come from?" in many and not any("the umbrella " in t for t in many)
+
+
+@pytest.mark.parametrize("text, odd", [("You find a bicycle that rides backwards.", ("ride backwards", False, "bicycle")), ("You know a nurse who has not slept for a year.", ("sleep", True, "nurse")),
+    ("You know a nurse who sleeps for a year.", ("sleep", False, "nurse"))])
+def test_which_way_it_goes_belongs_to_what_is_odd_and_how_long_it_is_not_done_does_not(world, text, odd):
+    do, none, who = study.odd(world, text)
+    assert (do, none, world.texts[who]) == odd
+
+
 def test_an_experiment_changes_what_the_guess_hangs_on(world):
     got = made(world, "experiment")
     assert study.condition(world, "cats howl when somebody steals their pillow") == "somebody steals their pillow"
@@ -236,6 +335,16 @@ def test_what_shows_whether_a_guess_is_true_is_counted_or_measured(world, claim,
     assert study.outcome(world, claim) == (look, again, hang)
     got = made(world, "experiment", f"You think that {claim}.")
     assert got["a month"][0].text == f"write down for a month {look} {hang}, and {again} the rest of the time, and compare" and again in got["robot"][0].text
+
+
+def test_what_is_said_to_decide_how_much_or_how_long_is_what_one_measures(world):
+    got = made(world, "experiment", "You think that only honey decides how long cats howl, and nothing else matters.")
+    assert any("how long cats howl" in m.text for m in got["a month"]) and any("how long they howl" in m.text for m in got["robot"]) and not any("whether cats howl" in t or "matters" in t for t in said(got))
+
+
+def test_a_clause_that_only_names_somebody_tells_who_does_what_comes_next(world):
+    got = scene.read(world, "You sleep in the castle. Your butler, Lena, steals the honey.")
+    assert [(d.said, d.you, d.who) for d in got.deeds] == [("sleep in the castle", True, ""), ("steal the honey", False, "Lena")]
 
 
 def test_what_a_whole_kind_does_is_tried_like_what_it_can_do(world):
@@ -265,7 +374,7 @@ def test_what_somebody_says_they_can_do_or_are_is_tried_on_them(world):
     is_ = made(world, "experiment", "You suspect that your nurse is a butler.")
     assert "party" in is_ and all("your nurse" in m.text and "a butler" in m.text for m in is_["party"]) and "two groups" not in is_
     kind_ = made(world, "experiment", "You think that cats can steal bread.")
-    assert {"side by side", "bets"} <= kind_.keys() and "blindfold" not in kind_ and all("cats" in m.text and "steal bread" in m.text for m in kind_["bets"])
+    assert {"side by side", "a trick"} <= kind_.keys() and "blindfold" not in kind_ and all("cats" in m.text and "steal bread" in m.text for m in kind_["side by side"])
 
 
 @pytest.mark.parametrize("text, goals", [
@@ -316,6 +425,34 @@ def test_three_feelings_are_named_by_nouns_and_are_not_the_same_twice(world):
     assert all(m.text.startswith("happiness") for some in made(world, "feeling").values() for m in some)
 
 
+def test_what_one_feels_is_known_to_who_has_just_done_what_one_feels_so_after(world_file, alter, monkeypatch):
+    monkeypatch.setattr(feel, "DEEDS", frozenset(("ride", "open", "fold")))
+    feel.after.cache_clear()
+    words = [("insert into word (text, noun, cat, freq, conc, vec) values (?, 0, 0, 3.5, 2.0, ?)", (w, blob(unit([1.0, k, 1.0, 0.0, 0.0])))) for k, w in enumerate(("happy", "guilty"), 1)]
+    nouns = [("insert into word (text, noun, cat, freq, conc, vec) values (?, 1, 12, 3.5, 2.0, ?)", (w, blob(unit([1.0, k, 1.0, 0.0, 0.0])))) for k, w in enumerate(("happiness", "guilt"), 1)]
+    rows = [("feels", "ride bicycle", "happy", 9), ("feels", "ride bicycle", "guilty", 1), ("feels", "open umbrella", "guilty", 8), ("feels", "fold eye", "happy", 9), ("feels", "steal kite", "happy", 9), ("feels", "steal", "happy", 9)]
+    small = Memory(alter(world_file, *words, *nouns, *(("insert into deed values (?, ?, ?, ?)", row) for row in rows)))
+    try:
+        assert [act for _, act in feel.after(small)["happy"]] == ["ride a bicycle"] and [act for _, act in feel.after(small)["guilty"]][0] == "open an umbrella"  # nobody folds their eyes
+        texts = [m.text for m in made(small, "feels", "You steal a kite.")["like one"] if not m.tail]
+        assert texts and all(t.startswith("I feel like ") for t in texts) and "ridden a bicycle" in {t.split(" who has just ")[1] for t in texts} <= {"ridden a bicycle", "opened an umbrella"}
+    finally:
+        feel.after.cache_clear()
+
+
+def test_a_likeness_stands_for_what_one_feels(world):
+    names = feel.felt(world, KINDS["feels"])
+    seen = {m.text.removesuffix(" knows how I feel") for m in made(world, "feels", seeds=range(12))["knows"] if not m.tail}
+    assert seen and all(set(stage.NAMES["feel_as"][who].split()) & set(names) for who in seen)
+
+
+def test_where_somebody_else_forgot_or_broke_it_one_does_not_feel_guilty(world_file, alter):
+    names = [("insert into word (text, noun, cat, freq, conc, vec) values (?, 0, 0, 3.5, 2.0, ?)", (w, blob(unit([1.0, k, 1.0, 0.0, 0.0])))) for k, w in enumerate(("angry", "guilty", "forget"), 1)]
+    small = Memory(alter(world_file, *names, *(("insert into deed values (?, ?, ?, ?)", row) for row in [("feels", "ride", "angry", 9), ("feels", "steal", "guilty", 9), ("doer", "forget", "nurse", 3), ("feels", "forget", "guilty", 1), ("feels", "forget", "angry", 1)])))
+    first = lambda text: max(got := feel.felt(small, text), key=got.get)
+    assert first("You forgot the umbrella.") == "guilty" and first("The nurse forgot your umbrella.") == "angry"
+
+
 def test_what_makes_people_feel_so_is_done_by_somebody_unusual(world):
     texts = said(made(world, "evoke"))
     assert any("umbrella" in t for t in texts) and any("shirt" in t for t in texts) and not made(world, "evoke", "moth")
@@ -325,6 +462,7 @@ def test_what_makes_people_feel_so_is_done_by_somebody_unusual(world):
 def test_a_nickname_is_two_words_and_not_the_name(world):
     got = [m for some in made(world, "nick").values() for m in some]
     assert got and all("umbrella" not in m.text for m in got) and nick.doer("make") == "maker" and nick.doer("carry") == "carrier"
+    assert not {"beast role", "liver role", "beast looks"} & set(made(world, "nick"))
     every = [m for some in made(world, "nick", "cat").values() for m in some]
     assert {m.text.split(" ")[0] for m in every if m.way == "a lot"} <= set(stage.named("nick_sirs")) and "Lady Howls-a-lot" in {m.text.replace("Sir", "Lady").replace("Mister", "Lady") for m in every}
     assert {m.text.split(" ")[0] for m in every if m.way == "captain"} <= set(stage.named("nick_titles"))

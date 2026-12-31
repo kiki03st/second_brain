@@ -328,16 +328,21 @@ def called(memory: Memory, word: str) -> str | None:
     return ko
 
 
+def several(own: str) -> bool:
+    """개구리들 is several, and 아들 is one."""
+    return own.endswith("들") and not own.endswith(("아들", "산들"))
+
+
 def common(memory: Memory, word: str) -> Word | None:
     """A word of the memory by its name, more than one of it by the name of one: kings are 왕, not 열왕기, but glasses are 안경."""
     before, _, last = word.rpartition(" ")
     single = (ONE[last],) if last in ONE else singulars(last) if last.endswith("s") and not last.endswith("ss") else (f"{last[:-2]}an",) if last.endswith("men") else ()
     single = (*single, last[:-2]) if last.endswith(("uses", "oses")) else single  # octopuses, rhinoceroses
     own = called(memory, word)
-    if own and (not single or last in PAIRED or word in korean.hand()["names"] and not own.endswith("들")):
+    if own and (not single or last in PAIRED or word in korean.hand()["names"] and not several(own)):
         return Word(own)
     one = next((ko for w in single if (ko := told()["nouns"].get(w) if not before else None) or (ko := called(memory, f"{before} {w}".strip()))), None)
-    return Word(own.removesuffix("들"), many=True) if own and own.endswith("들") else Word(one, many=True) if one else Word(own) if own else None
+    return Word(own.removesuffix("들"), many=True) if own and several(own) else Word(one, many=True) if one else Word(own) if own else None
 
 
 @lru_cache(maxsize=1 << 16)

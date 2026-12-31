@@ -268,7 +268,7 @@ def test_who_can_do_something_new_does_it_for_something(world):
 def test_reasons_of_any_day_come_beside_the_strange_ones(world):
     got, never = made(world, "why", "The cats are howling. Why?"), made(world, "why", "The cats never ride to the castle. Why?")
     assert "they have opened the closet" in got["led"] and "they want to steal honey" in got["aims"] and "spell" in got
-    assert "they have run out of bicycles" in never["run out"] and "they have lost their bicycles" in never["lost it"] and "led" not in never
+    assert "they have run out of bicycles" in never["run out"] and "led" not in never
 
 
 USUAL = [("needs", "closet", "fold a shirt", 3), ("needs", "umbrella", "open the castle", 3), ("in", "closet", "honey", 4), ("doer", "fold", "nurse", 3)]
@@ -332,6 +332,7 @@ def test_what_people_told_is_put_plainly(world):
 
 
 @pytest.mark.parametrize("act, lost", [
+    ("run as fast", True), ("begin as as possible", True), ("run as fast as possible", False), ("eat candy as well", False),
     ("laugh at", True), ("make fun of at school", True), ("agree upon by the kings", True), ("find friends to sleep with", False), ("move on with their life", False), ("look at the moon", False), ("sleep in", False), ("check in at the castle", False),
 ])
 def test_a_deed_that_lost_what_it_is_done_to_is_no_deed(act, lost):

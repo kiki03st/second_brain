@@ -27,6 +27,7 @@ from brain.calc.creative.words import GRAMMAR, tokens
 FEW, SOME = 10, 30
 SOLID = 4.0  # how concrete what it is for has to be: the hand, not the day
 OF_ITS_OWN, NOT_ITS, NOT_THE_LIKE = 0.18, 0.5, 0.6  # which share of the uses of the other thing has to be this one; it is not near what the first is for, nor nearly the same thing
+NO_NAME = frozenset((("beast", "role"), ("liver", "role"), ("beast", "looks")))  # three small models find next to no sense in them: "fox lid" for a hat
 KEPT = {"cold": "chill", "cool": "cool", "warm": "warm", "dry": "dry", "clean": "clean", "safe": "protect", "fresh": "preserve"}
 ASIDE = frozenset("from to in on of after off with against for at by into without while and or that so than as under over before during when if out up down away their her his its my your a an the".split())
 
@@ -93,9 +94,9 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     firsts = [(w, i, "around") for w, i in near] + [(w, b, "beast") for w, b in beasts] + [(w, i, "liver") for w, i in livers(memory, x)[:4]] + [(0.5, i, "stuff") for i in memory.out("made", x) if countable(memory, i) == "mass"]
     for w, a, how in firsts:
         for v, b, what in some(rng, like, 5):
-            if a != b:
+            if a != b and (how, what) not in NO_NAME:
                 put(f"{how} {what}", memory.texts[a], memory.texts[b], (a, b), 0.2 + 0.4 * (w + v), first=w, second=v, far=1.0 - max(0.0, memory.near(x, b)))
-        for role in some(rng, named("nick_roles"), 4):
+        for role in some(rng, named("nick_roles"), 4) if (how, "role") not in NO_NAME else ():
             put(f"{how} role", memory.texts[a], role, (a, *known(memory, (role,))), 0.2 + 0.6 * w, first=w)
     for w, a in near:
         for act in some(rng, named("nick_deeds"), 2):

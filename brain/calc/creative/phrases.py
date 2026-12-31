@@ -25,6 +25,7 @@ from brain.calc.creative.words import GRAMMAR, LISTS, singulars, tokens
 
 AGAIN = 0.8  # what has so many of its words from another is the same idea said again
 FORM = 0.7  # what is said in the same form is alike by at least so much, whatever it is about
+TIRED = 0.5  # what goes on in the very same way is heard sooner (source: design)
 SURER = 0.25  # and has to make the more sense for it, as if it were by this much the same idea again, each time anew (source: design)
 TAIL = "+"  # how the clue begins that names a tail
 LEAST, LOWER = 3, (0.35, 0.2)  # who finds hardly anything good enough says the best few there are, and how sure it is of them (source: design)
@@ -155,7 +156,7 @@ def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: f
         mind = replace(mind, own=own)
     ways = dict((rng or random.Random(question)).sample(list(ways.items()), len(ways)))
     asked = words_of(question)
-    again = lambda a, b: 1.0 if shared(every[a].text, every[b].text, asked) >= AGAIN else SURER * same_form(every[a], every[b])
+    again = lambda a, b: 1.0 if shared(every[a].text, every[b].text, asked) >= AGAIN else TIRED if every[a].tail == every[b].tail != "" else SURER * (every[a].way == every[b].way)
     sure, original = (lru_cache(maxsize=None)(lambda n, what=what: weighed(memory, kind, what, every[n], asked)) for what in ("sense", "worth"))
     value = lambda n, fits_any=0.0: sure(n) * (PLAIN + (1.0 - PLAIN) * original(n) * (1.0 - fits_any))
     task = Task(ways, lambda n: value(n, COMMON.get((kind, every[n].way), 0.0)), again, works=value, taste=TASTE, worn=lambda a, b: alike(memory, every[a], every[b], asked), adds=True)

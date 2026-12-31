@@ -1276,7 +1276,7 @@ def called(memory: Memory, words: tuple[str, ...], en: str) -> dict[str, str]:
         for part in (cased(memory, words[start: start + n]) for n in (3, 2, 1) if start + n <= len(words)):
             if part is None or part.thing.folk:
                 continue
-            ko = re.sub(r"(?<=.)들$", "", SMALL.sub("", ALL.sub("", part.called)))
+            ko = re.sub(r"(?<=.)(?<!아)들$", "", SMALL.sub("", ALL.sub("", part.called)))
             others = tuple(told(memory, other) for _, other in meanings().get(ko, ()))
             for thing in (part.thing, *others):
                 if any(re.search(rf"\b{re.escape(w)}\b", en) for w in (thing.one, thing.more)):

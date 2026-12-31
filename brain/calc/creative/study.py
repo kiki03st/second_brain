@@ -12,7 +12,7 @@ import re
 from functools import lru_cache
 from typing import NamedTuple
 
-from brain.calc.creative.forms import an, does, doing
+from brain.calc.creative.forms import an, does, doing, many
 from brain.calc.creative.memory import PERSON, Memory
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import NOT, OFTEN, Scene, deeds, done_to, named_so, read, spoken, unknown
@@ -22,6 +22,7 @@ from brain.calc.creative.stage import (ANIMAL, ARTIFACT, BUILT, FOOD, NATURE, OW
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID
 
 RESEARCH, NEVER, ALSO, FACT, THING, EXPERIMENT, ABILITY, ROLE = (frames(key) for key in ("research", "research_never", "research_also", "research_fact", "research_thing", "experiment", "experiment_one", "experiment_is"))
+PLACE_ITSELF, WILD = frames("research_place"), frames("research_wild")
 CAN, THOSE, LOOK = frames("experiment_can"), frames("experiment_those"), frames("experiment_look")
 HOW = {"better": "well", "worse": "well", "faster": "fast", "slower": "fast", "longer": "long", "shorter": "long", "harder": "hard", "earlier": "early", "later": "late", "farther": "far", "further": "far",
        "higher": "high", "lower": "high", "deeper": "deeply", "louder": "loudly", "sooner": "soon", "more": "much", "less": "much"}  # how to ask after what is done so
@@ -40,11 +41,11 @@ NOTED = re.compile(r"\b(?:observ|notic|find|found|discover|see|saw|seen|realiz|l
 SORTS = re.compile(r"^(?:(?:certain|some|most|many|specific|particular|different|various|several|all|other|unusual|the|my|our|your|their|these|those) )+", re.I)
 OF_A_SORT = frozenset("types kinds sorts species breeds forms".split())
 LONG = 6  # of what somebody noticed so many words are said again
-ANYWHERE = tuple((way, there) for way, frame in RESEARCH if " there" not in (there := frame.replace("{living} there", "{living}")) and "{things}" not in there and "{mystery}" not in there)
+ANYWHERE = tuple((way, there) for way, frame in RESEARCH if " there" not in (there := frame.replace("{living} there", "{living}")) and "{things}" not in there)
 CLAIM = re.compile(r"(?:^|(?<=[.!?] ))(?P<who>[A-Za-z' ]*?)\b(?:(?:thinks?|believes?|suspects?|guess(?:es)?|assumes?|claims?|says?|hypothesi[sz]es?|supposes?|wonders?|has a theory|have a theory)|(?:is|are) sure|has the feeling|have the feeling|have noticed|has noticed)\b"
                    r"(?: (?:that|whether|if))? (?P<claim>[^.?!]+)", re.I)  # "you think that …", "your uncle says that …"
 ASKED = re.compile(r"^\s*(?:how|what|which|design|describe|find|name|think of|suggest)\b", re.I)  # that is the task and no guess
-CAUSES = re.compile(r"^(?P<x>.+?) (?:(?:can|could|may|might|will|would) )?(?:determines?|affects?|influences?|decides?|controls?) (?:(?:how(?: (?:much|many|well|fast|long|often|big|tall|happy|good))?|whether|when|if|what) )?(?P<y>.+)$", re.I)
+CAUSES = re.compile(r"^(?P<x>.+?) (?:(?:can|could|may|might|will|would) )?(?:determines?|affects?|influences?|decides?|controls?) (?:(?P<how>how(?: (?:much|many|well|fast|long|often|big|tall|happy|good))?|whether|when|if|what) )?(?P<y>.+)$", re.I)
 MAKES = re.compile(r"^(?P<x>.+?) (?:(?:can|could|may|might|will|would) )?(?:makes?|helps?|lets?|causes?) (?P<y>(?:(?:the|a|an|your|my|our|their) )?(?P<of>[a-z]+) (?P<how>[a-z]+)\b.*)$", re.I)
 ABLE = re.compile(r"^(?P<one>(?i:your|my|our|his|her|their|the) (?:[a-z]+'s )?[a-z]+|[A-Z][a-z]+|(?i:he|she|they|it)) can (?P<do>[a-z][^,;]+)")  # one who is said to be able to do something
 IS_ONE = re.compile(r"^(?P<one>(?i:your|my|our|his|her|their|the) (?:[a-z]+'s )?[a-z]+|[A-Z][a-z]+|(?i:he|she|they)) (?:is|are) (?:really |secretly |actually |in fact |in truth )?an? (?P<what>[a-z]+)$")  # "your neighbor is a spy"
@@ -56,7 +57,15 @@ HEARD = 0.35  # as near to sound in meaning as that is what one can record
 MEASURED = frozenset("more less fewer better worse longer faster slower most least much many".split())  # "give more milk" is to give milk
 THERE = 10  # so much of what is there is thought of
 FOLK = frozenset("people person children child baby students student teachers workers adults everybody everyone nobody men women friends neighbors tribe villagers inhabitants".split())
+NEVER_ONE = frames("research_lone")
+WHERE_TO = frozenset("backwards sideways uphill upwards downwards upside alone together barefoot forever".split())
+SO_LONG = re.compile(r" for (?:\w+ ){0,2}(?:years?|months?|weeks?|days?|hours?|decades?|centuries|century|ages)$")  # who has not eaten for a year does not eat
 UNTOUCHED = re.compile(r"\b(?:nobody|no one|no human|no person|no man)\b[^.,;?!]*\b(?:ever|yet)\b", re.I)  # "a cave that nobody has ever entered"
+EMPTY = re.compile(  # "a jungle without people", and who does not know of it does not live there either
+    r"\b(?:contains?|has|have|with|there (?:is|are)) no (?:humans?|people|persons?|inhabitants|human (?:life|beings?))\b|\bwithout (?:any )?(?:humans?|people|inhabitants|human (?:life|beings?))\b"
+    r"|\b(?:nobody|no one) (?:else )?lives\b(?: there| here)?|\bunknown to [^.,;?!]+", re.I)
+SPACE, LIVED_IN = frozenset(named("study_space")), frozenset(named("study_lived_in"))
+PLACES = frozenset((*BUILT, *named("outside"), *named("places"), *"village town city neighborhood country kingdom colony".split()))
 ANYBODY = frozenset("somebody someone something anybody anyone anything everybody everyone everything nobody nothing time way day".split())
 ALL = frozenset(("people", "person", "everybody", "everyone", "nobody"))
 WHERE = re.compile(r"\b(?:where|in which|on which|who|that|which)\b", re.I)
@@ -88,12 +97,14 @@ def of_many(memory: Memory, text: str, i: int) -> str:
 
 def alive(memory: Memory, text: str, about: tuple[int, ...]) -> list[Fill]:
     """Who or what lives there, as one says it of many: "the bats", "the people", "the robots"."""
-    text = UNTOUCHED.sub("", text)
+    text = EMPTY.sub("", UNTOUCHED.sub("", text))
     out = [Fill("people" if w in ALL else w if w.endswith("s") or w in ("children", "men", "women") else more(memory, i), (i,), {"told": 1.0})
            for w in dict.fromkeys("people" if w in GROUPS else w for w in spoken(text)) if w in FOLK and (i := noun(memory, "people" if w in ALL else w)) is not None]
     out += [Fill(of_many(memory, text, i), (i,), {"told": 1.0}) for i in about if memory.cat[i] == ANIMAL or memory.texts[i] in ("robot", "alien", "ghost", "animal", "creature", "pet")]
     if out:
         return out
+    if any(memory.texts[i] in SPACE for i in about):
+        return listed(memory, "study_beings")
     ties = {b: max((tied(memory, b, a) for a in about), default=0.0) for b in animals(memory)}
     out += [Fill(more(memory, b), (b,), {"tie": ties[b]}) for b in sorted(ties, key=lambda b: (-ties[b], b))[:8]]
     return out
@@ -102,6 +113,7 @@ def alive(memory: Memory, text: str, about: tuple[int, ...]) -> list[Fill]:
 def odd(memory: Memory, text: str) -> tuple[str, bool, int | None] | None:
     """What they do there that others do not, or do not do, and who does it where that is told: "a village where nobody sleeps", "a robot that
     can dream". That it never rains there is nothing anybody does, and in "all the clocks are wrong" nobody clocks anything."""
+    text = EMPTY.sub("", text)
     for m in WHERE.finditer(text):
         words = spoken(re.split(r"[.,;?!]", text[m.end() :])[0])
         if "ever" in words or "yet" in words or m[0].lower() == "that" and NOTED.search(text[: m.start()]):  # where nobody has ever been nobody lives
@@ -112,16 +124,23 @@ def odd(memory: Memory, text: str) -> tuple[str, bool, int | None] | None:
             if verb is None or memory.texts[verb] in BY_ITSELF or (i := noun(memory, w)) is not None and memory.texts[i] == w and memory.noun[i] > 0.5 and w.endswith("ing") or w == "even" or words[k - 1 : k] and words[k - 1] in THE_ONE or not (memory.deeds("feels", memory.texts[verb]) or memory.deeds("doer", memory.texts[verb])):
                 continue
             what, said = done_to(memory, words[k + 1 :])
+            said = said or words[k + 1 : k + 3 if words[k + 1 : k + 2] == ["upside"] else k + 2] if words[k + 1 : k + 2] and words[k + 1] in WHERE_TO else said  # "a clock that runs backwards"
             who = next(iter(heads(memory, " ".join(spoken(text[: m.start()])[-3:]))[::-1]), None) if m[0].lower() in ("that", "who", "which") else None
             if who is not None and (memory.conc[who] < 4 or countable(memory, who) == "mass"):  # no pattern enjoys anything
                 continue
-            return " ".join([memory.texts[verb], *said]), any(b in NOT or b == "no" or b.endswith("n't") for b in words[:k]), who
+            none = any(b in NOT or b == "no" or b.endswith("n't") for b in words[:k])
+            do = " ".join([memory.texts[verb], *said])
+            return SO_LONG.sub("", do) if none else do, none, who
     return None
+
+
+def is_place(memory: Memory, i: int) -> bool:
+    return memory.cat[i] in (PLACE, NATURE) or memory.texts[i] in PLACES
 
 
 def somewhere(memory: Memory, text: str, about: tuple[int, ...]) -> bool:
     """Is a place told of, where others live too?"""
-    return any(memory.cat[i] in (PLACE, NATURE) or memory.texts[i] in BUILT for i in about) or re.search(r"\b(?:where|in which|on which|there)\b", text, re.I) is not None
+    return any(is_place(memory, i) for i in about) or re.search(r"\b(?:where|in which|on which|there)\b", text, re.I) is not None
 
 
 def named_there(memory: Memory, scene: Scene) -> tuple[int, ...]:
@@ -137,7 +156,7 @@ def pools_of(memory: Memory, text: str, rng: random.Random) -> tuple[dict[str, l
     others = [i for i in known(memory, named("study_things")) if i not in about]
     pools = {
         "living": alive(memory, text, about), "things": own + near[:4], "thing": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in about if not big(memory, i)] + [Fill(one(memory, i), (i,), {"tie": w}) for w, i in lies if not big(memory, i)][:4],
-        "it": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in about], "human": listed(memory, "study_human"), "lack": listed(memory, "study_lack"), "mystery": listed(memory, "study_mystery"),
+        "it": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in about], "human": listed(memory, "study_human"), "lack": listed(memory, "study_lack"), 
         "new": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in some(rng, others, 12)], "trade": [Fill(one(memory, w), (w,), {"tie": max((max(0.0, memory.near(w, a)) for a in about), default=0.0)}) for w in some(rng, workers(memory), 12)],
         "being": [Fill(one(memory, i), (i,)) for i in some(rng, tales(memory), 6)], "count": listed(memory, "study_count"),
     }
@@ -166,12 +185,32 @@ def noticed(memory: Memory, text: str) -> tuple[str, str] | None:
     return None
 
 
+def of_the_one(frame: str, place: str, it: bool = True) -> str:
+    """A question about many as one about the single one that is told of: "do the {things} change when …" as "does the {one} change when …". Somebody
+    is not `it` but they."""
+    many = "{" + place + "}"
+    if f"the {many}" not in frame:
+        return frame
+    for word, for_one in (("do", "does"), ("have", "has"), ("are", "is")):
+        frame = frame.replace(f"{word} the {many}", f"{for_one} the {many}")
+    frame = frame.replace(f"the {many}", "the {one}").replace("really {do}", "really {does}")
+    for word, for_one in () if not it else (("were they", "was it"), ("they want", "it wants"), ("they are", "it is"), ("they", "it"), ("them", "it"), ("their", "its")):
+        frame = re.sub(rf"\b{word}\b", for_one, frame)
+    return frame
+
+
+def told_as_one(memory: Memory, text: str, i: int) -> bool:
+    """Is a single one of it told of, "a machine that can smell", "the old clock", "a stone"?"""
+    which = "an?|the|your|this|that" if countable(memory, i) == "one" else "an?"
+    return countable(memory, i) != "many" and memory.texts[i] not in GROUPS and re.search(rf"\b(?:{which}) (?:[\w'-]+ ){{0,3}}?{re.escape(memory.texts[i])}\b", text, re.I) is not None
+
+
 def researched(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     """What one could want to find out there."""
     out: list[Made] = []
     if unknown(memory, text):
         return out
-    pools, about = pools_of(memory, text, rng)
+    pools, about = pools_of(memory, EMPTY.sub("", text), rng)
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
         out.append(Made(clean(said) + "?", way, tuple(parts), max(1e-6, strong), clues))
@@ -185,14 +224,26 @@ def researched(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         filled(FACT, rng, pools | own, put, 3)
         return out
     if somewhere(memory, text, about):
+        of = [i for i in about if is_place(memory, i)]
+        if any(memory.texts[i] in SPACE for i in of):
+            pools["things"] = listed(memory, "study_ground")
+        else:  # what is there, and not the place itself: there are no jungles in the jungle
+            pools["things"] = [f for f in pools["things"] if not set(f.parts) & set(of)]
+        if not any(f.clues.get("told") for f in pools["living"]) and any(memory.texts[i] in LIVED_IN for i in about) and not (EMPTY.search(text) or UNTOUCHED.search(text) or re.search(r"\b(?:abandoned|deserted|empty)\b", text, re.I)):
+            pools["living"] = [Fill("people", known(memory, ("people",)), {"tie": 1.0})] * 2 + pools["living"][:2]
+        pools["place"] = [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in of[:1]]
         filled(RESEARCH, rng, pools, put, 4)
+        nobody_yet = UNTOUCHED.search(text) is not None
+        filled(((way, frame) for way, frame in (PLACE_ITSELF if any(memory.texts[i] in BUILT for i in of) else PLACE_ITSELF + WILD) if way != "last visitor" or not nobody_yet), rng, pools, put)
     else:  # "a machine that can smell" is told of, but no place where others live
         pools["living"] = [f for f in pools["living"] if f.clues.get("told")]
         filled(ANYWHERE, rng, pools, put, 4)
         if not pools["living"]:
-            of = [i for i in about if memory.cat[i] not in (ANIMAL, PERSON) and memory.texts[i] not in LONE and countable(memory, i) != "mass"][:3]
-            kinds = {"things": [Fill(more(memory, i), (i,), {"told": 1.0}) for i in of], "thing": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in of if countable(memory, i) == "one"], "a_thing": [Fill(one(memory, i), (i,), {"told": 1.0}) for i in of if countable(memory, i) == "one"]}
-            filled(THING, rng, pools | kinds, put, 3)
+            of = [i for i in about if memory.cat[i] not in (ANIMAL, PERSON) and memory.texts[i] not in LONE and (countable(memory, i) != "mass" or told_as_one(memory, text, i))][:3]
+            single = [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in of if told_as_one(memory, text, i)]
+            ones = [i for i in of if countable(memory, i) == "one" or told_as_one(memory, text, i)]
+            kinds = {"things": [Fill(many(memory.texts[i]) if countable(memory, i) == "mass" else more(memory, i), (i,), {"told": 1.0}) for i in of], "thing": [Fill(memory.texts[i], (i,), {"told": 1.0}) for i in ones], "a_thing": [Fill(an(memory.texts[i]), (i,), {"told": 1.0}) for i in ones]}
+            filled(((way, of_the_one(frame, "things") if single else frame) for way, frame in THING), rng, pools | kinds | {"one": single}, put, 3)
     if (strange := odd(memory, text)) is not None:
         do, none, who = strange
         told = [f for f in pools["living"] if f.clues.get("told") and (who is None or who in f.parts)]
@@ -200,8 +251,10 @@ def researched(memory: Memory, text: str, rng: random.Random) -> list[Made]:
             told = [Fill("people" if memory.texts[who] in GROUPS else more(memory, who), (who,), {"told": 1.0})]
         first, _, rest = do.partition(" ")
         done = set(meant(memory, do))
-        own = {"do": [Fill(do, meant(memory, do), {"told": 1.0})], "doing": [Fill(f"{doing(first)} {rest}".strip(), meant(memory, do), {"told": 1.0})], "living": [f for f in told or pools["living"] if done.isdisjoint(f.parts)]}
-        filled(NEVER if none else ALSO, rng, pools | own, put, 3)
+        own = {"do": [Fill(do, meant(memory, do), {"told": 1.0})], "does": [Fill(does(do), meant(memory, do), {"told": 1.0})], "doing": [Fill(f"{doing(first)} {rest}".strip(), meant(memory, do), {"told": 1.0})], "living": [f for f in told or pools["living"] if done.isdisjoint(f.parts)]}
+        single = who is not None and told_as_one(memory, text, who)
+        own["one"] = [Fill(memory.texts[who], (who,), {"told": 1.0})] if single else []
+        filled((NEVER_ONE if single else NEVER) if none else [(way, of_the_one(frame, "living", memory.cat[who] != PERSON)) for way, frame in ALSO] if single else ALSO, rng, pools | own, put, 3)
     return out
 
 
@@ -240,7 +293,7 @@ def guess(memory: Memory, text: str) -> tuple[str, str]:
     plants grow is that plants grow with music."""
     told = CLAIM.search(text)
     claim, who = (told["claim"], told["who"].strip()) if told else (" ".join(s for s in re.split(r"(?<=[.!?])\s+", text) if not ASKED.match(s)).rstrip(" .?!") or text, "")
-    claim = re.sub(r"^(?:only|just) ", "", claim.strip(), flags=re.I)
+    claim = re.sub(r",? and nothing (?:else|more)(?: (?:matters|counts|does|is needed))?$", "", re.sub(r"^(?:only|just) ", "", claim.strip(), flags=re.I), flags=re.I)
     if (m := CAUSES.match(claim)) and heads(memory, m["y"]):
         return f"{m['y']} with {m['x']}", who
     if (m := MAKES.match(claim)) and m["of"].lower() not in MEASURED and noun(memory, m["of"].lower()) is not None and m["how"].lower() not in GRAMMAR and (m["how"].endswith("er") or root(memory, m["how"].lower()) is not None or (i := memory.find(m["how"].lower())) is not None and memory.noun[i] < 0.4):
@@ -423,6 +476,7 @@ def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     if out := able_to(memory, text, rng) or is_one(memory, text, rng) or by_a_kind(memory, whole, rng) or (by_a_kind(memory, able, rng) if (able := as_able(memory, whole)) else []):
         return out
     alone = ONLY.search(text) is not None
+    measured = re.search(CAUSES.pattern.strip("^$"), text, re.I)  # "sunlight decides how much a flower grows"
     text = OF_WHAT.sub("", whole)
     pools, about = pools_of(memory, text, rng)
     told = [f for f in pools["living"] if f.clues.get("told")]
@@ -441,6 +495,8 @@ def tested(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     sound = memory.ids.get("sound")
     if happens := condition(memory, whole):
         pools["cond"] = [Fill(happens, meant(memory, happens), {"told": 1.0})]
+    if seen and measured and (measured["how"] or "").count(" ") == 1:
+        seen = seen._replace(**{name: said.replace("whether ", f"{measured['how'].lower()} ", 1) for name, said in seen._asdict().items() if said.startswith("whether ")})
     if seen:
         pools |= {name: [Fill(said, meant(memory, said), {"told": 1.0})] for name, said in zip(("look", "again", "hang"), seen) if said} | {"treat": listed(memory, "solve_treats")}
     pools |= {"who": subject, "group": group, "able": [f for f in subject if all(memory.cat[i] in (ANIMAL, PERSON) or memory.texts[i] in ("robot", "alien", "ghost", "people", "animal", "creature", "pet") for i in f.parts)], "x": x([i for i in on if memory.cat[i] != PERSON]), "whom": x([i for i in on if memory.cat[i] == PERSON]), "more_x": x([i for i in on if as_said(memory, text, i).split()[0] not in THE_ONE], lambda i: ("much " if amount(i) == memory.texts[i] else "many ") + amount(i)),

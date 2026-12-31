@@ -260,8 +260,10 @@ def slipped(text: str, rng: random.Random) -> str | None:
     return text[: m.start()] + PAIRS[m[0]] + text[m.end():] if m else None
 
 
-def lists(answers: Path, folder: Path, web: Path) -> None:
+def lists(answers: Path, folder: Path, web: Path, before: Path | None = None) -> None:
+    """What the raters are asked. `before` are the answers of an earlier state of the command to the same questions: what that one understood is asked about beside them."""
     rows, rng = json.loads(answers.read_text(encoding="utf-8")), random.Random("korean lists")
+    earlier = {r["text"]: r for r in json.loads(before.read_text(encoding="utf-8"))} if before else {}
     asked_in_english, translated, own = (dict(json.loads((folder / f"in_{name}.json").read_text(encoding="utf-8"))) for name in ("en", "ko", "own"))
     key: list[dict] = []
     answered = [r for r in rows if r["answers"] and r["took"] in MEANT]
@@ -275,6 +277,8 @@ def lists(answers: Path, folder: Path, web: Path) -> None:
             put("belongs", r["text"], first, whose, place, turned=["belongs", r["text"], second])
 
         put("asks", r["text"], asked_in_english[r["text"]], "model")
+        if (was := earlier.get(r["text"])) and was["answers"] and was["took"] in MEANT:
+            put("asks", r["text"], told(was), "before")
         alike = [o for o in rows if o["kind"] == r["kind"] and own[o["text"]] != own[r["text"]]]
         if alike:
             choose(own[r["text"]], own[rng.choice(alike)["text"]], "model")
@@ -360,6 +364,7 @@ def read(folder: Path, out: Path | None) -> dict:
                 if k["asked"][0] == what:
                     yes.setdefault(name, {})[tuple(k["asked"])] = float(marks[tuple(k["asked"])] > at)
     right: dict[int, float] = {}
+    earlier: dict[int, float] = {}
     for what in ASKED:
         lines = [k for k in key["lines"] if k["asked"][0] == what]
         says = lambda judge, whose: [(k["question"], judge(tuple(k["asked"]))) for k in lines if k["whose"] == whose]
@@ -374,9 +379,12 @@ def read(folder: Path, out: Path | None) -> dict:
                 found.setdefault(what, {}).setdefault(whose, {})[name] = spread(share(some := says(judge, whose)), sorted({q for q, _ in some}))
             found.setdefault("beside the model", {}).setdefault(what, {})[name] = beside(says(judge, "engine"), says(judge, "model"))
         if what == "asks" and counts:
-            right = dict(says(judges["every"], "engine"))
+            right, earlier = (dict(says(judges["every"], whose)) for whose in ("engine", "before"))
     found["understood"] = spread(share([(n, right.get(n, 0.0)) for n in range(key["asked"])]), range(key["asked"])) if found["who counts"]["asks"] else None
     kinds = {k["question"]: k["kind"] for k in key["lines"] if k["kind"] != "web"}
+    if found["who counts"]["asks"] and (old := [q for q, kind in kinds.items() if kind in KINDS]) and any(k["whose"] == "before" for k in key["lines"]):  # only the kinds that it knew
+        for name, of in (("now", right.get), ("before", earlier.get), ("more often than before", lambda q, none: right.get(q, none) - earlier.get(q, none))):
+            found.setdefault("the kinds known before", {})[name] = spread(share([(q, of(q, 0.0)) for q in old]), old)
     found["by kind"] = {kind: {"answered": sum(q in right for q in mine), "understood": sum(right.get(q, 0.0) for q in mine), "of": len(mine)} for kind in KINDS | NEW if (mine := [q for q, x in kinds.items() if x == kind])}
     found["criteria"] = criteria(found)
     if out:
@@ -394,6 +402,8 @@ def criteria(found: dict) -> dict[str, dict]:
         "KO4 they say what was thought, no more than 0.10 behind the model": (near("same"), lambda x: x[0] > -0.10),
         "KO5 the answer to a question is told from one to another": (found["belongs"].get("engine", {}).get("all"), lambda x: x[1] > 0.5),
     }
+    if known := found.get("the kinds known before"):
+        asked["KO6 rightly understood more often than by the command before, of the kinds it knew"] = (known["more often than before"], lambda x: x[1] > 0.0)
     return {name: {"found": x, "met": None if x is None else met(x)} for name, (x, met) in asked.items()}
 
 
@@ -402,6 +412,8 @@ def shown(found: dict) -> None:
     print(f"{found['questions']} questions, {found['answered']:.2f} answered, rightly understood by all raters {said_(found['understood'])}")
     for kind, x in found["by kind"].items():
         print(f"  {kind:8} of {x['of']:3}: {x['answered']:3} answered, {x['understood']:4.0f} rightly understood")
+    for name, x in found.get("the kinds known before", {}).items():
+        print(f"  the kinds known before, {name}: {said_(x)}")
     for what in ASKED:
         print(what, "  read from", found["cuts"].get(what, "the difference between the two orders"))
         for whose, by in found[what].items():
@@ -423,6 +435,7 @@ def main_() -> int:
         for place in places:
             step.add_argument(place, type=Path)
     sub.choices["read"].add_argument("out", type=Path, nargs="?")
+    sub.choices["lists"].add_argument("--before", type=Path, help="what an earlier state of the command answered to the same questions")
     args = parser.parse_args()
     if args.what == "write":
         write(args.model, args.out, args.seed, args.each, NEW if args.new else KINDS)
@@ -433,7 +446,7 @@ def main_() -> int:
     elif args.what == "ask":
         ask(args.answers, args.folder)
     elif args.what == "lists":
-        lists(args.answers, args.folder, args.web)
+        lists(args.answers, args.folder, args.web, args.before)
     else:
         shown(read(args.folder, args.out))
     return 0

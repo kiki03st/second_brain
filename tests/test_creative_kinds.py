@@ -1342,6 +1342,14 @@ def test_every_further_answer_in_the_same_form_has_to_make_yet_more_sense(world,
     assert asked("a", "b", "c", "d", "e", "f") == 6 and asked(*"aaaaaa") == 3 and asked(*"aaaabb") == 5
 
 
+def test_what_goes_on_in_the_same_way_again_tires_sooner_than_what_begins_so(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {("nick", "sense"): {"": 1.1}, ("nick", "worth"): {"": 60.0}})  # all make sense by .75
+    words = ("howls", "whispers", "folds", "opens")
+    said = lambda ways, tails: len(phrases.imagine(world, "nick", [Made(word, way, (), 1.0, {phrases.TAIL + t: 1.0} if t else {}) for word, way, t in zip(words, ways, tails)], think.IDEAL["nick"], enough=4))
+    assert said(words, "abcd") == said(["one"] * 4, [""] * 4) == 4
+    assert said(words, "aaaa") == phrases.LEAST == 3  # who finds hardly anything still says the best three
+
+
 def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {})
     made_ = [Made("nobody would open umbrellas any more", "f", (), 1.0), Made("nobody would ride bicycles any more", "f", (), 1.0), Made("the moon would howl", "g", (), 1.0)]

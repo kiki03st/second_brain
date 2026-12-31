@@ -81,7 +81,7 @@ WHEN = re.compile(r"(?: (?:every|each|one|the next|last|this|that|all|the other|
 
 LOOSE = re.compile(  # who is laughed at does not laugh at: a deed of which what it is done to has been lost
     r"\b(?:of|for|from|at|with|about|upon|onto|into|to) (?:at|for|by|to|of|from|on|in|after|before|while|when|because)\b|\bby self\b"
-    r"|^(?!.*\b(?:somebody|people|friends?|partners?|things?|something) (?:else |new )?to \w+ ).* (?:of|for|from|at|about|with|upon|onto|into|to)$")
+    r"|^(?!.*\b(?:somebody|people|friends?|partners?|things?|something) (?:else |new )?to \w+ ).* (?:of|for|from|at|about|with|upon|onto|into|to)$|\bas (?:as\b|(?:fast|hard|much|many|long|soon|far|often|quickly|high|good)$)")
 
 
 def told(phrase: str) -> str:

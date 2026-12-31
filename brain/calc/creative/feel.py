@@ -16,13 +16,13 @@ from functools import lru_cache
 from itertools import combinations
 
 from brain.calc.creative import liken
-from brain.calc.creative.forms import does, doing
+from brain.calc.creative.forms import did, does, doing, done
 from brain.calc.creative.memory import Memory
-from brain.calc.creative.needed import of_sort
+from brain.calc.creative.needed import full, of_sort
 from brain.calc.creative.phrases import Made
 from brain.calc.creative.scene import Deed, grave, read, spoken
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
-from brain.calc.creative.stage import FEELING, HARM, NAMES, animals, cast, clean, known, more, named, noun, one, plain, root, some, tales
+from brain.calc.creative.stage import BODY, FEELING, HARM, NAMES, animals, cast, clean, countable, known, more, named, noun, one, plain, root, some, tales
 from brain.calc.creative.words import GRAMMAR, PERSONS, UNSAID, tokens
 
 SENTENCES, EVOKED = frames("feel_like"), frames("feel_evoke")
@@ -39,10 +39,15 @@ FEW_TOLD = 8.0  # what this many tell of a thing counts as much as what is told 
 WIDE = 40.0  # and this many of a verb, for one verb is said of many things
 SAID = 10.0  # a feeling that is named counts as if so many had told of it
 TAKING = frozenset(named("feel_taking"))  # who does that to what is yours takes it away
+FAULTS = frozenset(("forget", "break", "spill"))
 LEAST = 0.15  # a feeling is named that is at least so likely beside the likeliest
 FIRST = 10  # or that is one of so many likeliest
 SEEN = 4.3  # a thing so concrete can be seen
 ENOUGH = 8  # with so many deeds that can be shown the others are left out
+JUST = 12  # so many deeds after which one feels so are thought of
+RARE = 0.02  # how often a feeling is named at least, so that one that hardly anybody names is not taken for a sign of everything
+DEEDS = frozenset(named("feel_deeds"))
+UNCOUNTED = frozenset("school lunch breakfast dinner traffic sweat college".split())  # "finish school"
 APART = 0.62  # two feelings nearer to each other than that are one twice
 
 
@@ -102,6 +107,33 @@ def reactions(memory: Memory) -> dict[str, dict[str, float]]:
     return out
 
 
+@lru_cache(maxsize=1)
+def after(memory: Memory) -> dict[str, tuple[tuple[float, str], ...]]:
+    """What somebody has just done who feels so, by feeling: "miss a bus", disappointed. First what goes with this feeling more often than with others."""
+    told: dict[str, float] = {}
+    of: dict[str, dict[str, float]] = {}
+    for act, said, n in memory.db.execute("select a, b, w from deed where kind = 'feels'"):
+        if act.split()[0] in DEEDS and " " in act and "#" not in act:
+            name = SAME.get(said, said)
+            told[act] = told.get(act, 0.0) + n
+            if name in NOUN_OF and memory.ids.get(name) is not None:
+                of.setdefault(name, {})[act] = of.get(name, {}).get(act, 0.0) + n
+    out = {}
+    for name, acts in of.items():
+        most = [(n / (told[act] + FEW_TOLD / 2) / (common(memory)[name] + RARE), of_one(memory, full(memory, act))) for act, n in acts.items()]
+        out[name] = tuple(sorted(((w, act) for w, act in most if to_be_seen(memory, act)), key=lambda x: (-x[0], x[1]))[:JUST])
+    return out
+
+
+def of_one(memory: Memory, act: str) -> str:
+    """One egg is found, not egg. What is done to one's own body stays out: that is hurt."""
+    verb, _, what = act.partition(" ")
+    i = noun(memory, what) if " " not in what else None
+    if i is None or memory.texts[i] != what:
+        return act
+    return "" if memory.cat[i] == BODY else f"{verb} {one(memory, i)}" if countable(memory, i) == "one" and what not in UNCOUNTED else act
+
+
 def told_in(memory: Memory, text: str) -> dict[str, float]:
     """The feelings that are named in so many words: a stressful day, an exciting trip."""
     out: dict[str, float] = {}
@@ -119,12 +151,12 @@ def apiece(memory: Memory, sort: str) -> dict[str, float]:
     return {name: 5 * SAID * p / sum(of.values()) for name, p in of.items()}
 
 
-def signs(memory: Memory, text: str) -> list[dict[str, float]]:
+def signs(memory: Memory, text: str, mine: bool = True) -> list[dict[str, float]]:
     """What sort of thing happens, whatever it happens to: something is lost, won, over, new, in the way, a danger, one's own fault. The signs of
-    each and what one feels then are lists by hand (`feel_signs` and `feel_of`)."""
+    each and what one feels then are lists by hand (`feel_signs` and `feel_of`). Where the fault is not `mine` somebody else is to blame."""
     words = " ".join(memory.texts[v] if (v := root(memory, w)) is not None and memory.noun[v] < 0.7 else w for w in spoken(text))
     plain_ = " ".join(spoken(text))
-    return [apiece(memory, sort) for sort, told in NAMES["feel_signs"].items() if any(f" {cue.replace('_', ' ')} " in f" {said} " for cue in told.split() for said in (words, plain_))]
+    return [apiece(memory, "taken" if sort == "fault" and not mine else sort) for sort, told in NAMES["feel_signs"].items() if any(f" {cue.replace('_', ' ')} " in f" {said} " for cue in told.split() for said in (words, plain_))]
 
 
 @lru_cache(maxsize=64)
@@ -160,7 +192,8 @@ def felt(memory: Memory, text: str) -> dict[str, float]:
         found.append((1.5, apiece(memory, "grave")))
     elif scene.missing:
         found.append((1.0, apiece(memory, "lost")))
-    found += [(1.0, of) for of in signs(memory, text[last:])] + [(0.4, of) for of in signs(memory, text[:last])]
+    mine = any(d.you for d in scene.deeds if d.verb in FAULTS) or all(d.you or d.verb not in FAULTS for d in scene.deeds)
+    found += [(1.0, of) for of in signs(memory, text[last:], mine)] + [(0.4, of) for of in signs(memory, text[:last], mine)]
     found.append((0.6, told_in(memory, text[last:])))
     done_to = {d.what for d in scene.deeds}
     found += [(0.2 if i in done_to else 0.3, shares(memory, "felt", memory.texts[i])) for i in dict.fromkeys((*scene.things, *scene.missing))]
@@ -203,13 +236,17 @@ def trio(memory: Memory, text: str, rng: random.Random) -> list[Made]:
 
 
 def sentence(memory: Memory, text: str, rng: random.Random) -> list[Made]:
-    """What it is like, said in an image."""
+    """What it is like, said in an image, or by who has just done what one feels so after."""
     got = felt(memory, text)
+    somebody = [*some(rng, cast(memory), 16), *some(rng, animals(memory), 12), *some(rng, tales(memory), 8)]
     out: list[Made] = []
     for name in sorted(got, key=lambda n: (-got[n], n))[:5]:
         x = memory.ids.get(NOUN_OF[name], memory.ids[name])
         fills = [Fill(one(memory, i), (i,), {"image": w}) for w, i in images(memory, x)[:FEW]]
-        pools = {"feeling": [Fill(NOUN_OF[name], (x,), {"sure": min(1.0, got[name])})], "felt": [Fill(name, (x,), {"sure": min(1.0, got[name])})], "image": fills, "body": listed(memory, "feel_body"), "who": listed(memory, "feel_who")}
+        sure = {"sure": min(1.0, got[name])}
+        pools = {"feeling": [Fill(NOUN_OF[name], (x,), sure)], "felt": [Fill(name, (x,), sure)], "image": fills, "body": listed(memory, "feel_body"),
+                 "who": [Fill(one_, meant(memory, one_), sure) for one_, of in NAMES["feel_as"].items() if name in of.split()],
+                 "a_who": [Fill(one(memory, i), (i,)) for i in somebody], "done": [Fill(done(act), meant(memory, act), sure) for _, act in after(memory).get(name, ())]}
         filled([f for f in SENTENCES if f[0] in GENTLE] if grave(text) else SENTENCES, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 3)
     return out
 
@@ -251,6 +288,6 @@ def evoke(memory: Memory, text: str, rng: random.Random) -> list[Made]:
     deeds = [Fill(act, meant(memory, act), {"sure": n / top}) for act, n in (seen if len(seen) >= ENOUGH else told).items() if "somebody" not in act and " " in act]
     who = [*some(rng, cast(memory), 20), *some(rng, animals(memory), 10), *some(rng, tales(memory), 6)]
     pools = {"do": deeds, "does": [Fill(does(f.said), f.parts, f.clues) for f in deeds], "doing": [Fill(f"{doing(f.said.split()[0])} {f.said.partition(' ')[2]}", f.parts, f.clues) for f in deeds],
-             "a_who": [Fill(one(memory, i), (i,)) for i in who], "another": [Fill(one(memory, i), (i,)) for i in who], "whos": [Fill(more(memory, i), (i,)) for i in who], "where": listed(memory, "feel_where")}
+             "did": [Fill(did(f.said), f.parts, f.clues) for f in deeds], "a_who": [Fill(one(memory, i), (i,)) for i in who], "another": [Fill(one(memory, i), (i,)) for i in who], "whos": [Fill(more(memory, i), (i,)) for i in who], "where": listed(memory, "feel_where")}
     filled(EVOKED, rng, pools, lambda way, said, parts, strong, **clues: out.append(Made(clean(said), way, tuple(parts), strong, clues)), 8)
     return out

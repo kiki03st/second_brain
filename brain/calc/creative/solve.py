@@ -6,9 +6,13 @@ things are there for. What is missing is stood in for, borrowed, swapped or made
 to it, by an animal that is trained for it, or for a reward. Who makes trouble is asked over, written to, bet with, joined or swapped places
 with, and what went wrong is passed off as art. These frames are by hand (source: design), in the tables `solve_` of `stage.toml`. Where
 others are to be brought to do something it is a purpose, and what serves one is thought of in `improve.py`.
+
+Where people do not get on, where somebody has to decide and where something is the matter with a whole house, what helps does not hang on what it
+is about: to listen, to write it down, to try it for two weeks. A long story is mostly of that sort, and who does what in it is easily mistaken.
 """
 
 import random
+import re
 from collections.abc import Callable
 from functools import lru_cache
 
@@ -16,17 +20,22 @@ from brain.calc.creative import improve, needed, uses
 from brain.calc.creative.forms import did, does, doing
 from brain.calc.creative.memory import Memory
 from brain.calc.creative.phrases import Made
-from brain.calc.creative.scene import Deed, Scene, read, unknown
+from brain.calc.creative.scene import FOLK, Deed, Scene, read, unknown
 from brain.calc.creative.slots import Fill, filled, frames, listed, meant
 from brain.calc.creative.stage import ARTIFACT, BODY, BUILT, PLACE, animals, big, clean, countable, far, known, more, named, one, plain, some, tied, workers
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import PERSONS, UNSAID, tokens
 
-FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "comfort", "lost", "crowd", "mishap", "any")}
+FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "comfort", "lost", "crowd", "mishap", "any", "between", "decide", "house")}
+UNDECIDED = re.compile(r"\b(?:not|n't|cannot) (?:(?:quite|really|yet) )?(?:know|sure|decide|certain)\b|\bunsure\b|\btorn\b|\bon (?:the )?one hand\b|\bha(?:ve|s) to (?:choose|decide)\b", re.I)
+WHOSE = re.compile(r"\b(?:your|my|our) ([a-z]+)'s (?=[a-z])", re.I)  # whose dog barks all day
+HOUSES = frozenset(named("solve_houses"))
+MAIN = 4  # who is told of so often in a story is what it is about, and not the house
+MATTERS = 0.5  # in a long story only what so many feel bad about is the trouble, and only if the one does it who is told of most
 GONE = frozenset(("lose", "forget", "miss"))  # it is somewhere else now
 MISHAPS, DESIGNS = frozenset(named("mishaps")), frozenset(named("solve_designs"))
 OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself": "themselves", "herself": "themselves", "itself": "themselves"}  # nobody is told whether somebody is a he or a she
-BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting"))
+BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting")) | frozenset(named("solve_bad"))
 FEW_TOLD = 2.0  # what so many tell of a deed counts as much as what is told of any
 ABLE = 0.12  # whose trade is no nearer to it has nothing to do with it
 GOALS = 2  # so many of what is wanted are seen to: what is asked for, and what to do about what stands in the way
@@ -65,7 +74,8 @@ def bad(memory: Memory, d: Deed) -> float:
 
 def who_troubles(memory: Memory, scene: Scene) -> tuple[str, Deed] | None:
     """Who else in it does something, and what: what others feel bad about first of all, and what they do again and again before what they did once."""
-    done = sorted((d for d in scene.deeds if not d.you), key=lambda d: (-round(bad(memory, d) + 0.3 * d.often, 1), d.what is None))
+    main = scene.people[0][0] if scene.story and scene.people else ""
+    done = sorted((d for d in scene.deeds if not d.you and (not scene.story or d.who == main and bad(memory, d) >= MATTERS)), key=lambda d: (-round(bad(memory, d) + 0.3 * d.often, 1), d.what is None))
     return (done[0].who or scene.people[0][0], done[0]) if scene.people and done else None
 
 
@@ -114,7 +124,7 @@ def towards(memory: Memory, scene: Scene, goal: str, put: Callable[..., None], r
             put("do first", " ".join({"their": "your", "themselves": "yourself", "they": "you"}.get(w, w) for w in b.act.split()) + " first", meant(memory, b.act), 0.2 + 0.6 * b.sure, **b.clues)
     trades = [(Fill(one(memory, w), (w,), {"able": s}), Fill(more(memory, w), (w,), {"able": s})) for s, w in able(memory, about)]
     beasts = [(Fill(one(memory, b), (b,), tie), Fill(more(memory, b), (b,), tie)) for b in some(rng, animals(memory), 40) for tie in ({"tie": max((tied(memory, b, a) for a in about), default=0.0)},)]
-    pools = {"do": [Fill(goal, about[:2])], "does": [Fill(does(goal), about[:2])], "doing": [Fill(f"{doing(first)} {rest}".strip(), about[:2])], "trade": [a for a, _ in trades], "trades": [b for _, b in trades],
+    pools = {"do": [Fill(goal, about[:2])], "does": [Fill(does(goal), about[:2])], "did": [Fill(did(goal), about[:2])], "doing": [Fill(f"{doing(first)} {rest}".strip(), about[:2])], "trade": [a for a, _ in trades], "trades": [b for _, b in trades],
              "beast": [a for a, _ in beasts], "beasts": [b for _, b in beasts], "treat": listed(memory, "solve_treats"), "good": [Fill(one(memory, i), (i,)) for i in known(memory, named("solve_gifts"))]}
     filled(FRAMES["goal"], rng, pools, put, 4)
 
@@ -124,6 +134,8 @@ def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
     if (trouble := who_troubles(memory, scene)) is None:
         return
     who, d = trouble
+    if scene.story and d.verb in MISHAPS:
+        return
     said = theirs(d.said)
     rest = said.partition(" ")[2]
     about = tuple(i for i in (memory.ids.get(d.verb), d.what) if i is not None)
@@ -132,6 +144,7 @@ def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
              "doing": [Fill(f"{doing(d.verb)} {rest}".strip(), about)], "treat": listed(memory, "solve_treats"), "chore": listed(memory, "solve_chores"),
              "being": [Fill(one(memory, i), (i,), {"far": far(memory, i, about)}) for i in known(memory, named("beings"))],
              "gift": [Fill(one(memory, i), (i,), {"near": max((memory.near(i, a) for a in about), default=0.0)}) for i in known(memory, named("solve_gifts"))]}
+    pools["trade"] = [Fill(one(memory, w), (w,), {"able": s}) for s, w in able(memory, about)]
     if d.what is not None and (d.verb not in MISHAPS or memory.cat[d.what] != BODY and countable(memory, d.what) == "one"):  # nobody makes a new arm or a new coffee
         pools |= {"thing": [Fill(memory.texts[d.what], (d.what,))], "things": [Fill(more(memory, d.what), (d.what,))],
                   "another": [Fill(one(memory, i), (i,), {"sure": sure, "near": max(0.0, memory.near(i, d.what))}) for sure, i in needed.stand_ins(memory, d.what)[:4]]}
@@ -139,6 +152,22 @@ def by_people(memory: Memory, scene: Scene, put: Callable[..., None], rng: rando
         filled((*FRAMES["comfort"], *(FRAMES["lost"] if d.verb in GONE else ())), rng, pools, put)
     else:
         filled(FRAMES["people"], rng, pools, put)
+
+
+def by_talk(memory: Memory, scene: Scene, text: str, put: Callable[..., None], rng: random.Random) -> None:
+    """What helps between people, whoever has to decide and a house of many, whatever it is about."""
+    trouble = who_troubles(memory, scene)
+    if scene.story:
+        names = [name for name, i in scene.people if i is None] or [name for name, i in scene.people if i is not None and more(memory, i).split()[-1] != name.split()[-1]][:1]
+    else:
+        names = [trouble[0]] if trouble and trouble[1].verb not in MISHAPS else [f"your {m[1].lower()}" for m in WHOSE.finditer(text) if m[1].lower() in FOLK][:1]
+        names = names or [name for name, _ in scene.people if any(g.startswith(f"get {name} to ") for g in scene.goals)][:1]  # who never does what they should
+    filled(FRAMES["between"], rng, {"who": [Fill(name) for name in names[:2]]}, put, 2)
+    if scene.story or UNDECIDED.search(text):
+        filled(FRAMES["decide"], rng, {}, put)
+    main = scene.people[0][0].split()[-1] if scene.people else ""
+    if (scene.story and tokens(text).count(main.lower()) < MAIN or not scene.story and not trouble) and HOUSES & set(tokens(text)):
+        filled(FRAMES["house"], rng, {}, put)
 
 
 def by_crowd(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
@@ -175,19 +204,21 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         return out
 
     def put(way: str, said: str, parts, strong: float, **clues: float) -> None:
-        out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues))
+        out.append(Made(clean(said), way, tuple(parts), max(1e-6, strong), clues | {"story": 1.0} if scene.story else clues))
 
-    if move := next((g for g in scene.goals if scene.for_all or g.split()[0] in improve.MOVERS | BARS or g.startswith("get rid of")), ""):
+    if (scene.for_all or not scene.story) and (move := next((g for g in scene.goals if scene.for_all or g.split()[0] in improve.MOVERS | BARS or g.startswith("get rid of")), "")):
         out += [m for m in improve.made(memory, move, rng) if scene.for_all or m.way.removeprefix("goal ") in DESIGNS]
     if scene.for_all:
         by_crowd(memory, scene, put, rng)
         return out
-    by_what_people_do(memory, scene, put)
-    by_missing(memory, scene, put, rng)
-    by_goal(memory, scene, put, rng)
+    if not scene.story:  # what is wanted and missing in a long one is easily mistaken
+        by_what_people_do(memory, scene, put)
+        by_missing(memory, scene, put, rng)
+        by_goal(memory, scene, put, rng)
+        by_mishap(memory, scene, put, rng)
     by_people(memory, scene, put, rng)
-    by_mishap(memory, scene, put, rng)
-    about = [i for i in (*scene.things, *scene.missing) if plain(memory, i) and memory.texts[i] not in UNSAID]
+    by_talk(memory, scene, text, put, rng)
+    about = [i for i in (*scene.things, *scene.missing) if not scene.story and plain(memory, i) and memory.texts[i] not in UNSAID]
     pools = {"thing": [Fill(memory.texts[i], (i,)) for i in about], "things": [Fill(more(memory, i), (i,)) for i in about], "game": listed(memory, "solve_games"), "treat": listed(memory, "solve_treats")}
     filled(FRAMES["any"], rng, pools, put, 2)
     return out

@@ -42,7 +42,7 @@ from brain.calc.creative.words import GRAMMAR, LISTS
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY = ROOT / ".cache" / "creative" / "memory.sqlite"
 OUT = LISTS / "frames.tsv"
-MARKS = ("# Learned from what small language models said of phrases the engine had made: Gemma 4 E4B, Ministral 3 8B, SmolLM3 3B, Qwen3 8B, Granite 4.2 8B and Ocsai 2,\n"
+MARKS = ("# Learned from what small language models said of phrases the engine had made: Gemma 4 E4B, Ministral 3 8B, SmolLM3 3B, Qwen3 8B, Granite 4.2 8B, OLMo 3 7B and Ocsai 2,\n"
          "# published under the Apache License 2.0, and Phi-4-mini, published under the MIT license. Made by tools/learn_frames.py.\n")
 NOTICE = "# How much every clue of a phrase and its frame speak for its sense and its worth: kind, what, clue, weight.\n" + MARKS
 TASTES = ("# How much every direction of meaning speaks for the sense and the worth of a phrase whose words lie in it, and at the end where purposes lie and in what directions\n"
@@ -66,6 +66,7 @@ CUT = {  # from which mark on a yes counts as one, where not at even odds: who f
     "phi": {"so": 2.3, "next": 4.6, "improve": 4.2, "story": 2.4, "poem": 3.5},
     "qwen3": {"whatif": 11.5, "feelings": 11.9, "title": 9.7, "feels": 4.5, "nick": None},
     "granite": {"feelings": 9.2, "feeling": -5.3},
+    "olmo": {"feelings": None},
 }
 PEOPLE = {  # what a judge of originality gives people's own answers to such questions on the mean: a phrase is original that is more so than those
     "published": {"so": 3.06, "next": 2.93, "whatif": 1.6, "ask": 2.36, "why": 2.33, "improve": 2.23, "poem": 2.48, "story": 2.89,
@@ -127,7 +128,13 @@ CUES = {
         Your best friend borrows money and never pays it back.; You have to give a speech tomorrow, but you lost your voice.; Your little brother is afraid of the dark and comes into your bed every night.;
         You want to move a piano to the third floor, but there is no elevator.; Your boss calls you every weekend.; Your coworker eats your lunch out of the refrigerator in the office.;
         You want to learn to play the guitar, but you have no time.; Two of your friends had a fight and both want to come to your birthday party.; Your suitcase is too heavy for the airplane.;
-        You promised to water the plants of the neighbors and forgot it. Now they are dry.; You are in a tent and it is full of ants.; Your son does not want to eat vegetables.; Your car is stuck in the mud and you have to be at work in an hour.; The lid of the jar does not come off.; Your phone is almost empty and you have to call your mother.; The key broke off in the lock.""",
+        You promised to water the plants of the neighbors and forgot it. Now they are dry.; You are in a tent and it is full of ants.; Your son does not want to eat vegetables.; Your car is stuck in the mud and you have to be at work in an hour.; The lid of the jar does not come off.; Your phone is almost empty and you have to call your mother.; The key broke off in the lock.; You cannot decide whether to keep your old car or to buy a bicycle instead.;
+        Nobody in your team talks to the others any more.; The employees of a small factory come late every Monday.;
+        You share a flat with Tom, an old friend from school. Tom works at night and sleeps during the day. Since last month his band has been practicing in the kitchen on your only free evening. The landlord has complained twice, and the neighbors do not greet you any more. Tom says that the band is all he has. You like Tom, but you also need some quiet before your exams. You do not know what to do.;
+        Maria has worked in a small bakery for six years. The owner is old and has promised Maria that she can take over the shop one day. Now the nephew of the owner has come back from abroad. He wants to turn the bakery into a coffee bar, and the owner likes the idea. Maria could begin at a big hotel, which pays more, but there she would never bake her own bread. She has to give an answer by Monday and is not sure what to do.;
+        The swimming club of a small town has lost half of its members in three years. The pool is old and cold, and the coach, Mrs. Keller, refuses to change the hours. The young people go to the new gym instead. The club has no money for repairs, and the mayor wants to close the pool. The board of the club does not know what to do.;
+        You and your sister Anna have been left a house by a lake. Anna wants to sell it, because she needs the money. You spent every summer of your childhood there and would like to keep it. The roof leaks, and the repairs would cost more than you earn in a year. Your parents say that the two of you should settle it. Whenever you talk about it, Anna leaves the room. You do not know what to do.;
+        A theater group has been rehearsing a play for half a year. Two weeks before the first night Paul, who plays the king, forgets his lines again and again. Paul says that he is fine, but he looks tired and comes late. The other actors are angry, and one of them has threatened to leave. The director is an old friend of Paul and does not want to hurt him. The posters hang all over the town. The director is not sure what to do.""",
     "combine": """crack a nut;catch a butterfly;water a plant during the vacation;keep soup warm;carry a cat to the doctor;dry wet shoes;clean a chimney;wake somebody up;mark a trail in the forest;play music at a party;
         protect a tent from the rain;hang up a picture;send a secret message;entertain a baby;light a dark room;cool a drink;scare a bear;cross a small river""",
     "title": """An old fisherman finds a bottle with a letter in it. He sails across the sea to find the girl who wrote it.; A baker gives bread to a hungry dog every morning. One day the dog saves the bakery from a fire.;
@@ -136,10 +143,11 @@ CUES = {
         The snow does not melt in one village. The children are happy, the farmers are not.; A nurse learns to dance at sixty. She wins a contest and gives the prize away.;
         A boy plants a button in the garden. In spring a shirt grows there.; A train stops in the middle of the desert and the passengers begin to build a town.;
         An actor forgets his text on the stage and tells the story of his life instead.; A clockmaker builds a clock that runs backwards. People wait in line to be young again.""",
-    "research": """You come to a town where all the clocks are wrong.; You find a cave full of old paintings.; Scientists have built a machine that can smell.; You discover a forest in which no bird sings.;
+    "research": """You come to a town where all the clocks are wrong.; You find a cave full of old paintings.; Scientists have built a machine that can smell.; You find a valley in which no flower blooms.; You meet children who have never seen snow.; You find an old clock that runs backwards.; You find a boat in the middle of the desert.; You study a bridge that hums in the wind.; Somebody gives you a stone that glows in the dark.; You find a piano on the top of a mountain.; You come to a city where nobody owns a key.; There is a street where no dog ever barks.; You find a tower that has no door.; You discover a forest in which no bird sings.;
         You meet a family that has lived on a ship for a hundred years.; There is a village on a mountain where nobody ever laughs.; You find an old library under the desert.; A new animal has been found under the city.;
         You visit a school where the children teach the teachers.; There is a town in which it has not rained for fifty years.; You get to know people who live in trees.; You may spend a night alone in a museum.;
-        A volcano has come up in the middle of a lake.; You come to a castle where nobody sleeps.; You notice that the birds in your garden sing at night.; All the trees on the hill grow in the same direction.; You find a stone that floats on water.""",
+        A volcano has come up in the middle of a lake.; You come to a castle where nobody sleeps.; You notice that the birds in your garden sing at night.; All the trees on the hill grow in the same direction.; You find a stone that floats on water.; You land on a moon with two suns in the sky.;
+        You find a lake under the ice.; You come to a swamp that hums.; You find a garden behind a waterfall.; You walk through a canyon in which it is never quiet.""",
     "experiment": """You think that cows give more milk when they hear music.; You think that people are more honest in the dark.; You believe that dogs know when their owner is coming home.;
         You think that children learn better when they stand.; You suspect that the coffee at work makes people nervous.; You think that plants grow faster when somebody talks to them.; You believe that red cars drive faster.;
         You think that bread keeps longer in a wooden box.; You think that old people sleep less when the moon is full.; You suspect that your neighbor is a spy.;

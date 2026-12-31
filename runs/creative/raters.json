@@ -40,5 +40,19 @@
    0.1039,
    0.2525
   ]
+ },
+ "GLM-4-9B-0414-Q4_K_M": {
+  "things": 1005,
+  "says yes to": 0.0,
+  "goes with people's marks for use": [
+   0.2161,
+   0.1614,
+   0.2666
+  ],
+  "the engine does": [
+   0.2129,
+   0.1413,
+   0.2746
+  ]
  }
 }
