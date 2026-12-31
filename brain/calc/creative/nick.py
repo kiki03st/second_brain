@@ -1,4 +1,4 @@
-"""A nickname for a thing: "milk" … "moustache maker", "a meadow" … "cow buffet", "a bed" … "Sir Creaks-a-lot".
+"""A nickname for a thing: "milk" … "moustache maker", "snow" … "mountain blanket", "a bed" … "Sir Creaks-a-lot".
 
 It is made of two words. The first says whose it is, what is in it or on it, what it is made of or how it is, the second what it looks like,
 what it is likened to or what somebody may do with what is in it. Both come from memory. Or the thing gets a title, as people give one to a

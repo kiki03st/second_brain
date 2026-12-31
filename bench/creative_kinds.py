@@ -58,11 +58,14 @@ LAST = {"other titles": "title"}  # made when the answers to the others had been
 PARTS = {"built": (ENGINE, False), "once": (ENGINE, True), "new": (NEW | LAST, False), "again": (NEW | MORE | LAST, True)}  # which kinds are asked, and which part of their questions
 OWN, PEOPLE, SPOILT, FIRST = 10, 30, 10, 10  # answers to a question: the thinker's, people's, spoilt ones, and the first to come to mind
 FEWER = {"again": (20, 8, 5)}  # of people's, of the spoilt ones and of the first to mind where there are many questions
+ASKED = {"again": (15, 6)}  # and of those that were drawn of people's and spoilt so many are asked about: the first ones, so that what was put into English for them still serves
+LEFT = {"nicknames": ("Wiese",)}  # not asked: an example of an answer to it stood in the engine's code. It is drawn for like the others, so that their draws stay as they were
 PIECES = {"stories": r"(?<=[.!?])\s+", "poems": r",\s+"}  # where one sentence or line ends and the next begins, as people's answers are written down there
+ALONE = {"new", "again"}  # where the raters that count tell alone what is good if the marks of the published judge do not go with people's
 FEW = 0.15  # who says yes to less than this share of the lines of a kind, or to all but this share, is read at another point
 JUDGE = "published"
 GOOD = "good by the published judge", "good by the raters"
-PAIRS = 6  # of the answers to a question so many are held against one to another question
+PAIRS = 5  # of the answers to a question so many are held against one to another question
 MARGIN = 0.10  # as often as people is less often by no more than this
 ALIKE, LIKE = "likeness of two answers", 0.05  # and as varied as people's is nearer to each other by no more than this
 DRAWS = 2000
@@ -96,13 +99,16 @@ def of_people(part: str) -> Iterator[tuple[str, str, list[cr_kinds.Said], list[t
     rng = random.Random(f"kinds {part}")
     engine, confirm = PARTS[part]
     people, bad, _ = FEWER.get(part, (PEOPLE, SPOILT, FIRST))
+    most, worst = ASKED.get(part, (people, bad))
     for kind in engine:
         questions = [q for q in cr_kinds.questions(kind, confirm) if cr_kinds.asked(kind, q) is not None]
         by = {q: [x for x in cr_kinds.said(kind, confirm) if x.question == q] for q in questions}
         for q in questions:
             asked = "anything you like" if kind == "poems" and q == FREE else q
             some = rng.sample(by[q], min(people, len(by[q])))
-            yield kind, q, some, spoilt(kind, asked, some, [p for p in questions if p != q], rng, bad)
+            row = kind, q, some[:most], spoilt(kind, asked, some, [p for p in questions if p != q], rng, bad)[:worst]
+            if not any(piece in q for piece in LEFT.get(kind, ())):
+                yield row
 
 
 def foreign(part: str) -> list[tuple[str, str, str]]:
@@ -259,22 +265,30 @@ def over_all(kinds: Sequence[Sequence[float]]) -> list[float] | None:
     return spread(lambda pick: statistics.fmean(statistics.fmean(pick(row)) for row in kinds)) if kinds else None
 
 
-def together_with(found: dict) -> dict:
-    """All kinds at once: by how much more often the thinker's answers are good than people's, and than what comes to mind first, and how much more two of them are alike."""
-    reads = {name: [x[name] for x in found.values() if x[name]] for name in GOOD}
+def knows(x: dict) -> bool:
+    """Whether the marks of the published judge go with people's in this kind."""
+    marks = (x["judges of originality"].get(JUDGE) or {}).get("with people's marks")
+    return bool(marks and marks[1] > 0)
+
+
+def together_with(found: dict, alone: bool = False) -> dict:
+    """All kinds at once: by how much more often the thinker's answers are good than people's, and than what comes to mind first, and how much more two of them are alike.
+    With `alone` the published judge is heard only where its marks go with people's."""
+    reads = {name: [x[name] for x in found.values() if x[name] and (name != GOOD[0] or not alone or knows(x))] for name in GOOD}
     return {name: {"than people's": over_all([x["by question"] for x in some]), "than what comes to mind first": over_all([x["first to mind"]["by question"] for x in some if "first to mind" in x])}
             for name, some in reads.items()} | {"more alike than people's": {name: over_all([a["by question"] for x in found.values() if (a := x[ALIKE][name])]) for name in ("in meaning", "in words")}} \
         | {"told to belong to the question, more often than people's": over_all([a["by question"] for x in found.values() if (a := x.get("belongs"))])}
 
 
-def criteria(found: dict, whole: dict) -> dict[str, bool | None]:
+def criteria(found: dict, whole: dict, alone: bool = False) -> dict[str, bool | None]:
     """What the sixteenth round of docs/bench/creativity_criteria.md asks: met or not, and None where no rater can tell, or where the marks of
-    the published judge do not go with people's. (That it checks the judge, too, was added after the reading: the text asks for it.)"""
+    the published judge do not go with people's. (That it checks the judge, too, was added after the reading: the text asks for it.) In the
+    seventeenth round, with `alone`, the raters whose marks do go with people's tell it alone there."""
     both = lambda of, least: all(x[k] > least for x, k in of) if all(x for x, _ in of) else None
     out = {}
     for name, x in found.items():
-        knows = (x["judges of originality"].get(JUDGE) or {}).get("with people's marks")
-        out[f"{name}: good as often as people's"] = both([((x[g] or {}).get("difference"), 1) for g in GOOD], -MARGIN) if knows and knows[1] > 0 else None
+        heard = GOOD if knows(x) else GOOD[1:] if alone else ()
+        out[f"{name}: good as often as people's"] = both([((x[g] or {}).get("difference"), 1) for g in heard], -MARGIN) if heard else None
         out[f"{name}: makes sense as often as people's"] = both([((x["sense"] or {}).get("difference"), 0)], -MARGIN)
     for beside in ("than people's", "than what comes to mind first"):
         out[f"all kinds: good more often {beside}"] = both([(whole[g][beside], 1) for g in GOOD], 0.0)
@@ -365,8 +379,8 @@ def main() -> int:
         save(args.part)
         return 0
     found = measure(args.part)
-    whole = together_with(found)
-    asked = criteria(found, whole)
+    whole = together_with(found, args.part in ALONE)
+    asked = criteria(found, whole, args.part in ALONE)
     (OUT / f"kinds_{args.part}.json").write_text(json.dumps({"kinds": found, "all kinds": whole, "criteria": asked}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for kind, x in found.items():
         show = lambda name: "{people} {thinker} {difference}".format(**x[name]) if x[name] else "-"

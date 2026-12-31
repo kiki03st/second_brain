@@ -152,6 +152,12 @@ def test_a_question_of_another_language_is_asked_in_english_or_not_at_all(abroad
     assert [q for _, q, _, _ in creative_kinds.of_people("all")] == ["Hemd", "Milch"]
 
 
+def test_a_question_that_is_left_out_changes_nothing_for_the_others(abroad, monkeypatch):
+    before = list(creative_kinds.of_people("all"))
+    monkeypatch.setattr(creative_kinds, "LEFT", {"nicknames": ("Hemd",)})
+    assert list(creative_kinds.of_people("all")) == [row for row in before if row[1] != "Hemd"] != []
+
+
 def test_what_is_not_in_english_yet_is_translated_once_and_goes_on_where_it_stopped(abroad, monkeypatch, capsys):
     some, asked = creative_kinds.foreign("all"), []
     assert len(some) == 60 and all(answer.startswith(question) for _, question, answer in some)  # thirty of each, and none again where it stands spoilt
@@ -325,6 +331,9 @@ def test_a_criterion_is_met_only_when_both_readings_say_so():
         assert creative_kinds.criteria(found, whole)["so: good as often as people's"] is told
     found["so"]["judges of originality"] = {creative_kinds.JUDGE: {"with people's marks": None}}
     assert creative_kinds.criteria(found, whole)["so: good as often as people's"] is None
+    alone = creative_kinds.criteria(found, whole, alone=True)  # and there the raters whose marks do go with people's tell it alone
+    assert alone["so: good as often as people's"] is True and alone["poems: good as often as people's"] is None and alone["why: good as often as people's"] is False
+    assert creative_kinds.together_with(found | {"so": found["so"] | {"good by the published judge": good(0.9) | {"by question": [0.9]}}}, alone=True)["good by the published judge"]["than people's"] == [0.1, 0.1, 0.1]
     name = "all kinds: one can tell as often as with people's which question an answer belongs to"
     assert name not in creative_kinds.criteria(found, whole) and creative_kinds.criteria(found, whole | {"told to belong to the question, more often than people's": [-0.05, -0.09, 0.0]})[name]
     assert not creative_kinds.criteria(found, whole | {"told to belong to the question, more often than people's": [-0.05, -0.11, 0.0]})[name]
