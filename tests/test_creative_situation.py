@@ -189,6 +189,24 @@ def test_it_is_told_of_the_one_that_did_it(memory, said, english):
 
 
 @pytest.mark.parametrize("said, english", [
+    ("왕이 성에서 낡은 우산을 발견했다.", "The king found the old umbrella in the castle."), ("왕이 성에서 우산을 발견했다.", "The king found the umbrella in the castle."),
+    ("왕이 성에서 우는 고양이를 발견했다.", "The king found a cat that cries in the castle."), ("성에서 태어난 고양이가 우산을 발견했다.", "A cat that is born in the castle found the umbrella."),
+    ("왕이 바람 부는 성에서 우산을 잃어버렸다.", "The king lost the umbrella in the windy castle."),
+    ("왕이 텅 빈 하늘을 보았다.", "The king looked at the empty sky."), ("낡은 하늘이 떨어졌다.", "The old sky fell."),
+])
+def test_where_it_happened_is_told_apart_from_what_the_thing_is_like(memory, said, english):
+    assert (got := situation.read(memory, "title", said)) and got.text == english
+    assert not any(called.startswith("성에서 ") for called in got.own.things.values() if "태어난" not in called)
+
+
+@pytest.mark.parametrize("said, english", [
+    ("성에 우산이 많아.", "There are a lot of umbrellas in the castle."), ("침대에 빈 찻주전자가 많아.", "There are a lot of empty teapots on your bed."), ("우산에서 냄새가 나.", "There is bad smells in your umbrella."),
+])
+def test_what_a_place_is_full_of(memory, said, english):
+    assert (got := situation.read(memory, "solve", said)) and got.text == english
+
+
+@pytest.mark.parametrize("said, english", [
     ("왕과 성에 갔을 때 우산이 망가졌어", "You went to the castle with the king. Your umbrella broke."), ("비가 오는 바람에 우산을 잃어버렸어", "It rained. You lost your umbrella."),
     ("성에 가기로 했어", "You decided to go to the castle."), ("우산을 고르기가 어려워", "You have a hard time choosing your umbrella."), ("왕을 만난 적 있어", "You met the king."),
     ("침대가 커서 자꾸 흘러내려", "Your bed is big. Your bed slips down."), ("우산을 사기 전에 비가 왔어", "It rained before buying umbrellas."),

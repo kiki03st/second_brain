@@ -353,6 +353,8 @@ def name(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
     phrase = lowered(phrase)
     if BEFORE.fullmatch(f"{phrase} ") or phrase in NO_NAME:  # "the", of nothing
         return None
+    if phrase in own.things and BEFORE.match(phrase):  # another one than the one that is told of
+        return Word(own.things[phrase], alive=living(memory, BEFORE.sub("", phrase)), beast=beastly(memory, BEFORE.sub("", phrase)))
     if phrase in names and phrase not in own.things:
         return Word(names[phrase], alive=living(memory, phrase), beast=beastly(memory, phrase))
     if m := EVERY.fullmatch(phrase):  # "every train", "one of the benches"
@@ -370,12 +372,17 @@ def name(memory: Memory, phrase: str, own: Own = NONE) -> Word | None:
         return Word(own.things[bare], many=bare.endswith(("s", "people", "children")), alive=bare == "they" or living(memory, bare), beast=beastly(memory, bare))
     if bare in names:
         return Word(names[bare], alive=living(memory, bare), beast=beastly(memory, bare))
+    if " of " in bare and (ko := fixed("phrases").get(re.escape(bare))):  # "a piece of cake"
+        return Word(ko)
     if not {bare.partition(" ")[0], bare.rpartition(" ")[2]}.isdisjoint((*WITH, *ADRIFT)) or HOWEVER.search(bare):  # "out corruption" is of "stamp out", "it through" of "dig through"
         return None
     if (word := common(memory, bare)) is not None:
         return replace(word, alive=living(memory, bare), beast=beastly(memory, bare))
     if " " in bare and bare in memory.ids:  # a name of its own means more than its words do: a blood bank is no bank for blood
         return None
+    if of := re.fullmatch(r"(.+?)(?:['’]s|(?<=s)['’]) (.+)", bare):  # "the dog's bowl"
+        whose, what = name(memory, of[1], own), name(memory, of[2], own)
+        return replace(what, text=f"{whose.text}의 {what.text}") if what and whose else None
     if of := re.fullmatch(r"(.+?) of (.+)", bare):  # "the stress of nurses"
         what, whose = name(memory, of[1], own), name(memory, of[2], own)
         return replace(what, text=f"{whose.text}의 {what.text}") if what and whose else None

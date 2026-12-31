@@ -13,13 +13,15 @@ comes from its clues and from what its words mean, by weights learned from marks
 
 import math
 import random
+import re
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 
+from brain.calc.creative.forms import did, does, doing, done
 from brain.calc.creative.memory import Memory, Vector
-from brain.calc.creative.stage import verbs
+from brain.calc.creative.stage import named, verbs
 from brain.calc.creative.think import TASTE, Mind, Task, choosy, soft, think
 from brain.calc.creative.words import GRAMMAR, LISTS, singulars, tokens
 
@@ -31,6 +33,8 @@ APART = 0.3  # answers that mean no more alike than this are two ideas, from her
 TAIL = "+"  # how the clue begins that names a tail
 LEAST, LOWER = 3, (0.35, 0.2)  # who finds hardly anything good enough says the best few there are, and how sure it is of them (source: design)
 PLAIN = 0.5  # what an answer is worth that makes sense and is no more original than people's; who is more original is worth all
+INTIMATE = re.compile(r"\b(?:" + "|".join(rf"(?:{'|'.join(dict.fromkeys(form(verb) for form in (str, does, doing, did, done)))})" + "".join(rf" (?:\w+ ){{0,2}}{word}s?" for word in rest)
+                                          for verb, *rest in (act.split(" ") for act in named("intimate"))) + r")\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -109,6 +113,11 @@ def forms(word: str) -> frozenset[str]:
     return frozenset((word, *singulars(word), *verbs(word)))
 
 
+def seemly(text: str, question: str = "") -> bool:
+    """Nobody tells of what is done in bed, unless the question does."""
+    return not INTIMATE.search(text) or INTIMATE.search(question) is not None
+
+
 def words_of(question: str) -> frozenset[str]:
     """The words of the question in all their forms, which tell nothing where an answer says them again."""
     return frozenset().union(*map(forms, tokens(question)))
@@ -148,7 +157,7 @@ def alike(memory: Memory, a: Made, b: Made, asked: frozenset[str] = frozenset())
 def imagine(memory: Memory, kind: str, made: Iterable[Made], mind: Mind, time: float = math.inf, rng: random.Random | None = None,
             enough: int | None = None, cut: Collection[str] = (), question: str = "") -> list[Answer]:
     """Answers in the order they are said. Which way one begins with is by chance, but the same for the same question where nobody gives `rng`."""
-    every = {n: m for n, m in enumerate(sorted({m.text: m for m in made}.values(), key=lambda m: m.text), 1)}
+    every = {n: m for n, m in enumerate(sorted({m.text: m for m in made if seemly(m.text, question)}.values(), key=lambda m: m.text), 1)}
     ways: dict[str, dict[int, float]] = {}
     for n, m in every.items():
         ways.setdefault(m.way, {})[n] = m.strong
