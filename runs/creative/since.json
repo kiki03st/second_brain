@@ -1,0 +1,136 @@
+{
+ "why": {
+  "questions": 80,
+  "answered": {
+   "now": 80,
+   "before": 80
+  },
+  "raters that count": [
+   "apertus",
+   "glm"
+  ],
+  "answers to their own question more often than to another": {
+   "apertus": [
+    0.096,
+    0.037,
+    0.154
+   ],
+   "glm": [
+    0.188,
+    0.103,
+    0.27
+   ]
+  },
+  "sense": {
+   "now": 0.336,
+   "before": 0.372,
+   "difference": [
+    -0.036,
+    -0.077,
+    0.001
+   ],
+   "questions": 80
+  },
+  "sense by rater": {
+   "apertus": {
+    "now": 0.208,
+    "before": 0.148,
+    "difference": [
+     0.06,
+     0.02,
+     0.105
+    ],
+    "questions": 80
+   },
+   "glm": {
+    "now": 0.465,
+    "before": 0.597,
+    "difference": [
+     -0.133,
+     -0.195,
+     -0.067
+    ],
+    "questions": 80
+   }
+  },
+  "original": {
+   "published": {
+    "now": 3.127,
+    "before": 3.471,
+    "difference": [
+     -0.344,
+     -0.409,
+     -0.285
+    ],
+    "questions": 80
+   }
+  }
+ },
+ "what if": {
+  "questions": 15,
+  "answered": {
+   "now": 15,
+   "before": 15
+  },
+  "raters that count": [
+   "apertus",
+   "glm"
+  ],
+  "answers to their own question more often than to another": {
+   "apertus": [
+    0.187,
+    0.007,
+    0.373
+   ],
+   "glm": [
+    0.32,
+    0.073,
+    0.56
+   ]
+  },
+  "sense": {
+   "now": 0.507,
+   "before": 0.4,
+   "difference": [
+    0.107,
+    -0.027,
+    0.247
+   ],
+   "questions": 15
+  },
+  "sense by rater": {
+   "apertus": {
+    "now": 0.4,
+    "before": 0.307,
+    "difference": [
+     0.093,
+     -0.08,
+     0.267
+    ],
+    "questions": 15
+   },
+   "glm": {
+    "now": 0.613,
+    "before": 0.493,
+    "difference": [
+     0.12,
+     -0.013,
+     0.28
+    ],
+    "questions": 15
+   }
+  },
+  "original": {
+   "published": {
+    "now": 2.333,
+    "before": 2.359,
+    "difference": [
+     -0.027,
+     -0.119,
+     0.061
+    ],
+    "questions": 15
+   }
+  }
+ }
+}

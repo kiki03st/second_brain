@@ -1,0 +1,6719 @@
+{
+ "kinds": {
+  "what to find out": {
+   "questions": 3,
+   "answers": {
+    "people": 45,
+    "thinker": 30,
+    "thinker's, by question": [
+     10,
+     10,
+     10
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.28,
+     0.076,
+     0.493
+    ],
+    "glm": [
+     0.7,
+     0.511,
+     0.872
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -2.45
+   },
+   "sense": {
+    "people": 0.889,
+    "thinker": 0.8,
+    "difference": [
+     -0.089,
+     -0.189,
+     0.011
+    ],
+    "by question": [
+     0.1,
+     -0.433,
+     0.067
+    ],
+    "first to mind": {
+     "first": 0.633,
+     "thinker": 0.8,
+     "difference": [
+      0.167,
+      -0.017,
+      0.333
+     ],
+     "by question": [
+      0.3,
+      0.2,
+      0.0
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.911,
+     0.833
+    ],
+    "glm": [
+     0.867,
+     0.767
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.537,
+      0.27,
+      0.729
+     ],
+     "mean mark": {
+      "people": 2.407,
+      "thinker": 2.374
+     },
+     "more than people's mean answer": [
+      -0.041,
+      -0.413,
+      0.321
+     ],
+     "good": {
+      "people": 0.478,
+      "thinker": 0.417,
+      "difference": [
+       -0.061,
+       -0.267,
+       0.133
+      ],
+      "by question": [
+       0.3,
+       -0.283,
+       -0.2
+      ],
+      "first to mind": {
+       "first": 0.3,
+       "thinker": 0.417,
+       "difference": [
+        0.117,
+        -0.117,
+        0.35
+       ],
+       "by question": [
+        0.6,
+        -0.05,
+        -0.2
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.525,
+      0.244,
+      0.719
+     ],
+     "mean mark": {
+      "people": 2.326,
+      "thinker": 2.356
+     },
+     "more than people's mean answer": [
+      0.067,
+      -0.413,
+      0.558
+     ],
+     "good": {
+      "people": 0.556,
+      "thinker": 0.733,
+      "difference": [
+       0.178,
+       0.0,
+       0.35
+      ],
+      "by question": [
+       0.567,
+       -0.3,
+       0.267
+      ],
+      "first to mind": {
+       "first": 0.5,
+       "thinker": 0.733,
+       "difference": [
+        0.233,
+        -0.017,
+        0.45
+       ],
+       "by question": [
+        0.5,
+        0.1,
+        0.1
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.497,
+      0.207,
+      0.709
+     ],
+     "mean mark": {
+      "people": 2.844,
+      "thinker": 2.912
+     },
+     "more than people's mean answer": [
+      0.091,
+      -0.369,
+      0.571
+     ],
+     "good": {
+      "people": 0.467,
+      "thinker": 0.567,
+      "difference": [
+       0.1,
+       -0.117,
+       0.311
+      ],
+      "by question": [
+       0.333,
+       -0.167,
+       0.133
+      ],
+      "first to mind": {
+       "first": 0.3,
+       "thinker": 0.567,
+       "difference": [
+        0.267,
+        0.0,
+        0.517
+       ],
+       "by question": [
+        0.3,
+        0.1,
+        0.4
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.303,
+      -0.004,
+      0.578
+     ],
+     "mean mark": {
+      "people": 2.395,
+      "thinker": 2.723
+     },
+     "more than people's mean answer": [
+      0.695,
+      0.319,
+      1.087
+     ],
+     "good": {
+      "people": 0.389,
+      "thinker": 0.733,
+      "difference": [
+       0.344,
+       0.156,
+       0.517
+      ],
+      "by question": [
+       0.5,
+       0.067,
+       0.467
+      ],
+      "first to mind": {
+       "first": 0.5,
+       "thinker": 0.733,
+       "difference": [
+        0.233,
+        -0.017,
+        0.467
+       ],
+       "by question": [
+        0.4,
+        0.2,
+        0.1
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.539,
+      0.288,
+      0.705
+     ],
+     "mean mark": {
+      "people": 1.502,
+      "thinker": 1.593
+     },
+     "more than people's mean answer": [
+      0.153,
+      -0.407,
+      0.726
+     ],
+     "good": {
+      "people": 0.344,
+      "thinker": 0.417,
+      "difference": [
+       0.072,
+       -0.144,
+       0.278
+      ],
+      "by question": [
+       0.367,
+       -0.25,
+       0.1
+      ],
+      "first to mind": {
+       "first": 0.2,
+       "thinker": 0.417,
+       "difference": [
+        0.217,
+        -0.05,
+        0.45
+       ],
+       "by question": [
+        0.5,
+        -0.05,
+        0.2
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.389,
+    "thinker": 0.733,
+    "difference": [
+     0.344,
+     0.156,
+     0.517
+    ],
+    "by question": [
+     0.5,
+     0.067,
+     0.467
+    ],
+    "first to mind": {
+     "first": 0.5,
+     "thinker": 0.733,
+     "difference": [
+      0.233,
+      -0.017,
+      0.467
+     ],
+     "by question": [
+      0.4,
+      0.2,
+      0.1
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.461,
+    "thinker": 0.533,
+    "difference": [
+     0.072,
+     -0.093,
+     0.228
+    ],
+    "by question": [
+     0.392,
+     -0.25,
+     0.075
+    ],
+    "first to mind": {
+     "first": 0.325,
+     "thinker": 0.533,
+     "difference": [
+      0.208,
+      0.0,
+      0.392
+     ],
+     "by question": [
+      0.475,
+      0.025,
+      0.125
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.473,
+     "thinker": 0.563,
+     "by question": [
+      0.147,
+      0.074,
+      0.05
+     ]
+    },
+    "in words": {
+     "people": 0.141,
+     "thinker": 0.28,
+     "by question": [
+      0.244,
+      -0.035,
+      0.205
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.867,
+      0.667
+     ],
+     "glm": [
+      1.0,
+      1.0
+     ]
+    },
+    "people": [
+     0.933,
+     0.833,
+     1.0
+    ],
+    "thinker": [
+     0.833,
+     0.733,
+     0.933
+    ],
+    "by question": [
+     0.1,
+     -0.2,
+     -0.2
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.9,
+     "thinker": 1.0
+    },
+    "question 2": {
+     "people": 0.83,
+     "thinker": 0.4
+    },
+    "question 3": {
+     "people": 0.93,
+     "thinker": 1.0
+    }
+   },
+   "frames": {
+    "first time": 3,
+    "get tired": 3,
+    "lose": 3,
+    "prove": 3,
+    "stop": 3,
+    "what helps": 3,
+    "who taught": 3,
+    "dream": 2,
+    "how": 2,
+    "to learn": 2,
+    "forget": 1,
+    "how well": 1,
+    "left alone": 1
+   }
+  },
+  "how to test it": {
+   "questions": 3,
+   "answers": {
+    "people": 45,
+    "thinker": 9,
+    "thinker's, by question": [
+     3,
+     3,
+     3
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.633,
+     0.433,
+     0.822
+    ],
+    "glm": [
+     0.844,
+     0.722,
+     0.944
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -7.4
+   },
+   "sense": {
+    "people": 0.889,
+    "thinker": 0.611,
+    "difference": [
+     -0.278,
+     -0.489,
+     -0.056
+    ],
+    "by question": [
+     -0.5,
+     -0.233,
+     -0.1
+    ],
+    "first to mind": {
+     "first": 0.633,
+     "thinker": 0.611,
+     "difference": [
+      -0.022,
+      -0.3,
+      0.267
+     ],
+     "by question": [
+      -0.067,
+      -0.133,
+      0.133
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.867,
+     0.556
+    ],
+    "glm": [
+     0.911,
+     0.667
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.325,
+      0.069,
+      0.544
+     ],
+     "mean mark": {
+      "people": 2.583,
+      "thinker": 2.723
+     },
+     "more than people's mean answer": [
+      0.205,
+      -0.281,
+      0.743
+     ],
+     "good": {
+      "people": 0.5,
+      "thinker": 0.444,
+      "difference": [
+       -0.056,
+       -0.333,
+       0.267
+      ],
+      "by question": [
+       -0.1,
+       0.167,
+       -0.233
+      ],
+      "first to mind": {
+       "first": 0.533,
+       "thinker": 0.444,
+       "difference": [
+        -0.089,
+        -0.411,
+        0.256
+       ],
+       "by question": [
+        -0.067,
+        -0.133,
+        -0.067
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.477,
+      0.242,
+      0.652
+     ],
+     "mean mark": {
+      "people": 2.459,
+      "thinker": 2.557
+     },
+     "more than people's mean answer": [
+      0.211,
+      -0.636,
+      1.0
+     ],
+     "good": {
+      "people": 0.489,
+      "thinker": 0.5,
+      "difference": [
+       0.011,
+       -0.311,
+       0.322
+      ],
+      "by question": [
+       -0.2,
+       -0.067,
+       0.3
+      ],
+      "first to mind": {
+       "first": 0.267,
+       "thinker": 0.5,
+       "difference": [
+        0.233,
+        -0.122,
+        0.6
+       ],
+       "by question": [
+        0.133,
+        0.3,
+        0.267
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.202,
+      -0.061,
+      0.454
+     ],
+     "mean mark": {
+      "people": 2.777,
+      "thinker": 2.915
+     },
+     "more than people's mean answer": [
+      0.244,
+      -0.449,
+      1.033
+     ],
+     "good": {
+      "people": 0.322,
+      "thinker": 0.278,
+      "difference": [
+       -0.044,
+       -0.211,
+       0.111
+      ],
+      "by question": [
+       -0.3,
+       -0.267,
+       0.433
+      ],
+      "first to mind": {
+       "first": 0.3,
+       "thinker": 0.278,
+       "difference": [
+        -0.022,
+        -0.211,
+        0.167
+       ],
+       "by question": [
+        -0.2,
+        0.0,
+        0.133
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.69,
+      0.464,
+      0.832
+     ],
+     "mean mark": {
+      "people": 2.547,
+      "thinker": 3.265
+     },
+     "more than people's mean answer": [
+      1.699,
+      1.188,
+      2.198
+     ],
+     "good": {
+      "people": 0.456,
+      "thinker": 0.5,
+      "difference": [
+       0.044,
+       -0.233,
+       0.333
+      ],
+      "by question": [
+       -0.2,
+       0.3,
+       0.033
+      ],
+      "first to mind": {
+       "first": 0.633,
+       "thinker": 0.5,
+       "difference": [
+        -0.133,
+        -0.444,
+        0.178
+       ],
+       "by question": [
+        -0.067,
+        -0.133,
+        -0.2
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.388,
+      0.14,
+      0.599
+     ],
+     "mean mark": {
+      "people": 1.853,
+      "thinker": 3.395
+     },
+     "more than people's mean answer": [
+      1.926,
+      1.281,
+      2.526
+     ],
+     "good": {
+      "people": 0.389,
+      "thinker": 0.556,
+      "difference": [
+       0.167,
+       -0.1,
+       0.444
+      ],
+      "by question": [
+       0.033,
+       0.067,
+       0.4
+      ],
+      "first to mind": {
+       "first": 0.567,
+       "thinker": 0.556,
+       "difference": [
+        -0.011,
+        -0.344,
+        0.311
+       ],
+       "by question": [
+        -0.067,
+        -0.1,
+        0.133
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.456,
+    "thinker": 0.5,
+    "difference": [
+     0.044,
+     -0.233,
+     0.333
+    ],
+    "by question": [
+     -0.2,
+     0.3,
+     0.033
+    ],
+    "first to mind": {
+     "first": 0.633,
+     "thinker": 0.5,
+     "difference": [
+      -0.133,
+      -0.444,
+      0.178
+     ],
+     "by question": [
+      -0.067,
+      -0.133,
+      -0.2
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.459,
+    "thinker": 0.5,
+    "difference": [
+     0.041,
+     -0.211,
+     0.319
+    ],
+    "by question": [
+     -0.089,
+     0.056,
+     0.156
+    ],
+    "first to mind": {
+     "first": 0.456,
+     "thinker": 0.5,
+     "difference": [
+      0.044,
+      -0.252,
+      0.359
+     ],
+     "by question": [
+      0.0,
+      0.022,
+      0.111
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.55,
+     "thinker": 0.662,
+     "by question": [
+      0.086,
+      0.102,
+      0.149
+     ]
+    },
+    "in words": {
+     "people": 0.124,
+     "thinker": 0.258,
+     "by question": [
+      0.188,
+      0.106,
+      0.106
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.733,
+      0.778
+     ],
+     "glm": [
+      0.8,
+      0.667
+     ]
+    },
+    "people": [
+     0.767,
+     0.6,
+     0.933
+    ],
+    "thinker": [
+     0.722,
+     0.556,
+     0.944
+    ],
+    "by question": [
+     -0.567,
+     0.033,
+     0.4
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.83,
+     "thinker": 0.33
+    },
+    "question 2": {
+     "people": 0.9,
+     "thinker": 0.67
+    },
+    "question 3": {
+     "people": 0.93,
+     "thinker": 0.83
+    }
+   },
+   "frames": {
+    "all over": 1,
+    "diary": 1,
+    "double": 1,
+    "fake": 1,
+    "interview": 1,
+    "mirror": 1,
+    "slow motion": 1,
+    "without help": 1,
+    "without it": 1
+   }
+  },
+  "what to do": {
+   "questions": 20,
+   "answers": {
+    "people": 300,
+    "thinker": 176,
+    "thinker's, by question": [
+     10,
+     10,
+     5,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     7,
+     10,
+     10,
+     5,
+     5,
+     10,
+     4
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.497,
+     0.42,
+     0.575
+    ],
+    "glm": [
+     0.569,
+     0.49,
+     0.639
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -3.07
+   },
+   "sense": {
+    "people": 0.748,
+    "thinker": 0.768,
+    "difference": [
+     0.02,
+     -0.033,
+     0.078
+    ],
+    "by question": [
+     0.133,
+     -0.083,
+     0.167,
+     -0.1,
+     -0.133,
+     -0.2,
+     0.033,
+     -0.517,
+     0.35,
+     -0.033,
+     -0.017,
+     0.05,
+     0.033,
+     -0.11,
+     -0.383,
+     0.15,
+     0.067,
+     0.367,
+     0.283,
+     0.333
+    ],
+    "first to mind": {
+     "first": 0.585,
+     "thinker": 0.768,
+     "difference": [
+      0.183,
+      0.108,
+      0.255
+     ],
+     "by question": [
+      0.3,
+      0.45,
+      0.3,
+      0.5,
+      0.2,
+      -0.2,
+      0.2,
+      0.15,
+      0.15,
+      -0.1,
+      -0.15,
+      0.05,
+      0.1,
+      0.257,
+      0.15,
+      0.45,
+      0.2,
+      0.0,
+      0.55,
+      0.1
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.72,
+     0.714
+    ],
+    "glm": [
+     0.777,
+     0.821
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.358,
+      0.26,
+      0.451
+     ],
+     "mean mark": {
+      "people": 2.481,
+      "thinker": 2.804
+     },
+     "more than people's mean answer": [
+      0.477,
+      0.304,
+      0.649
+     ],
+     "good": {
+      "people": 0.4,
+      "thinker": 0.523,
+      "difference": [
+       0.123,
+       0.051,
+       0.196
+      ],
+      "by question": [
+       0.2,
+       -0.5,
+       0.267,
+       -0.733,
+       0.25,
+       0.117,
+       0.1,
+       -0.367,
+       0.183,
+       -0.633,
+       0.383,
+       0.517,
+       0.35,
+       0.257,
+       0.1,
+       0.45,
+       0.267,
+       0.367,
+       0.35,
+       0.533
+      ],
+      "first to mind": {
+       "first": 0.345,
+       "thinker": 0.523,
+       "difference": [
+        0.178,
+        0.095,
+        0.265
+       ],
+       "by question": [
+        0.1,
+        0.0,
+        0.6,
+        -0.1,
+        0.35,
+        -0.05,
+        0.0,
+        0.0,
+        -0.15,
+        0.0,
+        0.35,
+        0.05,
+        0.35,
+        0.257,
+        0.1,
+        0.45,
+        0.5,
+        0.2,
+        0.45,
+        0.1
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.233,
+      0.125,
+      0.345
+     ],
+     "mean mark": {
+      "people": 2.425,
+      "thinker": 3.244
+     },
+     "more than people's mean answer": [
+      1.303,
+      1.146,
+      1.457
+     ],
+     "good": {
+      "people": 0.458,
+      "thinker": 0.743,
+      "difference": [
+       0.285,
+       0.217,
+       0.353
+      ],
+      "by question": [
+       0.433,
+       0.267,
+       0.333,
+       0.133,
+       -0.067,
+       0.267,
+       0.167,
+       -0.25,
+       0.45,
+       0.433,
+       0.483,
+       0.35,
+       0.333,
+       0.057,
+       -0.133,
+       0.417,
+       0.433,
+       0.567,
+       0.483,
+       0.533
+      ],
+      "first to mind": {
+       "first": 0.55,
+       "thinker": 0.743,
+       "difference": [
+        0.193,
+        0.109,
+        0.276
+       ],
+       "by question": [
+        0.3,
+        0.4,
+        0.3,
+        0.5,
+        0.1,
+        -0.2,
+        0.0,
+        0.15,
+        0.15,
+        0.1,
+        -0.15,
+        0.05,
+        0.1,
+        0.257,
+        0.1,
+        0.55,
+        0.3,
+        0.2,
+        0.55,
+        0.1
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.331,
+      0.207,
+      0.454
+     ],
+     "mean mark": {
+      "people": 2.816,
+      "thinker": 3.701
+     },
+     "more than people's mean answer": [
+      1.176,
+      1.012,
+      1.329
+     ],
+     "good": {
+      "people": 0.373,
+      "thinker": 0.733,
+      "difference": [
+       0.36,
+       0.294,
+       0.425
+      ],
+      "by question": [
+       0.433,
+       0.2,
+       0.433,
+       0.017,
+       0.133,
+       0.283,
+       0.467,
+       -0.233,
+       0.483,
+       0.3,
+       0.417,
+       0.55,
+       0.3,
+       0.257,
+       0.283,
+       0.65,
+       0.3,
+       0.7,
+       0.617,
+       0.6
+      ],
+      "first to mind": {
+       "first": 0.52,
+       "thinker": 0.733,
+       "difference": [
+        0.213,
+        0.126,
+        0.299
+       ],
+       "by question": [
+        0.3,
+        0.5,
+        0.3,
+        0.35,
+        0.2,
+        -0.15,
+        0.1,
+        0.1,
+        0.25,
+        0.1,
+        -0.15,
+        0.05,
+        0.2,
+        0.257,
+        0.15,
+        0.65,
+        0.2,
+        0.2,
+        0.55,
+        0.1
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.534,
+      0.431,
+      0.623
+     ],
+     "mean mark": {
+      "people": 2.537,
+      "thinker": 3.094
+     },
+     "more than people's mean answer": [
+      1.357,
+      1.18,
+      1.518
+     ],
+     "good": {
+      "people": 0.37,
+      "thinker": 0.663,
+      "difference": [
+       0.293,
+       0.222,
+       0.359
+      ],
+      "by question": [
+       0.6,
+       0.0,
+       0.3,
+       0.1,
+       0.1,
+       0.267,
+       0.567,
+       -0.417,
+       0.217,
+       0.0,
+       0.383,
+       0.55,
+       0.217,
+       0.224,
+       -0.117,
+       0.517,
+       0.533,
+       0.633,
+       0.55,
+       0.633
+      ],
+      "first to mind": {
+       "first": 0.46,
+       "thinker": 0.663,
+       "difference": [
+        0.203,
+        0.124,
+        0.284
+       ],
+       "by question": [
+        0.3,
+        0.4,
+        0.5,
+        0.4,
+        0.1,
+        -0.2,
+        0.2,
+        -0.05,
+        -0.05,
+        0.0,
+        -0.25,
+        0.05,
+        0.25,
+        0.257,
+        0.05,
+        0.55,
+        0.2,
+        0.2,
+        0.65,
+        0.5
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.437,
+      0.334,
+      0.535
+     ],
+     "mean mark": {
+      "people": 2.323,
+      "thinker": 3.487
+     },
+     "more than people's mean answer": [
+      1.114,
+      0.948,
+      1.279
+     ],
+     "good": {
+      "people": 0.31,
+      "thinker": 0.668,
+      "difference": [
+       0.358,
+       0.285,
+       0.43
+      ],
+      "by question": [
+       0.333,
+       0.4,
+       0.4,
+       -0.033,
+       0.283,
+       0.367,
+       0.3,
+       -0.183,
+       0.25,
+       0.233,
+       0.317,
+       0.45,
+       0.25,
+       0.257,
+       0.033,
+       0.783,
+       0.5,
+       0.733,
+       0.75,
+       0.733
+      ],
+      "first to mind": {
+       "first": 0.41,
+       "thinker": 0.668,
+       "difference": [
+        0.258,
+        0.164,
+        0.348
+       ],
+       "by question": [
+        0.4,
+        0.5,
+        0.3,
+        0.5,
+        0.15,
+        -0.2,
+        0.0,
+        0.15,
+        -0.05,
+        0.3,
+        0.35,
+        -0.05,
+        0.45,
+        0.257,
+        0.2,
+        0.55,
+        0.4,
+        0.1,
+        0.55,
+        0.3
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.37,
+    "thinker": 0.663,
+    "difference": [
+     0.293,
+     0.222,
+     0.359
+    ],
+    "by question": [
+     0.6,
+     0.0,
+     0.3,
+     0.1,
+     0.1,
+     0.267,
+     0.567,
+     -0.417,
+     0.217,
+     0.0,
+     0.383,
+     0.55,
+     0.217,
+     0.224,
+     -0.117,
+     0.517,
+     0.533,
+     0.633,
+     0.55,
+     0.633
+    ],
+    "first to mind": {
+     "first": 0.46,
+     "thinker": 0.663,
+     "difference": [
+      0.203,
+      0.124,
+      0.284
+     ],
+     "by question": [
+      0.3,
+      0.4,
+      0.5,
+      0.4,
+      0.1,
+      -0.2,
+      0.2,
+      -0.05,
+      -0.05,
+      0.0,
+      -0.25,
+      0.05,
+      0.25,
+      0.257,
+      0.05,
+      0.55,
+      0.2,
+      0.2,
+      0.65,
+      0.5
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.385,
+    "thinker": 0.667,
+    "difference": [
+     0.281,
+     0.223,
+     0.338
+    ],
+    "by question": [
+     0.35,
+     0.092,
+     0.358,
+     -0.154,
+     0.15,
+     0.258,
+     0.258,
+     -0.258,
+     0.342,
+     0.083,
+     0.4,
+     0.467,
+     0.308,
+     0.207,
+     0.071,
+     0.575,
+     0.375,
+     0.592,
+     0.55,
+     0.6
+    ],
+    "first to mind": {
+     "first": 0.456,
+     "thinker": 0.667,
+     "difference": [
+      0.21,
+      0.134,
+      0.289
+     ],
+     "by question": [
+      0.275,
+      0.35,
+      0.375,
+      0.312,
+      0.2,
+      -0.15,
+      0.025,
+      0.1,
+      0.05,
+      0.125,
+      0.1,
+      0.025,
+      0.275,
+      0.257,
+      0.138,
+      0.55,
+      0.35,
+      0.175,
+      0.525,
+      0.15
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.557,
+     "thinker": 0.602,
+     "by question": [
+      -0.088,
+      -0.129,
+      0.146,
+      -0.088,
+      0.16,
+      -0.059,
+      -0.226,
+      -0.08,
+      0.209,
+      -0.063,
+      -0.123,
+      0.07,
+      0.236,
+      0.24,
+      0.225,
+      0.026,
+      0.112,
+      0.121,
+      0.24,
+      -0.014
+     ]
+    },
+    "in words": {
+     "people": 0.128,
+     "thinker": 0.174,
+     "by question": [
+      0.269,
+      -0.097,
+      0.118,
+      -0.051,
+      -0.064,
+      0.169,
+      0.286,
+      -0.023,
+      0.052,
+      -0.186,
+      0.303,
+      0.153,
+      0.017,
+      -0.052,
+      -0.143,
+      0.069,
+      0.048,
+      -0.046,
+      0.103,
+      -0.0
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.76,
+      0.685
+     ],
+     "glm": [
+      0.86,
+      0.738
+     ]
+    },
+    "people": [
+     0.81,
+     0.76,
+     0.86
+    ],
+    "thinker": [
+     0.711,
+     0.642,
+     0.776
+    ],
+    "by question": [
+     -0.1,
+     -0.6,
+     0.2,
+     -0.2,
+     0.1,
+     -0.3,
+     0.1,
+     -0.2,
+     0.2,
+     -0.4,
+     -0.1,
+     0.2,
+     0.0,
+     -0.2,
+     0.0,
+     0.1,
+     -0.4,
+     -0.5,
+     0.0,
+     0.125
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.67,
+     "thinker": 0.8
+    },
+    "question 2": {
+     "people": 0.93,
+     "thinker": 0.85
+    },
+    "question 3": {
+     "people": 0.53,
+     "thinker": 0.7
+    },
+    "question 4": {
+     "people": 0.9,
+     "thinker": 0.8
+    },
+    "question 5": {
+     "people": 0.73,
+     "thinker": 0.6
+    },
+    "question 6": {
+     "people": 0.9,
+     "thinker": 0.7
+    },
+    "question 7": {
+     "people": 0.97,
+     "thinker": 1.0
+    },
+    "question 8": {
+     "people": 0.87,
+     "thinker": 0.35
+    },
+    "question 9": {
+     "people": 0.5,
+     "thinker": 0.85
+    },
+    "question 10": {
+     "people": 0.93,
+     "thinker": 0.9
+    },
+    "question 11": {
+     "people": 0.87,
+     "thinker": 0.85
+    },
+    "question 12": {
+     "people": 0.9,
+     "thinker": 0.95
+    },
+    "question 13": {
+     "people": 0.67,
+     "thinker": 0.7
+    },
+    "question 14": {
+     "people": 0.47,
+     "thinker": 0.36
+    },
+    "question 15": {
+     "people": 0.83,
+     "thinker": 0.45
+    },
+    "question 16": {
+     "people": 0.7,
+     "thinker": 0.85
+    },
+    "question 17": {
+     "people": 0.73,
+     "thinker": 0.8
+    },
+    "question 18": {
+     "people": 0.53,
+     "thinker": 0.9
+    },
+    "question 19": {
+     "people": 0.67,
+     "thinker": 0.95
+    },
+    "question 20": {
+     "people": 0.67,
+     "thinker": 1.0
+    }
+   },
+   "frames": {
+    "had it too": 9,
+    "take back": 9,
+    "a friend": 8,
+    "both lists": 8,
+    "game": 8,
+    "one proposal": 7,
+    "set a date": 7,
+    "draw it": 6,
+    "easier": 6,
+    "first to know": 5,
+    "goal butler": 5,
+    "goal robot": 5,
+    "ten bad": 5,
+    "two weeks": 5,
+    "goal magic": 4,
+    "swap notes": 4,
+    "ask a child": 3,
+    "goal army": 3,
+    "goal children": 3,
+    "goal friendly": 3,
+    "goal genie": 3,
+    "goal hunted": 3,
+    "walk": 3,
+    "ask over": 2,
+    "coin": 2,
+    "early": 2,
+    "goal craziest": 2,
+    "goal earn": 2,
+    "goal hologram": 2,
+    "goal pet": 2,
+    "goal tries": 2,
+    "goal video": 2,
+    "in steps": 2,
+    "own place": 2,
+    "song": 2,
+    "to music": 2,
+    "together": 2,
+    "ask who can": 1,
+    "blindfold": 1,
+    "both ways": 1,
+    "cards": 1,
+    "contest": 1,
+    "deal": 1,
+    "dressed up": 1,
+    "five ways": 1,
+    "gift": 1,
+    "goal board": 1,
+    "goal box": 1,
+    "goal cities": 1,
+    "goal garden": 1,
+    "goal players": 1,
+    "goal points": 1,
+    "goal ruler": 1,
+    "goal superhero": 1,
+    "goal talking": 1,
+    "letter": 1,
+    "long ago": 1,
+    "on the mirror": 1,
+    "one wish": 1,
+    "others": 1,
+    "pretend": 1,
+    "timer": 1,
+    "why": 1
+   }
+  },
+  "two things for a goal": {
+   "questions": 7,
+   "answers": {
+    "people": 105,
+    "thinker": 40,
+    "thinker's, by question": [
+     10,
+     3,
+     4,
+     4,
+     6,
+     7,
+     6
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.324,
+     0.173,
+     0.471
+    ],
+    "glm": [
+     0.414,
+     0.263,
+     0.549
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -5.67
+   },
+   "sense": {
+    "people": 0.781,
+    "thinker": 0.648,
+    "difference": [
+     -0.133,
+     -0.259,
+     -0.013
+    ],
+    "by question": [
+     0.0,
+     -0.367,
+     -0.092,
+     -0.025,
+     -0.317,
+     -0.167,
+     0.033
+    ],
+    "first to mind": {
+     "first": 0.757,
+     "thinker": 0.648,
+     "difference": [
+      -0.11,
+      -0.251,
+      0.027
+     ],
+     "by question": [
+      -0.3,
+      0.133,
+      -0.125,
+      -0.025,
+      -0.217,
+      -0.2,
+      -0.033
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.857,
+     0.566
+    ],
+    "glm": [
+     0.705,
+     0.729
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      -0.077,
+      -0.268,
+      0.132
+     ],
+     "mean mark": {
+      "people": 2.818,
+      "thinker": 2.879
+     },
+     "more than people's mean answer": [
+      0.143,
+      -0.178,
+      0.454
+     ],
+     "good": {
+      "people": 0.462,
+      "thinker": 0.324,
+      "difference": [
+       -0.138,
+       -0.283,
+       0.019
+      ],
+      "by question": [
+       -0.067,
+       -0.5,
+       -0.092,
+       -0.225,
+       0.1,
+       -0.114,
+       -0.067
+      ],
+      "first to mind": {
+       "first": 0.429,
+       "thinker": 0.324,
+       "difference": [
+        -0.104,
+        -0.267,
+        0.068
+       ],
+       "by question": [
+        -0.4,
+        -0.1,
+        -0.425,
+        0.275,
+        -0.2,
+        -0.114,
+        0.233
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      -0.084,
+      -0.336,
+      0.17
+     ],
+     "mean mark": {
+      "people": 2.363,
+      "thinker": 2.554
+     },
+     "more than people's mean answer": [
+      0.446,
+      0.089,
+      0.796
+     ],
+     "good": {
+      "people": 0.448,
+      "thinker": 0.505,
+      "difference": [
+       0.058,
+       -0.096,
+       0.214
+      ],
+      "by question": [
+       -0.133,
+       -0.4,
+       0.475,
+       0.033,
+       0.167,
+       -0.105,
+       0.367
+      ],
+      "first to mind": {
+       "first": 0.443,
+       "thinker": 0.505,
+       "difference": [
+        0.062,
+        -0.127,
+        0.25
+       ],
+       "by question": [
+        -0.2,
+        -0.033,
+        0.275,
+        0.5,
+        -0.2,
+        0.029,
+        0.067
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      -0.112,
+      -0.297,
+      0.06
+     ],
+     "mean mark": {
+      "people": 3.302,
+      "thinker": 3.456
+     },
+     "more than people's mean answer": [
+      0.316,
+      -0.038,
+      0.653
+     ],
+     "good": {
+      "people": 0.486,
+      "thinker": 0.378,
+      "difference": [
+       -0.107,
+       -0.259,
+       0.046
+      ],
+      "by question": [
+       0.1,
+       -0.167,
+       -0.158,
+       -0.45,
+       -0.333,
+       -0.143,
+       0.4
+      ],
+      "first to mind": {
+       "first": 0.486,
+       "thinker": 0.378,
+       "difference": [
+        -0.107,
+        -0.274,
+        0.06
+       ],
+       "by question": [
+        -0.5,
+        0.133,
+        -0.625,
+        0.25,
+        -0.233,
+        -0.043,
+        0.267
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.284,
+      0.046,
+      0.516
+     ],
+     "mean mark": {
+      "people": 2.165,
+      "thinker": 2.743
+     },
+     "more than people's mean answer": [
+      1.484,
+      1.106,
+      1.848
+     ],
+     "good": {
+      "people": 0.329,
+      "thinker": 0.61,
+      "difference": [
+       0.281,
+       0.138,
+       0.422
+      ],
+      "by question": [
+       0.133,
+       -0.1,
+       0.475,
+       0.408,
+       0.217,
+       0.367,
+       0.467
+      ],
+      "first to mind": {
+       "first": 0.571,
+       "thinker": 0.61,
+       "difference": [
+        0.038,
+        -0.135,
+        0.207
+       ],
+       "by question": [
+        -0.4,
+        0.133,
+        0.275,
+        0.375,
+        -0.283,
+        -0.1,
+        0.267
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.012,
+      -0.191,
+      0.23
+     ],
+     "mean mark": {
+      "people": 2.659,
+      "thinker": 3.66
+     },
+     "more than people's mean answer": [
+      1.167,
+      0.83,
+      1.486
+     ],
+     "good": {
+      "people": 0.395,
+      "thinker": 0.479,
+      "difference": [
+       0.083,
+       -0.071,
+       0.245
+      ],
+      "by question": [
+       0.067,
+       -0.1,
+       -0.158,
+       0.042,
+       0.0,
+       0.267,
+       0.467
+      ],
+      "first to mind": {
+       "first": 0.514,
+       "thinker": 0.479,
+       "difference": [
+        -0.036,
+        -0.219,
+        0.146
+       ],
+       "by question": [
+        -0.4,
+        0.133,
+        -0.225,
+        0.075,
+        -0.1,
+        -0.1,
+        0.367
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [],
+   "good by the published judge": {
+    "people": 0.329,
+    "thinker": 0.61,
+    "difference": [
+     0.281,
+     0.138,
+     0.422
+    ],
+    "by question": [
+     0.133,
+     -0.1,
+     0.475,
+     0.408,
+     0.217,
+     0.367,
+     0.467
+    ],
+    "first to mind": {
+     "first": 0.571,
+     "thinker": 0.61,
+     "difference": [
+      0.038,
+      -0.135,
+      0.207
+     ],
+     "by question": [
+      -0.4,
+      0.133,
+      0.275,
+      0.375,
+      -0.283,
+      -0.1,
+      0.267
+     ]
+    }
+   },
+   "good by the raters": null,
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.505,
+     "thinker": 0.48,
+     "by question": [
+      0.035,
+      -0.183,
+      -0.1,
+      0.096,
+      -0.118,
+      0.056,
+      0.041
+     ]
+    },
+    "in words": {
+     "people": 0.106,
+     "thinker": 0.292,
+     "by question": [
+      0.02,
+      0.24,
+      0.319,
+      0.444,
+      0.208,
+      -0.036,
+      0.106
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.686,
+      0.564
+     ],
+     "glm": [
+      0.743,
+      0.562
+     ]
+    },
+    "people": [
+     0.714,
+     0.6,
+     0.829
+    ],
+    "thinker": [
+     0.563,
+     0.464,
+     0.662
+    ],
+    "by question": [
+     0.1,
+     -0.433,
+     -0.375,
+     -0.15,
+     0.0,
+     0.0,
+     -0.2
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.7,
+     "thinker": 0.7
+    },
+    "question 2": {
+     "people": 0.7,
+     "thinker": 0.33
+    },
+    "question 3": {
+     "people": 0.97,
+     "thinker": 0.88
+    },
+    "question 4": {
+     "people": 0.9,
+     "thinker": 0.88
+    },
+    "question 5": {
+     "people": 0.9,
+     "thinker": 0.58
+    },
+    "question 6": {
+     "people": 0.67,
+     "thinker": 0.5
+    },
+    "question 7": {
+     "people": 0.63,
+     "thinker": 0.67
+    }
+   },
+   "frames": {
+    "with": 13,
+    "both": 9,
+    "taped": 5,
+    "tied": 4,
+    "wrapped": 3,
+    "inside": 2,
+    "stuck": 2,
+    "hung": 1,
+    "on": 1
+   }
+  },
+  "nicknames": {
+   "questions": 3,
+   "answers": {
+    "people": 45,
+    "thinker": 14,
+    "thinker's, by question": [
+     5,
+     3,
+     6
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.622,
+     0.467,
+     0.756
+    ],
+    "glm": [
+     0.311,
+     0.178,
+     0.444
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": 0.0
+   },
+   "sense": {
+    "people": 0.467,
+    "thinker": 0.422,
+    "difference": [
+     -0.044,
+     -0.239,
+     0.133
+    ],
+    "by question": [
+     0.1,
+     -0.133,
+     -0.1
+    ],
+    "first to mind": {
+     "first": 0.133,
+     "thinker": 0.422,
+     "difference": [
+      0.289,
+      0.083,
+      0.478
+     ],
+     "by question": [
+      0.6,
+      0.033,
+      0.233
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.622,
+     0.656
+    ],
+    "glm": [
+     0.311,
+     0.189
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.446,
+      0.163,
+      0.642
+     ],
+     "mean mark": {
+      "people": 3.297,
+      "thinker": 3.997
+     },
+     "more than people's mean answer": [
+      0.864,
+      0.501,
+      1.216
+     ],
+     "good": {
+      "people": 0.344,
+      "thinker": 0.422,
+      "difference": [
+       0.078,
+       -0.128,
+       0.261
+      ],
+      "by question": [
+       0.2,
+       0.0,
+       0.033
+      ],
+      "first to mind": {
+       "first": 0.033,
+       "thinker": 0.422,
+       "difference": [
+        0.389,
+        0.228,
+        0.544
+       ],
+       "by question": [
+        0.6,
+        0.333,
+        0.233
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.416,
+      0.142,
+      0.643
+     ],
+     "mean mark": {
+      "people": 2.318,
+      "thinker": 2.752
+     },
+     "more than people's mean answer": [
+      0.93,
+      0.498,
+      1.348
+     ],
+     "good": {
+      "people": 0.278,
+      "thinker": 0.422,
+      "difference": [
+       0.144,
+       -0.056,
+       0.322
+      ],
+      "by question": [
+       0.233,
+       0.1,
+       0.1
+      ],
+      "first to mind": {
+       "first": 0.0,
+       "thinker": 0.422,
+       "difference": [
+        0.422,
+        0.267,
+        0.572
+       ],
+       "by question": [
+        0.6,
+        0.333,
+        0.333
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.51,
+      0.276,
+      0.701
+     ],
+     "mean mark": {
+      "people": 3.186,
+      "thinker": 3.713
+     },
+     "more than people's mean answer": [
+      0.653,
+      0.36,
+      0.957
+     ],
+     "good": {
+      "people": 0.256,
+      "thinker": 0.422,
+      "difference": [
+       0.167,
+       -0.022,
+       0.339
+      ],
+      "by question": [
+       0.267,
+       0.167,
+       0.067
+      ],
+      "first to mind": {
+       "first": 0.033,
+       "thinker": 0.422,
+       "difference": [
+        0.389,
+        0.228,
+        0.544
+       ],
+       "by question": [
+        0.6,
+        0.333,
+        0.233
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.532,
+      0.291,
+      0.735
+     ],
+     "mean mark": {
+      "people": 2.163,
+      "thinker": 2.818
+     },
+     "more than people's mean answer": [
+      1.165,
+      0.821,
+      1.488
+     ],
+     "good": {
+      "people": 0.178,
+      "thinker": 0.422,
+      "difference": [
+       0.244,
+       0.056,
+       0.411
+      ],
+      "by question": [
+       0.433,
+       0.167,
+       0.133
+      ],
+      "first to mind": {
+       "first": 0.033,
+       "thinker": 0.422,
+       "difference": [
+        0.389,
+        0.228,
+        0.544
+       ],
+       "by question": [
+        0.6,
+        0.333,
+        0.233
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.522,
+      0.304,
+      0.704
+     ],
+     "mean mark": {
+      "people": 2.827,
+      "thinker": 3.932
+     },
+     "more than people's mean answer": [
+      1.135,
+      0.79,
+      1.473
+     ],
+     "good": {
+      "people": 0.211,
+      "thinker": 0.422,
+      "difference": [
+       0.211,
+       0.022,
+       0.389
+      ],
+      "by question": [
+       0.233,
+       0.267,
+       0.133
+      ],
+      "first to mind": {
+       "first": 0.033,
+       "thinker": 0.422,
+       "difference": [
+        0.389,
+        0.228,
+        0.544
+       ],
+       "by question": [
+        0.6,
+        0.333,
+        0.233
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.178,
+    "thinker": 0.422,
+    "difference": [
+     0.244,
+     0.056,
+     0.411
+    ],
+    "by question": [
+     0.433,
+     0.167,
+     0.133
+    ],
+    "first to mind": {
+     "first": 0.033,
+     "thinker": 0.422,
+     "difference": [
+      0.389,
+      0.228,
+      0.544
+     ],
+     "by question": [
+      0.6,
+      0.333,
+      0.233
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.272,
+    "thinker": 0.422,
+    "difference": [
+     0.15,
+     -0.039,
+     0.319
+    ],
+    "by question": [
+     0.233,
+     0.133,
+     0.083
+    ],
+    "first to mind": {
+     "first": 0.025,
+     "thinker": 0.422,
+     "difference": [
+      0.397,
+      0.236,
+      0.547
+     ],
+     "by question": [
+      0.6,
+      0.333,
+      0.258
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.237,
+     "thinker": 0.38,
+     "by question": [
+      0.003,
+      0.199,
+      0.227
+     ]
+    },
+    "in words": {
+     "people": 0.008,
+     "thinker": 0.286,
+     "by question": [
+      0.225,
+      0.569,
+      0.039
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.733,
+      0.622
+     ],
+     "glm": [
+      0.8,
+      0.867
+     ]
+    },
+    "people": [
+     0.767,
+     0.6,
+     0.9
+    ],
+    "thinker": [
+     0.744,
+     0.556,
+     0.911
+    ],
+    "by question": [
+     -0.2,
+     0.133,
+     0.0
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.5,
+     "thinker": 0.6
+    },
+    "question 2": {
+     "people": 0.47,
+     "thinker": 0.33
+    },
+    "question 3": {
+     "people": 0.43,
+     "thinker": 0.33
+    }
+   },
+   "frames": {
+    "a lot": 8,
+    "captain": 2,
+    "deed": 2,
+    "around role": 1,
+    "so likened": 1
+   }
+  },
+  "titles of a plot": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 40,
+    "thinker's, by question": [
+     10,
+     10,
+     10,
+     10
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.498,
+     0.292,
+     0.669
+    ],
+    "glm": [
+     0.552,
+     0.363,
+     0.742
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -6.95
+   },
+   "sense": {
+    "people": 0.775,
+    "thinker": 0.9,
+    "difference": [
+     0.125,
+     0.029,
+     0.221
+    ],
+    "by question": [
+     0.117,
+     0.15,
+     0.2,
+     0.033
+    ],
+    "first to mind": {
+     "first": 0.85,
+     "thinker": 0.9,
+     "difference": [
+      0.05,
+      -0.062,
+      0.162
+     ],
+     "by question": [
+      0.05,
+      0.05,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.633,
+     0.875
+    ],
+    "glm": [
+     0.917,
+     0.925
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.299,
+      -0.008,
+      0.559
+     ],
+     "mean mark": {
+      "people": 2.682,
+      "thinker": 2.592
+     },
+     "more than people's mean answer": [
+      -0.154,
+      -0.51,
+      0.21
+     ],
+     "good": {
+      "people": 0.408,
+      "thinker": 0.487,
+      "difference": [
+       0.079,
+       -0.083,
+       0.242
+      ],
+      "by question": [
+       -0.067,
+       -0.033,
+       0.567,
+       -0.15
+      ],
+      "first to mind": {
+       "first": 0.4,
+       "thinker": 0.487,
+       "difference": [
+        0.087,
+        -0.125,
+        0.312
+       ],
+       "by question": [
+        -0.1,
+        0.0,
+        0.4,
+        0.05
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      -0.002,
+      -0.236,
+      0.251
+     ],
+     "mean mark": {
+      "people": 2.802,
+      "thinker": 2.953
+     },
+     "more than people's mean answer": [
+      0.3,
+      -0.073,
+      0.689
+     ],
+     "good": {
+      "people": 0.442,
+      "thinker": 0.637,
+      "difference": [
+       0.196,
+       0.013,
+       0.375
+      ],
+      "by question": [
+       0.333,
+       0.233,
+       0.333,
+       -0.117
+      ],
+      "first to mind": {
+       "first": 0.55,
+       "thinker": 0.637,
+       "difference": [
+        0.088,
+        -0.15,
+        0.325
+       ],
+       "by question": [
+        0.2,
+        -0.1,
+        0.2,
+        0.05
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.096,
+      -0.172,
+      0.378
+     ],
+     "mean mark": {
+      "people": 3.174,
+      "thinker": 3.376
+     },
+     "more than people's mean answer": [
+      0.307,
+      -0.027,
+      0.641
+     ],
+     "good": {
+      "people": 0.358,
+      "thinker": 0.662,
+      "difference": [
+       0.304,
+       0.137,
+       0.475
+      ],
+      "by question": [
+       0.283,
+       0.483,
+       0.433,
+       0.017
+      ],
+      "first to mind": {
+       "first": 0.55,
+       "thinker": 0.662,
+       "difference": [
+        0.113,
+        -0.113,
+        0.338
+       ],
+       "by question": [
+        0.15,
+        0.05,
+        0.2,
+        0.05
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.019,
+      -0.255,
+      0.308
+     ],
+     "mean mark": {
+      "people": 2.489,
+      "thinker": 2.902
+     },
+     "more than people's mean answer": [
+      0.861,
+      0.494,
+      1.226
+     ],
+     "good": {
+      "people": 0.458,
+      "thinker": 0.787,
+      "difference": [
+       0.329,
+       0.162,
+       0.479
+      ],
+      "by question": [
+       0.283,
+       0.25,
+       0.5,
+       0.283
+      ],
+      "first to mind": {
+       "first": 0.85,
+       "thinker": 0.787,
+       "difference": [
+        -0.062,
+        -0.2,
+        0.075
+       ],
+       "by question": [
+        -0.15,
+        -0.05,
+        0.0,
+        -0.05
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.295,
+      0.088,
+      0.504
+     ],
+     "mean mark": {
+      "people": 3.066,
+      "thinker": 3.14
+     },
+     "more than people's mean answer": [
+      0.1,
+      -0.209,
+      0.414
+     ],
+     "good": {
+      "people": 0.433,
+      "thinker": 0.637,
+      "difference": [
+       0.204,
+       0.029,
+       0.367
+      ],
+      "by question": [
+       0.217,
+       0.383,
+       0.2,
+       0.017
+      ],
+      "first to mind": {
+       "first": 0.55,
+       "thinker": 0.637,
+       "difference": [
+        0.088,
+        -0.125,
+        0.3
+       ],
+       "by question": [
+        0.05,
+        0.15,
+        0.0,
+        0.15
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.458,
+    "thinker": 0.787,
+    "difference": [
+     0.329,
+     0.162,
+     0.479
+    ],
+    "by question": [
+     0.283,
+     0.25,
+     0.5,
+     0.283
+    ],
+    "first to mind": {
+     "first": 0.85,
+     "thinker": 0.787,
+     "difference": [
+      -0.062,
+      -0.2,
+      0.075
+     ],
+     "by question": [
+      -0.15,
+      -0.05,
+      0.0,
+      -0.05
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.433,
+    "thinker": 0.637,
+    "difference": [
+     0.204,
+     0.029,
+     0.367
+    ],
+    "by question": [
+     0.217,
+     0.383,
+     0.2,
+     0.017
+    ],
+    "first to mind": {
+     "first": 0.55,
+     "thinker": 0.637,
+     "difference": [
+      0.088,
+      -0.125,
+      0.3
+     ],
+     "by question": [
+      0.05,
+      0.15,
+      0.0,
+      0.15
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.329,
+     "thinker": 0.384,
+     "by question": [
+      -0.044,
+      0.114,
+      0.065,
+      0.085
+     ]
+    },
+    "in words": {
+     "people": 0.019,
+     "thinker": 0.019,
+     "by question": [
+      -0.023,
+      -0.003,
+      -0.011,
+      0.037
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.95,
+      0.8
+     ],
+     "glm": [
+      0.85,
+      0.9
+     ]
+    },
+    "people": [
+     0.9,
+     0.8,
+     0.975
+    ],
+    "thinker": [
+     0.85,
+     0.75,
+     0.95
+    ],
+    "by question": [
+     -0.1,
+     -0.2,
+     0.0,
+     0.1
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.83,
+     "thinker": 0.95
+    },
+    "question 2": {
+     "people": 0.8,
+     "thinker": 0.95
+    },
+    "question 3": {
+     "people": 0.8,
+     "thinker": 1.0
+    },
+    "question 4": {
+     "people": 0.67,
+     "thinker": 0.7
+    }
+   },
+   "frames": {
+    "mice and": 4,
+    "never is": 4,
+    "too many": 4,
+    "between": 3,
+    "last": 3,
+    "midsummer": 3,
+    "night": 3,
+    "wrong": 3,
+    "beauty": 2,
+    "gone with": 2,
+    "more than": 2,
+    "secret": 2,
+    "hundred years": 1,
+    "old man": 1,
+    "strikes back": 1,
+    "talk": 1,
+    "the image": 1
+   }
+  },
+  "words for a feeling": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 36,
+    "thinker's, by question": [
+     9,
+     9,
+     9,
+     9
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.419,
+     0.258,
+     0.572
+    ],
+    "glm": [
+     0.744,
+     0.622,
+     0.856
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -5.89
+   },
+   "sense": {
+    "people": 0.658,
+    "thinker": 0.597,
+    "difference": [
+     -0.061,
+     -0.172,
+     0.056
+    ],
+    "by question": [
+     -0.178,
+     -0.122,
+     0.2,
+     -0.144
+    ],
+    "first to mind": {
+     "first": 0.55,
+     "thinker": 0.597,
+     "difference": [
+      0.047,
+      -0.094,
+      0.189
+     ],
+     "by question": [
+      0.156,
+      0.111,
+      -0.067,
+      -0.011
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.517,
+     0.306
+    ],
+    "glm": [
+     0.8,
+     0.889
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.26,
+      0.015,
+      0.471
+     ],
+     "mean mark": {
+      "people": 3.467,
+      "thinker": 3.502
+     },
+     "more than people's mean answer": [
+      0.057,
+      -0.233,
+      0.364
+     ],
+     "good": {
+      "people": 0.383,
+      "thinker": 0.333,
+      "difference": [
+       -0.05,
+       -0.2,
+       0.106
+      ],
+      "by question": [
+       -0.133,
+       -0.133,
+       0.267,
+       -0.2
+      ],
+      "first to mind": {
+       "first": 0.225,
+       "thinker": 0.333,
+       "difference": [
+        0.108,
+        -0.081,
+        0.283
+       ],
+       "by question": [
+        0.133,
+        0.033,
+        0.267,
+        0.0
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.281,
+      0.001,
+      0.531
+     ],
+     "mean mark": {
+      "people": 1.992,
+      "thinker": 2.139
+     },
+     "more than people's mean answer": [
+      0.269,
+      -0.018,
+      0.55
+     ],
+     "good": {
+      "people": 0.308,
+      "thinker": 0.486,
+      "difference": [
+       0.178,
+       0.031,
+       0.311
+      ],
+      "by question": [
+       0.122,
+       0.067,
+       0.422,
+       0.1
+      ],
+      "first to mind": {
+       "first": 0.375,
+       "thinker": 0.486,
+       "difference": [
+        0.111,
+        -0.061,
+        0.286
+       ],
+       "by question": [
+        0.156,
+        -0.067,
+        0.122,
+        0.233
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.425,
+      0.189,
+      0.637
+     ],
+     "mean mark": {
+      "people": 3.382,
+      "thinker": 3.704
+     },
+     "more than people's mean answer": [
+      0.521,
+      0.246,
+      0.797
+     ],
+     "good": {
+      "people": 0.358,
+      "thinker": 0.556,
+      "difference": [
+       0.197,
+       0.069,
+       0.317
+      ],
+      "by question": [
+       0.122,
+       0.189,
+       0.4,
+       0.078
+      ],
+      "first to mind": {
+       "first": 0.4,
+       "thinker": 0.556,
+       "difference": [
+        0.156,
+        -0.014,
+        0.322
+       ],
+       "by question": [
+        0.156,
+        0.156,
+        0.233,
+        0.078
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.589,
+      0.424,
+      0.719
+     ],
+     "mean mark": {
+      "people": 2.482,
+      "thinker": 2.783
+     },
+     "more than people's mean answer": [
+      0.747,
+      0.442,
+      1.042
+     ],
+     "good": {
+      "people": 0.25,
+      "thinker": 0.569,
+      "difference": [
+       0.319,
+       0.194,
+       0.433
+      ],
+      "by question": [
+       0.189,
+       0.289,
+       0.511,
+       0.289
+      ],
+      "first to mind": {
+       "first": 0.45,
+       "thinker": 0.569,
+       "difference": [
+        0.119,
+        -0.053,
+        0.289
+       ],
+       "by question": [
+        0.156,
+        0.056,
+        0.278,
+        -0.011
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.376,
+      0.14,
+      0.574
+     ],
+     "mean mark": {
+      "people": 2.905,
+      "thinker": 3.037
+     },
+     "more than people's mean answer": [
+      0.119,
+      -0.171,
+      0.399
+     ],
+     "good": {
+      "people": 0.292,
+      "thinker": 0.361,
+      "difference": [
+       0.069,
+       -0.067,
+       0.208
+      ],
+      "by question": [
+       0.056,
+       0.189,
+       0.178,
+       -0.144
+      ],
+      "first to mind": {
+       "first": 0.275,
+       "thinker": 0.361,
+       "difference": [
+        0.086,
+        -0.108,
+        0.261
+       ],
+       "by question": [
+        0.189,
+        0.156,
+        0.044,
+        -0.044
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.25,
+    "thinker": 0.569,
+    "difference": [
+     0.319,
+     0.194,
+     0.433
+    ],
+    "by question": [
+     0.189,
+     0.289,
+     0.511,
+     0.289
+    ],
+    "first to mind": {
+     "first": 0.45,
+     "thinker": 0.569,
+     "difference": [
+      0.119,
+      -0.053,
+      0.289
+     ],
+     "by question": [
+      0.156,
+      0.056,
+      0.278,
+      -0.011
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.335,
+    "thinker": 0.434,
+    "difference": [
+     0.099,
+     -0.01,
+     0.203
+    ],
+    "by question": [
+     0.042,
+     0.078,
+     0.317,
+     -0.042
+    ],
+    "first to mind": {
+     "first": 0.319,
+     "thinker": 0.434,
+     "difference": [
+      0.115,
+      -0.036,
+      0.261
+     ],
+     "by question": [
+      0.158,
+      0.069,
+      0.167,
+      0.067
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.317,
+     "thinker": 0.212,
+     "by question": [
+      -0.099,
+      -0.003,
+      -0.21,
+      -0.105
+     ]
+    },
+    "in words": {
+     "people": 0.038,
+     "thinker": 0.0,
+     "by question": [
+      -0.019,
+      0.0,
+      -0.089,
+      -0.044
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.85,
+      0.9
+     ],
+     "glm": [
+      0.95,
+      1.0
+     ]
+    },
+    "people": [
+     0.9,
+     0.825,
+     0.975
+    ],
+    "thinker": [
+     0.95,
+     0.875,
+     1.0
+    ],
+    "by question": [
+     -0.1,
+     0.0,
+     0.2,
+     0.1
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.73,
+     "thinker": 0.56
+    },
+    "question 2": {
+     "people": 0.73,
+     "thinker": 0.61
+    },
+    "question 3": {
+     "people": 0.63,
+     "thinker": 0.83
+    },
+    "question 4": {
+     "people": 0.53,
+     "thinker": 0.39
+    }
+   },
+   "frames": {
+    "image": 20,
+    "ending": 16
+   }
+  },
+  "another view": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 33,
+    "thinker's, by question": [
+     3,
+     10,
+     10,
+     10
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.454,
+     0.29,
+     0.606
+    ],
+    "glm": [
+     0.579,
+     0.406,
+     0.752
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -7.03
+   },
+   "sense": {
+    "people": 0.7,
+    "thinker": 0.554,
+    "difference": [
+     -0.146,
+     -0.333,
+     0.029
+    ],
+    "by question": [
+     -0.2,
+     -0.033,
+     -0.083,
+     -0.267
+    ],
+    "first to mind": {
+     "first": 0.425,
+     "thinker": 0.554,
+     "difference": [
+      0.129,
+      -0.092,
+      0.337
+     ],
+     "by question": [
+      0.167,
+      0.1,
+      -0.15,
+      0.4
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.567,
+     0.417
+    ],
+    "glm": [
+     0.833,
+     0.692
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.558,
+      0.344,
+      0.732
+     ],
+     "mean mark": {
+      "people": 3.075,
+      "thinker": 3.097
+     },
+     "more than people's mean answer": [
+      0.037,
+      -0.365,
+      0.414
+     ],
+     "good": {
+      "people": 0.392,
+      "thinker": 0.392,
+      "difference": [
+       0.0,
+       -0.212,
+       0.208
+      ],
+      "by question": [
+       0.133,
+       -0.083,
+       0.1,
+       -0.15
+      ],
+      "first to mind": {
+       "first": 0.075,
+       "thinker": 0.392,
+       "difference": [
+        0.317,
+        0.133,
+        0.488
+       ],
+       "by question": [
+        0.567,
+        0.25,
+        0.1,
+        0.35
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.559,
+      0.262,
+      0.759
+     ],
+     "mean mark": {
+      "people": 2.683,
+      "thinker": 2.85
+     },
+     "more than people's mean answer": [
+      0.318,
+      0.009,
+      0.622
+     ],
+     "good": {
+      "people": 0.475,
+      "thinker": 0.517,
+      "difference": [
+       0.042,
+       -0.167,
+       0.233
+      ],
+      "by question": [
+       0.133,
+       0.133,
+       0.05,
+       -0.15
+      ],
+      "first to mind": {
+       "first": 0.3,
+       "thinker": 0.517,
+       "difference": [
+        0.217,
+        -0.004,
+        0.425
+       ],
+       "by question": [
+        0.367,
+        0.2,
+        -0.05,
+        0.35
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.302,
+      0.021,
+      0.573
+     ],
+     "mean mark": {
+      "people": 2.91,
+      "thinker": 3.725
+     },
+     "more than people's mean answer": [
+      1.095,
+      0.795,
+      1.403
+     ],
+     "good": {
+      "people": 0.35,
+      "thinker": 0.542,
+      "difference": [
+       0.192,
+       -0.013,
+       0.383
+      ],
+      "by question": [
+       0.133,
+       0.183,
+       0.183,
+       0.267
+      ],
+      "first to mind": {
+       "first": 0.35,
+       "thinker": 0.542,
+       "difference": [
+        0.192,
+        -0.054,
+        0.412
+       ],
+       "by question": [
+        0.167,
+        0.25,
+        -0.05,
+        0.4
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.484,
+      0.224,
+      0.715
+     ],
+     "mean mark": {
+      "people": 2.522,
+      "thinker": 2.774
+     },
+     "more than people's mean answer": [
+      0.764,
+      0.455,
+      1.074
+     ],
+     "good": {
+      "people": 0.433,
+      "thinker": 0.492,
+      "difference": [
+       0.058,
+       -0.15,
+       0.254
+      ],
+      "by question": [
+       0.1,
+       0.117,
+       0.117,
+       -0.1
+      ],
+      "first to mind": {
+       "first": 0.35,
+       "thinker": 0.492,
+       "difference": [
+        0.142,
+        -0.083,
+        0.354
+       ],
+       "by question": [
+        0.367,
+        -0.05,
+        -0.15,
+        0.4
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.248,
+      -0.021,
+      0.528
+     ],
+     "mean mark": {
+      "people": 2.63,
+      "thinker": 3.964
+     },
+     "more than people's mean answer": [
+      1.323,
+      0.986,
+      1.636
+     ],
+     "good": {
+      "people": 0.375,
+      "thinker": 0.492,
+      "difference": [
+       0.117,
+       -0.096,
+       0.317
+      ],
+      "by question": [
+       0.233,
+       0.183,
+       0.083,
+       -0.033
+      ],
+      "first to mind": {
+       "first": 0.325,
+       "thinker": 0.492,
+       "difference": [
+        0.167,
+        -0.042,
+        0.379
+       ],
+       "by question": [
+        0.167,
+        0.25,
+        -0.15,
+        0.4
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite"
+   ],
+   "good by the published judge": {
+    "people": 0.433,
+    "thinker": 0.492,
+    "difference": [
+     0.058,
+     -0.15,
+     0.254
+    ],
+    "by question": [
+     0.1,
+     0.117,
+     0.117,
+     -0.1
+    ],
+    "first to mind": {
+     "first": 0.35,
+     "thinker": 0.492,
+     "difference": [
+      0.142,
+      -0.083,
+      0.354
+     ],
+     "by question": [
+      0.367,
+      -0.05,
+      -0.15,
+      0.4
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.406,
+    "thinker": 0.483,
+    "difference": [
+     0.078,
+     -0.112,
+     0.254
+    ],
+    "by question": [
+     0.133,
+     0.078,
+     0.111,
+     -0.011
+    ],
+    "first to mind": {
+     "first": 0.242,
+     "thinker": 0.483,
+     "difference": [
+      0.242,
+      0.05,
+      0.425
+     ],
+     "by question": [
+      0.367,
+      0.233,
+      0.0,
+      0.367
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.608,
+     "thinker": 0.647,
+     "by question": [
+      0.318,
+      -0.023,
+      0.025,
+      -0.164
+     ]
+    },
+    "in words": {
+     "people": 0.159,
+     "thinker": 0.204,
+     "by question": [
+      0.173,
+      -0.009,
+      -0.023,
+      0.038
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.8,
+      0.45
+     ],
+     "glm": [
+      0.95,
+      0.6
+     ]
+    },
+    "people": [
+     0.875,
+     0.775,
+     0.975
+    ],
+    "thinker": [
+     0.525,
+     0.4,
+     0.65
+    ],
+    "by question": [
+     0.0,
+     -0.6,
+     -0.1,
+     -0.7
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.87,
+     "thinker": 0.67
+    },
+    "question 2": {
+     "people": 0.63,
+     "thinker": 0.6
+    },
+    "question 3": {
+     "people": 0.43,
+     "thinker": 0.35
+    },
+    "question 4": {
+     "people": 0.87,
+     "thinker": 0.6
+    }
+   },
+   "frames": {
+    "virtue": 7,
+    "excuse": 6,
+    "bond": 4,
+    "somebody": 4,
+    "story": 3,
+    "talk": 2,
+    "time for": 2,
+    "a day": 1,
+    "chapter": 1,
+    "finally": 1,
+    "glad": 1,
+    "rest": 1
+   }
+  },
+  "feelings": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 33,
+    "thinker's, by question": [
+     10,
+     3,
+     10,
+     10
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.544,
+     0.344,
+     0.719
+    ],
+    "glm": [
+     0.556,
+     0.356,
+     0.758
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -7.16
+   },
+   "sense": {
+    "people": 0.8,
+    "thinker": 0.525,
+    "difference": [
+     -0.275,
+     -0.396,
+     -0.15
+    ],
+    "by question": [
+     -0.067,
+     -0.267,
+     -0.35,
+     -0.417
+    ],
+    "first to mind": {
+     "first": 0.35,
+     "thinker": 0.525,
+     "difference": [
+      0.175,
+      0.037,
+      0.312
+     ],
+     "by question": [
+      0.4,
+      0.1,
+      0.05,
+      0.15
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.7,
+     0.225
+    ],
+    "glm": [
+     0.9,
+     0.825
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.393,
+      0.168,
+      0.576
+     ],
+     "mean mark": {
+      "people": 2.693,
+      "thinker": 3.372
+     },
+     "more than people's mean answer": [
+      0.854,
+      0.445,
+      1.244
+     ],
+     "good": {
+      "people": 0.467,
+      "thinker": 0.475,
+      "difference": [
+       0.008,
+       -0.146,
+       0.15
+      ],
+      "by question": [
+       0.167,
+       0.167,
+       -0.133,
+       -0.167
+      ],
+      "first to mind": {
+       "first": 0.275,
+       "thinker": 0.475,
+       "difference": [
+        0.2,
+        0.062,
+        0.35
+       ],
+       "by question": [
+        0.4,
+        0.1,
+        0.1,
+        0.2
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.34,
+      0.151,
+      0.52
+     ],
+     "mean mark": {
+      "people": 2.254,
+      "thinker": 3.045
+     },
+     "more than people's mean answer": [
+      1.669,
+      1.322,
+      2.011
+     ],
+     "good": {
+      "people": 0.5,
+      "thinker": 0.512,
+      "difference": [
+       0.012,
+       -0.146,
+       0.162
+      ],
+      "by question": [
+       0.167,
+       0.1,
+       -0.133,
+       -0.083
+      ],
+      "first to mind": {
+       "first": 0.325,
+       "thinker": 0.512,
+       "difference": [
+        0.187,
+        0.038,
+        0.338
+       ],
+       "by question": [
+        0.4,
+        0.1,
+        0.1,
+        0.15
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.439,
+      0.235,
+      0.627
+     ],
+     "mean mark": {
+      "people": 3.244,
+      "thinker": 4.416
+     },
+     "more than people's mean answer": [
+      1.368,
+      1.096,
+      1.642
+     ],
+     "good": {
+      "people": 0.408,
+      "thinker": 0.525,
+      "difference": [
+       0.117,
+       -0.025,
+       0.25
+      ],
+      "by question": [
+       0.367,
+       0.067,
+       -0.083,
+       0.117
+      ],
+      "first to mind": {
+       "first": 0.35,
+       "thinker": 0.525,
+       "difference": [
+        0.175,
+        0.037,
+        0.312
+       ],
+       "by question": [
+        0.4,
+        0.1,
+        0.05,
+        0.15
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.419,
+      0.188,
+      0.651
+     ],
+     "mean mark": {
+      "people": 2.54,
+      "thinker": 2.964
+     },
+     "more than people's mean answer": [
+      1.189,
+      0.816,
+      1.575
+     ],
+     "good": {
+      "people": 0.408,
+      "thinker": 0.488,
+      "difference": [
+       0.079,
+       -0.067,
+       0.229
+      ],
+      "by question": [
+       0.3,
+       0.067,
+       0.033,
+       -0.083
+      ],
+      "first to mind": {
+       "first": 0.275,
+       "thinker": 0.488,
+       "difference": [
+        0.213,
+        0.062,
+        0.362
+       ],
+       "by question": [
+        0.4,
+        0.3,
+        0.0,
+        0.15
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.557,
+      0.39,
+      0.708
+     ],
+     "mean mark": {
+      "people": 2.222,
+      "thinker": 4.164
+     },
+     "more than people's mean answer": [
+      1.839,
+      1.547,
+      2.12
+     ],
+     "good": {
+      "people": 0.292,
+      "thinker": 0.5,
+      "difference": [
+       0.208,
+       0.067,
+       0.342
+      ],
+      "by question": [
+       0.233,
+       0.3,
+       0.183,
+       0.117
+      ],
+      "first to mind": {
+       "first": 0.35,
+       "thinker": 0.5,
+       "difference": [
+        0.15,
+        0.013,
+        0.287
+       ],
+       "by question": [
+        0.3,
+        0.1,
+        0.05,
+        0.15
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.408,
+    "thinker": 0.488,
+    "difference": [
+     0.079,
+     -0.067,
+     0.229
+    ],
+    "by question": [
+     0.3,
+     0.067,
+     0.033,
+     -0.083
+    ],
+    "first to mind": {
+     "first": 0.275,
+     "thinker": 0.488,
+     "difference": [
+      0.213,
+      0.062,
+      0.362
+     ],
+     "by question": [
+      0.4,
+      0.3,
+      0.0,
+      0.15
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.417,
+    "thinker": 0.503,
+    "difference": [
+     0.086,
+     -0.036,
+     0.206
+    ],
+    "by question": [
+     0.233,
+     0.158,
+     -0.042,
+     -0.004
+    ],
+    "first to mind": {
+     "first": 0.325,
+     "thinker": 0.503,
+     "difference": [
+      0.178,
+      0.044,
+      0.316
+     ],
+     "by question": [
+      0.375,
+      0.1,
+      0.075,
+      0.162
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.614,
+     "thinker": 0.545,
+     "by question": [
+      -0.007,
+      -0.076,
+      -0.075,
+      -0.118
+     ]
+    },
+    "in words": {
+     "people": 0.255,
+     "thinker": 0.288,
+     "by question": [
+      0.062,
+      0.006,
+      0.115,
+      -0.053
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.75,
+      0.467
+     ],
+     "glm": [
+      0.8,
+      0.7
+     ]
+    },
+    "people": [
+     0.775,
+     0.625,
+     0.925
+    ],
+    "thinker": [
+     0.583,
+     0.4,
+     0.758
+    ],
+    "by question": [
+     0.1,
+     0.033,
+     -0.3,
+     -0.6
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.57,
+     "thinker": 0.5
+    },
+    "question 2": {
+     "people": 0.77,
+     "thinker": 0.5
+    },
+    "question 3": {
+     "people": 0.9,
+     "thinker": 0.55
+    },
+    "question 4": {
+     "people": 0.97,
+     "thinker": 0.55
+    }
+   },
+   "frames": {
+    "like who": 6,
+    "is an image": 5,
+    "like one": 5,
+    "swallowed": 4,
+    "half": 3,
+    "knocks": 3,
+    "so felt": 3,
+    "carry": 2,
+    "turned": 2
+   }
+  },
+  "moving people": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 30,
+    "thinker's, by question": [
+     10,
+     10,
+     10,
+     0
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.356,
+     0.206,
+     0.489
+    ],
+    "glm": [
+     0.64,
+     0.434,
+     0.822
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -6.97
+   },
+   "sense": {
+    "people": 0.642,
+    "thinker": 0.512,
+    "difference": [
+     -0.129,
+     -0.237,
+     -0.025
+    ],
+    "by question": [
+     0.083,
+     -0.067,
+     0.1,
+     -0.633
+    ],
+    "first to mind": {
+     "first": 0.35,
+     "thinker": 0.512,
+     "difference": [
+      0.162,
+      0.05,
+      0.287
+     ],
+     "by question": [
+      0.45,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.433,
+     0.4
+    ],
+    "glm": [
+     0.85,
+     0.625
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.342,
+      0.118,
+      0.527
+     ],
+     "mean mark": {
+      "people": 2.659,
+      "thinker": 3.656
+     },
+     "more than people's mean answer": [
+      1.469,
+      1.159,
+      1.759
+     ],
+     "good": {
+      "people": 0.267,
+      "thinker": 0.512,
+      "difference": [
+       0.246,
+       0.129,
+       0.363
+      ],
+      "by question": [
+       0.417,
+       0.233,
+       0.633,
+       -0.3
+      ],
+      "first to mind": {
+       "first": 0.325,
+       "thinker": 0.512,
+       "difference": [
+        0.187,
+        0.075,
+        0.3
+       ],
+       "by question": [
+        0.55,
+        0.1,
+        0.1,
+        0.0
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.125,
+      -0.118,
+      0.374
+     ],
+     "mean mark": {
+      "people": 2.021,
+      "thinker": 3.157
+     },
+     "more than people's mean answer": [
+      1.678,
+      1.376,
+      1.994
+     ],
+     "good": {
+      "people": 0.367,
+      "thinker": 0.512,
+      "difference": [
+       0.146,
+       0.025,
+       0.271
+      ],
+      "by question": [
+       0.283,
+       0.1,
+       0.567,
+       -0.367
+      ],
+      "first to mind": {
+       "first": 0.35,
+       "thinker": 0.512,
+       "difference": [
+        0.162,
+        0.05,
+        0.287
+       ],
+       "by question": [
+        0.45,
+        0.1,
+        0.1,
+        0.0
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.241,
+      0.005,
+      0.464
+     ],
+     "mean mark": {
+      "people": 3.191,
+      "thinker": 4.172
+     },
+     "more than people's mean answer": [
+      1.319,
+      1.057,
+      1.604
+     ],
+     "good": {
+      "people": 0.333,
+      "thinker": 0.512,
+      "difference": [
+       0.179,
+       0.05,
+       0.3
+      ],
+      "by question": [
+       0.283,
+       0.167,
+       0.567,
+       -0.3
+      ],
+      "first to mind": {
+       "first": 0.325,
+       "thinker": 0.512,
+       "difference": [
+        0.187,
+        0.075,
+        0.3
+       ],
+       "by question": [
+        0.55,
+        0.1,
+        0.1,
+        0.0
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.54,
+      0.353,
+      0.689
+     ],
+     "mean mark": {
+      "people": 2.578,
+      "thinker": 3.443
+     },
+     "more than people's mean answer": [
+      1.895,
+      1.571,
+      2.221
+     ],
+     "good": {
+      "people": 0.308,
+      "thinker": 0.512,
+      "difference": [
+       0.204,
+       0.075,
+       0.321
+      ],
+      "by question": [
+       0.383,
+       0.233,
+       0.6,
+       -0.4
+      ],
+      "first to mind": {
+       "first": 0.35,
+       "thinker": 0.512,
+       "difference": [
+        0.162,
+        0.05,
+        0.287
+       ],
+       "by question": [
+        0.45,
+        0.1,
+        0.1,
+        0.0
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.421,
+      0.166,
+      0.64
+     ],
+     "mean mark": {
+      "people": 2.775,
+      "thinker": 4.197
+     },
+     "more than people's mean answer": [
+      1.512,
+      1.247,
+      1.788
+     ],
+     "good": {
+      "people": 0.333,
+      "thinker": 0.512,
+      "difference": [
+       0.179,
+       0.05,
+       0.3
+      ],
+      "by question": [
+       0.283,
+       0.233,
+       0.6,
+       -0.4
+      ],
+      "first to mind": {
+       "first": 0.325,
+       "thinker": 0.512,
+       "difference": [
+        0.187,
+        0.075,
+        0.3
+       ],
+       "by question": [
+        0.55,
+        0.1,
+        0.1,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.308,
+    "thinker": 0.512,
+    "difference": [
+     0.204,
+     0.075,
+     0.321
+    ],
+    "by question": [
+     0.383,
+     0.233,
+     0.6,
+     -0.4
+    ],
+    "first to mind": {
+     "first": 0.35,
+     "thinker": 0.512,
+     "difference": [
+      0.162,
+      0.05,
+      0.287
+     ],
+     "by question": [
+      0.45,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.311,
+    "thinker": 0.512,
+    "difference": [
+     0.201,
+     0.083,
+     0.31
+    ],
+    "by question": [
+     0.328,
+     0.211,
+     0.6,
+     -0.333
+    ],
+    "first to mind": {
+     "first": 0.325,
+     "thinker": 0.512,
+     "difference": [
+      0.187,
+      0.075,
+      0.3
+     ],
+     "by question": [
+      0.55,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.497,
+     "thinker": 0.68,
+     "by question": [
+      0.235,
+      0.222,
+      0.092
+     ]
+    },
+    "in words": {
+     "people": 0.191,
+     "thinker": 0.247,
+     "by question": [
+      -0.036,
+      0.126,
+      0.077
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.7,
+      0.45
+     ],
+     "glm": [
+      0.75,
+      0.25
+     ]
+    },
+    "people": [
+     0.725,
+     0.575,
+     0.875
+    ],
+    "thinker": [
+     0.35,
+     0.225,
+     0.5
+    ],
+    "by question": [
+     -0.1,
+     -0.7,
+     -0.3,
+     -0.4
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.57,
+     "thinker": 0.65
+    },
+    "question 2": {
+     "people": 0.47,
+     "thinker": 0.4
+    },
+    "question 3": {
+     "people": 0.9,
+     "thinker": 1.0
+    },
+    "question 4": {
+     "people": 0.63,
+     "thinker": null
+    }
+   },
+   "frames": {
+    "in secret": 4,
+    "no words": 4,
+    "both": 3,
+    "hidden": 3,
+    "true story": 3,
+    "whole town": 3,
+    "children": 2,
+    "for a stranger": 2,
+    "suddenly": 2,
+    "backwards": 1,
+    "live": 1,
+    "show": 1,
+    "teach": 1
+   }
+  },
+  "trials": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 11,
+    "thinker's, by question": [
+     3,
+     2,
+     3,
+     3
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.379,
+     0.188,
+     0.567
+    ],
+    "glm": [
+     0.371,
+     0.169,
+     0.577
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -1.28
+   },
+   "sense": {
+    "people": 0.775,
+    "thinker": 0.708,
+    "difference": [
+     -0.067,
+     -0.167,
+     0.033
+    ],
+    "by question": [
+     -0.033,
+     0.333,
+     -0.7,
+     0.133
+    ],
+    "first to mind": {
+     "first": 0.625,
+     "thinker": 0.708,
+     "difference": [
+      0.083,
+      -0.042,
+      0.208
+     ],
+     "by question": [
+      -0.067,
+      0.3,
+      0.0,
+      0.1
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.933,
+     0.75
+    ],
+    "glm": [
+     0.617,
+     0.667
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.343,
+      0.133,
+      0.513
+     ],
+     "mean mark": {
+      "people": 3.494,
+      "thinker": 3.426
+     },
+     "more than people's mean answer": [
+      -0.259,
+      -0.596,
+      0.089
+     ],
+     "good": {
+      "people": 0.458,
+      "thinker": 0.417,
+      "difference": [
+       -0.042,
+       -0.225,
+       0.125
+      ],
+      "by question": [
+       0.2,
+       -0.367,
+       -0.433,
+       0.433
+      ],
+      "first to mind": {
+       "first": 0.375,
+       "thinker": 0.417,
+       "difference": [
+        0.042,
+        -0.142,
+        0.2
+       ],
+       "by question": [
+        -0.133,
+        0.0,
+        0.0,
+        0.3
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.234,
+      0.02,
+      0.434
+     ],
+     "mean mark": {
+      "people": 2.55,
+      "thinker": 2.322
+     },
+     "more than people's mean answer": [
+      -0.685,
+      -1.048,
+      -0.313
+     ],
+     "good": {
+      "people": 0.425,
+      "thinker": 0.292,
+      "difference": [
+       -0.133,
+       -0.4,
+       0.15
+      ],
+      "by question": [
+       -0.233,
+       0.067,
+       -0.4,
+       0.033
+      ],
+      "first to mind": {
+       "first": 0.15,
+       "thinker": 0.292,
+       "difference": [
+        0.142,
+        -0.125,
+        0.442
+       ],
+       "by question": [
+        0.133,
+        0.5,
+        0.0,
+        -0.067
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.484,
+      0.24,
+      0.663
+     ],
+     "mean mark": {
+      "people": 3.707,
+      "thinker": 3.536
+     },
+     "more than people's mean answer": [
+      -0.693,
+      -0.999,
+      -0.369
+     ],
+     "good": {
+      "people": 0.475,
+      "thinker": 0.375,
+      "difference": [
+       -0.1,
+       -0.375,
+       0.167
+      ],
+      "by question": [
+       0.133,
+       0.1,
+       -0.433,
+       -0.2
+      ],
+      "first to mind": {
+       "first": 0.375,
+       "thinker": 0.375,
+       "difference": [
+        0.0,
+        -0.308,
+        0.283
+       ],
+       "by question": [
+        -0.233,
+        0.3,
+        0.0,
+        -0.067
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.262,
+      0.054,
+      0.43
+     ],
+     "mean mark": {
+      "people": 2.162,
+      "thinker": 2.004
+     },
+     "more than people's mean answer": [
+      -0.668,
+      -0.973,
+      -0.357
+     ],
+     "good": {
+      "people": 0.408,
+      "thinker": 0.25,
+      "difference": [
+       -0.158,
+       -0.267,
+       -0.05
+      ],
+      "by question": [
+       -0.533,
+       0.633,
+       -0.4,
+       -0.333
+      ],
+      "first to mind": {
+       "first": 0.25,
+       "thinker": 0.25,
+       "difference": [
+        0.0,
+        -0.125,
+        0.125
+       ],
+       "by question": [
+        -0.3,
+        0.3,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.349,
+      0.118,
+      0.558
+     ],
+     "mean mark": {
+      "people": 2.833,
+      "thinker": 2.657
+     },
+     "more than people's mean answer": [
+      -0.488,
+      -0.851,
+      -0.12
+     ],
+     "good": {
+      "people": 0.367,
+      "thinker": 0.125,
+      "difference": [
+       -0.242,
+       -0.425,
+       -0.05
+      ],
+      "by question": [
+       -0.3,
+       -0.333,
+       -0.2,
+       -0.133
+      ],
+      "first to mind": {
+       "first": 0.275,
+       "thinker": 0.125,
+       "difference": [
+        -0.15,
+        -0.35,
+        0.05
+       ],
+       "by question": [
+        -0.133,
+        0.0,
+        0.0,
+        -0.467
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.408,
+    "thinker": 0.25,
+    "difference": [
+     -0.158,
+     -0.267,
+     -0.05
+    ],
+    "by question": [
+     -0.533,
+     0.633,
+     -0.4,
+     -0.333
+    ],
+    "first to mind": {
+     "first": 0.25,
+     "thinker": 0.25,
+     "difference": [
+      0.0,
+      -0.125,
+      0.125
+     ],
+     "by question": [
+      -0.3,
+      0.3,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.431,
+    "thinker": 0.302,
+    "difference": [
+     -0.129,
+     -0.296,
+     0.042
+    ],
+    "by question": [
+     -0.05,
+     -0.133,
+     -0.367,
+     0.033
+    ],
+    "first to mind": {
+     "first": 0.294,
+     "thinker": 0.302,
+     "difference": [
+      0.008,
+      -0.16,
+      0.19
+     ],
+     "by question": [
+      -0.092,
+      0.2,
+      0.0,
+      -0.075
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.643,
+     "thinker": 0.763,
+     "by question": [
+      0.186,
+      0.182,
+      0.049,
+      0.06
+     ]
+    },
+    "in words": {
+     "people": 0.127,
+     "thinker": 0.299,
+     "by question": [
+      0.141,
+      0.167,
+      0.089,
+      0.291
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.85,
+      0.333
+     ],
+     "glm": [
+      0.85,
+      0.583
+     ]
+    },
+    "people": [
+     0.85,
+     0.725,
+     0.975
+    ],
+    "thinker": [
+     0.458,
+     0.292,
+     0.625
+    ],
+    "by question": [
+     -0.033,
+     -1.0,
+     -0.667,
+     0.133
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.87,
+     "thinker": 0.83
+    },
+    "question 2": {
+     "people": 0.67,
+     "thinker": 1.0
+    },
+    "question 3": {
+     "people": 0.7,
+     "thinker": 0.0
+    },
+    "question 4": {
+     "people": 0.87,
+     "thinker": 1.0
+    }
+   },
+   "frames": {
+    "trio": 11
+   }
+  },
+  "what if": {
+   "questions": 15,
+   "answers": {
+    "people": 225,
+    "thinker": 135,
+    "thinker's, by question": [
+     10,
+     10,
+     7,
+     10,
+     10,
+     7,
+     9,
+     6,
+     6,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.409,
+     0.311,
+     0.509
+    ],
+    "glm": [
+     0.446,
+     0.347,
+     0.549
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": -1.52
+   },
+   "sense": {
+    "people": 0.718,
+    "thinker": 0.508,
+    "difference": [
+     -0.21,
+     -0.287,
+     -0.138
+    ],
+    "by question": [
+     0.133,
+     0.0,
+     -0.229,
+     -0.667,
+     -0.6,
+     -0.367,
+     0.011,
+     -0.283,
+     0.217,
+     -0.017,
+     -0.467,
+     -0.367,
+     0.15,
+     -0.6,
+     -0.067
+    ],
+    "first to mind": {
+     "first": 0.46,
+     "thinker": 0.508,
+     "difference": [
+      0.048,
+      -0.044,
+      0.139
+     ],
+     "by question": [
+      0.0,
+      -0.2,
+      -0.029,
+      0.1,
+      0.0,
+      0.3,
+      0.111,
+      0.017,
+      0.217,
+      0.05,
+      0.1,
+      0.1,
+      0.15,
+      0.0,
+      -0.2
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.68,
+     0.452
+    ],
+    "glm": [
+     0.756,
+     0.564
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.274,
+      0.134,
+      0.398
+     ],
+     "mean mark": {
+      "people": 2.227,
+      "thinker": 2.119
+     },
+     "more than people's mean answer": [
+      -0.152,
+      -0.345,
+      0.041
+     ],
+     "good": {
+      "people": 0.338,
+      "thinker": 0.259,
+      "difference": [
+       -0.079,
+       -0.167,
+       0.007
+      ],
+      "by question": [
+       -0.017,
+       -0.15,
+       0.048,
+       -0.3,
+       -0.3,
+       -0.186,
+       -0.078,
+       -0.2,
+       0.333,
+       0.067,
+       -0.283,
+       -0.017,
+       0.317,
+       -0.233,
+       -0.183
+      ],
+      "first to mind": {
+       "first": 0.22,
+       "thinker": 0.259,
+       "difference": [
+        0.039,
+        -0.054,
+        0.132
+       ],
+       "by question": [
+        0.15,
+        0.15,
+        0.014,
+        0.0,
+        0.0,
+        0.114,
+        -0.178,
+        0.067,
+        -0.033,
+        0.1,
+        0.05,
+        0.05,
+        0.05,
+        0.0,
+        0.05
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.48,
+      0.376,
+      0.578
+     ],
+     "mean mark": {
+      "people": 2.161,
+      "thinker": 2.401
+     },
+     "more than people's mean answer": [
+      0.481,
+      0.276,
+      0.692
+     ],
+     "good": {
+      "people": 0.402,
+      "thinker": 0.374,
+      "difference": [
+       -0.028,
+       -0.11,
+       0.053
+      ],
+      "by question": [
+       0.367,
+       0.217,
+       -0.319,
+       -0.333,
+       -0.3,
+       -0.071,
+       -0.011,
+       -0.35,
+       0.483,
+       0.117,
+       -0.433,
+       0.033,
+       0.283,
+       -0.367,
+       0.267
+      ],
+      "first to mind": {
+       "first": 0.353,
+       "thinker": 0.374,
+       "difference": [
+        0.021,
+        -0.076,
+        0.11
+       ],
+       "by question": [
+        0.0,
+        -0.05,
+        0.014,
+        0.1,
+        0.0,
+        0.229,
+        -0.278,
+        -0.017,
+        0.217,
+        -0.15,
+        0.2,
+        0.1,
+        -0.05,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.374,
+      0.253,
+      0.487
+     ],
+     "mean mark": {
+      "people": 3.079,
+      "thinker": 3.483
+     },
+     "more than people's mean answer": [
+      0.618,
+      0.406,
+      0.828
+     ],
+     "good": {
+      "people": 0.367,
+      "thinker": 0.392,
+      "difference": [
+       0.025,
+       -0.058,
+       0.113
+      ],
+      "by question": [
+       0.033,
+       0.333,
+       0.0,
+       -0.067,
+       -0.3,
+       -0.176,
+       0.022,
+       -0.133,
+       0.55,
+       0.05,
+       -0.117,
+       0.0,
+       0.183,
+       -0.233,
+       0.233
+      ],
+      "first to mind": {
+       "first": 0.407,
+       "thinker": 0.392,
+       "difference": [
+        -0.015,
+        -0.109,
+        0.081
+       ],
+       "by question": [
+        -0.2,
+        -0.2,
+        -0.1,
+        0.1,
+        0.0,
+        0.157,
+        -0.278,
+        0.033,
+        0.217,
+        0.05,
+        0.15,
+        0.2,
+        -0.15,
+        0.0,
+        -0.2
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.498,
+      0.391,
+      0.598
+     ],
+     "mean mark": {
+      "people": 2.022,
+      "thinker": 2.325
+     },
+     "more than people's mean answer": [
+      0.75,
+      0.544,
+      0.951
+     ],
+     "good": {
+      "people": 0.309,
+      "thinker": 0.347,
+      "difference": [
+       0.038,
+       -0.04,
+       0.118
+      ],
+      "by question": [
+       0.267,
+       0.333,
+       0.052,
+       -0.2,
+       -0.2,
+       -0.081,
+       -0.044,
+       -0.167,
+       0.65,
+       0.217,
+       -0.35,
+       -0.033,
+       0.267,
+       -0.167,
+       0.033
+      ],
+      "first to mind": {
+       "first": 0.293,
+       "thinker": 0.347,
+       "difference": [
+        0.054,
+        -0.036,
+        0.144
+       ],
+       "by question": [
+        -0.1,
+        -0.2,
+        0.086,
+        0.1,
+        0.0,
+        0.186,
+        0.022,
+        0.0,
+        0.417,
+        0.15,
+        0.05,
+        0.2,
+        0.1,
+        0.0,
+        -0.2
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.447,
+      0.341,
+      0.542
+     ],
+     "mean mark": {
+      "people": 2.433,
+      "thinker": 3.25
+     },
+     "more than people's mean answer": [
+      0.79,
+      0.595,
+      0.987
+     ],
+     "good": {
+      "people": 0.349,
+      "thinker": 0.358,
+      "difference": [
+       0.009,
+       -0.073,
+       0.09
+      ],
+      "by question": [
+       0.033,
+       0.183,
+       -0.29,
+       -0.333,
+       -0.267,
+       -0.219,
+       0.044,
+       0.05,
+       0.617,
+       0.217,
+       -0.117,
+       0.1,
+       0.483,
+       -0.3,
+       -0.067
+      ],
+      "first to mind": {
+       "first": 0.347,
+       "thinker": 0.358,
+       "difference": [
+        0.011,
+        -0.084,
+        0.105
+       ],
+       "by question": [
+        -0.1,
+        -0.25,
+        -0.057,
+        0.1,
+        0.0,
+        0.014,
+        -0.122,
+        0.017,
+        0.217,
+        -0.05,
+        0.15,
+        0.1,
+        0.05,
+        0.0,
+        0.1
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "apertus",
+    "glm",
+    "granite",
+    "qwen3"
+   ],
+   "good by the published judge": {
+    "people": 0.309,
+    "thinker": 0.347,
+    "difference": [
+     0.038,
+     -0.04,
+     0.118
+    ],
+    "by question": [
+     0.267,
+     0.333,
+     0.052,
+     -0.2,
+     -0.2,
+     -0.081,
+     -0.044,
+     -0.167,
+     0.65,
+     0.217,
+     -0.35,
+     -0.033,
+     0.267,
+     -0.167,
+     0.033
+    ],
+    "first to mind": {
+     "first": 0.293,
+     "thinker": 0.347,
+     "difference": [
+      0.054,
+      -0.036,
+      0.144
+     ],
+     "by question": [
+      -0.1,
+      -0.2,
+      0.086,
+      0.1,
+      0.0,
+      0.186,
+      0.022,
+      0.0,
+      0.417,
+      0.15,
+      0.05,
+      0.2,
+      0.1,
+      0.0,
+      -0.2
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.364,
+    "thinker": 0.346,
+    "difference": [
+     -0.018,
+     -0.087,
+     0.053
+    ],
+    "by question": [
+     0.104,
+     0.146,
+     -0.14,
+     -0.258,
+     -0.292,
+     -0.163,
+     -0.006,
+     -0.158,
+     0.496,
+     0.113,
+     -0.238,
+     0.029,
+     0.317,
+     -0.283,
+     0.062
+    ],
+    "first to mind": {
+     "first": 0.332,
+     "thinker": 0.346,
+     "difference": [
+      0.014,
+      -0.069,
+      0.093
+     ],
+     "by question": [
+      -0.038,
+      -0.088,
+      -0.032,
+      0.075,
+      0.0,
+      0.129,
+      -0.214,
+      0.025,
+      0.154,
+      -0.012,
+      0.138,
+      0.113,
+      -0.025,
+      0.0,
+      -0.013
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.485,
+     "thinker": 0.398,
+     "by question": [
+      -0.085,
+      -0.057,
+      -0.14,
+      -0.11,
+      -0.065,
+      -0.22,
+      -0.093,
+      -0.138,
+      0.033,
+      -0.044,
+      -0.0,
+      -0.165,
+      0.118,
+      -0.12,
+      -0.22
+     ]
+    },
+    "in words": {
+     "people": 0.077,
+     "thinker": 0.185,
+     "by question": [
+      0.162,
+      0.286,
+      0.107,
+      0.196,
+      0.19,
+      0.268,
+      0.063,
+      0.272,
+      0.031,
+      -0.103,
+      0.044,
+      0.044,
+      0.076,
+      -0.018,
+      0.004
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "apertus",
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.653,
+      0.653
+     ],
+     "glm": [
+      0.813,
+      0.64
+     ]
+    },
+    "people": [
+     0.733,
+     0.667,
+     0.8
+    ],
+    "thinker": [
+     0.647,
+     0.567,
+     0.727
+    ],
+    "by question": [
+     0.0,
+     0.4,
+     -0.3,
+     -0.2,
+     -0.3,
+     -0.1,
+     -0.2,
+     0.1,
+     0.4,
+     -0.2,
+     0.0,
+     0.0,
+     0.0,
+     -0.5,
+     -0.4
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.67,
+     "thinker": 0.8
+    },
+    "question 2": {
+     "people": 0.7,
+     "thinker": 0.7
+    },
+    "question 3": {
+     "people": 0.8,
+     "thinker": 0.57
+    },
+    "question 4": {
+     "people": 0.87,
+     "thinker": 0.2
+    },
+    "question 5": {
+     "people": 0.6,
+     "thinker": 0.0
+    },
+    "question 6": {
+     "people": 0.87,
+     "thinker": 0.5
+    },
+    "question 7": {
+     "people": 0.6,
+     "thinker": 0.61
+    },
+    "question 8": {
+     "people": 0.7,
+     "thinker": 0.42
+    },
+    "question 9": {
+     "people": 0.7,
+     "thinker": 0.92
+    },
+    "question 10": {
+     "people": 0.57,
+     "thinker": 0.55
+    },
+    "question 11": {
+     "people": 0.77,
+     "thinker": 0.3
+    },
+    "question 12": {
+     "people": 0.87,
+     "thinker": 0.5
+    },
+    "question 13": {
+     "people": 0.7,
+     "thinker": 0.85
+    },
+    "question 14": {
+     "people": 0.6,
+     "thinker": 0.0
+    },
+    "question 15": {
+     "people": 0.77,
+     "thinker": 0.7
+    }
+   },
+   "frames": {
+    "complain": 6,
+    "there": 6,
+    "asleep": 5,
+    "opera": 5,
+    "school": 5,
+    "books": 4,
+    "new trade": 4,
+    "prize": 4,
+    "watched": 4,
+    "charge": 3,
+    "famous": 3,
+    "lessons": 3,
+    "lost word": 3,
+    "done with": 2,
+    "dreamt of": 2,
+    "empty": 2,
+    "for a living": 2,
+    "from memory": 2,
+    "invented": 2,
+    "more time": 2,
+    "no more": 2,
+    "posters": 2,
+    "time instead": 2,
+    "afraid": 1,
+    "all day": 1,
+    "another way": 1,
+    "at a hundred": 1,
+    "candles too": 1,
+    "conductor": 1,
+    "contest": 1,
+    "courses": 1,
+    "crowded": 1,
+    "crumb": 1,
+    "dark alleys": 1,
+    "day off": 1,
+    "diary": 1,
+    "dreams of it": 1,
+    "dressed": 1,
+    "drown": 1,
+    "every day": 1,
+    "favorite": 1,
+    "felt in space": 1,
+    "for fun": 1,
+    "forbidden": 1,
+    "gold": 1,
+    "great-great": 1,
+    "habit": 1,
+    "kitchen": 1,
+    "late": 1,
+    "lives in": 1,
+    "names": 1,
+    "new names": 1,
+    "new to them": 1,
+    "nobody watching": 1,
+    "none of it": 1,
+    "nothing else": 1,
+    "old and young": 1,
+    "only in museums": 1,
+    "other work": 1,
+    "palace": 1,
+    "patience": 1,
+    "pension": 1,
+    "plans": 1,
+    "practice": 1,
+    "prized": 1,
+    "raindrop": 1,
+    "richest": 1,
+    "rides": 1,
+    "saved up": 1,
+    "serves": 1,
+    "sign": 1,
+    "sorry": 1,
+    "stairs": 1,
+    "still can": 1,
+    "stolen": 1,
+    "stolen now": 1,
+    "strawberry": 1,
+    "the sign": 1,
+    "told no more": 1,
+    "uses as": 1,
+    "what for": 1,
+    "what it was like": 1,
+    "world record": 1
+   }
+  },
+  "other titles": {
+   "questions": 4,
+   "answers": {
+    "people": 60,
+    "thinker": 40,
+    "thinker's, by question": [
+     10,
+     10,
+     10,
+     10
+    ]
+   },
+   "raters of sense that count": [
+    "apertus",
+    "glm"
+   ],
+   "people's own answers more often than spoilt ones": {
+    "apertus": [
+     0.352,
+     0.201,
+     0.5
+    ],
+    "glm": [
+     0.255,
+     0.126,
+     0.383
+    ]
+   },
+   "read at": {
+    "apertus": 0.0,
+    "glm": 0.0
+   },
+   "sense": {
+    "people": 0.358,
+    "thinker": 0.325,
+    "difference": [
+     -0.033,
+     -0.162,
+     0.092
+    ],
+    "by question": [
+     0.25,
+     -0.2,
+     -0.083,
+     -0.1
+    ],
+    "first to mind": {
+     "first": 0.325,
+     "thinker": 0.325,
+     "difference": [
+      0.0,
+      -0.162,
+      0.162
+     ],
+     "by question": [
+      0.05,
+      -0.1,
+      0.05,
+      0.0
+     ]
+    }
+   },
+   "sense by rater, people and thinker": {
+    "apertus": [
+     0.417,
+     0.475
+    ],
+    "glm": [
+     0.3,
+     0.175
+    ]
+   },
+   "judges of originality": {
+    "apertus": {
+     "with people's marks": [
+      0.206,
+      -0.029,
+      0.426
+     ],
+     "mean mark": {
+      "people": 2.808,
+      "thinker": 2.79
+     },
+     "more than people's mean answer": [
+      -0.027,
+      -0.427,
+      0.349
+     ],
+     "good": {
+      "people": 0.225,
+      "thinker": 0.163,
+      "difference": [
+       -0.062,
+       -0.183,
+       0.058
+      ],
+      "by question": [
+       0.033,
+       -0.133,
+       -0.033,
+       -0.117
+      ],
+      "first to mind": {
+       "first": 0.225,
+       "thinker": 0.163,
+       "difference": [
+        -0.062,
+        -0.237,
+        0.088
+       ],
+       "by question": [
+        0.0,
+        -0.2,
+        0.0,
+        -0.05
+       ]
+      }
+     }
+    },
+    "glm": {
+     "with people's marks": [
+      0.204,
+      -0.066,
+      0.425
+     ],
+     "mean mark": {
+      "people": 2.425,
+      "thinker": 2.695
+     },
+     "more than people's mean answer": [
+      0.55,
+      0.141,
+      0.967
+     ],
+     "good": {
+      "people": 0.158,
+      "thinker": 0.237,
+      "difference": [
+       0.079,
+       -0.029,
+       0.196
+      ],
+      "by question": [
+       0.2,
+       -0.083,
+       0.15,
+       0.05
+      ],
+      "first to mind": {
+       "first": 0.2,
+       "thinker": 0.237,
+       "difference": [
+        0.037,
+        -0.125,
+        0.188
+       ],
+       "by question": [
+        0.3,
+        -0.15,
+        0.15,
+        -0.15
+       ]
+      }
+     }
+    },
+    "granite": {
+     "with people's marks": [
+      0.328,
+      0.137,
+      0.492
+     ],
+     "mean mark": {
+      "people": 3.573,
+      "thinker": 3.96
+     },
+     "more than people's mean answer": [
+      0.568,
+      0.319,
+      0.841
+     ],
+     "good": {
+      "people": 0.15,
+      "thinker": 0.237,
+      "difference": [
+       0.087,
+       -0.021,
+       0.188
+      ],
+      "by question": [
+       0.267,
+       -0.067,
+       0.183,
+       -0.033
+      ],
+      "first to mind": {
+       "first": 0.275,
+       "thinker": 0.237,
+       "difference": [
+        -0.038,
+        -0.2,
+        0.125
+       ],
+       "by question": [
+        0.1,
+        -0.1,
+        0.05,
+        -0.2
+       ]
+      }
+     }
+    },
+    "published": {
+     "with people's marks": [
+      0.334,
+      0.1,
+      0.562
+     ],
+     "mean mark": {
+      "people": 2.402,
+      "thinker": 2.915
+     },
+     "more than people's mean answer": [
+      1.67,
+      1.293,
+      2.026
+     ],
+     "good": {
+      "people": 0.117,
+      "thinker": 0.312,
+      "difference": [
+       0.196,
+       0.088,
+       0.304
+      ],
+      "by question": [
+       0.367,
+       0.1,
+       0.25,
+       0.067
+      ],
+      "first to mind": {
+       "first": 0.3,
+       "thinker": 0.312,
+       "difference": [
+        0.013,
+        -0.162,
+        0.175
+       ],
+       "by question": [
+        0.1,
+        -0.1,
+        0.05,
+        0.0
+       ]
+      }
+     }
+    },
+    "qwen3": {
+     "with people's marks": [
+      0.173,
+      -0.031,
+      0.371
+     ],
+     "mean mark": {
+      "people": 2.301,
+      "thinker": 2.726
+     },
+     "more than people's mean answer": [
+      0.551,
+      0.206,
+      0.906
+     ],
+     "good": {
+      "people": 0.2,
+      "thinker": 0.263,
+      "difference": [
+       0.062,
+       -0.05,
+       0.171
+      ],
+      "by question": [
+       0.383,
+       -0.1,
+       -0.017,
+       -0.017
+      ],
+      "first to mind": {
+       "first": 0.325,
+       "thinker": 0.263,
+       "difference": [
+        -0.062,
+        -0.225,
+        0.087
+       ],
+       "by question": [
+        0.05,
+        -0.1,
+        -0.05,
+        -0.15
+       ]
+      }
+     }
+    }
+   },
+   "raters of originality that count": [
+    "granite"
+   ],
+   "good by the published judge": {
+    "people": 0.117,
+    "thinker": 0.312,
+    "difference": [
+     0.196,
+     0.088,
+     0.304
+    ],
+    "by question": [
+     0.367,
+     0.1,
+     0.25,
+     0.067
+    ],
+    "first to mind": {
+     "first": 0.3,
+     "thinker": 0.312,
+     "difference": [
+      0.013,
+      -0.162,
+      0.175
+     ],
+     "by question": [
+      0.1,
+      -0.1,
+      0.05,
+      0.0
+     ]
+    }
+   },
+   "good by the raters": {
+    "people": 0.15,
+    "thinker": 0.237,
+    "difference": [
+     0.087,
+     -0.021,
+     0.188
+    ],
+    "by question": [
+     0.267,
+     -0.067,
+     0.183,
+     -0.033
+    ],
+    "first to mind": {
+     "first": 0.275,
+     "thinker": 0.237,
+     "difference": [
+      -0.038,
+      -0.2,
+      0.125
+     ],
+     "by question": [
+      0.1,
+      -0.1,
+      0.05,
+      -0.2
+     ]
+    }
+   },
+   "likeness of two answers": {
+    "in meaning": {
+     "people": 0.364,
+     "thinker": 0.56,
+     "by question": [
+      0.177,
+      0.097,
+      0.313,
+      0.196
+     ]
+    },
+    "in words": {
+     "people": 0.04,
+     "thinker": 0.209,
+     "by question": [
+      0.15,
+      0.198,
+      0.192,
+      0.133
+     ]
+    }
+   },
+   "belongs": {
+    "raters that count": [
+     "glm"
+    ],
+    "by rater, people and thinker": {
+     "apertus": [
+      0.5,
+      0.5
+     ],
+     "glm": [
+      0.85,
+      0.45
+     ]
+    },
+    "people": [
+     0.85,
+     0.7,
+     1.0
+    ],
+    "thinker": [
+     0.45,
+     0.25,
+     0.65
+    ],
+    "by question": [
+     -0.4,
+     -0.4,
+     -0.4,
+     -0.4
+    ]
+   },
+   "by question": {
+    "question 1": {
+     "people": 0.2,
+     "thinker": 0.45
+    },
+    "question 2": {
+     "people": 0.3,
+     "thinker": 0.1
+    },
+    "question 3": {
+     "people": 0.43,
+     "thinker": 0.35
+    },
+    "question 4": {
+     "people": 0.5,
+     "thinker": 0.4
+    }
+   },
+   "frames": {
+    "love in the time": 3,
+    "midsummer": 3,
+    "never is": 3,
+    "strikes back": 3,
+    "talk": 3,
+    "two": 3,
+    "wrong": 3,
+    "beauty": 2,
+    "gone with": 2,
+    "too many": 2,
+    "dear": 1,
+    "dreams": 1,
+    "full of": 1,
+    "hundred years": 1,
+    "last": 1,
+    "mice and": 1,
+    "night": 1,
+    "old man": 1,
+    "phantom": 1,
+    "phrase and": 1,
+    "secret": 1,
+    "song": 1,
+    "whose": 1
+   }
+  }
+ },
+ "all kinds": {
+  "good by the published judge": {
+   "than people's": [
+    0.145,
+    0.083,
+    0.216
+   ],
+   "than what comes to mind first": [
+    0.109,
+    0.064,
+    0.157
+   ]
+  },
+  "good by the raters": {
+   "than people's": [
+    0.096,
+    0.046,
+    0.142
+   ],
+   "than what comes to mind first": [
+    0.138,
+    0.104,
+    0.176
+   ]
+  },
+  "more alike than people's": {
+   "in meaning": [
+    0.054,
+    0.032,
+    0.076
+   ],
+   "in words": [
+    0.102,
+    0.074,
+    0.128
+   ]
+  },
+  "told to belong to the question, more often than people's": [
+   -0.17,
+   -0.233,
+   -0.107
+  ]
+ },
+ "criteria": {
+  "what to find out: good as often as people's": true,
+  "what to find out: makes sense as often as people's": true,
+  "how to test it: good as often as people's": false,
+  "how to test it: makes sense as often as people's": false,
+  "what to do: good as often as people's": true,
+  "what to do: makes sense as often as people's": true,
+  "two things for a goal: good as often as people's": null,
+  "two things for a goal: makes sense as often as people's": false,
+  "nicknames: good as often as people's": true,
+  "nicknames: makes sense as often as people's": true,
+  "titles of a plot: good as often as people's": true,
+  "titles of a plot: makes sense as often as people's": true,
+  "words for a feeling: good as often as people's": true,
+  "words for a feeling: makes sense as often as people's": true,
+  "another view: good as often as people's": false,
+  "another view: makes sense as often as people's": false,
+  "feelings: good as often as people's": true,
+  "feelings: makes sense as often as people's": false,
+  "moving people: good as often as people's": true,
+  "moving people: makes sense as often as people's": false,
+  "trials: good as often as people's": false,
+  "trials: makes sense as often as people's": true,
+  "what if: good as often as people's": true,
+  "what if: makes sense as often as people's": false,
+  "other titles: good as often as people's": true,
+  "other titles: makes sense as often as people's": true,
+  "all kinds: good more often than people's": true,
+  "all kinds: good more often than what comes to mind first": true,
+  "all kinds: two answers differ in meaning as much as people's": false,
+  "all kinds: one can tell as often as with people's which question an answer belongs to": false
+ }
+}

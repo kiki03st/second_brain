@@ -3757,6 +3757,177 @@ met again. Three of the parts (`eleventh`, `lists` and `marked` of `creative_fai
 round before the last changes: the numbers are the same to three digits, since nothing in the search and the judge of uses was
 touched. The rest is measured while the raters read, and the table stands with the results.
 
+**What came out**, read once, on 2026-12-31 at the commit that holds the text above (`runs/creative/kinds_again.json`,
+`picks.json`, `since.json`). Of the 33 criteria 19 are met and 13 are missed. For one, how good two things for a goal are,
+nobody can tell. My guesses had added up to 18.1. The mean square of their errors is 0.24, and whoever says one half every time
+gets 0.25. So I had the number about right and hardly knew which ones.
+
+*How it was read.* The raters were asked one after the other. What runs the jobs here ends them after two hours, so three lists
+were cut off half way (GLM-4 on sense, Qwen3 and Ocsai 2 on originality) and went on from what had been written down. Nothing
+that stood there was asked again. Engine, benches and lists are those of the text above. In `kinds_again.json` the questions of
+each kind are numbered in the order of the alphabet and not written out, since many of them are my translations of a collection
+that gives no leave to pass its questions on.
+
+| | met when | my guess | measured | |
+|---|---|---|---|---|
+| what if: make sense as often as people's | itself above -0.10 | 0.65 | -0.21 [-0.29, -0.14] (0.72 people, 0.51 thinker) | **missed** |
+| what if: good as often as people's | lower ends above -0.10 | 0.75 | +0.04 [-0.04, 0.12]; -0.02 [-0.09, 0.05] | met |
+| what to do: make sense as often as people's | itself above -0.10 | 0.65 | +0.02 [-0.03, 0.08] (0.75 people, 0.77 thinker) | met |
+| what to do: good as often as people's | lower ends above -0.10 | 0.6 | +0.29 [0.22, 0.36]; +0.28 [0.22, 0.34] | met |
+| two things for a goal: make sense as often as people's | itself above -0.10 | 0.6 | -0.13 [-0.26, -0.01] (0.78 people, 0.65 thinker) | **missed** |
+| two things for a goal: good as often as people's | lower ends above -0.10 | 0.25 | +0.28 [0.14, 0.42]; - | nobody can tell |
+| titles of a plot: make sense as often as people's | itself above -0.10 | 0.85 | +0.12 [0.03, 0.22] (0.78 people, 0.90 thinker) | met |
+| titles of a plot: good as often as people's | lower ends above -0.10 | 0.3 | +0.33 [0.16, 0.48]; +0.20 [0.03, 0.37] | met |
+| other titles: make sense as often as people's | itself above -0.10 | 0.85 | -0.03 [-0.16, 0.09] (0.36 people, 0.33 thinker) | met |
+| other titles: good as often as people's | lower ends above -0.10 | 0.5 | +0.20 [0.09, 0.30]; +0.09 [-0.02, 0.19] | met |
+| words for a feeling: make sense as often as people's | itself above -0.10 | 0.8 | -0.06 [-0.17, 0.06] (0.66 people, 0.60 thinker) | met |
+| words for a feeling: good as often as people's | lower ends above -0.10 | 0.35 | +0.32 [0.19, 0.43]; +0.10 [-0.01, 0.20] | met |
+| another view: make sense as often as people's | itself above -0.10 | 0.7 | -0.15 [-0.33, 0.03] (0.70 people, 0.55 thinker) | **missed** |
+| another view: good as often as people's | lower ends above -0.10 | 0.6 | +0.06 [-0.15, 0.25]; +0.08 [-0.11, 0.25] | **missed** |
+| feelings: make sense as often as people's | itself above -0.10 | 0.4 | -0.28 [-0.40, -0.15] (0.80 people, 0.53 thinker) | **missed** |
+| feelings: good as often as people's | lower ends above -0.10 | 0.5 | +0.08 [-0.07, 0.23]; +0.09 [-0.04, 0.21] | met |
+| moving people: make sense as often as people's | itself above -0.10 | 0.55 | -0.13 [-0.24, -0.03] (0.64 people, 0.51 thinker) | **missed** |
+| moving people: good as often as people's | lower ends above -0.10 | 0.6 | +0.20 [0.07, 0.32]; +0.20 [0.08, 0.31] | met |
+| trials: make sense as often as people's | itself above -0.10 | 0.6 | -0.07 [-0.17, 0.03] (0.78 people, 0.71 thinker) | met |
+| trials: good as often as people's | lower ends above -0.10 | 0.4 | -0.16 [-0.27, -0.05]; -0.13 [-0.30, 0.04] | **missed** |
+| nicknames: make sense as often as people's | itself above -0.10 | 0.8 | -0.04 [-0.24, 0.13] (0.47 people, 0.42 thinker) | met |
+| nicknames: good as often as people's | lower ends above -0.10 | 0.6 | +0.24 [0.06, 0.41]; +0.15 [-0.04, 0.32] | met |
+| what to find out: make sense as often as people's | itself above -0.10 | 0.3 | -0.09 [-0.19, 0.01] (0.89 people, 0.80 thinker) | met |
+| what to find out: good as often as people's | lower ends above -0.10 | 0.35 | +0.34 [0.16, 0.52]; +0.07 [-0.09, 0.23] | met |
+| how to test it: make sense as often as people's | itself above -0.10 | 0.5 | -0.28 [-0.49, -0.06] (0.89 people, 0.61 thinker) | **missed** |
+| how to test it: good as often as people's | lower ends above -0.10 | 0.6 | +0.04 [-0.23, 0.33]; +0.04 [-0.21, 0.32] | **missed** |
+| all kinds: good more often than people's | two lower ends above 0 | 0.75 | +0.14 [0.08, 0.22]; +0.10 [0.05, 0.14] | met |
+| all kinds: good more often than what comes to mind first | two lower ends above 0 | 0.65 | +0.11 [0.06, 0.16]; +0.14 [0.10, 0.18] | met |
+| two of its answers differ in meaning as much as two of people's | upper end below 0.05 | 0.3 | +0.05 [0.03, 0.08] | **missed** |
+| one can tell which question an answer belongs to as often as with people's | lower end above -0.10 | 0.5 | -0.17 [-0.23, -0.11] | **missed** |
+| what it picks from all that people named is good more often than without asking whether it works, without asking whether it is new, all things people named | three lower ends above 0 | 0.2 | +0.21 [0.13, 0.28]; +0.10 [0.05, 0.15]; +0.22 [0.16, 0.27] | met |
+| reasons: make sense more often than those of the engine before | lower end above 0 | 0.6 | -0.04 [-0.08, 0.00] (0.37 before, 0.34 now) | **missed** |
+| suppositions: make sense more often than those of the engine before | lower end above 0 | 0.5 | +0.11 [-0.03, 0.25] (0.40 before, 0.51 now) | **missed** |
+
+*Sentences.* By kind, share of yes:
+
+| | makes sense: people, thinker, the first to come to mind | the same by rater: people, thinker | good by the published judge | good by the raters | raters of originality that count | two answers alike in words: people, thinker |
+|---|---|---|---|---|---|---|
+| what to find out | 0.89, 0.80, 0.63 | apertus 0.91, 0.83; glm 0.87, 0.77 | 0.39, 0.73, 0.50 | 0.46, 0.53, 0.33 | apertus, glm, granite, qwen3 | 0.14, 0.28 |
+| how to test it | 0.89, 0.61, 0.63 | apertus 0.87, 0.56; glm 0.91, 0.67 | 0.46, 0.50, 0.63 | 0.46, 0.50, 0.46 | apertus, glm, qwen3 | 0.12, 0.26 |
+| what to do | 0.75, 0.77, 0.58 | apertus 0.72, 0.71; glm 0.78, 0.82 | 0.37, 0.66, 0.46 | 0.39, 0.67, 0.46 | apertus, glm, granite, qwen3 | 0.13, 0.17 |
+| two things for a goal | 0.78, 0.65, 0.76 | apertus 0.86, 0.57; glm 0.70, 0.73 | 0.33, 0.61, 0.57 | - | none | 0.11, 0.29 |
+| nicknames | 0.47, 0.42, 0.13 | apertus 0.62, 0.66; glm 0.31, 0.19 | 0.18, 0.42, 0.03 | 0.27, 0.42, 0.03 | apertus, glm, granite, qwen3 | 0.01, 0.29 |
+| titles of a plot | 0.78, 0.90, 0.85 | apertus 0.63, 0.88; glm 0.92, 0.93 | 0.46, 0.79, 0.85 | 0.43, 0.64, 0.55 | qwen3 | 0.02, 0.02 |
+| words for a feeling | 0.66, 0.60, 0.55 | apertus 0.52, 0.31; glm 0.80, 0.89 | 0.25, 0.57, 0.45 | 0.34, 0.43, 0.32 | apertus, glm, granite, qwen3 | 0.04, 0.00 |
+| another view | 0.70, 0.55, 0.42 | apertus 0.57, 0.42; glm 0.83, 0.69 | 0.43, 0.49, 0.35 | 0.41, 0.48, 0.24 | apertus, glm, granite | 0.16, 0.20 |
+| feelings | 0.80, 0.53, 0.35 | apertus 0.70, 0.23; glm 0.90, 0.82 | 0.41, 0.49, 0.28 | 0.42, 0.50, 0.33 | apertus, glm, granite, qwen3 | 0.26, 0.29 |
+| moving people | 0.64, 0.51, 0.35 | apertus 0.43, 0.40; glm 0.85, 0.62 | 0.31, 0.51, 0.35 | 0.31, 0.51, 0.33 | apertus, granite, qwen3 | 0.19, 0.25 |
+| trials | 0.78, 0.71, 0.62 | apertus 0.93, 0.75; glm 0.62, 0.67 | 0.41, 0.25, 0.25 | 0.43, 0.30, 0.29 | apertus, glm, granite, qwen3 | 0.13, 0.30 |
+| what if | 0.72, 0.51, 0.46 | apertus 0.68, 0.45; glm 0.76, 0.56 | 0.31, 0.35, 0.29 | 0.36, 0.35, 0.33 | apertus, glm, granite, qwen3 | 0.08, 0.18 |
+| other titles | 0.36, 0.33, 0.33 | apertus 0.42, 0.47; glm 0.30, 0.17 | 0.12, 0.31, 0.30 | 0.15, 0.24, 0.28 | granite | 0.04, 0.21 |
+
+- *Over all kinds what it says is good more often than what people say*, by 0.14 [0.08, 0.22] and 0.10 [0.05, 0.14], and good as
+  often in nine of the thirteen, by both yardsticks where both can tell. It is furthest ahead with what to find out, titles for
+  a plot, words for a feeling, what to do and nicknames. Good means that it makes sense and is more original than people's mean
+  answer to the same question.
+- *And it makes sense less often*: 0.61 for 0.71 on the mean over kinds, less often for 48 of the 79 questions. What comes to
+  mind first makes sense in 0.51. Its lead in what is good comes from originality alone. In six kinds it is behind in sense by
+  more than a tenth.
+- *The rehearsal had promised more.* On the building questions OLMo had said yes to 0.65 of what the thinker says and to 0.51 of
+  what people say. It had become a teacher by then. Two raters that taught nothing turn that round. So the word of a teacher on
+  its pupil is worth little, and I shall not go by one again.
+- *What if* is missed by more than a round ago, -0.21 for -0.11, though with other questions and other raters. Looked at
+  afterwards: for four of the fifteen the difference is -0.47 to -0.67, and there the sentence was taken wrongly. If gravity is
+  no more, gravity wins a prize for ceasing to exist. If everybody can read and write, it is the earth that keeps a diary. If
+  shops sell on the net only, they go to school to learn closing their stores. If magic is there for everybody, it writes books
+  about becoming accessible to. A cause that nobody does was taken for somebody who does something, and of two deeds one was
+  lost. For the other eleven the difference is -0.07. They are what is left when the worst are taken away, so that is no result.
+- *Feelings do not go with what has happened.* Whoever has lost a pet is told that one half of them is happy and the other half
+  wants to be a butterfly. A dog that was run over calls up "excitement, relief and curiosity". The engine knows from what
+  people told of everyday events how one feels after a deed. It does not ask whether what happened is good or bad for the one
+  who tells it. Three feelings at a time are besides the only kind where it is less original than people.
+- *What moves people* is missed for the one of the four to which it had no answer, what makes people aggressive. That counts as
+  not good, as the rule says. On the other three it is level with people: all ten scenes for a laugh make sense to the raters
+  (people's 0.90), of those for cheers 0.65 (0.57), of those for tears 0.40 (0.47). For tears it films ninjas who find a stray
+  dog at the airport, in slow motion.
+- *A guess to test* is taken apart wrongly now and then (whether what is eaten in one country makes people healthier: "give the
+  people twice as many countries and see whether it doubles"). For each of the three guesses it had no more than the three
+  answers it gives with the lower bar.
+- *Two things for a goal*: 0.65 for 0.78, and what comes to mind first makes sense in 0.76. Judge and value cost something here.
+- *One can tell less well what its answers belong to*, by 0.17 [0.11, 0.23]. It is so for what moves people (0.35, people 0.73),
+  three feelings (0.46, 0.85), other titles (0.45, 0.85), another view (0.53, 0.88), two things (0.56, 0.71) and what to do
+  (0.71, 0.81). With new words, nicknames, titles for a plot and how to test it one can tell as well as with people's. That, and
+  not the forms, is what I take for the main weakness: much of what it says would do for another question of the same kind.
+- *Two of its answers are nearer in meaning than two of people's*, by 0.05 [0.03, 0.08]. The change made for that before the
+  freeze had brought the building part to 0.04, and here it is not enough. It is so for other titles (0.56, people 0.36), what
+  moves people, nicknames, three feelings, how to test it and what to find out. For suppositions, new words and feelings its
+  answers are further apart than people's. In words they are more alike by 0.10 [0.07, 0.13].
+- *What comes to mind first* is good less often, by 0.11 and 0.14. Judge and value earn their place with nicknames (0.42 for
+  0.03), what to do (0.66 for 0.46), what to find out, feelings, what moves people and another view. With titles, three feelings
+  and how to test it they bring nothing.
+- *Longer answers.* I had said that they may get better marks for their length alone. The thinker's are longer than people's for
+  how to test it (24 words for 14), what moves people (18 for 11), two things (5 for 3), other titles (6 for 4) and what to find
+  out (12 for 9), shorter for what to do (16 for 19) and another view (14 for 17), and about as long for the rest. When what
+  length does within people's own answers is taken off, its lead by Ocsai 2 is 0.36 points on the mean over kinds instead of
+  0.44. So length makes a fifth of the lead.
+
+*Who counts.* Apertus and GLM-4 both tell people's own from spoilt answers in all thirteen kinds. GLM-4 says yes to less than
+0.15 of all lines in eleven of them and is read there from its own point on, as the rule wants. They differ about new words for
+a feeling, where Apertus finds that 0.31 of the thinker's fit for 0.52 of people's, and GLM-4 0.89 for 0.80. For titles of a
+plot the marks of Ocsai 2 do not go with people's (r 0.02), so Qwen3 decides alone there, and for other titles Granite is the
+only rater that counts beside Ocsai 2. Both had taught the engine what makes sense, though not what is original. So these two
+are the weakest of what is met.
+
+*Picks.* Met on the third asking, with 22 objects and two raters that had never been asked about them, and by each of the two
+alone. Of what the thinker picks out of all that people named 0.59 [0.50, 0.67] is good, of what it picks without the judge
+0.39, without the value 0.49, of all things named 0.37. The best ten there are would make 0.95. The judge brings what works from
+0.44 to 0.82, the value brings what is more original than people's mean answer from 0.56 to 0.74 and costs some of what works
+(0.82 for 0.91). The engine picks as it did in the sixteenth round, when the value brought nothing. What is new is how it was
+asked: ten picks to an object and not twenty, other objects, other raters. So it did not get better at picking. It turned out
+that it can, when only its first ten count, and the two misses before stay misses.
+
+*Reasons and suppositions beside the engine before.* Both are missed. To 80 odd things that the model had written anew the
+reasons of this engine make sense in 0.34 of cases and those of the one before in 0.37, -0.04 [-0.08, 0.00]. On practice
+questions OLMo, a teacher, had seen 0.63 for 0.42. The two raters do not agree. Apertus finds the new reasons better, 0.21 for
+0.15, GLM-4 finds them worse, 0.47 for 0.60. GLM-4 says yes to three lines in a hundred, so it is read from the middle of its
+marks on, and to it reasons out of tales make more sense than ordinary ones, while to Apertus it is the other way round. Three
+things I see when I look at them now. The new frames took hold of fewer questions than in practice: by my list of words 0.40 of
+the reasons still name a being or a power out of tales, 0.78 with the engine before, and on the practice questions it had been
+0.20 for 0.74. What came in their place often fits anything, "it is the first of April", "a film is being shot nearby". And some
+of the odd things are simply so, what keeps a penguin dry or why a banana peel slips, and there the engine invents where one has
+to know. The new reasons are less original, too, 3.13 for 3.47 by Ocsai 2.
+
+For the 15 suppositions it is 0.51 for 0.40, +0.11 [-0.03, 0.25], and both raters say so, each by about as much. That is the way
+I had hoped for, and fifteen questions are too few to tell.
+
+*What was met before.* The older yardsticks, read again with this engine (`runs/creative/again.json`):
+
+| | asked | sixteenth round | now |
+|---|---|---|---|
+| U1 people's answers come up more for their own object than for others | above 0 | +0.154 [0.119, 0.182] | +0.154 [0.119, 0.182] |
+| U2 how much of what one group of people says the crowd covers, beside another group | 0.50 or more | 0.563 | 0.563 |
+| U3 more of it than the most popular things alone | above 0 | +0.093 [0.072, 0.114] | +0.093 [0.072, 0.114] |
+| U5 its ideas that somebody had are more original than things picked at random | above 0 | +0.077 [0.010, 0.154] | +0.077 [0.010, 0.154] |
+| the same in the cells nobody had read | above 0 | +0.008 | +0.008 |
+| S1 what is lost without search | above 0 | +0.306 [0.196, 0.415] | +0.306 [0.196, 0.415] |
+| S2 what is lost without the judge | above 0 | +0.050 [0.023, 0.081] | +0.050 [0.023, 0.081] |
+| S3 what is lost without value | above 0 | +0.018 [0.012, 0.024] | +0.018 [0.012, 0.024] |
+| S4 what is lost without switch | above 0 | +0.031 [0.018, 0.044] | +0.031 [0.018, 0.044] |
+| K1 without a part that helps, by number: ideas, distance, originality lost | .66–.81, above .98, below .02 | 0.756, 0.996, 0.006 | 0.756, 0.996, 0.006 |
+| K2 by place: distance, ideas | below 1, .97–1.03 | 0.984 [0.980, 0.988], 0.991 | 0.984 [0.980, 0.988], 0.991 |
+| O1 change with every idea, in both forms | [0.0038, 0.0206] | +0.0055, +0.0054 | +0.0055, +0.0054 |
+| O2 neighbours more alike, in both forms | [0.0141, 0.0285] | +0.0246, +0.0222 | +0.0246, +0.0222 |
+| W1 its judge goes with people's marks for use | above 0 | +0.139 [0.084, 0.203] | +0.139 [0.084, 0.203] |
+| W2 its picks are good more often than all things named, than without the judge, than without the value | three above 0 | +0.11 [0.06, 0.16]; +0.01 [-0.05, 0.07]; +0.10 [0.04, 0.16] **missed** | +0.11 [0.06, 0.16]; +0.01 [-0.05, 0.07]; +0.10 [0.04, 0.16] **missed** |
+| W3 its own ideas that somebody had are good more often than what people named | above 0 | +0.12 [0.04, 0.22] | +0.12 [0.04, 0.22] |
+| P4 what simulated people name is known to others as often as what people name | ±0.098 | -0.174 **missed** | -0.174 **missed** |
+
+To three digits nothing has changed. What was met there is met again, and the two old misses stay.
+
+**What this shows and what it does not.** An engine without a language model now has an answer to 24 of the 26 kinds of
+questions with which creativity is tested in that collection. In nine of the thirteen kinds asked here what it says is good as
+often as what people write down there, by small language models and by a judge that learned from people's marks. It gets there
+by being out of the ordinary, not by being to the point. In six kinds it says something senseless more often than people do, and
+in most one can tell less well which question it was asked. No person was asked. What comes next follows from that: to
+understand who does what in a sentence, to feel whether something is good or bad for whoever tells it, and to say what could be
+said about this and nothing else.
+
 ## Whole questions in Korean, a second time: an ear that was mended, and eleven kinds it had not known
 
 Written before the questions of the test were written by anybody and before a rater was asked about them. The engine is that of
@@ -3800,3 +3971,73 @@ neither I nor the program have seen, and this time beside the command of the fir
 
 **What this would show.** Whether the mending helps with questions it was not mended on, and whether the new kinds can be used
 in Korean at all. No person is asked.
+
+## Outcome of the second Korean reading: five of six, and most of the rise is not the ear's merit
+
+**What came out**, read once, on 2027-01-01, with the engine of commit f4cd8f8 and the bench of commit 2596219
+(`runs/creative/korean_twice.json`). Of the six criteria five are met and one is missed. My guesses had added up to 3.6.
+
+| | met when | my guess | measured | |
+|---|---|---|---|---|
+| of all questions, those answered and rightly understood, as every rater says | lower end above 0.50 | 0.02 | 0.62 [0.52, 0.72] | met |
+| what it understood asks for the same as often as the model's translation does | above -0.10 | 0.30 | -0.02 [-0.06, 0.01] | met |
+| its answers are correct Korean as often as the model's | above -0.10 | 0.75 | -0.03 [-0.08, 0.02] | met |
+| they say what was thought as often as the model's translation | above -0.10 | 0.80 | +0.00 [-0.02, 0.02] | met |
+| its answer to a question is told from its answer to another one | lower end above 0.50 | 0.90 | 0.65 [0.55, 0.75] | met |
+| of the kinds it knew before, more is rightly understood than by the command of the first reading | lower end above 0 | 0.80 | +0.12 [-0.03, 0.28] | **missed** |
+
+*Who counts.* Both raters tell right from wrong in all four questions, so both count: whether it asks for the same by 0.70 and
+0.94, what is correct Korean by 0.78 and 0.84, what says the same in both languages by 0.74 and 0.86, and which question an
+answer belongs to by 0.31 and 0.43. Neither says the same of nearly all lines, so both are read at even odds.
+
+*How far the first line can be believed.* I had given it one chance in fifty, so it needs an explanation. I had reckoned with
+the first time, when of what was answered half had been understood. Now it is 62 of 67. The command of the first reading got the
+same questions and knows 40 of them by their kind. It answers 32 of these, 0.80, where it had answered 0.54 the first time. So
+the questions are easier. Of the 32 both raters find 28 rightly understood, where it had been 38 of 79 for the three raters of
+the first time. To see how much of it is the raters I put those 79 lines of the first reading before the two of now, each once
+with what had been understood of it and once with what had been understood of another question. The three raters of then had
+agreed on 38 of the 79. The two of now agree on 66, and all of the 38 are among them. Of the 79 wrong partners the three had let
+pass none, the two let pass 6. So they are milder, and by their measure the first reading would have come to 0.45 instead of
+0.26. Of the 17 real requests that had been answered they call 12 rightly understood instead of 6, and they let 4 of the 17
+wrong partners pass. This is a look after the reading and changes no verdict. What is left for the mending is 33 of the 40 for
+28 of the 40, and that can be chance. This is the criterion that is missed.
+
+*By my own look it is less.* After the reading I went through the 67 and took for understood only what loses nothing that
+matters. These are 42 of the hundred, 23 of the 40 questions of the old kinds and 19 of the 60 of the new ones. 22 are
+understood in part or with a word that went wrong, and 3 wrongly. Both raters let pass "You burned the bus with your friend" for
+a ride on a coach, "It is inconvenient" for a wheel that keeps coming off a bicycle, and "help people be repeated every morning
+faster" for washing one's face in less time. I made the ear and I looked after I knew the numbers, so this is no measurement.
+But it lies below the bar that the raters' count clears.
+
+| kind | questions | answered | rightly understood by both |
+|---|---|---|---|
+| what if | 6 | 6 | 6 |
+| why | 10 | 9 | 8 |
+| designs and purposes | 10 | 9 | 8 |
+| how it goes on | 10 | 10 | 8 |
+| other uses | 1 | 0 | 0 |
+| stories | 2 | 2 | 2 |
+| poems | 1 | 1 | 1 |
+| what to do | 10 | 7 | 6 |
+| two things for a purpose | 1 | 0 | 0 |
+| titles | 10 | 7 | 7 |
+| what to find out | 2 | 1 | 1 |
+| how to test it | 9 | 3 | 3 |
+| the good side | 4 | 2 | 2 |
+| how it feels, a sentence | 10 | 4 | 4 |
+| three feelings | 3 | 2 | 2 |
+| a word for a feeling | 6 | 3 | 3 |
+| what moves people | 1 | 0 | 0 |
+| nicknames | 4 | 1 | 1 |
+| all | 100 | 67 | 62 |
+
+*What got no answer.* Thirty-three questions. For 11 a word was not known (퇴치용, 신고당했어요, 초록불이면, 그게), for 11 the way of asking ("그
+순간 어땠어?", "배울 수 있는 점이 있을까?"), for 7 the build of the sentence, and 4 failed for other reasons. The new kinds do worse: 30 of
+their 60 questions are answered and 29 rightly understood for both raters, and the old ones 37 and 33 of 40.
+
+*Which question an answer belongs to* the raters tell in 0.65 of cases, and for the model's own answers in 0.87. So what it says
+in Korean fits other questions as easily as what it says in English.
+
+*The course of it.* The questions were written and sorted between 23:52 and 00:26 on the night before, the answers were given at
+00:29, Apertus read from 00:35 to 01:06 and KORMo from 01:08 to 01:44. Nothing in the engine, the bench or the lists was changed
+in that time.

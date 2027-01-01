@@ -1,0 +1,660 @@
+{
+ "questions": 100,
+ "answered": 0.67,
+ "raters": [
+  "apertus",
+  "kormo"
+ ],
+ "cuts": {
+  "asks": {
+   "apertus": 0.0,
+   "kormo": 0.0
+  },
+  "natural": {
+   "apertus": 0.0,
+   "kormo": 0.0
+  },
+  "same": {
+   "apertus": 0.0,
+   "kormo": 0.0
+  }
+ },
+ "yardsticks apart": {
+  "asks": {
+   "apertus": [
+    0.701,
+    0.582,
+    0.806
+   ],
+   "kormo": [
+    0.94,
+    0.881,
+    0.985
+   ]
+  },
+  "natural": {
+   "apertus": [
+    0.78,
+    0.69,
+    0.86
+   ],
+   "kormo": [
+    0.84,
+    0.76,
+    0.91
+   ]
+  },
+  "same": {
+   "apertus": [
+    0.742,
+    0.636,
+    0.848
+   ],
+   "kormo": [
+    0.864,
+    0.773,
+    0.939
+   ]
+  },
+  "belongs": {
+   "apertus": [
+    0.312,
+    0.232,
+    0.387
+   ],
+   "kormo": [
+    0.427,
+    0.374,
+    0.479
+   ]
+  }
+ },
+ "who counts": {
+  "asks": [
+   "apertus",
+   "kormo"
+  ],
+  "natural": [
+   "apertus",
+   "kormo"
+  ],
+  "same": [
+   "apertus",
+   "kormo"
+  ],
+  "belongs": [
+   "apertus",
+   "kormo"
+  ]
+ },
+ "asks": {
+  "model": {
+   "apertus": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kormo": [
+    0.98,
+    0.95,
+    1.0
+   ],
+   "all": [
+    0.99,
+    0.975,
+    1.0
+   ],
+   "every": [
+    0.98,
+    0.95,
+    1.0
+   ]
+  },
+  "before": {
+   "apertus": [
+    0.833,
+    0.722,
+    0.926
+   ],
+   "kormo": [
+    0.833,
+    0.741,
+    0.926
+   ],
+   "all": [
+    0.833,
+    0.741,
+    0.917
+   ],
+   "every": [
+    0.778,
+    0.667,
+    0.889
+   ]
+  },
+  "engine": {
+   "apertus": [
+    0.97,
+    0.925,
+    1.0
+   ],
+   "kormo": [
+    0.955,
+    0.896,
+    1.0
+   ],
+   "all": [
+    0.963,
+    0.933,
+    0.993
+   ],
+   "every": [
+    0.925,
+    0.866,
+    0.985
+   ]
+  },
+  "other": {
+   "apertus": [
+    0.299,
+    0.194,
+    0.418
+   ],
+   "kormo": [
+    0.03,
+    0.0,
+    0.075
+   ],
+   "all": [
+    0.164,
+    0.104,
+    0.231
+   ],
+   "every": [
+    0.03,
+    0.0,
+    0.075
+   ]
+  }
+ },
+ "beside the model": {
+  "asks": {
+   "apertus": [
+    -0.03,
+    -0.075,
+    0.0
+   ],
+   "kormo": [
+    -0.015,
+    -0.075,
+    0.045
+   ],
+   "all": [
+    -0.022,
+    -0.06,
+    0.015
+   ],
+   "every": [
+    -0.045,
+    -0.119,
+    0.03
+   ]
+  },
+  "natural": {
+   "apertus": [
+    -0.083,
+    -0.152,
+    -0.023
+   ],
+   "kormo": [
+    0.03,
+    -0.03,
+    0.091
+   ],
+   "all": [
+    -0.027,
+    -0.08,
+    0.023
+   ],
+   "every": [
+    -0.045,
+    -0.129,
+    0.03
+   ]
+  },
+  "same": {
+   "apertus": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kormo": [
+    0.0,
+    -0.038,
+    0.038
+   ],
+   "all": [
+    0.0,
+    -0.019,
+    0.019
+   ],
+   "every": [
+    0.0,
+    -0.038,
+    0.038
+   ]
+  },
+  "belongs": {
+   "apertus": [
+    -0.197,
+    -0.348,
+    -0.03
+   ],
+   "kormo": [
+    -0.273,
+    -0.409,
+    -0.136
+   ],
+   "all": [
+    -0.235,
+    -0.364,
+    -0.091
+   ],
+   "every": [
+    -0.273,
+    -0.424,
+    -0.106
+   ]
+  }
+ },
+ "natural": {
+  "engine": {
+   "apertus": [
+    0.856,
+    0.78,
+    0.924
+   ],
+   "kormo": [
+    0.955,
+    0.917,
+    0.985
+   ],
+   "all": [
+    0.905,
+    0.856,
+    0.951
+   ],
+   "every": [
+    0.848,
+    0.773,
+    0.917
+   ]
+  },
+  "model": {
+   "apertus": [
+    0.939,
+    0.886,
+    0.985
+   ],
+   "kormo": [
+    0.924,
+    0.871,
+    0.97
+   ],
+   "all": [
+    0.932,
+    0.883,
+    0.97
+   ],
+   "every": [
+    0.894,
+    0.833,
+    0.947
+   ]
+  },
+  "people": {
+   "apertus": [
+    0.96,
+    0.92,
+    0.99
+   ],
+   "kormo": [
+    0.94,
+    0.89,
+    0.98
+   ],
+   "all": [
+    0.95,
+    0.91,
+    0.985
+   ],
+   "every": [
+    0.93,
+    0.88,
+    0.97
+   ]
+  },
+  "thrown about": {
+   "apertus": [
+    0.18,
+    0.11,
+    0.26
+   ],
+   "kormo": [
+    0.1,
+    0.05,
+    0.16
+   ],
+   "all": [
+    0.14,
+    0.085,
+    0.2
+   ],
+   "every": [
+    0.08,
+    0.03,
+    0.14
+   ]
+  },
+  "a wrong particle": {
+   "apertus": [
+    0.771,
+    0.687,
+    0.855
+   ],
+   "kormo": [
+    0.494,
+    0.386,
+    0.602
+   ],
+   "all": [
+    0.633,
+    0.56,
+    0.705
+   ],
+   "every": [
+    0.41,
+    0.313,
+    0.518
+   ]
+  }
+ },
+ "same": {
+  "engine": {
+   "apertus": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kormo": [
+    0.97,
+    0.939,
+    0.992
+   ],
+   "all": [
+    0.985,
+    0.97,
+    0.996
+   ],
+   "every": [
+    0.97,
+    0.939,
+    0.992
+   ]
+  },
+  "model": {
+   "apertus": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kormo": [
+    0.97,
+    0.939,
+    0.992
+   ],
+   "all": [
+    0.985,
+    0.97,
+    0.996
+   ],
+   "every": [
+    0.97,
+    0.939,
+    0.992
+   ]
+  },
+  "other": {
+   "apertus": [
+    0.258,
+    0.152,
+    0.364
+   ],
+   "kormo": [
+    0.106,
+    0.03,
+    0.182
+   ],
+   "all": [
+    0.182,
+    0.106,
+    0.265
+   ],
+   "every": [
+    0.106,
+    0.03,
+    0.182
+   ]
+  }
+ },
+ "belongs": {
+  "model": {
+   "apertus": [
+    0.812,
+    0.729,
+    0.885
+   ],
+   "kormo": [
+    0.927,
+    0.875,
+    0.979
+   ],
+   "all": [
+    0.87,
+    0.807,
+    0.922
+   ],
+   "every": [
+    0.802,
+    0.719,
+    0.875
+   ]
+  },
+  "engine": {
+   "apertus": [
+    0.642,
+    0.537,
+    0.761
+   ],
+   "kormo": [
+    0.657,
+    0.537,
+    0.761
+   ],
+   "all": [
+    0.649,
+    0.545,
+    0.754
+   ],
+   "every": [
+    0.567,
+    0.448,
+    0.687
+   ]
+  }
+ },
+ "understood": [
+  0.62,
+  0.52,
+  0.72
+ ],
+ "the kinds known before": {
+  "now": [
+   0.825,
+   0.7,
+   0.925
+  ],
+  "before": [
+   0.7,
+   0.55,
+   0.825
+  ],
+  "more often than before": [
+   0.125,
+   -0.025,
+   0.275
+  ]
+ },
+ "by kind": {
+  "whatif": {
+   "answered": 6,
+   "understood": 6.0,
+   "of": 6
+  },
+  "why": {
+   "answered": 9,
+   "understood": 8.0,
+   "of": 10
+  },
+  "improve": {
+   "answered": 9,
+   "understood": 8.0,
+   "of": 10
+  },
+  "next": {
+   "answered": 10,
+   "understood": 8.0,
+   "of": 10
+  },
+  "uses": {
+   "answered": 0,
+   "understood": 0.0,
+   "of": 1
+  },
+  "story": {
+   "answered": 2,
+   "understood": 2.0,
+   "of": 2
+  },
+  "poem": {
+   "answered": 1,
+   "understood": 1.0,
+   "of": 1
+  },
+  "solve": {
+   "answered": 7,
+   "understood": 6.0,
+   "of": 10
+  },
+  "combine": {
+   "answered": 0,
+   "understood": 0.0,
+   "of": 1
+  },
+  "title": {
+   "answered": 7,
+   "understood": 7.0,
+   "of": 10
+  },
+  "research": {
+   "answered": 1,
+   "understood": 1.0,
+   "of": 2
+  },
+  "experiment": {
+   "answered": 3,
+   "understood": 3.0,
+   "of": 9
+  },
+  "bright": {
+   "answered": 2,
+   "understood": 2.0,
+   "of": 4
+  },
+  "feels": {
+   "answered": 4,
+   "understood": 4.0,
+   "of": 10
+  },
+  "feelings": {
+   "answered": 2,
+   "understood": 2.0,
+   "of": 3
+  },
+  "feeling": {
+   "answered": 3,
+   "understood": 3.0,
+   "of": 6
+  },
+  "evoke": {
+   "answered": 0,
+   "understood": 0.0,
+   "of": 1
+  },
+  "nick": {
+   "answered": 1,
+   "understood": 1.0,
+   "of": 4
+  }
+ },
+ "criteria": {
+  "KO1 rightly understood, of all questions, by every rater": {
+   "found": [
+    0.62,
+    0.52,
+    0.72
+   ],
+   "met": true
+  },
+  "KO2 what it understood asks for the same, no more than 0.10 behind the model": {
+   "found": [
+    -0.022,
+    -0.06,
+    0.015
+   ],
+   "met": true
+  },
+  "KO3 its answers are correct Korean, no more than 0.10 behind the model": {
+   "found": [
+    -0.027,
+    -0.08,
+    0.023
+   ],
+   "met": true
+  },
+  "KO4 they say what was thought, no more than 0.10 behind the model": {
+   "found": [
+    0.0,
+    -0.019,
+    0.019
+   ],
+   "met": true
+  },
+  "KO5 the answer to a question is told from one to another": {
+   "found": [
+    0.649,
+    0.545,
+    0.754
+   ],
+   "met": true
+  },
+  "KO6 rightly understood more often than by the command before, of the kinds it knew": {
+   "found": [
+    0.125,
+    -0.025,
+    0.275
+   ],
+   "met": false
+  }
+ }
+}
