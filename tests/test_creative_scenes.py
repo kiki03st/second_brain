@@ -160,6 +160,7 @@ def test_every_place_of_a_frame_is_filled_by_its_maker():
         "title": {"who", "phrase", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"}, "title_plays": {"who", "thing", "only", "things", "a_thing", "other", "image", "never", "feeling", "do", "did", "does", "doing"},
         "bright": {"leisure", "a_leisure", "new", "a_new", "more_new", "trade", "chore", "glad", "treat", "worse", "virtue", "who", "being", "again", "a_use", "broken", "folk", "folks", "gone", "thing"}, "feel_like": {"feeling", "felt", "image", "body", "who", "a_who", "done"},
         "feel_evoke": {"do", "does", "doing", "a_who", "another", "whos", "where", "did"}, "solve_crowd": {"who", "do", "does", "doing", "chore", "treat", "beasts", "being"},
+        "solve_gone": {"thing", "treat"}, "solve_owed": {"thing", "treat", "owner"},
         "solve_between": {"who"}, "solve_decide": set(), "solve_house": set(), "bright_grave": {"gentle", "strength", "ill"}, **{f"spin_{sort}": {"a", "other", "treat", "beasts", "being"} for sort in spin.TAILS},
     }
     for key, known in places.items():
@@ -185,6 +186,33 @@ def test_who_has_lost_something_is_comforted_and_not_talked_out_of_it(world, mon
     assert any("when you folded your umbrella yourself" in t for t in said(got))
     monkeypatch.setattr(solve, "GONE", frozenset(("fold",)))
     assert (lost - comfort) & set(made(world, "solve", once)) and (people - comfort) & set(made(world, "solve", "The nurse always folds your umbrella."))
+
+
+@pytest.fixture
+def loser(world_file, alter):
+    """The small world, where things are lost, broken and borrowed as well."""
+    lost = {w: (0.1, 0, (1, 0, 0, 1, 2)) for w in ("lose", "break", "borrow", "lend")}
+    words = [("insert into word (text, noun, cat, freq, conc, vec) values (?, ?, ?, 3.5, ?, ?)", (w, noun, cat, 2.0, blob(unit(list(map(float, v)))))) for w, (noun, cat, v) in {**FEELINGS, **lost}.items()]
+    return Memory(alter(world_file, *words, *(("insert into deed values (?, ?, ?, ?)", row) for row in [*KNOWN, *(("then", w, "open the closet", 3) for w in ("lose", "break"))])))
+
+
+def test_who_has_lost_a_thing_looks_for_it_and_does_not_bury_it(loser):
+    gone, owed, mishap = ({way for way, _ in slots.frames(f"solve_{key}")} for key in ("gone", "owed", "mishap"))
+    lost, broken = made(loser, "solve", "You lost your umbrella."), made(loser, "solve", "You broke your umbrella.")
+    assert gone <= set(lost) and not owed & set(lost) and not {"art", "thank", "use it as"} & set(lost)
+    assert {"art", "thank", "use it as"} <= set(broken) and not (gone | owed) & set(broken)
+    assert not (gone | owed) & set(made(loser, "solve", "The nurse lost your umbrella."))  # who looks for it is the nurse
+    assert all("umbrella" in m.text for way in gone - {"lost property", "clean up"} for m in lost[way] if not m.tail)
+    assert not mishap & {"way back", "lost property"}
+
+
+@pytest.mark.parametrize("told, owner", [
+    ("You lost an umbrella that you borrowed from your friend.", "your friend"), ("You lost an umbrella that you borrowed from friends.", "your friend"), ("You lost the umbrella that the nurse lent you.", "the nurse"),
+])
+def test_who_had_lent_what_is_lost_is_told_the_truth(loser, told, owner):
+    got = made(loser, "solve", told)
+    assert {way for way, _ in slots.frames("solve_owed")} <= set(got)
+    assert all(owner in m.text for way in ("truth", "in pawn", "letter") for m in got[way]) and any("the same umbrella" in m.text for m in got["like new"])
 
 
 STORY = ("You share a castle with the nurse and the butler. {0} The butler folds your umbrella every morning and opens the closet at night. The nurse whispers to the moon and rides your bicycle on the river. "

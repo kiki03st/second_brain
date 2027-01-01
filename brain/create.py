@@ -23,7 +23,7 @@ These are answered with sentences. They are thought in English, which is what th
     python -m brain create story 사다리 꿀 잠        a little story with these words
     python -m brain create draw arc                  pictures made of given lines, as an SVG file
 
-These are asked and answered in English only, but for nick, which knows the Korean names of things:
+These take more of a story, in Korean as well, `solve "옆집 사람이 밤마다 드럼을 쳐."`:
 
     python -m brain create solve "Your neighbour plays the drums every night."     what one could do about it
     python -m brain create combine "warm the soup"   two things that do it together

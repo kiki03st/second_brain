@@ -15,7 +15,7 @@ from brain.calc.creative.forms import an, did, does, doing, done
 from brain.calc.creative.hangul import inflect, particle, stems
 from brain.calc.creative.hear import IF, OF, SAID, Clause, Heard, Thing
 from brain.calc.creative.memory import PERSON, Memory
-from brain.calc.creative.stage import ACT, ANIMAL, HAPPENING, PLACE, TIME, countable, named, verbs
+from brain.calc.creative.stage import ACT, ANIMAL, ARTIFACT, HAPPENING, PLACE, TIME, countable, named, verbs
 
 KINDS = frozenset("solve combine title research experiment bright feels feelings feeling evoke".split())  # the kinds whose Korean is read here
 YOU, SOMEBODY = Thing("you", "you"), Thing("somebody", "somebody")
@@ -575,6 +575,9 @@ def has(memory: Memory, words: tuple[str, ...], endings: tuple[str, ...], tale: 
     if not given or any(p.lost for p in given) or not what or len(what) > 2 or what[-1].case not in ("이", "은", "도") or any(p.where for p in what):
         return None
     thing, owner = what[-1].thing, what[0] if len(what) == 2 else None
+    if owner is not None and owner.case == "에" and verb == "많다" and owner.thing.words and memory.cat[owner.thing.words[0]] in (PLACE, ARTIFACT) and (at := hear.added("be", (owner,), True)):  # 집에 빈 상자가 많아
+        mass, over = thing.one == thing.more and not thing.more.endswith("s"), any(ending.startswith("았") for ending in endings if verb in stems(words[-1], ending))
+        return Told(owned(memory, f"there {('was' if over else 'is') if mass else 'were' if over else 'are'} {('too much' if mass else 'too many') if '너무' in words else 'a lot of'} {thing.more} {at[3:]}", words, "", tale))
     if owner is not None and owner.case not in ("은", "이"):
         return None
     if thing.words and memory.cat[thing.words[0]] == PLACE or thing.one in ("elevator", "bridge", "escalator"):
@@ -606,14 +609,16 @@ def where(memory: Memory, words: tuple[str, ...], endings: tuple[str, ...], tale
             if not any(hear.verb_known(memory, verb) for form in OF for verb in stems(words[j - 1], form)) or hear.cased(memory, words[j: j + 1]) is None:
                 continue
             noun = hear.cased(memory, words[j: j + 1]).thing
-            if noun is None or noun.folk or hear.table()["of"].get(" ".join(words[i:j])) or words[j - 1] in ("같은", "똑같은", "다른"):  # 모든 나무가 같은 방향으로
+            if noun is None or noun.folk or noun.one in hear.CALLED.values() or hear.table()["of"].get(" ".join(words[i:j])) or words[j - 1] in ("같은", "똑같은", "다른"):  # 모든 나무가 같은 방향으로
                 continue
             if j - i == 1 or (of_it := hear.clause(memory, words[i:j], OF)) is None or of_it.lost or of_it.act.startswith("exist"):
                 continue
-            if of_it.who is None and not of_it.nobody and hear.before(memory, words[j - 1]) is not None and of_it.act.startswith("be "):  # 사막 밑에서 오래된 도서관을: the library is old, not old under the desert
-                continue
+            if of_it.who is None and not of_it.nobody and hear.before(memory, words[j - 1]) is not None and (of_it.act.startswith("be ") or len(of_it.parts) == 1 and hear.lies_apart(memory, words[j - 2], words[j - 1])):
+                continue  # 사막 밑에서 오래된 도서관을: the library is old, not old under the desert
             if of_it.who is not None and not others and not ((of_it.who.folk or of_it.who.every) and is_place(memory, noun)) or of_it.who is None and not of_it.nobody and hear.cased(memory, words[i: i + 1]) is None and hear.cased(memory, words[i: i + 2]) is None:
                 continue
+            if of_it.verb == "파다" and not any(p.case == "을" for p in of_it.parts) and of_it.act.startswith("dig"):  # 길에서 파는 붕어빵
+                of_it = replace(of_it, verb="팔다", act="sell" + of_it.act[3:])
             last = {verb for ending in endings for verb in stems(words[-1], ending)}
             if i == 0 and {"있다", "없다", "생기다"} & last and re.search(r"(?:에|에는|에서)$", words[0] if len(words[0]) > 1 else "") or len(words) > 3 and i == 0 and {"있다", "없다"} & last and words[1].endswith(("에", "에는")):
                 continue  # 산 위에 아무도 웃지 않는 마을이 있어: the village is on the mountain
@@ -633,6 +638,8 @@ def where(memory: Memory, words: tuple[str, ...], endings: tuple[str, ...], tale
                 tells = f"where {always(memory, of_it)}"
             elif of_it.nobody:
                 tells = f"{'where' if noun.one.split(' ')[-1] in PLACED else 'that'} {always(memory, of_it)}"
+            elif of_it.verb == "팔다" and not any(p.case == "을" for p in of_it.parts):
+                tells = f"that {'are' if noun.several else 'is'} sold{of_it.act.removeprefix('sell')}"
             elif of_it.verb.split(" ")[-1] in BOUGHT | {"먹다", "마시다", "읽다", "듣다", "보다", "받다", "입다", "신다", "배우다"} and not any(p.case == "을" for p in of_it.parts):  # 친구에게 빌린 책
                 over = any(of_it.verb.split(" ")[-1] in stems(words[j - 1], form) for form in ("은", "던", "았던"))
                 tells = f"that {'somebody' if tale else 'you'} {did(of_it.act) if over else of_it.act}"

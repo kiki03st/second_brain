@@ -190,6 +190,7 @@ def test_one_plays_every_game_and_every_instrument_in_its_own_way(memory, englis
 
 def test_this_one_and_that_one(memory):
     assert [speak.name(memory, one).text for one in ("this castle", "that king", "these umbrellas")] == ["이 성", "그 왕", "이 우산"]
+    assert [speak.name(memory, one).text for one in ("the cat's umbrella", "the king's castle", "a piece of cake")] == ["고양이의 우산", "왕의 성", "케이크 한 조각"]
 
 
 def test_people_are_somebody_however_they_are_called(memory):
@@ -253,12 +254,23 @@ def test_a_korean_question_is_put_into_english(memory, kind, asked, english):
     assert (heard := hear.read(memory, kind, asked)) and heard.text == english
 
 
+def test_a_things_history_is_told_once_and_what_it_is_like_always(world_file, alter):
+    memory = Memory(alter(world_file, *named(), ("insert into ko values (?, '동사', 1, 0, ?, '', '', ?)", ("접다", "fold", "fold"))))
+    called = lambda words, en: hear.called(memory, tuple(words.split()), en)
+    folded = called("접은 우산을", "The king found the umbrella.")
+    assert folded["umbrella"] == folded["umbrellas"] == folded["another umbrella"] == "우산"  # 접은 우산: which one it is has been told
+    laughing = called("웃는 우산을", "The king found the umbrella.")
+    assert laughing["umbrella"] == "웃는 우산" and laughing["another umbrella"] == "우산"
+    assert called("이웃집 고양이가", "The neighbor's cat meows every night.")["neighbor's cat"] == "이웃집 고양이"
+
+
 @pytest.mark.parametrize("asked, english", [
     ("내가 왕이라면?", "What if I were a king?"), ("고양이가 왕이라면?", "What if cats were kings?"), ("달이 우산이라면?", "What if the moon were an umbrella?"), ("우산이 살아 있다면?", "What if umbrellas were alive?"),
     ("우산이 살아난다면?", "What if umbrellas came to life?"), ("우산이 성만 하다면?", "What if umbrellas were the size of castles?"), ("고양이가 코끼리보다 크다면?", "What if cats were bigger than elephants?"),
     ("키가 3미터라면?", "What if people were 3 meters tall?"), ("내 키가 100미터라면?", "What if I were 100 meters tall?"), ("사람의 눈이 세 개라면?", "What if people had three eyes?"),
     ("고양이의 얼굴이 모두 똑같다면?", "What if cats looked the same?"), ("모든 성이 똑같이 생겼다면?", "What if castles looked the same?"),
     ("언제나 밤이라면?", "What if it were always night?"), ("하루가 48시간이라면?", "What if a day had 48 hours?"), ("일주일이 열흘이라면?", "What if a week had ten days?"),
+    ("겨울이 일 년 내내 계속된다면?", "What if it were always winter?"), ("밤이 끝나지 않는다면?", "What if it were always night?"), ("여름이 영원히 가지 않는다면?", "What if it were always summer?"),
     ("시간이 거꾸로 간다면?", "What if time ran backwards?"), ("꿈이 모두 이루어진다면?", "What if dreams came true?"), ("내가 꾼 꿈이 현실이 된다면?", "What if dreams came true?"),
     ("우산이 나무에서 열린다면?", "What if umbrellas grew on trees?"), ("나무에 우산이 열린다면?", "What if umbrellas grew on trees?"), ("성이 바닷속에 있다면?", "What if castles were under water?"),
     ("바닷속에 성이 있다면?", "What if castles were under water?"), ("사람들이 달에 산다면?", "What if people lived on the moon?"), ("고양이와 까마귀가 바뀐다면?", "What if cats and crows changed places?"),
@@ -508,7 +520,7 @@ def test_what_happens_by_itself_has_a_name_of_its_own(world_file, alter):
     ("whatif", "고래가 하늘을 나는 능력을 갖게 된다면?", "What if whales could fly?"), ("whatif", "고래가 하늘을 나는 세상, 어떻게 될까?", "What if whales flew?"),
     ("whatif", "사람이 고양이라면?", "What if people were cats?"), ("whatif", "겨울인데 왕이 성에 안 온다면?", "What if kings never came to castles?"),
     ("improve", "고양이가 옷장에 들어가는 문제, 어떻게 해결할까?", "stop cats from going into closets"), ("improve", "양초가 잘 켜지지 않는 문제를 해결하는 방법", "help candles turn on well"),
-    ("improve", "우산을 더 크게 만들 방법", "make umbrellas bigger"), ("improve", "우산을 더 크게 고칠 방법이 있을까?", "make umbrellas bigger"), ("improve", "옷장 냄새 제거 방법", "remove the bad smells of closets"),
+    ("improve", "우산을 더 크게 만들 방법", "make umbrellas bigger"), ("improve", "우산을 더 크게 고칠 방법이 있을까?", "make umbrellas bigger"), ("improve", "옷장 냄새 제거 방법", "remove the bad smell of closets"),
 ])
 def test_requests_are_put_in_many_ways(memory, kind, asked, english):
     assert (heard := hear.read(memory, kind, asked)) and heard.text == english

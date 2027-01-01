@@ -26,13 +26,14 @@ from brain.calc.creative.stage import ARTIFACT, BODY, BUILT, PLACE, animals, big
 from brain.calc.creative.think import IDEAL
 from brain.calc.creative.words import PERSONS, UNSAID, tokens
 
-FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "comfort", "lost", "crowd", "mishap", "any", "between", "decide", "house")}
+FRAMES = {key: frames("solve_" + key) for key in ("missing", "goal", "people", "comfort", "lost", "gone", "owed", "crowd", "mishap", "any", "between", "decide", "house")}
 UNDECIDED = re.compile(r"\b(?:not|n't|cannot) (?:(?:quite|really|yet) )?(?:know|sure|decide|certain)\b|\bunsure\b|\btorn\b|\bon (?:the )?one hand\b|\bha(?:ve|s) to (?:choose|decide)\b", re.I)
 WHOSE = re.compile(r"\b(?:your|my|our) ([a-z]+)'s (?=[a-z])", re.I)  # whose dog barks all day
 HOUSES = frozenset(named("solve_houses"))
 MAIN = 4  # who is told of so often in a story is what it is about, and not the house
 MATTERS = 0.5  # in a long story only what so many feel bad about is the trouble, and only if the one does it who is told of most
 GONE = frozenset(("lose", "forget", "miss"))  # it is somewhere else now
+LENT = re.compile(r"\bborrowed (?:\w+ ){0,3}?from (?P<who>(?:your |the |a |my )?(?:\w+'s )?[a-z]+)\b|\b(?P<by>(?:your |the |a |my )?[a-z]+) (?:had |has )?lent (?:to )?(?:you|me|us)\b", re.I)
 MISHAPS, DESIGNS = frozenset(named("mishaps")), frozenset(named("solve_designs"))
 OURS = {"his": "their", "her": "their", "its": "their", "him": "them", "himself": "themselves", "herself": "themselves", "itself": "themselves"}  # nobody is told whether somebody is a he or a she
 BAD, HURTING = frozenset(named("feel_bad")), frozenset(named("hurting")) | frozenset(named("solve_bad"))
@@ -185,14 +186,26 @@ def by_crowd(memory: Memory, scene: Scene, put: Callable[..., None], rng: random
     filled(FRAMES["crowd"], rng, pools, put)
 
 
+def by_loss(memory: Memory, scene: Scene, text: str, put: Callable[..., None], rng: random.Random) -> None:
+    """What to do about a thing that you have lost yourself, and about whoever had lent it to you."""
+    for d in [d for d in mishaps(memory, scene) if d.you and d.verb in ("lose", "forget") and plain(memory, d.what) and memory.cat[d.what] == ARTIFACT and not big(memory, d.what)][:1]:
+        pools = {"thing": [Fill(memory.texts[d.what], (d.what,))], "treat": listed(memory, "solve_snacks")}
+        if d.verb == "lose":
+            filled(FRAMES["gone"], rng, pools, put)
+        if m := LENT.search(text):
+            who = re.sub(r"^(?:my|a) ", "your ", (m["who"] or m["by"]).lower())
+            who = f"your {who[:-1]}" if who.endswith("s") and who[:-1] in FOLK else f"your {who}" if who in FOLK else who
+            filled(FRAMES["owed"], rng, pools | {"owner": [Fill(who)]}, put)
+
+
 def by_mishap(memory: Memory, scene: Scene, put: Callable[..., None], rng: random.Random) -> None:
     """What to make of what is broken or spilled."""
     for d in [d for d in mishaps(memory, scene) if plain(memory, d.what)][:1]:
         x = d.what
-        pools = {"it": [Fill(memory.texts[x], (x,))], "small": [] if big(memory, x) or memory.cat[x] == PLACE else [Fill(memory.texts[x], (x,))], "being": [Fill(one(memory, i), (i,)) for i in known(memory, named("beings"))], "did": [Fill(did(d.said), (x,))],
+        pools = {"it": [Fill(memory.texts[x], (x,))], "small": [] if big(memory, x) or memory.cat[x] == PLACE or d.verb in GONE else [Fill(memory.texts[x], (x,))], "being": [Fill(one(memory, i), (i,)) for i in known(memory, named("beings"))], "did": [Fill(did(d.said), (x,))],
                  "doing": [Fill(f"{doing(d.verb)} {d.said.partition(' ')[2]}".strip(), (x,))]}
         filled(FRAMES["mishap"], rng, pools, put)
-        for idea in uses.imagine(memory, x, IDEAL["uses"], enough=6) if x in memory.things else ():
+        for idea in uses.imagine(memory, x, IDEAL["uses"], enough=6) if x in memory.things and d.verb not in GONE else ():
             other = memory.ids[idea.thing]
             sure = uses.sure(memory, x, other)
             put("use it as", f"use the {memory.texts[x]} as {one(memory, other)} from now on", (other,), 0.6 * sure, works=sure, new=uses.worth(memory, x, other))
@@ -216,6 +229,7 @@ def made(memory: Memory, text: str, rng: random.Random) -> list[Made]:
         by_missing(memory, scene, put, rng)
         by_goal(memory, scene, put, rng)
         by_mishap(memory, scene, put, rng)
+        by_loss(memory, scene, text, put, rng)
     by_people(memory, scene, put, rng)
     by_talk(memory, scene, text, put, rng)
     about = [i for i in (*scene.things, *scene.missing) if not scene.story and plain(memory, i) and memory.texts[i] not in UNSAID]

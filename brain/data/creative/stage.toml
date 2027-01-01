@@ -699,6 +699,12 @@ unfit = """
 mate copulate impregnate traumatize euthanize exterminate abduct abduction hostage noose cremate autopsy corpse overdose heroin cocaine meth cannabis marijuana detonate grenade hijack arson electrocute
 racist smother gouge urinate defecate electric_chair
 """
+# what is done in bed and with nobody watching is told of in no answer either, whatever the deed comes from, unless the question itself speaks of it
+intimate = """
+conceive impregnate inseminate copulate mate ovulate masturbate ejaculate undress disrobe seduce grope fondle make_love get_laid strip_naked strip_clothes
+remove_clothes take_off_clothes unzip_pants unbutton_pants pull_down_pants feel_body touch_lip sleep_with_girlfriend sleep_with_boyfriend sleep_with_wife
+sleep_with_husband
+"""
 # and nor for these. `hurting` is harm where it is done to somebody or an animal, not to a nail or to `pests` and what else is no victim;
 # `weapons` are not to be made, `watching` is not to be done in secret, and `binding` not to somebody, who has hardly asked for it.
 ill = "die assassinate torment harass strangle behead lynch terrorize eavesdrop break_into set_fire set_on_fire start_fires"
@@ -1291,6 +1297,18 @@ search party: call the neighbors together for a search party with flashlights an
 adventures: tell {who} every evening what the {thing} is doing out there; lend: lend {who} {another} until the {thing} is back
 """
 
+# where you have lost the {thing} yourself
+solve_gone = """
+way back: walk the whole way back, backwards, and look for the {thing}; lost property: ask at the lost property office and bring {treat} along; poster: put up posters with a drawing of the {thing} and promise {treat} to whoever finds it;
+if I were it: ask yourself where you would go if you were the {thing}; hunt: make a treasure hunt out of the search for the {thing} and invite all your friends; clean up: clean the whole house, what is lost turns up when one looks for something else;
+call it: put out a bowl of milk and call the {thing} as one calls a cat
+"""
+# and where {owner} had lent it to you
+solve_owed = """
+truth: tell {owner} the truth before {owner} asks, and bring {treat}; like new: buy the same {thing} again and tie a letter of apology to it; in pawn: lend {owner} something that you love until the {thing} is back;
+letter: write {owner} a letter in the name of the {thing}, which has gone to see the world
+"""
+
 # what is missing is {it} a ladder, {its} name ladder
 solve_missing = """
 borrow: borrow {it} from the neighbors; swap: swap {good} for {it} with somebody who has two; make it: make {it} out of {stuff}; note: put up a note that says "looking for {it}, will pay in cake";
@@ -1377,6 +1395,7 @@ opposites = "heavy:lighter loud:quieter noisy:quieter slow:faster small:bigger b
 mishaps = "break spill drop lose forget miss tear burn crack stain ruin damage scratch shatter smash lock leave shrink flood drown sink dent rip soak"
 solve_gifts = "teapot cake umbrella hat book bicycle guitar pillow lamp blanket plant puzzle candle clock kite headphones scarf"
 solve_treats = "a piece of cake; pancakes; ice cream; homemade cookies; pizza; a cup of tea; hot chocolate; a massage"
+solve_snacks = "a piece of cake; homemade cookies; a cup of tea; hot chocolate; pizza"  # what one can bring along
 solve_chores = "wash the dishes; walk the dog; clean the windows; sing a song in public; cook dinner; dance on the table; pay for the pizza; wear a funny hat"
 solve_games = "a treasure hunt; a game of bingo; a quiz show; a race; a detective story"
 

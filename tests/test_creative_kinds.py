@@ -1367,6 +1367,21 @@ def test_what_is_like_something_said_is_worth_less_and_works_as_well(world, monk
     assert len(said) == 3 and second.sure == first.sure and second.worth < first.worth
 
 
+@pytest.mark.parametrize("text, fit", [
+    ("a firefighter who conceives a child live on stage", False), ("a film of a tailor conceiving a child, shown backwards", False), ("home videos of penguins who strip their clothes", False),
+    ("it would be forbidden to mate with cows", False), ("a vampire who undressed in secret", False), ("people would dream of making love", False), ("somebody unzips his pants for a stranger", False),
+    ("a firefighter who adopts a dog live on stage", True), ("she strips the paint off the door", True), ("a landing strip for bees", True), ("he removes the lid and folds the clothes", True), ("they made lovely hats", True)])
+def test_nobody_tells_of_what_is_done_in_bed(text, fit):
+    assert phrases.seemly(text) is fit
+
+
+def test_what_the_question_speaks_of_itself_may_be_said(world, monkeypatch):
+    monkeypatch.setattr(phrases, "WEIGHTS", {})
+    made_ = [Made("the moon would conceive a child", "f", (), 1.0), Made("the bees would howl", "g", (), 1.0)]
+    said = lambda question: {a.text for a in phrases.imagine(world, "so", made_, Mind(reach=10**9, strict=0.3, hold=0.5), question=question)}
+    assert said("What if the moon was lonely?") == {"the bees would howl"} and len(said("What if nobody could conceive a child any more?")) == 2
+
+
 def test_every_question_begins_with_another_way_and_the_same_one_with_the_same(world, monkeypatch):
     monkeypatch.setattr(phrases, "WEIGHTS", {})
     made_ = [Made(f"{word} would howl", word, (), 1.0) for word in ("bees", "cats", "owls", "nurses", "whales", "umbrellas")]
